@@ -2,79 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E7D606A321
-	for <linux-mediatek@archiver.kernel.org>; Sat, 28 Nov 2026 21:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A181606A339
+	for <linux-mediatek@archiver.kernel.org>; Sun, 29 Nov 2026 01:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FUV6RDBW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=NPXqXUUq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1rGHMWGg;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6zk12cL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	In-Reply-To:References:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hllTBQuf67E2Jxi983HTcEZ9APfdtVNwLgqKQWWR9IM=; b=FUV6RDBW+hVZVyWr+KiW6rk0ZE
-	R+hJJKX0RyighY4kdZij6mEbzFQvQkodayK5TENXpwK9OMVVc03GBfvaXPjTBwJUTP4FYXPAlBskH
-	UmJ2WkWZmLWDmLANL0WXsf+83zQrGLaRQ+YxOP6Ya2ccTcA//Qxb1coWZRkHdP1SLJfQS2lj/PBNV
-	0CcLIbsc12wS9gCLllqpko+dy+WddevvGHx6ml2SznfOnOOX+iKYSrEH2Zl5EgnJGWQ1r5bM2vlh7
-	rPp0wB2PyuSSpQr18oEMgd+Wvgx2ZosO0TCFmN1cBq4tScE6Id+qUWmqS0s9g/1urynew4E4kbE0c
-	2LQsJMfg==;
+	bh=X6k9q34rQTpKQhvBThO6fbLo21/CsQT62lUKkwyn2as=; b=1rGHMWGgnjenEW6qojleO7/cwS
+	+4Jh1PBwN0wpQ0+BI+WvIhj5KPnN2OK/JSPasGzn+9R2JnSdcL6VgOPaTbxXQ2wtM6oPspBy0JGJl
+	DAJ7848cXe0/L7PaVkHEyBnNedlIpjmwSL/jrY/lq97XbbJjfBWrcK7rLrnUkmkqqoD/V6Nu74kPe
+	MzFWr+egepOgxrgClM2LZPLnQ7Us+1AsNV3OPi0nXD4He02ZVqIO5gEIpuxXQUHEbjbdm2I1HWQsp
+	PwvXoF0F5zwLCQjLbS91rQIu+4Kepuh5HQyrqM9LjsN4J5CutX16OVbAZRSndhJrRooDCGNOdNruu
+	fs9t+k5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPni-00000001CX2-3W34;
-	Sat, 28 Nov 2026 21:17:43 +0000
-Received: from www226.your-server.de ([188.40.28.6])
+	id 1xXU10-00000001Pet-3ZMR;
+	Sun, 29 Nov 2026 01:47:42 +0000
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPnf-00000001CWM-1ZSI
+	id 1xXU0y-00000001PeB-32UM
 	for linux-mediatek@lists.infradead.org;
-	Sat, 28 Nov 2026 21:17:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=hllTBQuf67E2Jxi983HTcEZ9APfdtVNwLgqKQWWR9IM=; b=NPXqXU
-	UqyYZxlkSw++YsDWlHNNd/NHP3tJXoUS0z5QvFuJIuSR5Tt+qOuFeJtq+h3ZA+n4BhXnBLUxdJI2/
-	iV98u6j26uHABI7M2rs6didAPVy+xluO3aWoiX29J6UwSzjE/BBa8CYwmmwKDafB9nabcAO+oAx8x
-	nL0O2l0eQdGXJTj5RfOSAW9qjzsNW2jsfSbgH+yPExKYff8UarxqMBl1Rqk4WV5uIsvu9RCyRPbK0
-	9rOJyVeIG7DQbvzHJz8gfr0mkyYKG4bKljDixUF44LnwZZ1BEqxAZPt1IVwhI8OYbHKH2bQ1ZAf62
-	R8wtReb+uZQCxoy+RrR5h/SDt0vQ==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xXPnZ-000HSb-2R;
-	Sat, 28 Nov 2026 22:17:33 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xXPnZ-000A5m-0z;
-	Sat, 28 Nov 2026 22:17:33 +0100
-Date: Sat, 28 Nov 2026 22:17:33 +0100
-Message-ID: <20261128221733.Horde.bchNgALIycFe6w11dQo08_6@mail.your-server.de>
-From: martin@rfdeck.de
-To: Devin Wittmayer <lucid_duck@justthetip.ca>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, Aaron Beckendorf <albecken@mtu.edu>,
- linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-next 0/4] wifi: mt76: connac: honour more of
- radiotap for injected frames
-References: <20261104142737.186484-1-albecken@mtu.edu>
- <20261128194156.112602-1-lucid_duck@justthetip.ca>
-In-Reply-To: <20261128194156.112602-1-lucid_duck@justthetip.ca>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	Sun, 29 Nov 2026 01:47:42 +0000
+Received: by mail-dy1-x1333.google.com with SMTP id 5a478bee46e88-386c71feeeaso5997468eec.0
+        for <linux-mediatek@lists.infradead.org>; Sat, 28 Nov 2026 17:47:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795916859; x=1796521659; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X6k9q34rQTpKQhvBThO6fbLo21/CsQT62lUKkwyn2as=;
+        b=T6zk12cL1UWpyIEpGhYBYgIr9O9DVzJMREAXpjn/z2qLz3bzXI3x+5l8/nklS/821B
+         GdqLmHFYBoZCYBP4SUeclM6xMCJ0EUzHPuF1NQHBuwSpJBopXn3VO02xO26Fsc3fMjbL
+         mAEEedKmc12yw9Re7CKV361SE8i0eXtge5uS3YQki5L98FLj3Jw1GL6EQaeLKHs1wVvN
+         yHR2os4204MkxSvtVE50s+cSd2I80y6d38eyaBPpcfPt35LYo3BzCHoMeZi7H3DBYbG0
+         VvHDI1aTepY/wlw6kg9krFq1JRZTFZMe8HDI/16cEVyUGPamEmnRuoY/aCcV4/kdtP6k
+         bkeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795916859; x=1796521659;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X6k9q34rQTpKQhvBThO6fbLo21/CsQT62lUKkwyn2as=;
+        b=zekIq6Pd6yCv9+XS1kfHcoiJX+tsYxBs1dpMoIeQZTjS5UJDslHeEo/LmLXmkaleah
+         WzciS4R78ecPvDF1EKm3lVSpcKV23ZmMSdB3ITxE3XlCS2ua+jDUDVP0q0RHmyHLm4/x
+         lryYATCOgMUOCg26s6ym6f8296yDw8gIY2qgoKFRindqXcN0xbxCNGq93iRY8rWKpIBJ
+         +aTN2jo+Y+39Rz1IlTLxSWAgoCQoTZtBBtaCCmRKYjDd5L6OHOB5OP0mw/2PtdkCDFtf
+         DQCDI0xWhMJf1WZFjBm/0KlVQ9X0JOWo1+FU9K5SrgQO8xmVWJsZFZ7JoUE4Ot9ucjn8
+         UiFg==
+X-Forwarded-Encrypted: i=1; AL+hErGh+VrL9wmDI0IvAiD05uWSfW1SgWiMzEexeuo3q66cKIGe6ggxNnFTyp8ljbeb/5kopjPCqXQsd82fUa4dEw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Q6G1zPKB9mcmWwVP36lA4m1IVo1kCRN6viWTu/vFyfBgZenZO
+	uRAC1bd4xsM4hbVDhr4hE7r0gZtZxIcmXbVFfWKAgM4O2kFnqymOTB54
+X-Gm-Gg: AZFdTZcwIhL+K3c+p7UZgnRRYZP6QiVEeLQcpP1KnHg0NEFBwz9CLoVvgGPfcppOPbN
+	N6PujTRw0ul/U2r7swTcZVrHi+mR9LIhnF9wkjqgWfFdGlHaRtH/UaaDRPk83cJNwDi0dkEaqQN
+	xpQbNJ7yb9ptJ06XSYshhnmzjXNmgyRwohxiLmYd9TZUmwZxKpNDKyID71QjwtZkLph+4Bh7vO3
+	8fMmSWlBY6TTBKN6P+tEDFTVV79RXzP71U6NvfXM5IiuUiam2f0e+zzACAS4rmir+waELOEoiuk
+	TsYgMQ8BrVjjXniHdRNabGu4NlXbQ20BvwFXtaez1V+1baAaWt/wZrCGFeiwY4/XkqU+vTGoa69
+	59AOai98x7lvi9FQ7MaqzboRTElVp/TPz5sTvx4yS9WXJwFo1NEsOQy8VFjYAfiD+Gz77o30d9s
+	WJTjIgemzpcNV+jvO7YEytNVqOQrXgdBHMFD7iGzh9HaD9TrKNi3gemUFzAhW+PNse21DvNaDAA
+	yk01DQArdUNOyDQEOpvKQ/HNmFDro2LGm9JUDjMJIzeTneCiRYurfr4co9HnoMMPRrSERoQOc57
+	pUFm//9FQB5k3oUshxKmadoq8IQQiRX8k3Xsw0kR6g==
+X-Received: by 2002:a05:7301:fc18:b0:36f:2e77:93e2 with SMTP id 5a478bee46e88-38570f27031mr27906814eec.28.1795916859150;
+        Sat, 28 Nov 2026 17:47:39 -0800 (PST)
+Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b40:a18::2ff:66])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.47.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 17:47:38 -0800 (PST)
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Akari Tsuyukusa <akkun11.open@gmail.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Miles Chen <miles.chen@mediatek.com>,
+	linux-clk@vger.kernel.org (open list:MEDIATEK CLOCK DRIVERS),
+	linux-mediatek@lists.infradead.org (moderated list:MEDIATEK CLOCK DRIVERS),
+	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+Subject: [PATCH linux-next 00/33] clk: mediatek: Fix regressions and pre-existing bugs
+Date: Sun, 29 Nov 2026 10:47:12 +0900
+Message-ID: <20261129014745.3375923-1-akkun11.open@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28194/Wed Nov 25 07:26:59 2026)
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_131739_712558_09C4B297 
-X-CRM114-Status: UNSURE (   7.65  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261128_174740_769515_E9B0C471 
+X-CRM114-Status: GOOD (  12.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,47 +110,114 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Devin Wittmayer <lucid_duck@justthetip.ca> wrote:
+Thank you for merging my previous series migrating MediaTek clock
+drivers to the common probe/remove helpers [1].
 
-Hi Devin,
+When converting from _NR macros to ARRAY_SIZE(), my oversight caused
+clock ID mismatches (similar to [2]) and premature descriptor frees in
+several drivers. In addition, sashiko-bot reported pre-existing bugs in
+the common helpers and SoC drivers. This series fixes both.
 
-thanks for picking this up so quickly. I tested the four patches on
-top of Aaron's v2 on an MT7921AU (USB) with Ubuntu's 7.0 kernel
-(7.0.0-43). Both applied without fuzz; only mt76-connac-lib was
-rebuilt. Receivers were an RTL8812AU, RTL8814AU and RTL8822BU (rtw88)
-and an AX200 for the GI, LDPC and STBC flags. 50 frames per run, to an
-absent unicast address or to broadcast.
+This series splits the work into bug fixes (PATCH 1-14) and cleanup of
+now-unused _NR definitions (PATCH 15-33):
 
-- Unicast data on 5 GHz (channel 36, 80 MHz): VHT MCS 7 and 9 at
-   80 MHz, HT MCS 7 and legacy 6 and 24 all arrive at the requested
-   rate, with about 15 copies each since nobody acks. With Aaron's v2
-   alone none of them reached the air. A kprobe on
-   mt76_connac2_mac_tx_rate_val now fires once per frame; before it did
-   not fire for these frames.
-- Unicast data on 2.4 GHz (channel 6): HT MCS 7 and legacy 6 and 54
-   at the requested rate instead of 1 Mbit/s.
-- Legacy broadcast: 24 and 54 on 5 GHz, 2, 11 and 54 on 2.4 GHz, as
-   requested.
-- HT MCS 7 broadcast with short GI, LDPC, STBC and all three
-   together: the AX200 reports each as requested, and unicast STBC too.
-   Short GI with VHT I could not check: the rtw88 receivers always
-   report a long GI, and the AX200 did not decode the VHT frames.
-- No-ack unicast: exactly one copy per frame, retry bit clear, against
-   about 15 copies without it. I saw no RTS to the injected or an empty
-   address from the MT7921AU, with or without no-ack, so here patch 4
-   shows only in the missing retries.
-- With the stock module unicast data is still not sent and broadcast
-   goes out at 6 Mbit/s.
+PATCH 1,4: Fix my mistakes in common helpers
+PATCH 2,3,5: Fix pre-existing bugs in common helpers
+PATCH 6-14: Fix clock ID and descriptor lifetime bugs in SoC drivers
+PATCH 15-33: Drop unused _NR macros from dt-bindings
 
-Tested-by: Martin <martin@rfdeck.de>
+PATCH 9 and PATCH 10 are separated to ease backporting:
+PATCH 9 fixes pre-existing missing MT2701 audsys clock IDs,
+and PATCH 10 fixes the new regressions introduced by the migration.
 
-Martin
+Based on linux-next 20261127.
+
+Part of this series was assisted by LLM.
+
+PS: The unmerged pllfh support in common helpers and per-SoC migration
+from [1] will be improved and sent in a separated series,
+including fixes for several bugs found in the drivers.
+
+[1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
+https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
+[2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
+https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
+
+Akari Tsuyukusa (33):
+  clk: mediatek: Skip common MMIO mapping for PLL-only controllers
+  clk: mediatek: Fix NULL pointer dereference in pdev remove
+  clk: mediatek: Drop unused shared_io flag
+  clk: mediatek: Pass node to of_platform_populate() in common probe
+  clk: mediatek: Fix MFG mux notifier use-after-free
+  clk: mediatek: mt2701: Keep CPU mux descriptors alive
+  clk: mediatek: mt8167: Keep muxes descriptors alive
+  clk: mediatek: mt8516: Keep clock descriptors alive
+  clk: mediatek: Reserve missing MT2701 audsys clock IDs
+  clk: mediatek: Fix MT2701 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6779 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6797 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8135 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8173 onecell IDs after common probe migration
+  dt-bindings: clock: mt2701: Drop unused _NR macros
+  dt-bindings: clock: mt2712: Drop unused _NR macros
+  dt-bindings: clock: mt6765: Drop unused _NR macros
+  dt-bindings: clock: mt6779: Drop unused _NR macros
+  dt-bindings: clock: mt6795: Drop unused _NR macros
+  dt-bindings: clock: mt6797: Drop unused _NR macros
+  dt-bindings: clock: mt7622: Drop unused _NR macros
+  dt-bindings: clock: mt7629: Drop unused _NR macros
+  dt-bindings: clock: mt7988: Drop unused _NR macros
+  dt-bindings: clock: mt8135: Drop unused _NR macros
+  dt-bindings: clock: mt8167: Drop unused _NR macros
+  dt-bindings: clock: mt8173: Drop unused _NR macros
+  dt-bindings: clock: mt8183: Drop unused _NR macros
+  dt-bindings: clock: mt8186: Drop unused _NR macros
+  dt-bindings: clock: mt8188: Drop unused _NR macros
+  dt-bindings: clock: mt8192: Drop unused _NR macros
+  dt-bindings: clock: mt8195: Drop unused _NR macros
+  dt-bindings: clock: mt8365: Drop unused _NR macros
+  dt-bindings: clock: mt8516: Drop unused _NR macros
+
+ drivers/clk/mediatek/clk-mt2701-aud.c         |  2 +
+ drivers/clk/mediatek/clk-mt2701.c             | 11 ++-
+ drivers/clk/mediatek/clk-mt6779.c             | 10 +++
+ drivers/clk/mediatek/clk-mt6797.c             | 14 ++++
+ drivers/clk/mediatek/clk-mt8135-apmixedsys.c  |  7 ++
+ drivers/clk/mediatek/clk-mt8167.c             |  2 +-
+ drivers/clk/mediatek/clk-mt8173-infracfg.c    |  1 +
+ drivers/clk/mediatek/clk-mt8516.c             |  8 +-
+ drivers/clk/mediatek/clk-mtk.c                | 76 +++++++++++--------
+ drivers/clk/mediatek/clk-mtk.h                |  1 -
+ .../dt-bindings/clock/mediatek,mt6795-clk.h   |  7 --
+ .../dt-bindings/clock/mediatek,mt7988-clk.h   |  4 -
+ .../dt-bindings/clock/mediatek,mt8188-clk.h   | 29 -------
+ .../dt-bindings/clock/mediatek,mt8365-clk.h   | 18 -----
+ include/dt-bindings/clock/mt2701-clk.h        | 13 ----
+ include/dt-bindings/clock/mt2712-clk.h        | 12 ---
+ include/dt-bindings/clock/mt6765-clk.h        |  6 --
+ include/dt-bindings/clock/mt6779-clk.h        | 11 ---
+ include/dt-bindings/clock/mt6797-clk.h        |  7 --
+ include/dt-bindings/clock/mt7622-clk.h        |  8 --
+ include/dt-bindings/clock/mt7629-clk.h        |  2 -
+ include/dt-bindings/clock/mt8135-clk.h        |  4 -
+ include/dt-bindings/clock/mt8167-clk.h        |  6 --
+ include/dt-bindings/clock/mt8173-clk.h        |  8 --
+ include/dt-bindings/clock/mt8183-clk.h        | 16 ----
+ include/dt-bindings/clock/mt8186-clk.h        | 16 ----
+ include/dt-bindings/clock/mt8192-clk.h        | 26 -------
+ include/dt-bindings/clock/mt8195-clk.h        | 30 --------
+ include/dt-bindings/clock/mt8516-clk.h        |  2 -
+ 29 files changed, 94 insertions(+), 263 deletions(-)
+
+-- 
+2.56.0
 
 
