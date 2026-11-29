@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315C0606A323
-	for <linux-mediatek@archiver.kernel.org>; Sun, 29 Nov 2026 07:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4FD606A323
+	for <linux-mediatek@archiver.kernel.org>; Sun, 29 Nov 2026 07:39:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hm2ukag0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoGPERP/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WVEInzDh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNG6Lzo2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=; b=hm2ukag0F9x7UUa3WjfBP4Niqi
-	x9Td1jxkq4iK7phnUMtAbkPeBilPlspVG+7ZmuaFVxWDmOrj3MIQpUrOCzVt8LICN6dl1SEApDqzB
-	NRaBaekUarP6r5hZ8r+zVxrzTxUxriEV09Mbm+TMFNDQV3lh8jMb1+/7+Jc2VKpIGQ8+sgOhRWO4M
-	B1wboLkftZgcYbkFTMCebdCTlubdjG53D4oa59zzQ+Sd2pzqlQHsxe/4qeI9ln9rzKnvYyU5Ck4M5
-	e5QYr/ueGTCHvY1Y1kVIvCyGqOU9psPDdxt8n7qqC9Fob9JN5V3qw99lZjDxY4yrGx0uRF5N3980c
-	dQSeue3Q==;
+	bh=BhdpN3tlHymuKkWH635WOnKJqKoxs5AlhVR25mx8ef0=; b=WVEInzDh9HY6t9JBktw2zntlaE
+	VfrVjt7fF5qnIzapbRDa3WOWbYVVU513AIwkQ7YIYBPwx7AL+/KtcGf71Xde+vtAQbklirBTT2cAp
+	JAU8i1sLH4i+Sh90SKLDOqS/5i8gc0M05swTp/HUhz5l7+xtd5b1ScVnhHIkGTKLQjjkMRGjMXSuV
+	TaZQ1ZsN4EBtKUv6oWLZBK2IkCmzrAsB4TcZpIaWXsdW2jULaB785pxXS8FIXdlN2WL6ZdOrNS35b
+	+L4PwIolSS6+z0SIc481adA1xXwsAT3NTZEbvnlsiBmomiyl6NR+YYvfve8kR3WYwnt48c5KAx983
+	GZOzKb0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZVg-00000001fZN-3pFT;
-	Sun, 29 Nov 2026 07:39:44 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXZVu-00000001ffQ-1z4A;
+	Sun, 29 Nov 2026 07:39:58 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZVP-00000001fUI-0mMN;
-	Sun, 29 Nov 2026 07:39:27 +0000
+	id 1xXZVQ-00000001fUq-1oL7;
+	Sun, 29 Nov 2026 07:39:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 55957609EB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F7CE443A0;
+	Sun, 29 Nov 2026 07:39:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41531F000C1;
 	Sun, 29 Nov 2026 07:39:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08E21F000C1;
-	Sun, 29 Nov 2026 07:39:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937966;
-	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=;
+	s=k20260515; t=1795937967;
+	bh=BhdpN3tlHymuKkWH635WOnKJqKoxs5AlhVR25mx8ef0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YoGPERP/36eImCBN2GJGFNimqPaMVPCp3KpbELfxspSTReNFXVBuQK1NyfVB7nLus
-	 eVCbWsv/Wy1C6svkYljo0BppP8UPRUA3Ju7BK9qND1aC4mLb2oEE+fy2u8ee/o77zZ
-	 t1B38dY9uM1G3u1PpFJhRZBDFtYdhaF+ol/+n87/4fE+5M9CwOMSbRJeWB56OOng32
-	 fXiVmwMsXHoZ2GqgvzOfu2+g02RGXANN459nUaGW5BXTe4dBOCqAXEBKBn3Q+NWLTy
-	 6Dc/u7DAH4cBdzHwruCQyF8hUj4BgOM3FkxfQqICURMU35G6qWT6Cyrho7J/8MPp4n
-	 El0MQKxmccrjw==
-Subject: Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA interface
+	b=dNG6Lzo2tv7rkK52VtZWMVUGHgYHMuO2j0Zx/b1BM1H5tjQCGRCEoYNxvoVsYqa3U
+	 Oqu+PHQRj2E9jIk2XrVldVPO0rEKlPxRJATiiNZWEwVuqE9RqbApd+qJX2tAS7ZgFA
+	 8YT0rX8Cj4w+bIB4fNhBhY08f6W9MWSwvkHjRrL3pnevHB5aEu73vdRM+o004D0dU/
+	 OGHrrgSLICcc8ZNOb62q5zS1N2hRMJ303AamG+2woXU/yuCK2PEPKDnp9h2ZuVTp1n
+	 DSxXkLZI2aJXKW8Qag+U5Tvu6HXPvZW3+9LqKPiC5mRH8zu7Gg1p2oOX0taA232w4p
+	 xNVWwFbC00b/w==
+Subject: Re: [PATCH net-next v13 4/6] net: wwan: t9xx: Add control port
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -55,11 +55,11 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Sun, 29 Nov 2026 07:39:24 +0000
-Message-ID: <179593796434.3146.14992460300155341559@kernel.org>
-In-Reply-To: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-References: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-X-sashiko-severity: Medium
+Date: Sun, 29 Nov 2026 07:39:26 +0000
+Message-ID: <179593796621.3146.9100120473874620233@kernel.org>
+In-Reply-To: <20261125-t9xx_driver_v1-v13-4-92d9be5fb51e@compal.com>
+References: <20261125-t9xx_driver_v1-v13-4-92d9be5fb51e@compal.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -81,186 +81,255 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The CLDMA queue code reads and writes registers in a power
-  domain that, per the driver's own comments (mtk_cldma_hw_recovery()…
-- [Low] The commit message leaves out two hardware-facing decisions made
-  in this patch.
+- [Low] The `rx_done` contract is documented as "consumes the skb; the
+  return value is informational" on both `struct trb_open_priv` and…
+- [Low] mtk_port_ch_enable() resets port->tx_seq and port->rx_seq with
+  plain stores while the TRB kthread…
+- [Low] The concern: struct mtk_port is kfree()d in mtk_port_release()
+  while TRBs (trb->priv) or armed RX queues (rxq->arg) still point at…
+- [Low] mtk_port_internal_close() clears PORT_S_OPEN twice: once with
+  test_and_clear_bit() and again in mtk_port_common_close().
+- [Low] mtk_port_release() runs with the global mtk_port_mngr_grp_mtx
+  held and calls ->exit().
+- [Low] mtk_port_send_data() does not compare skb->len with port->tx_mtu,
+  and mtk_cldma_submit_tx() writes data_buff_len = cpu_to_le16(skb->len)…
 
 --
 
-net: wwan: t9xx: Add control DMA interface
+net: wwan: t9xx: Add control port
 
-This commit adds the CLDMA control-plane DMA driver. It covers the GPD
-rings for TX and RX, queue start/stop/reset handling and a TRB service
-thread. It also adds mtk_pci_dev_init()/mtk_pci_dev_exit() hooks in probe
-and remove so the transport context is attached to the control plane.
+This patch adds the port I/O layer and the port manager to the t9xx WWAN
+driver. Together they build and tear down the port table and move control
+data to and from CLDMA through TRBs. It also gives struct trb a kref so
+the TRB handler holds a reference while it dispatches, and it stamps the
+TX sequence number when the packet is handed to the hardware.
 
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
 > new file mode 100644
-> index 0000000000000..d1472b6759746
+> index 0000000000000..410bd4d506a7b
 > --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+> +++ b/drivers/net/wwan/t9xx/mtk_port.c
+> @@ -0,0 +1,641 @@
 
 [ ... ]
 
-> +/* A TX start address reads zero after the device has switched the block's
-> + * power domain off.  That clears the configuration and the start addresses
-> + * of all its TX queues together and stops them, so every queue is re-armed,
-> + * as after a reset.
-> + */
-> +static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
+> +/* Called with mtk_port_mngr_grp_mtx held. */
+> +void mtk_port_release(struct kref *port_kref)
 > +{
-> +	u64 val;
+> +	struct mtk_port *port;
 > +
-> +	dev_err(drv_info->mdev->dev,
-> +		"CLDMA%d lost its queue state, re-initializing\n",
-> +		drv_info->hw_id);
-> +
-> +	mtk_cldma_rearm_queues(drv_info);
-> +
-> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +	if (!val || val == U64_MAX)
-> +		return -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +	struct txq *txq;
-> +	int ret = 0;
-> +	u64 val;
-> +
-> +	txq = drv_info->txq[qno];
-> +
-> +	/* a reset in another queue's teardown must not land between the
-> +	 * address check and the kick
-> +	 */
-> +	mutex_lock(&drv_info->rearm_lock);
-> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +	if (unlikely(val == U64_MAX)) {
-> +		ret = -EIO;
-> +		goto out;
-> +	}
-> +
-> +	if (unlikely(!val)) {
-> +		ret = mtk_cldma_hw_recovery(drv_info, qno);
-> +		if (ret)
-> +			goto out;
-> +	}
-> +
-> +	/* Hold ring_lock across programming and kicking the queue so the
-> +	 * start address given to the device is the one free_idx still
-> +	 * names; tx_done_work advances free_idx under the same lock.
-> +	 */
-> +	spin_lock(&txq->ring_lock);
-> +	if (unlikely(!READ_ONCE(txq->tx_started))) {
-> +		mtk_cldma_setup_start_addr(drv_info, DIR_TX, qno,
-> +					   txq->req_pool[mtk_cldma_tx_start_idx(txq)].gpd_dma_addr);
-> +		mtk_cldma_start_queue(drv_info, DIR_TX, qno);
-> +		WRITE_ONCE(txq->tx_started, true);
-> +	} else {
-> +		mtk_cldma_resume_queue(drv_info, DIR_TX, qno);
-> +	}
-> +	spin_unlock(&txq->ring_lock);
-
-[Severity: Medium]
-
-The comments in mtk_cldma_hw_recovery() and mtk_cldma_drv_init() say the
-device can switch the CLDMA block's power domain off by itself. Is
-anything holding the domain on for this sequence?
-
-mtk_cldma_start_xfer()
-    mtk_cldma_get_tx_start_addr()      <- reads a non-zero address
-    [device gates the power domain here]
-    mtk_cldma_resume_queue() / mtk_cldma_start_queue()   <- write lost
-
-rearm_lock and ring_lock only serialize the host side. As far as I can
-tell, nothing stops the device from gating the domain between the address
-check and the doorbell write.
-
-If the write is lost, the descriptor stays at HWO=1, no XFER_DONE comes
-in and tx_done_work never runs. The queue then seems to stay stuck until
-a later TX submission reads the zero start address and recovers. In a
-request/response control exchange that is waiting for the reply to the
-stuck message, that later submission may never happen.
-
-The same applies if the domain is still off when mtk_cldma_hw_recovery()
-runs. The register rewrites in mtk_cldma_rearm_queues() would be lost and
-the read-back would be zero. The TX then fails with -EIO and gets flushed,
-and the device is never woken.
-
-I couldn't find a device sleep lock, a wake handshake or any pm_runtime
-use in the t9xx tree, including in the later patches of the series. For
-comparison, the t7xx CLDMA send path calls t7xx_pci_disable_sleep() and
-waits for t7xx_pci_sleep_disable_complete() before it touches CLDMA
-registers. Does this driver need a similar handshake?
-
-> +out:
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +	return ret;
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-> new file mode 100644
-> index 0000000000000..6693528dd2300
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-
-[ ... ]
-
-> +	/* enable interrupt to PCIe */
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_int_mask, 0);
-> +
-> +	/* Bit 0 is ILLEGAL_MEMORY_CHECK_DISABLE.  The check only flags a zero
-> +	 * GPD/BD/data pointer, through an L3 interrupt this driver does not
-> +	 * service; a stale non-zero address is not covered.  It is off because
-> +	 * the TX start addresses read zero after the device has switched the
-> +	 * block's power domain off, and a TX submission that reads one
-> +	 * re-initializes instead.
-> +	 */
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_dummy_0, 1);
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_dummy_0, 1);
+> +	port = container_of(port_kref, struct mtk_port, kref);
+> +	mtk_port_get_ops(port->info.type)->exit(port);
+> +	kfree(port);
 > +}
 
 [Severity: Low]
+Can the port be freed here while a TRB (trb->priv) or an armed RX queue
+(rxq->arg) still points at it?
 
-This isn't a bug, but the commit message doesn't mention that these writes
-turn ILLEGAL_MEMORY_CHECK off for both TX and RX. With the check off, the
-engine no longer flags a zero GPD/BD/data pointer.
+mtk_port_trb_init() takes no reference on the port. Also,
+mtk_port_ch_trb_complete() publishes trb->done before it touches the
+port's waitqueue:
 
-The commit message also doesn't mention that any TX kick can
-re-initialize the whole instance:
+	smp_store_release(&trb->done, true);
+	wake_up_all(&port->trb_wq);
 
-mtk_cldma_start_xfer()
-    if (unlikely(!val))
-        mtk_cldma_hw_recovery()
-            mtk_cldma_rearm_queues()
-                mtk_cldma_drv_init()
-                reprograms every published TX queue
-                sets need_restart on every RX queue
+So a waiter that sees done and returns could, in principle, overlap with
+the wake_up_all().
 
-The only reset behaviour the changelog describes is the escalation when a
-queue stop times out:
+At this commit nothing calls ->enable() or submits a TRB, so this path is
+not live yet. Later in the series, mtk_trans_ctrl_exit() calls
+mtk_pcie_hif_exit() before mtk_ctrl_exit()->mtk_port_mngr_exit(). That
+quiesces CLDMA, stops the TRB thread and flushes pending TRBs, and the
+FSM thread has already been stopped. That order looks like it prevents
+the overlap.
 
-  A queue that does not stop within the poll escalates to a reset of
-  its CLDMA instance, which also cuts the instance's other queues.
+Would a comment near mtk_port_release() help? It could say that ports
+may only be freed after the HIF teardown has joined every completer.
 
-Could both of these changes be described in the commit message? None of
-the later patches in the series describe them either.
+[ ... ]
+
+> +int mtk_port_send_data(struct mtk_port *port, void *data, bool blocking, bool force_send)
+> +{
+
+[ ... ]
+
+> +	/* add ccci header */
+> +	ret = mtk_port_add_header(skb);
+> +	if (!ret)
+> +		ret = mtk_port_status_check(port);
+> +	if (!ret)
+> +		ret = mtk_pcie_hif_submit_skb(port_mngr->ctrl_blk->mdev, skb,
+> +					      force_send);
+
+[Severity: Low]
+Is there a reason mtk_port_send_data() does not compare skb->len with
+port->tx_mtu before it submits? mtk_cldma_submit_tx() also writes
+data_buff_len = cpu_to_le16(skb->len) with no MTU check.
+
+As far as I can tell, every TX producer in the series already bounds the
+length:
+
+- mtk_port_common_write(), added in "Add AT & MBIM WWAN ports", splits
+  payloads into tx_mtu-sized packets.
+- The FSM's HS1 and HS3 messages are far below
+  Q_MTU_3_5K - MTK_CCCI_H_ELEN.
+
+The port->tx_mtu value set in mtk_port_ch_enable() is not used at this
+commit.
+
+A check here would only be defense in depth. The missing check in
+mtk_cldma_submit_tx() comes from the earlier CLDMA patch.
+
+[ ... ]
+
+> +static int mtk_port_rx_dispatch(struct sk_buff *skb, void *priv)
+> +{
+> +	struct mtk_port_mngr *port_mngr;
+> +	struct mtk_ccci_header *ccci_h;
+> +	struct mtk_port *port = priv;
+> +	int ret = -EPROTO;
+> +	u16 channel;
+> +
+> +	if (!skb || !priv) {
+> +		pr_err("Invalid input value in rx dispatch\n");
+> +		return -EINVAL;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but the rx_done contract in struct trb_open_priv says:
+
+	/* consumes the skb; the return value is informational */
+	int (*rx_done)(struct sk_buff *skb, void *priv);
+
+This early return does not free a non-NULL skb when priv is NULL.
+
+priv comes from rxq->arg, which mtk_cldma_open() copies from trb->priv.
+mtk_port_trb_init() always sets that to a port that mtk_port_ch_enable()
+has already dereferenced, so the guard looks unreachable.
+
+Should the guard free the skb, or be removed?
+
+[ ... ]
+
+> +int mtk_port_ch_enable(struct mtk_port *port)
+> +{
+
+[ ... ]
+
+> +	/* The modem restarts its sequence numbering with the channel, and
+> +	 * the first packet after it is not checked.
+> +	 */
+> +	port->tx_seq = 0;
+> +	port->rx_seq = MTK_INVALID_RX_SEQ;
+
+[Severity: Low]
+Can these plain stores race with the TRB kthread in
+mtk_port_tx_seq_stamp() and mtk_port_tx_seq_advance(), or with
+mtk_port_rx_dispatch()? None of these accesses are synchronized.
+
+For tx_seq it looks unreachable:
+
+- ->enable() returns early when PORT_S_ENABLE is set.
+- TX needs PORT_S_ENABLE and PORT_S_WR via mtk_port_status_check().
+- A TX skb that passes the status check in mtk_port_send_data() and is
+  queued after the flush fails in mtk_cldma_submit_tx() because the txq
+  is closed.
+- At the end of the series FSM_STATE_OFF is terminal, so no re-enable
+  follows.
+
+The overlap that remains is on rx_seq. It needs this sequence: an ENABLE
+times out, the follow-up mtk_port_ch_disable() submit fails, and a later
+enable gets -EBUSY while the RX queue armed by the first ENABLE is still
+running. The worst effect seems to be one spurious or missed
+out-of-order warning from mtk_port_check_rx_seq().
+
+At this commit nothing calls ->enable().
+
+[ ... ]
+
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
+> new file mode 100644
+> index 0000000000000..912b04c24784c
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
+> @@ -0,0 +1,236 @@
+
+[ ... ]
+
+> +static void mtk_port_internal_exit(struct mtk_port *port)
+> +{
+> +	if (test_bit(PORT_S_ENABLE, &port->status))
+> +		mtk_port_get_ops(port->info.type)->disable(port);
+> +}
+
+[Severity: Low]
+mtk_port_release() calls ->exit() with the global mtk_port_mngr_grp_mtx
+held. If PORT_S_ENABLE were still set here, ->disable() would reach
+mtk_port_ch_disable(). That function allocates with GFP_KERNEL, takes
+trans->submit_lock, and waits up to MTK_DFLT_TRB_TIMEOUT.
+
+Would that create a mtk_port_mngr_grp_mtx -> submit_lock lock ordering?
+
+>From what I can see the branch is never taken:
+
+- The last kref_put() comes after mtk_port_tbl_destroy() has run
+  ->disable() on every port.
+- The FSM thread, the only caller of ->enable(), is stopped before
+  mtk_port_mngr_exit().
+- In the mtk_port_mngr_init() error path, no port was ever enabled.
+
+Is this branch needed, given that callers always disable first?
+
+[ ... ]
+
+> +static void mtk_port_common_close(struct mtk_port *port)
+> +{
+> +	clear_bit(PORT_S_OPEN, &port->status);
+> +
+> +	set_bit(PORT_S_FLUSH, &port->status);
+> +	wake_up_all(&port->trb_wq);
+> +}
+
+[ ... ]
+
+> +int mtk_port_internal_close(void *i_port)
+> +{
+
+[ ... ]
+
+> +	/* Claim the close: a second caller must not drop the reference again.
+> +	 * mtk_port_common_close() clears the bit itself, for every port type.
+> +	 */
+> +	if (!test_and_clear_bit(PORT_S_OPEN, &port->status)) {
+> +		pr_err("Port(%s) has been closed\n", port->info.name);
+> +		ret = -EBADF;
+> +		goto end;
+> +	}
+> +
+> +	mtk_port_common_close(port);
+> +	mtk_port_put_locked(port);
+
+[Severity: Low]
+PORT_S_OPEN is cleared twice on this path: once by test_and_clear_bit()
+here, and again by clear_bit() in mtk_port_common_close().
+
+If an open ran between the two clears, could it lose its OPEN claim, end
+up with PORT_S_FLUSH set, and leak its port reference?
+
+That would need a concurrent open and close on the same internal port.
+In the series the only internal user is the FSM:
+mtk_fsm_ctrl_ch_start() and mtk_fsm_ctrl_ch_stop() run on the FSM
+kthread, or after kthread_stop(). WWAN open and close are serialized by
+the WWAN core's ops_lock.
+
+So the second clear_bit() looks redundant rather than racy.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-t9xx_driver_v1-v13-0-92d9be5fb51e%40compal.com
