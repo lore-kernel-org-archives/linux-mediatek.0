@@ -2,94 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2912A606A32D
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 14:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0A2606A33C
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 15:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gWRw5BpV;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RhdIN4wd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ctX3qO1o;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WsY1nAsi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
-	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=; b=gWRw5BpVZtEJ4abWpvYaznBL51
-	/3LA8rBfjeBhllfCYVn95qZ2/3IaBDAzGj3SE0U2C4XjkbM4wLiHRImezdIQ+WfB6rwP+qO6XiJIB
-	95uNmA2igWnnXF4ORawf3xJTUBOZlEGQVMjlwEPtZuGtrg7ncCfI/cDyPv4Blv7gkgrTgkEVkisST
-	hI7cxeqL0Kp7R0blI0qwDkFHw83d/veIKijAYZpEB/8VJwwdPGWwe5LiswPpm5OE7zryyYeGey+3w
-	DsHOY/byiZayogSmWBvf4jB+ohV3sicPpw0mVgF75aygb3VC0nxTf7YMyCl/rMjwwPJZIdTjVNSXu
-	mfwFmtaA==;
+	bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=; b=ctX3qO1oPrCBj0uwCey+pwQNR+
+	QWSW+R4y5YaemQ5EBYzJX+PBF2WaUa1QlGAr5vMlBNFFtxMVMtDdHQpqWjjBa+v2g6LGsFFiesJK+
+	peg3Q0tClOsFDk/gPRAiWRZqGV+nFOVyuEC67yrRjexhQZf9rnAkcvba/Thr3w9S6845MFUhhLDaj
+	0Ni4eybkaudJz0O8vZqI5xId+0Sl5tI68Xbz+y2XY61bXeCsMlBMMLiWHOrNqmfZHut4xXiDSeED1
+	y5iZp4ngmraFe9sp/QOtXyx2K7bAkZ53YcLRTpPdENseWNzRIVrjqsZgSeaCKjd3bqTxwd0CE56Na
+	Khu0Ygxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2iG-00000004xGZ-3I8A;
-	Mon, 30 Nov 2026 14:50:40 +0000
-Received: from mail-qk1-x748.google.com ([2607:f8b0:4864:20::748])
+	id 1xY3MB-000000052hb-3cAR;
+	Mon, 30 Nov 2026 15:31:56 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2iD-00000004xDu-2KNw
+	id 1xY3M2-000000052eZ-2dO5
 	for linux-mediatek@lists.infradead.org;
-	Mon, 30 Nov 2026 14:50:39 +0000
-Received: by mail-qk1-x748.google.com with SMTP id af79cd13be357-9495dd0f07eso1816873285a.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 06:50:36 -0800 (PST)
+	Mon, 30 Nov 2026 15:31:54 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-48e3b22e971so5500621f8f.0
+        for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 07:31:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796050236; x=1796655036; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=RhdIN4wd1W2x8KyK1duKmsncXWYPSeZVJCtx+3aZdawr5LBIsqVu54J7MdrpbA9Mhy
-         jUvMQaTDyTPhR1ePJq6Ng2YQ67CT4lM5xtWp2YRR/lu2h/m9B4WoPKAFKzLKGdumMTES
-         Q2LdOrpxcME+s1ecBwvGTKG5QwvUn9YdjAucbs3jUXuPZQxNBmq+r3Yb3Q6psd5Y70HG
-         LJaOhfqSycCdWnf0j6cB1fYtEuwHqQDLuZ6egf6qEll67l23KcLw6MXqd/P1ZB8Te1rU
-         NKU+Pktpmk1Pu/CHu1HC7j+b1/dBIIWOYRfbZgU4Xpn7cqTYkmXxePqfFpGogFmqPEsJ
-         3TFA==
+        d=baylibre.com; s=google; t=1796052705; x=1796657505; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
+        b=WsY1nAsiC8p34lta3MCar1Mgqs5/6axm8IndnyD/TTUa28K47TGxbYXYtEuaUXnpZa
+         72E1Ks3pnmL8K2L94TpqgAsFiQZWRuYcupECITXak+L0AzpPDMyfwFCJZEL0QKRbBbo1
+         uTVATYQIdEMNypxELawIPiX8TjR7rx2xpCeGymABZFOs17PoN3XuHm+QK39RRM3rFTiV
+         luU8rYRr5zaYeH/yLoQfxG77WvYG5mSwQtN1q/yafKtcHuZz37HfO1SOKlrSls9w/QPt
+         q4FwP9aQyxNUZS0L0uuUFh8voyYjmMavku1DfITXha+DzwiTeGXFidDa9oEHhSi86ird
+         ZdYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050236; x=1796655036;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1796052705; x=1796657505;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=hgFrH9qMsYI/NHmDJApLfX2krcAJ95KAgTOzc6hFucvPq9ieJz5cHcYIupiQVIwuOV
-         zjKtV/DFVsPguCnmqjpYwOnGFiPXS9PgdxSJ3d26IVhXbQjY27HP/GJ6P/BWyRMH/Mx2
-         mvZ0uIrUxYOHX7Gm49vwTbCYnH69jAGVpb6pZN2Dx5qL8N3wv6qHX7UF5WXhNyNnIBd3
-         RUU2XsYQzclQqE9mqf97xAU71eOINyK9szhRvqi2lyKqy6AGJqJcF06eRSY3N1b61Ggq
-         XncO6YMwUAga+eTS49BW49y/slnAkomcQFPeiP6uAoqQ/HrOkj9zEZzXzRKwX69o6oe8
-         r64w==
-X-Forwarded-Encrypted: i=1; AL+hErGghOq9FyW+odP/YD6VaghOAIuqfms4S68B2aRlcHhGR+87oB3N0aidpmgjJQU0hRwA4Q/cF9GmHEL+Q58hLA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ZJHm4Uk+JEkANS61q+UNDfzMKGPGbpT2FcYf8VjOxFdaZ/mY/
-	q1WB8d2ld5TTiWIWoqbCFr7oMJhWA34gY3w/w1IaRxCXNSfOmXACa9nxahWy7g/XDoNFioKknDj
-	yj5UYWCeV7g==
-X-Received: from qkoe8.prod.google.com ([2002:a05:620a:12a8:b0:946:279:8863])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a094:b0:94a:8bf:19b2
- with SMTP id af79cd13be357-94a08bf1c6dmr2537095885a.31.1796050235649; Mon, 30
- Nov 2026 06:50:35 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:50:34 -0500
-In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
+        b=FlnoJZyQpC1EYYqxdNV6tJ/ZICf6YHyh3K7+aV+0OkFB4CSwsencQmv06qC8jxupt4
+         rGLB8kUZkdtGqlRZcrfvC6yhU36Khd/5HXP3vXArmM/L982U9ZgaqZ/me9Z9HgOYEqrw
+         8V2tPeWh6LxAz11UQ8pSYXmAR+o3PQvuWxme20cNOJU7vPQHAkR3GNwegn/RF/w3KLBn
+         D/3Y40PoPKQYlcbufUB0mXD15UxTAi/X0/6qoocDg6+GbdIPa62GHmAgyEZZK1Sx0ki1
+         sf727PKP3z4JI5U77dZ43llR2WmaMBZG9cIgbOvNbh56ebjywGFSz1IbteuPt8RB9nWX
+         rUNg==
+X-Forwarded-Encrypted: i=1; AL+hErF/S23axWqglBTFGI08ZMtglozYWPjpXBkST8Y4KLFA8cAgOYZM5DaH8itQ8x8/JEWog1EAOu9MdKY4SbJOQA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+RM3+ZUD12+fZ5x5qDH8FmZjwS/M4ALna7ojdqEf06aOHtWaHm
+	by07KOEWoCs2r5VbJyTxAoWjrcgMwDYqLgF+LTJVll2ZOCsHv0Jmg2+iRYGaWppdSHA=
+X-Gm-Gg: AZFdTZckf4reqWxSLeXp4+k5a2D7OAXwHyZQL+VKUyd+7JAPNlYee9r6+LjuQKNIwao
+	/EXs7xwUEoWRo8jKnzf54rbvoXahrXmHfdF2o8M6z8qiHhTLxcsNwboyFITrlJeIlqnGqNACa9u
+	Onn9MmS8Yh3CbOWS49rew1XPiS1eInnts1DvjIkL8VjykeFhrLD+erCd+UobWIxcFADzeW6p/Uk
+	h+1bCfwwG4MheqvL0LBUjTJm18f/PbLMqao8X7/z03o3rsMlKqgpBvZI+HKvjHhY1FLAhMX5EDF
+	eqjPcJljsnZbG8C6OVPzSvLAiLtTaqFPqSP3Q1yfLzK9pCfMnzznocJNyM4Motbi1KyKclIASND
+	XrOBD073TVzON6uFG2zOu7+gWZfnfrSpMneE1UFYbHn28Gs7YaOFztxoKV/BMn8cKqJg9tvkRIA
+	SWXT1BAIt9zAr607hLHJIDWTgobL9YgE8R4Y1Th7hdmcT7nSRCTfdC9rn+8mi979LRDNaZDXcpO
+	AhGLDYk2Wc04m172V8AsYCqCH0x/Qd2HKJTkrU9ErtoQ8vILO2m+nGM7h+Arx90f93n/TGgWsqL
+	/2aQ6GOwdY6SfmgXM5GUf5Tet8WSXvH7Cp+hXVehWqTrur8uohClc0CYgON50dF7Mj1dk9N30Zs
+	VzmSJVKDngzVNApKc
+X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr64303526f8f.2.1796052704566;
+        Mon, 30 Nov 2026 07:31:44 -0800 (PST)
+Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4b70c05b9desm40857341f8f.54.2026.11.30.07.31.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:31:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:31:42 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Alexandre Mergnat <amergnat@baylibre.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
+Message-ID: <aw2WURqqpGCJxjuY@monoceros>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+ <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com> <179545031306.3135.11482802242328622537@kernel.org>
-Message-ID: <willemb.3ade2fe24e53d@google.com>
-Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
- ethernet ports
-From: willemb@google.com
-To: netdev-bot+sashiko@kernel.org, krzysztof.kozlowski@oss.qualcomm.com
-Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com, 
-	UNGLinuxDriver@microchip.com, jensemil.schulzostergaard@microchip.com, 
-	ansuelsmth@gmail.com, arinc.unal@arinc9.com, Landen.Chao@mediatek.com, 
-	dqfext@gmail.com, sean.wang@mediatek.com, daniel@makrotopia.org, 
-	marex@denx.de, john@phrozen.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sgkx5usyeo3f4s6v"
+Content-Disposition: inline
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_065037_606778_86B7169E 
-X-CRM114-Status: GOOD (  22.08  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261130_073146_687416_2CF9574D 
+X-CRM114-Status: GOOD (  25.62  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,75 +110,107 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
-dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
-Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMSDCtyBNZWRpdW06IDAgwrcgTG93
-OiAwDQoNCj4gSWYgeW91IGJlbGlldmUgbm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRl
-LCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGln
-aGVyIGFuZCBleHBsYWluIHdoeSB0aGUgQUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFy
-ZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxhbiB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3Jr
-DQo+IGtub3cgYnkgaW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQg
-dGhlIGVuZCBvZiB5b3VyIHJlcGx5DQo+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVu
-b3VnaCkuDQoNCj4gLSBbSGlnaF0gVGhlIGZpeCBpcyBpbmNvbXBsZXRlIGJlY2F1c2UgaXQgc2tp
-cHMgYSBzaWJsaW5nIERTQSBiaW5kaW5nDQo+ICAgIHRoYXQgaGFzIHRoZSBleGFjdCBkZWZlY3Qg
-ZGVzY3JpYmVkIGluIHRoZSBjb21taXQgbWVzc2FnZS4NCg0KPiAtLQ0KDQo+IGR0LWJpbmRpbmdz
-OiBuZXQ6IGRzYTogRmxhZyB1bmV4cGVjdGVkIGV0aGVybmV0IHBvcnRzDQoNCj4gU2V2ZXJhbCBE
-U0EgYmluZGluZ3MgcmVmZXJlbmNlIGRzYS55YW1sIHBvcnRzLCB1c2UgImFkZGl0aW9uYWxQcm9w
-ZXJ0aWVzOg0KPiB0cnVlIiwgYW5kIGxpbWl0IHRoZWlyIHBvcnQgbm9kZSBwYXR0ZXJuIHRvIGEg
-c3Vic2V0IG9mIHVuaXQgYWRkcmVzc2VzLg0KPiBCZWNhdXNlIG9mIHRoYXQsIHBvcnQgbm9kZXMg
-d2l0aCBhbnkgb3RoZXIgdW5pdCBhZGRyZXNzIHBhc3MgdmFsaWRhdGlvbg0KPiB3aXRob3V0IGEg
-d2FybmluZy4gVGhlIHBhdGNoIGRyb3BzIHRoZSB1bml0IGFkZHJlc3MgZnJvbSB0aGUgcGF0dGVy
-biBhbmQNCj4gbGltaXRzIHRoZSBwb3J0IHJlZyB2YWx1ZSB3aXRoIGEgbWF4aW11bSBpbnN0ZWFk
-Lg0KDQo+IFsgLi4uIF0NCg0KPiA+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sICANCj4gYi9Eb2N1bWVudGF0aW9uL2Rldmlj
-ZXRyZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gaW5kZXggMTY3Mzk4YWIyNTNh
-YS4uMzg0MGIzMzZiZGI5MyAxMDA2NDQNCj4gPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gKysrIGIvRG9jdW1lbnRhdGlvbi9k
-ZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9kc2EvcWNhOGsueWFtbA0KPiA+IEBAIC03NSwxMyArNzUs
-MTUgQEAgcGF0dGVyblByb3BlcnRpZXM6DQo+ID4gICAgICB0eXBlOiBvYmplY3QNCj4gPiAgICAg
-IGFkZGl0aW9uYWxQcm9wZXJ0aWVzOiB0cnVlDQo+ID4gICAgICBwYXR0ZXJuUHJvcGVydGllczoN
-Cj4gPiAtICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFswLTZdJCI6DQo+ID4gKyAgICAgICJeKGV0
-aGVybmV0LSk/cG9ydEAiOg0KPiA+ICAgICAgICAgIHR5cGU6IG9iamVjdA0KPiA+ICAgICAgICAg
-IGRlc2NyaXB0aW9uOiBFdGhlcm5ldCBzd2l0Y2ggcG9ydHMNCj4gPg0KPiA+ICAgICAgICAgICRy
-ZWY6IGRzYS1wb3J0LnlhbWwjDQo+ID4NCj4gPiAgICAgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsg
-ICAgICAgICAgcmVnOg0KPiA+ICsgICAgICAgICAgICBtYXhpbXVtOiA2DQoNCj4gW1NldmVyaXR5
-OiBIaWdoXQ0KPiBXYXMgcmVuZXNhcyxyem4xLWE1cHN3LnlhbWwgbGVmdCBvdXQgb2YgdGhpcyBj
-b252ZXJzaW9uIG9uIHB1cnBvc2U/IEl0DQo+IGxvb2tzIGxpa2UgaXQgaGFzIHRoZSBzYW1lIHBy
-b2JsZW0gdGhlIGNvbW1pdCBtZXNzYWdlIGRlc2NyaWJlcy4gSXQNCj4gcmVmZXJlbmNlcyBkc2Eu
-eWFtbCBwb3J0cywgaXRzIGV0aGVybmV0LXBvcnRzIG5vZGUgdXNlcw0KPiBhZGRpdGlvbmFsUHJv
-cGVydGllczogdHJ1ZSwgYW5kIGl0cyBwb3J0IHBhdHRlcm4gc3RpbGwgbGltaXRzIHRoZSB1bml0
-DQo+IGFkZHJlc3M6DQoNCj4gRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9k
-c2EvcmVuZXNhcyxyem4xLWE1cHN3LnlhbWw6DQoNCj4gYWxsT2Y6DQo+ICAgIC0gJHJlZjogZHNh
-LnlhbWwjLyRkZWZzL2V0aGVybmV0LXBvcnRzDQo+IC4uLg0KPiAgICBldGhlcm5ldC1wb3J0czoN
-Cj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAgICBhZGRpdGlvbmFsUHJvcGVydGllczogdHJ1ZQ0K
-PiAgICAgIHBhdHRlcm5Qcm9wZXJ0aWVzOg0KPiAgICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFsw
-LTRdJCI6DQoNCj4gVW5kZXIgYSByZW5lc2FzLHJ6bjEtYTVwc3cgc3dpdGNoLCBhIG5vZGUgc3Vj
-aCBhcyBwb3J0QDUgb3IgcG9ydEA3IGRvZXMNCj4gbm90IG1hdGNoIHRoaXMgcGF0dGVybi4gSXQg
-ZG9lcyBtYXRjaCB0aGUgZ2VuZXJpYw0KPiAiXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCIg
-cGF0dGVybiBpbiBkc2EueWFtbCwgc28gb25seSB0aGUgZ2VuZXJpYw0KPiBkc2EtcG9ydC55YW1s
-IGNoZWNrcyBhcHBseSBhbmQgaXQgcGFzc2VzIHZhbGlkYXRpb24uIFRoaXMgaGFyZHdhcmUgb25s
-eQ0KPiBoYXMgcG9ydHMgMC00ICg0IHBvcnRzIHBsdXMgMSBDUFUgcG9ydCkuDQoNCj4gV291bGQg
-dGhlIHNhbWUgY2hhbmdlIHVzZWQgaGVyZSBmb3IgcWNhOGsueWFtbCB3b3JrIGZvciB0aGF0IGZp
-bGUgdG9vLA0KPiBpLmUuICJeKGV0aGVybmV0LSk/cG9ydEAiIHBsdXMgcmVnOiBtYXhpbXVtOiA0
-Pw0KDQo+IG54cCxuZXRjLXN3aXRjaC55YW1sIGhhcyBhIHdlYWtlciBmb3JtIG9mIHRoZSBzYW1l
-IGdhcDoNCg0KPiAgICBldGhlcm5ldC1wb3J0czoNCj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAg
-ICBwYXR0ZXJuUHJvcGVydGllczoNCj4gICAgICAgICJeZXRoZXJuZXQtcG9ydEBbMC05YS1mXSQi
-Og0KPiAgICAgICAgICB0eXBlOiBvYmplY3QNCj4gICAgICAgICAgJHJlZjogZHNhLXBvcnQueWFt
-bCMNCg0KPiBBIG5vZGUgbmFtZWQgcG9ydEAxIChubyBldGhlcm5ldC0gcHJlZml4KSBvciBldGhl
-cm5ldC1wb3J0QDEwIGRvZXMgbm90DQo+IG1hdGNoIHRoaXMgcGF0dGVybi4gSW5zdGVhZCBpdCBt
-YXRjaGVzIHRoZQ0KPiAnXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCcgcGF0dGVybiBpbiBl
-dGhlcm5ldC1zd2l0Y2gueWFtbCwgd2hpY2ggaXMNCj4gcmVhY2hlZCB0aHJvdWdoICRyZWY6IGRz
-YS55YW1sIyBhbmQgb25seSBhcHBsaWVzIHR5cGU6IG9iamVjdC4NCg0KPiBTdWNoIGEgbm9kZSBz
-a2lwcyB0aGUgTkVUQyBwb3J0IHNjaGVtYSwgaW5jbHVkaW5nIGRzYS1wb3J0LnlhbWwgYW5kIGl0
-cw0KPiB1bmV2YWx1YXRlZFByb3BlcnRpZXM6IGZhbHNlLCBhbmQgcGFzc2VzIHdpdGhvdXQgYSB3
-YXJuaW5nLg0KDQo+IFNob3VsZCB0aGlzIHBhdGNoIGNvdmVyIG54cCxuZXRjLXN3aXRjaC55YW1s
-IGFzIHdlbGw/DQoNCkNvdWxkIHlvdSBhbnN3ZXIgdGhpcyBzYXNoaWtvIHF1ZXN0aW9uPw0K
+
+--sgkx5usyeo3f4s6v
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
+MIME-Version: 1.0
+
+On Mon, Nov 30, 2026 at 02:19:33PM +0000, Alexandre Mergnat wrote:
+> Add a driver for the auxiliary device that the mtk-mfg power domain
+> driver creates on MT8196. It registers the GPU temperature that the
+> GPUEB reports as a thermal sensor, so that a thermal zone can monitor
+> the GPU.
+>=20
+> The auxiliary device shares the device tree node of the gpufreq device,
+> so a thermal zone selects this sensor by referring to that node.
+>=20
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+>  drivers/thermal/mediatek/Kconfig         |  9 ++++++
+>  drivers/thermal/mediatek/Makefile        |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c | 52 ++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 62 insertions(+)
+>=20
+> diff --git a/drivers/thermal/mediatek/Kconfig b/drivers/thermal/mediatek/=
+Kconfig
+> index d82c86d9be56..a721b75d0790 100644
+> --- a/drivers/thermal/mediatek/Kconfig
+> +++ b/drivers/thermal/mediatek/Kconfig
+> @@ -34,4 +34,13 @@ config MTK_LVTS_THERMAL_DEBUGFS
+>         help
+>           Enable this option to debug the internals of the device driver.
+> =20
+> +config MTK_GPUEB_THERMAL
+> +	tristate "GPUEB GPU temperature driver for MediaTek SoCs"
+> +	depends on MTK_MFG_PM_DOMAIN
+> +	help
+> +	  Enable this option if you want to get GPU temperature
+> +	  information for MediaTek SoCs such as the MT8196.
+> +	  The temperature is reported by the GPUEB, the microcontroller
+> +	  that manages the GPU power and frequency.
+> +
+>  endif
+> diff --git a/drivers/thermal/mediatek/Makefile b/drivers/thermal/mediatek=
+/Makefile
+> index 1c6daa1e644b..3ec5295e8514 100644
+> --- a/drivers/thermal/mediatek/Makefile
+> +++ b/drivers/thermal/mediatek/Makefile
+> @@ -1,2 +1,3 @@
+>  obj-$(CONFIG_MTK_SOC_THERMAL)	+=3D auxadc_thermal.o
+>  obj-$(CONFIG_MTK_LVTS_THERMAL)	+=3D lvts_thermal.o
+> +obj-$(CONFIG_MTK_GPUEB_THERMAL)	+=3D gpueb_thermal.o
+> diff --git a/drivers/thermal/mediatek/gpueb_thermal.c b/drivers/thermal/m=
+ediatek/gpueb_thermal.c
+> new file mode 100644
+> index 000000000000..f63b5751a0c0
+> --- /dev/null
+> +++ b/drivers/thermal/mediatek/gpueb_thermal.c
+> @@ -0,0 +1,52 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2026 BayLibre, SAS
+> + */
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/err.h>
+> +#include <linux/mod_devicetable.h>
+
+<linux/auxiliary_bus.h> already provides auxiliary_device_id with much
+less overhead than <linux/mod_devicetable.h>.
+
+So to reduce build time (a tiny bit) and build dependencies and not
+fight against my quest to remove <linux/mod_devicetable.h>, please drop
+the #include for <linux/mod_devicetable.h>.
+
+Thanks
+Uwe
+
+--sgkx5usyeo3f4s6v
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNltsACgkQj4D7WH0S
+/k4/swgAmD03JtFswv3Kzu/UVE/udTb+JvqDEd82UXAv2fTy+mS0Oxlif+ssSqUC
+XnT7yjPW4HbEHEJCjyECb9202EH547uNeXtq9SClZ2JaKDuNsRvIFFTbp8v2PdRr
+Q5uzC43bjNej30OyUMLvw+QSd4Sc9jMHFskm1t7LKu0ABaymZRYjZgjV7fCI8gFk
+fo+im3ggaQlPVYFe/QQJMscayktfDgPg/EqrLsGI49RIiXuqMDf6ycmFL5Til2zw
+ffyOW8Rwj50mKXXBlw492QvY9zkMVRdVRUlbDLfAkaXSaUiX2zH75ye26p/J2cW4
+l+j4/uogXN3FPluod96DH9uXXYHN6g==
+=u2qw
+-----END PGP SIGNATURE-----
+
+--sgkx5usyeo3f4s6v--
 
