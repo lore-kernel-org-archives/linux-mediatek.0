@@ -2,97 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F220606A31C
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5479606A31C
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T2TQE1HH;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZ4CAiYz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KUddSOB5;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=O5rr0hHaL9FbyHSxlhuzh6O36t565UC85sJy1SQoIRI=; b=T2TQE1HHOVd3yM
-	zDRegIHhjqJ2NqFogg/J28ca3qsm3T49Qwl+xn9JmyBNWIDPao/73PGfpBmaYWQkZJwY+dDM+xSlz
-	TcFbRJ1s/DXN6IyCdqsbY/xImslkbkp/d6EEVE9/QeZQrCr8j2KIk+/Bbxaa5/eaeLUU0kyFsjgri
-	sDcUh1fTd4WucwhFc6QAiShRoj6fVGMcEPGas4L7zXgbRy3BvLJ/x5enBfEnk9u7r/kkU1IUoDmxQ
-	odd52UmAOx34cYk9NaQ22zZqOPgEFMfnUZ3ebkQo5/ab5/kwyiKWJiHtYzOaGg5dvTFq12pJO4clz
-	oZA76SKB0G5sBboL6DXQ==;
+	List-Owner; bh=FGR2o3Z9kpXPCwAv1iC4Ijt4E2JNVrNgHiVoVefsa+A=; b=KUddSOB5xH7sWR
+	hY/1CDY9Bj8DmnGkmL0LOkPzkQJTF8o5krHO9DPAYcQKfH3rOhioIGkCaBqbw7lubBJTXyjQELxzU
+	eXT71UbRvDbsUvGDOtuq8kOVhYCwpi3iBDm4OGcX/rHjZ9EKc9WVRzj0lWjmRiN/rESVWCsASrfOa
+	6SB+03bnqwEp9YTuCNQcgu4idFhaml+fPV6BTO2k1bKSXIp66dOBo5zU4GfNV93FlsKmI5MAD1FAW
+	KAQ02rkFuX3MfRX9Cy2gcZL3RwgYacvsAw7ahd8mYKqE+Xv+XDGFLiEb1ksoyToGebbiTR+u66BHs
+	X0BnyRiW1rjEYLdt03Sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6B6-00000005dmz-0Mzp;
-	Mon, 30 Nov 2026 18:32:40 +0000
+	id 1xY6BE-00000005dt1-1bXO;
+	Mon, 30 Nov 2026 18:32:48 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69b-00000005cnk-3p9H;
+	id 1xY69g-00000005cq1-3slc;
 	Mon, 30 Nov 2026 18:31:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063465;
-	bh=VgapIyMcSEB9jqoR/CzcotryKSjo+WjI79eMBcistCs=;
+	s=mail; t=1796063470;
+	bh=768EDUALUK9aGm7lk8fNKtS4sglYfqzM+ddw3TzfBLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VZ4CAiYzs2pYI0Q+FAQdC8t+RtJoon6siSaCXDMvmfrLBB0bhLZbYrF8OA6u3xhCB
-	 kh3k+St3RnDinzf5RtWKVzzbovpgb63SnbClpDWfOAQbbIzOuNIeKdFH2azksHYB4e
-	 yeTwkgjFFh9lIVR+KKK4EakrHl5SI709g0dLo000RuJNJo5ltjJg1uSIan2Fm75O0k
-	 HQkjjI2h4RiqdQsmn+rfKcEr2Pwgf0wKAetlUMWvn3rfNaJqmnYslZLVLZFy3T4xXr
-	 P/r9dtGpSnnT7qhXcbliAh9OFFtgcEG1ZDq0fr6MsKJC/WlUJmctciVhSLTKN/TgXk
-	 0zSy6odRTxVeg==
+	b=LPuJfeG1xDE3WCqjXjVr+txIxH7xTzDJwkYEhXLwoRWTgqTqqDFkoGZnKVNTDqMi2
+	 D/IOv9/n++8IOO8cCKZGsmet+8fvSxsBWXhio08QlmiXKQW/Cby5NLZfVLthWbWSgE
+	 fxvD5GThPssxg9xz9xLE2Itd9xEPjHiPv4Pw+w6PCOQlQmLxbQtVZQ0W3pE/wGqkff
+	 v3KKS8uatikaGYwAUiZZ/B5XxbUtQdvH7EDHOkUvA6XDPeec2acjl7lpUaFlw2ItS9
+	 xXQdoFqUwl0epbZdB58InuqLHkQ4VLObqYVDcsbJMDKCvvQ68VHeGVLo720VLQs4a2
+	 t30FHgz5xCVow==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9553C17E151D;
-	Mon, 30 Nov 2026 19:31:00 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3554B17E0A80;
+	Mon, 30 Nov 2026 19:31:08 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Eddie James <eajames@linux.ibm.com>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
+To: Tiffany Lin <tiffany.lin@mediatek.com>,
 	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
 	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joseph Liu <kwliu@nuvoton.com>,
-	Marvin Lin <kflin@nuvoton.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Paul Kocialkowski <paulk@sys-base.io>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+	Hans Verkuil <hverkuil@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Allen-KH Cheng <allen-kh.cheng@mediatek.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Kyrie Wu <kyrie.wu@mediatek.com>,
 	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-mediatek@lists.infradead.org,
-	kernel@collabora.com,
-	linux-staging@lists.linux.dev,
-	linux-sunxi@lists.linux.dev
-Subject: Re: (subset) [PATCH v2 0/6] media: Use devm_of_reserved_mem_device_init()
-Date: Mon, 30 Nov 2026 13:29:44 -0500
-Message-ID: <179606297686.348956.5101815177909265989.b4-ty@collabora.com>
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+Date: Mon, 30 Nov 2026 13:29:46 -0500
+Message-ID: <179606297696.348956.15118561277682083952.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
-References: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261019212431.4109371-1-robh@kernel.org>
+References: <20261019212431.4109371-1-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103114_542779_E4851ACD 
-X-CRM114-Status: GOOD (  10.77  )
+X-CRM114-CacheID: sfid-20261130_103114_656860_38C0E077 
+X-CRM114-Status: GOOD (  10.29  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,23 +96,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 03 Sep 2026 01:36:57 +0530, Mukesh Ojha wrote:
-> Several media drivers manually manage reserved memory lifetime by calling
-> of_reserved_mem_device_init() in probe and of_reserved_mem_device_release()
-> in remove. Drivers that fail to release on every error path between the two
-> calls leak the reserved memory region until the driver is unloaded.
-> 
-> devm_of_reserved_mem_device_init() was recently introduced to tie the
-> release to the device's devres lifetime automatically. Convert the affected
-> media drivers to use it, removing the manual release calls and any wrapper
-> devres actions.
+On Mon, 19 Oct 2026 16:24:29 -0500, Rob Herring (Arm) wrote:
+> The if/then schemas in mediatek,vcodec-subdev-decoder are all at the
+> wrong level as they apply to child nodes. The clock-names schemas
+> applies to the parent node, but the clock-names properties are in the
+> child nodes. Move the clock-names definitions to the child node
+> clock-names property. This exposes that the MT8186 clocks are not
+> documented, so add them as well.
 > 
 > [...]
 
 Applied, thanks!
 
-[6/6] staging: media: cedrus: Use devm_of_reserved_mem_device_init()
-      commit: 0948cdb2ebfd7359f9f670341e003017a7323ce5
+[1/1] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+      commit: b6599d5ae021b8a6de3ebc7da338fdcdb3688aa3
 
 Best regards,
 -- 
