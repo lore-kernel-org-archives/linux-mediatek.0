@@ -2,107 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1808A606A32D
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 22:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB50606A690
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 23:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mY3YnzJ8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaxY4UP3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QgAOnM7O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3dC/S5r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=; b=mY3YnzJ8EWjCkc5ynTnCk6bhIf
-	JtxB8W/8E8tHAqyFBjf27JaRTqD9/mlpEBnaNz7AosjydFi1go/8Pz2cTuI/5azMZLoq4KwXhe1D/
-	56iX868rwUFCfntRFX/EDMwGndCkk7a+4r/GWbSQSvl0NcOb0jBCGqNq43usNVJZWZ73jdpXdLx/5
-	RWmtbttl4U5jX/6YWikFMysQ7EgwCIEbFN/kBspHQgzKORuPAdUWPcLhBru9efaRihuxHXoIhCMo8
-	Qs8z97qnw9Kfb4RGEq6Je1hNoUPi/aKszpEJx9Hn+5fb9zF9APyL8qpEZ8+U6uIn0sowPf8YktfGp
-	ormK+v/A==;
+	bh=YG+JYaEMQnKIy6oYHiysyCh9efCCAqSQ6MsfQymQCeg=; b=QgAOnM7OmWlfWN323JepyZ2J6s
+	TteGwpsr30nPnCtlXSoPjdXgjiGHx1Ld2zodOxmVJf9dKuaV79CuB7OKgywjv21NuqVKTA2dI+mh7
+	BWpBKyvzrSZcQDra3EwXWUcU0GSkD7sevZFC+E23hiH1luNgka0XXADagGd40XDaU0a6QzL+wMF/V
+	Z57q6WfYU0vfnXPqH98LNNON0jXRwpy1dmoRPJHnG0QmI38rY87FMDvmyecOhXiP5Sw+LNckKJ9Uz
+	WWKDA1pkLjzBCxCWWqNycP33dX+fOkkKj8uPilz26+688ul5wxEkacLXA0ZyxER4rqSb9aN8EYho8
+	jk+Bmdaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAHb-000000061Cy-3SHf;
-	Mon, 30 Nov 2026 22:55:39 +0000
+	id 1xYB5r-000000063xb-3lQl;
+	Mon, 30 Nov 2026 23:47:35 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAHZ-000000061CI-3jGR;
-	Mon, 30 Nov 2026 22:55:38 +0000
+	id 1xYB5q-000000063xM-2V6T;
+	Mon, 30 Nov 2026 23:47:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E980402E4;
-	Mon, 30 Nov 2026 22:55:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796079337;
-	b=V51tpDyuS7NRYJ01vsprWnn2ixKtlsT8urMhS0t66Ynw1V2QwR2m1jLZXOwWW5+VaImm
-	 BEhGePr9gpoiWVFMRhNdbHsym++uMrVn88BIGcqEo82LTTUxlgLZ++DOu7dEjJr7yxRb/
-	 bqvcwah7myl/nj5Ig+h8AHYbSKQayxH8hQ6Ft4Aayv4t0qmuhY99rRAntj2N00ALdLDu7
-	 LvF5NzoxfuXOgQ5vvMClt/Nx34bwS8XPq4k7a5bOmjUYHhbJTW09FEyHdFuZt9+UU4RMP
-	 U5rASkLfdS/cIAnFrIpDhNjPXUfU22V8CbWd9aF6A209831QoXi9C58Mj1gIHF4bvbw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796079337;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=;
-	b=iPDd/k0ycdrJCIBK+/uU/o6yGQkkjiVnuNSsnELCKa2vcUojqyJblt8gkPdsxp7nB4OT
-	 PsBZLWNvw4KQsD4icCyKox0daz61V/0q5r6k4WH5sua5SZp3ALBiv69mcTaLsEM3f02Wt
-	 aafrbcPJA5k7oPsvKl6BxrhNluB7FEFzSW0NWN2tagWop3MCp1WbQXt2CVNabEN2polWU
-	 DGTvX5rAAVzGl5vf1SZrafWpL8aApsdLR2Sn88KtkT7yvuziv1uSqkTMrhp2kBw6PfTen
-	 OA2V2rhRSPkzOtIRoI7jA9co/XSSRqhVaCFC5xJ2ZTwl4QxDF3VGQnSh5UOluDfQt6w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41B161F0089C;
-	Mon, 30 Nov 2026 22:55:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F22F1409E8;
+	Mon, 30 Nov 2026 23:47:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221561F000C1;
+	Mon, 30 Nov 2026 23:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079337;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZaxY4UP3ZyT8HYx+FrF/8p7Fo/ZGEHvvpX6Uw8cMnWWHFpizRB6zrDW44968NK/N+
-	 wK0SYD3WQCqP9uzTOKneBeQohcLhJzM2grso5y5yNowJL/PNfRQN1RDMcCTJNwy72S
-	 T7zSowd9Tx9kb3yLoqXHi58iC29QMae7J9yNI0lVFRcZMs4CXkASvRxIoJSXA61GGw
-	 J7XHm+tmr5HX3KrtXBBcAk1j7vxmA4NIkvqeY0CsiDQ9wvvmllVVAQVRU/TQi8CA4I
-	 T8DaiStQww5H94OVvqk5i70uer7c7/bAhwFXPvlDCARwCNxY1iCfKdKha/FjlN0jSM
-	 t9CfDt5CwerVA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8ED6D4EAAD;
-	Mon, 30 Nov 2026 22:55:32 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 02:55:28 +0400
-Subject: [PATCH] dmaengine: mediatek: mtk-uart-apdma: Fix runtime PM usage
- count
+	s=k20260515; t=1796082453;
+	bh=YG+JYaEMQnKIy6oYHiysyCh9efCCAqSQ6MsfQymQCeg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=S3dC/S5rbPtbYZhWamXCQ9d3xfnEuRVaa0fhtCrmQBH0rYjyjACR6HXsC6IQ2JMb/
+	 0gLGXcDosJvIZte/YCpJmcOEficp7L3EqFvHfxrMRAw3bUP5U071a+VxRGXQlmC1Sh
+	 bt/qADumA5A5FP2el51iLap8M07uEHMUyqNHMncgq0xm37UraZ91bCpyjSLYQmteVg
+	 ya/Ps9BWgSbHA+JTm12ZVjeRlhOBphxC0faXa5QqvavOfgTNsD9SYzYF95gnnZ2aiH
+	 CukBJvfCdnStFLFiqu3l28YUn4PA+ysS3Cw56ixF1OD4gjlvCjZtdZLoVY5zDtMIhA
+	 n0lUDLSLfZg5A==
+Subject: Re: [PATCH net-next v23 01/15] net: phylink: make PCS phylink
+ instance access RCU protected
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, lorenzo@kernel.org,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
+ p.zabel@pengutronix.de, nathan@kernel.org, ndesaulniers@google.com,
+ morbo@google.com, justinstitt@google.com, rmk+kernel@armlinux.org.uk,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
+ zhengping.zhang@airoha.com
+Date: Mon, 30 Nov 2026 23:47:31 +0000
+Message-ID: <179608245167.3146.15498248175431354564@kernel.org>
+In-Reply-To: <20261129230558.612526-2-ansuelsmth@gmail.com>
+References: <20261129230558.612526-2-ansuelsmth@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXREsJVxGJag7FAOoikcXfF8
- kv+9wIIeSaBJgng6WThdYnQaQJuwmUkxX00mMyUWptaidmUy3KFWFFhrS4Ra4j15mng63tqu99
- y2Jnc/s7hvh9ChVSGawAAAA==
-X-Change-ID: 20261129-s2p-c03-aa7e4bb16aa9
-To: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- zhangqilong <zhangqilong3@huawei.com>
-Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079331; l=2187;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=V1v0Wvg2hl412+YsoLvVLjmWRkCOa6Eb98LPX1NvGfk=;
- b=JcE0LXxVZlDQGgAWq1/pVynHmrKhAdtx14MwFkW4fknoWr1jVSWLyXLm2N8ShM8vF+aC3kUB7
- dBbvu0ZBVV8C5OYOyrYXPcjTBn0TAc6AW8G9yPB3XXc3ksYme3mxchu
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,77 +76,99 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Commit 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak
-of mtk_uart_apdma_alloc_chan_resources") switched
-mtk_uart_apdma_alloc_chan_resources() to pm_runtime_resume_and_get()
-and added an err_pm label. It left two problems behind.
+Low priority / nit picks for your consideration:
 
-The pm_runtime_put_noidle() on the resume error path was kept, but
-pm_runtime_resume_and_get() already drops the usage count when it
-fails, so the count is dropped twice.
+- [Low] phylink_destroy() in drivers/net/phy/phylink.c now writes through
+  pl->pcs with `rcu_assign_pointer(pl->pcs->phylink, NULL)` (lines…
 
-The success path falls through into err_pm, so the function drops the
-reference it has just taken. mtk_uart_apdma_free_chan_resources() then
-calls pm_runtime_put_sync() on a count that is already zero.
+--
 
-Return the error directly when the resume fails, and return 0 before
-err_pm on success.
+net: phylink: make PCS phylink instance access RCU protected
 
-Fixes: 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak of mtk_uart_apdma_alloc_chan_resources")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/dma/mediatek/mtk-uart-apdma.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This patch makes the phylink back-pointer in struct phylink_pcs RCU
+protected. phylink_pcs_change() now reads it under rcu_read_lock().
+phylink_destroy() also clears the pointer on the currently selected PCS
+and calls synchronize_rcu() before freeing the phylink instance.
 
-diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
-index bf242c4c262f..d59a07ab1aae 100644
---- a/drivers/dma/mediatek/mtk-uart-apdma.c
-+++ b/drivers/dma/mediatek/mtk-uart-apdma.c
-@@ -274,10 +274,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
- 	int ret;
- 
- 	ret = pm_runtime_resume_and_get(mtkd->ddev.dev);
--	if (ret < 0) {
--		pm_runtime_put_noidle(chan->device->dev);
-+	if (ret < 0)
- 		return ret;
--	}
- 
- 	mtk_uart_apdma_write(c, VFF_ADDR, 0);
- 	mtk_uart_apdma_write(c, VFF_THRE, 0);
-@@ -300,6 +298,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
- 	if (mtkd->support_ext_addr)
- 		mtk_uart_apdma_write(c, VFF_ADDR2, VFF_ADDR2_CLR_B);
- 
-+	return 0;
-+
- err_pm:
- 	pm_runtime_put_noidle(mtkd->ddev.dev);
- 	return ret;
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index d1f1142a98a4e..d736604b86f48 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
 
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-c03-aa7e4bb16aa9
+[ ... ]
 
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> @@ -2157,6 +2158,16 @@ void phylink_destroy(struct phylink *pl)
+>  	if (pl->link_gpio)
+>  		gpiod_put(pl->link_gpio);
+>  
+> +	if (pl->pcs)
+> +		rcu_assign_pointer(pl->pcs->phylink, NULL);
 
+[Severity: Low]
+Does this add a new lifetime requirement on the PCS for callers of
+phylink_destroy()?
 
+Before this patch, phylink_destroy() never touched the PCS. pl->pcs is
+only reassigned in phylink_major_config() and is not cleared by
+phylink_stop(). So at destroy time it still points at the last PCS
+returned by mac_select_pcs().
+
+If a MAC or DSA driver freed its PCS after phylink_stop() and before
+phylink_destroy() (via xpcs_destroy_pcs(), lynx_pcs_destroy(),
+mtk_pcs_lynxi_destroy() and so on), that order used to be harmless. With
+this change it becomes a write into freed memory.
+
+I couldn't find an in-tree caller that uses this order today. stmmac,
+txgbe, altera_tse, enetc, dpaa and the DSA teardown paths all call
+phylink_destroy() before they free the PCS. So this is about the API
+contract rather than a current trigger.
+
+The kernel-doc for phylink_destroy() still only says:
+
+ * Destroy a phylink instance. Any PHY that has been attached must have been
+ * cleaned up via phylink_disconnect_phy() prior to calling this function.
+
+Should it also say that the last selected PCS must still be allocated
+when phylink_destroy() is called? This is a Fixes: tagged patch, so
+external drivers on stable kernels would pick up the new requirement.
+
+The same requirement remains later in the series. There, phylink_destroy()
+goes through phylink_detach_pcss(), which keeps the dereference for the
+legacy mac_select_pcs path:
+
+	if (pl->pcs) {
+		rcu_assign_pointer(pl->pcs->phylink, NULL);
+		WRITE_ONCE(pl->pcs, NULL);
+	}
+
+The phylink_destroy() kernel-doc is still unchanged at that point.
+
+> +
+> +	/*
+> +	 * Unconditionally wait for readers that may have obtained this
+> +	 * phylink through a PCS while phylink_major_config() was clearing
+> +	 * the association.
+> +	 */
+> +	synchronize_rcu();
+> +
+>  	cancel_work_sync(&pl->resolve);
+>  	kfree(pl);
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
 
