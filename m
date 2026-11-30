@@ -2,165 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27F0606A684
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 11:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193EF606A320
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 11:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n+zdFCO+;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oCoMVM3m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t5xAJ00q;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gmWvE+b+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=; b=n+zdFCO+XReucAFas1ll6w5UWA
-	R37AjTok3fXysni4okbI0kvLolGBhRf4NqfCKh0uqKlvMxDY7TqxMbRYRDnQl1SIV7r47Br0rEp3O
-	R+TT9v9yvStqZkwZHLib4x1BXevvA3kyo3zpPE6xp3D8a+I4+hScAPPR8iOYt4+FpX5lnbyV9DVKF
-	boXG6SDCTkiZno5NfwTBl+B+Bzho14hSp7j6qXHLOsTgk/5njVl0uVKCGnCGPIClddZG2ZxhzV1pi
-	QNxlZUMLTpHJwVuoovtOUvBkMJO4m0Qxonw7rpVyQnwYQWNtRA0g4Ra3BdSFq0YPhny4VGQhtaPn9
-	Hvg7qLYg==;
+	bh=bWlJ0iA1vICjtLT5RTqlCsC0e6Oiq7+2SnnqiIxm3mM=; b=t5xAJ00q3/hAtIWCQiEI5VsUhX
+	A2bD4Bk8KHWGxMDTr/ar4huorWd0fL/yNUzHUstQGppITF9gRd9JvaIFQZ984cq7KrVyzTxxeFw0O
+	GU5d61MDHWPaifHCTNvF3SyZ5Tvyg6nRuyZo3/LIU5jMqw51qgBfd3TdP7Oky5N8cwdRa1AfzLSd3
+	i7zmP2rfQVgRKIwJ7cjYdr5D1XWsknSWF3nc9K1GY8Iw7QTp7XirmShR6x/M4uYcsmVyO9zMu8ypR
+	jqY5NHTJddwlzONos9gTgUYO/EqZILZ0ZOo8wghszOvmzgSK/hK0HKG4C2O9e/rsPFhulIas0dJvP
+	Y7QUGGfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzcQ-00000004LPX-1mMi;
-	Mon, 30 Nov 2026 11:32:26 +0000
-Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xXzzF-00000004QFG-3TCa;
+	Mon, 30 Nov 2026 11:56:01 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzcN-00000004LO4-0FqI;
-	Mon, 30 Nov 2026 11:32:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Fb7xdKWYZGUZxd9k/ncD+2XRSCN/QgF5F0hR9BC4wtBLpCnBNjFnwUYpXDQxSw9RUbD0cK79ktyzOsUFkKTtZVrZNoAQunNeO1eelv1JE1lrZozEHZqGDNMyo+3iM1lOiPTcltsuXrJUE/Sb+PgrrjLrkgyVv/kCVlFdqTO3AJRXNfRTBAwURNU+bnagLw7+BMkX3g4LUT720RMT27WTaUU+A8BXYNO7k1qSsLFpU2Vk0gCVSMT7sq2F5z0caOJLcBdmPFrQZt4hYm/k11rvQXKHdfBfpBON+7EV8pgGv9hYmRv2FAg6+AFcPdJJ2q5wE24g8maQNAZ112msvYQ4jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=;
- b=FlAzvou1sm+YlSkWcYl0GYJ4ko0nR+8lLpQ3AhqThjZcgXEV+IRT8oWOVff9xrUwVmS2E/io/72mYddPaPaOU0yOur5znMrm4fX97lr9DSTmBQ355c/m1aiCUjMgS+TUICoa5vTOVbOlXojfWmJWiEfb456S6LL8urzsYtW539iTCDCtaH7/34etc3AKjgHX7YAwbWKmCSJUu3OoajzWUiCSi6LaYCrQLiY4pfU8movnti6nPOYk+Y4uyliNq/wz5Htl9wauxAa7R/DQgNZtrM05mE62ULr/pBOjpql+S3a8t9chBykyrFacietRyAZW0iczMptVnvUeLDfenPJimg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=;
- b=oCoMVM3mqw0aE4khtjmxp28a5fRNr1VLaLbDxeROlv4MAnCbAVwcP0iMxgRB2FTu3SfxdzHDj9C1u65y7Sv9lTD4Tx4XwdVQ9qJEOWaRFKgyxkNlhUKue5EV7wwsV4L7dDBc8U/fzEADREWwUb2OzIrha71Di2o9SsINGVZir2KFfmusIoPcbrQMGtQ2trIAo3FOH9JlB9C3ZOnJaK8HtQtJdOad+i4W1SEBOR20ptLzwIkIwtT/wwOkn9m7vKq8YPedFcARtZ/khWS99chLPCNewgoXut2UKQQ51ptfXuR9UGTS52+fFvV3JrRETJ+OKgrFKwGAG0EuJBDmAaRJMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by MMZPR04MB084377.eurprd04.prod.outlook.com
- (2603:10a6:190:52::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 11:32:16 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 11:32:16 +0000
-Date: Mon, 30 Nov 2026 19:37:25 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 20/35] spi: nxp-xspi: Consume dummy cycles directly
-Message-ID: <20261130113725.ocyjmnlwc3wdvfvo@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-20-5c93f5e5d630@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-20-5c93f5e5d630@bootlin.com>
-X-ClientProxiedBy: SI1PR02CA0032.apcprd02.prod.outlook.com
- (2603:1096:4:1f6::12) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	id 1xXzxl-00000004PDN-0p9N
+	for linux-mediatek@lists.infradead.org;
+	Mon, 30 Nov 2026 11:54:35 +0000
+X-UUID: c84180a4ecb411f1a170bf5142e12a73-20261130
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=bWlJ0iA1vICjtLT5RTqlCsC0e6Oiq7+2SnnqiIxm3mM=;
+	b=gmWvE+b+VDXkwOcojQ3RFTUqzDaBIJTwDzN8xhaL8LxxXp7Fy6Uj5uRs8eJQ4mGNLAzkhC+/4TDC9NLKzLrysXRzRyjWOxdHLQS6bzA60f4lZeHCb+jvpf0ldG19HkdXmxNcR38rwH48CmsYs28x2ov5sunGzLvZUFbrU0YpZIo=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:33c7c7ce-d5d5-4b41-80ae-b8508c85440c,IP:0,U
+	RL:0,TC:0,Content:8,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:8
+X-CID-META: VersionHash:b0318ac,CLOUDID:24d8421a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	4|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c84180a4ecb411f1a170bf5142e12a73-20261130
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1336094286; Mon, 30 Nov 2026 04:54:22 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 19:54:19 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 30 Nov 2026 19:54:19 +0800
+Message-ID: <b1130bd533ed2f5bf6a4c28e48cf2d9c9f685c44.camel@mediatek.com>
+Subject: Re: [PATCH v3 2/3] scsi: ufs: mediatek: allow clock scaling when
+ ufs_fde is absent
+From: Peter Wang <peter.wang@mediatek.com>
+To: <iasnezhkov@gmail.com>, <stanley.chu@mediatek.com>,
+	<martin.petersen@oracle.com>, <James.Bottomley@HansenPartnership.com>
+CC: <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+	<louisalexis.eyraud@collabora.com>, <linux-scsi@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <phone-devel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Date: Mon, 30 Nov 2026 19:54:19 +0800
+In-Reply-To: <20261130103406.96018-3-iasnezhkov@gmail.com>
+References: <20261130103406.96018-1-iasnezhkov@gmail.com>
+	 <20261130103406.96018-3-iasnezhkov@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|MMZPR04MB084377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0810a5d0-ca2a-4da2-677c-08df4ed5960d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|19092799006|7416014|376014|1800799024|366016|11063799006|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: TT8uvrAEQi41+Hf041MCG+xYR4x1fm7TiXx4Ait7sA3nZN9on22RixwP3ks1iFn1LzKj8tGAJbmpNh0yHUBlABVakRnn3HcEF95XX5ZUkswSsBgSwgQg0PxEXrwiw6dRlhOzUWCVTPcau6eYvbfQrsHjwUnbQS9os5Fir2pfEJt7fWTq4gu1f3qN81IG90lOZIpEYwoPuPofes5G9jO4U7YwQG0bVSMeFAutdzVNYlTIzbKZNQnEWzStOAVigMCkfDUU203TnFospOTIO0Q3XELcIIzdrQvZRYDIw8HnUACWyLSsSyID79E5u7tS5y1YEnYR1ukTdIh9bVbOjt9cCfoi8sJ0RTghJhugtDE2PgjFPAGNweFn4orDsLKNVVlcR9OoxuicD7TjsjbJXSt9xUZXnht0sUy0XDPUquW2OeZMV64UpJvJzIn2KUvF8UVhDEKEteMTv+ppMfXoP3+TRe2ygsfBmBBZ9dSOacJCLsflwAR4gdrq3eocFXjBCf46oqd7z1DbN7NGBuyrEfl5F44tUH1cczCb1lQPtqDyXV1xH1/Ok5hOYRwk5Oz/y+pv2nzGU8MU0xogXBtdo0lM8OunkkLxLuOMJn8aTGrJCkQh4cRTbd4wgu9CeyA5mbgRRqNptfwR11bc/FocOaFWrF8IM8O0+g+0KMbofgNvyDs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(7416014)(376014)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BjXvR9Eq1/iaIwFpLdbZVdlWa4Ke0TL8V6GDraIyjJcFap904PxVtp3hv4FI?=
- =?us-ascii?Q?NOcCfh7p3myGzeBd5RvR6e8+GnFYqcV5272zv3khVzTtnPurdiALG9ilX9id?=
- =?us-ascii?Q?vVxlw6FAaaAPpKaNaDxI43di+LMmMsojNTbwoEYUcI19IXDLkABC1mklMIx3?=
- =?us-ascii?Q?K6azzM6xjDwkELTT35/3QAuy3PBCRWHZR+Qd4kEjmuJMRu9jIi28bElAbH3F?=
- =?us-ascii?Q?PVLTPwgTtP/KB5fvZIu/7De5PnIp6lq8lDX+EonPJQ/vctJxliacgpfx1IHs?=
- =?us-ascii?Q?lyVXCiUo0+7yPFkz6N+RlxN14V06HiScXcMbTCPFPVmeB0IkgylpKyHLQQPg?=
- =?us-ascii?Q?WMeYQhwq2NgzTeczX/7uMDArXlwQgvGY+S3KSDkNX48WtLK/MocQFDcT6Y5Y?=
- =?us-ascii?Q?YiS3VoT5ZY1KJJtgmNZe6breXs7qQTtmnw3c1k83ZEkYmMc9YYpri1sFRodn?=
- =?us-ascii?Q?GMSEeaP5gUjoZBXKfOVUV5bsPXoeg6O8YgdYTAd8kKdGSQyfXPKkqbN4L9YI?=
- =?us-ascii?Q?2s5VuvD5fd7OoyEUPZ9kPzMrDVTv3qYLs/pAXCDSIuJJ6rcwWh/g6NgmxrBy?=
- =?us-ascii?Q?i7NN43X8aGOJ6AWCafjTe/aJCTBOu2y2eZVXhmRU7UVSQ8+O75Nkp40BMWbx?=
- =?us-ascii?Q?ZQBEJxB0ExthkuDS8KkCiux/S+a8L/7gKnU17stYhBfwZFIb4reeB0YOgykF?=
- =?us-ascii?Q?X+yYc80kgFs1dADkFNMDG9yQQ+9S6mt+2l85Tei+3X9JxnNGz6M5Ogp55Jxl?=
- =?us-ascii?Q?raydpB26Vnqu0vWzqF2dhbNrK7GRo33kJ4DO28KPYXK2OkHUOHaPAnYTXyJI?=
- =?us-ascii?Q?K3cqPauIfwtoz5HjGmaE5RgxOAHmq89IaKuqx80TXfzJ/XncF6GErYCN8ZVX?=
- =?us-ascii?Q?HF0lvudx18vXdqNl0bi87AZhpr+NBGYKPLUNQVcZdHi/giCkpwMc4jKbUFq1?=
- =?us-ascii?Q?Em9MbWXznJ5hezzOcWJ4DT+WJ/2/q9C/rXoUEvJu/9Q95jMo4U5ZEMYkdAdc?=
- =?us-ascii?Q?t3E2j9obAmdjV9XunZB5lMuJT/v7xigOS51fmG10nPc6lKEiJN3TzwWk+8Yn?=
- =?us-ascii?Q?AC7+N3dTqb0dFNZrFBEMSanZgNoGaZoWkLgfiHHLLW6MsRx6WdRVDv6etjZ1?=
- =?us-ascii?Q?BRRVSGjnKi0xZ/0vbcmvTveSVzOsfsLmDvecZ55plJGQ2KxM6siLVPD4BuiC?=
- =?us-ascii?Q?3noI2hRP+jFYO2US5mF534+Y4pJxupb2RgTZJ5EDppzdpa6GMLyHEiRzl2el?=
- =?us-ascii?Q?di8Gv5qmgeQTNR+f8QglJ1MH0HR0Y7NMqdT6qaJfHaBincTFLc6PAqyl4Cus?=
- =?us-ascii?Q?LIenlORiiXwjIdNfIcK/3mE9alSGeHXeBTLK7crtNDY22q1nO9wBbWUZ1Yx5?=
- =?us-ascii?Q?Rme2xiaDdpCd5svxsI5wf2LqdkvakaJHPPKbhBB+xQkw9UZ6BiA4T0fkW088?=
- =?us-ascii?Q?j3v6I48t3HjxbprU1Dx6Or3FAE24XEjkDt7PfwI6s6RujrFKQiacWno1sq71?=
- =?us-ascii?Q?w2NAOH1DIL2AjXezsGOlt3bIFL86DBDe5BmZvrQox3JBPXBUBLEZxuphGwjB?=
- =?us-ascii?Q?GoaA//IaFPtyJgvrrVCNBVQ0GX2Plkof15odWOL7jZkw6oJAK3T+IAvRW4of?=
- =?us-ascii?Q?27TsRfjFg1E5oRXdkwUgHUmRjfkKGAHPGHqvK8SsAgHhXm4RHnnB3fnNYA9f?=
- =?us-ascii?Q?hltkIjMyxD4QblDgv2eXi7iUPhIKH/ebM/DVCokaNp0+8+kFYYPDdtFXhJSr?=
- =?us-ascii?Q?dbrPobrg6Axzm8qdRNfrEPjSn5kURFN0egEbExcZLLOU2MyKX89r?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0810a5d0-ca2a-4da2-677c-08df4ed5960d
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:32:16.4892
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FwLZEm6SqchIEVxvaUau/8tC0eni6Q4UQJ4i2omDPm+UFXbpqHr/Y/dJ2JlTiVnmrT364IXqYUQCrhC9v/mXz74y9X/yltmBHPWCeDE4xEywP+0Lt/TyrO0YxllSCxuV
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB084377
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_033223_126093_506E509B 
-X-CRM114-Status: GOOD (  18.41  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261130_035429_250345_245A483E 
+X-CRM114-Status: GOOD (  10.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -171,78 +91,43 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:22:42PM +0100, Miquel Raynal wrote:
-> The controller programs the dummy phase in clock cycles, but the driver
-> converts the legacy dummy byte count into cycles. Advertise the
-> dummy_cycles capability and use op->dummy.ncycles directly.
-> 
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-
-Tested on imx943-evk board, no issue find.
-
-Reviewed-and-Tested-by: Haibo Chen <haibo.chen@nxp.com>
-
-Regards
-Haibo Chen
+On Mon, 2026-11-30 at 10:34 +0000, Ilia Snezhkov via B4 Relay wrote:
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+>=20
+> ufs_mtk_is_clk_scale_ready() only requires ufs_sel, ufs_sel_max_src,
+> and
+> ufs_sel_min_src, and _ufs_mtk_clk_scale() already gates FDE clock
+> scaling behind clk_fde_scale (mclk->ufs_fde_max_clki &&
+> mclk->ufs_fde_min_clki). However, _ufs_mtk_clk_scale() still returns
+> early on !fde_clki.
+>=20
+> Because of that check, platforms without FDE clock scaling currently
+> have to provide dummy ufs_fde entries in DT (pointing ufs_fde_min_src
+> and ufs_fde_max_src to the same clock); otherwise
+> _ufs_mtk_clk_scale()
+> silently becomes a no-op and neither switches ufs_sel nor updates
+> dvfsrc-vcore when called from devfreq scaling, suspend/resume, or
+> ufs_mtk_fix_clock_scaling().
+>=20
+> Only require clki (ufs_sel) in _ufs_mtk_clk_scale(), and gate
+> clk_fde_scale on fde_clki being non-NULL alongside its min/max
+> parents
+> so platforms that do not use FDE scaling can omit the ufs_fde clock
+> settings.
+>=20
+> Fixes: 5e5976f5242d ("scsi: ufs: host: mediatek: Support FDE (AES)
+> clock scaling")
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 > ---
->  drivers/spi/spi-nxp-xspi.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
-> index 38c8d6269aad..8b836662a5da 100644
-> --- a/drivers/spi/spi-nxp-xspi.c
-> +++ b/drivers/spi/spi-nxp-xspi.c
-> @@ -392,7 +392,7 @@ static bool nxp_xspi_supports_op(struct spi_mem *mem,
->  	if (op->addr.nbytes)
->  		ret |= nxp_xspi_check_buswidth(xspi, op->addr.buswidth);
->  
-> -	if (op->dummy.nbytes)
-> +	if (op->dummy.ncycles)
->  		ret |= nxp_xspi_check_buswidth(xspi, op->dummy.buswidth);
->  
->  	if (op->data.nbytes)
-> @@ -408,8 +408,7 @@ static bool nxp_xspi_supports_op(struct spi_mem *mem,
->  		return false;
->  
->  	/* Max 32 dummy clock cycles supported */
-> -	if (op->dummy.buswidth &&
-> -	    (op->dummy.nbytes * 8 / op->dummy.buswidth > 64))
-> +	if (op->dummy.ncycles > 64)
->  		return false;
->  
->  	if (needs_ip_only(xspi) && op->data.dir == SPI_MEM_DATA_IN &&
-> @@ -453,12 +452,10 @@ static void nxp_xspi_prepare_lut(struct nxp_xspi *xspi,
->  	}
->  
->  	/* Dummy bytes, if needed */
-> -	if (op->dummy.nbytes) {
-> +	if (op->dummy.ncycles) {
->  		lutval[lutidx / 2] |= LUT_DEF(lutidx, LUT_DUMMY,
->  					      LUT_PAD(op->data.buswidth),
-> -					      op->dummy.nbytes * 8 /
-> -						/* need distinguish ddr mode */
-> -					      op->dummy.buswidth / (op->dummy.dtr ? 2 : 1));
-> +					      op->dummy.ncycles);
->  		lutidx++;
->  	}
->  
-> @@ -1307,6 +1304,7 @@ static const struct spi_controller_mem_caps nxp_xspi_mem_caps = {
->  	.dtr = true,
->  	.per_op_freq = true,
->  	.swap16 = true,
-> +	.dummy_cycles = true,
->  };
->  
->  static void nxp_xspi_cleanup(void *data)
-> 
-> -- 
-> 2.56.0
-> 
+
+
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
