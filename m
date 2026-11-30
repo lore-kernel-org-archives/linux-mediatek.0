@@ -2,81 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5479606A31C
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12952606A320
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KUddSOB5;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RpmBgZAm;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=UL34Cs4D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FGR2o3Z9kpXPCwAv1iC4Ijt4E2JNVrNgHiVoVefsa+A=; b=KUddSOB5xH7sWR
-	hY/1CDY9Bj8DmnGkmL0LOkPzkQJTF8o5krHO9DPAYcQKfH3rOhioIGkCaBqbw7lubBJTXyjQELxzU
-	eXT71UbRvDbsUvGDOtuq8kOVhYCwpi3iBDm4OGcX/rHjZ9EKc9WVRzj0lWjmRiN/rESVWCsASrfOa
-	6SB+03bnqwEp9YTuCNQcgu4idFhaml+fPV6BTO2k1bKSXIp66dOBo5zU4GfNV93FlsKmI5MAD1FAW
-	KAQ02rkFuX3MfRX9Cy2gcZL3RwgYacvsAw7ahd8mYKqE+Xv+XDGFLiEb1ksoyToGebbiTR+u66BHs
-	X0BnyRiW1rjEYLdt03Sg==;
+	List-Owner; bh=illm+6vqjdsoofhCL6iI549PzBaeafsJTYue0ZXC0lo=; b=RpmBgZAmtqkghh
+	v7liHJnFoukjpvTnPLQvKUr2a+Fr6aorg1Tm4MQ1+30nSCtFeoBZS89jwuX+cNUm/ozI5n8JJ8pHz
+	ec7pRa0m+bg/UfteHrYPI9Q9rcxDgzuZDjR6F5kIxR8bsnR8abmmINyMK/x+FMdSgkGLjUwHS5wIV
+	m1nGDO37k4Q1X6CpUpGV/ReDlwFz8F598uFoEBnw86Ecq04wFJaEM1eT6dmg2ysF+soS5fQhsdln6
+	DTVssi5Y2ESJUjYMonDoJ9UwybwqEUfutA/OK8LItfVjDAJtqI+ZtzHvQWnK8GzweR+5P9UXfb2ff
+	Ad5nkC1PgCtS1OKxGQ8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6BE-00000005dt1-1bXO;
+	id 1xY6BE-00000005dtl-2pR4;
 	Mon, 30 Nov 2026 18:32:48 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69g-00000005cq1-3slc;
-	Mon, 30 Nov 2026 18:31:16 +0000
+	id 1xY69j-00000005cq6-29c8;
+	Mon, 30 Nov 2026 18:31:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063470;
-	bh=768EDUALUK9aGm7lk8fNKtS4sglYfqzM+ddw3TzfBLc=;
+	s=mail; t=1796063473;
+	bh=F2JJPADheEZQgglyoCrbBsrAEiD30P+7PeeRgmg37G8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LPuJfeG1xDE3WCqjXjVr+txIxH7xTzDJwkYEhXLwoRWTgqTqqDFkoGZnKVNTDqMi2
-	 D/IOv9/n++8IOO8cCKZGsmet+8fvSxsBWXhio08QlmiXKQW/Cby5NLZfVLthWbWSgE
-	 fxvD5GThPssxg9xz9xLE2Itd9xEPjHiPv4Pw+w6PCOQlQmLxbQtVZQ0W3pE/wGqkff
-	 v3KKS8uatikaGYwAUiZZ/B5XxbUtQdvH7EDHOkUvA6XDPeec2acjl7lpUaFlw2ItS9
-	 xXQdoFqUwl0epbZdB58InuqLHkQ4VLObqYVDcsbJMDKCvvQ68VHeGVLo720VLQs4a2
-	 t30FHgz5xCVow==
+	b=UL34Cs4Dr5sR1DW4jVc3e9Z3eqYrbjsN9yeMEFUPkERCysZsaIKRG3BgMC1Q5FwDa
+	 zN2v9+bfXfMlLjhQeWLspFVZof+sbf6hBLdD1qoMNJpQvM0jTGcZWFQfZZmflJn9CJ
+	 vtFl4L9kF5IwR52ikJPLLQmiE4NparKWdmwXOhRiLL8mAV0WvsZD2vf3lowbgyjWd5
+	 ACKNXvxHk8ZGj9JlmT1pN6AmyFxb1bQdvvMGmQ/C1GUqFFcUgFRXMEvU7fLBTlYfT7
+	 /fe60TOrnQ5aRwULYqc1dirEIDZsu0ZKqQxW47Kjy9eb5IUDjuu2hobDfGO2KPJ9l5
+	 kdNQDSsza+7xA==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3554B17E0A80;
-	Mon, 30 Nov 2026 19:31:08 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4918917E0048;
+	Mon, 30 Nov 2026 19:31:11 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
 	Yunfei Dong <yunfei.dong@mediatek.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Allen-KH Cheng <allen-kh.cheng@mediatek.com>,
-	"Rob Herring (Arm)" <robh@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Kyrie Wu <kyrie.wu@mediatek.com>,
+	Nicolas Dufresne <nicolas@ndufresne.ca>,
 	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
-Date: Mon, 30 Nov 2026 13:29:46 -0500
-Message-ID: <179606297696.348956.15118561277682083952.b4-ty@collabora.com>
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>
+Subject: Re: [PATCH v2] media: mediatek: vcodec: Initialize context lock before firmware setup
+Date: Mon, 30 Nov 2026 13:29:47 -0500
+Message-ID: <179606297697.348956.695998028656727162.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019212431.4109371-1-robh@kernel.org>
-References: <20261019212431.4109371-1-robh@kernel.org>
+In-Reply-To: <20261008121434.946927-1-runyu.xiao@seu.edu.cn>
+References: <20260830144827.2701887-1-runyu.xiao@seu.edu.cn> <20261008121434.946927-1-runyu.xiao@seu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103114_656860_38C0E077 
-X-CRM114-Status: GOOD (  10.29  )
+X-CRM114-CacheID: sfid-20261130_103115_765274_14507AF3 
+X-CRM114-Status: UNSURE (   8.35  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,20 +93,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 19 Oct 2026 16:24:29 -0500, Rob Herring (Arm) wrote:
-> The if/then schemas in mediatek,vcodec-subdev-decoder are all at the
-> wrong level as they apply to child nodes. The clock-names schemas
-> applies to the parent node, but the clock-names properties are in the
-> child nodes. Move the clock-names definitions to the child node
-> clock-names property. This exposes that the MT8186 clocks are not
-> documented, so add them as well.
+On Thu, 08 Oct 2026 20:14:34 +0800, Runyu Xiao wrote:
+> The normal encoder open path cannot take dev_ctx_lock before
+> video_register_device(), but there is another path during probe.
+> 
+> On VPU-backed devices, mtk_vcodec_probe() selects firmware before it
+> initializes dev_ctx_lock. VPU firmware setup registers the encoder watchdog
+> callback during this selection. A watchdog timeout on the shared VPU
+> queues reset work, which invokes the registered callbacks. If it runs
+> before spin_lock_init(), the encoder callback takes the uninitialized lock.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
-      commit: b6599d5ae021b8a6de3ebc7da338fdcdb3688aa3
+[1/1] media: mediatek: vcodec: Initialize context lock before firmware setup
+      commit: 93370ecf52465e942df9199b06c5b283eed6b30f
 
 Best regards,
 -- 
