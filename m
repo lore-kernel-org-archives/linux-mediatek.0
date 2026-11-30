@@ -2,109 +2,166 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D59606A68F
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 13:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68988606A320
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 13:25:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kr/tsn4O;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQJmP0rj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oBfWG5QE;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hsFmjmay
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=; b=Kr/tsn4O2b+AvM
-	aK37cHSfoaTZti06iMuFwXUt1v0kc2rUtWdI9PMa3PW7SKdLRrmieACz24M+sqQpAXVVQ67efRFeG
-	McTnSmtGElSIc94APwEj53LMvWOPNPyWbjh12MLd2P5XdJWU/pgPYIXC4hDF3IAZEm7ij/IKURZrR
-	+dd375typYaAs4IRv/p5HT7wdlJW5QP6uxToCEvDSDMDvXTMa4ZmK7AwICq8rd544nNO0IlQv15K6
-	wStuk+tEYB6jmp4qCCc1pYPx4onZ45fTW34qKFtscGZ4tzo4UL/dWrqm3lmu7zPvETPkex2Uu4YQe
-	so5E/2XxdwpTaThlSFaw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=; b=oBfWG5QEcmhiC04lvNDFKvMtpP
+	vWzcbVbFELYY6BONONWryIKmolWvNZZ6QujmE6pPYukZCSJqVEWK27LBVlXGe7xVnhG4ssi8M7fUw
+	EQWC5lveH5jilhbslddO43bzMlxWadd4NpyQhrkdVkCkXtAwGfLfVNjQjcjlB8hmUUpXAcx5p22zr
+	sritLXkeosb4MNVoMvuzBNTIb0ivkLzNHfSaykZaYYfxdEYPZX/BpRT7YESDUIIZ4p6Tu+gE8I8/T
+	gEW86tSCTbYkw9aJah+f7zPQvgLcYMj5k/KKtmp8XM3t58hjTyBRaYmSVUEoK15303krayjRfobcx
+	rEk/H7jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY17o-00000004dKy-0M8B;
-	Mon, 30 Nov 2026 13:08:56 +0000
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+	id 1xY1NX-00000004hJ8-0Yyz;
+	Mon, 30 Nov 2026 13:25:11 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY17g-00000004dGs-0Qxy
-	for linux-mediatek@lists.infradead.org;
-	Mon, 30 Nov 2026 13:08:50 +0000
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f02ee04378so81482575ad.1
-        for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 05:08:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044127; x=1796648927; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=;
-        b=ZQJmP0rjJhsBFbaILZPvxDD8CqDzkZN4WDZA6keZVDOLEEEc9uzV0rCGll8EmNnBLe
-         yGNo+vIbHYU6mup0wHfRb7JgV1foFxCSJm6VJ/3vWJAUHjX/uIrXh4ffFcVWV6Xb688L
-         8AHe+FFT3u4hPkYDorCCzo4JmyPwrpdq4kyDlhlojDvfyEyqSUXuPVMWvmHUSrFxGEqx
-         20wYYCkKevl1Jp3Vmp7HbukfFvkXE42Rg7Q2PR2lKwvGrxYOv7oWIO9riwGZLsox3z8b
-         qTls3xfHU8YwhGGY0euxW+/FOr4tesuevhOeK3gUku1uUlUTivz425I5Jy7dNgh+nHpx
-         nyIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044127; x=1796648927;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=;
-        b=rmVCuTVwZ46Ia5Ueofq65LT7EOyptOj0uOlP3HaCwBU647a6ZhlB3dXmUg18zr3cg6
-         x6397z5xIjtmIJcKOpUOujjA7Hm78+lDbWp1pQwoYkpq6gPOzvBVmwMlikbjEJ4GeIvR
-         nrjyweelVBFGnNdUspI+tnPlZrd0FrYw8QGngZ1q3wRvVe8Yp9yNSlZEXdqtkaXIWdeR
-         HfkJvUTaCwOB0HfiNC4eKQiLq3wjaxmxTkII8slweOQMojJ8xrxnj5Z5TFOnCpabRI65
-         DGpEEos3DjQO9v8bYYk79SuNFyzvQJU003Aq7KJ2GyXJzHhu/Yp/WJvbxrWEQaCQ8UmS
-         BASA==
-X-Forwarded-Encrypted: i=1; AL+hErGmZd0YWq4IVn0xg+TJfj707FLnGx5L7oSviRE1J2daNH9jB4TFxwWBf7CiAmeBEReAPnzWSIzQkzLvEcuLcg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z95ClgERM8S/NUvvyJ1AdIfjtwnNV3A1xSL3uh1RC9i5eiMt3ZU
-	2KHS1eva2rZ+m1M56cff7Oyol2HCrpF62DV2K2uhF8vCY6b8eguTCK155VnsbP27
-X-Gm-Gg: AZFdTZfWVWpYi4g7hbHmS8U2GdCUQcfx66D43sSFaqeiCgz8KezyC0/qWaTv+ZpRYfU
-	1DVvPy1eUnWAM55nLnFUqKhFBcQCtR049M2g+cLr81C8htxcIgSVNfiCIzdAChKRN9JIiBCMH+P
-	POX+RhpLjrDC0B8/dLdr5K1mA0pfVlhYKPc5+/yTqAGDaCvQgaaczv8X1PyxI5ff3v4M8m9fAvD
-	INUixRVZvIyW5kcUeCXjDouOtBMchrUn3SrO45BxAmvOwkmZwp+ZBCBxKa6szkb7/TxgWDwjH/Y
-	A95kdD+cZnNCL4qiiEQTiwG9a7OVmXGJCY4hW6HXaGPNUkLIfFPGZI2btwE+9mzSaDQSXVXPvpT
-	em6TuiGHYO2RgbfV4bbSbMF/JnCXtfXHST6egDFqWMFYzhmbuPh6nFokVZLilQY7orU/ZPxD1V9
-	/OU0MZvosYFJltrH7v4j6HjzB5dOZVcL3nVp9hsTlkAAMe/DDEQqINmidi6pYQdQhRZK35+58sk
-	Y3KV49KijVGGI3UvK1Ty3cN83axsvIhb4aZrpsUMjtAOEvryLEMnJQBih0w9Qvooj9jzv4wzLc8
-	dOr6Uyejf7KTmIJ4VymaR8a9T+O7cFVJcSh2TgVay3dyYDIALWydLEzcKwtszD53
-X-Received: by 2002:a17:902:ea01:b0:2e5:98d7:8202 with SMTP id d9443c01a7336-2f03f1cf4f1mr351370515ad.13.1796044126555;
-        Mon, 30 Nov 2026 05:08:46 -0800 (PST)
-Received: from [192.168.1.102] (59-127-145-64.hinet-ip.hinet.net. [59.127.145.64])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f2csm166861755ad.22.2026.11.30.05.08.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:08:45 -0800 (PST)
+	id 1xY1NR-00000004hGz-3k3g;
+	Mon, 30 Nov 2026 13:25:07 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cJYWJ0AlzqWQfWiGswR1fC5BeVueZRPFTB8snxKUiTO9SaE2nteGuZmEIDn1c1OdEeft631G5sFdo771k/PmDBzp9jfyxfO2BKAR24QwVckVpbOQaeFWBSSgXt0IH6EYSj9xgJZxAUj2u38jl1M23slZ0Jhc0ZpqE1KQ3OGleO2C4T+5tTxzIo1k5oZLj1whOq/kTeCGNADExAgO26EyrfHr0Ke0yuFvO9Qe0w15iMTXqSpv15b1yB9LzHKIiMGNR4xWXatqCmpw2hZh5WTCUusEWuq/PavgdIu6UL1IRM1rdnfEThjWoEkU15KrByYpJkmvYoo7/NAXcXja38cUBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=;
+ b=WJMBgVXSpKRz63ZWuq4dX0zrYQSREA7XopBpHq3gOz+OMXTtDhbadMIFyN+HfWmCf8B5kWF1tm0NBpOb+oecPFwsJeTZAOSJbR9twrW8mhd7+mc6zcV4XNokcxh2g+KdYpeeyUvkEEKqXqla+8RRxuiGAOOgH/D997S0kNiPoJvm2c1DvwrSXTO0jQh4eLzFodnODdVxXPzlhlRxYBfI+ASQ0Tk7M5BidCbvdfJtgTzNQDA43nhtGUHF0yYOLv9YWvNJZTQa6jqgqTKCw+4lR6BtD0Tq9Xx9QznWwXzr+brgR5W4bhEgPLPtuol3K1J3Iczi3yFQy4oZ51kV/GGA8Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VbRvHjwbdR6xgLNxa9Dee3W3DWEJKuoB/hvB4ifC2H0=;
+ b=hsFmjmay/3IKIhOPO9oTsSaKcMeweuTfYAuO8nB8yaQ77+35RuAP1pClC272MHboDr1ybiUbS6lHcX5RHJs3b9+C3XwFqS2XNAm7/bcGjMB1avY7dtLiSrmzh2lpNL9LMHRQp0Uk9wtoMKvsuD17rpLe7JAFuom471FrvJmwuUr2hO1jcQNmCpkRdZCXSlgvCftGQnY4c+3WHyhOapTzDJAsWf2fzeiYo+S4EKgnh1CtS/6IFPURTuDTOAww6E4arJ0zPMxJ7Ey9I41/5xkyG24YZ2P1FaAJ0B9eTfWIfwTnoVmU9CPjwYZ84ZLWX1VnR+OaB+bcnoHs4j6c4VzwjA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by DB9PR04MB9890.eurprd04.prod.outlook.com
+ (2603:10a6:10:4c0::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 13:24:57 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 13:24:57 +0000
+Date: Mon, 30 Nov 2026 21:30:05 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 35/35] mtd: spi-nor: Express the dummy phase in
+ cycles
+Message-ID: <20261130133005.r6v4n5lkfuj7sta2@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-35-5c93f5e5d630@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-35-5c93f5e5d630@bootlin.com>
+X-ClientProxiedBy: SI2PR02CA0047.apcprd02.prod.outlook.com
+ (2603:1096:4:196::14) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: ethernet: mtk_wed: fix double free in
- mtk_wed_rx_reset
-From: Zhi-Jun You <hujy652@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: hujy652@gmail.com, nbd@nbd.name, lorenzo@kernel.org, 
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
- kuba@kernel.org, pabeni@redhat.com, matthias.bgg@gmail.com, 
- angelogioacchino.delregno@collabora.com, sujuan.chen@mediatek.com, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- sashiko-bot@kernel.org, stable@vger.kernel.org
-In-Reply-To: <179586936991.3135.11080392761968621173@kernel.org>
-References: <20261127-doublefree-v2-1-c0c6d3da3b52@gmail.com>
- <179586936991.3135.11080392761968621173@kernel.org>
-Date: Mon, 30 Nov 2026 21:08:28 +0800
-Message-Id: <179604410831.6583.1651714186941522401.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044129; l=5595;
- i=hujy652@gmail.com; s=20261123; h=from:subject:message-id;
- bh=kRKv2nWqxY1EwVGsy0m5Jb25KLbbWfDQRrb7PoT5OMQ=;
- b=8UUO1T1nF6O4NwXIi6ivqYXoODlUA7psbva6Kdm3mdGIUObMSwlqLMxuHl0+1YAfLJ9Y4VQrL
- c9zfF5QAoiAAfIkSRJdRvp3ETruQqmNfdJbGmYF4HEjDi/zD+LZcs7N
-X-Developer-Key: i=hujy652@gmail.com; a=ed25519;
- pk=MXiVj6rTyQLjK+RN0A0WiriSkqHj/WJPKnbDVaSWdgU=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|DB9PR04MB9890:EE_
+X-MS-Office365-Filtering-Correlation-Id: c6d98751-0f50-406a-6b6a-08df4ee55417
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|7416014|376014|4143699003|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: +1cA7hqR3GQwx4qr0Pxi8ApM5P8iinsTC89fG8bRNWfMKzJBBzXztcDv1XRWuGzpoHaUN5OVMx6vF2O7T7DcJo0R7m9JngydRpkcwlBM4qQ/OXFUk2jqlr1rhAlBloMvEWaTKOiHBzp5jh405nnTUeHGB85JLBYnI2hk/2/A/0e4JImyIS16ikr8XHUbkST/VOEKTN+GQFqxRXjrO//IdP1StFCN3yiSYumnTLt/uLy2oyMdIy7jhY2IvFXvs+rDufUrDTdIQZpkRQH5LXOGV+RGpJGrOVojRA53CkKzk3PdIrpOTGSbNDRcCFZw21H99PTNNqUiePpPhrDqP90MbCITIKVcFH90mEMTwpKHcpABaPYutoFM+jPotqbvBQYrevXZ75QfLhY0tvgYaC4xa5qDfcK47TWz4VFUxTJB3GRKgCuCI40N3sZzkrt/eZ8O9iKbbocLTmfQ5EKos4NYF1p5tZ2dgpCIgsspZif/eEJtoqaqRFszyspnH5logFn/5iC02MB6td6AA2F6vcOYT6rTabUhJUNXVaKKjXi8NCiKfJyI1mfU4bqmU/0xZQm4hp/1Mm5AlDBWbTSEjuvtTQuuHABvQvPQg4+kzy48ZiS19oaujDhWu+VZFkPxv1H45//L2ss37Sd+JjVdLPkqzQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(7416014)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?rnTFC0RCqdRVDrj47YWG0x64zOZsqR6z876+DJq2pAXWEvYNa2avh+20Qzie?=
+ =?us-ascii?Q?nkMiRKoeSgz9LdMY8mMp+WPfVCkend+L7+IRWK4riGzerNRoBEviByTUzUP+?=
+ =?us-ascii?Q?PaCpTJvkxlvfO7VPq95n8jor7i55DckutnJiznumphyCAD3H7zMkIyaEVcRK?=
+ =?us-ascii?Q?1ClZOBylcL5r/w5VPYaWev5Bsshdqex0AYPTvLG0ChAHsaePxWQLw4Ky4Jbz?=
+ =?us-ascii?Q?yxNxjqJcYaiH3VH25XGTYfWD4e0otFRYASTHMzreUihxU2ptf6FayoLtMlUX?=
+ =?us-ascii?Q?f8lb9PH7Q/D3m+LAQzKe2XVzrenQla60/gBVMlidIYqLARFG5aJKDTU8B8yY?=
+ =?us-ascii?Q?3n5Sy0M6YTj5NFOweEy40fmkuxhGttZUMsY9OOoTzIiXKuAgFa2rJGpyrlbe?=
+ =?us-ascii?Q?8s+ggwCSsWW8FUZAOXTQbJughZqUkOv5gYD2JWAjmIYJbnc3/79iWbXY0abR?=
+ =?us-ascii?Q?J5UB0WTyOar/gigSIu5T8MfPGS3IDmV8RlAMnWLGo5K5V2GOBFt5xux+YIDI?=
+ =?us-ascii?Q?vf9R4kMfga/MF4KUcpbSlniEv9LO4WuIfTaTq32VkFbopAXlKTwPfLHZrkig?=
+ =?us-ascii?Q?5FUz/fEwFS3oNiPbPz6Qaa2gDAADMk+7C4hbX0B4r+8S/2NkmnazcNlTYPmb?=
+ =?us-ascii?Q?Kuesw/mASBWhC5Uq0N/9WgQ8uzY2BkgbxfEc0sPt71zidL8p0kEYsqUwmBj1?=
+ =?us-ascii?Q?DtJ8aJC6VstFL4xh8DrtOj2FyqjJYtpbVbEF6wJA/IlQSx2B/26xu0lN/24E?=
+ =?us-ascii?Q?ALi9K8OlS3U9BqFr4Ze0wSb3AHbJOR5Jx97BGNI2kMq2rBADl7Q4j0mfZpd7?=
+ =?us-ascii?Q?DQlidZPilvwB4BO7YnE83W9um1zLAJ9rzGITK5FRefMqcgIK6XO2ngAPnxmB?=
+ =?us-ascii?Q?Hy/RpBT7hv7OCeaIR7gjllGuxm/kasQuHl5Xwutwaj9DyFR/oJzfoE0qmQA2?=
+ =?us-ascii?Q?cHHUq0K2aI6bhFk4CSNtwlnWxNlVwCgUI/2LHeSLy9xX1fqp3JXPUqhomTxE?=
+ =?us-ascii?Q?xjIE6RQKctKA8ixcuU65eGbflMdNanul4njPcaOwA/qvDkMVgSVc/63iYKqS?=
+ =?us-ascii?Q?sQFjg6oqW5bKrp8LSnrt8NE+Os2l3Wkq3nzDCjFuMysWsAlJZUg/v5ajH6hc?=
+ =?us-ascii?Q?NAQiVAfIeK8cLCLC5Z7sNaZJ2NasZ5rhxTNTJqZ/Zik5RuoR1CeiyiQwLVMJ?=
+ =?us-ascii?Q?6z/5p6BYklV9IuqgucEA/8YQaOKTZOfDwiYcXYXhWa5tLPW0CCF6CuiAn8bo?=
+ =?us-ascii?Q?XgOXTlyNaXm+R+U13SirLqBjWW+PFPdv9xwogn//KB6vgr2YZkQsdktiZmoQ?=
+ =?us-ascii?Q?ZiwVO66kGK5uPgba02KQwurOFFIIQOHmJ5OSB67SxhOjkTzf/MOHXnxoEE2z?=
+ =?us-ascii?Q?kD+YqKVRUiD6Ik9AKM6sHTrvf0aTEjoWl4Es4GVfaELEPujYgYTa1unTgVbw?=
+ =?us-ascii?Q?Il+tJtx+xEGUkUKMNUqIxxeHFloxItACu0Yy5tjUG70D5lOheIKTcHR59LuE?=
+ =?us-ascii?Q?Hfek5ghcaJCMY4joUjE/4Zd+uQGNaxYVEzHLE/HySftFDBpYttay9UUJRgc4?=
+ =?us-ascii?Q?CnId2k+B6fYOsOHiaUV3Fwa1hjLOv5JJ7wZQKlasDyA2w9RDJdTeX9zNxwv+?=
+ =?us-ascii?Q?5LCHrGIHXanT2wXnykIcoFzBIymKdEb8QnnDXPKOGR1vNCkcFoyCyh47TfF+?=
+ =?us-ascii?Q?+qFBqjltcZhlWHPvWQWgkrXtsC4vnjfRbSNn8IPAEOJc8ZUbetWHm74kdm9B?=
+ =?us-ascii?Q?6YwYXk+oCF/A2uYtjujpvfLT/afJc5RXgjZKeNnC1iWK3J3ngLcs?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c6d98751-0f50-406a-6b6a-08df4ee55417
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:24:57.7104
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: A12eXVCzmRuu+VIJgD78SRO8iWYo+Y94ibFjzXE2S1Jf2r73XFRjmgNR47PnyIbpCx0vvaicKNUNADeqhpCQeZ5DfcAlVYeBewqNK+E5dYe+0F9AwJxEawRP+gDatpjC
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9890
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_050848_157417_6944D8D0 
-X-CRM114-Status: GOOD (  32.06  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261130_052506_959395_8C16A84C 
+X-CRM114-Status: GOOD (  18.26  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,167 +172,72 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-28 12:36 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+On Fri, Nov 27, 2026 at 03:22:57PM +0100, Miquel Raynal wrote:
+> SFDP tables and datasheets provide the number of dummy cycles, not the
+> number of dummy bytes. Set dummy.ncycles directly instead of converting
+> it to dummy.nbytes. Depending on controller capabilities, this may help
+> supporting more use cases (typically Macronix 1S-8S-8S 20 dummy cycles)
+> while performing less useless maths in the core.
 > 
-> Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> ---
+>  drivers/mtd/spi-nor/core.c      | 36 ++++++++++--------------------------
+>  drivers/mtd/spi-nor/core.h      |  8 ++++----
+>  drivers/mtd/spi-nor/micron-st.c |  2 +-
+>  drivers/mtd/spi-nor/spansion.c  |  8 ++++----
+>  4 files changed, 19 insertions(+), 35 deletions(-)
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit message describes a different bug from the one the
->   new `dev->rx_buf_ring.desc = NULL` line fixes, and the only Fixes: tag…
-> 
-> Pre-existing issues:
-> - [Medium] mtk_wed_rx_reset() frees the RX buffer-manager resources only
->   on full success.
-> 
-> --
-> 
-> net: ethernet: mtk_wed: fix double free in mtk_wed_rx_reset
-> 
-> mtk_wed_free_rx_buffer() already calls mtk_wed_hwrro_free_buffer(), so
-> this patch removes the second mtk_wed_hwrro_free_buffer() call in
-> mtk_wed_rx_reset(). It also sets dev->rx_buf_ring.desc, dev->hw_rro.desc
-> and dev->hw_rro.pages to NULL after they are freed, so the existing NULL
-> checks work.
-> 
-> Link: https://sashiko.dev/#/map/216156
-> 
-> > diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
-> > index 0bae252477987..0f215dd3d2d44 100644
-> > --- a/drivers/net/ethernet/mediatek/mtk_wed.c
-> > +++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-> 
-> [ ... ]
-> 
-> > @@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
-> >  	dev->wlan.release_rx_buf(dev);
-> >  	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
-> >  			  desc, dev->rx_buf_ring.desc_phys);
-> > +	dev->rx_buf_ring.desc = NULL;
-> 
-> [Severity: Medium]
-> Does this line fix an older bug than the one the Fixes: tag names?
-> 
-> The commit message describes the duplicated mtk_wed_hwrro_free_buffer()
-> call. Removing that call is enough to fix that bug. The only tag is:
-> 
->     Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
-> 
-> The stale rx_buf_ring.desc pointer goes back further, to b08134c6e109
-> ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routine"). That commit added
-> the mtk_wed_free_rx_buffer() call at the end of mtk_wed_rx_reset() and
-> moved mtk_wed_rx_buffer_alloc() into mtk_wed_start(). It also affects WED
-> v2 (MT7986/MT7915).
-> 
-> Before this patch, rx_buf_ring.desc stays dangling after a reset until the
-> next successful mtk_wed_start(). There are two ways the restart can be
-> skipped.
-> 
-> The first is mt7915_dma_start() with wed_reset=true returning early:
-> 
-> drivers/net/wireless/mediatek/mt76/mt7915/dma.c:mt7915_dma_start() {
->     ...
-> 		ret = mt7915_mcu_wed_enable_rx_stats(dev);
-> 		if (ret)
-> 			return ret;
-> 
-> 		mtk_wed_device_start(&dev->mt76.mmio.wed, wed_irq_mask);
->     ...
-> }
-> 
-> The second is mtk_wed_start() bailing out when dma_alloc_coherent() fails
-> in mtk_wed_rx_buffer_alloc().
-> 
-> In either case, a later detach runs the free path again on the stale
-> pointer:
-> 
-> __mtk_wed_detach()
->   mtk_wed_free_rx_rings()
->     mtk_wed_free_rx_buffer()
->       dev->wlan.release_rx_buf(dev);
->       dma_free_coherent(..., desc, ...);
-> 
-> With only 1543b8ff02f0 tagged, would stable trees that have b08134c6e109
-> but not the hwrro code (such as 6.6.y) miss this part of the fix?
-> 
-> Would it make sense to add a Fixes: tag for b08134c6e109 and describe the
-> reset->detach double free in the commit message?
-> 
-> Also, the commit message says dev->hw_rro.page, but the field is
-> dev->hw_rro.pages.
-ACK, I will update the commit message and fix tag.
+[...]
+> diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
+> index b1b14ed0fd46..96bb2383448c 100644
+> --- a/drivers/mtd/spi-nor/spansion.c
+> +++ b/drivers/mtd/spi-nor/spansion.c
+> @@ -53,10 +53,10 @@
+>  		   SPI_MEM_OP_NO_DUMMY,					\
+>  		   SPI_MEM_OP_DATA_OUT(ndata, buf, 0))
+>  
+> -#define CYPRESS_NOR_RD_ANY_REG_OP(naddr, addr, ndummy, buf)		\
+> +#define CYPRESS_NOR_RD_ANY_REG_OP(naddr, addr, ncycles, buf)		\
+>  	SPI_MEM_OP(SPI_MEM_OP_CMD(SPINOR_OP_RD_ANY_REG, 0),		\
+>  		   SPI_MEM_OP_ADDR(naddr, addr, 0),			\
+> -		   SPI_MEM_OP_DUMMY(ndummy, 0),				\
+> +		   SPI_MEM_OP_DUMMY_CYCLES(ncycles, 0),			\
+>  		   SPI_MEM_OP_DATA_IN(1, buf, 0))
+>  
+>  #define CYPRESS_NOR_EN4B_EX4B_OP(enable)				\
+> @@ -115,7 +115,7 @@ static int cypress_nor_sr_ready_and_clear_reg(struct spi_nor *nor, u64 addr)
+>  
+>  	if (nor->reg_proto == SNOR_PROTO_8_8_8_DTR) {
+>  		op.addr.nbytes = nor->addr_nbytes;
+> -		op.dummy.nbytes = params->rdsr_dummy;
+> +		op.dummy.ncycles = params->rdsr_dummy;
+>  		op.data.nbytes = 2;
+>  	}
+[...]
+>  
+> @@ -591,7 +591,7 @@ static int s25fs256t_late_init(struct spi_nor *nor)
+>  	/* Read Architecture Configuration Register (ARCFN) */
+>  	op = (struct spi_mem_op)
+>  		CYPRESS_NOR_RD_ANY_REG_OP(nor->params->addr_mode_nbytes,
+> -					  SPINOR_REG_CYPRESS_ARCFN, 1,
+> +					  SPINOR_REG_CYPRESS_ARCFN, 8,
+>  					  nor->bouncebuf);
 
-Best regard,
-Zhi-Jun
+This change deserves some explanation and should be submitted as a separate patch
 
-pw-bot: cr
-> 
-> >  
-> >  	mtk_wed_hwrro_free_buffer(dev);
-> >  }
-> > @@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
-> >  				   false);
-> >  	}
-> >  	mtk_wed_free_rx_buffer(dev);
-> > -	mtk_wed_hwrro_free_buffer(dev);
-> >  
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> This is a pre-existing issue and was not introduced by this patch.
-> mtk_wed_rx_reset() only reaches mtk_wed_free_rx_buffer() if every step
-> succeeds. Both mtk_wed_mcu_send_msg() state change calls return early on
-> error:
-> 
-> 	ret = mtk_wed_mcu_send_msg(wo, MTK_WED_MODULE_ID_WO,
-> 				   MTK_WED_WO_CMD_CHANGE_STATE, &val,
-> 				   sizeof(val), true);
-> 	if (ret)
-> 		return ret;
-> 
-> mtk_wed_reset_dma() then ignores the return value:
-> 
-> 	if (mtk_wed_get_rx_capa(dev))
-> 		mtk_wed_rx_reset(dev);
-> 
-> After that, the WLAN reset flow calls mtk_wed_device_start() again. On
-> mt7915 this goes through
-> mt7915_dma_reset()->mt7915_dma_enable()->mt7915_dma_start().
-> 
-> mtk_wed_start() always calls mtk_wed_rx_buffer_alloc(). That function
-> overwrites the live pointers without releasing them first:
-> 
-> 	dev->rx_buf_ring.desc = desc;
-> 	dev->rx_buf_ring.desc_phys = desc_phys;
-> 	dev->wlan.init_rx_buf(dev, dev->wlan.rx_npkt);
-> 
-> mtk_wed_hwrro_buffer_alloc() overwrites dev->hw_rro.pages and
-> dev->hw_rro.desc in the same way.
-> 
-> If a firmware message fails during SER recovery, can this leak the old
-> rx_buf_ring coherent ring? The same question applies to the hw_rro mapped
-> pages, page_list and coherent ring, and to the RX buffers taken by the
-> first init_rx_buf() call.
+Regards
+Haibo Chen
+>  	ret = spi_nor_read_any_reg(nor, &op, nor->reg_proto);
+>  	if (ret)
 > 
 > -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-doublefree-v2-1-c0c6d3da3b52%40gmail.com
+> 2.56.0
 > 
-> 
-
-
 
