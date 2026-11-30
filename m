@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1812606A320
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 23:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B44B606A31A
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 23:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AzDqXKw0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WadacLIn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xKTOGtDx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgwxsxUK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pKV8WXb0qjnWoBDHn+cQjl//uOwfucbOLsU6Ms1mxV4=; b=AzDqXKw0MBU3W5X0M86mvDS27l
-	FayBa2mX9Ya4lqpgYGTS+I7rRLkcbY/njmFqh0hF6+feIG4NW58LvlR8nd21OTd8rY1T8LoVgG8u/
-	nHNhmeEUF1zaMGnXAMLkMhybzteaIc+Zf1j9Jbz22ELl5HUVq+kirw1+UuwL6vE0lnTRXFPQmUJTx
-	9sSC8ZZgea9sgXzAoGA6Y0gyCP0u2MxioHUBcdCbmgzBEilAXFO5LLKxTmDQXPX0iMDeWibjxQbw0
-	BR8Vs//i2yn1dSl2fcmcqmZQ2z8vkLaH7Wmgua5mC+fh9rZIMwtoaryAUwOOSdHgO7OfhYc9qR4Bt
-	4K8Zouvg==;
+	bh=48Rsd/ZG6m01INHGBaYbyyzg7WfQTl3FMIQPE6hdCYA=; b=xKTOGtDxm29E79PJghfBxda6Tm
+	N3a8HhrSy0+lexhZzZVgHQBFLlVZftIgDhklqQCECQZR11HTmg8ORjunmy2GS4cHC1SQa2rzSNFqm
+	ZEvN1oWeyI7WXg8gaUGJEW1O51vwfH+GVDdlVXZ4Pl/9F0UdXajwbp8y6YjXNFsU5RcpT2pBnnHuH
+	CO3AuAXxmQqUSchrsJc+PxeDF9n3A5Eh0eREfrfE+Rn28VmKL6GmeidpFmFv9BTp7j7zqZ+q6t7Pj
+	FUKp1IoCxNgNQKuzEm4aqrJ4WM4GL0iNRLqjy1k4WfYigm/nHW+I5AJ9e2QXw6Tbqjr6Mu2AU6SMo
+	5e5pqG/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB7T-000000064i2-2Yxw;
-	Mon, 30 Nov 2026 23:49:15 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYB7e-000000064mm-3N6w;
+	Mon, 30 Nov 2026 23:49:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB6C-00000006455-1X2H;
-	Mon, 30 Nov 2026 23:47:56 +0000
+	id 1xYB6F-0000000645h-0wbq;
+	Mon, 30 Nov 2026 23:47:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 21ECA4418F;
+	by tor.source.kernel.org (Postfix) with ESMTP id A5F3D62107;
+	Mon, 30 Nov 2026 23:47:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11D41F00898;
 	Mon, 30 Nov 2026 23:47:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405DC1F00933;
-	Mon, 30 Nov 2026 23:47:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082476;
-	bh=pKV8WXb0qjnWoBDHn+cQjl//uOwfucbOLsU6Ms1mxV4=;
+	s=k20260515; t=1796082478;
+	bh=48Rsd/ZG6m01INHGBaYbyyzg7WfQTl3FMIQPE6hdCYA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WadacLInfcnT613db47eeD7FPQqXBsKjNeGEC66h6/0FVBpi9Q1wpaA0jNwVZE4Ol
-	 q96kuG4TfwJFmDgHf7BeWAZv3wFCb4ijancZnpAsH4CEUWJvbWmvtAtMmn7YWnn/KL
-	 38u5OaFoxoLUqH89oadI17KlqXomOGZQAUDE3g9NP2ylSkLT7ytlpr0AkCPd1v1NvS
-	 JDUaCyFTaP1Q+RsEnAt00MQggnVVWsafvS4oWAn9DNOjPbZT071/rTyBbwp600U4Ll
-	 jyCmH+DfKS5Oa+UP0cnPTnu7qVsEe+RQB+v5VnPesqew6m1wnaRuZ3BqdBFU8M8rUR
-	 20HSfqEozAt4A==
-Subject: Re: [PATCH net-next v23 12/15] net: phylink: add .pcs_link_down PCS OP
+	b=XgwxsxUKAOvdAyAI1+sfNLt2xnO1R2Kxi1gCvqIkZLMjBosP0WwzF7zKdJCyTgVyu
+	 MLS4Du0Tj3i187qRElSZacOP+eU9C8XdmNicubNQhs9HRGSSGshuKHglAyeRMo6x8m
+	 3s19sN3ehH2z+zk8icUfBO/vydJcc/XJAd7efLl9ui6VFcvyXEfHJuFZlgg3Ug7Cb/
+	 GYsWcKY4PhXQFw2VjJz+ZKr17NNg6a01WjGwhBa3+iB2ZO0pV+B0B/TlyVEQ2vryu7
+	 klpjf2uzgxr6734h5VoU/JgARZ9DtSSn/b1txXKf+Rpk33tTWayO+OVQDRlzANF5IG
+	 ldoQKQlIhWJHQ==
+Subject: Re: [PATCH net-next v23 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -57,11 +58,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:53 +0000
-Message-ID: <179608247377.3146.11725760694388618130@kernel.org>
-In-Reply-To: <20261129230558.612526-13-ansuelsmth@gmail.com>
-References: <20261129230558.612526-13-ansuelsmth@gmail.com>
-X-sashiko-severity: Low
+Date: Mon, 30 Nov 2026 23:47:56 +0000
+Message-ID: <179608247620.3146.50273369832406405@kernel.org>
+In-Reply-To: <20261129230558.612526-14-ansuelsmth@gmail.com>
+References: <20261129230558.612526-14-ansuelsmth@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -83,114 +84,236 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-- [Low] The comment in rtl8365mb_phylink_mac_link_down()
-  (drivers/net/dsa/realtek/rtl8365mb_main.c, lines 1839-1843) is now…
-- [Low] The new pcs_link_down() kernel-doc
-  (include/linux/phylink.h:698-706) copies the mac_link_down() contract…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The airoha,an7581-pcs-pcie binding makes the PCS node own the
+  PCIe SerDes analog and per-lane PMA blocks.
+- [Medium] The binding defines no `resets`/`reset-names` and sets
+  `additionalProperties: false` (airoha,pcs.yaml line 176), so any DT…
+- [Low] The airoha,an7581-pcs-pcie variant sets "#pcs-cells" to const 1
+  (Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml, line…
+- [Low] The commit message and the binding `description` (airoha,pcs.yaml
+  lines 12-15) list "10BASE-R" as a supported interface.
+- [Low] No MAINTAINERS entry covers the new file
+  Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml, at this…
 
 --
 
-net: phylink: add .pcs_link_down PCS OP
+dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
 
-This commit adds an optional .pcs_link_down operation to struct
-phylink_pcs_ops. phylink_link_down() calls it right after
-.mac_link_down, so a PCS driver can tear down the link between the MAC
-and the PCS.
+This commit adds a YAML binding for the Airoha AN7581 PCS blocks, with
+four compatibles for the Ethernet, PON, PCIe-shared and USB-shared SerDes
+ports. The PCIe variant describes two PCS instances and uses
+#pcs-cells = <1>. The other variants use #pcs-cells = <0>.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 3471ba8d5ba6f..b57a7de058b8f 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -1889,6 +1895,9 @@ static void phylink_link_down(struct phylink *pl)
->  
->  	pl->mac_ops->mac_link_down(pl->config, pl->act_link_an_mode,
->  				   pl->cur_interface);
-> +
-> +	phylink_pcs_link_down(pl->pcs);
-> +
->  	phylink_info(pl, "Link is Down\n");
->  }
-
-[Severity: Low]
-With this hook added, the comment in rtl8365mb_phylink_mac_link_down()
-in drivers/net/dsa/realtek/rtl8365mb_main.c is no longer accurate:
-
-	/* phylink has no pcs_link_down callback, so on the SerDes path only the
-	 * MAC external interface force is reset here. Clearing the MAC force is
-	 * enough to bring the link down; the SerDes keeps presenting its last
-	 * forced state until the next pcs_link_up() reprograms it.
-	 */
-
-rtl8365mb_pcs_ops does not set .pcs_link_down, so runtime behaviour does
-not change. The comment still says phylink lacks this callback, and it
-uses that to explain the stale SerDes state. The comment is unchanged at
-the end of the series.
-
-Should this comment be updated in this series? Another option would be
-to move the SerDes teardown into a .pcs_link_down implementation.
-
-> diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-> index 9ce66b0344370..d53319e67f776 100644
-> --- a/include/linux/phylink.h
-> +++ b/include/linux/phylink.h
+> diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+> new file mode 100644
+> index 0000000000000..9c1d116c1b016
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+> @@ -0,0 +1,261 @@
 
 [ ... ]
 
-> @@ -693,6 +695,16 @@ void pcs_an_restart(struct phylink_pcs *pcs);
->  void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
->  		 phy_interface_t interface, int speed, int duplex);
->  
-> +/**
-> + * pcs_link_down() - tear down link between MAC and PCS
-> + * @pcs: a pointer to a &struct phylink_pcs.
-> + *
-> + * This call will be made just after mac_link_down() to inform the PCS the
-> + * link has gone down. PCS should be configured to stop processing packets
-> + * for transmission and reception.
-> + */
-> +void pcs_link_down(struct phylink_pcs *pcs);
+> +maintainers:
+> +  - Christian Marangi <ansuelsmth@gmail.com>
 
 [Severity: Low]
-This text follows the mac_link_down() contract but leaves out its
-in-band caveat:
+Should this new file also get a MAINTAINERS entry?
 
- * If @mode is %MLO_AN_INBAND, then this function must not prevent the
- * link coming up.
+The series adds an ETHERNET PCS SUBSYSTEM entry, but it only lists:
 
-Should pcs_link_down() have the same caveat? With MLO_AN_INBAND,
-phylink_resolve() gets link state from pcs_get_state(). The only call
-that reverses pcs_link_down() is pcs_link_up(), and phylink_link_up()
-calls it only after pcs_get_state() has reported link up:
+F:	Documentation/networking/pcs.rst
+F:	drivers/net/pcs/pcs.c
+F:	include/linux/pcs/pcs-provider.h
+F:	include/linux/pcs/pcs.h
 
-phylink_link_down()
-  phylink_pcs_link_down()        <- PCS stops RX/AN, as this doc allows
-phylink_resolve()
-  phylink_mac_pcs_get_state()    <- link stays false
-  phylink_link_up()->pcs_link_up() is never reached
+No entry covers airoha,pcs.yaml or drivers/net/pcs/airoha/. The other
+bindings in this directory (renesas,rzn1-miic.yaml,
+rockchip,rk3568-xpcs.yaml, snps,dw-xpcs.yaml) each have an F: line.
+As it stands, checkpatch will warn, and get_maintainer.pl will not list
+the author for later changes to this binding.
 
-phylink_link_down() calls the hook on every link-down, including the
-latched link-fail retrigger path. Could a PCS driver that follows this
-doc literally and stops its receive or AN logic here leave an in-band
-port down for good?
+> +
+> +description:
+> +  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
+> +  the various Serdes port supporting different Media Independent Interface
+> +  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 
-Unlike pcs_link_up(), the new callback gets no neg_mode or interface
-argument. A driver cannot tell from the call alone whether in-band
-detection has to stay active.
+[Severity: Low]
+This isn't a bug, but should 10BASE-R be 10GBASE-R? The driver sets
+PHY_INTERFACE_MODE_10GBASER for this mode. The commit message has the
+same text.
 
-The only implementation in the series is airoha_pcs_link_down() in "net:
-pcs: airoha: add PCS driver for Airoha AN7581 SoC". It is not affected.
-It only sets the XFI MAC RX/TX MPI/MBI STOP bits, which
-airoha_pcs_pre_config() also sets before link-up. airoha_pcs_get_state()
-reads the hsgmii_an and usxgmii_pcs registers.
+The description also reads as if every SerDes port supports the whole
+list. Is that true for airoha,an7581-pcs-usb? That variant has no usxgmii
+or pcs_pma regions, and airoha_pcs_probe() only sets the 10GBASE-R and
+USXGMII bits for the ETH, PON and PCIE port types:
+
+	case AIROHA_PCS_ETH:
+	case AIROHA_PCS_PON:
+	case AIROHA_PCS_PCIE:
+		__set_bit(PHY_INTERFACE_MODE_10GBASER, ...);
+		__set_bit(PHY_INTERFACE_MODE_USXGMII, ...);
+		fallthrough;
+	case AIROHA_PCS_USB:
+
+The commit message also calls this an Ethernet PCS binding. It does not
+mention the PCIe-shared variant (two PCS instances, #pcs-cells = <1>) or
+the USB-shared variant (needs a USB PHY via phys, no SCU).
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: airoha,an7581-pcs-pcie
+> +
+> +    then:
+> +      properties:
+
+[ ... ]
+
+> +        reg-names:
+> +          items:
+
+[ ... ]
+
+> +            - const: pcs_ana
+> +            - const: pcs_pma0
+> +            - const: pcs_pma1
+> +
+> +        phys: false
+
+[Severity: Medium]
+Do these regions overlap with the existing PCIe PHY node?
+
+The example for this compatible puts pcs_ana, pcs_pma0 and pcs_pma1 at
+0x1fa5a000, 0x1fa5b000 and 0x1fa5c000. The pciephy node in
+arch/arm64/boot/dts/airoha/en7581.dtsi already claims the same blocks.
+That node is not disabled by default:
+
+	pciephy: phy@1fa5a000 {
+		compatible = "airoha,en7581-pcie-phy";
+		reg = <0x0 0x1fa5a000 0x0 0xfff>,
+		      <0x0 0x1fa5b000 0x0 0xfff>,
+		      <0x0 0x1fa5c000 0x0 0xfff>,
+
+Both drivers map these regions with
+devm_platform_ioremap_resource_byname():
+
+- airoha_pcie_phy_probe() maps "csr-2l", "pma0" and "pma1".
+- airoha_pcs_pcie_alloc_maps()->airoha_pcs_init_named_regmap() maps
+  "pcs_ana", "pcs_pma0" and "pcs_pma1".
+
+Suppose a board enables an airoha,an7581-pcs-pcie node laid out like the
+example. Would the second device to probe fail with -EBUSY? That breaks
+either the PCIe controllers or the Ethernet PCS.
+
+Because of phys: false, the PCS node also cannot refer to the PCIe PHY.
+The USB variant, by contrast, requires phys and leaves the PMA to the
+USB PHY.
+
+Could the binding model the SerDes as one resource owned by one node?
+Or could it at least document that pciephy must be disabled when this
+variant is used?
+
+> +
+> +        "#pcs-cells":
+> +          const: 1
+
+[Severity: Low]
+What does the single #pcs-cells argument cell mean? The binding does not
+say.
+
+airoha_pcs_xlate() treats it as a PCS port index that must be below
+num_port, so 0 or 1 for the pcs_mac0 and pcs_mac1 instances:
+
+	case AIROHA_PCS_PCIE:
+		if (pcsspec->nargs != 1) {
+	...
+	if (pcsspec->nargs)
+		index = pcsspec->args[0];
+
+	if (index >= priv->data->num_port) {
+
+This becomes DT ABI once merged. Should the cell be described here?
+
+On the consumer side, the series does not change pcs-handle in
+Documentation/devicetree/bindings/net/ethernet-controller.yaml:
+
+  pcs-handle:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    items:
+      maxItems: 1
+
+Its description also still says the property points to a PCS PHY device
+on an MDIO bus.
+
+The airoha,en7581-eth GMAC ports reference ethernet-controller.yaml with
+unevaluatedProperties: false. Would an entry like
+pcs-handle = <&pcs_pcie 1>; then be checked against a schema that only
+allows a bare phandle?
+
+The runtime parser in drivers/net/pcs/pcs.c, used by fwnode_pcs_get() and
+fwnode_phylink_pcs_count(), does expect argument cells:
+
+	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
+						  "#pcs-cells", 0, index,
+						  out_args);
+
+I could not verify whether dt-validate actually rejects this, because
+that depends on how dtschema splits pcs-handle phandle-arrays. Still,
+the commit message says "This follow the new PCS provider with the use
+of #pcs-cells property", while the documented contract only seems to
+work for #pcs-cells = <0>.
+
+> +
+> +      required:
+> +        - airoha,scu
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+Should the binding document resets and reset-names?
+
+There is no resets property, and additionalProperties is false, so a
+node that provides reset lines fails validation. The PCS driver added
+later in this series requests them in airoha_pcs_probe():
+
+	priv->rsts[0].id = "mac";
+	priv->rsts[1].id = "phy";
+	ret = devm_reset_control_bulk_get_optional_exclusive(dev, ARRAY_SIZE(priv->rsts),
+							     priv->rsts);
+
+airoha_pcs_setup_scu() then asserts and deasserts them after it switches
+the SCU interface select, on every interface mode setup.
+
+On a DT that follows this binding, the optional getter returns no-op
+controls. Doesn't that mean the MAC/PHY reset around a mode change is
+silently skipped?
+
+A DT that adds the "mac" and "phy" resets the driver expects would
+instead be rejected by dt_binding_check and dtbs_check.
+
+include/dt-bindings/reset/airoha,en7581-reset.h already exports lines
+that look suitable: EN7581_XPON_PHY_RST, EN7581_XPON_MAC_RST,
+EN7581_XSI_MAC_RST, EN7581_XSI_PHY_RST, EN7581_DUAL_HSI0/1_RST,
+EN7581_DUAL_HSI0/1_MAC_RST, EN7581_HSI_RST and EN7581_HSI_MAC_RST.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
