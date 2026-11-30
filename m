@@ -2,77 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E037A606A31C
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 18:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E34606A320
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 20:12:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b4U8uFhV;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=U4+9n5gw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nbymS1Lf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVwJSX6d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2Mq4C/Rsh0VFfIvc/WKLPgzk2Mf42pX4nTk8cQaccT4=; b=b4U8uFhVlCzwZe
-	4NvJG1pny6GONG+v/WU3GlMH9N5fwWcUND+bllHCujU/JqglkxT+UsbQ91yoZEe1jvWPf31KDbmUx
-	2JV/bx/OfcqG+dNC5IE3Yo6tAAinWBRYbQVNeYywG9yUxUqIQ+/B98Iirh0nwMn+8JqPl5V3Q5uY6
-	AHqVUEdKhbv3n+DfLNv8Us125FHjFbznWAhMMUux3zI+POSjT+9VMzuTHE4qEKL2Dr/1hhmxgfUTO
-	W3xBsn5jL2baUU/+8qzt2ycTb/P9jOUNvxaHVrOgmYxOOyGRE7keBFL397x+RQAAau4W6xxjFzuuA
-	YGYpkGsIfEvb/FtiW1iQ==;
+	List-Owner; bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=; b=nbymS1Lf0jwP/d
+	47Lr9iRttjldyYFfrhF+EOIAwBYK6NN2hNcbksYAGY+J2IVIi2KteWod75s4mou0h+Nb8uVzUm9oh
+	uLpbTb9v1XnnuwxiW8CJ/WTC2wgl5FHFeKfsxE74koG4mD8It6XAEmil6aLVBlJuVK5QaDnCnwNuO
+	yLHpgDm0ZZ/Vk/KvGT5kkOROIAnKjvPeLN0RkSUA48HU0zdjjhpnqMwYi1BvV94sJJcPjtir5UpxI
+	Qqv3PV2ns8vjBxWXQGWcndbnKg0mSCOjRrKprJjyPE8J8m5Ka/h01EzCfQ5+YRoGP+W9IgX9gSpue
+	so0QY7iDIqlHthQ/EvvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6CN-00000005eir-2ZwG;
-	Mon, 30 Nov 2026 18:33:59 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xY7jP-00000005mhv-1szF;
+	Mon, 30 Nov 2026 20:12:11 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69u-00000005d0s-1VCG;
-	Mon, 30 Nov 2026 18:31:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063484;
-	bh=qUifrTLVfAA2mRvdw5mGOyByldcQk7K7gz0Trf2hqzQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=U4+9n5gw1G1JjN66auBgQ1kvWoBA2lBxekDpkFMOdWqfwFZ7M36F8Lpelp71EQqMe
-	 kFLPdDB4jqJzBllojwZ+jzvFB57eXNE29bqG4bQWa6ORjGwN8SDxR8qOZsWd4rxcsU
-	 RoJX2n4StHL91VDch19JjMWx1VBGHuf3Zc3GeOjZ21nemiTNlN0uGF/nWK0lWLZbTQ
-	 Lnmfg4LibGP0MzRpBt9xKF+ayHbAfSbt7tr6d9H0k+zlWNX6iJV1IOMpzsqy8kFxbp
-	 dJv6+fyhR5IyHPymR8v0fxqB9jF9vDiFkQvFdDcSsdyVuL0oMuN+uStI/Eau4OBOML
-	 xzEF0aqmd+Tow==
-Received: from nicolas-x1.lan (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 721AE17E0B36;
-	Mon, 30 Nov 2026 19:31:22 +0100 (CET)
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	id 1xY7j8-00000005mf9-06gP
+	for linux-mediatek@lists.infradead.org;
+	Mon, 30 Nov 2026 20:12:08 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so89643005e9.3
+        for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 12:11:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796069511; x=1796674311; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=;
+        b=SVwJSX6dMy9snMH4G6C+91SLcWgjk0tcffb6h0WZcajsL8Kii1kTN/vm75DtBfSL9Z
+         CFnpp6tN2E2tiV4Elz0REt5xK2G+kUf+MRUeo4PEZ5eyFMlLTzHhf4RHAfDWyPr9TOWx
+         yPgszoqoCHLAG4rjJuSDdu2t0JGvzaG8DSd80gzQsvGvFjjCmm0gRFXc0bQ9U6zpZsCL
+         39BuNIEhHHv+kH/WbEyLgwJfrvdYQ2BncjcZoa4JwRazorEpQeDFIT3ETEs2CpKO8BVK
+         ppapqcrEOqk7T0SF1LGRhtxkODH/zLVob9xjsB7TOX/aC12Xt3NODJxY8czcW/59jMxK
+         R/UQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796069511; x=1796674311;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=;
+        b=nfj+tTdY7i8cJih9qYmhMUVRA7QEjh+seY7qOMU8QT8YorFzY3PHj2OKGqjdDM8xtv
+         OJQiPMXnbTQZCx5NAEQBuW+xBgAggOzCgwUk2KRFLhGItGJVgNnR/f7e3OauPM8MKWyG
+         MtOnT3dYEsa50WNga4XRizSg021NScaWRLJJ/cmBKf/qMtY0LBjqPhwEUCWPMXieW3QL
+         6BQGaIR+5m7+Idq4ffj0fTDrs1B96hTZidOnTJPVhrRTyECq/n+zCrQ3/YFdIkLs1XfA
+         xcsjJcytymUU5TzgO3mmhxRx0anZIBLuS8QRCVRC/2oiegZU3JH1vu/bpj+HYxhpiiTH
+         gBrA==
+X-Forwarded-Encrypted: i=1; AL+hErEOjDKl8cfPcZ9piUxFPSR1iYToU0cuvGnjgxcJCOId/yvUAzu0OvdaIf3Hv2HhZzurws6DWkFF5u91ubX6zA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+ybvEe9EaGLJscEI7GbHBytrgNqKCk1pg2r8f3IyezE/PX8rLJ
+	i7JNrrqT/FKTTqWCiqa5E+OjLmN1ebARYbaHW8TRDPpruRA+UZe1xTt7
+X-Gm-Gg: AZFdTZdNJc+dIsy8C0xNQEAtSuBVDBGZBaFFOczk4tZFGH+hfjigB09MGXu+tWWTJLu
+	YJ3gysUJvn8+4VI+ZAEPQw3R1ZmLkgH0aQuA+r9WV50IuQdis/N5d5Fx/vNvyps9IfDe/9NIRUs
+	C4/Lf8tcy2MRqIQTMsnBp3HInuQ+sQije67v8BVTot/TZJfqtg+FPXblANrWAodc10Lzw7sZnwZ
+	xc7TJWYb+/fRlSAVyKladHiiWWyk+ha0/jBpYN04RusEEBXOt6GWHwlUDas8ICbYwPbcJ1JGipW
+	cl8AyKONt4aOKwPB5pvXps4BJ74n/f2SltdMjDhlFmg5Qhk30/EiE2cLQ/pJaaVa0/d1dNxAkLK
+	YqPRHSzikhCaidgJK1DG5aOBSonyFXO+0U12xo55NyXp4bSuIW6D3SyuZrGaHM9rKWTD3myRhfF
+	J58gcZWwznN5Oa2Jakk3YHKO3qxOmSok92KL6G7J1RPClbUdpCqZXmTMBceMHezqB2tamuj8Vyo
+	RVbC5XHRNjTUzajGKGbywLCjUObTfkjP8s6tAdua1e3SI89UBYC562CDbgiel1WLByLKgEZc5j1
+	AQDi08c5QleEc1NSV3LQzVHIDaKUsV4gOn2L6AlpXh8eHA==
+X-Received: by 2002:a05:600c:848d:b0:4ac:86c9:b09c with SMTP id 5b1f17b1804b1-4bb88811da9mr719722375e9.13.1796069511159;
+        Mon, 30 Nov 2026 12:11:51 -0800 (PST)
+Received: from luca-vm.lan ([154.61.61.58])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm67272737f8f.48.2026.11.30.12.11.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:11:50 -0800 (PST)
+From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+To: devnull+rva333.protonmail.com@kernel.org
+Cc: andrew-ct.chen@mediatek.com,
+	angelogioacchino.delregno@collabora.com,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	lala.lin@mediatek.com,
 	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
-	Jiale Yao <yaojiale02@163.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: mediatek: vcodec: NUL-terminate debugfs input
-Date: Mon, 30 Nov 2026 13:29:52 -0500
-Message-ID: <179606297698.348956.2317691960753731649.b4-ty@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261029053024.2526059-1-yaojiale02@163.com>
-References: <20261029053024.2526059-1-yaojiale02@163.com>
+	matthias.bgg@gmail.com,
+	robh@kernel.org,
+	rva333@protonmail.com,
+	srini@kernel.org
+Subject: [PATCH v6 3/4] nvmem: mtk-efuse: add CPU speedbin post-processing
+Date: Mon, 30 Nov 2026 21:11:10 +0100
+Message-ID: <20261130201147.439221-1-l.scorcia@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com>
+References: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103126_578403_CC23C50C 
-X-CRM114-Status: UNSURE (   8.55  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_121205_430887_72AC7D07 
+X-CRM114-Status: GOOD (  10.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,30 +110,35 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hello, I am interested in this series as I have the same need to identify
+the cpu variant for OPPs on MT8167A/S/D.
 
-On Thu, 29 Oct 2026 13:30:23 +0800, Jiale Yao wrote:
-> mtk_vdec_dbgfs_write() allows userspace to overwrite every byte in the
-> persistent debugfs buffer. The read handler later searches that buffer with
-> strstr(), which can read past its end when no NUL remains.
-> 
-> Reserve one byte and terminate the copied input at the updated file
-> position before releasing the debugfs lock.
-> 
-> [...]
+I have two questions:
 
-Applied, thanks!
+1. Is post-processing really needed? It seems that nvmem cells can use
+the bits property to retrieve only the necessary bits from the cell, e.g.:
 
-[1/1] media: mediatek: vcodec: NUL-terminate debugfs input
-      commit: 4e17155a121b7073e38dca501d0b6792bd6b90df
+  cpu_speed_bin: cpu-speed-bin@40 {
+    reg = <0x40 0x4>;
+    bits = <0 2>;
+  };
 
-Best regards,
--- 
-Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To me this seems more intuitive than driver-based post-processing and
+is already supported by device tree syntax. I did a quick test and it
+seems to work, but I'm sure there's some step that I'm missing.
+
+2. Am I correct in saying that at the moment there is no upstream support
+for nvmem-cells references in the operating-points-v2 OPPs? How do you
+plan to connect your new cpu-speedbin support to OPPs?
+
+Thanks,
+Luca
 
