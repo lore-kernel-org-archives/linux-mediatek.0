@@ -2,169 +2,165 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52223606A31C
-	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 10:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8E6606A331
+	for <linux-mediatek@archiver.kernel.org>; Mon, 30 Nov 2026 10:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qovVg7VG;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IVHKvlEM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WoCT1Z53
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aEgkfXhl;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=o8O99Onp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DB7tv5z87T6HCkPUxBZzzhvpC22XkmVFNLH2i7xOFao=; b=qovVg7VGXq5c5m
-	4xSEbgqM2LSFSl4PzY830nqQ9IpysNDfUxIndEgL4VpS5pDVfRd+TA8ZzBqjWdQJr68MsuDYs9nQY
-	gYknj2D0ommSlTE2dCjKfQUp2fCbzMpeQSvVEf9ym/1Hv9MNzyfaP73Hy6RQVdovl3HIPk2fSPIrE
-	bBsDG8necHO7nI8Ce/BGRdbC8aoha2RljQo2R2pFXjfgo0BmOWofHsMMQr0PX1JcM0STq/S2M2hwW
-	crbRGdKPGIG8rxHE7LdDLfsnU8Zo1X7Q6G4QOiyiLv+fjisXYc6esDBFe/9NerYCgsh+IGSOy8BYA
-	CO3f6cMZe7hFjFuKEBQw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=; b=aEgkfXhlgOIwULS0OWC+grshbC
+	IPFglp3emt0rUtxHFDzSNAwQ4vfbHpjmtJZ3JtAs3ZtpB0IVIbASH5AB/Q1/pt9U2y+SYlrpfa1IX
+	nIBRqikSkQ5ahZWH5e3/Y/eOcBoNKpjf9AttsjFMBfmUEQvKyZ9Ogz1i9Mw1vL4mTSPUH1uz4UoV7
+	AjVvHODTc4banFmnjdkWckz9cp2OEEVPrmYxNqvbfeQr6JOjfX1QSYO/erMw65usUpCIBvsm+1L5j
+	g4LjWJiU4gMMmXZJchshYQEFGYAhZ6A/6UDUnlEwRELp+ZvR4r+8rMFm3MtEMjNGYnhoJhaylcIZt
+	kNRDOsHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyz2-00000004Cr6-0A16;
-	Mon, 30 Nov 2026 10:51:44 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xXz1m-00000004DMk-1wAt;
+	Mon, 30 Nov 2026 10:54:34 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyyu-00000004Cpk-2HbC
-	for linux-mediatek@lists.infradead.org;
-	Mon, 30 Nov 2026 10:51:39 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V6ab3018078
-	for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 10:51:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DB7tv5z87T6HCkPUxBZzzhvpC22XkmVFNLH2i7xOFao=; b=IVHKvlEMnjvDyz4q
-	ID7NfV2NzBjzFFVZwmOnWbHOTlSDT6csdrtO8AHuiHSmx3sBEgxrmtgR2FI6BQI6
-	gfZKdr5u31FDekxtl+6myMKxpUGhiEHpxrtRRVxr1Uv3Pqd0Tt2tN7LvUFExWLlL
-	O5Uj4xq1XAn+AQVQ1zR66fDwsVFJKv6TYIuLF/oNFjxe76OjzIitSjFR+UkAi7wl
-	F5w+86acZE9crjT0ZTfLj88hX6Qh26LDnqSEGmAZCTu8PECBGKbjHj5cssccN7DI
-	Z7pYSwGr9UeNARjiFDn1t4emha3nfeQmBByG6aIxPVhJX5Y6hsrlWg+0y8QVwgf5
-	C3acZw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qph9cg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 10:51:35 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94961ed97d6so1702824985a.1
-        for <linux-mediatek@lists.infradead.org>; Mon, 30 Nov 2026 02:51:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796035894; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dQHz1Uc5Pf+MTJ7n+2diYGRedwuOc9+AAG7X7H0SO1U4fzFU6aLL9b3tIu6cS5Tuog
-         O4IlBsf0R3/K5CHez8zRRGjnIeI3zZU/l1h0Pih7j6wNStbdkGN7Eb4UhhO88sxhfdKe
-         fVAxHv+tElnuFgDOqLetO4WVvEBr3CZMSdLTmRMAV20d7eaPjQMFEKYEjjpXYl97EBUl
-         LE3nce2RZYk+bbvXI5+WrVPA6cLuapE/65Qt/ZtC+8ndC2csBUAxf+NEclp/WUBKUNBO
-         xzHZDGdS21BQCJhc624/SWdXkwabBbPCFysoGZpGMAlO+n9UHtTEmev63kf6gDIGXLjr
-         MiZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DB7tv5z87T6HCkPUxBZzzhvpC22XkmVFNLH2i7xOFao=;
-        fh=4qY56u5bCVvSVow4ZTZ6xPGcBzIQMrLc/++LG0Gz7bc=;
-        b=ax+RwTynKk9G0x4wLX6p0jPNdP9LPY5BSHjBOU7CNwO2VX3u7wBJ3GBuA0bhtK1STY
-         eoTS7RsCyhqyXWHFYjrqfwzw3BkeY1We7xKk7ZJ4tqOtKSGFC7Zsd//82GtogqiCEWWF
-         pkc7mczd6MCD98JnDHEVU7YOkFMN+ExKBimAaF3T839ul62NFa3vuHQktNQW/zrxluOa
-         3imaC0n48AGGLgZSmXdvXXFnWrS1bogwhc2wB2Zpc1ocPrzvQADIdEeSMMWItfFRs6Sm
-         RDGAJdQaru2qK4dfJMOyVTz3mK8ne0/PJB/5HV8Zkh2WZngD7oCszj7nONhW235gvh0x
-         wRXA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796035894; x=1796640694; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DB7tv5z87T6HCkPUxBZzzhvpC22XkmVFNLH2i7xOFao=;
-        b=WoCT1Z53AHbKGxfvtfkGjswCDopif59EtVuvW0/4FsfbPIbuea8avl8L/PXjCU/0sf
-         +Ete0WGlCEAW738SFBgDVhTuuFLBGyf9e/pbDQkXWSlCQNImaEsECYv3r1Q21/d1Ihon
-         nyVirXxlE8X461Q3IO34pkK9mL3zVlV23F2FNpPIdbdJz89u6EdUNruUnguHkwuFStyq
-         txDAgc2ngq4oUu97x7W0LQWOOyX2AlYjmvG2cIjtpsZGKrhO1jqMeIqZqHg+Ife0g1rv
-         Y5jIGUZPT1Qndc0iAVMO1NLvWIX82Ud/LerwAPquDChEIiIbUzvqF1irL3Mmz0ByGUuJ
-         KNfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035894; x=1796640694;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DB7tv5z87T6HCkPUxBZzzhvpC22XkmVFNLH2i7xOFao=;
-        b=dYigEnuAiQq9XPqVlUKuVRsY9R6v+Dpv6roHVzxGNmpANj9Gj5vF3ofDtVbSNY5p6J
-         gErQEaxS10b8YyxR4ek28ChXl1b0Fx6JdrqR/3SJkvznHCoVyK0XMzaSZqPgQh4Jcnds
-         lktuCLeVZSgGaKBESqRlJIG8mIr/Gbtnvxw+tLPZk40/cRdFqQ6S1migea0Hzy83HaQo
-         LboVnUjrCjtzgfNcDLaScoM+lZ575N2KjO3equvgiDa/d+NmzSSrFaQyuvpDvc/Cez4a
-         0CNnp7jGEl/NKlA5W3W/+JARTZb4kjbGzVIMDnYjFNAnbhKDFoAcj+nWnh7Nc3KHj+Qv
-         K0lg==
-X-Forwarded-Encrypted: i=1; AL+hErEQ7Equ452zl1moGFDgfVmnljQRtQkEKUYh+4z1llV8jR3wQ/P5WL8iu50F97WyemudDi437bSBPuwvdD1UoQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+BpKuC4u0SeDsCxtGq/DsDVWP62IPLnjqM5CgJDoeVjGl3RuvK
-	BCSNkJGuoawOg0mpcfOLpakCtE9tSPMFZ0POXsT0D3iSmBs+v1fZZvCLgw13Br6NgJHIvTIs0De
-	Pl+1NEq+sidqlaY9+HHgiDYy0nxNOuM9gIZhtAS1JzevxFpWWdggL+fV1mNsMOIBYkuTG8dTrOq
-	Vf1jRZFMqer0Wv9PuekH6GvZtMN1AuU+pJ+2AxSZ9y6M3y8NCUmA==
-X-Gm-Gg: AZFdTZcAF2Y98wJ+kvmzHF963JRXdRXcKKPpCiqPFs/BG7f0UOYKRjviZYPxaLauJhk
-	3JVV38SQc0N2AG5TphH19F1pTu5tR8+qG+t0oEF9ZjTqoBZ3K+Ckkm/9KhhyzDGDsN+16U+Nv3J
-	mp9XpyXSREDZfFO0bsLpVNrjVSZK3xWtzgkZX/BUGtBbXeXB3T1iLMmTSFDPsxvY/hk8nL3kMpd
-	oXy0+mI5OpRJphLmsQl/xCVNeJy4XaK4kpb7UiJCAFKGmW6IKZZ1oVjmd5JuCUsiml7YBkNC7M/
-X-Received: by 2002:a05:620a:45a8:b0:949:a6b9:25e7 with SMTP id af79cd13be357-949bab310fcmr5493031585a.38.1796035893758;
-        Mon, 30 Nov 2026 02:51:33 -0800 (PST)
-X-Received: by 2002:a05:620a:45a8:b0:949:a6b9:25e7 with SMTP id
- af79cd13be357-949bab310fcmr5493024385a.38.1796035892555; Mon, 30 Nov 2026
- 02:51:32 -0800 (PST)
+	id 1xXz1i-00000004DJu-49fE;
+	Mon, 30 Nov 2026 10:54:32 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HPsaLnxh2KjO/Z0znB35gpZgS9A+1xFuPbgHZ6wULrkACA2NUs9G4nluqNFphW6lB+rOBW8QUbcdJ7Oq0xiSVOOiRNYCtrVZebh38TgXX94HAu16aW2Cq5jH0AjJtBYuAdFE1mWK8qf6kKlz9WvxQO4K8kMjry/3okNIalr6Ah3LxxLN1AAX7XjkuqyrELMmkT6QB8SdLLiKBW9UmutvuZ+808Yq+dH85jp+Itax1BG3MVeBu/YX/dRpMptVab68bCZ/dzNOKezTDJQszCoj1Yo7Gq39P7/wx5+MVBKTPXZ69qfIaTuoihhQ7OULAiQPMLFLhkoJvitqFJdmK73irg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=;
+ b=wRTcoQpxvuWJHdUoaGb7iowY7wsQfPReWU69qTScDBdCEiDcGTFk97m8JKvaV4jKwutHfyhODbvrvSdqYwbRNM5FDJ4SrHFPlarCcGfHDU7sptkpcw8WfhGlX2XeSF33Lfv9Ng+Hb67zdmSOm4pxuNA0g5+kh7x7DUlNASVuvTRMlqtw51K/zfSFKZ0ikkNmVCFcJoxXiLRdcG1oBUyORn7cY4pHV0JaJfdbIBYb+lF2wTEUjzEEwgCGIMRQkBG1mQd8tQZ7u/o3wAzJxjcYcO2Lu/ih1mVIVCbXmJmMhavImS8jwuNzWCHnwemgHsnKo5xO2ae265iQSDjS19Y4zw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2D1XoaBIer39q24WE9gYQst217jfgena73Gbj8rUdqc=;
+ b=o8O99OnpJgLT3suWBQTmVVXMv8XU6C1SuZoaYg7dxSnvWyqidpogteLdo75uqTGWNr1Qzbuo3KcD6Ok9zWqYeXG4TnRBWXGEwFURYk5iQUQUZz0fCl+Y9tkgogmFVCQbVsS6yLsoDAVRr+oy5xQyK8Gbt7W7ABkC90XBrvw8s63gfND5j8XQ5ALB7NI99nc338OQJxWVBcAJPmamor3OAAQMG8I8gOsknsgaVzxGwsUsQd7LZMmzedqbdmeJREk6ntco4yJjuatstL3HjvrtImSUvO7kaJsOoBfffALZDi4r7fFmSN7EjyGTvtyqikLqtjhz5lMlBok+2WPlYwouHA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by DB8PR04MB6953.eurprd04.prod.outlook.com with HTTP
+ via P2P; Mon, 30 Nov 2026 10:54:16 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:54:16 +0000
+Date: Mon, 30 Nov 2026 18:59:24 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 06/35] spi: spi-mem: Add support for dummy cycles
+Message-ID: <20261130105924.qv7z4ednx7bygdur@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
+X-ClientProxiedBy: SG2PR06CA0235.apcprd06.prod.outlook.com
+ (2603:1096:4:c8::17) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261125-t9xx_driver_v1-v13-0-92d9be5fb51e@compal.com> <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-In-Reply-To: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 11:51:21 +0100
-X-Gm-Features: Aa3M54os6H841hhu6kShfbnEKOZexmwQUaRuvXBUICO1LHTeS0Qtf8a3ZA7yKZg
-Message-ID: <CAFEp6-3grkJ2t=h2TaxvFMgN0OBs0fXUckiH_Yo95G+nAM2XvA@mail.gmail.com>
-Subject: Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA interface
-To: jackbb_wu@compal.com
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Wen-Zhi Huang <wen-zhi.huang@mediatek.com>,
-        Shi-Wei Yeh <shi-wei.yeh@mediatek.com>,
-        Minano Tseng <Minano.tseng@mediatek.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Robert Yu <robert_yu@compal.com>, Jeff Chang <Jeff_Chang@compal.com>,
-        Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org,
-        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: NbKrSSEY99ZUjM1HXnqIH18pkY9vgWgS
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d5537 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=3D83DlupAAAA:8
- a=ZAGLCKlEEGQ9cMi3asAA:9 a=hVlTcmiDAWLRtYxI:21 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22 a=LLo2LcjZcqwTTUQ_I4Ao:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX9wUKzTByZg52
- 7AzK4DblKxcWDvbf2/60KrMI6NnQynTy3/crKbCf28coWrWhB6M5f0rSi64JM8ZWPQha1yG+a0F
- C+R+7OOaqVjMCmKyuy8nlnldqWODKLY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX0MKK0EXd7Xkd
- MTl/V028jzFdpP8+H8gGXsEtXy62bT7zx16OnGnSzxKYaAmYCa1ki562Tgk44rhaV6zLErJqJUE
- ucaL/SzeMrxoHqOpLYCStyhH9cfedQ+xCuIYOFzsjXOZZSpgp4UmSb7X2UOp6cq577p6uQlRVc0
- 8k5tRj5g+2gWIKR7LlJKlqpK2ODJLmHnAvtauSEMf0f5wjqCXqH427CaN4sRHqCk9UKuQ6O3IIC
- +Jiv+8cg1ML9hsXiuXFHHuZUpKVzzac3Zy+W5ft9AZh7/t8q2mlScXU0LLGcoFmjcwgS4Dz8eXF
- THHLzKwp/r79vndfoKTM59iAu4Vchq77akkemrvjYM/Z/dDd6roe0SKwd1tRzKM5XUV1Gviztpd
- reJ78UhXGRXnoVq4eilfCkh9ZcTi+a3Xhx6i6RfPivGhJSdsIVy7gmERgXG7JSJJFmxPj1+Qu7a
- ziHrgKlM5RPS6bwM8zA==
-X-Proofpoint-GUID: NbKrSSEY99ZUjM1HXnqIH18pkY9vgWgS
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300043
-X-Spam-Note: CRM114 run bypassed due to message size (120174 bytes)
-X-Spam-Score: -2.8 (--)
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|DB8PR04MB6953:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 9c8ae5cc-2498-4663-a9e8-219878cb6ec6
+request-id: f4106347-59ac-4030-a239-08df4ed04718
+X-MS-Office365-Filtering-Correlation-Id: f4106347-59ac-4030-a239-08df4ed04718
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|19092799006|10067099003|56012099006|5023799004|11063799006|261021121427099003|261021123027099003|261102130727099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|4143699003|6133799003|13003099007;
+X-Microsoft-Antispam-Message-Info: AdL2KLasMcEzjpTyfKNL6xrQMEb9kvkzZK8JMnAdjxKQ/BoWlU932jaicSd1GaCcANm9SYh4fAnGjU2PKnIIbUPRj1DHUIDWmuAZfgm3+Rj965z9e6TENwmGrZc7jXkVoKtREDFjDlMPDOC0HtAk6SEX74QeHxDtMUZKl+sr044KLresoigsZoDw1FxJJbrQZmNNWAB62pXL0+fb5LDqe5bVWGbF9jn+2UOmRDxos4s+JNDJQUgVpMVpD9EO4lKuoClhidvLlPbhCtAJrYIqPyBgUWNrzh7sVEItks8vOEN8a5naH0JADSlluqtT3UziLMgIzlqnBayJOsT0ginNLXu8pX8K8oZw+EJu55DXGbiq4jOj1cqVHqrh0vaB+HwyoxkTKbHohQbZ7qVCRW7Ha0LwWl2Z1LYRnUkAaA71/vQyG8SiZ9lEWM9p2dAyT6u6PWLHId9iQtiBlWeu//mOaDVnWPIFDH4XfVh41WtZ9jvbiLZJoQ121Yhwo8SnDoHpJeTNEPrDla/XR6EJhkoppJPD/CW501eG2bo99hpdutbNYjcNO7IV1esqW3+n7KDeeg5Pk24h7azj8Gd3HAN6C2mVnE/lTybSRaByFHPZzbX/fHJ3grAjmugYFRmMiHbt
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(19092799006)(10067099003)(56012099006)(5023799004)(11063799006)(261021121427099003)(261021123027099003)(261102130727099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cL3d1o8kwTKrrvHEAP51ehZyONH5n77EpEUSNZpQG9+3b/Z/h7MRtwy4VcjX?=
+ =?us-ascii?Q?FWUKXvMYa+6sLldMiPOOXsVNdL4FByn4wYWYAbe8gdwISP8hhkmUMYYD8c5+?=
+ =?us-ascii?Q?g6rfWkT214RiIpP4nwwqP7wBj/kai24cyTIkpprTd1xF5RNdGgIjUiPrsK6C?=
+ =?us-ascii?Q?rp42U3g+i7V1kKCJX3dYo/5MC7VAqQvvqyFvk8VZWQICuvLlDwDECKKQS95v?=
+ =?us-ascii?Q?hnrrDvJlb72P8YN+hTjw2GEsaPddJeRd7y7uERpQWLtiiqvo/syc5EApqyhM?=
+ =?us-ascii?Q?RRd8mvrTKgmxKAP9CIyvEFiRXjlulFsp6s50i3o+ltHLwVwLcuERMj3tv46e?=
+ =?us-ascii?Q?mU0IqGoQKC2m48d5a1bUH0FKzeTG0d+ANTjHik0dQ+vW1i0eYiU2h4g2TmBJ?=
+ =?us-ascii?Q?S3NrAIVwdb5YUQSSqq5W2mDQuCmMZW/zPRvG/LPj+eyqObhuvxJPC7sjZwoE?=
+ =?us-ascii?Q?kdT9KHg9zJ025ndqL2vGhjl7o3TLTafmJSRgplf+XSq13D6YWzF4R38spds9?=
+ =?us-ascii?Q?lFgVr/pOoqv6rcFQoGhTNbUQeGmCTxPcgtMsCfuGb8AR/egLZc0HddSzp65h?=
+ =?us-ascii?Q?jyoXCpOAsnGvBYzqOPdfNdzV6nFQpuuc4WTGTeqwSNat2yM6/wDfCOpCqnu6?=
+ =?us-ascii?Q?J2trvMZszk3+u4OlROXIAC5dDTOnDiI3DLyai/Wv9eNtEEoohhRnCiK5nlwc?=
+ =?us-ascii?Q?/n5QXBVQKSFOecKXcChNxKEkKCekhkqOJqseXeTW9+cQR+8qRxW2WIGxcJoW?=
+ =?us-ascii?Q?szLVHrb49vtHi7vhykhVzHHqdRbsXfqInONvDg/AzhAk2sjnTAlyQtjBQXLn?=
+ =?us-ascii?Q?00TSZEGGXnQ8C4GX7/QYD2tF31ncU23PwH46KxjwgEHLgm/Bevn2tNLxwuuv?=
+ =?us-ascii?Q?a9cF2+Gifgfh+2ka5pVvXn2tBbTTW082fFUaFEEgp8TGVsnbB35uyUoOB440?=
+ =?us-ascii?Q?vGU4L4G6/s7TffHjo3ICp6aUZhRaIdp1d1+/qDbhFjpoTvHrrTun2RhfjoSJ?=
+ =?us-ascii?Q?xa+9dgRGPljXEGg5Sl7Xix+gYJzZzDrG740/l5xYIJQKLwKvNUqfoz0sLh5B?=
+ =?us-ascii?Q?6Wm7OfBuIqs9SQS6HcoysjVgYPZNxYYEpJ4MbLd4W2jUvHxrAUe1HQncmU94?=
+ =?us-ascii?Q?ispNFSHRcEaYMJ2p46k5lfCEIeLBX9/pyhnhOtvtKcKPaf2r9LcLaEe1//zm?=
+ =?us-ascii?Q?gOrL8HMVqSk0HRMudQtwwQFRkw+0gsk45EOQ7mcfoIDpd2BlcALE39iyP4DF?=
+ =?us-ascii?Q?qLDuDoEU6PSCTTUJOEwSUEIxs118qbBfRpnx1v3RTDBRBSb9e+ks6fIEk+yz?=
+ =?us-ascii?Q?zMb/+3yn8tZXk/76lB89I8pOS08FsqoVNzXdrYCwDq2wT60NywIOs/wXEKL0?=
+ =?us-ascii?Q?tV1HGSg1+lx50//He+pPUVWJF2/gQR4idD/ucxCQLUkL99X4XVPzKI/O7m3G?=
+ =?us-ascii?Q?FVogVplEQvB1fSm/3xlZ29KWjZvBiCebXBuszwcW6VtJasopYlKb/yY1u9cy?=
+ =?us-ascii?Q?tsycm8wLp6RGbc+h+BTaAwDpiqqdU5CCPH47S+PcGTE89jNZLbRVF97X+i+8?=
+ =?us-ascii?Q?tYc+7x+LSc+KHp6ifxFvjpohrRXT3IpklEEHH1bUtxBAfq5iOfOWtCfkOPBc?=
+ =?us-ascii?Q?sIuHnpdIjHn+YKuyyfi4+IoVB71levQaDoTncEVMkkQ7nRdDsSWUKaDw3aSb?=
+ =?us-ascii?Q?zzTsksGwsgPQvlROdDEImlyb7qGCGL3SWtxZQQaa1sqEhDE+7QjLOKpOtjDM?=
+ =?us-ascii?Q?puGT++E4G8IQ57mhZ1YIrgKIQl0Cbr2dxiIPUwj7/B+oGYV85xW5?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f4106347-59ac-4030-a239-08df4ed04718
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:54:16.4398
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZBTKFRnGd9HFWXc1R9IiQZT2kVLHKhvVGgIlOCadOpL5n4Ptf7MuJsHmwWhI98XhCKJpQHBJLwV9l69pYY4ikowDylZNeSwSe8laMEGrUkvu2r1m+7PKFCOpWP6hde5M
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6953
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_025431_199269_0CF4F687 
+X-CRM114-Status: GOOD (  30.10  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -175,3191 +171,540 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 7:27=E2=80=AFAM Jack Wu via B4 Relay
-<devnull+jackbb_wu.compal.com@kernel.org> wrote:
->
-> From: Jack Wu <jackbb_wu@compal.com>
->
-> Cross Layer Direct Memory Access(CLDMA) is the hardware
-> interface used by the control plane and designated to
-> translate data between the host and the device. It supports
-> 8 hardware queues for the device AP and modem respectively.
->
-> CLDMA driver uses General Purpose Descriptor (GPD) to
-> describe transaction information that can be recognized by
-> CLDMA hardware. Once CLDMA hardware transaction is started,
-> it would fetch and parse GPD to transfer data correctly.
-> To facilitate the CLDMA transaction, a GPD ring for each
-> queue is used. Once the transaction is started, CLDMA
-> hardware will traverse the GPD ring to transfer data between
-> the host and the device until no GPD is available.
->
-> CLDMA TX flow:
-> Once a TX service receives the TX data from the port layer,
-> it uses APIs exported by the CLDMA driver to configure GPD
-> with the DMA address of TX data. After that, the service
-> triggers CLDMA to fetch the first available GPD to transfer
-> data.
->
-> CLDMA RX flow:
-> When there is RX data from the MD, CLDMA hardware asserts an
-> interrupt to notify the host to fetch data and dispatch it
-> to FSM (for handshake messages) or the port layer.
-> After CLDMA opening is finished, All RX GPDs are fulfilled
-> and ready to receive data from the device.
->
-> A queue that does not stop within the poll escalates to a reset of
-> its CLDMA instance, which also cuts the instance's other queues.  The
-> re-arm restarts each of them from the first descriptor the device
-> still owns, so a cut transfer is sent again in full.
->
-> With this commit, probe registers the transport plane through
-> new mtk_pci_dev_init()/mtk_pci_dev_exit() hooks: the
-> transaction context, which points at the static queue info
-> table for the AP and modem control channels, is attached to
-> the control plane. Nothing is brought up yet - the FSM
-> listener that calls mtk_pcie_hif_init(), which builds the
-> per-channel queue table, the CLDMA device context and the TRB
-> service thread, arrives with the later
-> "Add FSM thread" patch, together with the per-instance
-> CLDMA setup (DMA pools, workqueue, IRQ) the queue code here
-> runs on; the userspace-visible port interfaces arrive with
-> "Add control port".
->
-> Signed-off-by: Jack Wu <jackbb_wu@compal.com>
+On Fri, Nov 27, 2026 at 03:22:28PM +0100, Miquel Raynal wrote:
+> The dummy phase is a number of clock cycles, not a number of bytes. SPI
+> NOR flashes commonly require a number of dummy cycles that is not a
+> multiple of 8, and the byte-based representation cannot express it.
+> 
+> Add a dummy.ncycles field and make it the primary representation. Keep
+> dummy.nbytes for the legacy byte-oriented controllers and users. The two
+> fields are mutually exclusive and spi_mem_check_op() enforces that rule.
+> 
+> Controllers that can program an arbitrary number of cycles advertise the
+> dummy_cycles capability and consume dummy.ncycles directly. The core
+> converts the legacy dummy.nbytes to cycles for them, so the users that
+> still describe the dummy phase in bytes keep working. If the byte count
+> cannot be expressed as a whole number of cycles, the operation is
+> rejected.
+> 
+> For the other controllers the core converts dummy.ncycles to the legacy
+> dummy.nbytes representation using the usual maths. If the cycle count
+> cannot be represented exactly, the operation is rejected instead of
+> being silently truncated.
+> 
+> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
+> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
+> 
+> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
+> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
+
+Duplicate Link. With this removed:
+
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
+
+
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 > ---
->  drivers/net/wwan/t9xx/Makefile              |    5 +-
->  drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |   49 ++
->  drivers/net/wwan/t9xx/pcie/mtk_cldma.c      | 1203 +++++++++++++++++++++=
-++++++
->  drivers/net/wwan/t9xx/pcie/mtk_cldma.h      |  115 +++
->  drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c  |  502 +++++++++++
->  drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h  |  109 +++
->  drivers/net/wwan/t9xx/pcie/mtk_pci.c        |   35 +-
->  drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h    |    1 +
->  drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |  609 ++++++++++++++
->  drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h |   69 ++
->  10 files changed, 2694 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makef=
-ile
-> index 65b3c1f70c36..3a1f7d46e8ba 100644
-> --- a/drivers/net/wwan/t9xx/Makefile
-> +++ b/drivers/net/wwan/t9xx/Makefile
-> @@ -4,4 +4,7 @@ obj-$(CONFIG_MTK_T9XX) +=3D mtk_t9xx.o
->
->  mtk_t9xx-y :=3D \
->         mtk_ctrl_plane.o \
-> -       pcie/mtk_pci.o
-> +       pcie/mtk_pci.o \
-> +       pcie/mtk_trans_ctrl.o \
-> +       pcie/mtk_cldma.o \
-> +       pcie/mtk_cldma_drv.o
-> diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9=
-xx/mtk_ctrl_plane.h
-> index 16b60eeb0aaf..a2e60fbe32d4 100644
-> --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-> +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-> @@ -6,8 +6,57 @@
->  #ifndef __MTK_CTRL_PLANE_H__
->  #define __MTK_CTRL_PLANE_H__
->
-> +#include <linux/skbuff.h>
-> +
->  #include "mtk_dev.h"
->
-> +#define Q_MTU_3_5K     (0xE00)
-> +
-> +enum mtk_ccci_ch {
-> +       /* to sAP */
-> +       CCCI_SAP_CONTROL_RX =3D 0x1000,
-> +       CCCI_SAP_CONTROL_TX =3D 0x1001,
-> +       /* to MD */
-> +       CCCI_CONTROL_RX =3D 0x2000,
-> +       CCCI_CONTROL_TX =3D 0x2001,
-> +};
-> +
-> +enum mtk_trb_cmd_type {
-> +       TRB_CMD_MIN,
-> +       TRB_CMD_ENABLE,
-> +       TRB_CMD_TX,
-> +       TRB_CMD_DISABLE,
-> +       TRB_CMD_MAX,
-> +};
-> +
-> +enum mtk_hif_dev_ctrl_cmd {
-> +       HIF_CTRL_CMD_CHECK_TX_FULL,
-> +};
-> +
-> +/* Parameters of a TRB_CMD_ENABLE, carried in its skb so that the open i=
-s
-> + * ordered with the queue's other TRBs.  The skb is never mapped for the=
- device.
-> + */
-> +struct trb_open_priv {
-> +       u8 log_rg_offset;
-> +       u32 tx_mtu;
-> +       /* consumes the skb; the return value is informational */
-> +       int (*rx_done)(struct sk_buff *skb, void *priv);
-> +};
-> +
-> +struct trb {
-> +       u32 channel_id;
-> +       enum mtk_trb_cmd_type cmd;
-> +       int status;
-> +       void *priv;
-> +       int (*trb_complete)(struct sk_buff *skb);
-> +};
-> +
-> +static_assert(sizeof(struct trb) <=3D sizeof_field(struct sk_buff, cb));
-> +
-> +union ctrl_hif_cmd_data {
-> +       u32 rx_ch;
-> +};
-> +
->  struct mtk_ctrl_blk {
->         struct mtk_md_dev *mdev;
->         void *ctrl_hw_priv;
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9=
-xx/pcie/mtk_cldma.c
-> new file mode 100644
-> index 000000000000..d1472b675974
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> @@ -0,0 +1,1203 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2022, MediaTek Inc.
-> + */
-> +
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/dma-mapping.h>
-> +#include <linux/dmapool.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/kernel.h>
-> +#include <linux/mutex.h>
-> +#include <linux/netdevice.h>
-> +#include <linux/sched.h>
-> +#include <linux/skbuff.h>
-> +#include <linux/slab.h>
-> +#include <linux/wait.h>
-> +#include <linux/workqueue.h>
-> +#include "mtk_pci.h"
-> +#include "mtk_cldma.h"
-> +#include "mtk_cldma_drv.h"
-> +#include "../mtk_dev.h"
-> +
-> +#define WAIT_HWO_ROUND         (10)
-> +#define WAIT_HWO_TIME          (5)
-> +#define NO_BUDGET              (0)
-> +
-> +static const int mtk_cldma_hw_id_tbl[NR_CLDMA] =3D {
-> +       [CLDMA0] =3D CLDMA0_HW_ID,
-> +       [CLDMA1] =3D CLDMA1_HW_ID,
-> +};
-> +
-> +static void mtk_cldma_tx_done_work(struct work_struct *work)
+>  drivers/spi/spi-mem.c          | 224 ++++++++++++++++++++++++++++++++++++++---
+>  include/linux/spi/spi-mem.h    |  39 ++++++-
+>  include/trace/events/spi-mem.h |   5 +-
+>  3 files changed, 245 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+> index a1f129c47698..1642388b7004 100644
+> --- a/drivers/spi/spi-mem.c
+> +++ b/drivers/spi/spi-mem.c
+> @@ -12,6 +12,24 @@
+>  #include <linux/spi/spi-mem.h>
+>  #include <linux/sched/task_stack.h>
+>  
+> +static unsigned int
+> +spi_mem_get_dummy_nbytes(const struct spi_mem_op *op)
 > +{
-> +       struct txq *txq =3D container_of(work, struct txq, tx_done_work);
-> +       struct cldma_drv_info *drv_info;
-> +       struct mtk_ctrl_trans *trans;
-> +       struct mtk_md_dev *mdev;
-> +       struct sk_buff *skb;
-> +       struct trb_srv *srv;
-> +       struct tx_req *req;
-> +       unsigned int state;
-> +       bool was_starved;
-> +       struct trb *trb;
-> +       int i;
-> +       u32 txqno;
+> +	u32 bits;
 > +
-> +       drv_info =3D txq->drv_info;
-> +       txqno =3D txq->txqno;
-> +       mdev =3D drv_info->mdev;
-> +       trans =3D drv_info->cd->trans;
+> +	if (!op->dummy.ncycles)
+> +		return op->dummy.nbytes;
 > +
-> +again:
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               spin_lock(&txq->ring_lock);
+> +	if (!op->dummy.buswidth)
+> +		return 0;
 > +
-> +               req =3D txq->req_pool + txq->free_idx;
+> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
+> +	if (op->dummy.dtr)
+> +		bits *= 2;
 > +
-> +               /* Ownership is decided by the slot alone: an empty slot =
-has no
-> +                * skb, and one the hardware still owns has HWO set. The
-> +                * producer publishes both under ring_lock, so a slot can=
- never
-> +                * be observed half-filled and there is no need to bound =
-the
-> +                * walk by wr_idx.
-> +                */
-> +               if (!req->skb || (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_=
-FLAG_HWO)) {
-> +                       spin_unlock(&txq->ring_lock);
-> +                       break;
-> +               }
-> +
-> +               dma_rmb(); /* read descriptor fields after HWO check */
-> +
-> +               dma_unmap_single(mdev->dev, req->data_dma_addr,
-> +                                req->data_len, DMA_TO_DEVICE);
-> +
-> +               skb =3D req->skb;
-> +               req->data_dma_addr =3D 0;
-> +               req->data_len =3D 0;
-> +               req->skb =3D NULL;
-> +
-> +               txq->free_idx =3D (txq->free_idx + 1) % txq->nr_gpds;
-> +               was_starved =3D atomic_fetch_inc(&txq->req_budget) =3D=3D=
- NO_BUDGET;
-> +
-> +               spin_unlock(&txq->ring_lock);
-> +
-> +               trb =3D (struct trb *)skb->cb;
-> +               trb->status =3D 0;
-> +               trb->trb_complete(skb);
-> +
-> +               /* The service may already have been torn down; completin=
-g the
-> +                * TRB is still correct, there is just nobody left to wak=
-e.
-> +                */
-> +               srv =3D trans->trb_srv[0];
-> +               if (was_starved && srv)
-> +                       wake_up(&srv->trb_waitq);
-> +       }
-> +
-> +       state =3D mtk_cldma_check_intr_status(drv_info, DIR_TX, txqno, QU=
-EUE_XFER_DONE);
-> +       if (state) {
-> +               if (unlikely(state =3D=3D LINK_ERROR_VAL))
-> +                       goto out;
-> +
-> +               mtk_cldma_clr_intr_status(drv_info, DIR_TX, txqno, QUEUE_=
-XFER_DONE);
-> +
-> +               cond_resched();
-> +
-> +               goto again;
-> +       }
-> +
-> +out:
-> +       mtk_cldma_unmask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
+> +	return DIV_ROUND_UP(bits, 8);
 > +}
 > +
-> +/* data_recv_len is read back from a buffer the device writes, so it is
-> + * clamped against req->mtu before it reaches skb_put().
-> + *
-> + * Returns -EPROTO when the device over-reports so the caller drops the =
-packet
-> + * instead of delivering a malformed skb.
-> + */
-> +static int mtk_cldma_rx_skb_adjust(struct mtk_md_dev *mdev, struct rx_re=
-q *req)
-> +{
-> +       u32 recv_len;
-> +       int ret =3D 0;
-> +
-> +       dma_unmap_single(mdev->dev, req->data_dma_addr, req->mtu, DMA_FRO=
-M_DEVICE);
-> +       recv_len =3D le16_to_cpu(req->gpd->rx_gpd.data_recv_len);
-> +       if (recv_len > req->mtu) {
-> +               ret =3D -EPROTO;
-> +               recv_len =3D req->mtu;
-> +       }
-> +       req->skb->len =3D 0;
-> +       skb_reset_tail_pointer(req->skb);
-> +       skb_put(req->skb, recv_len);
-> +
-> +       req->gpd->rx_gpd.data_recv_len =3D 0;
-> +
-> +       return ret;
-> +}
-> +
-> +static int mtk_cldma_reload_rx_skb(struct mtk_md_dev *mdev, struct rx_re=
-q *req)
-> +{
-> +       int ret;
-> +
-> +       req->skb =3D __dev_alloc_skb(req->mtu, GFP_KERNEL);
-> +       if (!req->skb)
-> +               return -ENOMEM;
-> +
-> +       req->data_dma_addr =3D dma_map_single(mdev->dev, req->skb->data,
-> +                                           req->mtu, DMA_FROM_DEVICE);
-> +       ret =3D dma_mapping_error(mdev->dev, req->data_dma_addr);
-> +       if (unlikely(ret)) {
-> +               dev_warn_ratelimited(mdev->dev, "Failed to map SKB data\n=
-");
-> +               req->data_dma_addr =3D 0;
-> +               dev_kfree_skb_any(req->skb);
-> +               req->skb =3D NULL;
-> +               return -EFAULT;
-> +       }
-> +       req->gpd->rx_gpd.data_buff_ptr_h =3D cpu_to_le32((u64)req->data_d=
-ma_addr >> 32);
-> +       req->gpd->rx_gpd.data_buff_ptr_l =3D cpu_to_le32(req->data_dma_ad=
-dr);
-> +
-> +       return 0;
-> +}
-> +
-> +static int mtk_cldma_check_rx_req(struct cldma_drv_info *drv_info, struc=
-t rxq *rxq)
-> +{
-> +       struct rx_req *req =3D rxq->req_pool + rxq->free_idx;
-> +       u64 curr_addr;
-> +       int i;
-> +
-> +       curr_addr =3D mtk_cldma_get_rx_curr_addr(drv_info, rxq->rxqno);
-> +       if (unlikely(!curr_addr))
-> +               return -ENXIO;
-> +
-> +       if (req->gpd_dma_addr =3D=3D curr_addr)
-> +               return -EAGAIN;
-> +       for (i =3D 0; i < WAIT_HWO_ROUND; i++) {
-> +               udelay(WAIT_HWO_TIME);
-> +               if (!(READ_ONCE(req->gpd->rx_gpd.gpd_flags) & CLDMA_GPD_F=
-LAG_HWO))
-> +                       break;
-> +       }
-> +       if (i =3D=3D WAIT_HWO_ROUND) {
-> +               dev_err_ratelimited(drv_info->mdev->dev, "Failed to check=
- HWO=3D0\n");
-> +               return -EAGAIN;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
-> +static bool mtk_cldma_rx_check_again(struct rxq *rxq)
-> +{
-> +       struct cldma_drv_info *drv_info;
-> +       u32 state;
-> +       int rxqno;
-> +
-> +       drv_info =3D rxq->drv_info;
-> +       rxqno =3D rxq->rxqno;
-> +
-> +       state =3D mtk_cldma_check_intr_status(drv_info, DIR_RX,
-> +                                           rxqno, QUEUE_XFER_DONE);
-> +       if (!state || unlikely(state =3D=3D LINK_ERROR_VAL))
-> +               return false;
-> +
-> +       mtk_cldma_clr_intr_status(drv_info, DIR_RX, rxqno, QUEUE_XFER_DON=
-E);
-> +       cond_resched();
-> +       return true;
-> +}
-> +
-> +/* Point the device at the GPD it should fill next and start the queue.
-> + * free_idx is owned by mtk_cldma_rx_done_work(), so this may only run
-> + * from that worker, at a point where every consumed GPD is re-armed.
-> + * Returns false, starting nothing, if that GPD completed after the work=
-er
-> + * last looked: a START on it would park the engine there.
-> + */
-> +static bool mtk_cldma_rxq_restart(struct cldma_drv_info *drv_info, struc=
-t rxq *rxq)
-> +{
-> +       struct rx_req *req =3D rxq->req_pool + rxq->free_idx;
-> +
-> +       if (!(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
-> +               return false;
-> +
-> +       mtk_cldma_setup_start_addr(drv_info, DIR_RX, rxq->rxqno, req->gpd=
-_dma_addr);
-> +       mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-> +       return true;
-> +}
-> +
-> +static void mtk_cldma_rx_done_work(struct work_struct *work)
-> +{
-> +       struct rx_req *req =3D NULL, *pre_req =3D NULL;
-> +       struct rxq *rxq =3D container_of(work, struct rxq, rx_done_work);
-> +       struct cldma_drv_info *drv_info;
-> +       struct mtk_md_dev *mdev;
-> +       struct sk_buff *rx_skb;
-> +       int i, ret, idx, len_err;
-> +
-> +       drv_info =3D rxq->drv_info;
-> +       mdev =3D drv_info->mdev;
-> +
-> +again:
-> +       cond_resched();
-> +       for (i =3D 0; i < rxq->nr_gpds; i++) {
-> +               req =3D rxq->req_pool + rxq->free_idx;
-> +               if (!req->skb) {
-> +                       /* An empty slot means an earlier pass could not =
-refill
-> +                        * it and re-queued this work to retry it.
-> +                        */
-> +                       if (mtk_cldma_reload_rx_skb(mdev, req))
-> +                               goto out_retry;
-> +                       goto arm_slot;
-> +               }
-> +
-> +               if (req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO)
-> +                       break;
-> +
-> +               dma_rmb(); /* read descriptor fields after HWO check */
-> +
-> +               len_err =3D mtk_cldma_rx_skb_adjust(mdev, req);
-> +               rx_skb =3D req->skb;
-> +               req->skb =3D NULL;
-> +
-> +               ret =3D mtk_cldma_reload_rx_skb(mdev, req);
-> +               if (ret) {
-> +                       /* Alloc failed =E2=80=94 recycle old buffer, dro=
-p packet. */
-> +                       skb_trim(rx_skb, 0);
-> +                       req->skb =3D rx_skb;
-> +                       req->data_dma_addr =3D dma_map_single(mdev->dev,
-> +                                                           rx_skb->data,
-> +                                                           req->mtu,
-> +                                                           DMA_FROM_DEVI=
-CE);
-> +                       if (dma_mapping_error(mdev->dev, req->data_dma_ad=
-dr)) {
-> +                               /* An unmapped skb left in the slot would=
- be
-> +                                * read back as a completed descriptor.
-> +                                */
-> +                               dev_kfree_skb_any(rx_skb);
-> +                               req->skb =3D NULL;
-> +                               req->data_dma_addr =3D 0;
-> +                               goto out_retry;
-> +                       } else {
-> +                               req->gpd->rx_gpd.data_buff_ptr_h =3D
-> +                                       cpu_to_le32((u64)req->data_dma_ad=
-dr >> 32);
-> +                               req->gpd->rx_gpd.data_buff_ptr_l =3D
-> +                                       cpu_to_le32(req->data_dma_addr);
-> +                       }
-> +               } else if (len_err) {
-> +                       dev_err_ratelimited(mdev->dev,
-> +                                           "Drop oversized packet on cld=
-ma%d rxq%u\n",
-> +                                           drv_info->hw_id, rxq->rxqno);
-> +                       dev_kfree_skb_any(rx_skb);
-> +               } else {
-> +                       rxq->rx_done(rx_skb, rxq->arg);
-> +               }
-> +
-> +arm_slot:
-> +               wmb(); /* ensure addr set done before HWO setup done  */
-> +
-> +               idx =3D rxq->free_idx =3D=3D 0 ? rxq->nr_gpds - 1 : rxq->=
-free_idx - 1;
-> +               pre_req =3D rxq->req_pool + idx;
-> +               pre_req->gpd->rx_gpd.gpd_flags |=3D CLDMA_GPD_FLAG_HWO;
-> +               rxq->free_idx =3D (rxq->free_idx + 1) % rxq->nr_gpds;
-> +       }
-> +
-> +       ret =3D mtk_cldma_check_rx_req(drv_info, rxq);
-> +       if (!ret)
-> +               goto again;
-> +
-> +       /* -ENXIO means the queue has no start address programmed, which =
-is
-> +        * exactly what a restart installs, so consume need_restart first=
-.
-> +        * Only the resume below is skipped in that case.
-> +        */
-> +       mutex_lock(&drv_info->rearm_lock);
-> +       if (!atomic_read(&rxq->need_exit)) {
-> +               if (atomic_xchg(&rxq->need_restart, 0)) {
-> +                       if (!mtk_cldma_rxq_restart(drv_info, rxq)) {
-> +                               atomic_set(&rxq->need_restart, 1);
-> +                               mutex_unlock(&drv_info->rearm_lock);
-> +                               goto again;
-> +                       }
-> +               } else if (ret !=3D -ENXIO) {
-> +                       mtk_cldma_resume_queue(drv_info, DIR_RX, rxq->rxq=
-no);
-> +               }
-> +       }
-> +       mutex_unlock(&drv_info->rearm_lock);
-> +
-> +       if (ret =3D=3D -ENXIO)
-> +               goto out;
-> +
-> +       if (mtk_cldma_rx_check_again(rxq))
-> +               goto again;
-> +       goto out;
-> +
-> +out_retry:
-> +       /* The empty slot keeps the GPD before it unarmed: once the devic=
-e
-> +        * has used up the armed ones, no XFER_DONE comes to run this wor=
-k
-> +        * again, so retry from here.  The sleep paces a failure that doe=
-s
-> +        * not wait, such as a DMA mapping one.
-> +        */
-> +       usleep_range(1000, 2000);
-> +       if (!atomic_read(&rxq->need_exit))
-> +               queue_work(drv_info->wq, &rxq->rx_done_work);
-> +out:
-> +       mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DO=
-NE);
-> +       mtk_cldma_clear_ip_busy(drv_info);
-> +}
-> +
-> +static struct txq *mtk_cldma_txq_alloc(struct cldma_drv_info *drv_info, =
-struct queue_info *que)
-> +{
-> +       struct mtk_md_dev *mdev;
-> +       struct tx_req *next;
-> +       struct tx_req *req;
-> +       struct txq *txq;
-> +       int i, ret;
-> +
-> +       mdev =3D drv_info->mdev;
-> +
-> +       txq =3D kzalloc_obj(*txq);
-> +       if (!txq)
-> +               return NULL;
-> +
-> +       txq->que =3D que;
-> +       txq->drv_info =3D drv_info;
-> +       txq->txqno =3D txq->que->txqno;
-> +       txq->nr_gpds =3D txq->que->tx_nr_gpds;
-> +       atomic_set(&txq->req_budget, txq->que->tx_nr_gpds);
-> +       spin_lock_init(&txq->ring_lock);
-> +
-> +       txq->req_pool =3D kzalloc_objs(*txq->req_pool, txq->nr_gpds);
-> +       if (!txq->req_pool)
-> +               goto err_free_txq;
-> +
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               req =3D txq->req_pool + i;
-> +               req->mtu =3D txq->que->tx_mtu;
-> +               req->gpd =3D dma_pool_zalloc(drv_info->gpd_dma_pool, GFP_=
-KERNEL, &req->gpd_dma_addr);
-> +               if (!req->gpd)
-> +                       goto err_free_req;
-> +       }
-> +
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               req =3D txq->req_pool + i;
-> +               next =3D txq->req_pool + ((i + 1) % txq->nr_gpds);
-> +               req->gpd->tx_gpd.gpd_flags |=3D CLDMA_GPD_FLAG_IOC;
-> +               req->gpd->tx_gpd.next_gpd_ptr_h =3D cpu_to_le32((u64)(nex=
-t->gpd_dma_addr) >> 32);
-> +               req->gpd->tx_gpd.next_gpd_ptr_l =3D cpu_to_le32(next->gpd=
-_dma_addr);
-> +       }
-> +
-> +       INIT_WORK(&txq->tx_done_work, mtk_cldma_tx_done_work);
-> +
-> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_TX, txq->txqno);
-> +       if (ret) {
-> +               dev_warn(mdev->dev, "Failed to stop TX queue %u before al=
-loc\n", txq->txqno);
-> +               goto err_free_req;
-> +       }
-> +       /* Publish the queue before unmasking its interrupts: an interrup=
-t
-> +        * that fires in between must find a valid txq, or the sources it
-> +        * masks are never unmasked again.  Not before the stop: the erro=
-r
-> +        * path above frees the queue, so it must never have been visible=
-.
-> +        */
-> +       smp_store_release(&drv_info->txq[txq->txqno], txq);
-> +       txq->tx_started =3D false;
-> +       mtk_cldma_setup_start_addr(drv_info, DIR_TX, txq->txqno,
-> +                                  txq->req_pool[0].gpd_dma_addr);
-> +       mtk_cldma_unmask_intr(drv_info, DIR_TX, txq->txqno, QUEUE_ERROR);
-> +       mtk_cldma_unmask_intr(drv_info, DIR_TX, txq->txqno, QUEUE_XFER_DO=
-NE);
-> +
-> +       return txq;
-> +
-> +err_free_req:
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               req =3D txq->req_pool + i;
-> +               if (!req->gpd)
-> +                       break;
-> +               dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_=
-dma_addr);
-> +       }
-> +       kfree(txq->req_pool);
-> +err_free_txq:
-> +       kfree(txq);
-> +       return NULL;
-> +}
-> +
-> +/* The slot at free_idx may hold a descriptor the device completed but
-> + * tx_done_work has not reaped yet; a START there parks the engine on HW=
-O=3D0
-> + * and RESUME never moves it past that.  Start at the first slot the dev=
-ice
-> + * still owns.
-> + */
-> +static u32 mtk_cldma_tx_start_idx(struct txq *txq)
-> +{
-> +       u32 idx =3D txq->free_idx;
-> +       struct tx_req *req;
-> +       int i;
-> +
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               req =3D txq->req_pool + idx;
-> +               if (!req->skb || (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_=
-FLAG_HWO))
-> +                       return idx;
-> +               idx =3D (idx + 1) % txq->nr_gpds;
-> +       }
-> +
-> +       return txq->free_idx;
-> +}
-> +
-> +/* mtk_cldma_drv_init() rewrites IP-global configuration (including the =
-interrupt
-> + * mask) and mtk_cldma_drv_reset() wipes every queue of the instance, so=
- all
-> + * queues still published in drv_info have to be re-armed, not only the =
-one
-> + * that triggered the reset.  A queue already unpublished (NULL slot) is=
- being
-> + * torn down and is deliberately left stopped.
-> + */
-> +static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
-> +{
-> +       struct tx_req *req;
-> +       struct txq *txq;
-> +       struct rxq *rxq;
-> +       int i;
-> +
-> +       /* The caller holds rearm_lock from the reset to the end of the r=
-e-arm:
-> +        * no queue is kicked or resumed while the instance has no addres=
-ses.
-> +        */
-> +       lockdep_assert_held(&drv_info->rearm_lock);
-> +
-> +       mtk_cldma_drv_init(drv_info);
-> +
-> +       for (i =3D 0; i < HW_QUE_NUM; i++) {
-> +               txq =3D drv_info->txq[i];
-> +               if (txq) {
-> +                       spin_lock(&txq->ring_lock);
-> +                       req =3D txq->req_pool + mtk_cldma_tx_start_idx(tx=
-q);
-> +                       mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
-> +                                                  req->gpd_dma_addr);
-> +                       if (READ_ONCE(txq->tx_started)) {
-> +                               /* An XFER_DONE may have been lost in the=
- reset;
-> +                                * without this free_idx never advances.
-> +                                */
-> +                               queue_work(drv_info->wq, &txq->tx_done_wo=
-rk);
-> +                               /* nothing left to send: start_xfer() STA=
-RTs */
-> +                               if (!(req->gpd->tx_gpd.gpd_flags & CLDMA_=
-GPD_FLAG_HWO))
-> +                                       WRITE_ONCE(txq->tx_started, false=
-);
-> +                       }
-> +                       mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_=
-ERROR);
-> +                       mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_=
-XFER_DONE);
-> +                       if (READ_ONCE(txq->tx_started))
-> +                               mtk_cldma_start_queue(drv_info, DIR_TX, i=
-);
-> +                       spin_unlock(&txq->ring_lock);
-> +               }
-> +
-> +               rxq =3D drv_info->rxq[i];
-> +               if (rxq) {
-> +                       mtk_cldma_unmask_intr(drv_info, DIR_RX, i, QUEUE_=
-ERROR);
-> +                       mtk_cldma_unmask_intr(drv_info, DIR_RX, i, QUEUE_=
-XFER_DONE);
-> +                       /* free_idx belongs to rx_done_work, which may be=
- halfway
-> +                        * through a packet: let it program the start add=
-ress
-> +                        * once it reaches a consistent point.
-> +                        */
-> +                       atomic_set(&rxq->need_restart, 1);
-> +                       queue_work(drv_info->wq, &rxq->rx_done_work);
-> +               }
-> +       }
-> +}
-> +
-> +static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqn=
-o)
-> +{
-> +       struct mtk_md_dev *mdev;
-> +       struct tx_req *req;
-> +       struct txq *txq;
-> +       struct trb *trb;
-> +       int irq_id;
-> +       int i, ret;
-> +
-> +       mdev =3D drv_info->mdev;
-> +
-> +       txq =3D drv_info->txq[txqno];
-> +       /* Unpublish before teardown. No release is needed, there is no
-> +        * prior store to expose.
-> +        */
-> +       WRITE_ONCE(drv_info->txq[txqno], NULL);
-> +       /* stop HW tx transaction; -ENODEV means the link is dead, so the
-> +        * device cannot be walking the ring and the free may proceed.
-> +        */
-> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_TX, txqno);
-> +       if (ret =3D=3D -ETIMEDOUT) {
-> +               dev_err(mdev->dev, "TX queue %u stop timed out, resetting=
- CLDMA%d\n",
-> +                       txqno, drv_info->hw_id);
-> +               /* One rearm_lock section from the reset to the re-arm: n=
-o queue
-> +                * may be resumed or started in between, while it has no =
-address.
-> +                */
-> +               mutex_lock(&drv_info->rearm_lock);
-> +               mtk_cldma_drv_reset(drv_info);
-> +               ret =3D mtk_cldma_stop_queue(drv_info, DIR_TX, txqno);
-> +               /* the reset took the whole instance down with this queue=
- */
-> +               mtk_cldma_rearm_queues(drv_info);
-> +               mutex_unlock(&drv_info->rearm_lock);
-> +       }
-> +       txq->tx_started =3D false;
-> +
-> +       irq_id =3D mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
-> +       synchronize_irq(irq_id);
-> +       /* flush on-going work */
-> +       flush_work(&txq->tx_done_work);
-> +       mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
-> +       mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
-> +
-> +       if (ret =3D=3D -ETIMEDOUT) {
-> +               /* Still a live DMA target: leak the ring rather than han=
-d it
-> +                * back to the allocator.
-> +                */
-> +               dev_err(mdev->dev, "TX queue %u cannot be stopped, leakin=
-g its ring\n",
-> +                       txqno);
-> +               return;
-> +       }
-> +
-> +       /* Free tx req resource. No ring_lock is taken here: txq was alre=
-ady
-> +        * unpublished from drv_info->txq[] above, so no new producer can=
- enter,
-> +        * and synchronize_irq() plus flush_work() have retired the consu=
-mer.
-> +        */
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               req =3D txq->req_pool + txq->free_idx;
-> +               if (req->skb) {
-> +                       dma_unmap_single(mdev->dev, req->data_dma_addr,
-> +                                        req->data_len, DMA_TO_DEVICE);
-> +                       trb =3D (struct trb *)req->skb->cb;
-> +                       trb->status =3D -EPIPE;
-> +                       trb->trb_complete(req->skb);
-> +               }
-> +               dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_=
-dma_addr);
-> +               txq->free_idx =3D (txq->free_idx + 1) % txq->nr_gpds;
-> +       }
-> +
-> +       kfree(txq->req_pool);
-> +       kfree(txq);
-> +}
-> +
-> +static void mtk_cldma_rxq_alloc_cancel(struct cldma_drv_info *drv_info, =
-struct rx_req *req)
-> +{
-> +       struct mtk_md_dev *mdev =3D drv_info->mdev;
-> +
-> +       if (req->skb) {
-> +               if (!dma_mapping_error(mdev->dev, req->data_dma_addr))
-> +                       dma_unmap_single(mdev->dev, req->data_dma_addr,
-> +                                        req->mtu, DMA_FROM_DEVICE);
-> +               req->data_dma_addr =3D 0;
-> +               dev_kfree_skb_any(req->skb);
-> +       }
-> +       dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_dma_addr=
-);
-> +}
-> +
-> +static struct rxq *mtk_cldma_rxq_alloc(struct cldma_drv_info *drv_info, =
-struct queue_info *que,
-> +                                      struct sk_buff *skb)
-> +{
-> +       struct trb_open_priv *trb_open_priv =3D (struct trb_open_priv *)s=
-kb->data;
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct mtk_md_dev *mdev;
-> +       struct rx_req *next;
-> +       struct rx_req *req;
-> +       struct rxq *rxq;
-> +       int ret;
-> +       int i;
-> +
-> +       mdev =3D drv_info->mdev;
-> +
-> +       rxq =3D kzalloc_obj(*rxq);
-> +       if (!rxq)
-> +               return NULL;
-> +
-> +       rxq->que =3D que;
-> +       rxq->drv_info =3D drv_info;
-> +       rxq->rxqno =3D rxq->que->rxqno;
-> +       if (rxq->que->rx_nr_gpds < MIN_GPD_NUM) {
-> +               dev_err(mdev->dev,
-> +                       "Failed to alloc cldma%d rxq%u due to gpd number =
-< 2\n",
-> +                       drv_info->hw_id, rxq->rxqno);
-> +               goto err_free_rxq;
-> +       }
-> +       rxq->nr_gpds =3D rxq->que->rx_nr_gpds;
-> +       rxq->arg =3D trb->priv;
-> +       rxq->rx_done =3D trb_open_priv->rx_done;
-> +       atomic_set(&rxq->need_exit, 0);
-> +       atomic_set(&rxq->need_restart, 0);
-> +
-> +       rxq->req_pool =3D kzalloc_objs(*rxq->req_pool, rxq->nr_gpds);
-> +       if (!rxq->req_pool)
-> +               goto err_free_rxq;
-> +
-> +       /* setup rx request */
-> +       for (i =3D 0; i < rxq->nr_gpds; i++) {
-> +               req =3D rxq->req_pool + i;
-> +               req->mtu =3D rxq->que->rx_mtu;
-> +               req->gpd =3D dma_pool_zalloc(drv_info->gpd_dma_pool, GFP_=
-KERNEL, &req->gpd_dma_addr);
-> +               if (!req->gpd)
-> +                       goto err_free_req;
-> +               req->skb =3D __dev_alloc_skb(req->mtu, GFP_KERNEL);
-> +               if (!req->skb)
-> +                       goto err_free_req;
-> +               req->data_dma_addr =3D dma_map_single(mdev->dev, req->skb=
-->data,
-> +                                                   req->mtu, DMA_FROM_DE=
-VICE);
-> +               ret =3D dma_mapping_error(mdev->dev, req->data_dma_addr);
-> +               if (unlikely(ret))
-> +                       goto err_free_req;
-> +       }
-> +
-> +       for (i =3D 0; i < rxq->nr_gpds; i++) {
-> +               req =3D rxq->req_pool + i;
-> +               next =3D rxq->req_pool + ((i + 1) % rxq->nr_gpds);
-> +               req->gpd->rx_gpd.gpd_flags |=3D CLDMA_GPD_FLAG_IOC;
-> +               req->gpd->rx_gpd.data_allow_len =3D cpu_to_le16(req->mtu)=
-;
-> +               req->gpd->rx_gpd.next_gpd_ptr_h =3D cpu_to_le32((u64)(nex=
-t->gpd_dma_addr) >> 32);
-> +               req->gpd->rx_gpd.next_gpd_ptr_l =3D cpu_to_le32(next->gpd=
-_dma_addr);
-> +               req->gpd->rx_gpd.data_buff_ptr_h =3D cpu_to_le32((u64)(re=
-q->data_dma_addr) >> 32);
-> +               req->gpd->rx_gpd.data_buff_ptr_l =3D cpu_to_le32(req->dat=
-a_dma_addr);
-> +               if (i !=3D rxq->nr_gpds - 1)
-> +                       req->gpd->rx_gpd.gpd_flags |=3D CLDMA_GPD_FLAG_HW=
-O;
-> +       }
-> +
-> +       INIT_WORK(&rxq->rx_done_work, mtk_cldma_rx_done_work);
-> +
-> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_RX, rxq->rxqno);
-> +       if (ret) {
-> +               dev_warn(mdev->dev, "Failed to stop RX queue %u before al=
-loc\n", rxq->rxqno);
-> +               goto err_free_req;
-> +       }
-> +       /* Publish before unmasking, as for txq above. */
-> +       smp_store_release(&drv_info->rxq[rxq->rxqno], rxq);
-> +       mtk_cldma_setup_start_addr(drv_info, DIR_RX,
-> +                                  rxq->rxqno, rxq->req_pool[0].gpd_dma_a=
-ddr);
-> +       mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-> +       mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
-> +       mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DO=
-NE);
-> +
-> +       return rxq;
-> +
-> +err_free_req:
-> +       for (i =3D 0; i < rxq->nr_gpds; i++) {
-> +               req =3D rxq->req_pool + i;
-> +               if (!req->gpd)
-> +                       break;
-> +               mtk_cldma_rxq_alloc_cancel(drv_info, req);
-> +       }
-> +
-> +       kfree(rxq->req_pool);
-> +err_free_rxq:
-> +       kfree(rxq);
-> +       return NULL;
-> +}
-> +
-> +static void mtk_cldma_rxq_free(struct cldma_drv_info *drv_info, u32 rxqn=
-o)
-> +{
-> +       struct mtk_md_dev *mdev;
-> +       struct rx_req *req;
-> +       struct rxq *rxq;
-> +       int irq_id;
-> +       int i, ret;
-> +
-> +       mdev =3D drv_info->mdev;
-> +
-> +       rxq =3D drv_info->rxq[rxqno];
-> +       /* Unpublish before teardown. No release is needed, there is no
-> +        * prior store to expose.
-> +        */
-> +       WRITE_ONCE(drv_info->rxq[rxqno], NULL);
-> +
-> +       /* stop HW rx transaction; -ENODEV means the link is dead, so the
-> +        * device cannot be walking the ring and the free may proceed.
-> +        */
-> +       atomic_set(&rxq->need_exit, 1);
-> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_RX, rxqno);
-> +       if (ret =3D=3D -ETIMEDOUT) {
-> +               dev_err(mdev->dev, "RX queue %u stop timed out, resetting=
- CLDMA%d\n",
-> +                       rxqno, drv_info->hw_id);
-> +               /* One rearm_lock section from the reset to the re-arm: n=
-o queue
-> +                * may be resumed or started in between, while it has no =
-address.
-> +                */
-> +               mutex_lock(&drv_info->rearm_lock);
-> +               mtk_cldma_drv_reset(drv_info);
-> +               ret =3D mtk_cldma_stop_queue(drv_info, DIR_RX, rxqno);
-> +               /* the reset took the whole instance down with this queue=
- */
-> +               mtk_cldma_rearm_queues(drv_info);
-> +               mutex_unlock(&drv_info->rearm_lock);
-> +       }
-> +
-> +       irq_id =3D mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
-> +       synchronize_irq(irq_id);
-> +       /* not flush_work(): the worker re-queues itself on a refill fail=
-ure */
-> +       cancel_work_sync(&rxq->rx_done_work);
-> +       /* a cancelled pass would have cleared it on its way out */
-> +       mtk_cldma_clear_ip_busy(drv_info);
-> +       /* only now: a worker retired by the cancel unmasks XFER_DONE on =
-its
-> +        * way out
-> +        */
-> +       mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
-> +       mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_ERROR);
-> +
-> +       /* The worker can resume or restart the queue between its need_ex=
-it
-> +        * check and the MMIO write that follows it, so cancel_work_sync(=
-) does
-> +        * not prove the engine was left stopped. Stopping again is idemp=
-otent.
-> +        */
-> +       if (ret !=3D -ETIMEDOUT)
-> +               ret =3D mtk_cldma_stop_queue(drv_info, DIR_RX, rxqno);
-> +
-> +       if (ret =3D=3D -ETIMEDOUT) {
-> +               /* Still a live DMA target: leak the ring rather than han=
-d it
-> +                * back to the allocator.
-> +                */
-> +               dev_err(mdev->dev, "RX queue %u cannot be stopped, leakin=
-g its ring\n",
-> +                       rxqno);
-> +               return;
-> +       }
-> +
-> +       /* free rx req resource */
-> +       for (i =3D 0; i < rxq->nr_gpds; i++) {
-> +               req =3D rxq->req_pool + rxq->free_idx;
-> +               if (req->skb &&
-> +                   !(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO) &&
-> +                   le16_to_cpu(req->gpd->rx_gpd.data_recv_len)) {
-> +                       if (!mtk_cldma_rx_skb_adjust(mdev, req))
-> +                               rxq->rx_done(req->skb, rxq->arg);
-> +                       else
-> +                               dev_kfree_skb_any(req->skb);
-> +                       req->skb =3D NULL;
-> +               }
-> +               if (req->skb) {
-> +                       dma_unmap_single(mdev->dev, req->data_dma_addr,
-> +                                        req->mtu, DMA_FROM_DEVICE);
-> +                       dev_kfree_skb_any(req->skb);
-> +                       req->skb =3D NULL;
-> +               }
-> +               dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_=
-dma_addr);
-> +               rxq->free_idx =3D (rxq->free_idx + 1) % rxq->nr_gpds;
-> +       }
-> +
-> +       kfree(rxq->req_pool);
-> +       kfree(rxq);
-> +}
-> +
-> +/* A TX start address reads zero after the device has switched the block=
-'s
-> + * power domain off.  That clears the configuration and the start addres=
-ses
-> + * of all its TX queues together and stops them, so every queue is re-ar=
-med,
-> + * as after a reset.
-> + */
-> +static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qn=
-o)
-> +{
-> +       u64 val;
-> +
-> +       dev_err(drv_info->mdev->dev,
-> +               "CLDMA%d lost its queue state, re-initializing\n",
-> +               drv_info->hw_id);
-> +
-> +       mtk_cldma_rearm_queues(drv_info);
-> +
-> +       val =3D mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +       if (!val || val =3D=3D U64_MAX)
-> +               return -EIO;
-> +
-> +       return 0;
-> +}
-> +
-> +static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno=
-)
-> +{
-> +       struct txq *txq;
-> +       int ret =3D 0;
-> +       u64 val;
-> +
-> +       txq =3D drv_info->txq[qno];
-> +
-> +       /* a reset in another queue's teardown must not land between the
-> +        * address check and the kick
-> +        */
-> +       mutex_lock(&drv_info->rearm_lock);
-> +       val =3D mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +       if (unlikely(val =3D=3D U64_MAX)) {
-> +               ret =3D -EIO;
-> +               goto out;
-> +       }
-> +
-> +       if (unlikely(!val)) {
-> +               ret =3D mtk_cldma_hw_recovery(drv_info, qno);
-> +               if (ret)
-> +                       goto out;
-> +       }
-> +
-> +       /* Hold ring_lock across programming and kicking the queue so the
-> +        * start address given to the device is the one free_idx still
-> +        * names; tx_done_work advances free_idx under the same lock.
-> +        */
-> +       spin_lock(&txq->ring_lock);
-> +       if (unlikely(!READ_ONCE(txq->tx_started))) {
-> +               mtk_cldma_setup_start_addr(drv_info, DIR_TX, qno,
-> +                                          txq->req_pool[mtk_cldma_tx_sta=
-rt_idx(txq)].gpd_dma_addr);
-> +               mtk_cldma_start_queue(drv_info, DIR_TX, qno);
-> +               WRITE_ONCE(txq->tx_started, true);
-> +       } else {
-> +               mtk_cldma_resume_queue(drv_info, DIR_TX, qno);
-> +       }
-> +       spin_unlock(&txq->ring_lock);
-> +out:
-> +       mutex_unlock(&drv_info->rearm_lock);
-> +       return ret;
-> +}
-> +
-> +int mtk_cldma_init(struct mtk_ctrl_trans *trans)
-> +{
-> +       struct cldma_dev *cd;
-> +
-> +       cd =3D kzalloc_obj(*cd);
-> +       if (!cd)
-> +               return -ENOMEM;
-> +
-> +       cd->trans =3D trans;
-> +       trans->dev =3D cd;
-> +
-> +       return 0;
-> +}
-> +
-> +void mtk_cldma_exit(struct mtk_ctrl_trans *trans)
-> +{
-> +       if (!trans->dev)
-> +               return;
-> +
-> +       kfree(trans->dev);
-> +       trans->dev =3D NULL;
-> +}
-> +
-> +static int mtk_cldma_open(struct cldma_dev *cd, struct sk_buff *skb)
-> +{
-> +       struct trb_open_priv *trb_open_priv =3D (struct trb_open_priv *)s=
-kb->data;
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct cldma_drv_info *drv_info;
-> +       struct queue_info *que;
-> +       struct txq *txq;
-> +       struct rxq *rxq;
-> +       int ret =3D 0;
-> +
-> +       que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-> +       if (unlikely(!que)) {
-> +               trb->status =3D -EINVAL;
-> +               trb->trb_complete(skb);
-> +               return -EINVAL;
-> +       }
-> +       drv_info =3D cd->cldma_drv_info[que->hif_id];
-> +       if (!drv_info) {
-> +               ret =3D -EIO;
-> +               goto out;
-> +       }
-> +
-> +       if (que->tx_mtu =3D=3D 0 || que->rx_mtu =3D=3D 0) {
-> +               dev_err((cd->trans->mdev)->dev,
-> +                       "Failed to enable cldma%d txq%u rxq%u due to wron=
-g mtu\n",
-> +                       drv_info->hw_id, que->txqno, que->rxqno);
-> +               ret =3D -EINVAL;
-> +               goto out;
-> +       }
-> +
-> +       trb_open_priv->tx_mtu =3D que->tx_mtu;
-> +
-> +       if (drv_info->txq[que->txqno] || drv_info->rxq[que->rxqno]) {
-> +               ret =3D -EBUSY;
-> +               goto out;
-> +       }
-> +
-> +       txq =3D mtk_cldma_txq_alloc(drv_info, que);
-> +       if (!txq) {
-> +               ret =3D -ENOMEM;
-> +               goto out;
-> +       }
-> +
-> +       rxq =3D mtk_cldma_rxq_alloc(drv_info, que, skb);
-> +       if (!rxq) {
-> +               ret =3D -ENOMEM;
-> +               mtk_cldma_txq_free(drv_info, txq->txqno);
-> +               goto out;
-> +       }
-> +
-> +out:
-> +       /* -EBUSY leaves the channel open to the submitter, so the count =
-this
-> +        * ENABLE added is released by its eventual DISABLE instead.
-> +        */
-> +       if (ret && ret !=3D -EBUSY)
-> +               cd->trans->usr_cnt[que->hif_id][que->txqno]--;
-> +
-> +       /* Release, so a reader that loads status with acquire also sees
-> +        * the payload written to the skb above.
-> +        */
-> +       smp_store_release(&trb->status, ret);
-> +       trb->trb_complete(skb);
-> +
-> +       return ret;
-> +}
-> +
-> +/* Complete every request left in the ring, with an error unless the dev=
-ice
-> + * already sent it, so no TRB is stranded when the doorbell cannot be ru=
-ng.
-> + */
-> +static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
-> +                               struct txq *txq, int err)
-> +{
-> +       struct mtk_ctrl_trans *trans =3D drv_info->cd->trans;
-> +       struct sk_buff *skb;
-> +       struct trb_srv *srv;
-> +       struct tx_req *req;
-> +       bool was_starved;
-> +       struct trb *trb;
-> +       int i, status;
-> +
-> +       for (i =3D 0; i < txq->nr_gpds; i++) {
-> +               spin_lock(&txq->ring_lock);
-> +
-> +               req =3D txq->req_pool + txq->free_idx;
-> +               if (!req->skb) {
-> +                       spin_unlock(&txq->ring_lock);
-> +                       break;
-> +               }
-> +
-> +               status =3D (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_H=
-WO) ? err : 0;
-> +               req->gpd->tx_gpd.gpd_flags &=3D ~CLDMA_GPD_FLAG_HWO;
-> +
-> +               dma_unmap_single(drv_info->mdev->dev, req->data_dma_addr,
-> +                                req->data_len, DMA_TO_DEVICE);
-> +
-> +               skb =3D req->skb;
-> +               req->data_dma_addr =3D 0;
-> +               req->data_len =3D 0;
-> +               req->skb =3D NULL;
-> +
-> +               txq->free_idx =3D (txq->free_idx + 1) % txq->nr_gpds;
-> +               was_starved =3D atomic_fetch_inc(&txq->req_budget) =3D=3D=
- NO_BUDGET;
-> +
-> +               spin_unlock(&txq->ring_lock);
-> +
-> +               trb =3D (struct trb *)skb->cb;
-> +               trb->status =3D status;
-> +               trb->trb_complete(skb);
-> +
-> +               /* The service may already have been torn down; completin=
-g the
-> +                * TRB is still correct, there is just nobody left to wak=
-e.
-> +                */
-> +               srv =3D trans->trb_srv[0];
-> +               if (was_starved && srv)
-> +                       wake_up(&srv->trb_waitq);
-> +       }
-> +}
-> +
-> +static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
-> +{
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct cldma_drv_info *drv_info;
-> +       struct mtk_md_dev *mdev;
-> +       struct queue_info *que;
-> +       struct txq *txq;
-> +       int ret, err;
-> +
-> +       que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-> +       if (unlikely(!que))
-> +               return -EPIPE;
-> +       drv_info =3D cd->cldma_drv_info[que->hif_id];
-> +       if (unlikely(!drv_info))
-> +               return -EPIPE;
-> +       txq =3D drv_info->txq[que->txqno];
-> +       if (unlikely(!txq))
-> +               return -EPIPE;
-> +
-> +       mdev =3D drv_info->mdev;
-> +
-> +       ret =3D mtk_cldma_start_xfer(drv_info, que->txqno);
-> +       if (unlikely(ret)) {
-> +               dev_err(mdev->dev, "Failed to trigger cldma tx\n");
-> +               /* A failed start does not mean the engine is idle - reco=
-very
-> +                * may already have issued UL_START - and the flush below
-> +                * unmaps the buffers. If the queue cannot be stopped, le=
-ak the
-> +                * requests rather than unmap memory the device still own=
-s.
-> +                */
-> +               err =3D mtk_cldma_stop_queue(drv_info, DIR_TX, que->txqno=
-);
-> +               /* -ENODEV: the link is dead, nothing is walking the ring=
- */
-> +               if (err && err !=3D -ENODEV) {
-> +                       dev_err(mdev->dev,
-> +                               "TX queue %u stop failed, keeping its req=
-uests\n",
-> +                               que->txqno);
-> +                       return ret;
-> +               }
-> +
-> +               spin_lock(&txq->ring_lock);
-> +               WRITE_ONCE(txq->tx_started, false);
-> +               spin_unlock(&txq->ring_lock);
-> +               mtk_cldma_txq_flush(drv_info, txq, ret);
-> +       }
-> +
-> +       return ret;
-> +}
-> +
-> +static int mtk_cldma_close(struct cldma_dev *cd, struct sk_buff *skb)
-> +{
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct cldma_drv_info *drv_info;
-> +       struct queue_info *que;
-> +
-> +       que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-> +       if (unlikely(!que)) {
-> +               trb->status =3D -EPIPE;
-> +               trb->trb_complete(skb);
-> +               return -EPIPE;
-> +       }
-> +       drv_info =3D cd->cldma_drv_info[que->hif_id];
-> +       if (unlikely(!drv_info)) {
-> +               trb->status =3D -EPIPE;
-> +               trb->trb_complete(skb);
-> +               return -EPIPE;
-> +       }
-> +
-> +       if (drv_info->txq[que->txqno])
-> +               mtk_cldma_txq_free(drv_info, que->txqno);
-> +       if (drv_info->rxq[que->rxqno])
-> +               mtk_cldma_rxq_free(drv_info, que->rxqno);
-> +
-> +       trb->status =3D 0;
-> +       trb->trb_complete(skb);
-> +
-> +       return 0;
-> +}
-> +
-> +static int mtk_cldma_txbuf_set(struct cldma_drv_info *drv_info, struct s=
-k_buff *skb,
-> +                              struct tx_req *req)
-> +{
-> +       struct mtk_md_dev *mdev =3D drv_info->mdev;
-> +       int ret;
-> +
-> +       /* Only the linear area is mapped; a nonlinear SKB here would be
-> +        * silently truncated to skb_headlen().
-> +        */
-> +       if (WARN_ON_ONCE(skb_is_nonlinear(skb)))
-> +               return -EINVAL;
-> +
-> +       req->data_dma_addr =3D dma_map_single(mdev->dev, skb->data,
-> +                                           skb_headlen(skb), DMA_TO_DEVI=
-CE);
-> +       ret =3D dma_mapping_error(mdev->dev, req->data_dma_addr);
-> +       if (unlikely(ret)) {
-> +               req->data_dma_addr =3D 0;
-> +               dev_err_ratelimited(mdev->dev, "Failed to map dma! error:=
-%d\n", ret);
-> +               return -ENOMEM;
-> +       }
-> +
-> +       req->gpd->tx_gpd.data_buff_ptr_h =3D cpu_to_le32((u64)(req->data_=
-dma_addr) >> 32);
-> +       req->gpd->tx_gpd.data_buff_ptr_l =3D cpu_to_le32(req->data_dma_ad=
-dr);
-> +
-> +       return 0;
-> +}
-> +
-> +int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb)
-> +{
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct cldma_drv_info *drv_info;
-> +       struct cldma_dev *cd =3D dev;
-> +       struct queue_info *que;
-> +       struct tx_req *req;
-> +       struct txq *txq;
-> +       int ret;
-> +
-> +       if (unlikely(!cd))
-> +               return -EINVAL;
-> +
-> +       que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-> +       if (unlikely(!que))
-> +               return -EINVAL;
-> +       drv_info =3D cd->cldma_drv_info[que->hif_id];
-> +       if (unlikely(!drv_info))
-> +               return -EINVAL;
-> +
-> +       txq =3D drv_info->txq[que->txqno];
-> +       if (unlikely(!txq))
-> +               return -EINVAL;
-> +
-> +       spin_lock(&txq->ring_lock);
-> +
-> +       if (!atomic_read(&txq->req_budget)) {
-> +               spin_unlock(&txq->ring_lock);
-> +               return -EAGAIN;
-> +       }
-> +
-> +       req =3D txq->req_pool + txq->wr_idx;
-> +       req->gpd->tx_gpd.debug_id =3D 0x01;
-> +       ret =3D mtk_cldma_txbuf_set(drv_info, skb, req);
-> +       if (ret) {
-> +               spin_unlock(&txq->ring_lock);
-> +               return ret;
-> +       }
-> +
-> +       req->gpd->tx_gpd.data_buff_len =3D cpu_to_le16(skb->len);
-> +
-> +       req->data_len =3D skb->len;
-> +       req->skb =3D skb;
-> +
-> +       dma_wmb(); /* ensure req and data msg set done before HWO setup *=
-/
-> +
-> +       req->gpd->tx_gpd.gpd_flags |=3D CLDMA_GPD_FLAG_HWO;
-> +
-> +       txq->wr_idx =3D (txq->wr_idx + 1) % txq->nr_gpds;
-> +       atomic_dec(&txq->req_budget);
-> +
-> +       spin_unlock(&txq->ring_lock);
-> +
-> +       return 0;
-> +}
-> +
-> +int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno)
-> +{
-> +       struct cldma_drv_info *drv_info;
-> +       struct cldma_dev *cd =3D dev;
-> +       struct txq *txq;
-> +
-> +       if (unlikely(hif_id >=3D NR_CLDMA || qno >=3D HW_QUE_NUM || !cd))
-> +               return -EINVAL;
-> +
-> +       drv_info =3D cd->cldma_drv_info[hif_id];
-> +       if (!drv_info)
-> +               return -EINVAL;
-> +       txq =3D drv_info->txq[qno];
-> +       if (!txq)
-> +               return -EINVAL;
-> +       return atomic_read(&txq->req_budget);
-> +}
-> +
-> +static int (*trb_act_tbl[TRB_CMD_MAX])(struct cldma_dev *cd, struct sk_b=
-uff *skb) =3D {
-> +       [TRB_CMD_ENABLE] =3D mtk_cldma_open,
-> +       [TRB_CMD_TX] =3D mtk_cldma_tx,
-> +       [TRB_CMD_DISABLE] =3D mtk_cldma_close,
-> +};
-> +
-> +int mtk_cldma_trb_process(void *dev, struct sk_buff *skb)
-> +{
-> +       struct cldma_dev *cd;
-> +       struct trb *trb;
-> +
-> +       if (!dev || !skb)
-> +               return -EINVAL;
-> +
-> +       cd =3D (struct cldma_dev *)dev;
-> +       trb =3D (struct trb *)skb->cb;
-> +
-> +       if (!(trb->cmd > TRB_CMD_MIN && trb->cmd < TRB_CMD_MAX))
-> +               return -EINVAL;
-> +
-> +       return trb_act_tbl[trb->cmd](cd, skb);
-> +}
-> +
-> +int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que)
-> +{
-> +       struct cldma_drv_info *drv_info;
-> +       struct cldma_dev *cd =3D dev;
-> +       struct mtk_md_dev *mdev;
-> +       struct txq *txq;
-> +       struct rxq *rxq;
-> +
-> +       mdev =3D cd->trans->mdev;
-> +       drv_info =3D cd->cldma_drv_info[que->hif_id];
-> +
-> +       if (!drv_info) {
-> +               dev_err(mdev->dev, "CLDMA%d has not been initialized\n",
-> +                       mtk_cldma_hw_id_tbl[que->hif_id]);
-> +               return -EINVAL;
-> +       }
-> +
-> +       txq =3D drv_info->txq[que->txqno];
-> +       rxq =3D drv_info->rxq[que->rxqno];
-> +       if (!txq || !rxq) {
-> +               dev_err(mdev->dev,
-> +                       "CLDMA%d txq%u rxq%u has not been enabled\n",
-> +                       mtk_cldma_hw_id_tbl[que->hif_id], que->txqno, que=
-->rxqno);
-> +               return -EINVAL;
-> +       }
-> +
-> +       return 0;
-> +}
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.h b/drivers/net/wwan/t9=
-xx/pcie/mtk_cldma.h
-> new file mode 100644
-> index 000000000000..6d67e9133300
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
-> @@ -0,0 +1,115 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only
-> + *
-> + * Copyright (c) 2022, MediaTek Inc.
-> + */
-> +
-> +#ifndef __MTK_CLDMA_H__
-> +#define __MTK_CLDMA_H__
-> +
-> +#include <linux/spinlock.h>
-> +#include <linux/types.h>
-> +#include <linux/workqueue.h>
-> +
-> +#include "../mtk_ctrl_plane.h"
-> +#include "mtk_trans_ctrl.h"
-> +
-> +#define TXQ(N)                                 (N)
-> +#define RXQ(N)                                 (N)
-> +
-> +#define CLDMA_GPD_FLAG_HWO                     BIT(0)
-> +#define CLDMA_GPD_FLAG_IOC                     BIT(7)
-> +
-> +union gpd {
-> +       struct {
-> +               u8 gpd_flags;
-> +               u8 non_used1;
-> +               __le16 data_allow_len;
-> +               __le32 next_gpd_ptr_h;
-> +               __le32 next_gpd_ptr_l;
-> +               __le32 data_buff_ptr_h;
-> +               __le32 data_buff_ptr_l;
-> +               __le16 data_recv_len;
-> +               u8 non_used2;
-> +               u8 debug_id;
-> +       } rx_gpd;
-> +
-> +       struct {
-> +               u8 gpd_flags;
-> +               u8 non_used1;
-> +               u8 non_used2;
-> +               u8 debug_id;
-> +               __le32 next_gpd_ptr_h;
-> +               __le32 next_gpd_ptr_l;
-> +               __le32 data_buff_ptr_h;
-> +               __le32 data_buff_ptr_l;
-> +               __le16 data_buff_len;
-> +               __le16 non_used3;
-> +       } tx_gpd;
-> +} __packed;
-> +
-> +struct rx_req {
-> +       union gpd *gpd;
-> +       u32 mtu;
-> +       struct sk_buff *skb;
-> +       dma_addr_t gpd_dma_addr;
-> +       dma_addr_t data_dma_addr;
-> +};
-> +
-> +struct rxq {
-> +       struct cldma_drv_info *drv_info;
-> +       u32 rxqno;
-> +       struct queue_info *que;
-> +       struct work_struct rx_done_work;
-> +       struct rx_req *req_pool;
-> +       u32 nr_gpds;
-> +       u32 free_idx;
-> +       void *arg;
-> +       /* consumes the skb; the return value is informational */
-> +       int (*rx_done)(struct sk_buff *skb, void *priv);
-> +       atomic_t need_exit;
-> +       /* set when the queue must be programmed and started again after =
-an IP
-> +        * reset; consumed by mtk_cldma_rx_done_work(), the owner of free=
-_idx
-> +        */
-> +       atomic_t need_restart;
-> +};
-> +
-> +struct tx_req {
-> +       union gpd *gpd;
-> +       u32 mtu;
-> +       size_t data_len;
-> +       dma_addr_t data_dma_addr;
-> +       dma_addr_t gpd_dma_addr;
-> +       struct sk_buff *skb;
-> +};
-> +
-> +struct txq {
-> +       struct cldma_drv_info *drv_info;
-> +       u32 txqno;
-> +       struct queue_info *que;
-> +       struct work_struct tx_done_work;
-> +       struct tx_req *req_pool;
-> +       u32 nr_gpds;
-> +       atomic_t req_budget;
-> +       /* ring_lock: serializes the producer (TRB service thread) agains=
-t the
-> +        * consumer (tx_done_work) over req_budget, wr_idx, free_idx and =
-the
-> +        * tx_req/GPD slots they index.
-> +        */
-> +       spinlock_t ring_lock;
-
-So, If serialized via this lock, is there a reason for having
-req_budget as an atomic_t rather than a regular integer?
-
-> +       u32 wr_idx;
-> +       u32 free_idx;
-> +       bool tx_started;
-> +};
-> +
-> +struct cldma_dev {
-> +       struct cldma_drv_info *cldma_drv_info[NR_CLDMA];
-> +       struct mtk_ctrl_trans *trans;
-> +};
-> +
-> +int mtk_cldma_init(struct mtk_ctrl_trans *trans);
-> +void mtk_cldma_exit(struct mtk_ctrl_trans *trans);
-> +int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb);
-> +int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno);
-> +int mtk_cldma_trb_process(void *dev, struct sk_buff *skb);
-> +int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que);
-> +
-> +#endif
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwa=
-n/t9xx/pcie/mtk_cldma_drv.c
-> new file mode 100644
-> index 000000000000..6693528dd230
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-> @@ -0,0 +1,502 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2023, MediaTek Inc.
-> + */
-> +
-> +#include <linux/bits.h>
-> +#include <linux/delay.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/limits.h>
-> +#include <linux/types.h>
-> +
-> +#include "mtk_cldma_drv.h"
-> +#include "../mtk_dev.h"
-> +#include "mtk_pci.h"
-> +#include "mtk_pci_reg.h"
-> +
-> +#define WAIT_QUEUE_STOP                (70)
-> +/* per-queue stride of the L/H start and current address registers */
-> +#define ADDR_STRIDE            (8)
-> +
-> +#define CLDMA0_BASE_ADDR                               (0x1021C000)
-> +#define CLDMA1_BASE_ADDR                               (0x1021E000)
-> +
-> +/* CLDMA IN(Tx) */
-> +#define REG_CLDMA_UL_START_ADDRL_0                     (0x0004)
-> +#define REG_CLDMA_UL_START_ADDRH_0                     (0x0008)
-> +#define REG_CLDMA_UL_STATUS                            (0x0084)
-> +#define REG_CLDMA_UL_START_CMD                         (0x0088)
-> +#define REG_CLDMA_UL_RESUME_CMD                                (0x008C)
-> +#define REG_CLDMA_UL_STOP_CMD                          (0x0090)
-> +#define REG_CLDMA_UL_CFG                               (0x0098)
-> +#define REG_CLDMA_UL_DUMMY_0                           (0x009C)
-> +
-> +/* CLDMA OUT(Rx) */
-> +#define REG_CLDMA_SO_START_CMD                         (0x0400 + 0x01BC)
-> +#define REG_CLDMA_SO_RESUME_CMD                                (0x0400 +=
- 0x01C0)
-> +#define REG_CLDMA_SO_STOP_CMD                          (0x0400 + 0x01C4)
-> +#define REG_CLDMA_SO_DUMMY_0                           (0x0400 + 0x0108)
-> +#define REG_CLDMA_SO_CFG                               (0x0400 + 0x0004)
-> +#define REG_CLDMA_SO_START_ADDRL_0                     (0x0400 + 0x0078)
-> +#define REG_CLDMA_SO_START_ADDRH_0                     (0x0400 + 0x007C)
-> +#define REG_CLDMA_SO_CUR_ADDRL_0                       (0x0400 + 0x00B8)
-> +#define REG_CLDMA_SO_CUR_ADDRH_0                       (0x0400 + 0x00BC)
-> +#define REG_CLDMA_SO_STATUS                            (0x0400 + 0x00F8)
-> +
-> +/* CLDMA MISC */
-> +#define REG_CLDMA_L2TISAR0                             (0x0800 + 0x0010)
-> +#define REG_CLDMA_L2TIMR0                              (0x0800 + 0x0018)
-> +#define REG_CLDMA_L2TIMCR0                             (0x0800 + 0x0020)
-> +#define REG_CLDMA_L2TIMSR0                             (0x0800 + 0x0028)
-> +#define REG_CLDMA_L3TISAR0                             (0x0800 + 0x0030)
-> +#define REG_CLDMA_L3TISAR1                             (0x0800 + 0x0034)
-> +#define REG_CLDMA_L2RISAR0                             (0x0800 + 0x0050)
-> +#define REG_CLDMA_L3RISAR0                             (0x0800 + 0x0070)
-> +#define REG_CLDMA_L3RISAR1                             (0x0800 + 0x0074)
-> +#define REG_CLDMA_IP_BUSY                              (0x0800 + 0x00B4)
-> +#define REG_CLDMA_L3TISAR2                             (0x0800 + 0x00C0)
-> +
-> +#define REG_CLDMA_L2RIMR0                              (0x0800 + 0x00E8)
-> +#define REG_CLDMA_L2RIMCR0                             (0x0800 + 0x00F0)
-> +#define REG_CLDMA_L2RIMSR0                             (0x0800 + 0x00F8)
-> +
-> +#define REG_CLDMA_INT_EAP_USIP_MASK                    (0x0800 + 0x011C)
-> +
-> +#define REG_CLDMA_IP_BUSY_TO_PCIE_MASK_SET             (0x0800 + 0x0198)
-> +#define REG_CLDMA_IP_BUSY_TO_PCIE_MASK_CLR             (0x0800 + 0x019C)
-> +
-> +#define REG_CLDMA_RX_WORK_TO_REG_MASK_SET              (0x0800 + 0x021C)
-> +
-> +/* CLDMA RESET */
-> +#define REG_INFRA_RST0_SET                             (0x120)
-> +#define REG_INFRA_RST0_CLR                             (0x124)
-> +#define REG_CLDMA0_RST_SET_BIT                         (8)
-> +#define REG_CLDMA0_RST_CLR_BIT                         (8)
-> +
-> +const struct cldma_hw_regs mtk_cldma_regs_m9xx =3D {
-> +       .cldma0_base_addr =3D CLDMA0_BASE_ADDR,
-> +       .cldma1_base_addr =3D CLDMA1_BASE_ADDR,
-> +       .reg_cldma_ul_start_addrl_0 =3D REG_CLDMA_UL_START_ADDRL_0,
-> +       .reg_cldma_ul_start_addrh_0 =3D REG_CLDMA_UL_START_ADDRH_0,
-> +       .reg_cldma_ul_status =3D REG_CLDMA_UL_STATUS,
-> +       .reg_cldma_ul_start_cmd =3D REG_CLDMA_UL_START_CMD,
-> +       .reg_cldma_ul_resume_cmd =3D REG_CLDMA_UL_RESUME_CMD,
-> +       .reg_cldma_ul_stop_cmd =3D REG_CLDMA_UL_STOP_CMD,
-> +       .reg_cldma_ul_cfg =3D REG_CLDMA_UL_CFG,
-> +       .reg_cldma_ul_dummy_0 =3D REG_CLDMA_UL_DUMMY_0,
-> +       .reg_cldma_so_start_cmd =3D REG_CLDMA_SO_START_CMD,
-> +       .reg_cldma_so_resume_cmd =3D REG_CLDMA_SO_RESUME_CMD,
-> +       .reg_cldma_so_stop_cmd =3D REG_CLDMA_SO_STOP_CMD,
-> +       .reg_cldma_so_dummy_0 =3D REG_CLDMA_SO_DUMMY_0,
-> +       .reg_cldma_so_cfg =3D REG_CLDMA_SO_CFG,
-> +       .reg_cldma_so_start_addrl_0 =3D REG_CLDMA_SO_START_ADDRL_0,
-> +       .reg_cldma_so_start_addrh_0 =3D REG_CLDMA_SO_START_ADDRH_0,
-> +       .reg_cldma_so_current_addrl_0 =3D REG_CLDMA_SO_CUR_ADDRL_0,
-> +       .reg_cldma_so_current_addrh_0 =3D REG_CLDMA_SO_CUR_ADDRH_0,
-> +       .reg_cldma_so_status =3D REG_CLDMA_SO_STATUS,
-> +       .reg_cldma_l2tisar0 =3D REG_CLDMA_L2TISAR0,
-> +       .reg_cldma_l2timr0 =3D REG_CLDMA_L2TIMR0,
-> +       .reg_cldma_l2timcr0 =3D REG_CLDMA_L2TIMCR0,
-> +       .reg_cldma_l2timsr0 =3D REG_CLDMA_L2TIMSR0,
-> +       .reg_cldma_l3tisar0 =3D REG_CLDMA_L3TISAR0,
-> +       .reg_cldma_l3tisar1 =3D REG_CLDMA_L3TISAR1,
-> +       .reg_cldma_l3tisar2 =3D REG_CLDMA_L3TISAR2,
-> +       .reg_cldma_l2risar0 =3D REG_CLDMA_L2RISAR0,
-> +       .reg_cldma_l2rimr0 =3D REG_CLDMA_L2RIMR0,
-> +       .reg_cldma_l2rimcr0 =3D REG_CLDMA_L2RIMCR0,
-> +       .reg_cldma_l2rimsr0 =3D REG_CLDMA_L2RIMSR0,
-> +       .reg_cldma_l3risar0 =3D REG_CLDMA_L3RISAR0,
-> +       .reg_cldma_l3risar1 =3D REG_CLDMA_L3RISAR1,
-> +       .reg_cldma_ip_busy =3D REG_CLDMA_IP_BUSY,
-> +       .reg_cldma_int_mask =3D REG_CLDMA_INT_EAP_USIP_MASK,
-> +       .reg_cldma_ip_busy_to_pcie_mask_set =3D REG_CLDMA_IP_BUSY_TO_PCIE=
-_MASK_SET,
-> +       .reg_cldma_ip_busy_to_pcie_mask_clr =3D REG_CLDMA_IP_BUSY_TO_PCIE=
-_MASK_CLR,
-> +       .reg_cldma_rx_work_to_reg_mask_set =3D REG_CLDMA_RX_WORK_TO_REG_M=
-ASK_SET,
-> +       .reg_infra_rst0_set =3D REG_INFRA_RST0_SET,
-> +       .reg_infra_rst0_clr =3D REG_INFRA_RST0_CLR,
-> +};
-> +
-> +void mtk_cldma_drv_reset(struct cldma_drv_info *drv_info)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       struct mtk_md_dev *mdev;
-> +       u32 val;
-> +
-> +       mdev =3D drv_info->mdev;
-> +       hw_regs =3D drv_info->hw_regs;
-> +
-> +       val =3D 1 << (REG_CLDMA0_RST_SET_BIT + drv_info->hw_id);
-> +       mtk_pci_write32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst=
-0_set, val);
-> +
-> +       /* Read back to flush the posted write, so the reset is in effect=
- at
-> +        * the device before the pulse is timed and before it is released=
-.
-> +        */
-> +       mtk_pci_read32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0=
-_set);
-> +       udelay(1);
-> +
-> +       val =3D 1 << (REG_CLDMA0_RST_CLR_BIT + drv_info->hw_id);
-> +       mtk_pci_write32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst=
-0_clr, val);
-> +       mtk_pci_read32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0=
-_clr);
-> +
-> +       /* Let the IP leave reset before the callers access its registers=
-. */
-> +       usleep_range(1000, 2000);
-> +}
-> +
-> +void mtk_cldma_drv_init(struct cldma_drv_info *drv_info)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       struct mtk_md_dev *mdev;
-> +       int base;
-> +       u32 val;
-> +
-> +       mdev =3D drv_info->mdev;
-> +       base =3D drv_info->base_addr;
-> +       hw_regs =3D drv_info->hw_regs;
-> +
-> +       /* set CLDMA to 64 bit mode GPD */
-> +       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_ul_cfg);
-> +       val =3D (val & (~(0x7 << 5))) | ((0x4) << 5);
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_cfg, val);
-> +
-> +       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_so_cfg);
-> +       val =3D (val & (~(0x7 << 10))) | ((0x4) << 10) | (1 << 2);
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_cfg, val);
-> +
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_rx_work_to_reg_ma=
-sk_set, ALLQ);
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ip_busy_to_pcie_m=
-ask_set,
-> +                       ALLQ << 16);
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ip_busy_to_pcie_m=
-ask_clr,
-> +                       ALLQ << 24);
-> +
-> +       /* enable interrupt to PCIe */
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_int_mask, 0);
-> +
-> +       /* Bit 0 is ILLEGAL_MEMORY_CHECK_DISABLE.  The check only flags a=
- zero
-> +        * GPD/BD/data pointer, through an L3 interrupt this driver does =
-not
-> +        * service; a stale non-zero address is not covered.  It is off b=
-ecause
-> +        * the TX start addresses read zero after the device has switched=
- the
-> +        * block's power domain off, and a TX submission that reads one
-> +        * re-initializes instead.
-> +        */
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_dummy_0, 1);
-> +       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_dummy_0, 1);
-> +}
-> +
-> +void mtk_cldma_setup_start_addr(struct cldma_drv_info *drv_info, enum mt=
-k_tx_rx dir,
-> +                               u32 qno, dma_addr_t addr)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       unsigned int addr_l;
-> +       unsigned int addr_h;
-> +       int base;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX) {
-> +               addr_l =3D base + hw_regs->reg_cldma_ul_start_addrl_0 + q=
-no * ADDR_STRIDE;
-> +               addr_h =3D base + hw_regs->reg_cldma_ul_start_addrh_0 + q=
-no * ADDR_STRIDE;
-> +       } else {
-> +               addr_l =3D base + hw_regs->reg_cldma_so_start_addrl_0 + q=
-no * ADDR_STRIDE;
-> +               addr_h =3D base + hw_regs->reg_cldma_so_start_addrh_0 + q=
-no * ADDR_STRIDE;
-> +       }
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr_l, (u32)addr);
-> +       mtk_pci_write32(drv_info->mdev, addr_h, (u32)((u64)addr >> 32));
-> +}
-> +
-> +void mtk_cldma_mask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx=
- dir,
-> +                        u32 qno, enum mtk_intr_type type)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       int base;
-> +       u32 addr;
-> +       u32 val;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_l2timsr0;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_l2rimsr0;
-> +
-> +       if (qno =3D=3D ALLQ)
-> +               val =3D qno << type;
-> +       else
-> +               val =3D BIT(qno) << type;
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr, val);
-> +}
-> +
-> +void mtk_cldma_unmask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_=
-rx dir,
-> +                          u32 qno, enum mtk_intr_type type)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       int base;
-> +       u32 addr;
-> +       u32 val;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_l2timcr0;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_l2rimcr0;
-> +
-> +       if (qno =3D=3D ALLQ)
-> +               val =3D qno << type;
-> +       else
-> +               val =3D BIT(qno) << type;
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr, val);
-> +}
-> +
-> +void mtk_cldma_clr_intr_status(struct cldma_drv_info *drv_info, enum mtk=
-_tx_rx dir,
-> +                              u32 qno, enum mtk_intr_type type)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       struct mtk_md_dev *mdev;
-> +       int base;
-> +       u32 addr;
-> +       u32 val;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +       mdev =3D drv_info->mdev;
-> +
-> +       if (type =3D=3D QUEUE_ERROR) {
-> +               if (dir =3D=3D DIR_TX) {
-> +                       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_=
-cldma_l3tisar0);
-> +                       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l=
-3tisar0, val);
-> +                       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_=
-cldma_l3tisar1);
-> +                       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l=
-3tisar1, val);
-> +                       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_=
-cldma_l3tisar2);
-> +                       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l=
-3tisar2, val);
-> +               } else {
-> +                       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_=
-cldma_l3risar0);
-> +                       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l=
-3risar0, val);
-> +                       val =3D mtk_pci_read32(mdev, base + hw_regs->reg_=
-cldma_l3risar1);
-> +                       mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l=
-3risar1, val);
-> +               }
-> +       }
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_l2tisar0;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_l2risar0;
-> +
-> +       if (qno =3D=3D ALLQ)
-> +               val =3D qno << type;
-> +       else
-> +               val =3D BIT(qno) << type;
-> +
-> +       mtk_pci_write32(mdev, addr, val);
-> +       val =3D mtk_pci_read32(mdev, addr);
-> +}
-> +
-> +u32 mtk_cldma_check_intr_status(struct cldma_drv_info *drv_info, enum mt=
-k_tx_rx dir,
-> +                               u32 qno, enum mtk_intr_type type)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       u32 addr, val, sta;
-> +       int base;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_l2tisar0;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_l2risar0;
-> +
-> +       val =3D mtk_pci_read32(drv_info->mdev, addr);
-> +       if (val =3D=3D LINK_ERROR_VAL)
-> +               sta =3D val;
-> +       else if (qno =3D=3D ALLQ)
-> +               sta =3D (val >> type) & 0xFF;
-> +       else
-> +               sta =3D (val >> type) & BIT(qno);
-> +
-> +       return sta;
-> +}
-> +
-> +void mtk_cldma_start_queue(struct cldma_drv_info *drv_info, enum mtk_tx_=
-rx dir, u32 qno)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       u32 val =3D BIT(qno);
-> +       int base;
-> +       u32 addr;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_ul_start_cmd;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_so_start_cmd;
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr, val);
-> +}
-> +
-> +void mtk_cldma_resume_queue(struct cldma_drv_info *drv_info, enum mtk_tx=
-_rx dir, u32 qno)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       u32 val =3D BIT(qno);
-> +       int base;
-> +       u32 addr;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_ul_resume_cmd;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_so_resume_cmd;
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr, val);
-> +}
-> +
-> +static u32 mtk_cldma_queue_status(struct cldma_drv_info *drv_info, enum =
-mtk_tx_rx dir, u32 qno)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       int base;
-> +       u32 addr;
-> +       u32 val;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_ul_status;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_so_status;
-> +
-> +       val =3D mtk_pci_read32(drv_info->mdev, addr);
-> +
-> +       if (qno =3D=3D ALLQ || val =3D=3D LINK_ERROR_VAL)
-> +               return val;
-> +
-> +       return val & BIT(qno);
-> +}
-> +
-> +int mtk_cldma_stop_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx=
- dir, u32 qno)
-> +{
-> +       u32 val =3D (qno =3D=3D ALLQ) ? qno : BIT(qno);
-> +       const struct cldma_hw_regs *hw_regs;
-> +       unsigned int active;
-> +       int base;
-> +       u32 addr;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +
-> +       if (dir =3D=3D DIR_TX)
-> +               addr =3D base + hw_regs->reg_cldma_ul_stop_cmd;
-> +       else
-> +               addr =3D base + hw_regs->reg_cldma_so_stop_cmd;
-> +
-> +       mtk_pci_write32(drv_info->mdev, addr, val);
-> +
-> +       if (read_poll_timeout(mtk_cldma_queue_status, active,
-> +                             active =3D=3D LINK_ERROR_VAL || !active,
-> +                             WAIT_QUEUE_STOP, WAIT_QUEUE_STOP * 10, fals=
-e,
-> +                             drv_info, dir, qno))
-> +               return -ETIMEDOUT;
-> +
-> +       /* An all-ones read means the link is dead, not that the queue
-> +        * stopped; let the caller tell the two apart.
-> +        */
-> +       if (active =3D=3D LINK_ERROR_VAL)
-> +               return -ENODEV;
-> +
-> +       return 0;
-> +}
-> +
-> +void mtk_cldma_clear_ip_busy(struct cldma_drv_info *drv_info)
-> +{
-> +       mtk_pci_write32(drv_info->mdev, drv_info->base_addr +
-> +                       drv_info->hw_regs->reg_cldma_ip_busy, 0x01);
-> +}
-> +
-> +void mtk_cldma_get_intr_status(struct cldma_drv_info *drv_info, u32 *tx_=
-sta, u32 *rx_sta)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       struct mtk_md_dev *mdev;
-> +       u32 tx_mask, rx_mask;
-> +       int base;
-> +
-> +       mdev =3D drv_info->mdev;
-> +       base =3D drv_info->base_addr;
-> +       hw_regs =3D drv_info->hw_regs;
-> +
-> +       *tx_sta =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2tisa=
-r0);
-> +       tx_mask =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2timr=
-0);
-> +       *rx_sta =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2risa=
-r0);
-> +       rx_mask =3D mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2rimr=
-0);
-> +
-> +       *tx_sta =3D (*tx_sta) & (~tx_mask);
-> +       *rx_sta =3D (*rx_sta) & (~rx_mask);
-> +
-> +       if (*tx_sta) {
-> +               /* TX XFER_DONE and QUEUE_ERROR mask */
-> +               mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2timsr0,=
- *tx_sta);
-> +               /* TX XFER_DONE clear */
-> +               mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2tisar0,
-> +                               (*tx_sta) & (0xFF << QUEUE_XFER_DONE));
-> +       }
-> +
-> +       if (*rx_sta) {
-> +               /* RX XFER_DONE and QUEUE_ERROR mask */
-> +               mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2rimsr0,=
- *rx_sta);
-> +               /* RX XFER_DONE clear */
-> +               mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2risar0,
-> +                               (*rx_sta) & (0xFF << QUEUE_XFER_DONE));
-> +       }
-> +}
-> +
-> +u64 mtk_cldma_get_tx_start_addr(struct cldma_drv_info *drv_info, u32 qno=
-)
-> +{
-> +       const struct cldma_hw_regs *hw_regs =3D drv_info->hw_regs;
-> +       struct mtk_md_dev *mdev =3D drv_info->mdev;
-> +       int base =3D drv_info->base_addr;
-> +       u32 addr_h, addr_l;
-> +
-> +       addr_l =3D mtk_pci_read32(mdev,
-> +                               base + hw_regs->reg_cldma_ul_start_addrl_=
-0 + qno * ADDR_STRIDE);
-> +       addr_h =3D mtk_pci_read32(mdev,
-> +                               base + hw_regs->reg_cldma_ul_start_addrh_=
-0 + qno * ADDR_STRIDE);
-> +       /* as for the RX cursor: either all-ones half means link loss */
-> +       if (addr_h =3D=3D LINK_ERROR_VAL || addr_l =3D=3D LINK_ERROR_VAL)
-> +               return U64_MAX;
-> +
-> +       return ((u64)addr_h << 32) | addr_l;
-> +}
-> +
-> +u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +       const struct cldma_hw_regs *hw_regs;
-> +       u32 curr_addr_h, curr_addr_l;
-> +       struct mtk_md_dev *mdev;
-> +       u64 addr_h, addr_l;
-> +       int base;
-> +
-> +       hw_regs =3D drv_info->hw_regs;
-> +       base =3D drv_info->base_addr;
-> +       mdev =3D drv_info->mdev;
-> +
-> +       addr_h =3D base + hw_regs->reg_cldma_so_current_addrh_0 + (u64)qn=
-o * ADDR_STRIDE;
-> +       addr_l =3D base + hw_regs->reg_cldma_so_current_addrl_0 + (u64)qn=
-o * ADDR_STRIDE;
-> +       curr_addr_h =3D mtk_pci_read32(mdev, addr_h);
-> +       curr_addr_l =3D mtk_pci_read32(mdev, addr_l);
-> +       /* the cursor may have moved to a GPD with another high word in b=
-etween */
-> +       if (mtk_pci_read32(mdev, addr_h) !=3D curr_addr_h) {
-> +               curr_addr_h =3D mtk_pci_read32(mdev, addr_h);
-> +               curr_addr_l =3D mtk_pci_read32(mdev, addr_l);
-> +       }
-> +       /* no GPD address has an all-ones half, so either one means link =
-loss */
-> +       if (curr_addr_h =3D=3D LINK_ERROR_VAL || curr_addr_l =3D=3D LINK_=
-ERROR_VAL)
-> +               return 0;
-> +       return ((u64)curr_addr_h << 32) | curr_addr_l;
-> +}
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h b/drivers/net/wwa=
-n/t9xx/pcie/mtk_cldma_drv.h
-> new file mode 100644
-> index 000000000000..f7b5018d3a73
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
-> @@ -0,0 +1,109 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only
-> + *
-> + * Copyright (c) 2023, MediaTek Inc.
-> + */
-> +
-> +#ifndef __MTK_CLDMA_DRV_H__
-> +#define __MTK_CLDMA_DRV_H__
-> +
-> +#include "mtk_trans_ctrl.h"
-> +
-> +#define ALLQ                   (0xFF)
-> +#define LINK_ERROR_VAL         (0xFFFFFFFF)
-> +#define CLDMA0_HW_ID           (0)
-> +#define CLDMA1_HW_ID           (1)
-> +
-> +struct cldma_hw_regs {
-> +       u16 reg_cldma_so_cfg;
-> +       u16 reg_cldma_so_start_addrl_0;
-> +       u16 reg_cldma_so_start_addrh_0;
-> +       u16 reg_cldma_so_current_addrl_0;
-> +       u16 reg_cldma_so_current_addrh_0;
-> +       u16 reg_cldma_so_status;
-> +       u16 reg_cldma_l2rimr0;
-> +       u16 reg_cldma_l2rimcr0;
-> +       u16 reg_cldma_l2rimsr0;
-> +       u16 reg_cldma_int_mask;
-> +       u16 reg_cldma_ip_busy_to_pcie_mask_set;
-> +       u16 reg_cldma_ip_busy_to_pcie_mask_clr;
-> +       u16 reg_cldma_rx_work_to_reg_mask_set;
-> +       u16 reg_infra_rst0_set;
-> +       u16 reg_infra_rst0_clr;
-> +       u32 cldma0_base_addr;
-> +       u32 cldma1_base_addr;
-> +       u32 reg_cldma_ul_start_addrl_0;
-> +       u32 reg_cldma_ul_start_addrh_0;
-> +       u32 reg_cldma_ul_status;
-> +       u32 reg_cldma_ul_start_cmd;
-> +       u32 reg_cldma_ul_resume_cmd;
-> +       u32 reg_cldma_ul_stop_cmd;
-> +       u32 reg_cldma_ul_cfg;
-> +       u32 reg_cldma_ul_dummy_0;
-> +       u32 reg_cldma_so_start_cmd;
-> +       u32 reg_cldma_so_resume_cmd;
-> +       u32 reg_cldma_so_stop_cmd;
-> +       u32 reg_cldma_so_dummy_0;
-> +       u32 reg_cldma_l2tisar0;
-> +       u32 reg_cldma_l2timr0;
-> +       u32 reg_cldma_l2timcr0;
-> +       u32 reg_cldma_l2timsr0;
-> +       u32 reg_cldma_l2risar0;
-> +       u32 reg_cldma_l3tisar0;
-> +       u32 reg_cldma_l3tisar1;
-> +       u32 reg_cldma_l3tisar2;
-> +       u32 reg_cldma_l3risar0;
-> +       u32 reg_cldma_l3risar1;
-> +       u32 reg_cldma_ip_busy;
-> +};
-> +
-> +enum mtk_intr_type {
-> +       QUEUE_XFER_DONE =3D 0,
-> +       QUEUE_ERROR =3D 16,
-> +};
-> +
-> +enum mtk_tx_rx {
-> +       DIR_TX,
-> +       DIR_RX,
-> +};
-> +
-> +struct cldma_drv_info {
-> +       int hif_id;
-> +       int hw_id;
-> +       int base_addr;
-> +       int pci_ext_irq_id;
-> +       struct mtk_md_dev *mdev;
-> +       struct cldma_dev *cd;
-> +       struct txq *txq[HW_QUE_NUM];
-> +       struct rxq *rxq[HW_QUE_NUM];
-> +       struct dma_pool *gpd_dma_pool;
-> +       struct workqueue_struct *wq;
-> +       const struct cldma_hw_regs *hw_regs;
-> +       /* serialises the instance reset and re-arm against queue kicks a=
-nd
-> +        * RX resume/restart: no queue is kicked while it has no address
-> +        */
-> +       struct mutex rearm_lock;
-> +};
-> +
-> +extern const struct cldma_hw_regs mtk_cldma_regs_m9xx;
-> +
-> +void mtk_cldma_drv_init(struct cldma_drv_info *drv_info);
-> +void mtk_cldma_drv_reset(struct cldma_drv_info *drv_info);
-> +void mtk_cldma_setup_start_addr(struct cldma_drv_info *drv_info, enum mt=
-k_tx_rx dir,
-> +                               u32 qno, dma_addr_t addr);
-> +void mtk_cldma_mask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx=
- dir,
-> +                        u32 qno, enum mtk_intr_type type);
-> +void mtk_cldma_unmask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_=
-rx dir,
-> +                          u32 qno, enum mtk_intr_type type);
-> +void mtk_cldma_clr_intr_status(struct cldma_drv_info *drv_info, enum mtk=
-_tx_rx dir,
-> +                              u32 qno, enum mtk_intr_type type);
-> +u32 mtk_cldma_check_intr_status(struct cldma_drv_info *drv_info, enum mt=
-k_tx_rx dir,
-> +                               u32 qno, enum mtk_intr_type type);
-> +void mtk_cldma_start_queue(struct cldma_drv_info *drv_info, enum mtk_tx_=
-rx dir, u32 qno);
-> +void mtk_cldma_resume_queue(struct cldma_drv_info *drv_info, enum mtk_tx=
-_rx dir, u32 qno);
-> +int mtk_cldma_stop_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx=
- dir, u32 qno);
-> +void mtk_cldma_clear_ip_busy(struct cldma_drv_info *drv_info);
-> +void mtk_cldma_get_intr_status(struct cldma_drv_info *drv_info, u32 *tx_=
-sta, u32 *rx_sta);
-> +u64 mtk_cldma_get_tx_start_addr(struct cldma_drv_info *drv_info, u32 qno=
-);
-> +u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno)=
-;
-> +
-> +#endif
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx=
-/pcie/mtk_pci.c
-> index 72b8e7043bd1..49046efe0003 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-> @@ -14,6 +14,7 @@
->  #include <linux/pci.h>
->
->  #include "../mtk_dev.h"
-> +#include "mtk_trans_ctrl.h"
->  #include "mtk_pci.h"
->  #include "mtk_pci_reg.h"
->
-> @@ -849,6 +850,28 @@ static void mtk_pci_free_irq(struct mtk_md_dev *mdev=
-)
->                 pci_free_irq(pdev, i, &priv->irq_desc[i]);
+>  #define CREATE_TRACE_POINTS
+>  #include <trace/events/spi-mem.h>
+>  
+> @@ -252,6 +270,111 @@ static bool spi_mem_buswidth_is_valid(u8 buswidth)
+>  	return true;
 >  }
->
-> +static int mtk_pci_dev_init(struct mtk_md_dev *mdev)
+>  
+> +/**
+> + * spi_mem_dummy_cycles_to_bytes() - Convert the dummy phase cycles to bytes
+> + * @op: the SPI memory operation
+> + *
+> + * Return: the number of dummy bytes on success, a negative error code if the
+> + *	   dummy phase cannot be represented as a whole number of bytes.
+> + *	   If @op->dummy.ncycles is zero, @op->dummy.nbytes is returned.
+> + *
+> + * This helper can be used to convert dummy cycles into dummy bytes for
+> + * controllers that can only insert a whole number of dummy bytes.
+> + */
+> +static int spi_mem_dummy_cycles_to_bytes(const struct spi_mem_op *op)
 > +{
-> +       int ret;
+> +	u32 bits;
 > +
-> +       ret =3D mtk_trans_ctrl_init(mdev);
-> +       if (ret) {
-> +               dev_err(mdev->dev, "Failed to initialize control plane: %=
-d\n", ret);
-> +               return ret;
-> +       }
+> +	if (!op->dummy.ncycles)
+> +		return op->dummy.nbytes;
 > +
-> +       return 0;
+> +	if (!op->dummy.buswidth)
+> +		return -EOPNOTSUPP;
+> +
+> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
+> +	if (op->dummy.dtr)
+> +		bits *= 2;
+> +
+> +	if (bits % 8 || bits / 8 > U8_MAX)
+> +		return -EOPNOTSUPP;
+> +
+> +	return bits / 8;
 > +}
 > +
-> +static void mtk_pci_dev_exit(struct mtk_md_dev *mdev)
+> +/**
+> + * spi_mem_dummy_bytes_to_cycles() - Convert the dummy phase bytes to cycles
+> + * @op: the SPI memory operation
+> + *
+> + * Return: the number of dummy clock cycles on success, a negative error code
+> + *	   if the dummy phase cannot be represented as a whole number of clock
+> + *	   cycles. If @op->dummy.nbytes is zero, @op->dummy.ncycles is returned.
+> + *
+> + * This helper can be used to convert inlet operations using dummy bytes
+> + * into operations using dummy cycles.
+> + */
+> +static int spi_mem_dummy_bytes_to_cycles(const struct spi_mem_op *op)
 > +{
-> +       /* remove() can follow a kexec shutdown that already ran this. */
-> +       if (!mdev->ctrl_blk)
-> +               return;
+> +	u32 bits, bits_per_cycle;
 > +
-> +       mtk_trans_ctrl_exit(mdev);
+> +	if (!op->dummy.nbytes)
+> +		return op->dummy.ncycles;
+> +
+> +	bits_per_cycle = op->dummy.buswidth;
+> +	if (op->dummy.dtr)
+> +		bits_per_cycle *= 2;
+> +	if (!bits_per_cycle)
+> +		return -EOPNOTSUPP;
+> +
+> +	bits = (u32)op->dummy.nbytes * 8;
+> +	if (bits % bits_per_cycle)
+> +		return -EOPNOTSUPP;
+> +
+> +	bits /= bits_per_cycle;
+> +	if (bits > U8_MAX)
+> +		return -EOPNOTSUPP;
+> +
+> +	return bits;
 > +}
 > +
->  static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_i=
-d *id)
->  {
->         struct device *dev =3D &pdev->dev;
-> @@ -910,9 +933,13 @@ static int mtk_pci_probe(struct pci_dev *pdev, const=
- struct pci_device_id *id)
->         if (ret)
->                 goto free_mhccif;
->
-> +       ret =3D mtk_pci_dev_init(mdev);
-> +       if (ret)
-> +               goto free_irq;
-> +
->         if (!mtk_pci_link_check(mdev)) {
->                 ret =3D -ENOLINK;
-> -               goto free_irq;
-> +               goto dev_exit;
->         }
->
->         pci_set_master(pdev);
-> @@ -920,6 +947,8 @@ static int mtk_pci_probe(struct pci_dev *pdev, const =
-struct pci_device_id *id)
->
->         return 0;
->
-> +dev_exit:
-> +       mtk_pci_dev_exit(mdev);
->  free_irq:
->         mtk_pci_free_irq(mdev);
->  free_mhccif:
-> @@ -941,7 +970,9 @@ static void mtk_pci_remove(struct pci_dev *pdev)
->         struct device *dev =3D &pdev->dev;
->         int i, ret;
->
-> -       /* Silence every source before tearing anything down. */
-> +       mtk_pci_dev_exit(mdev);
-> +
-> +       /* Silence every source before the IRQ and MHCCIF teardown below.=
- */
->         mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, U32_MAX=
-);
->
->         /* Free the handlers before mtk_mhccif_exit() and the vectors aft=
-er
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h b/drivers/net/wwan/=
-t9xx/pcie/mtk_pci_reg.h
-> index a97ad6630dcf..f65a8065d945 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-> @@ -16,6 +16,7 @@
->  #define REG_IMASK_HOST_MSIX_SET_GRP0_0         0x3000
->  #define REG_IMASK_HOST_MSIX_CLR_GRP0_0         0x3080
->  #define REG_IMASK_HOST_MSIX_GRP0_0             0x3100
-> +#define REG_DEV_INFRA_BASE                     0x10001000
->
->  /* mhccif registers */
->  #define MHCCIF_RC2EP_SW_BSY                    0x4
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/ww=
-an/t9xx/pcie/mtk_trans_ctrl.c
-> new file mode 100644
-> index 000000000000..7843c68bff5e
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-> @@ -0,0 +1,609 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
 > +/*
-> + * Copyright (c) 2022, MediaTek Inc.
+> + * Controllers either program the dummy phase in clock cycles or in whole
+> + * bytes. Convert the representation used by the operation to the one the
+> + * controller expects.
+> + *
+> + * Return: 0 if the operation is lossless, -EOPNOTSUPP otherwise.
 > + */
-> +
-> +#include <linux/device.h>
-> +#include <linux/kthread.h>
-> +#include <linux/list.h>
-> +#include <linux/sched.h>
-> +#include <linux/wait.h>
-> +
-> +#include "mtk_cldma.h"
-> +#include "../mtk_ctrl_plane.h"
-> +#include "../mtk_dev.h"
-> +#include "mtk_pci.h"
-> +#include "mtk_trans_ctrl.h"
-> +
-> +#define QUEUE_CHL_MASK 0xFFFF
-> +#define TRB_SRV_NUM    (1)
-> +
-> +/* the number of RX GPDs should be at least two */
-> +static const struct queue_info mtk_queue_info[] =3D {
-> +       {CCCI_CONTROL_TX, CCCI_CONTROL_RX, CLDMA1, TXQ(0), RXQ(0),
-> +        Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
-> +       {CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, CLDMA0, TXQ(0), RXQ(0)=
-,
-> +        Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
-> +};
-> +
-> +static bool mtk_queue_list_is_full(struct mtk_ctrl_trans *trans, struct =
-queue_info *que)
+> +static int spi_mem_convert_dummy(struct spi_mem *mem, struct spi_mem_op *op)
 > +{
-> +       return skb_queue_len_lockless(&trans->trans_list[que->hif_id].skb=
-_list[que->txqno]) >=3D
-> +              SKB_LIST_MAX_LEN;
+> +	struct spi_controller *ctlr = mem->spi->controller;
+> +	int n;
+> +
+> +	if (op->dummy.ncycles) {
+> +		if (spi_mem_controller_is_capable(ctlr, dummy_cycles))
+> +			return 0;
+> +
+> +		n = spi_mem_dummy_cycles_to_bytes(op);
+> +		if (n < 0)
+> +			return n;
+> +
+> +		op->dummy.nbytes = n;
+> +		op->dummy.ncycles = 0;
+> +	} else if (op->dummy.nbytes) {
+> +		if (!spi_mem_controller_is_capable(ctlr, dummy_cycles))
+> +			return 0;
+> +
+> +		n = spi_mem_dummy_bytes_to_cycles(op);
+> +		if (n < 0)
+> +			return n;
+> +
+> +		op->dummy.ncycles = n;
+> +		op->dummy.nbytes = 0;
+> +
+> +		return 0;
+> +	}
+> +
+> +	return 0;
 > +}
 > +
-> +static bool mtk_ctrl_chs_is_busy_or_empty(struct trb_srv *srv)
-> +{
-> +       struct srv_que *srv_que;
-> +       int i;
-> +
-> +       for (i =3D 0; i < NR_CLDMA; i++) {
-> +               list_for_each_entry(srv_que, &srv->srv_q_list[i], list) {
-> +                       struct sk_buff_head *skb_list;
-> +                       struct sk_buff *skb;
-> +                       unsigned long flags;
-> +                       bool is_tx;
-> +
-> +                       skb_list =3D &srv->trans->trans_list[i].skb_list[=
-srv_que->qno];
-> +                       spin_lock_irqsave(&skb_list->lock, flags);
-> +                       skb =3D skb_peek(skb_list);
-> +                       is_tx =3D skb && ((struct trb *)skb->cb)->cmd =3D=
-=3D TRB_CMD_TX;
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       if (!skb)
-> +                               continue;
-> +
-> +                       /* ENABLE and DISABLE use no TX descriptor; gatin=
-g them on
-> +                        * TX budget would make a queue that cannot drain
-> +                        * impossible to close.
-> +                        */
-> +                       if (!is_tx ||
-> +                           mtk_cldma_get_tx_budget(srv->trans->dev, i, s=
-rv_que->qno))
-> +                               return false;
-> +               }
-> +       }
-> +
-> +       return true;
-> +}
-> +
-> +/* With @to_enable, stop at an ENABLE: it and what follows belong to the
-> + * next user of the queue.
-> + */
-> +static void mtk_ctrl_ch_flush(struct sk_buff_head *skb_list, bool to_ena=
-ble)
-> +{
-> +       struct sk_buff *skb;
-> +       struct trb *trb;
-> +
-> +       while ((skb =3D skb_dequeue(skb_list))) {
-> +               trb =3D (struct trb *)skb->cb;
-> +               if (to_enable && trb->cmd =3D=3D TRB_CMD_ENABLE) {
-> +                       skb_queue_head(skb_list, skb);
-> +                       break;
-> +               }
-> +               trb->status =3D -EIO;
-> +               trb->trb_complete(skb);
-> +       }
-> +}
-> +
-> +static void mtk_ctrl_chs_flush(struct trb_srv *srv)
-> +{
-> +       struct srv_que *srv_que;
-> +       int i;
-> +
-> +       for (i =3D 0; i < NR_CLDMA; i++)
-> +               list_for_each_entry(srv_que, &srv->srv_q_list[i], list)
-> +                       mtk_ctrl_ch_flush(&srv->trans->trans_list[i].skb_=
-list[srv_que->qno],
-> +                                         false);
-> +}
-> +
-> +static int mtk_ch_status_check(struct mtk_ctrl_trans *trans, struct sk_b=
-uff *skb)
-> +{
-> +       struct trb *trb =3D (struct trb *)skb->cb;
-> +       struct trb_open_priv *trb_open_priv;
-> +       struct queue_info *que;
-> +       int ret =3D 0;
-> +
-> +       que =3D xa_load(&trans->queue_tbl, trb->channel_id & QUEUE_CHL_MA=
-SK);
-> +
-> +       switch (trb->cmd) {
-> +       case TRB_CMD_ENABLE:
-> +               trb_open_priv =3D (struct trb_open_priv *)skb->data;
-> +               trb_open_priv->log_rg_offset =3D que->log_rg_offset;
-> +               /* Not unwound here.  A rejection below is balanced by th=
-e
-> +                * DISABLE the user issues for every ENABLE failure excep=
-t
-> +                * -EBUSY; a failure inside mtk_cldma_open() is unwound t=
-here,
-> +                * and that DISABLE then finds the count at zero and is r=
-efused.
-> +                */
-> +               trans->usr_cnt[que->hif_id][que->txqno]++;
-> +               if (trans->usr_cnt[que->hif_id][que->txqno] =3D=3D 1)
-> +                       break;
-> +               trb_open_priv->tx_mtu =3D que->tx_mtu;
-> +               if (mtk_cldma_check_ch_cfg(trans->dev, que)) {
-> +                       trb->status =3D -EINVAL;
-> +                       ret =3D -EINVAL;
-> +               } else {
-> +                       trb->status =3D -EBUSY;
-> +                       ret =3D -EBUSY;
-> +               }
-> +               trb->trb_complete(skb);
-> +               break;
-> +       case TRB_CMD_DISABLE:
-> +               if (trans->usr_cnt[que->hif_id][que->txqno] > 0) {
-> +                       trans->usr_cnt[que->hif_id][que->txqno]--;
-> +                       if (!trans->usr_cnt[que->hif_id][que->txqno])
-> +                               break;
-> +               }
-> +               trb->status =3D -EBUSY;
-> +               trb->trb_complete(skb);
-> +               ret =3D -EBUSY;
-> +               break;
-> +       default:
-> +               dev_err((trans->mdev)->dev, "Invalid trb command(%d)\n", =
-trb->cmd);
-> +               ret =3D -EINVAL;
-> +               break;
-> +       }
-> +       return ret;
-> +}
-> +
-> +/* Single consumer per srv_que =E2=80=94 only this kthread dequeues from=
- skb_list.
-> + * This function holds the list lock around every list read (peek, is_la=
-st,
-> + * peek_next, unlink) so a producer inserting a DISABLE at the head cann=
-ot race the
-> + * traversal, but it is dropped across submit and dispatch: those paths
-> + * may allocate with GFP_KERNEL and thus sleep. Dropping the lock there
-> + * is safe because no other consumer can steal the peeked skb.
-> + */
-> +static void mtk_ctrl_trb_handler(struct trb_srv *srv, struct trans_list =
-*trans_list, u32 qno)
-> +{
-> +       struct sk_buff_head *skb_list =3D &trans_list->skb_list[qno];
-> +       struct mtk_ctrl_trans *trans =3D srv->trans;
-> +       struct sk_buff *skb, *skb_next;
-> +       struct trb *trb, *trb_next;
-> +       unsigned long flags;
-> +       bool kick =3D false;
-> +       int loop =3D 0;
-> +       int err;
-> +
-> +       do {
-> +               spin_lock_irqsave(&skb_list->lock, flags);
-> +               skb =3D skb_peek(skb_list);
-> +               if (!skb) {
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       break;
-> +               }
-> +               trb =3D (struct trb *)skb->cb;
-> +
-> +               switch (trb->cmd) {
-> +               case TRB_CMD_ENABLE:
-> +               case TRB_CMD_DISABLE:
-> +                       __skb_unlink(skb, skb_list);
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       err =3D mtk_ch_status_check(trans, skb);
-> +                       if (!err) {
-> +                               kick =3D true;
-> +                               if (trb->cmd =3D=3D TRB_CMD_DISABLE)
-> +                                       mtk_ctrl_ch_flush(skb_list, true)=
-;
-> +                       }
-> +                       break;
-> +               case TRB_CMD_TX:
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       err =3D mtk_cldma_submit_tx(trans->dev, skb);
-> +                       if (err) {
-> +                               if (trans_list->tx_burst_cnt[qno]) {
-> +                                       kick =3D true;
-> +                                       break;
-> +                               }
-> +                               if (err =3D=3D -EAGAIN)
-> +                                       return;
-> +
-> +                               skb_unlink(skb, skb_list);
-> +                               trb->status =3D err;
-> +                               trb->trb_complete(skb);
-> +                               break;
-> +                       }
-> +
-> +                       trans_list->tx_burst_cnt[qno]++;
-> +                       spin_lock_irqsave(&skb_list->lock, flags);
-> +                       if (trans_list->tx_burst_cnt[qno] >=3D TX_BURST_M=
-AX_CNT ||
-> +                           skb_queue_is_last(skb_list, skb)) {
-> +                               kick =3D true;
-> +                       } else {
-> +                               skb_next =3D skb_peek_next(skb, skb_list)=
-;
-> +                               trb_next =3D (struct trb *)skb_next->cb;
-> +                               if (trb_next->cmd !=3D TRB_CMD_TX)
-> +                                       kick =3D true;
-> +                       }
-> +
-> +                       __skb_unlink(skb, skb_list);
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       break;
-> +               default:
-> +                       __skb_unlink(skb, skb_list);
-> +                       spin_unlock_irqrestore(&skb_list->lock, flags);
-> +                       trb->status =3D -EINVAL;
-> +                       trb->trb_complete(skb);
-> +                       break;
-> +               }
-> +
-> +               if (kick) {
-> +                       err =3D mtk_cldma_trb_process(trans->dev, skb);
-> +                       if (err)
-> +                               dev_err_ratelimited((trans->mdev)->dev,
-> +                                                   "Failed to process tr=
-b on queue %u: %d\n",
-> +                                                   qno, err);
-> +                       trans_list->tx_burst_cnt[qno] =3D 0;
-> +                       kick =3D false;
-> +               }
-> +
-> +               loop++;
-> +       } while (loop < TRB_NUM_PER_ROUND);
-> +}
-> +
-> +static void mtk_ctrl_trb_process(struct trb_srv *srv)
-> +{
-> +       struct mtk_ctrl_trans *trans =3D srv->trans;
-> +       struct srv_que *srv_que;
-> +       int i;
-> +
-> +       for (i =3D 0; i < NR_CLDMA; i++)
-> +               list_for_each_entry(srv_que, &srv->srv_q_list[i], list)
-> +                       mtk_ctrl_trb_handler(srv, &trans->trans_list[i], =
-srv_que->qno);
-> +}
-> +
-> +/* Sleeps until a TRB is submitted or a full ring regains budget. */
-> +static int mtk_ctrl_trb_thread(void *args)
-> +{
-> +       struct trb_srv *srv =3D args;
-> +
-> +       for (;;) {
-> +               wait_event_interruptible(srv->trb_waitq,
-> +                                        !mtk_ctrl_chs_is_busy_or_empty(s=
-rv) ||
-> +                                        kthread_should_stop() || kthread=
-_should_park());
-> +               if (kthread_should_stop())
-> +                       break;
-> +
-> +               if (kthread_should_park())
-> +                       kthread_parkme();
-> +
-> +               do {
-> +                       mtk_ctrl_trb_process(srv);
-> +                       cond_resched();
-> +               } while (!mtk_ctrl_chs_is_busy_or_empty(srv) && !kthread_=
-should_stop() &&
-> +                        !kthread_should_park());
-> +       }
-> +       return 0;
-> +}
-> +
-> +static int mtk_ctrl_trb_srv_init(struct mtk_ctrl_trans *trans)
-> +{
-> +       struct srv_que *srv_que;
-> +       struct trb_srv *srv;
-> +       int i, j;
-> +       int ret;
-> +
-> +       for (i =3D 0; i < trans->trb_srv_num; i++) {
-> +               srv =3D kzalloc_obj(*srv);
-> +               if (!srv) {
-> +                       ret =3D -ENOMEM;
-> +                       goto err_free_srv;
-> +               }
-> +
-> +               srv->trans =3D trans;
-> +               trans->trb_srv[i] =3D srv;
-> +
-> +               init_waitqueue_head(&srv->trb_waitq);
-> +               for (j =3D 0; j < NR_CLDMA; j++)
-> +                       INIT_LIST_HEAD(&srv->srv_q_list[j]);
-> +       }
-> +
-> +       for (i =3D 0; i < NR_CLDMA; i++)
-> +               for (j =3D 0; j < HW_QUE_NUM; j++) {
-> +                       srv_que =3D kzalloc_obj(*srv_que);
-> +                       if (!srv_que) {
-> +                               ret =3D -ENOMEM;
-> +                               goto err_free_srv_que;
-> +                       }
-> +                       srv_que->hif_id =3D i;
-> +                       srv_que->qno =3D j;
-> +                       list_add_tail(&srv_que->list, &trans->trb_srv[0]-=
->srv_q_list[i]);
-> +               }
-> +
-> +       for (i =3D 0; i < trans->trb_srv_num; i++) {
-> +               trans->trb_srv[i]->trb_thread =3D kthread_run(mtk_ctrl_tr=
-b_thread, trans->trb_srv[i],
-> +                                                           "mtk_trb_srv%=
-d_%s", i,
-> +                                                           dev_name(tran=
-s->mdev->dev));
-> +               if (IS_ERR(trans->trb_srv[i]->trb_thread)) {
-> +                       ret =3D PTR_ERR(trans->trb_srv[i]->trb_thread);
-> +                       trans->trb_srv[i]->trb_thread =3D NULL;
-> +                       goto err_stop_kthread;
-> +               }
-> +       }
-> +
-> +       return 0;
-> +err_stop_kthread:
-> +       while (--i >=3D 0)
-> +               kthread_stop(trans->trb_srv[i]->trb_thread);
-> +err_free_srv_que:
-> +       for (i =3D 0; i < trans->trb_srv_num; i++) {
-> +               for (j =3D 0; j < NR_CLDMA; j++) {
-> +                       struct srv_que *next_srv_que;
-> +
-> +                       list_for_each_entry_safe(srv_que, next_srv_que,
-> +                                                &trans->trb_srv[i]->srv_=
-q_list[j], list) {
-> +                               list_del(&srv_que->list);
-> +                               kfree(srv_que);
-> +                       }
-> +               }
-> +       }
-> +err_free_srv:
-> +       for (i =3D 0; i < trans->trb_srv_num; i++) {
-> +               if (!trans->trb_srv[i])
-> +                       break;
-> +               kfree(trans->trb_srv[i]);
-> +               trans->trb_srv[i] =3D NULL;
-> +       }
-> +
-> +       return ret;
-> +}
-> +
-> +static void mtk_ctrl_trb_srv_exit(struct mtk_ctrl_trans *trans)
-> +{
-> +       struct srv_que *srv_que, *next_srv_que;
-> +       struct trb_srv *srv;
-> +       int i, j;
-> +
-> +       for (i =3D 0; i < trans->trb_srv_num; i++) {
-> +               srv =3D trans->trb_srv[i];
-> +               if (!srv)
-> +                       continue;
-> +               kthread_stop(srv->trb_thread);
-> +               mtk_ctrl_chs_flush(srv);
-> +               for (j =3D 0; j < NR_CLDMA; j++) {
-> +                       list_for_each_entry_safe(srv_que, next_srv_que,
-> +                                                &trans->trb_srv[i]->srv_=
-q_list[j], list) {
-> +                               list_del(&srv_que->list);
-> +                               kfree(srv_que);
-> +                       }
-> +               }
-> +               trans->trb_srv[i] =3D NULL;
-> +               kfree(srv);
-> +       }
-> +}
-> +
-> +static void mtk_ctrl_remove_queue_tbl(struct mtk_ctrl_trans *trans)
-> +{
-> +       struct queue_info *queue;
-> +       unsigned long index;
-> +
-> +       xa_for_each(&trans->queue_tbl, index, queue) {
-> +               xa_erase(&trans->queue_tbl, index);
-> +               kfree(queue);
-> +       }
-> +       xa_destroy(&trans->queue_tbl);
-> +}
-> +
-> +int mtk_pcie_hif_init(struct mtk_md_dev *mdev)
-> +{
-> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
-> +       const struct queue_info *queue_info;
-> +       struct queue_info *queue;
-> +       struct mtk_ctrl_trans *trans;
-> +       int i, j;
-> +       int ret;
-> +
-> +       trans =3D ctrl_blk->ctrl_hw_priv;
-> +       queue_info =3D trans->queue_info;
-> +
-> +       xa_init(&trans->queue_tbl);
-> +       for (i =3D 0; i < trans->queue_info_num; i++) {
-> +               queue =3D kmemdup(queue_info + i, sizeof(*queue), GFP_KER=
-NEL);
-> +               if (!queue) {
-> +                       ret =3D -ENOMEM;
-> +                       goto err_free_queue_tbl;
-> +               }
-> +               if (queue->txqno >=3D HW_QUE_NUM || queue->rxqno >=3D HW_=
-QUE_NUM ||
-> +                   queue->hif_id >=3D NR_CLDMA) {
-> +                       dev_err(mdev->dev, "Failed to get correct queue i=
-nfo %x\n",
-> +                               queue->rx_chl);
-> +                       kfree(queue);
-> +                       ret =3D -EINVAL;
-> +                       goto err_free_queue_tbl;
-> +               }
-> +               ret =3D xa_insert(&trans->queue_tbl, queue->rx_chl & QUEU=
-E_CHL_MASK, queue,
-> +                               GFP_KERNEL);
-> +               if (ret) {
-> +                       dev_err(mdev->dev, "Insert %x fail, ret: %d\n", q=
-ueue->rx_chl, ret);
-> +                       kfree(queue);
-> +                       goto err_free_queue_tbl;
-> +               }
-> +       }
-> +
-> +       for (i =3D 0; i < NR_CLDMA; i++) {
-> +               for (j =3D 0; j < HW_QUE_NUM; j++) {
-> +                       skb_queue_head_init(&trans->trans_list[i].skb_lis=
-t[j]);
-> +                       trans->trans_list[i].tx_burst_cnt[j] =3D 0;
-> +                       /* usr_cnt tracks the queues rebuilt by mtk_cldma=
-_init()
-> +                        * below, so it must be reset with them. Otherwis=
-e a
-> +                        * count left over from a torn-down cycle makes t=
-he
-> +                        * channel permanently unopenable.
-> +                        */
-> +                       trans->usr_cnt[i][j] =3D 0;
-> +               }
-> +       }
-> +       ret =3D mtk_cldma_init(trans);
-> +       if (ret)
-> +               goto err_free_queue_tbl;
-> +
-> +       ret =3D mtk_ctrl_trb_srv_init(trans);
-> +       if (ret)
-> +               goto err_cldma_exit;
-> +
-> +       mutex_lock(&trans->submit_lock);
-> +       trans->available =3D true;
-> +       mutex_unlock(&trans->submit_lock);
-> +
-> +       return 0;
-> +
-> +err_cldma_exit:
-> +       mtk_cldma_exit(trans);
-> +err_free_queue_tbl:
-> +       mtk_ctrl_remove_queue_tbl(trans);
-> +
-> +       return ret;
-> +}
-> +
-> +int mtk_pcie_hif_exit(struct mtk_md_dev *mdev)
-> +{
-> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
-> +       struct mtk_ctrl_trans *trans;
-> +
-> +       trans =3D ctrl_blk->ctrl_hw_priv;
-> +
-> +       mutex_lock(&trans->submit_lock);
-> +       trans->available =3D false;
-> +       mutex_unlock(&trans->submit_lock);
-> +
-> +       /* Join the service threads before freeing what they dereference:=
- they
-> +        * read trans->dev without a lock, so clearing it cannot stop a
-> +        * consumer that has already loaded the pointer.
-> +        */
-> +       mtk_ctrl_trb_srv_exit(trans);
-> +       mtk_cldma_exit(trans);
-> +
-> +       /* Late submitters may still hold the lock and walk the tree. */
-> +       mutex_lock(&trans->submit_lock);
-> +       mtk_ctrl_remove_queue_tbl(trans);
-> +       mutex_unlock(&trans->submit_lock);
-> +
-> +       return 0;
-> +}
-> +
-> +int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb=
-, bool force_send)
-> +{
-> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
-> +       struct mtk_ctrl_trans *trans;
-> +       struct queue_info *que;
-> +       struct trb *trb;
-> +       int ret;
-> +
-> +       trans =3D ctrl_blk->ctrl_hw_priv;
-> +       trb =3D (struct trb *)skb->cb;
-> +
-> +       mutex_lock(&trans->submit_lock);
-> +
-> +       if (!trans->available) {
-> +               ret =3D -EIO;
-> +               goto unlock;
-> +       }
-> +
-> +       que =3D xa_load(&trans->queue_tbl, trb->channel_id & QUEUE_CHL_MA=
-SK);
-> +       if (!que) {
-> +               dev_warn(mdev->dev, "lookup que fail, ch_id: %x\n",
-> +                        trb->channel_id);
-> +               ret =3D -EINVAL;
-> +               goto unlock;
-> +       }
-> +
-> +       if (mtk_queue_list_is_full(trans, que) && !force_send) {
-> +               ret =3D -EAGAIN;
-> +               goto unlock;
-> +       }
-> +
-> +       if (trb->cmd =3D=3D TRB_CMD_DISABLE) {
-> +               struct sk_buff *last_enable =3D NULL;
-> +               struct sk_buff_head *list;
-> +               struct sk_buff *iter;
-> +               unsigned long flags;
-> +
-> +               /* A disable may overtake queued data, so teardown does n=
-ot
-> +                * wait for a TX backlog, but it must never overtake a pe=
-nding
-> +                * ENABLE for the same queue: a DISABLE consumed before i=
-ts
-> +                * ENABLE closes nothing while the ENABLE then arms rings
-> +                * nobody owns.
-> +                */
-> +               list =3D &trans->trans_list[que->hif_id].skb_list[que->tx=
-qno];
-> +               spin_lock_irqsave(&list->lock, flags);
-> +               skb_queue_walk(list, iter) {
-> +                       if (((struct trb *)iter->cb)->cmd =3D=3D TRB_CMD_=
-ENABLE)
-> +                               last_enable =3D iter;
-> +               }
-> +               if (last_enable)
-> +                       __skb_queue_after(list, last_enable, skb);
-> +               else
-> +                       __skb_queue_head(list, skb);
-> +               spin_unlock_irqrestore(&list->lock, flags);
-> +       } else {
-> +               skb_queue_tail(&trans->trans_list[que->hif_id].skb_list[q=
-ue->txqno], skb);
-> +       }
-> +
-> +       wake_up(&trans->trb_srv[0]->trb_waitq);
-> +       ret =3D 0;
-> +
-> +unlock:
-> +       mutex_unlock(&trans->submit_lock);
-> +       return ret;
-> +}
-> +
-> +int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data)
-> +{
-> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
-> +       struct mtk_ctrl_trans *trans;
-> +       struct queue_info *que;
-> +       int ret;
-> +
-> +       switch (cmd) {
-> +       case HIF_CTRL_CMD_CHECK_TX_FULL:
-> +               trans =3D ctrl_blk->ctrl_hw_priv;
-> +               mutex_lock(&trans->submit_lock);
-> +               if (!trans->available) {
-> +                       ret =3D -EIO;
-> +                       break;
-> +               }
-> +               que =3D xa_load(&trans->queue_tbl,
-> +                             ((union ctrl_hif_cmd_data *)data)->rx_ch & =
-QUEUE_CHL_MASK);
-> +               if (!que) {
-> +                       dev_warn(mdev->dev, "Failed to find que to check =
-tx full\n");
-> +                       ret =3D -EINVAL;
-> +                       break;
-> +               }
-> +               ret =3D mtk_queue_list_is_full(trans, que);
-> +               break;
-> +       default:
-> +               return -EINVAL;
-> +       }
-> +       mutex_unlock(&trans->submit_lock);
-> +
-> +       return ret;
-> +}
-> +
-> +int mtk_trans_ctrl_init(struct mtk_md_dev *mdev)
-> +{
-> +       struct mtk_ctrl_trans *trans;
-> +       struct mtk_ctrl_blk *ctrl_blk;
-> +       int err;
-> +
-> +       trans =3D devm_kzalloc_obj(mdev->dev, *trans);
-> +       if (!trans)
-> +               return -ENOMEM;
-> +       trans->mdev =3D mdev;
-> +       mutex_init(&trans->submit_lock);
-> +       trans->available =3D false;
-> +
-> +       trans->queue_info =3D mtk_queue_info;
-> +       trans->queue_info_num =3D ARRAY_SIZE(mtk_queue_info);
-> +       trans->trb_srv_num =3D TRB_SRV_NUM;
-> +
-> +       err =3D mtk_ctrl_init(mdev);
-> +       if (err)
-> +               return err;
-> +
-> +       ctrl_blk =3D mdev->ctrl_blk;
-> +       ctrl_blk->ctrl_hw_priv =3D trans;
-> +
-> +       return 0;
-> +}
-> +
-> +int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev)
-> +{
-> +       mtk_ctrl_exit(mdev);
-> +
-> +       return 0;
-> +}
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/ww=
-an/t9xx/pcie/mtk_trans_ctrl.h
-> index 1827cb1d4959..c7a6f7b2bac5 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
-> @@ -6,10 +6,79 @@
->  #ifndef __MTK_TRANS_CTRL_H__
->  #define __MTK_TRANS_CTRL_H__
->
-> +#include <linux/list.h>
-> +#include <linux/mutex.h>
-> +#include <linux/skbuff.h>
-> +#include <linux/types.h>
-> +#include <linux/xarray.h>
-> +
->  #include "../mtk_dev.h"
->
-> +#define TRB_SRV_MAX_NUM                        (1)
-> +#define HW_QUE_NUM                     (8)
-> +#define TX_GPD_NUM                     (16)
-> +#define RX_GPD_NUM                     (TX_GPD_NUM)
-> +#define MIN_GPD_NUM                    (2)
-> +#define SKB_LIST_MAX_LEN               (16)
-> +#define TRB_NUM_PER_ROUND              (TX_GPD_NUM)
-> +#define TX_BURST_MAX_CNT               (TX_GPD_NUM / 4 + 1)
-> +
-> +enum mtk_hif_id {
-> +       CLDMA0,
-> +       CLDMA1,
-> +       NR_CLDMA
-> +};
-> +
-> +struct queue_info {
-> +       u32 tx_chl;
-> +       u32 rx_chl;
-> +       enum mtk_hif_id hif_id;
-> +       u32 txqno;
-> +       u32 rxqno;
-> +       u32 tx_mtu;
-> +       u32 rx_mtu;
-> +       u32 tx_nr_gpds;
-> +       u32 rx_nr_gpds;
-> +       u8 log_rg_offset;
-> +};
-> +
-> +struct trans_list {
-> +       struct sk_buff_head skb_list[HW_QUE_NUM];
-> +       u8 tx_burst_cnt[HW_QUE_NUM];
-> +};
-> +
->  struct mtk_ctrl_trans {
-> +       struct trb_srv *trb_srv[TRB_SRV_MAX_NUM];
-> +       struct trans_list trans_list[NR_CLDMA];
-> +       void *dev;
-> +       struct xarray queue_tbl;
->         struct mtk_md_dev *mdev;
-> +       int usr_cnt[NR_CLDMA][HW_QUE_NUM];
-> +       struct mutex submit_lock; /* protects available flag and submit/e=
-xit paths */
-> +       bool available;
-> +       const struct queue_info *queue_info;
-> +       int queue_info_num;
-> +       int trb_srv_num;
-> +};
-> +
-> +struct srv_que {
-> +       u32 hif_id;
-> +       u32 qno;
-> +       struct list_head list;
+>  static int spi_mem_check_op(const struct spi_mem_op *op)
+>  {
+>  	if (!op->cmd.buswidth || !op->cmd.nbytes)
+> @@ -259,9 +382,13 @@ static int spi_mem_check_op(const struct spi_mem_op *op)
+>  
+>  	if ((op->addr.nbytes && !op->addr.buswidth) ||
+>  	    (op->dummy.nbytes && !op->dummy.buswidth) ||
+> +	    (op->dummy.ncycles && !op->dummy.buswidth) ||
+>  	    (op->data.nbytes && !op->data.buswidth))
+>  		return -EINVAL;
+>  
+> +	if (op->dummy.nbytes && op->dummy.ncycles)
+> +		return -EINVAL;
+> +
+>  	if (!spi_mem_buswidth_is_valid(op->cmd.buswidth) ||
+>  	    !spi_mem_buswidth_is_valid(op->addr.buswidth) ||
+>  	    !spi_mem_buswidth_is_valid(op->dummy.buswidth) ||
+> @@ -321,6 +448,9 @@ bool spi_mem_supports_op(struct spi_mem *mem, const struct spi_mem_op *op)
+>  	if (spi_mem_check_op(&eval_op))
+>  		return false;
+>  
+> +	if (spi_mem_convert_dummy(mem, &eval_op))
+> +		return false;
+> +
+>  	return spi_mem_internal_supports_op(mem, &eval_op);
+>  }
+>  EXPORT_SYMBOL_GPL(spi_mem_supports_op);
+> @@ -366,6 +496,7 @@ static void spi_mem_access_end(struct spi_mem *mem)
+>  static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
+>  				 const struct spi_mem_op *op, int exec_op_ret)
+>  {
+> +	int dummy_nbytes = spi_mem_get_dummy_nbytes(op);
+>  	struct spi_statistics *stats;
+>  	u64 len, l2len;
+>  
+> @@ -382,7 +513,7 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
+>  
+>  	/* Use the sum of all lengths as bytes count and histogram value. */
+>  	len = op->cmd.nbytes + op->addr.nbytes;
+> -	len += op->dummy.nbytes + op->data.nbytes;
+> +	len += dummy_nbytes + op->data.nbytes;
+>  	u64_stats_add(&stats->bytes, len);
+>  	l2len = min(fls(len), SPI_STATISTICS_HISTO_SIZE) - 1;
+>  	u64_stats_inc(&stats->transfer_bytes_histo[l2len]);
+> @@ -409,31 +540,41 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
+>  /**
+>   * spi_mem_exec_op() - Execute a memory operation
+>   * @mem: the SPI memory
+> - * @op: the memory operation to execute
+> + * @ro_op: the memory operation to execute (shall not be edited)
+>   *
+>   * Executes a memory operation.
+>   *
+> - * This function first checks that @op is supported and then tries to execute
+> - * it.
+> + * This function first checks that @ro_op is supported and then tries to
+> + * execute it.
+>   *
+>   * Return: 0 in case of success, a negative error code otherwise.
+>   */
+> -int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
+> +int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *ro_op)
+>  {
+>  	unsigned int tmpbufsize, xferpos = 0, totalxferlen = 0;
+>  	struct spi_controller *ctlr = mem->spi->controller;
+> +	struct spi_mem_op wr_op = *ro_op, *op = &wr_op;
+>  	struct spi_transfer xfers[4] = { };
+>  	struct spi_message msg;
+>  	u8 *tmpbuf;
+>  	int ret;
+>  
+>  	/* Make sure the operation frequency is correct before going futher */
+> -	spi_mem_adjust_op_freq(mem, (struct spi_mem_op *)op);
+> +	spi_mem_adjust_op_freq(mem, op);
+> +
+> +	ret = spi_mem_check_op(op);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Also make sure the dummy phase can be consumed by the controller */
+> +	ret = spi_mem_convert_dummy(mem, op);
+> +	if (ret)
+> +		return ret;
+>  
+>  	dev_vdbg(&mem->spi->dev, "[cmd: 0x%02x][%dB addr: %#8llx][%2dB dummy][%4dB data %s] %d%c-%d%c-%d%c-%d%c @ %uHz\n",
+>  		 op->cmd.opcode,
+>  		 op->addr.nbytes, (op->addr.nbytes ? op->addr.val : 0),
+> -		 op->dummy.nbytes,
+> +		 spi_mem_get_dummy_nbytes(op),
+>  		 op->data.nbytes, (op->data.nbytes ? (op->data.dir == SPI_MEM_DATA_IN ? " read" : "write") : "     "),
+>  		 op->cmd.buswidth, op->cmd.dtr ? 'D' : 'S',
+>  		 op->addr.buswidth, op->addr.dtr ? 'D' : 'S',
+> @@ -441,10 +582,6 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
+>  		 op->data.buswidth, op->data.dtr ? 'D' : 'S',
+>  		 op->max_freq ? op->max_freq : mem->spi->max_speed_hz);
+>  
+> -	ret = spi_mem_check_op(op);
+> -	if (ret)
+> -		return ret;
+> -
+>  	if (!spi_mem_internal_supports_op(mem, op))
+>  		return -EOPNOTSUPP;
+>  
+> @@ -472,6 +609,22 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
+>  		}
+>  	}
+>  
+> +	/*
+> +	 * spi_mem_convert_dummy() converted the dummy phase to cycles because
+> +	 * the controller advertised the dummy_cycles capability. The regular
+> +	 * SPI transfer path below builds spi_transfer segments and can only
+> +	 * express the dummy phase in bytes, so convert it back. Reject the
+> +	 * operation if the cycle count cannot be represented exactly.
+> +	 */
+> +	if (op->dummy.ncycles) {
+> +		ret = spi_mem_dummy_cycles_to_bytes(op);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		op->dummy.nbytes = ret;
+> +		op->dummy.ncycles = 0;
+> +	}
+> +
+>  	tmpbufsize = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
+>  
+>  	/*
+> @@ -625,12 +778,22 @@ int spi_mem_adjust_op_size(struct spi_mem *mem, struct spi_mem_op *op)
+>  {
+>  	struct spi_controller *ctlr = mem->spi->controller;
+>  	size_t len;
+> +	int ret;
+> +
+> +	ret = spi_mem_convert_dummy(mem, op);
+> +	if (ret)
+> +		return ret;
+>  
+>  	if (ctlr->mem_ops && ctlr->mem_ops->adjust_op_size)
+>  		return ctlr->mem_ops->adjust_op_size(mem, op);
+>  
+>  	if (!ctlr->mem_ops || !ctlr->mem_ops->exec_op) {
+> -		len = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
+> +		int dummy_nbytes = spi_mem_dummy_cycles_to_bytes(op);
+> +
+> +		if (dummy_nbytes < 0)
+> +			return dummy_nbytes;
+> +
+> +		len = op->cmd.nbytes + op->addr.nbytes + dummy_nbytes;
+>  
+>  		if (len > spi_max_transfer_size(mem->spi))
+>  			return -EINVAL;
+> @@ -701,9 +864,12 @@ u64 spi_mem_calc_op_duration(struct spi_mem *mem, struct spi_mem_op *op)
+>  	ncycles += ((op->cmd.nbytes * 8) / op->cmd.buswidth) / (op->cmd.dtr ? 2 : 1);
+>  	ncycles += ((op->addr.nbytes * 8) / op->addr.buswidth) / (op->addr.dtr ? 2 : 1);
+>  
+> -	/* Dummy bytes are optional for some SPI flash memory operations */
+> -	if (op->dummy.nbytes)
+> -		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) / (op->dummy.dtr ? 2 : 1);
+> +	/* Dummy cycles are optional for some SPI flash memory operations */
+> +	if (op->dummy.ncycles)
+> +		ncycles += op->dummy.ncycles;
+> +	else if (op->dummy.nbytes)
+> +		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) /
+> +			   (op->dummy.dtr ? 2 : 1);
+>  
+>  	ncycles += ((op->data.nbytes * 8) / op->data.buswidth) / (op->data.dtr ? 2 : 1);
+>  
+> @@ -809,6 +975,21 @@ spi_mem_dirmap_create(struct spi_mem *mem,
+>  	desc->mem = mem;
+>  	desc->info = *info;
+>  	desc->info.op_tmpl = &desc->info.primary_op_tmpl;
+> +
+> +	ret = spi_mem_convert_dummy(mem, &desc->info.primary_op_tmpl);
+> +	if (ret) {
+> +		kfree(desc);
+> +		return ERR_PTR(ret);
+> +	}
+> +
+> +	if (desc->info.secondary_op_tmpl.cmd.opcode) {
+> +		ret = spi_mem_convert_dummy(mem, &desc->info.secondary_op_tmpl);
+> +		if (ret) {
+> +			kfree(desc);
+> +			return ERR_PTR(ret);
+> +		}
+> +	}
+> +
+>  	if (ctlr->mem_ops && ctlr->mem_ops->dirmap_create) {
+>  		ret = spi_mem_access_start(mem);
+>  		if (ret) {
+> @@ -819,6 +1000,8 @@ spi_mem_dirmap_create(struct spi_mem *mem,
+>  		ret = ctlr->mem_ops->dirmap_create(desc);
+>  
+>  		spi_mem_access_end(mem);
+> +	} else {
+> +		ret = -EOPNOTSUPP;
+>  	}
+>  
+>  	if (ret) {
+> @@ -1065,6 +1248,7 @@ int spi_mem_poll_status(struct spi_mem *mem,
+>  			u16 timeout_ms)
+>  {
+>  	struct spi_controller *ctlr = mem->spi->controller;
+> +	struct spi_mem_op eval_op = *op;
+>  	int ret = -EOPNOTSUPP;
+>  	int read_status_ret;
+>  	u16 status;
+> @@ -1074,11 +1258,19 @@ int spi_mem_poll_status(struct spi_mem *mem,
+>  		return -EINVAL;
+>  
+>  	if (ctlr->mem_ops && ctlr->mem_ops->poll_status && !spi_get_csgpiod(mem->spi, 0)) {
+> +		ret = spi_mem_check_op(&eval_op);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = spi_mem_convert_dummy(mem, &eval_op);
+> +		if (ret)
+> +			return ret;
+> +
+>  		ret = spi_mem_access_start(mem);
+>  		if (ret)
+>  			return ret;
+>  
+> -		ret = ctlr->mem_ops->poll_status(mem, op, mask, match,
+> +		ret = ctlr->mem_ops->poll_status(mem, &eval_op, mask, match,
+>  						 initial_delay_us, polling_delay_us,
+>  						 timeout_ms);
+>  
+> diff --git a/include/linux/spi/spi-mem.h b/include/linux/spi/spi-mem.h
+> index 0cce6b57242a..fc9f75c0609f 100644
+> --- a/include/linux/spi/spi-mem.h
+> +++ b/include/linux/spi/spi-mem.h
+> @@ -11,6 +11,7 @@
+>  #ifndef __LINUX_SPI_MEM_H
+>  #define __LINUX_SPI_MEM_H
+>  
+> +#include <linux/math.h>
+>  #include <linux/spi/spi.h>
+>  
+>  #define SPI_MEM_OP_CMD(__opcode, __buswidth)			\
+> @@ -75,6 +76,12 @@
+>  		.buswidth = __buswidth,				\
+>  	}
+>  
+> +#define SPI_MEM_OP_DUMMY_CYCLES(__ncycles, __buswidth)		\
+> +	{							\
+> +		.ncycles = __ncycles,				\
+> +		.buswidth = __buswidth,				\
+> +	}
+> +
+>  #define SPI_MEM_DTR_OP_DUMMY(__nbytes, __buswidth)		\
+>  	{							\
+>  		.nbytes = __nbytes,				\
+> @@ -82,6 +89,13 @@
+>  		.dtr = true,					\
+>  	}
+>  
+> +#define SPI_MEM_DTR_OP_DUMMY_CYCLES(__ncycles, __buswidth)	\
+> +	{							\
+> +		.ncycles = __ncycles,				\
+> +		.buswidth = __buswidth,				\
+> +		.dtr = true,					\
+> +	}
+> +
+>  #define SPI_MEM_OP_NO_DUMMY	{ }
+>  
+>  #define SPI_MEM_OP_DATA_IN(__nbytes, __buf, __buswidth)		\
+> @@ -154,10 +168,18 @@ enum spi_mem_data_dir {
+>   *	      address value, so users should make sure the value fits in the
+>   *	      assigned number of bytes.
+>   * @dummy: data for dummy operation
+> - * @dummy.nbytes: number of dummy bytes to send after an opcode or address. Can
+> - *		  be zero if the operation does not require dummy bytes
+> - * @dummy.buswidth: number of IO lanes used to transmit the dummy bytes
+> - * @dummy.dtr: whether the dummy bytes should be sent in DTR mode or not
+> + * @dummy.ncycles: number of dummy clock cycles to insert after an opcode or
+> + *		   address. Can be zero if the operation does not require
+> + *		   dummy cycles. Mutually exclusive with @dummy.nbytes.
+> + * @dummy.nbytes: legacy number of dummy bytes to send after an opcode or
+> + *		  address. Can be zero if the operation does not require dummy
+> + *		  bytes. Mutually exclusive with @dummy.ncycles.
+> + * @dummy.buswidth: number of IO lanes used during the dummy phase. It is
+> + *		    also used to convert @dummy.ncycles to bytes for controllers
+> + *		    that can only insert a whole number of dummy bytes.
+> + * @dummy.dtr: whether the dummy phase is clocked in DTR mode. This only
+> + *	       describes the pin state and does not change the number of
+> + *	       clock cycles.
+>   * @data: the data attributes
+>   * @data.buswidth: number of IO lanes used to send/receive the data
+>   * @data.dtr: whether the data should be sent in DTR mode or not
+> @@ -191,6 +213,7 @@ struct spi_mem_op {
+>  	} addr;
+>  
+>  	struct {
+> +		u8 ncycles;
+>  		u8 nbytes;
+>  		u8 buswidth;
+>  		u8 dtr : 1;
+> @@ -392,6 +415,11 @@ struct spi_controller_mem_ops {
+>   *                   is a pause in the transfer (eg. internal bus contention or
+>   *                   DMA arbitration on an interconnect). Features such as NAND
+>   *                   continuous reads shall not be leveraged.
+> + * @dummy_cycles: Supports programming the exact number of dummy clock cycles.
+> + *                When set, the core converts the legacy @dummy.nbytes to clock
+> + *                cycles. When unset, the core converts @dummy.ncycles to whole
+> + *                dummy bytes for the controller and rejects operations that
+> + *                cannot be converted exactly.
+>   */
+>  struct spi_controller_mem_caps {
+>  	bool dtr;
+> @@ -400,6 +428,7 @@ struct spi_controller_mem_caps {
+>  	bool per_op_freq;
+>  	bool secondary_op_tmpl;
+>  	bool no_cs_assertion;
+> +	bool dummy_cycles;
 >  };
->
-> +struct trb_srv {
-> +       struct list_head srv_q_list[NR_CLDMA];
-> +       struct mtk_ctrl_trans *trans;
-> +       wait_queue_head_t trb_waitq;
-> +       struct task_struct *trb_thread;
-> +};
-> +
-> +int mtk_pcie_hif_init(struct mtk_md_dev *mdev);
-> +int mtk_pcie_hif_exit(struct mtk_md_dev *mdev);
-> +int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb=
-, bool force_send);
-> +int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data);
-> +int mtk_trans_ctrl_init(struct mtk_md_dev *mdev);
-> +int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev);
-> +
->  #endif
->
-> --
-> 2.34.1
->
->
+>  
+>  #define spi_mem_controller_is_capable(ctlr, cap)	\
+> @@ -473,7 +502,7 @@ bool spi_mem_supports_op(struct spi_mem *mem,
+>  			 const struct spi_mem_op *op);
+>  
+>  int spi_mem_exec_op(struct spi_mem *mem,
+> -		    const struct spi_mem_op *op);
+> +		    const struct spi_mem_op *ro_op);
+>  
+>  const char *spi_mem_get_name(struct spi_mem *mem);
+>  
+> diff --git a/include/trace/events/spi-mem.h b/include/trace/events/spi-mem.h
+> index d13f0bcff5e7..9df571d7799d 100644
+> --- a/include/trace/events/spi-mem.h
+> +++ b/include/trace/events/spi-mem.h
+> @@ -22,7 +22,8 @@ TRACE_EVENT(spi_mem_start_op,
+>  
+>  	TP_STRUCT__entry(
+>  		__string(name, mem->name)
+> -		__dynamic_array(u8, op, 1 + op->addr.nbytes + op->dummy.nbytes)
+> +		__dynamic_array(u8, op, 1 + op->addr.nbytes +
+> +				    spi_mem_get_dummy_nbytes(op))
+>  		__dynamic_array(u8, data, op->data.dir == SPI_MEM_DATA_OUT ?
+>  					  min(op->data.nbytes, 64) : 0)
+>  		__field(u32, data_len)
+> @@ -53,7 +54,7 @@ TRACE_EVENT(spi_mem_start_op,
+>  				op->addr.val >> (8 * (op->addr.nbytes - i - 1));
+>  
+>  		memset(((u8 *)__get_dynamic_array(op)) + op->addr.nbytes + 1,
+> -		       0xff, op->dummy.nbytes);
+> +		       0xff, spi_mem_get_dummy_nbytes(op));
+>  
+>  		__entry->data_len = op->data.nbytes;
+>  		__entry->data_buswidth = op->data.buswidth;
+> 
+> -- 
+> 2.56.0
+> 
 
