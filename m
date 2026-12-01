@@ -2,73 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664AD606A33B
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 08:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBA8606A32D
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 08:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OVAQrfQ5;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L9EMPoDZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UGqM38nh;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gumyhL/Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TZYexYrpSiMACB0N6SZEtjJyqCTUeYokIRRT85fUhwE=; b=OVAQrfQ5CH4+Ka
-	qYrv1DbfhIgXozIadezsF3kuamrYLH5WF/CpS6aKKDZTmjzDOLtlmS0PFcMYmNvFI5RQTloyIKqJJ
-	1EiywI25oUBcswWuBW35UzFgTX3dnjyXGd/gnnRIH1/qEy/RZ9Rqs1Jg7uc0jp3SJBcNfKxyzjj3c
-	4lGqGsAR8VJBkavywJ6bRVu4Q4V/x4W5hw4EKLnCoSwEcXQap3gNRyCVjE4YlRt96ngcvMjppO1X/
-	i5MqDwWKGjr3R4JQ1lQEg69mE6gbfOrFTN7Z5xd1VCEl8Q+vJNLte43Sdb5v201r0b9NPAVvzvyiA
-	wHYHuoquXh0tQTFth29A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=O0RyeAPBCnfGCjX7P4oDTOFU9Hw2TIATDi3hXHp7ZAA=; b=UGqM38nh3TCJ6+QgBj1MVNY0aW
+	hyfNNBeizG8+JvU1Urm6SYFDNGiYzaOWxfgcfDdO257kkuzGV4QtBsnDP8JUVgCB2iqUI/4x1YsWm
+	lBd5OlCfI6qxRdRypPMC0fmNM7+vLbx8KAxz3UPduDbB/VhwbSglR6SJOpZLQE1CIf9oo0Vv9wzTe
+	pAHFEaHCwzMTVVxBA6TYUdrmGGjJXPRG1jWVfYkwzu7D1kvZFtRxBS+SWffAcaySY8xdKidRKKiNV
+	OiLGSnNKokUHUE/eYjlI1hUcxKQue+j3qvMnj/X5f+IO0N5YdlAVC3aKiJA58usyAdzOQCItMUF1z
+	FYlL3RKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJ3P-00000006yaL-0iYZ;
-	Tue, 01 Dec 2026 08:17:35 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xYJQP-000000074I4-2lF2;
+	Tue, 01 Dec 2026 08:41:21 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJ3G-00000006yZ5-2pKT;
-	Tue, 01 Dec 2026 08:17:29 +0000
+	id 1xYJQJ-000000074BP-2oPl;
+	Tue, 01 Dec 2026 08:41:20 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796113043;
-	bh=3LjH/9Hge/uFY+GUCbNtv7h5XfkrH7nZJMaz7PdnJXQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L9EMPoDZOivV16DIhUmdtsVog2pISjNU7czvvWjnxQh8FnUe9lvax1poeWGa21f3w
-	 I/EP5sO+YR1t/eWxuxlABlo1BFoMyveRp0yEjm3Gbtr6MGndXfxqjXuR7mrqNguH+B
-	 YCiV6055R0MvwJhUUPYR8x8c2NvlUE0QfCcjLUIhHERcMp5LUZVEnO/evDcF5+33qI
-	 SODgwvatinVR0AUUTIx1Nane5drYg/D2a3CZOKbOt2w3ynHp+csoQERy8/UdaGSkxP
-	 PZsoC12p+BCTbyaZPohGfdxShNiG5OQyu1sAi5fn+5nAUcwYQNDWqK9VmEBwsxL0xU
-	 gRUMiY30KOugQ==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	s=mail; t=1796114473;
+	bh=CYA+25um0biha6Domj8xCOHux+xYgTDqZU9kyKgKgJI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=gumyhL/Qqicl/3vOOkVmQu1HoesYrgx6bXpc8aIpukx2YR9aYznwFEwPT7rBmWKB1
+	 zj3Bu22GEwXYHalBVMuVkkauKmntIvKdyLlyZG92fTzBJDOZuatZDQSznWBOGLsWxP
+	 Ut6evvKl+T4O+hmss7jPrubOpg2uCxIc8i4bnCF+zyg0vJVTDcvgTht7wA/LFVwAzs
+	 dRfJKB08VWhZ9lb6I0gBcu0bY+DZHuNa8zbXtIweTIOv2RLqE3FXCWAj8iqePc42Ug
+	 K6uzwYf9rir0IiQpyRqpb0nMexAgUM7xX8WT41WNGHGunbH2U3QVIO5zj8IK1Mvvbn
+	 0ehOUY1GvnuFQ==
+Received: from yukiji.home (unknown [100.64.0.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C1EBA17E0883;
-	Tue, 01 Dec 2026 09:17:22 +0100 (CET)
-Message-ID: <75ad0788-985f-4405-883e-c56b280c8c50@collabora.com>
-Date: Tue, 1 Dec 2026 09:17:22 +0100
+	(Authenticated sender: laeyraud)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B25C817E0657;
+	Tue, 01 Dec 2026 09:41:12 +0100 (CET)
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Date: Tue, 01 Dec 2026 09:39:49 +0100
+Subject: [PATCH] dt-bindings: serial: mediatek,uart: Add compatible for
+ MT8189 SoC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: phy: mediatek,xsphy: Add support for MT8189
- SoC
-To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>
-Cc: kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQ6CMBBFr0Jm7SRtQa1cxbAo7YizaNF2MCSEu
+ 9vA8v3kv7dBocxUoG82yPTjwnOqoC8N+LdLEyGHymCUuWmjNEax2j4wCI6cAqep4OKyYNe1dPf
+ a2asLUN+fTC9eD/NzODnTd6kBOUcYXSH0c4wsfZNoFTwiulUw7PsfXTifvJoAAAA=
+X-Change-ID: 20261201-mt8189-dt-bindings-uart-443e7c1a85ad
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: kernel@collabora.com, linux-kernel@vger.kernel.org, 
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796114472; l=1546;
+ i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
+ bh=CYA+25um0biha6Domj8xCOHux+xYgTDqZU9kyKgKgJI=;
+ b=qjfRSUUwXijB+r5+FzSg2QPiv22uQlqeAr9LDyCnZuAbBbEdaNSRHVsPv5Nan/hFZZDpZH1Bs
+ DwqaWsN8OSyBJ1RyBcVHFm0I3s27fE/IdryNwm6pXgHCzQkOICZcE0M
+X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
+ pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_001726_935576_0B2A4CEB 
-X-CRM114-Status: UNSURE (   4.56  )
+X-CRM114-CacheID: sfid-20261201_004115_882078_A1E47D01 
+X-CRM114-Status: UNSURE (   9.13  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -81,19 +92,50 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 08:53, Louis-Alexis Eyraud wrote:
-> Add compatible for XS-PHY IP found on MT8189 SoC
-> 
-> Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Add a compatible string for the MT8189 SoC.
+The UART IPs in this chip are fully compatible with the one found in
+MT6577 SoC.
 
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+---
+It was originally sent in series [1] (from v1 to v3) and has been
+split from it without change. The received trailers from series review 
+were also kept.
+
+[1]: https://lore.kernel.org/all/20260924-add-mediatek-genio-520-720-evk-v3-0-2ec5c80677d4@collabora.com/
+---
+ Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+index 5bd8a8853ae0..3f0f4aea0a4c 100644
+--- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
++++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+@@ -47,6 +47,7 @@ properties:
+               - mediatek,mt8183-uart
+               - mediatek,mt8186-uart
+               - mediatek,mt8188-uart
++              - mediatek,mt8189-uart
+               - mediatek,mt8192-uart
+               - mediatek,mt8195-uart
+               - mediatek,mt8365-uart
+
+---
+base-commit: c38c0dcbcf0d701aa9775b6cdfeb219050efde8c
+change-id: 20261201-mt8189-dt-bindings-uart-443e7c1a85ad
+
+Best regards,
+-- 
+Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 
 
