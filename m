@@ -2,109 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873DF606A327
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 19:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D33B606A6A9
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 19:44:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u4I9xJN0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9Hbm8F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XVBUXy0E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=F2WYa01Xa1D1l80dC5gHwXqgLdpdawNLz9ZjZOiCpyY=; b=u4I9xJN0WbpXe0XzuG2okh+Teb
-	KqHRGJqGzRMRjqv5DQm9qXdkz3Jktvo/hgT6zb6r1vruKehNNUgFa3OTaryujc4KoBwE0scBhKZsp
-	HVSW9awscqiOCFocJEFIzJmrMq0sGCqaaE0XF5TRP6D2QgypUgdkc8IIp6meyYg1LzPzeodEWEyVR
-	61xeJceQbcfglOr/ksZkozWZbos+Olm1BfHClHNeA+9H0XhFa5RpURi43xToX2QkGLPE9yl+MQ08u
-	P7kn57JUziwCFLjl38K6OLBrzEoYccHClUzNaYKBRxX7g3bstKh5BSzQc55iRqujMfP4gBnFEF99O
-	hIeeEtUA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZEiu+2uesxZ1HRmQFyQsNWANMfCttYl2TNo7Qqvk1jE=; b=XVBUXy0EbYmeGY
+	flH8XclkEyb+olvZX5A/qIzcz7rRg3Z2+VuqmIYxc39BTv06m4V+L/d1Wtph/rOoEET2ATn7SdrMr
+	sEAJKfHom0dAXvwCpJKLAzqxHCUyl0sqbwTsGtBzBocc7Aa/9LtOXPdENwfs0hBmC1IYDP0Vb+rvS
+	srpD1Sz/Bq7YJxudPmgSthGYwhAqsai+BaS05H+OxvDNMJh2dVWmBxHOl5pjSFRuOL0IxokQFNbiH
+	21pjTL6IS7pZJfk/+uUpdn0gMrjBpxqlqE96+pJsvdU/1snxY3i7CROXq1CizSRJobbGjcS5F3PoP
+	dq3FnZNcLpSrX99to+dQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTHL-000000099YG-2Oqf;
-	Tue, 01 Dec 2026 19:12:40 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYTmU-00000009Fu3-3a6Y;
+	Tue, 01 Dec 2026 19:44:50 +0000
+Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTGz-000000099M5-3lmk;
-	Tue, 01 Dec 2026 19:12:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D115620CE;
-	Tue,  1 Dec 2026 19:12:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152337;
-	b=LN+hfoVZpKiCaau2wMlwomrwZrSn+cu4zaKiNEnSXEOjVew7c3N4H0BZ2zAAGE2inA/h
-	 r+3VKs5getDSXpKKJISQuHTHvHeLdD/wk8ElmNh1BC0uvxqQMFb1+wnnQZhpABlLp8w7p
-	 ZxwroOquQj8mPaNP/Y0m0MepsiVq/8QoA+e1sjIqk+1m3eU/Z1RK6+6/BjrIVLN/Wg/d/
-	 yMSKvC0pU1Esot6gP8H/XNOsuyi+RWHIxlza7nyk6ZehS7VcBQ2N83PwqM5kCPcKg9/2U
-	 YIy17epEqy336lNKoKUnzQ3jzVm5SINyMjE0Tu18DyQvUTPY9Aadue58LimV/LlLpQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152337;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F2WYa01Xa1D1l80dC5gHwXqgLdpdawNLz9ZjZOiCpyY=;
-	b=HpwI3cXb3MrUHuEkocDnnMeHbyHtZ1cT7TIWohLlXFc0zDiw0+RqZsk5s/PvVNLyghmf
-	 szCpRIsykjoqOKLkJQAnnDhTBEc9hg5Ha0NbVJLGuBERatoIkBoZJMaUjYuTNSCGgJAck
-	 2kGOZzjx9Ye5c2QYN4vrvL5A59IjzHAidQzFHPEOyOGEtL65gaKfrqsS6xhrph8Amt2ri
-	 H8QrHQfNSOeltQH4khr+LiBXxoZbZOXtVJ+U5OWbVTJetFRQLNZUYvL/0UxmhXujTcB+6
-	 a9dRUD0z5n5RQVmM09mJz+8Sy4E0dgJA9I1aYnFPqnszSfm1I0TaDruC7VGkblmbaHg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5D4B1F0089C;
-	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152336;
-	bh=F2WYa01Xa1D1l80dC5gHwXqgLdpdawNLz9ZjZOiCpyY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lg9Hbm8FVfFw1C4NHghH5AxbJDZA36ePUS69WPHXQEsy2r6t3rGSYLxoWo5q9f2ka
-	 VPKcGNu/ZrSIpfce+pqCutjOOEx15NgNtMKifuq5T1rn/Trfl/EHIQu+Z4pg5X75zc
-	 1HGcRq1jAsQy/EKHbWxFtDIQbaanR3wwWOUuBb5Bw2Aa57P0/2IGmoSItI5DyTn9MW
-	 L4ksztRIrUy2ElT2YKBywuKyqydQeKDieKDajkMy0eg2jGg4o5yuYA5yMTA/U629h1
-	 q8YASCFMcaxYBQwijQyUxk6bCXlkVuwJPR4Z4Py7QyI47RqIrl9F50lTUv3rQCwFZc
-	 mHMcEfVwYXe9g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 61DF14EF7D;
-	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:12:00 +0400
-Subject: [PATCH 4/4] ASoC: ux500: Do not allocate the DMA data on every DAI
- probe
+	id 1xYTmS-00000009FrV-1UkF
+	for linux-mediatek@lists.infradead.org;
+	Tue, 01 Dec 2026 19:44:49 +0000
+Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYTmO-00AtKQ-0s;
+	Tue, 01 Dec 2026 20:44:44 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH 3/3] pwm: airoha: add support for AN7589
+Date: Tue,  1 Dec 2026 20:44:34 +0100
+Message-Id: <20261201194434.3132187-4-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201194434.3132187-1-john@phrozen.org>
+References: <20261201194434.3132187-1-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-bind-v1-4-2f9fb8031225@mbzuai.ac.ae>
-References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-To: Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Linus Walleij <linusw@kernel.org>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152323; l=2311;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=L6MqdbIStayw2TTOuOHyfHRgdF9zd40ivwu+5XN/cM4=;
- b=RfTgqUCdHCMND2MN2rKn6jL0xv2w96RfREZjYVXGPeWqME5b+4gYoeLPGbHx0M6hWxYsx9X8e
- FOOE86OSIDaC8jrRV/sZ8h9FqW/W5EYUgfdkprReKDCU7uHLieEjg/n
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_114448_546499_405ED1A2 
+X-CRM114-Status: GOOD (  22.85  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,80 +74,267 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
+the channel enable moves out of the map word into a separate register
+at 0xe0, one bit per channel.
 
-ux500_msp_dai_of_probe() is the DAI probe callback and runs every
-time a sound card binds the MSP DAI. It allocates the playback and
-capture struct snd_dmaengine_dai_dma_data with devm_kzalloc_obj() on
-the MSP platform device, so the two allocations are released only
-when that device is unbound and every card bind adds two more.
+Describe both layouts in match data. A SoC with an enable register uses
+it in place of the enable bit of the map word. That register holds 32
+channels, so the channel count moves into the match data as well: 32
+for the AN7589, 33 for the EN7581 as before.
 
-Keep the two structures in struct ux500_msp_i2s_drvdata, which lives
-as long as the platform device is bound, and only fill them in the
-DAI probe.
+The AN7589 PWM controller has no device tree node of its own. The GPIO
+system controller MFD driver registers it as a cell. Match the cell by
+name and use the device tree node of the parent, which is the PWM
+provider.
 
-Fixes: f382acbe163a ("ASoC: ux500: Store DMA data in the DAI differently in the pdata and DT case")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Signed-off-by: John Crispin <john@phrozen.org>
 ---
- sound/soc/ux500/ux500_msp_dai.c | 9 ++-------
- sound/soc/ux500/ux500_msp_dai.h | 4 ++++
- 2 files changed, 6 insertions(+), 7 deletions(-)
+ drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 104 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/ux500/ux500_msp_dai.c b/sound/soc/ux500/ux500_msp_dai.c
-index a8ad64e91936..d191298a6574 100644
---- a/sound/soc/ux500/ux500_msp_dai.c
-+++ b/sound/soc/ux500/ux500_msp_dai.c
-@@ -602,13 +602,8 @@ static int ux500_msp_dai_of_probe(struct snd_soc_dai *dai)
- 	struct snd_dmaengine_dai_dma_data *playback_dma_data;
- 	struct snd_dmaengine_dai_dma_data *capture_dma_data;
- 
--	playback_dma_data = devm_kzalloc_obj(dai->dev, *playback_dma_data);
--	if (!playback_dma_data)
--		return -ENOMEM;
--
--	capture_dma_data = devm_kzalloc_obj(dai->dev, *capture_dma_data);
--	if (!capture_dma_data)
--		return -ENOMEM;
-+	playback_dma_data = &drvdata->playback_dma_data;
-+	capture_dma_data = &drvdata->capture_dma_data;
- 
- 	playback_dma_data->addr = drvdata->msp->tx_rx_addr;
- 	capture_dma_data->addr = drvdata->msp->tx_rx_addr;
-diff --git a/sound/soc/ux500/ux500_msp_dai.h b/sound/soc/ux500/ux500_msp_dai.h
-index 7e63e8c0b5b4..d5d9ec6b120f 100644
---- a/sound/soc/ux500/ux500_msp_dai.h
-+++ b/sound/soc/ux500/ux500_msp_dai.h
-@@ -13,6 +13,8 @@
+diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
+index 0cf6b011520a..14f8948dc6ea 100644
+--- a/drivers/pwm/pwm-airoha.c
++++ b/drivers/pwm/pwm-airoha.c
+@@ -23,6 +23,7 @@
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/pwm.h>
+ #include <linux/regmap.h>
  #include <linux/types.h>
- #include <linux/spinlock.h>
+@@ -53,6 +54,7 @@
+ #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
+ #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
+ #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
++#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
  
-+#include <sound/dmaengine_pcm.h>
+ /* Register map is equal to GPIO flash map */
+ #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
+@@ -61,6 +63,8 @@
+ #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
+ #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
+ 
++#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
 +
- #include "ux500_msp_i2s.h"
+ /* GPIO/SIPO flash map handles 8 pins in one register */
+ #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
+ /* Cycle(Period) registers handles 4 generators in one 32-bit register */
+@@ -78,6 +82,14 @@
+ #define AIROHA_PWM_NUM_GPIO			16
+ #define AIROHA_PWM_NUM_SIPO			17
+ #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_SIPO)
++#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
++
++struct airoha_pwm_soc_data {
++	unsigned int npwm;
++	u32 flash_set_id_mask;
++	u32 flash_en_mask;
++	u32 flash_en_reg;
++};
  
- #define UX500_NBR_OF_DAI	4
-@@ -40,6 +42,8 @@ struct ux500_msp_i2s_drvdata {
- 	unsigned int rx_mask;
- 	int slots;
- 	int slot_width;
-+	struct snd_dmaengine_dai_dma_data playback_dma_data;
-+	struct snd_dmaengine_dai_dma_data capture_dma_data;
+ struct airoha_pwm_bucket {
+ 	/* Concurrent access protected by PWM core */
+@@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
  
- 	/* Clocks */
- 	unsigned int master_clk;
-
+ struct airoha_pwm {
+ 	struct regmap *regmap;
++	const struct airoha_pwm_soc_data *soc;
+ 
+ 	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
+ 
+@@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *pc)
+ 			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
+ }
+ 
++static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
++					unsigned int hwpwm, u32 shift,
++					u32 *addr, u32 *mask)
++{
++	const struct airoha_pwm_soc_data *soc = pc->soc;
++
++	if (!soc->flash_en_reg) {
++		*mask = soc->flash_en_mask << shift;
++		return;
++	}
++
++	*addr = soc->flash_en_reg;
++	*mask = BIT(hwpwm);
++}
++
++static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int hwpwm,
++				   u32 addr, u32 shift, bool enable)
++{
++	u32 mask;
++
++	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
++
++	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
++}
++
++static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int hwpwm,
++				    u32 addr, u32 shift, bool *enabled)
++{
++	u32 mask, val;
++	int ret;
++
++	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
++
++	ret = regmap_read(pc->regmap, addr, &val);
++	if (ret)
++		return ret;
++
++	*enabled = !!(val & mask);
++
++	return 0;
++}
++
+ static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
+ 				       unsigned int hwpwm, int index)
+ {
++	u32 set_id_mask = pc->soc->flash_set_id_mask;
+ 	unsigned int addr;
+ 	u32 shift;
+ 	int ret;
+@@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
+ 		 * If we need to disable the PWM, we just put low the
+ 		 * GPIO. No need to setup buckets.
+ 		 */
+-		return regmap_clear_bits(pc->regmap, addr,
+-					 AIROHA_PWM_GPIO_FLASH_EN << shift);
++		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
+ 	}
+ 
+-	ret = regmap_update_bits(pc->regmap, addr,
+-				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
+-				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
++	ret = regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
++				 field_prep(set_id_mask, index) << shift);
+ 	if (ret)
+ 		return ret;
+ 
+-	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << shift);
++	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
+ }
+ 
+ static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *pwm,
+@@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
+ 
+ 	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
+ 
+-	ret = regmap_read(pc->regmap, addr, &val);
++	ret = airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enabled);
+ 	if (ret)
+ 		return ret;
+ 
+-	state->enabled = FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
+ 	if (!state->enabled)
+ 		return 0;
+ 
++	ret = regmap_read(pc->regmap, addr, &val);
++	if (ret)
++		return ret;
++
+ 	state->polarity = PWM_POLARITY_NORMAL;
+ 
+-	bucket = FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
++	bucket = field_get(pc->soc->flash_set_id_mask, val >> shift);
+ 	return airoha_pwm_get_bucket(pc, bucket, &state->period,
+ 				     &state->duty_cycle);
+ }
+@@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops = {
+ 
+ static int airoha_pwm_probe(struct platform_device *pdev)
+ {
++	const struct airoha_pwm_soc_data *soc;
++	const struct platform_device_id *id;
+ 	struct device *dev = &pdev->dev;
+ 	struct airoha_pwm *pc;
+ 	struct pwm_chip *chip;
+ 	int ret;
+ 
+-	chip = devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
++	id = platform_get_device_id(pdev);
++	if (id) {
++		soc = (const struct airoha_pwm_soc_data *)id->driver_data;
++		device_set_of_node_from_dev(dev, dev->parent);
++	} else {
++		soc = device_get_match_data(dev);
++	}
++	if (!soc)
++		return -EINVAL;
++
++	chip = devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
+ 	if (IS_ERR(chip))
+ 		return PTR_ERR(chip);
+ 
+ 	chip->ops = &airoha_pwm_ops;
+ 	pc = pwmchip_get_drvdata(chip);
++	pc->soc = soc;
+ 
+ 	pc->regmap = device_node_to_regmap(dev_of_node(dev->parent));
+ 	if (IS_ERR(pc->regmap))
+@@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static const struct airoha_pwm_soc_data en7581_pwm_soc_data = {
++	.npwm = AIROHA_PWM_MAX_CHANNELS,
++	.flash_set_id_mask = AIROHA_PWM_GPIO_FLASH_SET_ID,
++	.flash_en_mask = AIROHA_PWM_GPIO_FLASH_EN,
++};
++
++static const struct airoha_pwm_soc_data an7589_pwm_soc_data = {
++	.npwm = AN7589_PWM_NUM_CHANNELS,
++	.flash_set_id_mask = AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
++	.flash_en_reg = AIROHA_PWM_REG_GPIO_FLASH_EN,
++};
++
+ static const struct of_device_id airoha_pwm_of_match[] = {
+-	{ .compatible = "airoha,en7581-pwm" },
++	{ .compatible = "airoha,en7581-pwm", .data = &en7581_pwm_soc_data },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
+ 
++static const struct platform_device_id airoha_pwm_id_table[] = {
++	{
++		.name = "airoha-an7589-pwm",
++		.driver_data = (kernel_ulong_t)&an7589_pwm_soc_data,
++	},
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
++
+ static struct platform_driver airoha_pwm_driver = {
+ 	.driver = {
+ 		.name = "pwm-airoha",
+@@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver = {
+ 		.of_match_table = airoha_pwm_of_match,
+ 	},
+ 	.probe = airoha_pwm_probe,
++	.id_table = airoha_pwm_id_table,
+ };
+ module_platform_driver(airoha_pwm_driver);
+ 
+@@ -617,5 +709,5 @@ MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
+ MODULE_AUTHOR("Markus Gothe <markus.gothe@genexis.eu>");
+ MODULE_AUTHOR("Benjamin Larsson <benjamin.larsson@genexis.eu>");
+ MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
+-MODULE_DESCRIPTION("Airoha EN7581 PWM driver");
++MODULE_DESCRIPTION("Airoha PWM driver");
+ MODULE_LICENSE("GPL");
 -- 
-Git-157)
-
+2.34.1
 
 
