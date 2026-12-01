@@ -2,66 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C54606A31A
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 10:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6165A606A320
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 10:10:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ExZM2VVN;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=RBWjps48
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OuRhhuHw;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=UN8wzuzJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=w6q1Jj2L30qvF8MEi98ANxTAquXQ+zsfzxL/ZHhm9/A=; b=ExZM2VVNHZdG5rPErg/ritSd+3
-	Trq1PbEv/07SSj4IaBwUCGMUM9hhjpUT4yd5YRjJ5hvOlDyHk9WdZfK9gjpqAYj/txPJ0IxYfeOns
-	nmiznXNVeyNFJVc1D9l9OHu2k/3BadrneytG4N0wh3xk4TZL3uKUy5DYVcOfU+CdSt9AL9gcBW9mb
-	BXF4mff68TotisRuf6dM2vNk8pJTCtSnu2DxWaTY0lnJyEw4aOz6IiooGJqv4kMRQuwcpz8E9952c
-	dfEPRFGsNQfIFz07UmUmoiQSgOo6d349Ku0tr49Mi9KS/KVOZjuzJBsv/LPsOrZ4PH3J6jwKDiMfF
-	EHK67OoQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=g8TBe3MMhPtn/DjZMzFxHWMoXhj+7Ob9i560rpVBfic=; b=OuRhhuHwV4v3J+
+	aE3esV8waSR7lY+z62m1wCG59R1f+uqaL6Rj2TVDi1MpS7kVXG0djc4aBHir1I2BhXAPBteSg/+dg
+	RmNLFo0+wheeH6wSoGciuLY/RUnfy3M21QGqEuw3TBqTJnxIYmw4GeXwuViMRudPZSsXwP0OlX766
+	IMhecNft1fVBIRLkK5ONmUG5cBZVjQEtlh5MfNFXG3SE1t6EHvbZIG2uVXtxQXcUVizHOO8g39D6p
+	rwKOETZO7L1fStnAUl3F9Wv2d69Vva9BD7Knv4XAZmi+UZSyGIqiULR8BpvZQiArx8Kpum/ZEbZTp
+	SsaG8ceAO1H8KP5B6QOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKoB-00000007JNm-3jWU;
-	Tue, 01 Dec 2026 10:09:59 +0000
+	id 1xYKoM-00000007JRs-0I6Y;
+	Tue, 01 Dec 2026 10:10:10 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKo9-00000007JM2-2JOo;
-	Tue, 01 Dec 2026 10:09:58 +0000
+	id 1xYKoA-00000007JMF-0YoA;
+	Tue, 01 Dec 2026 10:10:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796119794;
-	bh=XIqrpseK5OmsxGos+S9iDIoh52gGgOQN6DgcW+gPFqI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=RBWjps48q2eTeThKqpj/nJQG6z2XcTWty2j8AbY6vahoaHNLG/gbRokjUBEL3FKt7
-	 glmlV47OK02ryMdHjgNK5g/2gv7XHZBEHnsxv/tPkreVpOjeOvL8wyt47YxoKzVj0k
-	 DZqzMox7RD8yFB/9CQOrdgxZARzSrJttyN+dcq3BSlA+ZL6sjWFGEfMC6GrtqPKf4c
-	 LhJElJ8eJmkqbdvV9P8PZb8vVL+es+ICjAt34tojqXUf6aBllyOmNQeHMhsv0zdjMf
-	 ZnhdiIP13yzjKOOxwzSnv9wSBMlQ16rm2LVJBNi4yIjUWWezdfcIpqqFWwLDqKzAWb
-	 Uqvr31gCGoVfw==
+	s=mail; t=1796119796;
+	bh=u9YIvbxew1e2vIoiuPCYYyaplibZJJZs02YyNFrGQyg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=UN8wzuzJtrb/64ffxn8xlKS6HSCSrqumLcACFIWv/PB8UTh5j4/XI5O5liFWwh0d1
+	 JtCcjAnZZhRCrecivsfUFEOR20QPOcfdh+0hhgCa+IjNkCDEECau9oCcMDurC3gtYh
+	 kbZwLJ0morKBmMLHGBZ7mEEtwdHZKkLAQGe8/F8EHyb47y8ET9ACeCnaV73k6BOz7B
+	 aUnJGCzZGHjK7jZCQN4n4FTOSqWzsQRyvzJL4NCi5ZEYuu+kOuY4JG4j+M8ujc/1h6
+	 IUnkGaw5f+AOfFZobWl0pvX6bTWnLklG25GeQNjMze/fREbysXdfAVTuqpaqmRcPoC
+	 62CDpSkvYwo/Q==
 Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A408A17E03C7;
-	Tue, 01 Dec 2026 11:09:54 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9277D17E0E04;
+	Tue, 01 Dec 2026 11:09:55 +0100 (CET)
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 To: arm-soc <arm@kernel.org>,
-	soc <soc@kernel.org>
+	soc <soc@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-clk@vger.kernel.org
 Cc: linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	matthias.bgg@gmail.com
-Subject: [GIT,PULL,1/2] MediaTek ARM64 Device Tree updates for v7.5
-Date: Tue,  1 Dec 2026 11:09:45 +0100
-Message-ID: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
+Subject: [GIT PULL] MediaTek clock updates for v7.5
+Date: Tue,  1 Dec 2026 11:09:47 +0100
+Message-ID: <20261201100951.13041-3-angelogioacchino.delregno@collabora.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
+References: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_020957_770349_91B095A4 
-X-CRM114-Status: GOOD (  13.96  )
+X-CRM114-CacheID: sfid-20261201_020958_523689_90A6BDB2 
+X-CRM114-Status: GOOD (  16.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,98 +91,217 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git tags/mtk-dts64-for-v7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git tags/mtk-clk-for-v7.5
 
-for you to fetch changes up to c9b3683042200620c60d4b89c4a95628f676d9c4:
+for you to fetch changes up to 5d53d592261055d6801c2b825116543cccaa5cd5:
 
-  arm64: dts: mediatek: Move watchdog disable external reset to chromebooks (2026-11-24 15:28:36 +0100)
-
-----------------------------------------------------------------
-MediaTek ARM64 DeviceTree updates
-
-This mainly fixes a couple of issues in the currently supported
-MediaTek SoC and device(s) devicetrees, and starts adding some
-support for one new machine; in particular:
-
-- MediaTek MT8173 SoC
-  - New machine compatible for the MT8173 Amazon Fire HD 10 2017
-  - Addition of keypad controller node in MT8173 (to be used in
-    tablet form factor devices, such as the Suez Fire HD 2017)
-  - Fixes for the DA9212 and MT6397 regulator nodes found on the
-    MT8173 Google Elm Chromebook
-- MT8186, MT8192, MT8195 SoCs
-  - Regulators related fixes for MT8186 Google Corsola Voltorb,
-    MT8192 Google Asurada, MT8195 Google Cherry
-- MediaTek Genio boards
-  - Type C port mode/connection, and on-board USB Hub related
-    fixes for all of the MT8390 (and MT8395) Genio EVK boards
-  - Fixes for the DSI panel power supplies on MT8390/95
-  - Important fix for the MT8370 (variant of MT8390) SoC changing
-    the CPU map for the last two cores, moved from being number
-    6-7 to 4-5, fixing scheduling issues and computation of CPU
-    capacity parameters
-- General fixes
-  - Moved watchdog external reset disablement to Chromebooks as
-    only those are handling reset through EC, fixing issues with
-    board reboot on Genio and other IoT, smartphone and tablet
-    form factor boards
+  clk: mediatek: mt8173-mfgtop: do not use the clk API from power_on (2026-11-17 12:49:07 +0100)
 
 ----------------------------------------------------------------
-Chen-Yu Tsai (11):
-      arm64: dts: mediatek: mt8173-elm: Fix DA9212 compatible, node names and labels
-      arm64: dts: mediatek: mt8173-elm: Fix DA9212 regulator names
-      arm64: dts: mediatek: mt8173-elm: Tighten MT6397 regulator voltage ranges
-      arm64: dts: mediatek: mt8173-elm: Tighten DA9212 regulator voltage ranges
-      arm64: dts: mediatek: mt8390-genio-common: Fix type C port mode and connection
-      arm64: dts: mediatek: mt8390-genio-common: Split out USB hub enable pin mux
-      arm64: dts: mediatek: mt8390-genio-common: Fix swapped USB hub labels
-      arm64: dts: mediatek: mt8192-asurada: Add ramp-delay for MT6315 regulators
-      arm64: dts: mediatek: mt8195-cherry: Fix ramp-delay for Vgpu
-      arm64: dts: mediatek: mt8186-corsola-voltorb: Add MT6319 ramp-delay
-      arm64: dts: mediatek: mt8192-asurada: Fix swapped regulator ramp delays
+MediaTek clock drivers updates
 
-David Lechner (2):
-      arm64: dts: mediatek: mt8390-genio-common: add the panel vddp-supply
-      arm64: dts: mediatek: mt8395-genio-common: fix the panel supplies
+This adds support for new SoCs, performs some fixes and also
+contains the continuation (from community people, to whom goes
+a big kudos!) of a restructuring of all MediaTek clock drivers
+that I started way too much time ago.
 
-Louis-Alexis Eyraud (1):
-      arm64: dts: mediatek: mt8370: fix CPU map core ordering
+In particular:
+- Reordering and grouping of dt-bindings for MT8186/88/92/95
+  clock drivers
+- Fixes for the PLL Frequency Hopper Control (FHCTL) masks in
+  MT6795 Helio X10 and MT8173 SoCs
+- Fixes for clock identifiers mismatch on MT6797, MT6779, MT8167,
+  MT8173, MT8516 and MT8196
+- Clock mux source fix for the MT7981 eMMC/SD clock
+- Fixes for memory leak on clock module removal for various SoCs
+- General sanitization
 
-Luca Leonardo Scorcia (1):
-      arm64: dts: mediatek: mt8516: remove cpu3 armpll clock-name
+And also:
+- Addition of support for PLL and CPU-Mux in MediaTek SoC common
+  probe/remove clock drivers helpers
+- Migration of MT2701/12, MT6735/79/95/97, MT7622/81/86/88,
+  MT8135/67, MT8173/83/88 and MT8516 to the common "simple probe"
+  mechanism, providing a big cleanup and code size reduction for
+  all of those, as they don't have own probe functions anymore
+  as they are now fully using just the probe helpers.
+  Big kudos again to the community!
+- Addition of MediaTek MT8189 system/main clocks
 
-Marc Zyngier (1):
-      arm64: dts: mediatek: Add EL2 virtual timer interrupt
+----------------------------------------------------------------
+Akari Tsuyukusa (36):
+      clk: mediatek: Fix MT6779 clock onecell IDs
+      clk: mediatek: Fix MT6797 clock onecell IDs
+      clk: mediatek: Reserve missing MT8167 clock ID
+      clk: mediatek: Reserve missing MT8173 topckgen IDs
+      clk: mediatek: Reserve missing MT8196 MDP clock IDs
+      clk: mediatek: Reserve missing MT8516 top clock IDs
+      clk: mediatek: mt2712: Fix memory leak on module removal
+      clk: mediatek: mt6795: Fix memory leak on module removal
+      clk: mediatek: mt7622: Fix memory leak on module removal
+      clk: mediatek: mt8135: Fix memory leak on module removal
+      clk: mediatek: mt8173: Fix memory leak on module removal
+      clk: mediatek: mt8192: Fix memory leak on module removal
+      clk: mediatek: mt6735: Add missing MODULE_DEVICE_TABLE()
+      clk: mediatek: mt7988-apmixed: Add missing MODULE_DEVICE_TABLE()
+      clk: mediatek: Fix index in composite clock unwind path
+      clk: mediatek: Fix memory leak in mtk_clk_register_gate()
+      clk: mediatek: return 0 instead of r in __mtk_clk_simple_probe()
+      clk: mediatek: Add cpumux support to common probe/remove helpers
+      clk: mediatek: Add PLL support to common probe/remove helpers
+      clk: mediatek: Add child-device population to probe/remove helpers
+      clk: mediatek: mt2701: Switch to common probe/remove helpers
+      clk: mediatek: mt2712-apmixedsys: Switch to common probe/remove helpers
+      clk: mediatek: mt6735-apmixedsys: Switch to common probe/remove helpers
+      clk: mediatek: mt6779: Switch to common probe/remove helpers
+      clk: mediatek: mt6795: Switch to common probe/remove helpers
+      clk: mediatek: mt6797: Switch to common probe/remove helpers
+      clk: mediatek: mt7622: Switch to common probe/remove helpers
+      clk: mediatek: mt7981-apmixed: Switch to common probe/remove helpers
+      clk: mediatek: mt7986-apmixed: Switch to common probe/remove helpers
+      clk: mediatek: mt7988-apmixed: Switch to common probe/remove helpers
+      clk: mediatek: mt8135-apmixedsys: Switch to common probe/remove helpers
+      clk: mediatek: mt8167-apmixedsys: Switch to common probe/remove helpers
+      clk: mediatek: mt8173-infracfg: Switch to common probe/remove helpers
+      clk: mediatek: mt8183: Switch to common probe/remove helpers
+      clk: mediatek: mt8188-apmixedsys: Switch to common probe/remove helpers
+      clk: mediatek: mt8516-apmixedsys: Switch to common probe/remove helpers
 
-Nícolas F. R. A. Prado (1):
-      arm64: dts: mediatek: Move watchdog disable external reset to chromebooks
+Louis-Alexis Eyraud (27):
+      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8186
+      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8192
+      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8195
+      dt-bindings: clock: mediatek: reorder MT8186 compatibles
+      dt-bindings: clock: mediatek: regroup MT8188 dt-bindings into MT8186
+      dt-bindings: clock: mediatek: regroup MT8192 dt-bindings into MT8186
+      dt-bindings: clock: mediatek: regroup MT8195 dt-bindings into MT8186
+      dt-bindings: clock: mediatek: Add MT8189 system/base clocks and resets
+      clk: mediatek: Harmonize mtk_pll_fenc related symbol names
+      clk: mediatek: pll: Add BAR reset register offsets
+      clk: mediatek: pll: Factorise pll power on/off sequences
+      clk: mediatek: pll: Add PLL stabilization delay definition
+      clk: mediatek: pll: Add ops for PLLs using set/clr regs
+      clk: mediatek: pllfh: Add configurable clock ops to mtk_pllfh_data
+      clk: mediatek: pllfh: Add ops for PLLs using set/clr regs
+      clk: mediatek: Move fhctl_parse_dt call into mtk_clk_register_pllfhs
+      clk: mediatek: pllfh: clear state data in mtk_clk_cleanup_pllfhs
+      clk: mediatek: Add MT8189 apmixedsys clock support
+      clk: mediatek: Add MT8189 topckgen clock support
+      clk: mediatek: Add MT8189 vlpckgen clock support
+      clk: mediatek: Add MT8189 vlpcfg clock support
+      clk: mediatek: Add MT8189 bus clock support
+      clk: mediatek: Add MT8189 dbgao clock support
+      clk: mediatek: Add MT8189 dvfsrc clock support
+      clk: mediatek: Add MT8189 i2c clock support
+      clk: mediatek: Add MT8189 scp clock support
+      clk: mediatek: Add MT8189 ufs clock support
 
-Ryan Brue (2):
-      dt-bindings: arm: mediatek: Add MT8173 Amazon suez
-      arm64: dts: mediatek: mt8173: Add the keypad controller
+Ryan Brue (3):
+      clk: mediatek: mt8173: fix the FHCTL DDS mask width
+      clk: mediatek: mt6795: fix the FHCTL DDS mask width
+      clk: mediatek: mt8173-mfgtop: do not use the clk API from power_on
 
-StarField Xu (1):
-      arm64: dts: mediatek: Fix malformed SRAM ranges property
+Shiji Yang (1):
+      clk: mediatek: mt7981: fix "emmc_400m_sel" clock mux sources
 
- Documentation/devicetree/bindings/arm/mediatek.yaml      |  1 +
- arch/arm64/boot/dts/mediatek/mt6779.dtsi                 |  3 ++-
- arch/arm64/boot/dts/mediatek/mt7981b.dtsi                |  2 +-
- arch/arm64/boot/dts/mediatek/mt7986a.dtsi                |  2 +-
- arch/arm64/boot/dts/mediatek/mt7988a.dtsi                |  2 +-
- arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi             | 52 ++++++++++++++++++++++-----------------------
- arch/arm64/boot/dts/mediatek/mt8173.dtsi                 | 10 +++++++++
- arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi |  1 +
- arch/arm64/boot/dts/mediatek/mt8186.dtsi                 |  3 ++-
- arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi          |  4 ++++
- arch/arm64/boot/dts/mediatek/mt8188.dtsi                 |  4 ++--
- arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi         |  3 +++
- arch/arm64/boot/dts/mediatek/mt8192.dtsi                 |  3 ++-
- arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi          |  6 +++++-
- arch/arm64/boot/dts/mediatek/mt8195.dtsi                 |  4 ++--
- arch/arm64/boot/dts/mediatek/mt8370.dtsi                 | 12 +++++++++--
- arch/arm64/boot/dts/mediatek/mt8390-genio-common.dtsi    | 77 ++++++++++++++++++++++++++++++++++++++-----------------------------
- arch/arm64/boot/dts/mediatek/mt8395-genio-common.dtsi    | 21 +++++++------------
- arch/arm64/boot/dts/mediatek/mt8516.dtsi                 |  2 +-
- 19 files changed, 126 insertions(+), 86 deletions(-)
+zoan37 (1):
+      clk: mediatek: mt8189: Don't let the GPU reference mux retune MAINPLL
+
+ Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml     |  129 ++++++-
+ Documentation/devicetree/bindings/clock/mediatek,mt8186-fhctl.yaml     |    1 +
+ Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml |   24 +-
+ Documentation/devicetree/bindings/clock/mediatek,mt8188-clock.yaml     |   93 -----
+ Documentation/devicetree/bindings/clock/mediatek,mt8188-sys-clock.yaml |   58 ---
+ Documentation/devicetree/bindings/clock/mediatek,mt8192-clock.yaml     |  191 ----------
+ Documentation/devicetree/bindings/clock/mediatek,mt8192-sys-clock.yaml |   68 ----
+ Documentation/devicetree/bindings/clock/mediatek,mt8195-clock.yaml     |  238 ------------
+ Documentation/devicetree/bindings/clock/mediatek,mt8195-sys-clock.yaml |   76 ----
+ drivers/clk/mediatek/Kconfig                                           |  101 ++++-
+ drivers/clk/mediatek/Makefile                                          |    8 +
+ drivers/clk/mediatek/clk-gate.c                                        |    4 +-
+ drivers/clk/mediatek/clk-mt2701-aud.c                                  |   35 +-
+ drivers/clk/mediatek/clk-mt2701.c                                      |  233 +++---------
+ drivers/clk/mediatek/clk-mt2712-apmixedsys.c                           |   48 +--
+ drivers/clk/mediatek/clk-mt6735-apmixedsys.c                           |   51 +--
+ drivers/clk/mediatek/clk-mt6735-imgsys.c                               |    1 +
+ drivers/clk/mediatek/clk-mt6735-mfgcfg.c                               |    1 +
+ drivers/clk/mediatek/clk-mt6779-aud.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6779-cam.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6779-img.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6779-ipe.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6779-mfg.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6779-mm.c                                   |    2 +
+ drivers/clk/mediatek/clk-mt6779-vdec.c                                 |    1 +
+ drivers/clk/mediatek/clk-mt6779-venc.c                                 |    1 +
+ drivers/clk/mediatek/clk-mt6779.c                                      |  125 ++-----
+ drivers/clk/mediatek/clk-mt6795-apmixedsys.c                           |    7 +-
+ drivers/clk/mediatek/clk-mt6795-infracfg.c                             |   70 +---
+ drivers/clk/mediatek/clk-mt6795-pericfg.c                              |   71 +---
+ drivers/clk/mediatek/clk-mt6797-img.c                                  |    1 +
+ drivers/clk/mediatek/clk-mt6797-mm.c                                   |    1 +
+ drivers/clk/mediatek/clk-mt6797-vdec.c                                 |    1 +
+ drivers/clk/mediatek/clk-mt6797-venc.c                                 |    1 +
+ drivers/clk/mediatek/clk-mt6797.c                                      |  140 ++-----
+ drivers/clk/mediatek/clk-mt7622-apmixedsys.c                           |   60 +--
+ drivers/clk/mediatek/clk-mt7622-aud.c                                  |   35 +-
+ drivers/clk/mediatek/clk-mt7622-infracfg.c                             |   70 +---
+ drivers/clk/mediatek/clk-mt7981-apmixed.c                              |   37 +-
+ drivers/clk/mediatek/clk-mt7981-topckgen.c                             |    2 +-
+ drivers/clk/mediatek/clk-mt7986-apmixed.c                              |   37 +-
+ drivers/clk/mediatek/clk-mt7988-apmixed.c                              |   40 +-
+ drivers/clk/mediatek/clk-mt8135-apmixedsys.c                           |   48 +--
+ drivers/clk/mediatek/clk-mt8167-apmixedsys.c                           |   58 +--
+ drivers/clk/mediatek/clk-mt8167.c                                      |    1 +
+ drivers/clk/mediatek/clk-mt8173-apmixedsys.c                           |    9 +-
+ drivers/clk/mediatek/clk-mt8173-infracfg.c                             |   98 +----
+ drivers/clk/mediatek/clk-mt8173-mfgtop.c                               |   29 +-
+ drivers/clk/mediatek/clk-mt8173-topckgen.c                             |    7 +
+ drivers/clk/mediatek/clk-mt8183-apmixedsys.c                           |   51 +--
+ drivers/clk/mediatek/clk-mt8183-audio.c                                |   26 +-
+ drivers/clk/mediatek/clk-mt8186-apmixedsys.c                           |    4 +-
+ drivers/clk/mediatek/clk-mt8188-apmixedsys.c                           |   60 +--
+ drivers/clk/mediatek/clk-mt8189-apmixedsys.c                           |  202 ++++++++++
+ drivers/clk/mediatek/clk-mt8189-bus.c                                  |  199 ++++++++++
+ drivers/clk/mediatek/clk-mt8189-dbgao.c                                |   97 +++++
+ drivers/clk/mediatek/clk-mt8189-dvfsrc.c                               |   57 +++
+ drivers/clk/mediatek/clk-mt8189-iic.c                                  |  121 ++++++
+ drivers/clk/mediatek/clk-mt8189-scp.c                                  |   76 ++++
+ drivers/clk/mediatek/clk-mt8189-topckgen.c                             | 1023 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt8189-ufs.c                                  |  132 +++++++
+ drivers/clk/mediatek/clk-mt8189-vlpcfg.c                               |  115 ++++++
+ drivers/clk/mediatek/clk-mt8189-vlpckgen.c                             |  279 ++++++++++++++
+ drivers/clk/mediatek/clk-mt8192-apmixedsys.c                           |    6 +-
+ drivers/clk/mediatek/clk-mt8195-apmixedsys.c                           |    4 +-
+ drivers/clk/mediatek/clk-mt8196-apmixedsys.c                           |    2 +-
+ drivers/clk/mediatek/clk-mt8196-mdpsys.c                               |    2 +
+ drivers/clk/mediatek/clk-mt8196-vlpckgen.c                             |    2 +-
+ drivers/clk/mediatek/clk-mt8516-apmixedsys.c                           |   42 +--
+ drivers/clk/mediatek/clk-mt8516.c                                      |    2 +
+ drivers/clk/mediatek/clk-mtk.c                                         |   57 ++-
+ drivers/clk/mediatek/clk-mtk.h                                         |    6 +
+ drivers/clk/mediatek/clk-pll.c                                         |  131 ++++++-
+ drivers/clk/mediatek/clk-pll.h                                         |   13 +-
+ drivers/clk/mediatek/clk-pllfh.c                                       |   33 +-
+ drivers/clk/mediatek/clk-pllfh.h                                       |    8 +-
+ include/dt-bindings/clock/mediatek,mt8189-clk.h                        |  433 ++++++++++++++++++++++
+ include/dt-bindings/reset/mediatek,mt8189-resets.h                     |   17 +
+ 78 files changed, 3521 insertions(+), 1996 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8188-clock.yaml
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8188-sys-clock.yaml
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8192-clock.yaml
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8192-sys-clock.yaml
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8195-clock.yaml
+ delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8195-sys-clock.yaml
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-apmixedsys.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-bus.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-dbgao.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-dvfsrc.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-iic.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-scp.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-topckgen.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-ufs.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-vlpcfg.c
+ create mode 100644 drivers/clk/mediatek/clk-mt8189-vlpckgen.c
+ create mode 100644 include/dt-bindings/clock/mediatek,mt8189-clk.h
+ create mode 100644 include/dt-bindings/reset/mediatek,mt8189-resets.h
 
 
