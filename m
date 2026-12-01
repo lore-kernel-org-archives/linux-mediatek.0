@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0426E606A325
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 20:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5570F606A320
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 22:15:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kyf99F3P;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EwbH/L0k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gaq2s2ps;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsuABMFO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=; b=Kyf99F3P1hyt5aT2+kijtGi/os
-	OfdKYSdphNxQDVH8I/OlbidnyT6dNfoV8K6TQJ9WzkNvybalHEdzeO93FR6qAFWosRXD5rT96af5o
-	E3Jq5aGz9qKPeM7J4i4tCIFxk4C98HialfPCXNXpVPeqKrgNQKJrnPYLHxD/bIhbPkyphZJc3vWGS
-	5p9Yvb/jqI+J1nMI2EQgyvg8L8yd/BwKgsa1d2DO54aW+ufVJ/KXrptvWOV20hHyGAkfaiBDtw3Ii
-	j2+X5s3qBswclmANLiw7xs0Ch0p8B5ED75oFtD9PeAhll7nYuTmfSFU3PU/t4tmnfJkLeBHT2EiQs
-	h5i19OrQ==;
+	bh=E0uzlJagCKpfiLBbDBD1hIc5kLYSRKLh5QtEOzbdhNQ=; b=Gaq2s2psWu6w+wrl4mrQwxo7ro
+	f78VgtaGHgvdQbBlDstEYzs8XoDHBC4tMDelDJCWpcBb8G94EOYtzlBmIWalcGzawczFHlskLHoJE
+	k26Euq0nOv1ELIP6gY7uJ7b0uziElCsVsq3QxLKgu1i1YjONzmk/BlWEnT0+XMKCvXAJ1O2zAzHG1
+	CZiEkMnCa8CMkCwBVVJMcUHOgMkxkKuPQdme+yXVa88zn2MZ+wPoqTc2xKSNTL3h9S/DQMLQNkmng
+	FSlehvF3IMD9RTtE7crDTV5lbRNpybItYkm2iHdkTFfcqvynpGrW9YNlA8qPMI5kpSGoCJLoY4xBR
+	1O+p7CBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYULT-00000009Lqp-2p4H;
-	Tue, 01 Dec 2026 20:20:59 +0000
-Received: from mgamail.intel.com ([192.198.163.7])
+	id 1xYW8h-00000009XVg-3qEd;
+	Tue, 01 Dec 2026 22:15:55 +0000
+Received: from mgamail.intel.com ([192.198.163.9])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYULQ-00000009Lpy-036S;
-	Tue, 01 Dec 2026 20:20:58 +0000
+	id 1xYW8e-00000009XV5-1v1R;
+	Tue, 01 Dec 2026 22:15:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796156456; x=1827692456;
+  t=1796163352; x=1827699352;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
-  b=EwbH/L0k9sEY/GSVrbExRAPQqqSBnt70NiBrF4ZtXGIM4mgMDKNck58Z
-   3GuqA1lON2+ErUu/gphycryrKxctV0iw7FOkMbtcCX+EEJWxowRtX8PqK
-   s06EUVXeAzqiUX9pOKyDQId9dQOxTih5taCRNLkZST0bGaef5g3WT75Qc
-   kH9FJpD6120cixBYlq4b2t62R0Cl66AR9s3FTrw54lbxTL9saM1svuO4v
-   BBPBJX8YZAJUaLZL88Dq13HqDc4bUCdq/mHUtMB+bWDqkuVd01s+bNpQg
-   tMcg9lpHmgKw5ZrJCfF5VQKdE49zyKEB+uyJPDmgV2bNWtNpWtBGTTDhu
+  bh=E0uzlJagCKpfiLBbDBD1hIc5kLYSRKLh5QtEOzbdhNQ=;
+  b=TsuABMFOdA2s9jmajNu78odjSCvown7tLcT0rpp5GUklzMl98rciKM42
+   tG3cI2GCpIXlN9UD0fA6bjRq+R/Zuz//775mpVrzs49/0wTyOyM3T/GjJ
+   6h2pBmupbDaPJFTba05DBfMN8JunbxrumOF/i7BqZC0LHlM4dinTFPPzH
+   nyBwDoXZQ5CoIaHI1iG8wCEKkP6+riaq8qhDxm1Jz/YRoWxbHCNB4BJhH
+   uGJ6PVEHgDseOf7qtdpNQ5FFCsRByluKgeOiVVXtuFjNqmH2qSeA8hV8u
+   c42u4pI0d6tr0N1hPlMmdcEgjPaswLEpUT8BbFgl/+tIin5Pq6IkWheTk
    w==;
-X-CSE-ConnectionGUID: lllF3qrlSoKsO0QphXlzdg==
-X-CSE-MsgGUID: 7k7OJHE9Q6GcKD8unBqenQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4898603"
+X-CSE-ConnectionGUID: hBtYGaI0SbmJ7KHMAF7JqA==
+X-CSE-MsgGUID: ahKCSHwyRfSUtLgPPLhcBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4915246"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4898603"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:20:48 -0800
-X-CSE-ConnectionGUID: YzyTF1dgSf25NpyGkWZpsw==
-X-CSE-MsgGUID: lAg2M2KqQECGedEhdu9gNQ==
+   d="scan'208";a="4915246"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 14:15:52 -0800
+X-CSE-ConnectionGUID: AdDpOoWhS9ifE1ews59Xlw==
+X-CSE-MsgGUID: YUWaN2uASn2df5NGynTHlQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="15070530"
+   d="scan'208";a="13581367"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 01 Dec 2026 12:20:42 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 01 Dec 2026 14:15:47 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYUL8-00000001don-1MYf;
-	Tue, 01 Dec 2026 20:20:38 +0000
-Date: Wed, 2 Dec 2026 04:20:03 +0800
+	id 1xYW8V-00000001dy1-3icB;
+	Tue, 01 Dec 2026 22:15:43 +0000
+Date: Wed, 2 Dec 2026 06:14:48 +0800
 From: kernel test robot <lkp@intel.com>
 To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -77,11 +77,10 @@ To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
 	Joris Vaisvila <joey@tinyisr.com>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org
 Subject: Re: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration
  logic for AN7581
-Message-ID: <20261202041619.Ya62giqM-lkp@intel.com>
+Message-ID: <20261202060852.1bKdA2Ch-lkp@intel.com>
 References: <20261201134415.137116-6-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -89,8 +88,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <20261201134415.137116-6-ansuelsmth@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_122056_138742_192C7B35 
-X-CRM114-Status: GOOD (  12.30  )
+X-CRM114-CacheID: sfid-20261201_141552_559624_19A30620 
+X-CRM114-Status: GOOD (  13.00  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,25 +118,26 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Christian-Marangi/net-phy
 base:   net-next/main
 patch link:    https://lore.kernel.org/r/20261201134415.137116-6-ansuelsmth%40gmail.com
 patch subject: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration logic for AN7581
-config: arm64-randconfig-1000-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/reproduce)
+config: arm64-randconfig-1003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202060852.1bKdA2Ch-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202060852.1bKdA2Ch-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202041619.Ya62giqM-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202060852.1bKdA2Ch-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: call to undeclared function '__mtk_tr_write'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    1533 |         __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-         |         ^
-   1 error generated.
+   drivers/net/phy/mediatek/airoha-ge-soc.c: In function 'an7581_phy_config_init':
+>> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: implicit declaration of function '__mtk_tr_write'; did you mean '__mtk_tr_clr_bits'? [-Werror=implicit-function-declaration]
+     __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
+     ^~~~~~~~~~~~~~
+     __mtk_tr_clr_bits
+   cc1: some warnings being treated as errors
 
 
-vim +/__mtk_tr_write +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
+vim +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
 
   1424	
   1425	static int an7581_phy_config_init(struct phy_device *phydev)
