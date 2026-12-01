@@ -2,70 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE06606A6A6
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 18:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5004606A32A
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 19:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LFrbnaId
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qY30vIj+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjzCFh5u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=znLsXEejzTbsq63KQXGzGdsJsRnJRAljEVUOkidTKc0=; b=LFrbnaIdYYSAv0
-	nEM2fuGbH58caB+Gml15OOnA5lLFqK9zH9Puc9CRH4RCtxPHYm9NboPkL9AIDn5rVIhw4fGQxf3yP
-	M88Cd5L7dD3sKbgR9O1JsqAiN6/tTx7WIIMpG0rml4P0u/zSV7aml0DnX3mTDgSBWFqHD+wt2DAkF
-	Jk6zavMQGVoQbFWZYRuViRqQYvXfxbcEOAIiafrtYbrLkYNE16Rva7jzhralOSmx6pzASmKzfe4mf
-	K1QNQCWA2G6LqTtYzTd78M7IcRvEmgyAG6d2U3hriPeQsTXJadoH/02pxenyRbQVmOBDGWYgwsKPs
-	DISOBC+ebfZcVyVLNLaw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=; b=qY30vIj+YgNBpIDVn/pkkERlHb
+	sLEtYLBQmfpzLhoaKBDbqC6ImYPUXKDhBLxRdNrUNT7fZ8/sr7DY7VhKeXxmNB65KwJST6sCDJ+WP
+	VKp7mFmKeSqF7SICqfIibWMTde8rmvD0huSjHZ/VrOLxGED8Zk1Wx1MmIdMVyio9j9Akth4uwh7ev
+	LdOdDvlM/d1aO1hkIEE10rbFFDB7+S6rukG0xCUMzYSt3eG7LK1xy5hvoQMD+gMZSRb0XsA68lbhU
+	MZYEZtx3DHASWm6Ml8vEzoxVuaNJZPN6JGuiA5tVbswgOgxSe8xyFB91+0gep3XIFIjJVyrOWLRh8
+	G1lwE44w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSeF-000000094tn-0Tl4;
-	Tue, 01 Dec 2026 18:32:15 +0000
-Received: from nbd.name ([46.4.11.11])
+	id 1xYTGz-000000099Lj-0v2d;
+	Tue, 01 Dec 2026 19:12:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSeA-000000094mH-2oj1;
-	Tue, 01 Dec 2026 18:32:12 +0000
-Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYSds-00Aqwn-1v;
-	Tue, 01 Dec 2026 19:31:52 +0100
-From: John Crispin <john@phrozen.org>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v4 3/3] i2c: mt7621: add support for Airoha AN7589
-Date: Tue,  1 Dec 2026 19:31:45 +0100
-Message-Id: <20261201183145.2953089-4-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201183145.2953089-1-john@phrozen.org>
-References: <20261201183145.2953089-1-john@phrozen.org>
+	id 1xYTGs-000000099Kj-0w9i;
+	Tue, 01 Dec 2026 19:12:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AF3E940539;
+	Tue,  1 Dec 2026 19:12:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152329;
+	b=pqZlSaudkgGlnz2IvQ4ELpEbuGM6MSSY6WOymTt1+MD8S4OWt2ZFSSMPUFI8/s7715Rk
+	 j9MYecPrbzOwX410NSi8+mh43gq8cJiKC7JQcIdKBiWu+1W3n/ouMQ6okFezSl4MG6WIN
+	 C9/VebqujciDIEKfs+R/RHkTcWu9CAlne/lRu0UeIo5QMTQxRP9kLtaemNR+RNLUrGdOs
+	 uZiWNfqNVI8E1dKl4GY8AiiPSWunovxMNn7u1+gke5kqpHA5Eu6KmovbkBCSnfS7/mpZY
+	 WdtN02xPh7v4T3enzGggdWlCYywompJgv9nRsgUSAZzLxW+hAdHSnuYVWbkr9Rk5NrA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152329;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	b=X6S3EIKcCB7Tl7oz7rasDrdMlrLq3nWEP+foxc+Z8suE0QmwobpWVmvafXriSk/cOJOJ
+	 RdI5ODRHa+7k4xnOMSCf9LIEdDlfhP/2ZBAIX8l1u1BhGHbIGGBqfPDv7f4uT7UekU39K
+	 VE44VzIKuWGa2hD8D6oTqFRlu8PR/MSEIeoZvcoIqUfbWDqxHLyUabY2iAEf4jz4PnuAx
+	 LNeTqIEP12LdUmOeotr0lGwDU4wEQK8AXMUy+pkD4nR+l2Kb8GPbzpGAXQJ9dleoEchTB
+	 j9EPqyWQzZg6/eSrqBC1p1jrVphsYfl8jEkJZw/XfA+6McVzK8Z93iNvTdxzRDyhMcQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 900211F000C1;
+	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152329;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RjzCFh5upSaH69IuC4/44qpEJAlJfu3YYOdLA/MtyyGSHlkrmXYn7s4txOwIc8avl
+	 RK18+S/ehIVyehIRNZg9Qv8xoU9h53gmSSLj/te/SdUoQNTNIimXKvDQLP/n6fKFDo
+	 6ai0VIMc72dSSMQzHgih+whZkkxbRu8bC0yHUoDZGUXr3iOC8uhPw0wsnwT9nNXZW+
+	 A+DjMahh0G10fn8TffbmlTzcWmviBmeaHIx8x9wljYNR37O/ukiYdCt9ensgl0x071
+	 3rLXXPqwfalde2UsM0Rt3EoBNCO9ErQHfWvJ2efY/u3qljRDeXkRxuhKKqjHsENcaI
+	 RbEj/4OijICjw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1D9D24EF68;
+	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:11:58 +0400
+Subject: [PATCH 2/4] ASoC: codecs: mt6358: Fix Avdd supply leak across card
+ bind/unbind
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_103210_714298_1C038DDF 
-X-CRM114-Status: GOOD (  22.04  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-asoc-bind-v1-2-2f9fb8031225@mbzuai.ac.ae>
+References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
+To: Lars-Peter Clausen <lars@metafoo.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152323; l=2556;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=JMVfdpD5W46zQWdBa/YCFbViIWlpGEYqW9HDF/lU71U=;
+ b=pocO4MHJ7NiI/PwKRqxWyc0PTMJwmThkMOZLKI2N3ZKcOq7rk4Y/+hfC6I2m9XbMuI04/xn18
+ c8/pTjlwAuQC4md2yZLXl8DyPlzWXVWlj6xqzbxndIyYF/w7xQbFKxo
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,209 +114,87 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Airoha AN7589 carries this controller with a second control
-register at 0x68. It holds a 16 bit clock divider selected by
-SM0CTL2_SCL_DIV_SEL, wider than the 11 bit field in SM0CTL0, and SDA
-wait control. The AN7589 also runs without SCL stretching.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Describe the variants as match data: whether to set SCL_STRETCH, and
-whether to program the extended divider. The extended divider is set
-up before the controller is enabled, and the SM0CTL0 divider stays
-zero. With the extended divider and the 200 MHz clock the bus runs
-from fast mode plus down to about 3 kHz, where the SM0CTL0 divider
-stops at 97.7 kHz.
+mt6358_codec_probe() gets the Avdd supply with devm_regulator_get() on
+the platform device and enables it, but the component has no remove
+callback and the supply is never disabled. The component probe runs on
+every card bind, while the devres of the platform device is released
+only when the codec driver is unbound. Each card bind therefore adds
+another regulator consumer and another enable, and the supply stays
+enabled after the card is gone. When the codec driver is unbound,
+_regulator_put() hits WARN_ON(regulator->enable_count) for each of
+them.
 
-Signed-off-by: John Crispin <john@phrozen.org>
+Get the regulator once in the platform probe, so that it is released
+after the component is unregistered, and disable it in a new component
+remove callback.
+
+Fixes: 6a8d4198ca80 ("ASoC: mediatek: mt6358: add codec driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-Changes in v4:
-- Read the clock rate after the declarations (Andi).
-- Fail the probe for a clock rate of 0. The divider wrapped before
-  (Andi).
-- Round the AN7589 divider up, so the bus never runs faster than
-  clock-frequency. The dividers for 100 kHz, 400 kHz and 1 MHz with
-  the 200 MHz clock do not change (Andi).
-- Link to the review: https://lore.kernel.org/r/aw7RHNwER6VvW7Is@zenone.zhora.eu
+ sound/soc/codecs/mt6358.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Changes in v3:
-- Cap the bus rate at 1 MHz instead of the divider from below, so the
-  limits are constant and a clock rate below 1 MHz cannot wrap the
-  divider. Same divider for every valid rate (kernel test robot,
-  sashiko).
-- Link to the report: https://lore.kernel.org/oe-kbuild-all/202611140348.p9TnfxBF-lkp@intel.com/
-
-Changes in v2:
-- The extended divider supports bus rates down to about 3 kHz with
-  the 200 MHz clock. The SM0CTL0 divider stops at 97.7 kHz.
-- Set up the extended divider before the controller is enabled. The
-  SM0CTL0 divider stays zero.
-
- drivers/i2c/busses/i2c-mt7621.c | 72 ++++++++++++++++++++++++++++-----
- 1 file changed, 62 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index d7d1a17c8b55..5723d7859fa4 100644
---- a/drivers/i2c/busses/i2c-mt7621.c
-+++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -10,6 +10,7 @@
-  * (C) 2014 Sittisak <sittisaks@hotmail.com>
-  */
+diff --git a/sound/soc/codecs/mt6358.c b/sound/soc/codecs/mt6358.c
+index 42b131dc5107..69f6040473c4 100644
+--- a/sound/soc/codecs/mt6358.c
++++ b/sound/soc/codecs/mt6358.c
+@@ -2338,12 +2338,6 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
  
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -18,6 +19,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/reset.h>
+ 	mt6358_codec_init_reg(priv);
  
- #define REG_SM0CFG2_REG		0x28
-@@ -28,6 +30,7 @@
- #define REG_PINTEN_REG		0x5c
- #define REG_PINTST_REG		0x60
- #define REG_PINTCL_REG		0x64
-+#define REG_SM0CTL2_REG		0x68
- 
- /* REG_SM0CFG2_REG */
- #define SM0CFG2_IS_AUTOMODE	BIT(0)
-@@ -54,13 +57,25 @@
- #define SM0CTL1_MODE_MASK	(0x7 << 4)
- #define SM0CTL1_TRI		BIT(0)
- 
-+/* REG_SM0CTL2_REG */
-+#define SM0CTL2_DATA_WAIT_SDA	BIT(18)
-+#define SM0CTL2_INIT_WAIT_SDA	BIT(17)
-+#define SM0CTL2_SCL_DIV_SEL	BIT(16)
-+#define SM0CTL2_CLK_DIV_EXT	GENMASK(15, 0)
-+
- /* timeout waiting for I2C devices to respond */
- #define TIMEOUT_MS		1000
- 
-+struct mtk_i2c_soc_data {
-+	bool scl_stretch;
-+	bool ext_clk_div;
-+};
-+
- struct mtk_i2c {
- 	void __iomem *base;
- 	struct device *dev;
- 	struct i2c_adapter adap;
-+	const struct mtk_i2c_soc_data *soc;
- 	u32 bus_freq;
- 	u32 clk_div;
- 	u32 flags;
-@@ -84,6 +99,7 @@ static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
- 
- static void mtk_i2c_reset(struct mtk_i2c *i2c)
- {
-+	u32 ctl0;
- 	int ret;
- 
- 	ret = reset_control_assert(i2c->rst);
-@@ -96,8 +112,17 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
- 	 * Don't set SM0CTL0_ODRAIN as its bit meaning is inverted. To
- 	 * configure open-drain mode, this bit needs to be cleared.
- 	 */
--	iowrite32(((i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK) | SM0CTL0_EN |
--		  SM0CTL0_SCL_STRETCH, i2c->base + REG_SM0CTL0_REG);
-+	ctl0 = SM0CTL0_EN;
-+	if (i2c->soc->ext_clk_div)
-+		iowrite32(SM0CTL2_SCL_DIV_SEL | SM0CTL2_DATA_WAIT_SDA |
-+			  FIELD_PREP(SM0CTL2_CLK_DIV_EXT, i2c->clk_div),
-+			  i2c->base + REG_SM0CTL2_REG);
-+	else
-+		ctl0 |= (i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK;
-+	if (i2c->soc->scl_stretch)
-+		ctl0 |= SM0CTL0_SCL_STRETCH;
-+	iowrite32(ctl0, i2c->base + REG_SM0CTL0_REG);
-+
- 	iowrite32(0, i2c->base + REG_SM0CFG2_REG);
+-	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
+-	if (IS_ERR(priv->avdd_reg)) {
+-		dev_err(priv->dev, "%s() have no Avdd supply", __func__);
+-		return PTR_ERR(priv->avdd_reg);
+-	}
+-
+ 	ret = regulator_enable(priv->avdd_reg);
+ 	if (ret)
+ 		return  ret;
+@@ -2351,8 +2345,16 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
+ 	return 0;
  }
  
-@@ -253,22 +278,43 @@ static const struct i2c_algorithm mtk_i2c_algo = {
- 	.functionality = mtk_i2c_func,
- };
- 
-+static const struct mtk_i2c_soc_data mt7621_i2c_soc_data = {
-+	.scl_stretch = true,
-+};
++static void mt6358_codec_remove(struct snd_soc_component *cmpnt)
++{
++	struct mt6358_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 +
-+static const struct mtk_i2c_soc_data an7589_i2c_soc_data = {
-+	.ext_clk_div = true,
-+};
++	regulator_disable(priv->avdd_reg);
++}
 +
- static const struct of_device_id i2c_mtk_dt_ids[] = {
--	{ .compatible = "mediatek,mt7621-i2c" },
-+	{ .compatible = "mediatek,mt7621-i2c", .data = &mt7621_i2c_soc_data },
-+	{ .compatible = "airoha,an7589-i2c", .data = &an7589_i2c_soc_data },
- 	{ /* sentinel */ }
- };
+ static const struct snd_soc_component_driver mt6358_soc_component_driver = {
+ 	.probe = mt6358_codec_probe,
++	.remove = mt6358_codec_remove,
+ 	.controls = mt6358_snd_controls,
+ 	.num_controls = ARRAY_SIZE(mt6358_snd_controls),
+ 	.dapm_widgets = mt6358_dapm_widgets,
+@@ -2393,6 +2395,11 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
+ 	if (IS_ERR(priv->regmap))
+ 		return PTR_ERR(priv->regmap);
  
- MODULE_DEVICE_TABLE(of, i2c_mtk_dt_ids);
- 
--static void mtk_i2c_init(struct mtk_i2c *i2c)
-+static int mtk_i2c_init(struct mtk_i2c *i2c)
- {
--	i2c->clk_div = clk_get_rate(i2c->clk) / i2c->bus_freq - 1;
--	if (i2c->clk_div < 99)
--		i2c->clk_div = 99;
--	if (i2c->clk_div > SM0CTL0_CLK_DIV_MAX)
--		i2c->clk_div = SM0CTL0_CLK_DIV_MAX;
-+	u32 bus_freq = i2c->bus_freq;
-+	unsigned long rate;
++	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
++	if (IS_ERR(priv->avdd_reg))
++		return dev_err_probe(priv->dev, PTR_ERR(priv->avdd_reg),
++				     "failed to get Avdd supply\n");
 +
-+	rate = clk_get_rate(i2c->clk);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	if (i2c->soc->ext_clk_div) {
-+		bus_freq = min(bus_freq, I2C_MAX_FAST_MODE_PLUS_FREQ);
-+		i2c->clk_div = min(DIV_ROUND_UP_ULL(rate, bus_freq) - 1,
-+				   FIELD_MAX(SM0CTL2_CLK_DIV_EXT));
-+	} else {
-+		i2c->clk_div = clamp(rate / bus_freq - 1, 99,
-+				     SM0CTL0_CLK_DIV_MAX);
-+	}
+ 	mt6358_parse_dt(priv);
  
- 	mtk_i2c_reset(i2c);
-+
-+	return 0;
- }
- 
- static int mtk_i2c_probe(struct platform_device *pdev)
-@@ -281,6 +327,10 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 	if (!i2c)
- 		return -ENOMEM;
- 
-+	i2c->soc = device_get_match_data(&pdev->dev);
-+	if (!i2c->soc)
-+		return -EINVAL;
-+
- 	i2c->base = devm_platform_get_and_ioremap_resource(pdev, 0, NULL);
- 	if (IS_ERR(i2c->base))
- 		return PTR_ERR(i2c->base);
-@@ -318,7 +368,9 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, i2c);
- 
--	mtk_i2c_init(i2c);
-+	ret = mtk_i2c_init(i2c);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Invalid clock rate\n");
- 
- 	ret = i2c_add_adapter(adap);
- 	if (ret < 0)
+ 	dev_info(priv->dev, "%s(), dev name %s\n",
+
 -- 
-2.34.1
+Git-157)
+
 
 
