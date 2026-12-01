@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5004606A32A
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 19:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BF2606A680
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 19:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qY30vIj+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjzCFh5u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P3yFZ4HE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6NEzjFq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=; b=qY30vIj+YgNBpIDVn/pkkERlHb
-	sLEtYLBQmfpzLhoaKBDbqC6ImYPUXKDhBLxRdNrUNT7fZ8/sr7DY7VhKeXxmNB65KwJST6sCDJ+WP
-	VKp7mFmKeSqF7SICqfIibWMTde8rmvD0huSjHZ/VrOLxGED8Zk1Wx1MmIdMVyio9j9Akth4uwh7ev
-	LdOdDvlM/d1aO1hkIEE10rbFFDB7+S6rukG0xCUMzYSt3eG7LK1xy5hvoQMD+gMZSRb0XsA68lbhU
-	MZYEZtx3DHASWm6Ml8vEzoxVuaNJZPN6JGuiA5tVbswgOgxSe8xyFB91+0gep3XIFIjJVyrOWLRh8
-	G1lwE44w==;
+	bh=56Mhl68CEO9P5tDxarURDwPOsditQEkrnYdzBXfNyMM=; b=P3yFZ4HE8HHRcCa6r/3+iQ5Nd8
+	PBog2vrKMEyUN+xw88CnBh9U/OT8Aqf6sy8JuixPAamMKvwDjg3F+atL+CcBUn5uOVMbtufvv/na/
+	YjE96lAkJ+AoKYu5l2ekRLDZzErLZ4hVkq3dTLM07+P7bnG6XBZmcNT6vQzgKvzT5sKfwlvjOPKy0
+	omlagz+1vzFn5F+QJDm421XWwULbxTnIf9X5+csACWJMEyzByvfEYlk/CBWuDRhXPt9pN7VUPb5iG
+	GFfKsntUMkrn7xhSM3/9NnpVyKTBoQBaCTvn+Rdeshiv+hkdQcz/zicxz+QZuHrzoFjZkkxfe+GiC
+	V5ug6elg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTGz-000000099Lj-0v2d;
-	Tue, 01 Dec 2026 19:12:17 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYTH3-000000099Oa-1a8a;
+	Tue, 01 Dec 2026 19:12:21 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTGs-000000099Kj-0w9i;
-	Tue, 01 Dec 2026 19:12:12 +0000
+	id 1xYTGz-000000099LP-0bov;
+	Tue, 01 Dec 2026 19:12:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF3E940539;
-	Tue,  1 Dec 2026 19:12:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5C2ED61FA2;
+	Tue,  1 Dec 2026 19:12:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152329;
-	b=pqZlSaudkgGlnz2IvQ4ELpEbuGM6MSSY6WOymTt1+MD8S4OWt2ZFSSMPUFI8/s7715Rk
-	 j9MYecPrbzOwX410NSi8+mh43gq8cJiKC7JQcIdKBiWu+1W3n/ouMQ6okFezSl4MG6WIN
-	 C9/VebqujciDIEKfs+R/RHkTcWu9CAlne/lRu0UeIo5QMTQxRP9kLtaemNR+RNLUrGdOs
-	 uZiWNfqNVI8E1dKl4GY8AiiPSWunovxMNn7u1+gke5kqpHA5Eu6KmovbkBCSnfS7/mpZY
-	 WdtN02xPh7v4T3enzGggdWlCYywompJgv9nRsgUSAZzLxW+hAdHSnuYVWbkr9Rk5NrA==
+	t=1796152335;
+	b=OiEADkQJHy6gYtXf9sUfUv7AVfPatS+/G5xj9NKSSNFWNgjGF4/C+auiRjQzGXURg4/n
+	 xKtZAvl5Kmd1b1yWxCIGfCmIwyD6/HWDE1n5sLBitK3sAtR4GwkeXeAmQfiL9LriEM9WA
+	 /86CMAykvuOuQmx4JP7sNjM3RGCZCCIie23fwisk+X4hTdOYyEOwaFvEiNoLXxSQsmfZU
+	 RNoF68Wik9Yi7of0wq63vrlMo51WNhdx0NMe6N68e06sZXd3PBF0ho6qf7RU2RkKWRP9m
+	 dFKwOuZoyY/lBSqM6Vd2T25UzSwrH/SiKzAvxqHWZSwRxxykm2RNWzYS2eUAC3Jf+bw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152329;
+	c=relaxed/relaxed; t=1796152335;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
-	b=X6S3EIKcCB7Tl7oz7rasDrdMlrLq3nWEP+foxc+Z8suE0QmwobpWVmvafXriSk/cOJOJ
-	 RdI5ODRHa+7k4xnOMSCf9LIEdDlfhP/2ZBAIX8l1u1BhGHbIGGBqfPDv7f4uT7UekU39K
-	 VE44VzIKuWGa2hD8D6oTqFRlu8PR/MSEIeoZvcoIqUfbWDqxHLyUabY2iAEf4jz4PnuAx
-	 LNeTqIEP12LdUmOeotr0lGwDU4wEQK8AXMUy+pkD4nR+l2Kb8GPbzpGAXQJ9dleoEchTB
-	 j9EPqyWQzZg6/eSrqBC1p1jrVphsYfl8jEkJZw/XfA+6McVzK8Z93iNvTdxzRDyhMcQ==
+	bh=56Mhl68CEO9P5tDxarURDwPOsditQEkrnYdzBXfNyMM=;
+	b=DfXn+1Oscn7k4nABzpvTjmtj44XxxEAkJqU3/YIU5yGjO73ST3K+9rhxFKVur7QAJBEC
+	 8VQWDyh/Pgz+KlDigdtnrt1tfviEs8M/YrfFA2UQ2dzwcNfP0gimshxbVM2VhRl0haWS3
+	 3O9f0m4BdhmB7eX8ZWC/dMqzCQsDDFNlhgAD6iiIO/W9tkTtLosuxYtVJHV4i1mx5xQUf
+	 IwEEZ9Rx5zSWq6zJsMo1Mou46fQZQ94N0iwttK6qUZAI42tkYZFEwJCSExvhGYT/ZVwkk
+	 t2XQqMDUW7/ZesMM4o4NWGUzz1a8L/RhiNHkqXRFtH+YJa0w6AwewEV+TMpLCnlPdzA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 900211F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9021F1F00897;
 	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152329;
-	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	s=k20260515; t=1796152335;
+	bh=56Mhl68CEO9P5tDxarURDwPOsditQEkrnYdzBXfNyMM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RjzCFh5upSaH69IuC4/44qpEJAlJfu3YYOdLA/MtyyGSHlkrmXYn7s4txOwIc8avl
-	 RK18+S/ehIVyehIRNZg9Qv8xoU9h53gmSSLj/te/SdUoQNTNIimXKvDQLP/n6fKFDo
-	 6ai0VIMc72dSSMQzHgih+whZkkxbRu8bC0yHUoDZGUXr3iOC8uhPw0wsnwT9nNXZW+
-	 A+DjMahh0G10fn8TffbmlTzcWmviBmeaHIx8x9wljYNR37O/ukiYdCt9ensgl0x071
-	 3rLXXPqwfalde2UsM0Rt3EoBNCO9ErQHfWvJ2efY/u3qljRDeXkRxuhKKqjHsENcaI
-	 RbEj/4OijICjw==
+	b=Y6NEzjFqemOTVaurRxvuemugHmpyP+hMWjWTcrsJttPSfQ9CB4mEqzXYUfGX7n/xd
+	 jv8dTFUtYuJTPjHR80uGQLRSPQNpFpaUt+dbbU5DhWzIADb6ZPpoMwBTYdr+JRx+VU
+	 URCxPqnAdd3SO/JBO7qljM4MdkGsy4+yt2jk8wbd/PiDSPVra2PRfs1rS1dcrgQz38
+	 mOyI32a41vnGDqEeP8iBhJua9nvY/AbCosfII8WCiR3WvyZTmh9LAM7j3bZ5HX/3vO
+	 Te+nNMrnspN8zd5jk8oRg6kyjn+NqiH7bA191kFEDdHIjBFHSm0WDXBjlD2iW/Thve
+	 5ZZIyg5TVmL1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1D9D24EF68;
-	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EEC284EF6C;
+	Tue,  1 Dec 2026 19:12:04 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:11:58 +0400
-Subject: [PATCH 2/4] ASoC: codecs: mt6358: Fix Avdd supply leak across card
- bind/unbind
+Date: Tue, 01 Dec 2026 23:11:57 +0400
+Subject: [PATCH 1/4] ASoC: adau7002: Allocate private data in platform
+ probe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-bind-v1-2-2f9fb8031225@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-bind-v1-1-2f9fb8031225@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
 To: Lars-Peter Clausen <lars@metafoo.de>, 
@@ -94,11 +94,11 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152323; l=2556;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152323; l=2576;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=JMVfdpD5W46zQWdBa/YCFbViIWlpGEYqW9HDF/lU71U=;
- b=pocO4MHJ7NiI/PwKRqxWyc0PTMJwmThkMOZLKI2N3ZKcOq7rk4Y/+hfC6I2m9XbMuI04/xn18
- c8/pTjlwAuQC4md2yZLXl8DyPlzWXVWlj6xqzbxndIyYF/w7xQbFKxo
+ bh=88HJ/YZStio6wJPgXM/GOZ8rwO+2M2o1SBCtJeOLUVI=;
+ b=UdL1ONBUBX4bNDubrbMYYHqI3NtRzVUU8E9MIqsDHQCg6mqT9AhFPKovZDPclLi1L0XUZuD/L
+ dp4NVBsW8axBCXpYLNBajasfJc0QQB5OF2yLFABbj7SfiAWOSJ4/g5u
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -126,72 +126,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-mt6358_codec_probe() gets the Avdd supply with devm_regulator_get() on
-the platform device and enables it, but the component has no remove
-callback and the supply is never disabled. The component probe runs on
-every card bind, while the devres of the platform device is released
-only when the codec driver is unbound. Each card bind therefore adds
-another regulator consumer and another enable, and the supply stays
-enabled after the card is gone. When the codec driver is unbound,
-_regulator_put() hits WARN_ON(regulator->enable_count) for each of
-them.
+adau7002_component_probe() allocates the driver private data with
+devm_kzalloc_obj() on the platform device. The component probe runs
+every time a sound card binds the component, but the allocation is
+released only when the platform device is unbound, so every card bind
+leaves one more allocation behind.
 
-Get the regulator once in the platform probe, so that it is released
-after the component is unregistered, and disable it in a new component
-remove callback.
+Allocate the private data and read the "wakeup-delay-ms" property in
+adau7002_probe() instead and drop the component probe callback. The
+component is registered on the same device, so
+snd_soc_component_get_drvdata() in adau7002_aif_event() still finds it.
 
-Fixes: 6a8d4198ca80 ("ASoC: mediatek: mt6358: add codec driver")
+Fixes: 7b57085a33ce ("ASoC: ADAU7002: Add optional delay before start of capture")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/mt6358.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ sound/soc/codecs/adau7002.c | 28 +++++++++++-----------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/sound/soc/codecs/mt6358.c b/sound/soc/codecs/mt6358.c
-index 42b131dc5107..69f6040473c4 100644
---- a/sound/soc/codecs/mt6358.c
-+++ b/sound/soc/codecs/mt6358.c
-@@ -2338,12 +2338,6 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
- 
- 	mt6358_codec_init_reg(priv);
- 
--	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
--	if (IS_ERR(priv->avdd_reg)) {
--		dev_err(priv->dev, "%s() have no Avdd supply", __func__);
--		return PTR_ERR(priv->avdd_reg);
--	}
--
- 	ret = regulator_enable(priv->avdd_reg);
- 	if (ret)
- 		return  ret;
-@@ -2351,8 +2345,16 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
+diff --git a/sound/soc/codecs/adau7002.c b/sound/soc/codecs/adau7002.c
+index 97f54bca1539..3bf48a80153f 100644
+--- a/sound/soc/codecs/adau7002.c
++++ b/sound/soc/codecs/adau7002.c
+@@ -37,22 +37,6 @@ static int adau7002_aif_event(struct snd_soc_dapm_widget *w,
  	return 0;
  }
  
-+static void mt6358_codec_remove(struct snd_soc_component *cmpnt)
-+{
-+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-+
-+	regulator_disable(priv->avdd_reg);
-+}
-+
- static const struct snd_soc_component_driver mt6358_soc_component_driver = {
- 	.probe = mt6358_codec_probe,
-+	.remove = mt6358_codec_remove,
- 	.controls = mt6358_snd_controls,
- 	.num_controls = ARRAY_SIZE(mt6358_snd_controls),
- 	.dapm_widgets = mt6358_dapm_widgets,
-@@ -2393,6 +2395,11 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->regmap))
- 		return PTR_ERR(priv->regmap);
+-static int adau7002_component_probe(struct snd_soc_component *component)
+-{
+-	struct adau7002_priv *adau7002;
+-
+-	adau7002 = devm_kzalloc_obj(component->dev, *adau7002);
+-	if (!adau7002)
+-		return -ENOMEM;
+-
+-	device_property_read_u32(component->dev, "wakeup-delay-ms",
+-				 &adau7002->wakeup_delay);
+-
+-	snd_soc_component_set_drvdata(component, adau7002);
+-
+-	return 0;
+-}
+-
+ static const struct snd_soc_dapm_widget adau7002_widgets[] = {
+ 	SND_SOC_DAPM_AIF_OUT_E("ADAU AIF", "Capture", 0,
+ 			       SND_SOC_NOPM, 0, 0, adau7002_aif_event,
+@@ -82,7 +66,6 @@ static struct snd_soc_dai_driver adau7002_dai = {
+ };
  
-+	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
-+	if (IS_ERR(priv->avdd_reg))
-+		return dev_err_probe(priv->dev, PTR_ERR(priv->avdd_reg),
-+				     "failed to get Avdd supply\n");
-+
- 	mt6358_parse_dt(priv);
+ static const struct snd_soc_component_driver adau7002_component_driver = {
+-	.probe			= adau7002_component_probe,
+ 	.dapm_widgets		= adau7002_widgets,
+ 	.num_dapm_widgets	= ARRAY_SIZE(adau7002_widgets),
+ 	.dapm_routes		= adau7002_routes,
+@@ -94,6 +77,17 @@ static const struct snd_soc_component_driver adau7002_component_driver = {
  
- 	dev_info(priv->dev, "%s(), dev name %s\n",
+ static int adau7002_probe(struct platform_device *pdev)
+ {
++	struct adau7002_priv *adau7002;
++
++	adau7002 = devm_kzalloc_obj(&pdev->dev, *adau7002);
++	if (!adau7002)
++		return -ENOMEM;
++
++	device_property_read_u32(&pdev->dev, "wakeup-delay-ms",
++				 &adau7002->wakeup_delay);
++
++	platform_set_drvdata(pdev, adau7002);
++
+ 	return devm_snd_soc_register_component(&pdev->dev,
+ 			&adau7002_component_driver,
+ 			&adau7002_dai, 1);
 
 -- 
 Git-157)
