@@ -2,103 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9197B606E609
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 16:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE94D606E60B
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 16:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RklSmQ8G;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=svZpFjos;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o0bgtxcT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N1s/e7lS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=O/M0bGvj;
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ki09SMZM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=; b=RklSmQ8GhwC3HM
-	9tWY4ZvuZy9WZrWanIByavi8Aeeg4JqGx8tJOwdfbXiBMUc6N+20sYUVE76NIuDAxjRftd2F9UW+G
-	PYnX0kwiYmL2Qwv/U5TItbVX50sTC4XmAus2osRdESgTs8vBP5amSDFYSE/3rTYkp99esAqwdCO01
-	bmxf/vLoHMi3GAbn9O45sAWYNtpq1//kFgEMzbbBJFh/MDO3W+XU5fpEz1k03lF9l/FOvocf88mqv
-	wfbsEBLJ+VjByC8rt9h/+Vo9ZXJsbzY1wGw2afucUdcjwJbTY7HLeflRzKoDK+d9y/08GIHTrHgUe
-	d3v44dj8KQUcqOqlAFVg==;
+	List-Owner; bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=; b=N1s/e7lSwWB45u
+	trG7qsa/l0368cVOunt9GahrwOLugl9dvnsFvKKAgUBe3NGB2C8W2634Xc6a2rwOoYl8ff7IqweGl
+	sHjsPzIkSWZacek91JAEf5HtKcgfkjjI+DRNaSMKgw151AGYOwmz/ZD46oygZb+UIlDqwQ7VXWhXZ
+	MC3h2RSkjmjUTaPIxeCPo9ZkUdBaj33iUuS4oWdVxsUf8391luH9CNDTD4OouezV2Os15NKDoQ/Ft
+	bnrH+JYs5oHAqBhoptnb5k14JMuHRV79dVz6n+oqdoc7Rt/A0cUmXRMSYLnqb7+wf/apLm9ZBf9PV
+	CGiXudD0FxPwQOl6XA0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQaC-00000008hIf-0Nog;
-	Tue, 01 Dec 2026 16:19:56 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYQaD-00000008hLD-047C;
+	Tue, 01 Dec 2026 16:19:57 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQZt-00000008gqw-3EOv
+	id 1xYQZu-00000008gts-1mwN
 	for linux-mediatek@bombadil.infradead.org;
-	Tue, 01 Dec 2026 16:19:37 +0000
+	Tue, 01 Dec 2026 16:19:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=; b=svZpFjosdqOgPDBdwHo5/h8hIX
-	S/IkphQBZ2CaFAPEVMr4I0TsNTPpFX+e2XH/TAVXU1B1/K/Y60a+EDp8+yom8Rh5/iGA1JjpZUVO+
-	sXgdPQR97ZDgwsG0Zom0WtZRyDQwI14OWSTchW+nb/HHTXTnHEqAy/zDtvDTeGgcKmWc43qyfMrPZ
-	d9ov0MckJVqvGTcgXsv1hhhD5i7mltkANf+OSR4OXxPK/D7V7Qp2D97N+RMP/i8ZX+SNkLcY2XzTM
-	8gEi51mNfcCN4Aa5WhOL+d5CKIdXsWcKlC/VX5WXISNZ9nUFr11m8qOM2rHtzUBOu/xm0NeNjAXQD
-	KAjQRo0w==;
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQZn-00000008ymo-1xAc
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=; b=O/M0bGvjIqqZ9TdWGpfz++8E/M
+	d529DYRwmYLWC2+CSUJyekRXNwwHOr/Fn0Ozay5ABOr4QN1IEMxmpdRsCNRC9U5nuLQycGT5OSl0Z
+	8W72q5Zn+a2qRN3uxXy1HrL9H4wlK8N/VwjI0UhOKxXaUkQ/YkhtzfDevVOhdw243QFfELA/fJWKw
+	xpyptMnyby2o5j1879WUtq3oZhHCeustuIUaWOkHjF+dY41BcdWUd6TW1+S8qG3z6YoD9RWolHmJ5
+	fGd2j9QjWYbbT4lOS3ggAG0ftxVhyCQ+z5csvlzU46IzuAcv6Box6ozkYVAMR2RHKmjiyC050lAdh
+	Smi2SIfQ==;
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYQZl-0000000BEWH-0rRc
 	for linux-mediatek@lists.infradead.org;
-	Tue, 01 Dec 2026 16:19:35 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso106744055e9.3
-        for <linux-mediatek@lists.infradead.org>; Tue, 01 Dec 2026 08:19:31 -0800 (PST)
+	Tue, 01 Dec 2026 16:19:32 +0000
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so72787925e9.0
+        for <linux-mediatek@lists.infradead.org>; Tue, 01 Dec 2026 08:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141970; x=1796746770; darn=lists.infradead.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141967; x=1796746767; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=o0bgtxcTn0d6UWdOjxcOPXxn4fxJXzpjED257CG+GfB0QFARcQohWZqFwPPUAnWA2H
-         jvuSwhLEQG/vzd1jUxtZ0fnj12eZjVcIue7/inI+bWFP3aAZngj149V5YYTcmZIWrwh6
-         JTG1SQfjZtIOkpH5NB7ThaElRlqP3rSSUpqvr+TKmElFhr+nZVzMManSWj7xuAtStBZa
-         p8LuEnYXk0mDHr4D16PQ6x2kdwrMdlD3EiWw6EY5ZIFELl8o8skChIu9Q4SHiqzNXlGz
-         s0z8wIva0+8eIz275HEjrsv1tLbCbI8rNtlwWhQ8DBdiY7q2pNDH7Y5Oyq1Ejz7WmYPY
-         WbzA==
+        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+        b=Ki09SMZMkkkXClIZ6TScSSbvRwUuZ7ozM4GH2qSxMSEogABN1MjqULcNJySrX0YoT/
+         RnQxGChq9hPfYo3fDp3C6Pm94GOCBmnH9Lq9JOz8H6eNdshFDWDb2rCkqPeWnzyfLiIp
+         9Kwe0vkvzb7jP0MtoRsx2XQiNrU/yLDw+ITe8qbAIRT2tjezy2RHkfKKqhlTitceqSz5
+         A5/mryoxOQKik8pd8sB8ZQ4ZN13hf/FiYOScL6iC2ccB5yWBqvgYXcU9CIgdA0hA3fhh
+         9QuT/JjQQkzf/O5ib8lzFPRwcDnHJ8eOSGV/mqD9IRGUkY2pmWN7iE288eMMD4XbJ4YS
+         NJSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141970; x=1796746770;
+        d=1e100.net; s=20260707; t=1796141967; x=1796746767;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=dmEFHDda4jwGaq8aHwEGH7CCLJL3b9p0oIOWfHtZBmS/jGITyzqYMDmW/7yq5D3Irr
-         Sd7FCgf8ZY2vFz1Y11oT1Ayls/0GxgNKbw0xQ6/hckX85t8bPiQz23wg5oHq2aP+I96G
-         zVFw540/4UNP766NNvPHVcdhNlsc801fES/ukspLJLJTZmUUT1NzR2QvB2nL+qty1Kuv
-         PNqrihddSFON75i7ZLAoiUByzmjSgTb0JSKRVvLM3+tt5/yCiHCk0WUeSWC/zVwtIch7
-         KBlPQ11sC+psulcvi0O5eiZ5ZSyKDqzyibciE3+jeIr3y6OLfxJ6esYA9Tpm6MMiiOka
-         OXJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFiL7t748jyVQJgY9WtRsdoBEnPcQLeJCaZKPPHvzF1QHh5qnqs5mSCsh2yZhrJZvBvpa2zwtEI9Xc4GIA7A==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9J/FKTlpiZe/b7GV5rtigbyK/eQTjYbVLLJAa/T5e9spSxPcvn
-	wamKFBqxteHL8FzZoxv9PnOi8OH2XWjAEkkw4Iv2N/uZvl73ALdMt7vzhxyRe+ZtgZA=
-X-Gm-Gg: AZFdTZdxHPhMsRrmqRs4aSjB1OLhBr/MC4ZgFN48wBXBuBk8F6YAkoMfbxT9eAFfc+4
-	pybHsahxstv/xDaJDrCxSr2mLjEkFQsj5L8t90W+g1Z+fRto6SP4+b8C7ahMDRggicSp9pgozr0
-	NaPjmVMUt6XZMABQv2snaCfRGl+Q0GNv0kEjUAtg/skk9x7keT2cMhm7stmunjvLd9Op8XWgLYt
-	oSUPk90rlM7TGN0XsR13KYUTsH7x6+JC+z26sVTGH5Vpvx2ZvcfOqZaaZZwF04hC1bRwzQ1HFgm
-	YSbRTYouFnumxoc3CRMx5mYLCwxqHhzXVpjB6ss5BTayGXDi5kmzA2Gtc1KmIBPXFfMKGolzrPG
-	hLjJO3a38VtOfilbvzL1v89nTTGjpf4pQ+MYUB5TQCgw4H3Ghj0E9BYriLYnJNvzIr5cI2QaxnB
-	CzgWgTgZoT8d1mwA+OPQsjVtvMB4D6AEtbEYUxGxp/G9UojDdUn4krg2SiqVw8gezE0Vplo79Nk
-	cEqW+vxqRNiNIDs8vv+sdjoPELbsUjPI9Qqm1W3g6udyQYKQ5c3LntCg7I2QBG32qOhg8ljwQZj
-	Jd1D5APfCPctjelCFxddaaHK3t6RM+rP1eRs56MeyQDsc8M0hnioY8r1uWmNRaayUHTzy+8GdRh
-	aoJR3
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr823239685e9.18.1796141969663;
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
+        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+        b=ksbw/7WsHOnC41FkgXDkjiPJDsj6keMKSnDO9YsTl302B8po2N4k1jPKbW5GYtGmW3
+         krIjryOoOOTQaEj9+DPPa/Bm5S/d0UhvBoyCmEeEz3wb7dqKTxs01nb/x2emoT0XdK4d
+         8qPc0vSRL97ivnEba/9ijz8aYRGEsTHFxPOwVRWlwHhbQWO24l+fCkCWOWnCR9spSItf
+         PfSKWJQG0HjUgHTl6sbaQsrOJdpq3E0YCmVTVRAFpg8nD5Lz8qHl7udzMflJqwoQa3Sk
+         3csqfnocXsWXqnXKkTb0Me/rpoyppnM+3VQj0wql8Dld1gPGvT7SkXnOeKSQCA0ul/jQ
+         EUEw==
+X-Forwarded-Encrypted: i=1; AL+hErFs7FmQlPYney2oyPY1M6SD9YUIbyspXzuGIbZniTu0D34M9Znxi4CTabqvjftJ58TpNJZJpOMaQ5XY5807Fw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/YmwXTssifcrX7uiM2fS/kbS5l1QtIDe5nVhTzESH+vGZC0qks
+	MMiLm24CboFcluhLh+p4LfvFdjnT4JzmRWqfSuFgiHFGi2aHkSF+vTgiDkGvRo3zhN4=
+X-Gm-Gg: AZFdTZdKyfJj0Bj+KrXRwZc3aukSuRptJWQPSX6miSG+mSB9MYQrrGGSew3NEmPJ1wp
+	D7AG5BEJ9cQ4OxlpWNJN6P08I5tuAOy3uTFrQnGMjeAOimCyKJ/3XV1t+0NVZygt+c5MEzzqf+n
+	dIwZ2Bu3FAwbM3ld+zeQYryNsnAtN2Q5hLtI2ONnb2ss/jWHJpuDr0bDJUyzTgwqJ2NYujIl6AO
+	JMWl5pkjIIganar7JZ0dsTFEbZzK+ct6+pSYKqWem7mqKJ1Lrh6i7u3bhzj5WDcObtOeMOwIoFQ
+	xU5x6OwtV1JUIlmHGqCvbhIQCPDO/nFIFtHuhlmHP2IflmmAgVm8NFCzrlPAWyBVbvRQi08+Aej
+	oZfGW+vcHg4ElP924vG9vY81DTql1OFYtHLV17Q8YlGQU0KZpd+yh5KpM3RXDC66W0R+i02WxwD
+	NMQtAIE6bw6fax5le6YpRER6I8V1qYC/R6XS14NcsT4xqH6HxhSi+FzWLFX3oTDw8QVTz9Q0xFY
+	MsP5t9WrGMXZCp5KEWUrc0Y2jkV24NgVPGKGWSGefR+acOVxYTc5AgRP0lOGhGhsByZV45iWobV
+	W4HOUw80gKkQfDw+QNCvg1dlPhKY8bOpKRbGK975vUBR11fhryixZAYn2V9nm4bCxV1PjrLcdMj
+	ETYq9Hg8W8oEhDDfQy2mzWuzbIg==
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr694764765e9.4.1796141966796;
+        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:56 +0000
-Subject: [PATCH v2 10/10] mtd: parsers: Unify list terminator for
- of_device_id lists
+Date: Tue, 01 Dec 2026 16:18:55 +0000
+Subject: [PATCH v2 09/10] mtd: nand: Unify list terminator for *_device_id
+ lists
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-10-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-9-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -159,17 +159,17 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5834;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=3617;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=n0V8FBFYc5sKRbF0OnKETX2XFrkFf+3q2kgMi+Qkznc=;
- b=gjf9m1s/t12cxail5VKgTOQpjQU+KocyWkLijXhvvfEEtmhwsnfIt1365r/+k1mevzG66zsAD
- YtR8KMmc2PoCDw300m+f033Riy+eKndWD3L3K4guvflvImOqwj3Ys6f
+ bh=L57desKnq4SweqpLVEYKz76WqgUpkqaspEqOMVMB2qw=;
+ b=V/NYWXNyWWrDM04ATJ61U/zz4SqMZwNUtsgEq7tuOYglSL1CDPrJo84kJwA0q6e/O8w11/xkq
+ ySVhgPIryBaAlZj+sUKejxwAbM4XYgF/mIoA1Xd0sNzzCJyGHaaqxaw
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_161931_655150_83558140 
-X-CRM114-Status: GOOD (  14.01  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261201_161929_576530_165DCD55 
+X-CRM114-Status: GOOD (  18.00  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -195,148 +195,101 @@ these to the common style with other *_device_id arrays.
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/parsers/afs.c               | 2 +-
- drivers/mtd/parsers/bcm47xxpart.c       | 2 +-
- drivers/mtd/parsers/bcm63xxpart.c       | 2 +-
- drivers/mtd/parsers/brcm_u-boot.c       | 2 +-
- drivers/mtd/parsers/parser_imagetag.c   | 2 +-
- drivers/mtd/parsers/parser_trx.c        | 2 +-
- drivers/mtd/parsers/qcomsmempart.c      | 2 +-
- drivers/mtd/parsers/redboot.c           | 2 +-
- drivers/mtd/parsers/scpart.c            | 2 +-
- drivers/mtd/parsers/tplink_safeloader.c | 2 +-
- 10 files changed, 10 insertions(+), 10 deletions(-)
+ drivers/mtd/nand/ecc-mtk.c                 | 2 +-
+ drivers/mtd/nand/ecc-mxic.c                | 2 +-
+ drivers/mtd/nand/ecc-realtek.c             | 2 +-
+ drivers/mtd/nand/onenand/onenand_omap2.c   | 2 +-
+ drivers/mtd/nand/onenand/onenand_samsung.c | 3 ++-
+ drivers/mtd/nand/spi/core.c                | 4 ++--
+ 6 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/mtd/parsers/afs.c b/drivers/mtd/parsers/afs.c
-index 7ab3d50f565e..eb6abf5330ca 100644
---- a/drivers/mtd/parsers/afs.c
-+++ b/drivers/mtd/parsers/afs.c
-@@ -386,7 +386,7 @@ static int parse_afs_partitions(struct mtd_info *mtd,
- 
- static const struct of_device_id mtd_parser_afs_of_match_table[] = {
- 	{ .compatible = "arm,arm-firmware-suite" },
+diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
+index a3a285170fcd..854f513c4952 100644
+--- a/drivers/mtd/nand/ecc-mtk.c
++++ b/drivers/mtd/nand/ecc-mtk.c
+@@ -530,7 +530,7 @@ static const struct of_device_id mtk_ecc_dt_match[] = {
+ 		.compatible = "mediatek,mt7986-ecc",
+ 		.data = &mtk_ecc_caps_mt7986,
+ 	},
 -	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, mtd_parser_afs_of_match_table);
  
-diff --git a/drivers/mtd/parsers/bcm47xxpart.c b/drivers/mtd/parsers/bcm47xxpart.c
-index a412c0e7bd4e..ee7c81894b9c 100644
---- a/drivers/mtd/parsers/bcm47xxpart.c
-+++ b/drivers/mtd/parsers/bcm47xxpart.c
-@@ -301,7 +301,7 @@ static int bcm47xxpart_parse(struct mtd_info *master,
+ static int mtk_ecc_probe(struct platform_device *pdev)
+diff --git a/drivers/mtd/nand/ecc-mxic.c b/drivers/mtd/nand/ecc-mxic.c
+index 41ee49419798..30434ec8f6a0 100644
+--- a/drivers/mtd/nand/ecc-mxic.c
++++ b/drivers/mtd/nand/ecc-mxic.c
+@@ -859,7 +859,7 @@ static const struct of_device_id mxic_ecc_of_ids[] = {
+ 	{
+ 		.compatible = "mxicy,nand-ecc-engine-rev3",
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mxic_ecc_of_ids);
  
- static const struct of_device_id bcm47xxpart_of_match_table[] = {
- 	{ .compatible = "brcm,bcm947xx-cfe-partitions" },
+diff --git a/drivers/mtd/nand/ecc-realtek.c b/drivers/mtd/nand/ecc-realtek.c
+index fb573c7f2280..a59b6ecbdd19 100644
+--- a/drivers/mtd/nand/ecc-realtek.c
++++ b/drivers/mtd/nand/ecc-realtek.c
+@@ -448,7 +448,7 @@ static const struct of_device_id rtl_ecc_of_ids[] = {
+ 	{
+ 		.compatible = "realtek,rtl9301-ecc",
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, rtl_ecc_of_ids);
+ 
+diff --git a/drivers/mtd/nand/onenand/onenand_omap2.c b/drivers/mtd/nand/onenand/onenand_omap2.c
+index 4c1379343fbd..9efde604e0eb 100644
+--- a/drivers/mtd/nand/onenand/onenand_omap2.c
++++ b/drivers/mtd/nand/onenand/onenand_omap2.c
+@@ -587,7 +587,7 @@ static void omap2_onenand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id omap2_onenand_id_table[] = {
+ 	{ .compatible = "ti,omap2-onenand", },
 -	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, bcm47xxpart_of_match_table);
+ MODULE_DEVICE_TABLE(of, omap2_onenand_id_table);
  
-diff --git a/drivers/mtd/parsers/bcm63xxpart.c b/drivers/mtd/parsers/bcm63xxpart.c
-index 6e7b1ae8f58f..78fbe8a681cb 100644
---- a/drivers/mtd/parsers/bcm63xxpart.c
-+++ b/drivers/mtd/parsers/bcm63xxpart.c
-@@ -153,7 +153,7 @@ static int bcm63xx_parse_cfe_partitions(struct mtd_info *master,
- 
- static const struct of_device_id parse_bcm63xx_cfe_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-cfe-nor-partitions" },
--	{},
+diff --git a/drivers/mtd/nand/onenand/onenand_samsung.c b/drivers/mtd/nand/onenand/onenand_samsung.c
+index 8c2d3866a6d6..bf516130130e 100644
+--- a/drivers/mtd/nand/onenand/onenand_samsung.c
++++ b/drivers/mtd/nand/onenand/onenand_samsung.c
+@@ -984,7 +984,8 @@ static const struct platform_device_id s3c_onenand_driver_ids[] = {
+ 	}, {
+ 		.name		= "s5pc110-onenand",
+ 		.driver_data	= TYPE_S5PC110,
+-	}, { },
++	},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, parse_bcm63xx_cfe_match_table);
+ MODULE_DEVICE_TABLE(platform, s3c_onenand_driver_ids);
  
-diff --git a/drivers/mtd/parsers/brcm_u-boot.c b/drivers/mtd/parsers/brcm_u-boot.c
-index cd78e432f1de..d48d8ed73ca0 100644
---- a/drivers/mtd/parsers/brcm_u-boot.c
-+++ b/drivers/mtd/parsers/brcm_u-boot.c
-@@ -70,7 +70,7 @@ static int brcm_u_boot_parse(struct mtd_info *mtd,
+diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+index 22756832eacf..75a012770f63 100644
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -2104,14 +2104,14 @@ static int spinand_remove(struct spi_mem *mem)
  
- static const struct of_device_id brcm_u_boot_of_match_table[] = {
- 	{ .compatible = "brcm,u-boot" },
--	{},
+ static const struct spi_device_id spinand_ids[] = {
+ 	{ .name = "spi-nand" },
+-	{ /* sentinel */ },
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, brcm_u_boot_of_match_table);
+ MODULE_DEVICE_TABLE(spi, spinand_ids);
  
-diff --git a/drivers/mtd/parsers/parser_imagetag.c b/drivers/mtd/parsers/parser_imagetag.c
-index fab0949aabba..686ef88e3099 100644
---- a/drivers/mtd/parsers/parser_imagetag.c
-+++ b/drivers/mtd/parsers/parser_imagetag.c
-@@ -202,7 +202,7 @@ static int bcm963xx_parse_imagetag_partitions(struct mtd_info *master,
- 
- static const struct of_device_id parse_bcm963xx_imagetag_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-imagetag" },
--	{},
+ #ifdef CONFIG_OF
+ static const struct of_device_id spinand_of_ids[] = {
+ 	{ .compatible = "spi-nand" },
+-	{ /* sentinel */ },
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, parse_bcm963xx_imagetag_match_table);
- 
-diff --git a/drivers/mtd/parsers/parser_trx.c b/drivers/mtd/parsers/parser_trx.c
-index cf3bc9735238..db1129919084 100644
---- a/drivers/mtd/parsers/parser_trx.c
-+++ b/drivers/mtd/parsers/parser_trx.c
-@@ -120,7 +120,7 @@ static int parser_trx_parse(struct mtd_info *mtd,
- 
- static const struct of_device_id mtd_parser_trx_of_match_table[] = {
- 	{ .compatible = "brcm,trx" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_trx_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
-index 1591aea48b28..d46555138978 100644
---- a/drivers/mtd/parsers/qcomsmempart.c
-+++ b/drivers/mtd/parsers/qcomsmempart.c
-@@ -180,7 +180,7 @@ static void parse_qcomsmem_cleanup(const struct mtd_partition *pparts,
- 
- static const struct of_device_id qcomsmem_of_match_table[] = {
- 	{ .compatible = "qcom,smem-part" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, qcomsmem_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/redboot.c b/drivers/mtd/parsers/redboot.c
-index 120b2eab21fc..f8d421a88748 100644
---- a/drivers/mtd/parsers/redboot.c
-+++ b/drivers/mtd/parsers/redboot.c
-@@ -312,7 +312,7 @@ static int parse_redboot_partitions(struct mtd_info *master,
- 
- static const struct of_device_id mtd_parser_redboot_of_match_table[] = {
- 	{ .compatible = "redboot-fis" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_redboot_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/scpart.c b/drivers/mtd/parsers/scpart.c
-index ad6e9d5c3daa..e0bed5ef04d8 100644
---- a/drivers/mtd/parsers/scpart.c
-+++ b/drivers/mtd/parsers/scpart.c
-@@ -229,7 +229,7 @@ static int scpart_parse(struct mtd_info *master,
- 
- static const struct of_device_id scpart_parser_of_match_table[] = {
- 	{ .compatible = "sercomm,sc-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, scpart_parser_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
-index b770f41ef874..e9b25e236eb9 100644
---- a/drivers/mtd/parsers/tplink_safeloader.c
-+++ b/drivers/mtd/parsers/tplink_safeloader.c
-@@ -138,7 +138,7 @@ static void mtd_parser_tplink_safeloader_cleanup(const struct mtd_partition *ppa
- 
- static const struct of_device_id mtd_parser_tplink_safeloader_of_match_table[] = {
- 	{ .compatible = "tplink,safeloader-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_tplink_safeloader_of_match_table);
- 
+ MODULE_DEVICE_TABLE(of, spinand_of_ids);
+ #endif
 
 -- 
 2.53.0
