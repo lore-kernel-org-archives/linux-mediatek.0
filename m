@@ -2,36 +2,36 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8FA606A325
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 18:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369A4606A68A
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 18:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=la5YxqIE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gtecpJ03
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fHjtaImjHlHHovzCoZUFSDczpCwdvEMeDth7AnX1Q9o=; b=la5YxqIEe9MpeH
-	jGsDQqKokuVLl/Q985m7pfHjAJ68AqBBeJr2sqUn7bKtckXCqaWq+i8yXeY1E/hvX2cyuZsPHFYuE
-	uyfEzp089S5RUNADTm5E6xCySoXSSYEd0zxbh3/WRNmm8bqwOVQLJK+OBxFxiHnKGXAI+KgrLhw7j
-	Kqh87F3GF4K2Ku7yd7mPEFdbb4uM8gJ31wk1cAZKtrWenscWBWU5WnIxJaVH2vnYqKpVt6hioRKyY
-	kd4KAOH7GT7Lz9rJl+XFNZa9IR9qa57eO/NuNqfCCe4Hu4jX77Zk+4y78K6FOupiNsKXg52BAJujp
-	wZqJRw4UXtCkGSq4u26Q==;
+	List-Owner; bh=xyoteeERArK9s6LQG3kdMq5yd91w3NYG6jchKDwCAAE=; b=gtecpJ0391ZkBp
+	+6Mh/9gBXzyk9LN/dNNZ1pSTuSbJ2Ydp6EJxl6Zb4VNtSUyVugED2lMM1FUMnoabNGgde2rJkjGn6
+	4EydqehNbJv1p4f8txq21d5qQ76rZlY+G4FlUHk0Q9NK3hleOrSwDBndlMr47qgCC/egESYa6GPNt
+	f1L7ua5Fz0piW8NJLy7QvAW8DmYOHUxwcV3kWPOMvxywpfqdPwQGycxdlvZU93r6LWlG+10P4vmG+
+	BUp5gDG4TxoxmcwuN20kEXOvslcAnvZQcAOlZJ9oINouyS69s2cvm8wyLUmnEZt8YM/mbrtb8mun+
+	KhTiJriM71Ssm1rfNKUQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSeC-000000094pw-2kEx;
-	Tue, 01 Dec 2026 18:32:12 +0000
+	id 1xYSeE-000000094t6-3j7W;
+	Tue, 01 Dec 2026 18:32:14 +0000
 Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSeA-000000094mG-07Fm;
+	id 1xYSe9-000000094mF-41Kv;
 	Tue, 01 Dec 2026 18:32:11 +0000
 Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xYSds-00Aqwn-0h;
-	Tue, 01 Dec 2026 19:31:52 +0100
+	id 1xYSdr-00Aqwn-2d;
+	Tue, 01 Dec 2026 19:31:51 +0100
 From: John Crispin <john@phrozen.org>
 To: Stefan Roese <sr@denx.de>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -52,11 +52,10 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	Rajeev.kumar@airoha.com,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v4 2/3] dt-bindings: i2c: mt7621: add Airoha AN7589
-Date: Tue,  1 Dec 2026 19:31:44 +0100
-Message-Id: <20261201183145.2953089-3-john@phrozen.org>
+	zhengping.zhang@airoha.com
+Subject: [PATCH v4 1/3] i2c: mt7621: assert and deassert the reset line
+Date: Tue,  1 Dec 2026 19:31:43 +0100
+Message-Id: <20261201183145.2953089-2-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201183145.2953089-1-john@phrozen.org>
 References: <20261201183145.2953089-1-john@phrozen.org>
@@ -64,9 +63,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_103210_069033_43356FD7 
-X-CRM114-Status: UNSURE (   9.20  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_103209_997847_36C1F2A1 
+X-CRM114-Status: GOOD (  13.92  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,53 +83,71 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Airoha AN7589 carries the MT7621 I2C controller with a second
-control register holding a wider clock divider. Out of reset the
-controller uses the MT7621 divider, so the MT7621 programming works
-and mediatek,mt7621-i2c serves as the fallback. Give the AN7589 a
-compatible of its own so the driver can use the wider divider.
+The driver resets the controller with device_reset(), which needs a
+.reset operation in the reset controller. The EN7581 reset controller
+implements assert and deassert only, so there every call fails, logs
+"I2C reset failed!" and leaves the controller as it is, also after a
+transfer timeout.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Get the optional reset line at probe and assert and deassert it. The
+MT7621 and MT7628 reset controller does the same in its .reset
+operation, with no delay in between, so nothing changes there. A board
+without a reset line no longer logs an error, and a reset controller
+that is not ready yet defers the probe.
+
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: John Crispin <john@phrozen.org>
 ---
 Changes in v4:
 - None.
 
 Changes in v3:
-- Add the Acked-by of Conor.
+- Add the Reviewed-by of Philipp.
 
 Changes in v2:
-- Add mediatek,mt7621-i2c as the fallback compatible (Conor).
+- New patch. It replaces "clk: en7523: add a reset operation" from
+  the clk series (Philipp).
+- Link to the discussion: https://lore.kernel.org/r/0c96f978571c569de6552fc11131e45b55cada1b.camel@pengutronix.de
 
- .../devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml   | 10 +++++++++-
+ drivers/i2c/busses/i2c-mt7621.c | 10 +++++++++-
  1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml b/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-index 118ec00fc190..ec42e72e267f 100644
---- a/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-+++ b/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-@@ -9,12 +9,20 @@ maintainers:
+diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
+index 826abb9252e3..d7d1a17c8b55 100644
+--- a/drivers/i2c/busses/i2c-mt7621.c
++++ b/drivers/i2c/busses/i2c-mt7621.c
+@@ -65,6 +65,7 @@ struct mtk_i2c {
+ 	u32 clk_div;
+ 	u32 flags;
+ 	struct clk *clk;
++	struct reset_control *rst;
+ };
  
- title: Mediatek MT7621/MT7628 I2C master controller
+ static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
+@@ -85,7 +86,9 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
+ {
+ 	int ret;
  
-+description:
-+  The same controller is used on Airoha SoCs. The AN7589 variant adds a
-+  second control register with a wider clock divider.
+-	ret = device_reset(i2c->adap.dev.parent);
++	ret = reset_control_assert(i2c->rst);
++	if (!ret)
++		ret = reset_control_deassert(i2c->rst);
+ 	if (ret)
+ 		dev_err(i2c->dev, "I2C reset failed!\n");
+ 
+@@ -288,6 +291,11 @@ static int mtk_i2c_probe(struct platform_device *pdev)
+ 		return PTR_ERR(i2c->clk);
+ 	}
+ 
++	i2c->rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
++	if (IS_ERR(i2c->rst))
++		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->rst),
++				     "Failed to get reset\n");
 +
- allOf:
-   - $ref: /schemas/i2c/i2c-controller.yaml#
+ 	i2c->dev = &pdev->dev;
  
- properties:
-   compatible:
--    const: mediatek,mt7621-i2c
-+    oneOf:
-+      - const: mediatek,mt7621-i2c
-+      - items:
-+          - const: airoha,an7589-i2c
-+          - const: mediatek,mt7621-i2c
- 
-   reg:
-     maxItems: 1
+ 	if (of_property_read_u32(pdev->dev.of_node, "clock-frequency",
 -- 
 2.34.1
 
