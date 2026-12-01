@@ -2,87 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE8C60A5BC8
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 16:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD75C60A261C
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 16:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ey695ot5;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JarqSdLW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FcXCMw/u;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hdeywRAr;
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QaK4W7m3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=; b=Ey695ot5UEmpR7
-	ruFsTP2Bc+zEfdxnuJgH7fZcwE4/Ix9wj/vujeAR4OZK8xkmThecsTNyjK2m0gRXwIPqoxtm7Bt6j
-	ybp60K2CwYj+2lolllOxaf7DPEZ9P6FMqraRW8wTkoRSyxmfyXgCyUzg4qxdOCTatXnn3FDBTP/AM
-	SMbJkrZMO0z5ooIeUnNxRQP+ZJlIh73rBWO7SWgbWRZqZVuGZ3ASLrRxat2WPX5xxi3YihQnwedRo
-	dZfmm9MjeagFd2MiJhBXpkG2jSYXyidZUBk+WwilK9DWLUAbigR7kDTsA+EisU1fhycfhX4e7EN26
-	mo/tcPW0re6RCMxJ1qAA==;
+	List-Owner; bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=; b=FcXCMw/uuD85/j
+	KpJ4Y+5FqRyblLezpsnkpms2BMI4v6EB3tXmn03vsnsGBEonyf0jhW7uvm4Xh11o/Jf3jeeMawf78
+	asLv/3376xrMKuGhV/mbKBCHr5Coxjbr97OIXLoBIJsvlSdfCmMy74koYcSuaQo97xKXZmKKlWtVv
+	/6OyWsa7vRieOoce6z41lz40C4MGSM9L7tRG0lyXXK+Y3UneYF1JqkuH6DP6ssCeyokPOktHszJk8
+	YO+DdKSgwdRM5lEvk8tHortO9wl/UHWX5EMDNeWV7PlC4x6OeCtSK2PbTdlapM7R1wFlpmRdBBUht
+	FJE9RUUmQdUDg9Xn7k+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQZp-00000008goz-3X8L;
-	Tue, 01 Dec 2026 16:19:36 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xYQZu-00000008gvn-3HJW;
+	Tue, 01 Dec 2026 16:19:38 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQZZ-00000008gKh-1VKi
+	id 1xYQZj-00000008gbt-2XaN
+	for linux-mediatek@bombadil.infradead.org;
+	Tue, 01 Dec 2026 16:19:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
+	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=; b=hdeywRArZut9db0e+Lqpawxd4W
+	POOhWI2xWQiC4LZhlUBdOfqoTuCHfzP89/cvnR8oqCE879i0U2omkKNS5GZnLCa+EBkavYLyU2Ahz
+	y9ifs0zj7VoVycpyM6dM9991QwHr8jPC2xeqyzHm3NkYFDKwQpbNcZlWOdBI+TbP/iJp+618yQa64
+	mFvFfUEJb2GOo6tUh52/raUN3r+Zdn+KQFGcbkvlKgvRU4Uexwhi7Ig8EcZXYcAcxLfieK+IccPxd
+	YsQDy2MDoOhaqG9g4X78LJi2dCqz3XmtNcNxBxk4WqY6gRuMBKWBLXTSCxptsVDe84daTCdgfH6eL
+	+zvKC77Q==;
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYQZf-00000008yfs-2i2f
 	for linux-mediatek@lists.infradead.org;
-	Tue, 01 Dec 2026 16:19:25 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so104076525e9.0
-        for <linux-mediatek@lists.infradead.org>; Tue, 01 Dec 2026 08:19:16 -0800 (PST)
+	Tue, 01 Dec 2026 16:19:26 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4b467581b98so112088955e9.0
+        for <linux-mediatek@lists.infradead.org>; Tue, 01 Dec 2026 08:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141955; x=1796746755; darn=lists.infradead.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141961; x=1796746761; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=JarqSdLWrE6NzZ4SoqMSG+9OICARdDsTj5aros3B3/SJTyvt9FG16tMiiYqBn2pQ4W
-         S8ZnSsB5AHTspWe76jk4WZObePRVETcGQF1ug8Lkoa0E8w1kjHAjVJ5t8cXm4ZIkes7H
-         6UDWfId1Jmagb3XJDpQSpV82PxeUVU+9Nh0DYTMfGc70f5HILOGGstaDkaQYIhYduakj
-         3mbNBUQ/Ufbws7XvTJ2Y8r2Qnv3zd754wZqz2QSuYjXmDNT7bTeG2EG1zzqkM/2BCzBT
-         VZ+TSC0m7pmVkpwW2R0CTLZwcZRXRgs18CC8MO7qKBejBV6ZG3D5Nq8N2q8m2GdRzcLg
-         R9Kg==
+        bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=;
+        b=QaK4W7m3W2diWQe5nPCAiRfd+j9KV+GZb0O2DD0w59B5tEA3n99RLeMAiaGurAphai
+         VdYbWKyfi++rPkX2q38dfekPSun0q/kmEUZFI4zI4hGLDKLSIHmBkdMoJykgIHiCUrJ5
+         f2+CQ7NPe57lpwmYymezIkC50o4AiOj3dReOon7gACnG1j89UVGN2UhAfBBB3iEyEuRj
+         i5uiWhZGt5sCkjntNoTM94niDpDDlGi4NriTWJ/1MUks4sDDJoIlbR+ObkKLvSyczFTm
+         8FxdQgA2EefnGslpLS8g1sKqNIvlFKdIsjRtL3ethi0aujDelAjLz5Vo1ISxaPzt7kx4
+         RL7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141955; x=1796746755;
+        d=1e100.net; s=20260707; t=1796141961; x=1796746761;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=Mc7uKVkObb0FvgUHUun7RphXPAZAqg90Mj5mwI6AVbnWKf7S3dYFAf8uVIJSlqTMDE
-         MjQSEVoTqMW6vlGGfyvYh/uo6xmfsv2Vc247C+LVv3+Q26ud9AnLR4Bd8x+kq1jJinUL
-         04lrhX/9gcCboN3S6uJpi30F1NKBop1MKSn3riVhbZ20yPXS3hv8nwco5yDCMRayBU/z
-         smsNgJocvwKSzX2CgtuD6pRuuf4eCjIkqC2bmoDvOYZU7sY+RBBab7AdeIvdS27223p4
-         e/JihinahvpMwfjmz+DEcYT9rov7Jz+jXNSd8jRtkBiNIvz/Ks4NUHEH9ovQeaH7H0RJ
-         PC/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHs82t4zlZIjoNZpkSSJ9AT20j7gi446eKEptD4WEI3BwjXE+QsNz0BD/i/vRKcZ9FRHDWtEjokjJHStyjk2A==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/GgqARTWFR1pwuJfr4l82ORAlmJSh2Z5bi+AJ+KKOkZxVzG3JT
-	4OvwESn5PLxlz7d5ZO7hTU8lkAUYFfKYHBieh9j93wuW4NDncFW4vEGzrYlJJQV9yQc=
-X-Gm-Gg: AZFdTZdiI38d1epM/pYsFefzUm9n+KvNR6gtaBEr5pLXKAZuSL6nAe6SwzgfrRn+Y1f
-	PEWxBoHcpAtf1Vr6F0Nhp/Ts6tkBqVtIvmH7YlEEojCfHbsPmiE5Z6Pgo1OJVLhy0JDo3Dk7vhh
-	/ofofiA4DRCQL8DfqK7iLZeFNvcl6/2So6IxtUGYL6iXd+KGN+vNiKOsoVLx8s4y2p8lBhZx7rF
-	Tt4DnXtX+ZzWVoIBmEUiGQrM8pYBdcexi7BpYG70eQMUoLJRLiqGXqnWYd8iLBU3pPgeJXlbfKD
-	yREDlvzR2fIj2pVEuEVYju/Z3+aKNvkUUyjwW4T8m85mukFAKWx7JhCPPTmwbwRkw8oo5DEo1X6
-	QjhX4Vmaaje1aMB2MsOFRksIaJVN6MqvIuaeNu9CbIPJA6T7HY8eBo3gRInvVfEDwMBdW3oZ+A8
-	vPcdcs6cI3FlluzXyGicgQy28Z+qWraoK+9kCWGrfQzyMWh3jFoX8ETwyc5Y2ehI5X7t7ta4KaE
-	jh0wfU6vj4HP0MdzAqWf+UW4x9P4mBliBu7/Bke1amz/1CMm/SwD4Kza4IKeKr/BHtj2RP7s89j
-	zGGROsRmlkkK98jl9jl99IkvMCPjBXHpU/9kuTfD7Aeg4iETG5VS3e58MdmvyCgDN8CUudS0j/L
-	DM40O
-X-Received: by 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id 5b1f17b1804b1-4bb8881f47emr774300895e9.25.1796141955336;
-        Tue, 01 Dec 2026 08:19:15 -0800 (PST)
+        bh=us+uNRDL5wCdOcy9/6FCTZLX9sQIF8tvWGlp7dkMHtI=;
+        b=hMpwV/CN46atVMLjDu0B5XUVJJc1llTJ0CikUnLd7nI0jlH7g9IW57c3QUu8cNNWrj
+         dRgL3oHAf/C9QBSRHJtJvlkqB1F+vARq3EAJYOO3r9OMjCcsXNC5AkbHnTp/vof/47Zm
+         yxR8QOZy2OJoE0cC81A1d2oWuFDBSSq49+nlfujBsnOyh93uhfxNc1u1TnRudAPfmjI2
+         YHK3EsvmKC7L/8FK/oEEym6LgL0BR3Yt9V7wWQiEzaZU+b4pICv5VrCf3EQ0TaWtpT/k
+         wX1kTu8bpkQp/TKM1E9jgXH2RhZ0C2rlJAh6MNnR4NbvwkIt3vn+Xo6a5tZ5PsU8DH2U
+         0htQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrTVvF6J/sFrD2TYef3NghuWMYgtE4hLgFLWyUcd6TMEyRKSebavjmmIZGqEyxshx54oeMIcmt1QUew2y5FQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/pnHFTNCMzzmLTStI1O4nKafuo6zQ1fachZ+GO/+C7hiDV81+O
+	yZeCE4uujrsrHREVGpN33GvIDSrLoZ1tuCE3j7q+Wuzi1eRcVwzVIG6TUhxZp7Tan9E=
+X-Gm-Gg: AZFdTZcrSiCrt4s7lp6tKwlvEo7VPyTp4He+Ee1AX1h5AIStKdF1OIdb6qKyb1McGw7
+	unfIpTMhmCv6kqdJA2F1CB8UESwrq8hS+LPXT7xjXeWgG+e+rt14ABdvYhYRUxV/XZLSDIt1Wo4
+	dTeppbGrgM5z/2MAdaRl+uQDVE8dz/yYccNtiJ4uh4pzlhf0xRRv7nZHXG4KQ+XAwYhLm8nghwG
+	DWOS0/hshMl+UFABZCpW0+KlhV7SQZn196sIa+atwrUGVbBQZwT7PTM48Nd3VPfSy4L4lzSAlM8
+	McRfGcQOrk2DXfYe9Yuz42OEVyT/QOia2M7rWianSgKw5yfjV6r9z+CYMDYmagw0RqV1kxmP04C
+	CIsfIBnNgtcUzaa4PM26rBj7voGXFTmICiDcXX5QzKjX/kOiNEjq0QXgWokgQbVQmu5qLSfuWny
+	v+Ww2q7PpWYpHoxOpIgIbwIKcdDbrssaBEQzADf9xcEGAEu/1O7lc2HDS+w4oGNMqpCUX40ZkWJ
+	k0Gs81dLppV0jV1X/H5js6pZqUy+BoTxZSRDTjeMriGw/gF8r0+s6TATmrpVJ1DQXPzDJ2ksFqE
+	SCFSLm6+o7V6VlL9XWRtWU82KSUgCHgDYvlTkRWuS7QikoB40vgqYkQKSEQdupcaIzPGfKW6es9
+	1XbkH
+X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bb889234a7mr717195955e9.16.1796141961157;
+        Tue, 01 Dec 2026 08:19:21 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:14 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:20 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:51 +0000
-Subject: [PATCH v2 05/10] mtd: devices: Unify list terminator for
+Date: Tue, 01 Dec 2026 16:18:53 +0000
+Subject: [PATCH v2 07/10] mtd: hyperbus: Unify list terminator for
  *_device_id lists
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-5-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-7-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -143,16 +159,16 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5748;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=1460;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=RQJSJWaElB7DoYReTwICkaq+mn9DbCR37JcPRW6NR1Q=;
- b=W6J8Le0HA56FdwP8qr15sCmqCj6/51GU2f0jYl27C3OUS55E/wXvxLVvev8kYxc8k9PqPiA1a
- 1r2SJc+TXFxAmOMNjWNyczWer2uQ+Gzlago6WTEf2R4vqGxnzNoQORl
+ bh=m4A052apEymxSis13clmDn7Jj1hGXrqMi4JHQouIyd8=;
+ b=8tUlL5Al2zzbY57ip2S6ezF8mA+cPqYjRqIGlLS6JHpoaQsr5nvToaJMZMzMFEkguDU2FjN5x
+ 8V64vsqrRUQDZlvaznGfrfQK97Jfu7SeEi9IQIs27TgGB3t/T513NEs
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_081921_873366_D54C0332 
-X-CRM114-Status: GOOD (  19.06  )
+X-CRM114-CacheID: sfid-20261201_161923_710622_683E4F7C 
+X-CRM114-Status: GOOD (  15.11  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -179,164 +195,35 @@ these to the common style with other *_device_id arrays.
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/devices/docg3.c         | 2 +-
- drivers/mtd/devices/mchp23k256.c    | 4 ++--
- drivers/mtd/devices/mchp48l640.c    | 4 ++--
- drivers/mtd/devices/mtd_dataflash.c | 8 ++++----
- drivers/mtd/devices/mtd_intel_dg.c  | 4 +---
- drivers/mtd/devices/phram.c         | 2 +-
- drivers/mtd/devices/powernv_flash.c | 2 +-
- drivers/mtd/devices/spear_smi.c     | 2 +-
- drivers/mtd/devices/st_spi_fsm.c    | 2 +-
- 9 files changed, 14 insertions(+), 16 deletions(-)
+ drivers/mtd/hyperbus/hbmc-am654.c | 2 +-
+ drivers/mtd/hyperbus/rpc-if.c     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index a8a77de1c6f0..1f0b1b0f4a83 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -2051,7 +2051,7 @@ static void docg3_release(struct platform_device *pdev)
- #ifdef CONFIG_OF
- static const struct of_device_id docg3_dt_ids[] = {
- 	{ .compatible = "m-systems,diskonchip-g3" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, docg3_dt_ids);
- #endif
-diff --git a/drivers/mtd/devices/mchp23k256.c b/drivers/mtd/devices/mchp23k256.c
-index 05a4ebe21e4b..31c0f414f449 100644
---- a/drivers/mtd/devices/mchp23k256.c
-+++ b/drivers/mtd/devices/mchp23k256.c
-@@ -225,7 +225,7 @@ static const struct of_device_id mchp23k256_of_table[] = {
- 		.compatible = "microchip,mchp23lcv1024",
- 		.data = &mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp23k256_of_table);
- 
-@@ -238,7 +238,7 @@ static const struct spi_device_id mchp23k256_spi_ids[] = {
- 		.name = "mchp23lcv1024",
- 		.driver_data = (kernel_ulong_t)&mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp23k256_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mchp48l640.c b/drivers/mtd/devices/mchp48l640.c
-index c6e83775638d..60dfe0980557 100644
---- a/drivers/mtd/devices/mchp48l640.c
-+++ b/drivers/mtd/devices/mchp48l640.c
-@@ -372,7 +372,7 @@ static const struct of_device_id mchp48l640_of_table[] = {
- 		.compatible = "fujitsu,mb85rs128ty",
- 		.data = &mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp48l640_of_table);
- 
-@@ -385,7 +385,7 @@ static const struct spi_device_id mchp48l640_spi_ids[] = {
- 		.name = "mb85rs128ty",
- 		.driver_data = (kernel_ulong_t)&mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp48l640_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_dataflash.c b/drivers/mtd/devices/mtd_dataflash.c
-index e766258d76f7..607c5cbd2a83 100644
---- a/drivers/mtd/devices/mtd_dataflash.c
-+++ b/drivers/mtd/devices/mtd_dataflash.c
-@@ -99,15 +99,15 @@ struct dataflash {
- static const struct of_device_id dataflash_dt_ids[] = {
- 	{ .compatible = "atmel,at45", },
- 	{ .compatible = "atmel,dataflash", },
--	{ /* sentinel */ }
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, dataflash_dt_ids);
- #endif
- 
- static const struct spi_device_id dataflash_spi_ids[] = {
--	{ .name = "at45", },
--	{ .name = "dataflash", },
--	{ /* sentinel */ }
-+	{ .name = "at45" },
-+	{ .name = "dataflash" },
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, dataflash_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_intel_dg.c b/drivers/mtd/devices/mtd_intel_dg.c
-index 55a945c1a67a..63685615a02d 100644
---- a/drivers/mtd/devices/mtd_intel_dg.c
-+++ b/drivers/mtd/devices/mtd_intel_dg.c
-@@ -863,9 +863,7 @@ static const struct auxiliary_device_id intel_dg_mtd_id_table[] = {
+diff --git a/drivers/mtd/hyperbus/hbmc-am654.c b/drivers/mtd/hyperbus/hbmc-am654.c
+index acbcc3b55d86..bac24d9ca02b 100644
+--- a/drivers/mtd/hyperbus/hbmc-am654.c
++++ b/drivers/mtd/hyperbus/hbmc-am654.c
+@@ -255,7 +255,7 @@ static const struct of_device_id am654_hbmc_dt_ids[] = {
  	{
- 		.name = "xe.nvm",
+ 		.compatible = "ti,am654-hbmc",
  	},
--	{
--		/* sentinel */
--	}
-+	{ }
- };
- MODULE_DEVICE_TABLE(auxiliary, intel_dg_mtd_id_table);
- 
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd76b1..7c6b2852916c 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -371,7 +371,7 @@ MODULE_PARM_DESC(phram, "Memory region to map. \"phram=<name>,<start>,<length>[,
- #ifdef CONFIG_OF
- static const struct of_device_id phram_of_match[] = {
- 	{ .compatible = "phram" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, phram_of_match);
- #endif
-diff --git a/drivers/mtd/devices/powernv_flash.c b/drivers/mtd/devices/powernv_flash.c
-index 4bd7b41a03b7..596d592a8ede 100644
---- a/drivers/mtd/devices/powernv_flash.c
-+++ b/drivers/mtd/devices/powernv_flash.c
-@@ -278,7 +278,7 @@ static void powernv_flash_release(struct platform_device *pdev)
- 
- static const struct of_device_id powernv_flash_match[] = {
- 	{ .compatible = "ibm,opal-flash" },
--	{}
+-	{ /* end of table */ }
 +	{ }
  };
  
- static struct platform_driver powernv_flash_driver = {
-diff --git a/drivers/mtd/devices/spear_smi.c b/drivers/mtd/devices/spear_smi.c
-index dc66ed852d80..947d82bebe4a 100644
---- a/drivers/mtd/devices/spear_smi.c
-+++ b/drivers/mtd/devices/spear_smi.c
-@@ -1079,7 +1079,7 @@ static SIMPLE_DEV_PM_OPS(spear_smi_pm_ops, spear_smi_suspend, spear_smi_resume);
- #ifdef CONFIG_OF
- static const struct of_device_id spear_smi_id_table[] = {
- 	{ .compatible = "st,spear600-smi" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, spear_smi_id_table);
- #endif
-diff --git a/drivers/mtd/devices/st_spi_fsm.c b/drivers/mtd/devices/st_spi_fsm.c
-index 94872e03a04d..abdcef3c91b0 100644
---- a/drivers/mtd/devices/st_spi_fsm.c
-+++ b/drivers/mtd/devices/st_spi_fsm.c
-@@ -2124,7 +2124,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(stfsm_pm_ops, stfsmfsm_suspend, stfsmfsm_resume)
+ MODULE_DEVICE_TABLE(of, am654_hbmc_dt_ids);
+diff --git a/drivers/mtd/hyperbus/rpc-if.c b/drivers/mtd/hyperbus/rpc-if.c
+index 9eacc9ec7382..a0917f407d7a 100644
+--- a/drivers/mtd/hyperbus/rpc-if.c
++++ b/drivers/mtd/hyperbus/rpc-if.c
+@@ -165,7 +165,7 @@ static void rpcif_hb_remove(struct platform_device *pdev)
  
- static const struct of_device_id stfsm_match[] = {
- 	{ .compatible = "st,spi-fsm", },
--	{},
+ static const struct platform_device_id rpc_if_hyperflash_id_table[] = {
+ 	{ .name = "rpc-if-hyperflash" },
+-	{ /* sentinel */ }
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, stfsm_match);
+ MODULE_DEVICE_TABLE(platform, rpc_if_hyperflash_id_table);
  
 
 -- 
