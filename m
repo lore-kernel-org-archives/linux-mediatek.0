@@ -2,189 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEED606A32A
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 03:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CCD606A31A
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 03:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZtorO60q;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Y4VDs1Yn;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=AIHyfRID
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DUZi/5ls;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVacBgb8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0xT4LkiUzuiMHGaZJse8fOrVoSYiYM8QBeSotJcQ8Jg=; b=ZtorO60q6x5qx2hWhPRkL+26U1
-	5txqnJBYx1loXg/28Mni85rYOqyjPxuUI7BnJfjQF+9a3nN+KFetrsii9mV9833ZFxMoi43fFFwOb
-	jQwMBizlqZHhIe+Yh4ZPtWtvy7CdqMrPt1wF+EXh5CCU/kKx6uF86G38/qkPjxhs2eYMxovQTg0zP
-	daGJWCIVMxMo3gTI8CuyoRNh8zyOrPhrG2HyLi5EEXIIftgaG3T3WxN1eidsx6ngET/eJvHa6/w5w
-	IMV+tWOoNX62Kc/zNaShl0qzB4TRli5Y2ITL/jfq4JOz1Z+l6CqMtlX2YWFDbNi05RTPrWtZZfKRw
-	jhjF3L+Q==;
+	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=; b=DUZi/5lslDHr3aqiZV/Thds3wG
+	4lEWsYgktHrWNFbAKQ/Z7qb2fBv3m/Zu/ZOL/ppE20NSCjC9SKXj77HXfEVj2tZMOMGovH2DNh+44
+	no9o5xFjylvknT4aciqb/5N4z//oDxw6Y+R2LiRv4MP1ti21D10DqPmfmSQ4uppdEHrxPFHIgCpCt
+	lh6mmooXJ64vz2EqaunkZB3MoMcr2JS13Wuj+V/+dUqSJ9A6/n0g1xsnfm0JSH9WFD2j+CSee0eLx
+	jRUjDZpM3RqR/Pt6GgzJaVU2GWJJjPOrk7F5VXH6d/bOAQ8HMZCtzI5entXtx3Yi5ztH8LViotOOU
+	Az/twonQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEOP-00000006RAe-2J0C;
-	Tue, 01 Dec 2026 03:18:57 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xYEbD-00000006SZk-2bqc;
+	Tue, 01 Dec 2026 03:32:11 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEOF-00000006R8Z-04zX;
-	Tue, 01 Dec 2026 03:18:49 +0000
-X-UUID: e85c034ced3511f1a170bf5142e12a73-20261130
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=0xT4LkiUzuiMHGaZJse8fOrVoSYiYM8QBeSotJcQ8Jg=;
-	b=Y4VDs1YndYQICS8S0J6jm8I252eiV3XfbmOfJz2LWj0ezcMwjJBh8vGUI6puFDRVqCixi4fghfc1q2Drspbjgn4xBXRIINF5S10Qtqw4rClY1sh0X6LNAq7fQZMMMB152mMPArWJ59tbqQ8JHypywYBkH1XJnZMmloe3YwUoa3M=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:36591f52-6ba7-4c95-84cc-133cdbef6ac0,IP:0,U
-	RL:12,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:12
-X-CID-META: VersionHash:b0318ac,CLOUDID:43d64a1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
-	Content:0|15|50|99,EDM:-3,IP:nil,URL:11|97|83|106|99|80|1,File:130,RT:0,Bu
-	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
-	0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e85c034ced3511f1a170bf5142e12a73-20261130
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2035360687; Mon, 30 Nov 2026 20:18:41 -0700
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 11:18:38 +0800
-Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 11:18:38 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qA8O6zAAFWY7zevOoq2WKX6koVJp7/dxxAffq+Ji7AGdHGvB+mVT5IObAhQUW7zMOAdD85pc6mydnsxFjxhysYdLt77w7mrI7Y3azPmsMZVi1fb3ZagrYw+CAuDmtGm/gXWDsDsFf3btIoUW5PN0iO0teYreVbKLDQWw7lcJgfprWgPIsgxyzjZInkwSQv09JGGOJ/cbYjAESOPpKK535KLPs4sF+3CQeSQ0SntatgsuRcBJ29grMenom/J57Zj9McSYdZCeBcYG67K1zLsFSjDVL4ev8H5DJPTUv9coyuXmZELSWkkx8D+xHWKQavCwf1z+ErLdmWqmh5LPDEdDWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0xT4LkiUzuiMHGaZJse8fOrVoSYiYM8QBeSotJcQ8Jg=;
- b=he0g4a7HqQS9vcX/pJw1tWFEqUjSyHrV+nhrvj6iqnycdVV9k9IcfSqLsvsuhG6UHPVjtO+9WJgrtyP83o9CjRqJL+3WzPgJDY7FIFJ3Dq2PNKHMvKsmwhv26e7F8DFtsbZH0XnsRUCpNrmJQ+RXANguiRqpEUHCOXRAnHVPqQuhBi6UXSs4Q21Zpz+tjaKei/1eFtV6WYz530ZCFtmKAMzSxZdhsy/ukKtXXnT795ms1lKRwFbKvaoU9Wx8nJwuqZLVDYaZo5flxBQfxxGbbJEimdc+b1JSpX6QYx7empohLtroQw98vj4lVKrsHenwdbYFZS3rioVQrcLIiy42eQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0xT4LkiUzuiMHGaZJse8fOrVoSYiYM8QBeSotJcQ8Jg=;
- b=AIHyfRID09RsizqJoxKOSYMhmv1jmHx7xxYnLJfOEPhdhvHxWR8bEt43WFTvrX6RSeZCD3ugnrCnVIjNKjznOszVe1nT/A6Tlv69UQIMUhIZSFfVru85mXFUXEwebkALwnWxF7QExrdPPNueg0YbPdmO3W6DOy/KcINJj7G6aOQ=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by KUZPR03MB10241.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
- 2026 03:18:36 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%5]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 03:18:35 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 32/46] dt-bindings: display: mediatek: Introduce MT8196
- extended DMA Engine
-Thread-Topic: [PATCH v2 32/46] dt-bindings: display: mediatek: Introduce
- MT8196 extended DMA Engine
-Thread-Index: AQHdE4ZpSCJkEnGpz0WWX5x9ZN2LubdIXj4A
-Date: Tue, 1 Dec 2026 03:18:35 +0000
-Message-ID: <f90c681b525bbd0af17ed0043f5c74c15f8cbe0f.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-33-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-33-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|KUZPR03MB10241:EE_
-x-ms-publictraffictype: Email
-client-request-id: 66f11591-d75c-49a1-9323-cbe8fe1818e3
-request-id: c2112ec3-c819-4ed8-ef8f-08df4f59c961
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|42112799006|376014|7416014|10067099003|56012099006|261026130827099003|261026121527099003|261026140227099003|261026135527099003|261028144727099003|261021121427099003|261021135927099003|261021133027099003|261021123027099003|261021130227099003|261022113327099003|261022115727099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003|4133799003|3023799007;
-x-microsoft-antispam-message-info: apdCAgoya8AT05RR3FnDueFpmcbuiWNiN5MPJpoZ73vxVt9/Kv7zBoPSzoPJ0UUQBZB4alSM00cCdN20XKSct/khmOotaVtUm7Ek1Yo12mLF8hC/VsUkHa3OWvvHILhIqVgIBBWxhSboi2GBImjHsY9YpEFKGd3OhkiDgEQ8NU63QMtrlgctTI41H6HC+VBNe9T4xXCL9aP9cw/GzBs//N1ig7qjH00F/x0Mw6Swi7TCaC3OUIrOk8enAM40mj14O3xdFNJxDQeIbTpyp7HQMpbf4lwNqGGTASuqxorquvmORzDv23RnlhcgJcy/xshxZ5A8NYu396CXOjEbZAU0O7iE+MdvFa6sEYF7g9UUpXGykwD3SazvQjrAlu4G37JNTb/sf8wexm3S1XV6fz4EawtSLV79oAOqJBJhRrv695fdLK7crx3Q+9Ka78oaSLRj+I2TO4LJFk+o7uDpAzt23eOnVt9JJW0djLrNI+OfCXOIJc0cMJZp7ISaOtODpYn+LBB+5o5W7iEzmwmNob/6mRTm9ViHM4GmRdrXk6s6CmIHB+EpdDtiHjouFRG/Inv2+30SkJvpgHBxDvQhdAJhk/yZ1vwRfWUyo9PrBxBolBtYcO3le410/XOoqGaVpW3i
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(42112799006)(376014)(7416014)(10067099003)(56012099006)(261026130827099003)(261026121527099003)(261026140227099003)(261026135527099003)(261028144727099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021123027099003)(261021130227099003)(261022113327099003)(261022115727099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003)(4133799003)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?T3BmUzljRXB4ZzUrQisvT1dVcEpOK3VaT2JIbDYxWmd3cDRseTZieFRoaFpR?=
- =?utf-8?B?QStYbUVaRm9oVU54UjRoUFN5VFliVDN3OVA1SHJ0ck1DdS9uNnFkSUh5aFVX?=
- =?utf-8?B?engvVlNHbmVJNTN4VWkxOGdPdGtWbjJkN2dJOXNpQmVLSm1vWjBlcnRiTlBm?=
- =?utf-8?B?Z01QSHU1TlZmZEpGb2FaT2xLTCtPS0ZadWtZVVZuRlBMNkZRTlRKQXlHY3ZS?=
- =?utf-8?B?bEgrOXh2em1LblRrL0F6RUNtYkhDOVJSaEFlOWFDSDliN1ZZVXZMbTFqWkk0?=
- =?utf-8?B?OEx4cVQzQ1RiWm1XNTREMkJoYjQxelNGMWpraFh4SFRhYkVjOWJCekxVTnJE?=
- =?utf-8?B?RktzRnlKYkQvemE4Q2NObDV1STNVd2x4SSt4Z0FXdUlDbUZXbzZTQ3lMdXQw?=
- =?utf-8?B?dEZwS0twWFpERnQvMlF5bzBtUm1MZUcvaVRZSEZHaWF1UnM2RE9GWXRHc2sw?=
- =?utf-8?B?ek9lZ09ta0c3cXVoN1JtZ1NFQTVtOStBTzZ4T2w5TXp6RlpHSFZUV2djRUNP?=
- =?utf-8?B?b1JCQWkvSFNkK1I1NEZwb3dOTmZ0ek9OZHlycmwyUW1Hck1GZ0VzTHJvdFlN?=
- =?utf-8?B?bHBXTUxRdC9DZXM4emZibUFFdlVEZGNOeGZjd1U3TTZUbE1mUDFSMlRhbVZ2?=
- =?utf-8?B?d2ZMdHBDMEdOb3ExTXRnVm1jSktBcHBPQVdKVEU0SGZLTXEzeS9pYjYwOFU3?=
- =?utf-8?B?bjV3Q1lBZUFLaVJKcWtDYk5SdTg4aXFwT2FUUTFaTzRaV0RtazBlQUYvYnlV?=
- =?utf-8?B?K3JxQ2NtTjk5OVVYeGVSM3RISDhpRkZWaFloT1g4Z2lsTXlBLy9ENmdZQ2NV?=
- =?utf-8?B?c2liam5GU3dPbXJaQ25KS2JMOEgvY1NHSFZjYmczQ0tlNVY1T0pJTlBiRVhT?=
- =?utf-8?B?U3d5c1RoN2tVWTBkaVVEL3FFYXZNOE5ZM2JIcVZmYlFpa25OVzZkN1NnN2tB?=
- =?utf-8?B?bUw0UHZocVAwdDBsK2NDSmp1aGNjV2JScDQrU1dCM3JmdmptaDZXemFrZncz?=
- =?utf-8?B?ZFJ5N0tsdlNjTXNBK293czl4bFExS0VlTVBacXJwTnZWTHBPazY1emF4TGFo?=
- =?utf-8?B?L0lLWnY3ZEMwVjVaT0dBL3VVbjFBcGhTeFZvcFowOVh2TFFuRFRkaXA0Vzh3?=
- =?utf-8?B?bnJpMDQ4SEx0TURvS2xtTUo4WXVCVkcrTkpqWHpkbVBPYVRtNjZGQTM3ZHJo?=
- =?utf-8?B?R1VUeWNRejJLdHNYWkczTUd1RGZmejI0OUdIRkV0RWRDUGY2MkRQbmd2K1F6?=
- =?utf-8?B?MDFLL3FRcUM1SEtvdVBoSHQwTk1XMGROYVZnUjQvL0ZIWTlMeWtYajVHcFNS?=
- =?utf-8?B?M04xbXJVSEtDRWs5N3p1NW5USHAzS3RidmRHS0FCcXpUVTA3dEorelZGdS9Z?=
- =?utf-8?B?blJYYWNJdGNCQlJ1a0Z5VjZZOWFXaThLR0NvN24vNHVGbEdjdDhKWHBRaW1S?=
- =?utf-8?B?SGsyMklrRlBxTEo0WkxoUDlRenFRUWU4QzlEVDhJc0Jqa2Z4WmozakppVFgy?=
- =?utf-8?B?V3orRWdJVkVrVHNSaW5EUHBJSDRZUHJHOFp0aHFyT1FNNWl1NUxDT3NLTVg1?=
- =?utf-8?B?TnVwaDRYSytNUGhxYjJJVDVqWnlISExzNWdYSXlNN1h1dGVzMW5MZE9CQ1dF?=
- =?utf-8?B?S05EZmk5dWMxdE9vKzAyWlA0OStnRzhUalAvZGZ2Vk5PVGdZR3dSUG5rWGRx?=
- =?utf-8?B?eEprQStqQnFGTmxWMFBLMVlxK1VRZlRFbmJabnlXditWWUlmNEV5NmJBSTRh?=
- =?utf-8?B?UVZRb0lmMUxwYjdsd2pCOUVsUE02Q0RJR3l6SjZQTitXOWJNV005V09VaEYv?=
- =?utf-8?B?N0UrRW00WXNZSDNkblJJMHQ0TDNabUx5K2htSGZUVVB5MXVEUkNsVEpSVXZC?=
- =?utf-8?B?UTFnMlp2T0pEeEFKTmpsMnlNSm9GZFdnei91NURZMkZ0cm5WWGloT0xrd0pE?=
- =?utf-8?B?VFZkcDdKVG5TM0RXMVBKbnUxb2ZrQXdkVjJYRDdqaWViOWE0VnQ2d1kyb0lx?=
- =?utf-8?B?Y2tjRWdscXZQbW5DQThDWHg3SFBBa3ZJQUxFU2FWb0xWNnJJaHRXWUN4dHlZ?=
- =?utf-8?B?Q0w5L3BmVmI2Q2NjWnJ1NWtEWGI3QXRPKzJHVG8xOC83eDVuTWkvaWdnbmJ4?=
- =?utf-8?B?ZEJnTFV6TWZaQnNPc2RpdFp0dExtdVoyR2xXWHZRSlFWT2UrZ1lFQmdBT3py?=
- =?utf-8?B?Tkh4L1FGNTBuNHBkS1JmUFI4SERPYzhBMzFwQkNoZVgreGNRNzc5aE5rZU56?=
- =?utf-8?B?T0ZGdHl2SDRPNWVoRHZEYUNLY3ZjZkV0Nkg0QTlYaXM3cHd2LzVBWVpHN0la?=
- =?utf-8?B?ekJGdkRSRkR1SjNRWHFFOWUrdXV3ZE5QazY2NXFBa3Boc1hKMWJhZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <2650EF620F5A874B9C15FB3AEC36F363@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	id 1xYEbC-00000006SZQ-0fKO;
+	Tue, 01 Dec 2026 03:32:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 39906611CF;
+	Tue,  1 Dec 2026 03:32:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FD91F000C1;
+	Tue,  1 Dec 2026 03:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796095928;
+	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CVacBgb8wwQrlept3AGQv31myM7IAviaA9CrvSmvoWCJIeN8csBH2NAWHhBYcnvuq
+	 XnARaDI5bxjZHkub+mpsCDV8KLDiV3orc8tUnRCKRhbMELO4FFWO8dEoz6JVp8ypFI
+	 WBkrZ39b66uPlZIdL6pyR7RrcjYDptYWkhl1GnXXZkaMtakiVJo+dUWgxbFORCITHI
+	 roFhkyGCgMw3z4m8CjApRQswFVngKo4EeEBul2wGyeSJE1EwoGqT1eoiT2gMO2+oxb
+	 gczCNI7ioqm2QSZwQCRbIHAJI2BmVZ2VkYs/L7eMqvMqQT2zfTS1HQmOXRWhIb73xz
+	 qBPgJpURkMt2g==
+Date: Mon, 30 Nov 2026 21:32:06 -0600
+From: Rob Herring <robh@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: krzysztof.kozlowski@oss.qualcomm.com, hauke@hauke-m.de, andrew@lunn.ch,
+	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+	conor+dt@kernel.org, matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com,
+	UNGLinuxDriver@microchip.com,
+	jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
+	arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
+	sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
+	john@phrozen.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
+ ethernet ports
+Message-ID: <20261201033206.GA4066057-robh@kernel.org>
+References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
+ <179545031306.3135.11482802242328622537@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: BGrocQu8TsOQPgOSaycgmhyfGE3kpw0u7P7JRtD7Kgyk4QCWqBarsilcKD/3SnNpddnJvZPMKNAu4A+t4BnVP4LV4BrnTGcWZQFk/YtG3rz0dg35E4OXBRAJicjV2221yGY6n7f/3+WPQKJKEROHd7o26U4nSHq+BzjUFgZb2ak6I9f3ZU9tsq2BUV41zQXgTPFtYHe5mlTIuAzudOsdYwk7ntBIjUJ8fPaflEaghKJLm2I0DYtIX/RgxJke/20ezA0GUtLBdf+Un38qTMSNe431ySha6x9sZvzFnEZuMGlUChBMFkF/j1rUJlVmS2gxeN0LQuoEONG4ypQ3vOA6Aw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2112ec3-c819-4ed8-ef8f-08df4f59c961
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 03:18:35.8860
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JgiVtOFM/qpgbRB3YSyRxIidbEeNpNNvBgzOcmtKlUNN3AxODpZ7gWLxA+W0oh91UlCUKPUaR7CwqTLTrwjKLQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB10241
-X-MTK: N
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_191847_936229_7251647F 
-X-CRM114-Status: GOOD (  16.68  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -195,61 +80,117 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gQWRkIGRvY3VtZW50YXRpb24gZm9yIHRoZSBleHRlbmRlZCBETUEgRW5n
-aW5lIChleERNQSkgSVAgZm91bmQgaW4NCj4gdGhlIG5ld2VyIGdlbmVyYXRpb24gU29DcyBsaWtl
-IE1UODE5NiwgTVQ4ODk0LCBNVDY5OTEsIGFuZCB0aGVpcg0KPiB2YXJpYW50cy4NCj4gDQo+IFNp
-Z25lZC1vZmYtYnk6IEFuZ2Vsb0dpb2FjY2hpbm8gRGVsIFJlZ25vIDxhbmdlbG9naW9hY2NoaW5v
-LmRlbHJlZ25vQGNvbGxhYm9yYS5jb20+DQo+IC0tLQ0KPiAgLi4uL21lZGlhdGVrL21lZGlhdGVr
-LG10ODE5Ni1leGRtYS55YW1sICAgICAgIHwgMTA0ICsrKysrKysrKysrKysrKysrKw0KPiAgMSBm
-aWxlIGNoYW5nZWQsIDEwNCBpbnNlcnRpb25zKCspDQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgRG9j
-dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Rpc3BsYXkvbWVkaWF0ZWsvbWVkaWF0ZWss
-bXQ4MTk2LWV4ZG1hLnlhbWwNCj4gDQo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2Rldmlj
-ZXRyZWUvYmluZGluZ3MvZGlzcGxheS9tZWRpYXRlay9tZWRpYXRlayxtdDgxOTYtZXhkbWEueWFt
-bCBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9kaXNwbGF5L21lZGlhdGVrL21l
-ZGlhdGVrLG10ODE5Ni1leGRtYS55YW1sDQo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0DQo+IGluZGV4
-IDAwMDAwMDAwMDAwMC4uZDU2YmNkMmYyYjJlDQo+IC0tLSAvZGV2L251bGwNCj4gKysrIGIvRG9j
-dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Rpc3BsYXkvbWVkaWF0ZWsvbWVkaWF0ZWss
-bXQ4MTk2LWV4ZG1hLnlhbWwNCj4gQEAgLTAsMCArMSwxMDQgQEANCj4gKyMgU1BEWC1MaWNlbnNl
-LUlkZW50aWZpZXI6IChHUEwtMi4wLW9ubHkgT1IgQlNELTItQ2xhdXNlKQ0KPiArJVlBTUwgMS4y
-DQo+ICstLS0NCj4gKyRpZDogaHR0cHM6Ly91cmxkZWZlbnNlLmNvbS92My9fX2h0dHA6Ly9kZXZp
-Y2V0cmVlLm9yZy9zY2hlbWFzL2Rpc3BsYXkvbWVkaWF0ZWsvbWVkaWF0ZWssbXQ4MTk2LWV4ZG1h
-LnlhbWwqX187SXchIUNUUk5LQTl3TWcwQVJidyFncnVuQk9nanpoZmxrWXoxV0Z0S2VDRHB5UVd6
-Wk1NQldsTDhydHdUUERNWWJDa3BPUjNMZjJSQmdFeFZvY1AyVHZfNW91NElXcUpGbVBQYkZmSnNI
-bnRab3hrbSQgDQo+ICskc2NoZW1hOiBodHRwczovL3VybGRlZmVuc2UuY29tL3YzL19faHR0cDov
-L2RldmljZXRyZWUub3JnL21ldGEtc2NoZW1hcy9jb3JlLnlhbWwqX187SXchIUNUUk5LQTl3TWcw
-QVJidyFncnVuQk9nanpoZmxrWXoxV0Z0S2VDRHB5UVd6Wk1NQldsTDhydHdUUERNWWJDa3BPUjNM
-ZjJSQmdFeFZvY1AyVHZfNW91NElXcUpGbVBQYkZmSnNIcUNvRVJjVSQgDQo+ICsNCj4gK3RpdGxl
-OiBNZWRpYVRlayBEaXNwbGF5IE92ZXJsYXkgZXh0ZW5kZWQgRE1BIChleERNQSkgRW5naW5lDQo+
-ICsNCj4gK21haW50YWluZXJzOg0KPiArICAtIEFuZ2Vsb0dpb2FjY2hpbm8gRGVsIFJlZ25vIDxh
-bmdlbG9naW9hY2NoaW5vLmRlbHJlZ25vQGNvbGxhYm9yYS5jb20+DQo+ICsNCj4gK2Rlc2NyaXB0
-aW9uOg0KPiArICBUaGUgTWVkaWFUZWsgRGlzcGxheSBPdmVybGF5IGV4dGVuZGVkIERNQSAoZXhE
-TUEpIEVuZ2luZSBoYXJkd2FyZSBpcyB1c2VkDQo+ICsgIHRvIGNvbmZpZ3VyZSB0aGUgRGlzcGxh
-eSBDb250cm9sbGVyIHRvIHJlYWQgdGhlIGRhdGEgZnJvbSBEUkFNIHRvIHBlcmZvcm0NCj4gKyAg
-bGF5ZXIgb3ZlcmxheWluZy4NCj4gKyAgVGhpcyBoYXJkd2FyZSBhbHNvIGluY2x1ZGVzIGNvbG9y
-IGNvbnZlcnNpb24gZnVuY3Rpb25zIHRvIG91dHB1dCBwaXhlbHMNCj4gKyAgcHJvY2Vzc2VkIGlu
-dG8gYSBjb25zaXN0ZW50IGNvbG9yIGRvbWFpbi4NCj4gKw0KPiArcHJvcGVydGllczoNCj4gKyAg
-Y29tcGF0aWJsZToNCj4gKyAgICBjb25zdDogbWVkaWF0ZWssbXQ4MTk2LWRpc3AtZXhkbWENCj4g
-Kw0KPiArICByZWc6DQo+ICsgICAgbWF4SXRlbXM6IDENCj4gKw0KPiArICAiI2RtYS1jZWxscyI6
-DQo+ICsgICAgbWF4SXRlbXM6IDENCg0KVGhpcyBkZXZpY2UgaGFzIG5vIGlvbW11cz8NCg0KPiAr
-DQo+ICsgIGNsb2NrczoNCj4gKyAgICBtYXhJdGVtczogMQ0KPiArDQo+ICsgIHBvd2VyLWRvbWFp
-bnM6DQo+ICsgICAgbWF4SXRlbXM6IDENCj4gKw0KPiArICBwb3J0czoNCj4gKyAgICAkcmVmOiAv
-c2NoZW1hcy9ncmFwaC55YW1sIy9wcm9wZXJ0aWVzL3BvcnRzDQo+ICsNCj4gKyAgICBwcm9wZXJ0
-aWVzOg0KPiArICAgICAgcG9ydEAwOg0KPiArICAgICAgICAkcmVmOiAvc2NoZW1hcy9ncmFwaC55
-YW1sIy9wcm9wZXJ0aWVzL3BvcnQNCg0KQWRkIGRlc2NyaXB0aW9uLg0KDQo+ICsNCj4gKyAgICAg
-IHBvcnRAMToNCj4gKyAgICAgICAgJHJlZjogL3NjaGVtYXMvZ3JhcGgueWFtbCMvcHJvcGVydGll
-cy9wb3J0DQo+ICsNCj4gKyAgICByZXF1aXJlZDoNCj4gKyAgICAgIC0gcG9ydEAwDQo+ICsgICAg
-ICAtIHBvcnRAMQ0KPiArDQo+ICsgIHRyaWdnZXItc291cmNlczoNCj4gKyAgICBtYXhJdGVtczog
-MQ0KPiArDQo+ICtyZXF1aXJlZDoNCj4gKyAgLSBjb21wYXRpYmxlDQo+ICsgIC0gcmVnDQo+ICsg
-IC0gIiNkbWEtY2VsbHMiDQo+ICsgIC0gY2xvY2tzDQo+ICsgIC0gY2xvY2stbmFtZXMNCg0KRHJv
-cCB0aGlzLg0KDQpSZWdhcmRzLA0KQ0sNCg0KDQo+ICsgIC0gcG9ydHMNCj4gKw0KPiArYWRkaXRp
-b25hbFByb3BlcnRpZXM6IGZhbHNlDQo+ICsNCj4gDQoNCg==
+On Mon, Nov 23, 2026 at 04:11:53PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] The fix is incomplete because it skips a sibling DSA binding
+>   that has the exact defect described in the commit message.
+> 
+> --
+> 
+> dt-bindings: net: dsa: Flag unexpected ethernet ports
+> 
+> Several DSA bindings reference dsa.yaml ports, use "additionalProperties:
+> true", and limit their port node pattern to a subset of unit addresses.
+> Because of that, port nodes with any other unit address pass validation
+> without a warning. The patch drops the unit address from the pattern and
+> limits the port reg value with a maximum instead.
+> 
+> [ ... ]
+> 
+> > diff --git a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > index 167398ab253aa..3840b336bdb93 100644
+> > --- a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > +++ b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > @@ -75,13 +75,15 @@ patternProperties:
+> >      type: object
+> >      additionalProperties: true
+> >      patternProperties:
+> > -      "^(ethernet-)?port@[0-6]$":
+> > +      "^(ethernet-)?port@":
+> >          type: object
+> >          description: Ethernet switch ports
+> >  
+> >          $ref: dsa-port.yaml#
+> >  
+> >          properties:
+> > +          reg:
+> > +            maximum: 6
+> 
+> [Severity: High]
+> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
+> looks like it has the same problem the commit message describes. It
+> references dsa.yaml ports, its ethernet-ports node uses
+> additionalProperties: true, and its port pattern still limits the unit
+> address:
+> 
+> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
+> 
+> allOf:
+>   - $ref: dsa.yaml#/$defs/ethernet-ports
+> ...
+>   ethernet-ports:
+>     type: object
+>     additionalProperties: true
+>     patternProperties:
+>       "^(ethernet-)?port@[0-4]$":
+> 
+> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
+> not match this pattern. It does match the generic
+> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
+> dsa-port.yaml checks apply and it passes validation. This hardware only
+> has ports 0-4 (4 ports plus 1 CPU port).
+
+Yes.
+
+> 
+> Would the same change used here for qca8k.yaml work for that file too,
+> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
+> 
+> nxp,netc-switch.yaml has a weaker form of the same gap:
+> 
+>   ethernet-ports:
+>     type: object
+>     patternProperties:
+>       "^ethernet-port@[0-9a-f]$":
+>         type: object
+>         $ref: dsa-port.yaml#
+> 
+> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
+> match this pattern. Instead it matches the
+> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
+> reached through $ref: dsa.yaml# and only applies type: object.
+> 
+> Such a node skips the NETC port schema, including dsa-port.yaml and its
+> unevaluatedProperties: false, and passes without a warning.
+> 
+> Should this patch cover nxp,netc-switch.yaml as well?
+
+Yes.
+
+There's a whole other class of schemas here that don't put any 
+restriction on the port numbers. Maybe they should, but doing so 
+requires knowing how many ports there are. But that would be a separate 
+improvement rather than fixing what looks like a constraint on number of 
+ports but in reality isn't doing anything. And that could get messy when 
+you have several variants with different numbers of ports covered by 1 
+schema.
+
+Rob
 
