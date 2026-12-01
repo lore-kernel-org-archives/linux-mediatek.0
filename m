@@ -2,77 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE19606A329
-	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 11:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506C0606A31A
+	for <linux-mediatek@archiver.kernel.org>; Tue,  1 Dec 2026 13:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ht95DQjc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Hjbg71xO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qZ/vVtgU;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KKXeEDBYnz9aLyPZ8dMiYNLAuCykiX1SJKKQPqe53yw=; b=Ht95DQjcJDbVzZNn8gvYdRx0so
-	Muhr1/L4CNeBpFPQWY4bl77+iKIJ75ITOL9E/U7yiZ9T0KVYZ+ltQfWk2VNCq12Cl5/UyZsZ6yRju
-	oXkiPGc6k5oZzzoSvEjb5acV2RUu9WDLlG9UvfoFnm1SbHL2CD+vaRx1t5qA7vvwcEBx1lyT5ZWoz
-	3Cz4scGmJkl9kVlrAVF+VK8dUjX7WpRcD6KgHC2kMtojIV1Tf6XQpmpZKtDvQJ2/wzJZO2USZ/iMO
-	m5nMk3AAjqQi4H9hrCc/t4I9evYHyZc6t0Sp396mi1vkgjPAxiVzRwgGSfd89riUERS8Gzn/4kDBx
-	72NkGjSg==;
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; b=qZ/vVtgUrpdaeqmZqJ+8lRB9vj
+	QnE7BCI6K4qbOAc9/cS2T7aFu+NFLuwu4Eg7PyzwasZ+uXQ37uAoRYbojBEcR/F8LC61IS6Kv/VGq
+	zZLd5WhVdIy+2aVVy0A5QnADyf+Txz6DTNg8g3dvM0l6qqT0e/vA8CAEIY8vBEuFmfN6T+m8Z6t9L
+	Ipa3iD+R/GeUTZ+vGH6oCiCEUd79JyopaysBI/KA/dFciR6caRAEs9clfFWYj3PLNIR3bst102Y4v
+	1hHGeIGimepH12EZEY+3xe9ya4NhgVSItjt7QwiyW+P12U9NxcDFIfyO3/K1iS4YSrkFXsnJnxvgY
+	QcYYiI4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM2Z-00000007adU-3ByM;
-	Tue, 01 Dec 2026 11:28:55 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xYNdB-00000008BNy-3q63;
+	Tue, 01 Dec 2026 13:10:49 +0000
+Received: from sender5-pp-f112.zoho.com ([165.173.182.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM11-00000007ZuU-03Co;
-	Tue, 01 Dec 2026 11:27:34 +0000
-X-UUID: 25da43caed7a11f1a36277631523a8d6-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=KKXeEDBYnz9aLyPZ8dMiYNLAuCykiX1SJKKQPqe53yw=;
-	b=Hjbg71xOKakolnXLaffiKqZ2CG9Wb7b02e6hKGb4a2UXQu4gnawpoINgBbAT0Kh/pkwvxkfZGBqrPSfX1L+0Sic+YzLi59Emm3+GYlBQUWAMDJNVYIUYvYBKt5b41KB2KZiNFK1axqwrrFufiSMKhHniU1k1A8f+kH8wTI7NqJ8=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:a67ef216-172d-43e9-b7f9-1feb9b025a9c,IP:0,U
-	RL:0,TC:0,Content:37,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:37
-X-CID-META: VersionHash:b0318ac,CLOUDID:47ed4f1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:102|136|836|865|888|898,TC:-5,Content:3|15|50|
-	99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 25da43caed7a11f1a36277631523a8d6-20261201
-Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw01.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 788196672; Tue, 01 Dec 2026 04:27:10 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 19:27:07 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 19:27:07 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Chun-Kuang Hu
-	<chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-Subject: [PATCH 0/2] mailbox: mtk-cmdq: Fix error resume address and early task completion
-Date: Tue, 1 Dec 2026 19:26:09 +0800
-Message-ID: <20261201112707.644513-1-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	id 1xYNcy-00000008B77-437e;
+	Tue, 01 Dec 2026 13:10:45 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796130632; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TqHS0Nzg5e9LISW6WvR6JE41TFmbvQUUqeIzOWUo8uVKEeRW8tKKNMYlo6EZ8p6wKwyXDGBREp+XhvBn2ZAPXc3F5/xL/h5rRI5Bl8HVwN+5Rlty4/e4kttsCy/N8tTkDpXcDmyPTPK66LJRZG8B5Sc49VkMXiXFPuXay8gU1Tk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796130632; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; 
+	b=WEWQiUa97mPrzGy0bKQdKyMm6XJ0NK4XBeTh2jqbNEVMKIhryfSgs3MqvQFXgR3xmM0QSCBB05BmspIdcOWi/5RvGfbxitBPSe8YTOgf3U/jMxj1vSUpIVtmbEkonj0XWgB1d5TwuNsa+ap9hzMTI1vXGARSuLlrAWs13r3LILg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=a8cn6KFRMF9L7Jqs805BFRXhlCIUWKoP4Q/xiNudedbJCL2iml8dJwviIaUJZt2lYlybIFTlfSkUmvbLBewh+Hz9HFNcBQ9/QqInHueSi1Amz9Ah0+IkTaFkTqWaBdAZbaDUNco0ZCAutWWMdgSCviurqS0rWOFF6LQlgAMW1lU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961306303421005.939790372208;
+	Tue, 1 Dec 2026 05:10:30 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>,
+ Moudy Ho <moudy.ho@mediatek.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Tue, 01 Dec 2026 14:10:25 +0100
+Message-ID: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032719_400793_748E3B32 
-X-CRM114-Status: UNSURE (   8.82  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_051040_526708_7D353C5B 
+X-CRM114-Status: GOOD (  26.94  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,45 +76,86 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Cc: Project_Global_Chrome_Upstream_Group@mediatek.com, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Jason-JH Lin <jason-jh.lin@mediatek.com>, linux-kernel@vger.kernel.org, Olivia Wen <olivia.wen@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, linux-mediatek@lists.infradead.org, Chen-yu Tsai <wenst@chromium.org>, Matthias Brugger <matthias.bgg@gmail.com>, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+Commenting as someone with some experience with the hardware
 
-This series fixes two problems in the CMDQ mailbox driver's thread irq
-handling.
+On Monday, 30 November 2026 15:19:30 Central European Standard Time Alexandre Mergnat wrote:
+> No mainline driver reports the temperature of the MT8196 GPU, so a
+> thermal zone cannot throttle the GPU when it heats up. This series
+> takes the temperature that the GPUEB, the microcontroller managing
+> the GPU power and frequency, reports to the kernel, and makes it a
+> thermal sensor that a device tree thermal zone can use.
+> 
+> The usual way to get this temperature would be to extend the driver of
+> the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+> the value that the GPU firmware reports instead, because the firmware
+> already reads these sensors.
 
-Patch 1 makes the error path use cmdq_convert_gce_addr() when it
-resumes the thread at the next task, so mminfra_offset is applied like
-in every other write to CMDQ_THR_CURR_ADDR. Without it the thread
-resumes from a wrong PC on SoCs with a non-zero mminfra_offset, such as
-MT8196.
+Makes sense. We also have to do this for clocks here iirc, and the
+shader-present efuse of course. While it would've been nice to have
+the "real" source of that info, proxying it through the GPUEB firmware
+is the most reliable path since we don't know what other clocks and
+things it uses to get those ready, much less the addresses.
 
-Patch 2 makes the irq handler wait until GCE has taken the trailing
-jump of a finished task before completing it. A client that frees the
-task buffer in its callback could otherwise cause an SMMU read fault
-when GCE fetches the jump from the freed buffer.
+> Any read clears the flag that marks a new
+> measurement, so this flag cannot be shared by two readers: a read by
+> one makes the other miss that a new measurement is there. A prototype
+> Linux reader of these sensors often found the flag already cleared
+> without having read it.
 
-The two patches touch adjacent code in cmdq_task_handle_error() and
-need to be applied in this order.
+Okay yeah that's extra lovely then and reinforces the need to do this
+through the firmware.
 
-Jason-jh Lin (1):
-  mailbox: mtk-cmdq: Add mminfra_offset to the error resume address
+> On the test board, the value that the firmware
+> reported stayed within one degree of the average of these sensors.
 
-Olivia Wen (1):
-  mailbox: mtk-cmdq: Wait for GCE to take the chained jump
+Is any sensor compensation already done as part of the GPUEB firmware?
+Usually hardware has some factory calibration fused into OTP registers,
+though I don't know whether that's the case specifically for MT8196.
 
- drivers/mailbox/mtk-cmdq-mailbox.c | 50 +++++++++++++++++++++++++++++-
- 1 file changed, 49 insertions(+), 1 deletion(-)
+> 
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+> Alexandre Mergnat (2):
+>       pmdomain: mediatek: mfg: Expose GPU temperature
+>       thermal/drivers/mediatek: Add GPUEB thermal driver
+> 
+> Moudy Ho (1):
+>       dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+> 
+>  .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+>  drivers/pmdomain/mediatek/Kconfig                  |  1 +
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+>  drivers/thermal/mediatek/Kconfig                   |  9 ++++
+>  drivers/thermal/mediatek/Makefile                  |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+>  7 files changed, 109 insertions(+)
+> ---
+> base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+> change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+> 
+> Best regards,
+> --  
+> Alexandre Mergnat <amergnat@baylibre.com>
+> 
+> 
 
--- 
-2.43.0
+ACK from me for the general approach, as for implementation I haven't
+looked too closely at it but am wondering whether this also means I messed
+up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+having a clock provider driver suckling on an auxiliary bus there. Any
+thoughts on whether that should be refactored, i.e. if there's a benefit?
+
+Kind regards,
+Nicolas Frattaroli
+
 
 
