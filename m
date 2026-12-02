@@ -2,109 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DB2606A32D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 20:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C646606A337
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 20:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l5i4dNaK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOn4C/Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vH4V6Qj/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7HTK/Pq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vpuTcDHC6XK4rJEng2iVqx8ZmWqNMbUKjDg/UIzCuLQ=; b=l5i4dNaKwDuRi2cxVIlTAaZ6Wz
-	rse2zkS9mIJPVPHGt2uX/8hBLfWWS13H2BVKTbePoflDbI9iJbnyaOdI4NGQ9ooNwcvyVRL96wJFZ
-	6e+zrvrop/ee/KdgScq4joC1UQyKbqTxPc9Z9pu1bsPwd5Tl2Mib2e0C3HEoLb1BDTLonDYW2HwUD
-	r5po8UIzwmEt1D+XPmUPeWUg3cFMT2KFhB8xCHJusKmEzhbIHptyETxA3N8EdZ4VuiQX9ixFWSkxw
-	kgngl6kLV5qyMqSny4om3aqs7gucFv8PfQBDEo8n2nRL3CQ3XZZriGFEu0ote8X+QVIA7qFkzM1Sy
-	9LngOU6A==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=; b=vH4V6Qj/iwVVSk
+	tnN75GdaIs1EtYuskEHhGuD1YZL0S3V/PhOmLL+mog9drV9AFTlSAVp5yFsfpVLQG0+8h9qsoYGn9
+	0QS9DL13HFw3mmDPGtS0KtsDT+lwt1BNMmiFwZpB5lcDTsXBYT5aLVVWEwtabeDkGxV0xVBte9Ldz
+	dfcml39HxF6yHxrt83OcoYTsQVN/uVkOrNe2FbcQV5iSJ6F6ubn7I6u4tpY2jKaeT0x3ZQj8MykCv
+	6tENxkifw2n9Rn03u+IF90N1YT6WFpAnFtMZeUXlFIGANlLZEgN9YUenyea7yViGoqMoXQJnPjSJ1
+	4UfVRGRhCbY57Cky1jZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqqq-0000000CiSj-0F4C;
-	Wed, 02 Dec 2026 20:22:52 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYqqv-0000000CiVq-0PVI;
+	Wed, 02 Dec 2026 20:22:57 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqqn-0000000CiSC-3frX;
-	Wed, 02 Dec 2026 20:22:49 +0000
+	id 1xYqqt-0000000CiUf-1U6P;
+	Wed, 02 Dec 2026 20:22:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 49F1143911;
-	Wed,  2 Dec 2026 20:22:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F1A1F000C1;
-	Wed,  2 Dec 2026 20:22:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8980562205;
+	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EB81F00896;
+	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242969;
-	bh=vpuTcDHC6XK4rJEng2iVqx8ZmWqNMbUKjDg/UIzCuLQ=;
-	h=From:To:Cc:Subject:Date;
-	b=loOn4C/YXtg82Lj68M4TsNyzftix7oCAnTUt0zqJ91P4E90Gjt70EAS9KdBQ2dHqs
-	 QmDExQ763o2xv9kt8Xz8Nd+W9LyPgyshiQ8xMZcp6JxVM/A5dK/xLvc4q4p42Mg2+z
-	 GpEiemh2lnFd95ieUZxHxjCbcr3msnyRiATUKhp8oOKraIUEIw/6a0fAAVX4eQJNSX
-	 EohzDpCf5Bmtj2kQn2yEngi7vT7usCDIZuETIoBKj2HUGQqc4xbPgDQ0k01AJEN5HD
-	 acPwZCovim5INOukV8aGrJbov9yyZy+rJnAj++bz5Wp+l2MR1Q4zoUenmEcCDPvBx0
-	 WSmD9+C2ihbMw==
+	s=k20260515; t=1796242974;
+	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=R7HTK/Pq7xa3Vj5sPw25F5ykH4o0jmDf1gipGqQAcKS3thvt3kuMkQU1LpZs1SmDG
+	 0E7wGCA+cgTk6GJ733STfNnzQhyrOb7103fnUZ9AYUG8P0FKXebxUZF9+uHvsU1RXI
+	 ypoq+UHsmtotgu79Dqqojg5ZXxdbXLG0kt0Ez74HanNE97OBNwIGP5XvAkvRsZL2ls
+	 hTD1nUbpcTbUuwiTewhl32mVZx4TB0q6aKI+pUFzO5tweBCzfAAH3okH5mrv3zaMmo
+	 NA8QOhX82WqOoTwVp43mVPK1D05pvgLqeiVlFkwjXpUJ/+eaBI1suSVWJCO+DrTfOR
+	 IQpQuEF8PCEHQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	"George G. Davis" <gdavis@mvista.com>,
-	"Mark A. Greer" <mgreer@mvista.com>,
+	stable@vger.kernel.org,
 	"Tianping.Fang" <tianping.fang@mediatek.com>,
-	Alexander Bigga <ab@mycable.de>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Dave Gerlach <d-gerlach@ti.com>,
-	dmitry pervushin <dpervushin@embeddedalley.com>,
-	Dmitry Rakhchev <rda@emcraft.com>,
-	Domen Puncer <domen.puncer@telargo.com>,
 	Eddie Huang <eddie.huang@mediatek.com>,
-	Enric Balletbo i Serra <eballetbo@kernel.org>,
-	Eric Liu <liuer@nvidia.com>,
-	Gary Bisson <gary.bisson@boundarydevices.com>,
-	Imre Kaloz <kaloz@kernel.org>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Johan Hovold <johan@kernel.org>,
-	John Rigby <jcrigby@gmail.com>,
-	Joshua Kinard <linux@kumba.dev>,
-	Keerthy <j-keerthy@ti.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	linux-rtc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	lm-sensors@lm-sensors.org,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	Matthias Fuchs <matthias.fuchs@esd-electronics.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Medad CChien <ctcchien@nuvoton.com>,
-	Mia Lin <mimi05633@gmail.com>,
-	Ming-Jen Chen <mjchen@nuvoton.com>,
-	Nancy Yuen <yuenn@google.com>,
-	openbmc@lists.ozlabs.org,
-	Patrick Venture <venture@google.com>,
-	Pavel Machek <pavel@denx.de>,
-	Peter Hartley <peter.hartley@sigmatel.com>,
-	Piotr Ziecik <kosmo@semihalf.com>,
 	Ran Bi <ran.bi@mediatek.com>,
 	Ryan Brue <ryanbrue.dev@gmail.com>,
 	Sean Wang <sean.wang@mediatek.com>,
 	Sebastian Reichel <sre@kernel.org>,
-	Sergei Poselenov <sposelenov@emcraft.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Wim Van Sebroeck <wim@iguana.be>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	Wolfram Sang <wsa@kernel.org>,
 	Yingjoe Chen <yingjoe.chen@mediatek.com>
-Subject: [PATCH v2 00/10] rtc: assorted bug fixes across RTC drivers
-Date: Wed,  2 Dec 2026 20:22:29 +0000
-Message-ID: <cover.1796242916.git.lee@kernel.org>
+Subject: [PATCH v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
+Date: Wed,  2 Dec 2026 20:22:31 +0000
+Message-ID: <f9beaf6f8001e896baac97978b48dea7017ea8d0.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796242916.git.lee@kernel.org>
+References: <cover.1796242916.git.lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -119,108 +79,95 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This v2 series addresses review feedback on the OMAP RTC power-off
-patch and rebases cleanly onto rtc-next.
+The parent MediaTek PMIC MFD driver instantiates RTC platform
+subdevices even when the optional RTC child Device Tree node is omitted,
+and devices can also be bound via sysfs driver_override.  In those
+cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+subsequently crashes when dereferencing rtc->data->wrtgr.
 
-These issues were reported by Sashiko.
+Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+and fall back to platform_get_device_id() when no OF match data is
+present, returning -ENODEV if neither match path provides driver data.
+
+Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto rtc-next
- - rtc: omap: Update Fixes: tag to 5a99ae0092fe ("soc: ti: pm33xx:
-   AM437X: Add rtc_only with ddr in self-refresh support"), reword the
-   commit message accordingly, and drop the unrelated refactoring in
-   omap_rtc_power_off() (Johan)
+ - No changes
 
-Cc: "George G. Davis" <gdavis@mvista.com>
-Cc: "Mark A. Greer" <mgreer@mvista.com>
 Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
-Cc: Alexander Bigga <ab@mycable.de>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Andrew Morton <akpm@linux-foundation.org>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Avi Fishman <avifishman70@gmail.com>
-Cc: Benjamin Fair <benjaminfair@google.com>
-Cc: Dave Gerlach <d-gerlach@ti.com>
-Cc: dmitry pervushin <dpervushin@embeddedalley.com>
-Cc: Dmitry Rakhchev <rda@emcraft.com>
-Cc: Domen Puncer <domen.puncer@telargo.com>
 Cc: Eddie Huang <eddie.huang@mediatek.com>
-Cc: Enric Balletbo i Serra <eballetbo@kernel.org>
-Cc: Eric Liu <liuer@nvidia.com>
-Cc: Gary Bisson <gary.bisson@boundarydevices.com>
-Cc: Imre Kaloz <kaloz@kernel.org>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: John Rigby <jcrigby@gmail.com>
-Cc: Joshua Kinard <linux@kumba.dev>
-Cc: Keerthy <j-keerthy@ti.com>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-mediatek@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: lm-sensors@lm-sensors.org
 Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Matthias Fuchs <matthias.fuchs@esd-electronics.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Medad CChien <ctcchien@nuvoton.com>
-Cc: Mia Lin <mimi05633@gmail.com>
-Cc: Ming-Jen Chen <mjchen@nuvoton.com>
-Cc: Nancy Yuen <yuenn@google.com>
-Cc: openbmc@lists.ozlabs.org
-Cc: Patrick Venture <venture@google.com>
-Cc: Pavel Machek <pavel@denx.de>
-Cc: Peter Hartley <peter.hartley@sigmatel.com>
-Cc: Piotr Ziecik <kosmo@semihalf.com>
 Cc: Ran Bi <ran.bi@mediatek.com>
 Cc: Ryan Brue <ryanbrue.dev@gmail.com>
 Cc: Sean Wang <sean.wang@mediatek.com>
 Cc: Sebastian Reichel <sre@kernel.org>
-Cc: Sergei Poselenov <sposelenov@emcraft.com>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
-Cc: Tali Perry <tali.perry1@gmail.com>
-Cc: Tomer Maimon <tmaimon77@gmail.com>
-Cc: Tony Lindgren <tony@atomide.com>
-Cc: Wim Van Sebroeck <wim@iguana.be>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
-Cc: Wolfram Sang <wsa@kernel.org>
 Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
 
-Lee Jones (10):
-  rtc: rx8025: pass parent I2C device in clock_adjust_ppb sysfs
-    callbacks
-  rtc: mt6397: handle non-DT platform device matching in probe
-  rtc: ma35d1: allocate RTC device before requesting interrupt
-  rtc: mpc5121: get interrupts via platform_get_irq()
-  rtc: m41t80: use devm helpers for square-wave clock registration
-  rtc: nct3018y: fix clock provider use-after-free and leak on unbind
-  rtc: stmp3xxx: unregister child watchdog platform device on unbind
-  rtc: ds1685: check driver data for NULL in ds1685_rtc_poweroff()
-  rtc: omap: prevent NULL and dangling pointer dereferences in power-off
-    path
-  rtc: bq32k: use u8 register buffer in trickle_charge_bypass sysfs
+ drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
- drivers/rtc/rtc-bq32k.c    |  6 ++++--
- drivers/rtc/rtc-ds1685.c   |  6 ++----
- drivers/rtc/rtc-m41t80.c   |  5 +++--
- drivers/rtc/rtc-ma35d1.c   | 14 ++++++-------
- drivers/rtc/rtc-mpc5121.c  | 41 ++++++++++++++------------------------
- drivers/rtc/rtc-mt6397.c   | 19 ++++++++++++++++++
- drivers/rtc/rtc-nct3018y.c |  3 ++-
- drivers/rtc/rtc-omap.c     |  9 ++++++---
- drivers/rtc/rtc-rx8025.c   |  4 ++--
- drivers/rtc/rtc-stmp3xxx.c | 29 ++++++++++++++++-----------
- 10 files changed, 77 insertions(+), 59 deletions(-)
-
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index d6e156516aa6..248073b22a3e 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	rtc->addr_base = res->start;
+ 
+ 	rtc->data = of_device_get_match_data(&pdev->dev);
++	if (!rtc->data) {
++		const struct platform_device_id *id = platform_get_device_id(pdev);
++
++		if (!id)
++			return -ENODEV;
++
++		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
++	}
+ 
+ 	rtc->irq = platform_get_irq(pdev, 0);
+ 	if (rtc->irq < 0)
+@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
+ 
++static const struct platform_device_id mt6397_rtc_id[] = {
++	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
++
+ static struct platform_driver mtk_rtc_driver = {
+ 	.driver = {
+ 		.name = "mt6397-rtc",
+@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
+ 		.pm = &mt6397_pm_ops,
+ 	},
+ 	.probe	= mtk_rtc_probe,
++	.id_table = mt6397_rtc_id,
+ };
+ 
+ module_platform_driver(mtk_rtc_driver);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
