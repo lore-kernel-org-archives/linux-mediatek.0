@@ -2,121 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6FB606A322
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 13:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375BA606A689
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oCz0/YkO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eqrvWGQE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czyDBLFB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=; b=oCz0/YkOq7az1w
-	lGTcv26t8A8srULnij14I7R3R7Bew3eTF9JQNzVJcYDPwdrdHKRb05tZqiCYU/puxDU01JD4jqy3z
-	SBudVZbTDEiFcPIh6z6bydYt59xEtuiLLulrP6m1ypwrgcOE2o1BkW9C6/9Vpk9yKyWiePbyYM3SX
-	t0g7m7Olff5BuvLI5M/oIcKgSpTFwz5+rgse9ogXJZXEbTGACRLiRH/Y9XtZHzLnWj2u+Q5SoW8n0
-	8jNpG7A7ddgKTWXXJLJXKXLUmXF3wrJW3b0TGvnCOY648wsf+6WReMmkNOI0MNrAp2mKro9Rrw9mK
-	mH9HQFPVK7xV3+6xbi8Q==;
+	List-Owner; bh=mCUKxq4oaUsgVe0IaxGw+OAGWsbjn6HVLOSYakzExl8=; b=eqrvWGQEihPyq/
+	sms3mZO5/+wh08kfHV9HdSV1imyrJdZubpocpZ2xCPU4Ep/ca33VWklj7vOtHuck09HCpGlGyblsc
+	oKBcOj0jGekeHzF3N9fi6nAy7XFRNwuqeVJcbkuSxb7Le9LHTByMSouspIIEmU2SMoCLnir653XOp
+	7BPhvzJW0o3SqiXr1QAuiueQzJT6+TLMR/BWCO7nXV+t8ipXCokzLu7rGVR7PdBuJ762D5SxfkAcx
+	CB082sf4oZW+NXJot+HATnhFAoRdRp26d8ScKD4veWDodO5CdkDNtVdTRRdz0l8ercsKY8Z7DxiyZ
+	6PQ1071wkYRl6y1fgTNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkdQ-0000000Bcmq-1NKD;
-	Wed, 02 Dec 2026 13:44:36 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYkhs-0000000BdOm-42gq;
+	Wed, 02 Dec 2026 13:49:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkdN-0000000Bcli-3nTK;
-	Wed, 02 Dec 2026 13:44:34 +0000
+	id 1xYkhr-0000000BdNy-3cYV;
+	Wed, 02 Dec 2026 13:49:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2281D41257;
-	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
-	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4FAB262725;
+	Wed,  2 Dec 2026 13:49:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428481F00926;
+	Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219072;
-	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	s=k20260515; t=1796219350;
+	bh=mCUKxq4oaUsgVe0IaxGw+OAGWsbjn6HVLOSYakzExl8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
-	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
-	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
-	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
-	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
-	 FAHOE/2BzomJw==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
+	b=czyDBLFBTg0J4VlVHtPbKchzge3U/ZqaNXRfBckH304xMoHOdI/OzciaSj+SPmH/3
+	 08LOfSTh7I1qfXMRfDC1Wfkwin73EqvgUUG9vNtaUWQ3btOGSHHN6ofkkp8+fqaI6+
+	 XUpQJvDTfYZXe/KlnTpRicmTDK94529QAvX0+EMUW/x6A9smJwn5HHKacddTi92CjU
+	 KwUcR0pqwBc3SPsVj3ZFbv5bbguAhVxGRjcvu6R3Zpqw68mVT7y3Cho2vDcWanOc/v
+	 V7QoCJTtgECk4068tDCahevgDEnYGnzstPpSiq3iWFB+rtSwTYzcHpA8M6pDXsWqq5
+	 QCliYFz8cul+A==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Igor Velkov <iav@iav.lv>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Chris Morgan <macromorgan@hotmail.com>, Lee Jones <lee@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
- Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
- Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
- Michael Hennerich <michael.hennerich@analog.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
- James Ogletree <jogletre@opensource.cirrus.com>, 
- Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
- Support Opensource <support.opensource@diasemi.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Samuel Kayode <samkay014@gmail.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
- Linus Walleij <linusw@kernel.org>, 
- Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- David Rhodes <david.rhodes@cirrus.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
- Matti Vaittinen <mazziesaccount@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, 
- Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
- Sudeep Holla <sudeep.holla@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
- Peter Tyser <ptyser@xes-inc.com>
-In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
- *_device_data
-Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:44:15 +0000
+ linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261128-rk817-keep-parent-regmap-v1-1-de515c2899ed@iav.lv>
+References: <20261128-rk817-keep-parent-regmap-v1-1-de515c2899ed@iav.lv>
+Subject: Re: [PATCH] ASoC: rk817: Do not free the regmap of the parent PMIC
+Message-Id: <179621667494.5852.3470588914050911885.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:04:34 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6XZw4TD+z5dr6X4mme7BuwT9l/8Q+raxlcyf+f/lZ58=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFFC/Jf1LcUybAIDdP+f9LKYZKr4bzzybcOPA3PYvDz
+ uR6hcLjjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyEwYzhf9LXi+dsCv05K36o
+ JrDtMl3uapxYwMZ3a+cR3zOi/24s82VkuHmxosrmaQpfmZTFvaxrM7li689MmKnXcVPivsGkxJd
+ pzAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,55 +87,35 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
-> there were two conflicting patch series with a similar goal:
-> 
->  - v4 of my series:
->    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
-> 
->  - Pawel's "mfd: use designated initializers for acpi_device_id"
->    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
-> 
-> [...]
+On Sat, 28 Nov 2026 03:06:46 +0200, Igor Velkov wrote:
+> ASoC: rk817: Do not free the regmap of the parent PMIC
 
-Applied, thanks!
+Applied to
 
-[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
-        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
-[02/17] mfd: bcm2835-pm: Drop unused header
-        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
-[03/17] mfd: kempld: Simplify device abstraction
-        https://git.kernel.org/lee/mfd/c/f7a3792734d9
-[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
-        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
-[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
-[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/df234b15e6f0
-[07/17] mfd: Drop unused assignment of i2c_device_id driver data
-        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
-[08/17] mfd: Drop unused assignment of platform_device_id driver data
-        https://git.kernel.org/lee/mfd/c/5dfd85940708
-[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
-        https://git.kernel.org/lee/mfd/c/62323dda44be
-[10/17] mfd: Use named initializers for arrays of i2c_device_id
-        https://git.kernel.org/lee/mfd/c/24341678f6b1
-[11/17] mfd: twl6030: Use named initializers for of_device_id
-        https://git.kernel.org/lee/mfd/c/a4888eb36e82
-[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/966e11d4a361
-[13/17] mfd: Use named initializers for platform_device_id array
-        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
-[14/17] mfd: Unify style of dmi_system_id arrays
-        https://git.kernel.org/lee/mfd/c/61973ca1c10a
-[15/17] mfd: Unify style of i2c_device_id arrays
-        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
-[16/17] mfd: Unify style of of_device_id arrays
-        https://git.kernel.org/lee/mfd/c/148373786240
-[17/17] mfd: Unify style of pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/ccb0560566e7
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
---
-Lee Jones [李琼斯]
+Thanks!
+
+[1/1] ASoC: rk817: Do not free the regmap of the parent PMIC
+      https://git.kernel.org/broonie/sound/c/db0e79a82f02
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
 
