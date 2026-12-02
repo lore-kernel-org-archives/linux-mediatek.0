@@ -2,69 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9ECB606A31A
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 06:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DA2606A31A
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 06:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nfEe2a0i;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SmHBwZq8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hbpn0ScG;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f+jwMoFT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=XAeRMXneTpKy9L/FwnWyWTiNqakS93sb5762CC+BOwY=; b=nfEe2a0iH5PGPt
-	NJBXtranuJCgTS4+HGgOPIE5WFFoQWsp744Q4o9NTiL9xSkZd9RUDEngSPK/BJsDgCh+hJDJjsDmW
-	0IF/R+2YZ7BsjpMJ2dyqTiJFVNWGLCOyqWTm93Ef5GyRscnT7etT5baZNlrezckc0Tg5UAm1QjWVZ
-	IgJlrtJD/dbvS+2QH7ZS9w6WBZ3UaKHkk6hdMgye9+cr6IMGsdqH+LlsTYH2GL3ZV60WHV2OoHH79
-	6gS2KZuQwSjsvn9XuM7Vaxq08IKZnaK6NCS9Oci1NfWBkGAT+ATIA2kx9VlWKCPZVlDolNSyGNqdf
-	zVCkMMqXH5o8cJsfMM6g==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2HglomrdhTnDqiLk3U5YlfETGdTygLI7z71DxPwaE7w=; b=Hbpn0ScGZtdF69sNCz5zTMqET7
+	1piFso+bs82nxu63GtFM3vy9jEW5OBbaucTQ+HIv8YWJB9fjNvwX+JpR2QWXwVnh+5tbgsfS2ghMU
+	0jWr3dLbEnIvF9WazSaYTvxPTGE2JjPrrcETHR1AotpkLN//cOBlUlRkponSH4UpjE3QBrRP+PMUz
+	HREhvAKjiLaq+rfuipcrY2w47mP4s2bkTmDK9bAIC657ZovO1rO7ZHHTz9SRzExZS8FJ6l1UQ+iCG
+	TPrMzdzjyzhO25IPBeZJi+uGd7aMdkm01+hwZYLryGei2blrAQry3y9eUY4mh4MP73ydf8yS0AXre
+	OBO2FI9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYe64-0000000AR5W-2V0k;
-	Wed, 02 Dec 2026 06:45:44 +0000
-Received: from m16.mail.163.com ([220.197.31.4])
+	id 1xYe6L-0000000ARBV-3vd6;
+	Wed, 02 Dec 2026 06:46:01 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYe61-0000000AR44-1X72;
-	Wed, 02 Dec 2026 06:45:43 +0000
+	id 1xYe6G-0000000AR8I-2VAn;
+	Wed, 02 Dec 2026 06:46:00 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XA
-	eRMXneTpKy9L/FwnWyWTiNqakS93sb5762CC+BOwY=; b=SmHBwZq8AtCTQFRaV7
-	qr7xf680UzpqiyLA+t3hOFioaxeohKNlH19aTP2CBWJLpmyL5mCs4j1YDD38W4vQ
-	Wg2c3H8rBqvwswkuUl3Om4x4zDMzyMDi6sK/b4ZVSV9Xw9jFcd2nqFA0ffbPa02t
-	0OTMdtmjOoImxWMtnOxTykCDs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2H
+	glomrdhTnDqiLk3U5YlfETGdTygLI7z71DxPwaE7w=; b=f+jwMoFTHAeuHf7ZZs
+	X4YVbHtK6yKUn956DF78McB6WJkhirW2UNLq4emxU+Dhv2kSPeU6BmzyZvCSLeLK
+	+Ad9fOLDqwbIOubrGzfpiz+aDOCkGvXXjIKNY88YfkuWaklb96oTr4OY++K19+g1
+	VuyhMYq8LYyqlvi+uP/w+lCD0=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDXP9iAvg9rI6nUMg--.17351S2;
-	Wed, 02 Dec 2026 14:45:21 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3P6aRvg9remMYLg--.36750S2;
+	Wed, 02 Dec 2026 14:45:38 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Sean Wang <sean.wang@mediatek.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Frank Li <Frank.li@oss.nxp.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	dmaengine@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] dmaengine: mediatek: mtk-cqdma: fix list entry type, channel check, and locking in tx_status
-Date: Wed,  2 Dec 2026 14:45:17 +0800
-Message-ID: <20261202064517.1605347-1-zihengw03@163.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] dmaengine: mediatek: mtk-cqdma: fix active descriptor lookup in tx_status
+Date: Wed,  2 Dec 2026 14:45:36 +0800
+Message-ID: <20261202064537.1605363-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aw8raE-BcEerThlO@SMW015318>
-References: <20261130134245.1412154-1-zihengw03@163.com> <aw8raE-BcEerThlO@SMW015318>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXP9iAvg9rI6nUMg--.17351S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1kWF1DAF48Zw1fWr4rKrg_yoW8Jw45p3
-	98tr1Utay8trs7ur4DGr4jqrWftay5JFZ8Jw4ruF13CrZ8Zryrur17CFWY9FyxK3Z3Arnx
-	Aa1jq3sxA3WDC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIGQfUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gFuvmsPvoFtpQAA3s
+X-CM-TRANSID: _____wD3P6aRvg9remMYLg--.36750S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWrArWkZFW7AFWkKryDWrg_yoW5Gr4UpF
+	WUtw15WrW5tF1xWr4vkwnF9ayfAFn5K390vw45uasxCr45ZrnYqryxCa4a9F9rKrZ3CFn7
+	JrsFqasI93WUA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXeOAUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRzw2sPvpR1sQAA3D
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_224541_826426_A5C4A43D 
-X-CRM114-Status: GOOD (  13.31  )
+X-CRM114-CacheID: sfid-20261201_224557_534671_3AEFF23B 
+X-CRM114-Status: GOOD (  11.20  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,47 +76,74 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
+mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue
+via struct mtk_cqdma_vdesc::node, whereas mtk_cqdma_find_active_desc()
+walks pc->queue using struct virt_dma_desc::node.
 
-On Tue, Dec 01, 2026 at 02:17:44PM -0600, Frank Li wrote:
-> On Mon, Nov 30, 2026 at 09:42:45PM +0800, Ziheng Wei wrote:
-> > mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue
-> > via struct mtk_cqdma_vdesc::node, whereas mtk_cqdma_find_active_desc()
-> > walks pc->queue using struct virt_dma_desc::node.
->
-> how it work previously?
+Because the recovered pointer is shifted inside struct mtk_cqdma_vdesc,
+vd->tx.cookie reads an unrelated field instead of the descriptor cookie.
+In typical runs this fails to match cookie so mtk_cqdma_find_active_desc()
+returns NULL and mtk_cqdma_tx_status() silently reports zero residue,
+which hid the bug; if the misread field happens to match cookie,
+to_cqdma_vdesc(vd)->residue reads past the end of the allocation.
 
-It was silently masked in normal use:
-1) mtk_cqdma_tx_status() returns early when ret == DMA_COMPLETE or
-   txstate == NULL, which covers most DMA_MEMCPY callers.
-2) Even when it does walk pc->queue, the shifted vd pointer makes
-   vd->tx.cookie read an unrelated field inside struct mtk_cqdma_vdesc,
-   so the cookie check almost always fails. mtk_cqdma_find_active_desc()
-   then returns NULL and mtk_cqdma_tx_status() silently reports residue
-   as 0 without crashing. The slab-out-of-bounds read on cvd->residue
-   only triggers if that misread field happens to equal cookie.
+In addition, multiple virtual channels share pc->queue and maintain
+independent per-channel cookies, so scanning pc->queue without checking
+cvd->ch == c can match another virtual channel's active descriptor.
 
-> > +	if (vd) {
-> > +		cvd = to_cqdma_vdesc(vd);
-> > +		bytes = cvd->residue;
-> > +	}
-> > +	spin_unlock(&cvc->vc.lock);
-> > +	spin_unlock_irqrestore(&cvc->pc->lock, flags);
->
-> Use two patches to fix it. one patch only fix one problem.
+Walk pc->queue as struct mtk_cqdma_vdesc and check cvd->ch == c.
 
-Makes sense. I will split the pc->queue lookup fix and the locking fix
-into two separate patches and send v3 shortly.
+Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
+(slab-out-of-bounds before the fix; 0 KASAN findings after).
 
-Thanks,
-Ziheng
+Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v2 -> v3:
+- Split the lookup fix and locking fix into two patches (Frank Li).
+- Explain why the wrong list entry type went unnoticed previously
+  (Frank Li).
+
+v2: https://lore.kernel.org/r/20261130134245.1412154-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261130103317.1383850-1-zihengw03@163.com
+
+ drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+index a7000608d..758452c5d 100644
+--- a/drivers/dma/mediatek/mtk-cqdma.c
++++ b/drivers/dma/mediatek/mtk-cqdma.c
+@@ -419,12 +419,12 @@ static struct virt_dma_desc *mtk_cqdma_find_active_desc(struct dma_chan *c,
+ 							dma_cookie_t cookie)
+ {
+ 	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
++	struct mtk_cqdma_vdesc *cvd;
+ 	struct virt_dma_desc *vd;
+ 
+-	list_for_each_entry(vd, &cvc->pc->queue, node)
+-		if (vd->tx.cookie == cookie) {
+-			return vd;
+-		}
++	list_for_each_entry(cvd, &cvc->pc->queue, node)
++		if (cvd->ch == c && cvd->vd.tx.cookie == cookie)
++			return &cvd->vd;
+ 
+ 	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
+ 		if (vd->tx.cookie == cookie)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
 
