@@ -2,102 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF04606A696
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 18:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750AA606A32F
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 19:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EtdonO9Y;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=AlVp3Jhb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ApmYXfl+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=; b=EtdonO9YKMbLEG991brKvCISf1
-	Y4sgJUfx+KszZtp3bgBf0utua7kTjx5glcE9awWLusXtDjBjPYTDx0k3c9I6iCOyf+To8MLwDz9yG
-	uxeuHaA8fawZbnW0MNjQYXonD00V8St+b8kDJP9+t3rzZ7h1mZYdY1JUZQKmn4bXyWOTA5pFpzCKj
-	7sejO0kVgiX/vEDGBVPR/lHtW4a4CTr8NxkSXrdvua/PuS7UrEm+duX25QnVwOejoYyaBZx2peKjO
-	rNvsd6qYlwvIPPUD2W8RfFSy1gmw+CSo4/7WpFyrbk8d5lM4lsi2LGnheWwfyzXw2vyjotgVdK62q
-	Qvi5RAyg==;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=; b=ApmYXfl+jmf6cI4y4AZh7ctPOv
+	sYeukbermn/PTsQkIv7BHr4ClD81pAPbzP9M8jkJA3AqTukgSn96iZ7j9bMXf8/bacKVLN5IOEkN6
+	SCzTJVhtWNW4/3iF+QEwWNO0H+hlzzSMdkTuh78VkcLivzP1s2OMo/yIlMPtUgZkDH+I0JjkpvYn7
+	PkhwALMPXjheZ/NyERzj+oovUXw7s5d58RUXrLo60ekASJQgdxuoyEbFEh55pw88d8rjgk/tk5Jio
+	sSUBbk6UtMRlr829T25QzTzlFran4lpd+hc293ZaHS4s10zipO7f8cJg0uUx6rGkpyx1W5EIX4nvk
+	CdeAEv5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpOZ-0000000Ca7d-08mD;
-	Wed, 02 Dec 2026 18:49:35 +0000
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
+	id 1xYplh-0000000CbjZ-0RUo;
+	Wed, 02 Dec 2026 19:13:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpOV-0000000Ca6y-286t
-	for linux-mediatek@lists.infradead.org;
-	Wed, 02 Dec 2026 18:49:33 +0000
-Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-55e18e70eb3so12638751cf.2
-        for <linux-mediatek@lists.infradead.org>; Wed, 02 Dec 2026 10:49:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796237369; x=1796842169; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=;
-        b=AlVp3Jhbz8uxpWDFxFMuJ0YmAVRt+IdG64DCHwxP7OO4NH4dmmijsmwtoQn5n0zuW2
-         EA3+brBQG1KkzMx1FHvSSJJRsPw41Z0wvqhHLFTpKENAuCLAODITnHsli2dcij+71c13
-         S7DoPcr7APtES1yWMvMBgeo0plmqVzxzgEbXaxtim+S94hj+ZdFGBe8aqOz09pYU1/D1
-         nmckbgbG7W90OH6u3TUvSHxIJKnoQb0TRxVHVzzxpCzEg2dhae5UYnKrZplkYiPfXjFG
-         ryLFA0vUNcqGF+dEZtuw1AlHhKzO4GkEYkJm/l5IIYD/OHeRfKGq+liJkdilmYP5wuDo
-         YPgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796237369; x=1796842169;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=;
-        b=uMUvjUmW8dZ/XT+5a6ST8TlCNzqIY6eI17opk+2RdUTI8gjwZv2cj+UTX7Q+2FgBoY
-         WgapLdhNwGhUdgxbD3CjCZ40RN4r7/jVizuUGV4Bps/PbcyWWBoHk8SyvviQ1BPLTemt
-         NUA83b/NJ/hqi5SW6IGqgnED464Cz8aF1cPISu3/YAN/FcZ8V3zfQObOSvMe4hfwEMKV
-         o9gS4t/n84Jfdi0MqGg2UeMbO9jG4rH1rSAExUp9RCp9iGL8o6gXfaDU1zBN+IMDs4Mz
-         kQOipzWvn6mXjmcicHugFq3hZENqQQ2szosN4gZoli3CFsrIQnYReG4X3GE/MjVb/yWK
-         oZng==
-X-Forwarded-Encrypted: i=1; AL+hErGz9ANx0+/zFWBi5cNAHCCVvz7Y36gMgIbX8WyiUqG/q1p46IbxwmC15PvVUWhjGGgzrd1vlvT35XnZoujODQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/kyzZei+UWWh3uVK+WN9LtmiGmchJE3yvK0R+e7q78tNrJxMZC
-	tlHUtxenXj/oCvvBIUuGBwww+nLVZBH1xvM4PBUGEcKSMAnm5k4NLWYPDGDSNJUB/Q==
-X-Gm-Gg: AZFdTZfFLoeHwz57vmfc2n8MUjtdlnRJyfEK3l8Mz6oGHCb/5vAVguLgyZYWPkEUACI
-	shBrBgRJ8vaK200EKmB4/DWN0XL4FD7VHJ2BlN8oe1OfmovxSofVmKchi9TuMLWg/9KiqNNKkU8
-	ne/2y/eP2Eu5hFmdE0eS3XjmrbNNU0a3ODCzu2iX+vzdPaENRBux0alDrbStrdaogL4rraC82Xk
-	G7NDqxYCPQaM4Pgddhq+lDtNeVZOiUrYTl+Tll4novphQ1ZFrfdSCW9/eDq7+VMNYtE/9A0tk5O
-	MWWeOzlHdypt2aK7cJScGkZgDmRdBBjTc7O1JWkPMibX0xGWqCtrXyu9aBghm9bLqyfbo4FWoQD
-	6jcJWMU8XFUZk/pqtbqnqUzSAHeiCExFklidqpbOGLbX5PO7W3DY2+aE+pwmHPT/ahr7UJzYci3
-	h8BHyI6KkdBQmMVekQDl35uC33SK554z0NZqIDayX0/v1Y2mJI9vqsd9n7qaRycA+HApz50hXOg
-	U3K/nCOELrzrVdfUGDBqg+CfKFHETDy+ltwCM/AfgNkZmlTQPbsoCGCUDHTjbQ/ZcYM3drBX/h4
-	1zMjnV3DvgJar27YFVBijIQ722WohSuqismw/TZtNdibdUQEqqn/prBXOjOhbrYKx0IChN4=
-X-Received: by 2002:a05:622a:90c:b0:55c:ec48:199d with SMTP id d75a77b69052e-55d76a904a4mr727550501cf.48.1796237369279;
-        Wed, 02 Dec 2026 10:49:29 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78812968sm343829071cf.9.2026.12.02.10.49.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:49:28 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:49:26 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@kernel.org
-Subject: Re: [PATCH RESEND] usb: mtu3: keep interrupts disabled in gadget
- completion callbacks
-Message-ID: <4d821b60-cc59-4a17-89fd-d9329c2b9384@rowland.harvard.edu>
-References: <20261130-usb-mtu3-callbacks-irqs-off-v1-1-b3180defb60c@gmail.com>
- <449e050f-4dab-4403-b507-f20514863b26@rowland.harvard.edu>
- <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
+	id 1xYplf-0000000Cbib-0U8l;
+	Wed, 02 Dec 2026 19:13:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B7831448FF;
+	Wed,  2 Dec 2026 19:13:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796238805;
+	b=cesNVZ05fFZ8P8GCJimSP3JgAZstAPoD26AymsKh2wmTyuacaOMGgBz6yrHlTaT2aQgr
+	 O/218O7P5h92KaxcXymuHnb9UJo0VO8Uh3NxCKKb+1lCs8n/4hGQAaiK34GgC3jwC7lz6
+	 FOq34ej8BoymdTGpXySOClEEDMzyuTqCRepMMjRgtujREFAoSkJmtpqoUQ+lnsJQjBqgO
+	 NFJvVeJw2HUtOepSwqjGoJIaqvbaQOzACpFblGU9HwCBKGuDmwIFfFjk6+D7GTzQFKtAV
+	 PAAwIWF3kwHm67A/bJ83MQA7VLW+LOapxUDrVEojPbtzFeyDWhcz+d/kumtg12xW+SQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796238805;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	b=whZGVAzrFAzh2AZ3LZeWoxRE7X8nuuTA9tjRzJqqUvTzI9z3rmQsPda0LhoT3hnIuU4V
+	 Itnh6n2VxxfHt25gIolAo973cB5DT/RhjRodfyz86OcUxmpZYnNf6HEOlQsciKwBg5SDZ
+	 /AMtDLgVoUkoRMW3tYVSeI3BzZIhdDckm4OoCFHWinm4PR5An5mz8XbMuciGBh9OfRCpR
+	 2orIRYVqhsn46lx86Th69olDiDqmeHI+aAUeHZcYrDHriYXQPuBK//LTC31EvhoEd/Jqv
+	 STE1R09INFXal7uScBcLMVcfG2H8A1XY/cJswXiOMBSI58MkNpKjYc9YatvaoXKoDXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 391EC1F00896;
+	Wed,  2 Dec 2026 19:13:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238805;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cw8MxxjfomJgyQJqrYA49gSoaQzNdhvuJakLl/JOLYDw0WR3A6JQRlSq9KeapC4v7
+	 qFNqWmTAffUc7SN/KyAvUhyeWZHUkZfDKrWxMStVzOMsrhVy02vv0g8umUCYWX6goi
+	 4en3nGQfX0Csnct2JB9rvLlUvPZWKajSgyblp0deQqcFMMeJgH+69EC/A/sgqVfmj6
+	 OOeyWHfAm/ZnaDyydBdFn+7CfJXwJ8Qck5qHzJYuqU2gJr1yxco4/Q3n1dDJd6ZG9Q
+	 H8zSzwnQJp2KPO7E3ApE9rkvsvlVCAcQg9ipp38AbH7AnIc8mN7VAkzx08XPHqq85t
+	 cq9l1LSfDOfLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 86C934F5FC;
+	Wed,  2 Dec 2026 19:13:21 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH 0/2] mmc: mtk-sd: Add support for MSDC on MT6797 SoC
+Date: Wed, 02 Dec 2026 19:13:06 +0000
+Message-Id: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_104931_889314_BDFB5445 
-X-CRM114-Status: GOOD (  36.88  )
-X-Spam-Score: -2.0 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB0wQTT2KsVFk4w6ghoysQji3
+ Rvr5sG3eP8JQpFJ4FWcEOnLwtuaocoC3PRZR0L22aAr3ag8uKSm7VpcxDuUPYQtJqyMsZ2tnTJ
+ eQ36GSAMf/+q7fyy7ncmlOwXX9QO2DkeldwAAAA==
+X-Change-ID: 20261202-mt6797-msdc-support-088b9b4c18d2
+To: Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Wenbin Mei <wenbin.mei@mediatek.com>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796238801; l=882;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=uwprcOfqX+oCHQmHQPXP0cZtAicrFIXg5MXFQ4dOSGE=;
+ b=quqY1H2lqpIh/Mkp9TGtYvck/zvGMHeYLPDCUA998GNjYijq8Lr2DuwgAcWosGxJEuh4kmTUt
+ X2yZ/KnNwH1DMEi7r66zlTbMckBDNiE26o3X+iXXqs8ruO3Cm9im4E3
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,118 +114,41 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: bengris32@protonmail.ch
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:44:31PM -0600, Ryan Brue wrote:
-> Hi Alan, thanks for the look.
-> 
-> On 11/30/26 12:18 PM, Alan Stern wrote:
-> > This seems like a strange approach.
-> > 
-> > Yes, interrupts certainly should be disabled when the request's
-> > completion routine is called.  But why explicitly disable bottom halves?
-> > And besides, doesn't spin_lock_irqsave() disable bottom halves already?
-> 
-> Not in the sense that matters here. spin_lock_irqsave() turns interrupts
-> off, but it leaves softirq_count() at zero, and mtu3_irq() is a threaded
-> handler (no primary handler) since 13118959cb1a. So the completion runs in
-> task context with interrupts off and neither hardirq_count() nor
-> softirq_count() set. netif_rx() checks exactly those two counts, and when
-> both are zero it does its own local_bh_disable()/local_bh_enable().
-> local_bh_enable() with interrupts disabled is the WARN that 625dd9076e35
-> intended to fix:
-> 
->   WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
->     netif_rx
->     rx_complete [u_ether]
->     usb_gadget_giveback_request
->     mtu3_req_complete
->     ...
->     mtu3_irq
->     irq_thread_fn
+This patch series introduces required device tree compatible string
+and platform data to support MSDC on the MT6797 SoC.
 
-I'm confused.  At the start of __local_bh_enable_ip() in 7.4-rc3 I see:
+The associated device tree updates (adding MSDC nodes) will be submitted
+in a later series that includes many fixups for the existing MT6797 device
+tree.
 
-	WARN_ON_ONCE(in_hardirq());
+This series has been tested on a 96boards Helio X20 development board.
 
-and preempt.h defines in_hardirq() as:
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Ben Grisdale (2):
+      dt-bindings: mmc: mtk-sd: Add MT6797 compatible
+      mmc: mtk-sd: Add support for MT6797
 
-#define in_hardirq()		(hardirq_count())
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml |  2 ++
+ drivers/mmc/host/mtk-sd.c                         | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-mt6797-msdc-support-088b9b4c18d2
 
-So the warning shouldn't fire, since hardirq_count() is zero.  Am I 
-looking at the wrong warning?
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
 
-(Logically the behavior you describe is inconsistent.  There's nothing 
-wrong with disabling interrupts while in process context, and there's 
-nothing wrong with disabling BHs while in process context with 
-interrupts disabled, but then enabling BHs again provokes a warning?  
-Even though it's merely restoring the state we entered earlier with no 
-indication of a problem?)
 
-Anyway, I see in the kerneldoc for netif_rx() that callers in process 
-context must not disable interrupts.  Since u_ether's rx_complete() will 
-run with interrupts disabled, we need to leave process context somewhere 
-before netif_rx() is called.
-
-> Disabling bottom halves explicitly, outside the irqsave, means netif_rx()
-> sees softirq_count() set and leaves BH alone. The NET_RX softirq it raises
-> then runs at our local_bh_enable(), after interrupts are back on.
-
-> > Also, why should a networking gadget depend on some particular BH
-> > setting when the completion routine runs?  Different UDC drivers will
-> > behave in different ways, and the gadget driver has to work with all of
-> > them.  The only real guarantee is the one stated in the API, namely,
-> > that interrupts will be disabled.  If the gadget wants more, it has to
-> > take the additional actions itself.  The UDC driver isn't responsible.
-> > 
-> > Alan Stern
-> 
-> I agree that the API only promises interrupts disabled, but I don't think
-> u_ether can take those actions itself. Called with interrupts off from task
-> context, it can't call netif_rx(), and it can't wrap the call in its own
-> local_bh_disable()/local_bh_enable() either, because that hits the same
-> assertion. It would have to defer the receive path to a work item or
-> similar.
-
-This seems like a huge oversight.  Or is it perhaps an unstated 
-assumption in the kernel: Disabling interrupts implies that BHs are also 
-disabled?  If that's so then mtu3_irq() shouldn't have to do anything 
-special -- when it disables interrupts, BHs should be disabled right 
-along with them.  Another symptom of an inconsistency?
-
-Would holding an otherwise unused spinlock around the netif_rx() call in 
-rx_complete() avoid the __local_bh_enable_ip() warning?
-
-> The callbacks used to run in hardirq context, where all of this is fine.
-> They stopped doing so when mtu3 moved to a threaded handler. For
-> force-threaded handlers the IRQ core already brackets the handler with
-> local_bh_disable()/local_bh_enable() (irq_forced_thread_fn()) for this
-> reason. mtu3 threads its handler voluntarily, so it doesn't get that. dwc3
-> had the same problem and fixed it the same way in the controller, in
-> 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt handler disable bottom
-> halves."), which this follows.
-> 
-> Also, the BH part is already in mainline: 625dd9076e35 (in v7.4-rc5)
-> switched mtu3_irq() to spin_lock_bh(). That made the callbacks run with
-> interrupts enabled, which breaks the guarantee you quote: u_serial's console
-> callback takes a lock that printk takes with spin_lock_irqsave() on the same
-> CPU. This patch only restores interrupts-off and keeps the BH disabling.
-> 
-> If you'd rather see the gadget side changed instead, I can look at that, but
-> mtu3 would still need this fix, since 625dd9076e35 breaks the
-> interrupts-disabled guarantee on its own (my bad :|).
-
-Yes, I agree some fix is needed.  It seems very odd that _all_ gadget 
-completion handlers should be forced to run with BHs disabled merely 
-because one particular gadget has this requirement.  There ought to be a 
-way to do what we want without affecting other gadgets.  (The same goes 
-for dwc3.)
-
-Alan Stern
 
