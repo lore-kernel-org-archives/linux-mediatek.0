@@ -2,73 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375BA606A689
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEAD606A32A
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 14:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eqrvWGQE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czyDBLFB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q1PHwe1a;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzaiKxCU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mCUKxq4oaUsgVe0IaxGw+OAGWsbjn6HVLOSYakzExl8=; b=eqrvWGQEihPyq/
-	sms3mZO5/+wh08kfHV9HdSV1imyrJdZubpocpZ2xCPU4Ep/ca33VWklj7vOtHuck09HCpGlGyblsc
-	oKBcOj0jGekeHzF3N9fi6nAy7XFRNwuqeVJcbkuSxb7Le9LHTByMSouspIIEmU2SMoCLnir653XOp
-	7BPhvzJW0o3SqiXr1QAuiueQzJT6+TLMR/BWCO7nXV+t8ipXCokzLu7rGVR7PdBuJ762D5SxfkAcx
-	CB082sf4oZW+NXJot+HATnhFAoRdRp26d8ScKD4veWDodO5CdkDNtVdTRRdz0l8ercsKY8Z7DxiyZ
-	6PQ1071wkYRl6y1fgTNw==;
+	List-Owner; bh=3KnJk3cEI2S/c9guvsVXdPaDfJIHbOtrwjK5wfwXSGs=; b=q1PHwe1abY6xbg
+	dD7TZVPs+sAMs9yZCUkNo1hkSbDKJKhCm+j5rkBWX7argGsfxLcmyQtwyccRBElFVbZmlsUePKJla
+	La+WZXNYegy1XmSGSeO3iJVPlhlmSbvNiyjXja3pUdmUFNe533VqWbbd1A2nrP6TLr0GBhfUMRBLT
+	YccumtrGXQdZ3y3E30EFhJkNTp5biyFT1VrNYjkPXX5Lw61tfTPZA2p/KhU1orb8lt/TTClLpTPHm
+	PbfzpivVPC3etgWYfQFzfkAO7UqSEes7YBtJp2K1HcBf+O8/2kfc+2FP9z70v8xISf3P8YfMi3cFz
+	mhhHdXcLz51nXcVXel8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkhs-0000000BdOm-42gq;
-	Wed, 02 Dec 2026 13:49:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYlB0-0000000Bj4R-0dnp;
+	Wed, 02 Dec 2026 14:19:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkhr-0000000BdNy-3cYV;
-	Wed, 02 Dec 2026 13:49:11 +0000
+	id 1xYlAy-0000000Bj3I-3xj2;
+	Wed, 02 Dec 2026 14:19:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4FAB262725;
-	Wed,  2 Dec 2026 13:49:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428481F00926;
-	Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1D737609F5;
+	Wed,  2 Dec 2026 14:19:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03A421F000C1;
+	Wed,  2 Dec 2026 14:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219350;
-	bh=mCUKxq4oaUsgVe0IaxGw+OAGWsbjn6HVLOSYakzExl8=;
+	s=k20260515; t=1796221155;
+	bh=3KnJk3cEI2S/c9guvsVXdPaDfJIHbOtrwjK5wfwXSGs=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=czyDBLFBTg0J4VlVHtPbKchzge3U/ZqaNXRfBckH304xMoHOdI/OzciaSj+SPmH/3
-	 08LOfSTh7I1qfXMRfDC1Wfkwin73EqvgUUG9vNtaUWQ3btOGSHHN6ofkkp8+fqaI6+
-	 XUpQJvDTfYZXe/KlnTpRicmTDK94529QAvX0+EMUW/x6A9smJwn5HHKacddTi92CjU
-	 KwUcR0pqwBc3SPsVj3ZFbv5bbguAhVxGRjcvu6R3Zpqw68mVT7y3Cho2vDcWanOc/v
-	 V7QoCJTtgECk4068tDCahevgDEnYGnzstPpSiq3iWFB+rtSwTYzcHpA8M6pDXsWqq5
-	 QCliYFz8cul+A==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Igor Velkov <iav@iav.lv>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Chris Morgan <macromorgan@hotmail.com>, Lee Jones <lee@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	b=FzaiKxCU6Tnxn74ZKFU3eJmpS82sGn95aeOLrui5CqPItkZ0mX0d3r6nsU0xHYC6C
+	 bLXccEuGXquyIoYi6QQ6q8DGlU5xEQeCLG6vwx9vof3Sa3sBUBQ6HNywirJioewO3i
+	 6W7rScLYzfbp28Enns4gldHGD2x+a+LKe89vbr0uk/z9V1qi84wI14nd7uiqoGprPj
+	 4DjzIFOiewP2Ttx6n0qUtmpmFaafE99rb8KXdN4HgEBW4NShrFzRIOaFEfL1FQ1YuO
+	 BqaRgUJccavIVuMTIOF6QL/RydLPLZgc+LntAhH3lhJWg3YvqUgkakSecmoGv+1Des
+	 CkhX78A3HM4mQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org, Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261128-rk817-keep-parent-regmap-v1-1-de515c2899ed@iav.lv>
-References: <20261128-rk817-keep-parent-regmap-v1-1-de515c2899ed@iav.lv>
-Subject: Re: [PATCH] ASoC: rk817: Do not free the regmap of the parent PMIC
-Message-Id: <179621667494.5852.3470588914050911885.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:04:34 +0000
+In-Reply-To: <20261125234820.94635-1-iasnezhkov@gmail.com>
+References: <20261125234820.94635-1-iasnezhkov@gmail.com>
+Subject: Re: (subset) [PATCH] mfd: mt6358: fix MT6358_AUD_TOP and
+ MT6358_MISC_TOP interrupt status bit shifts
+Message-Id: <179622115226.66568.18272975177999238744.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:19:12 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6XZw4TD+z5dr6X4mme7BuwT9l/8Q+raxlcyf+f/lZ58=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFFC/Jf1LcUybAIDdP+f9LKYZKr4bzzybcOPA3PYvDz
- uR6hcLjjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyEwYzhf9LXi+dsCv05K36o
- JrDtMl3uapxYwMZ3a+cR3zOi/24s82VkuHmxosrmaQpfmZTFvaxrM7li689MmKnXcVPivsGkxJd
- pzAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,35 +76,24 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 03:06:46 +0200, Igor Velkov wrote:
-> ASoC: rk817: Do not free the regmap of the parent PMIC
+On Wed, 25 Nov 2026 23:48:20 +0000, Ilia Snezhkov wrote:
+> In enum mt6358_irq_top_status_shift, MT6358_AUD_TOP immediately follows
+> MT6358_HK_TOP (5), assigning it bit 6 and MT6358_MISC_TOP bit 7.
+> 
+> On MT6358 and MT6366 hardware, TOP_INT_STATUS0 leaves bit 6 reserved
+> (corresponding to XPP_TOP on MT6357); AUD_TOP is bit 7 and MISC_TOP is
+> bit 8, matching MT6359_AUD_TOP = 7 in include/linux/mfd/mt6359/core.h,
+> MT6357_AUD_TOP (7) in include/linux/mfd/mt6357/core.h, and MediaTek's
+> downstream MT6358/MT6366 MFD headers.
+> 
+> [...]
 
-Applied to
+Applied, thanks!
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+[1/1] mfd: mt6358: fix MT6358_AUD_TOP and MT6358_MISC_TOP interrupt status bit shifts
+      https://git.kernel.org/lee/mfd/c/c46eed35cbf5
 
-Thanks!
-
-[1/1] ASoC: rk817: Do not free the regmap of the parent PMIC
-      https://git.kernel.org/broonie/sound/c/db0e79a82f02
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+--
+Lee Jones [李琼斯]
 
 
