@@ -2,96 +2,161 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB288606A325
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 13:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D85606A329
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 13:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rlad3DGr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zS6BAnKk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NK/6OApB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DN+zyf/OKbFJJhbohiiGhkpCqXepOO6CMF3UTWvyqV4=; b=Rlad3DGrc+63a9BN32leMjGXxz
-	mNLGUuzGEBmhX0l62vFTQFMREgBDSW3lI13h44uEDO63XClDoapzCEzuAVhTE6zhCKoJfLNSNPeym
-	gM0/7ITC65pODSDI/uNKAOsszzKkNAPikRvMPE9lR0kF2V0DOUiwOxbnfg2amQOwL95VEzZdZtzT7
-	02YwWbHZG06IM4khjy9xjPNeuwhrJ4phyQpRtO0pjifXr7viz0H2PCAnaLeVWAwl4aMNWNwPx5aoI
-	5149nyI80mbgmUtzmCNdG1+wr6uHYs7+CScijV+YbKFX7Ohc+c91UztEgBeE0ZalWNfyWj3fGwhMb
-	CSS94bMg==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=; b=NK/6OApBTaLxJq
+	12zAjyWMXWndBgy6dYLt3vCJ1k/rwwmNBNdBYQE7ZQxOEREPJjD+wY6JUHfEymOQUiR6D5WQ947fl
+	JEKKjDuRhru2srpWJGXNa85HK8uzX5x2hbYeJ9kkCaivt/XlAdEVbiujbTVGoSjvHKjiAx8FcT14H
+	TKfxEg+RwKzFdLFh3jHMzRa+lz37vAX8nWAyMV0GF7CHdEDS87G069aoTeCfKDxM7qVuhEQIDUEFz
+	SSbaePcCHs00FaT2MsaDXF4qLXJ1tesbSK81nCHWBqUSmnDr9opbJ2L9xLiBRJ4cWS7LrkFyrzdk5
+	PzTWiT1p01woi9kaWppg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk59-0000000BYjV-1TB7;
-	Wed, 02 Dec 2026 13:09:11 +0000
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+	id 1xYkC4-0000000BZCi-0n34;
+	Wed, 02 Dec 2026 13:16:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk55-0000000BYj2-1TZy
-	for linux-mediatek@lists.infradead.org;
-	Wed, 02 Dec 2026 13:09:09 +0000
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f04e3bf46dso97109695ad.2
-        for <linux-mediatek@lists.infradead.org>; Wed, 02 Dec 2026 05:09:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796216946; x=1796821746; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DN+zyf/OKbFJJhbohiiGhkpCqXepOO6CMF3UTWvyqV4=;
-        b=zS6BAnKkEFqZ0mvn8oIPrepz74G/oD46pBcZ0cRsV3fULyw/tCXfa2jYH9FXCV975x
-         CmNBp6O64LZtX9frkhgiAZ/pz0mnaqAdpjaN4ogYQPu+jc+HuCiVDMAABfMD9/W3zyBR
-         3dmZCuHbdh8rmXVtNW61yKGPslh818tpSx5kwC/kLxlNRPvOBGJfHfa4+PP+a2md2DDx
-         iKzSo7QkAD6mXwXA8Kq9Y92KEjSDH+IV/5J+axWWrzY3y5anpCyJynhFedupldbbu5WA
-         l7j1YSQK7Vqd+4ex4eZxJhKIOYeTyKpTJokQ668LZesDRbeJo+Ql3h0CuTBcVBXpSVZL
-         IRvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796216946; x=1796821746;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DN+zyf/OKbFJJhbohiiGhkpCqXepOO6CMF3UTWvyqV4=;
-        b=cc8+oifYyjOymspExfk/vUifRLerHTJUU6Jn1goVSZD9N7ROe4lmXGz5yKTDUOWMFl
-         HRjG/PmtdUSeYDWx2nkSB14koFZz5U7s+8K2SaTh9OqAaMu0jzeIJsbtPtqlHgSPJ+hx
-         pXRZq7jcNDA+JOVw9/uiVVd+sAkYJgRuCXG8ICrtOA29t17SsaSVLQxQQ4f8dPZBV5xk
-         c2FJqAFC9DFMLgBf6ikH5sUi+p9er4JdT0OZRcZklz7d/eqEa5022/vhn/RgSXQfTWoU
-         tweyDmRl5sjs9zKMStWX5zuXjNQlz6uveFIyJwGaIEuEZjteBJfpiaMy0mYAnI/qYlEK
-         qq+A==
-X-Forwarded-Encrypted: i=1; AL+hErFTgcMsyxWybjahkXYNRvOrOPte0QnXbGZl72VbZu0qHDwi/DYcUtngAU1gJFYAyDP6VOSA+6B4vn+iTzTIYQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+lYsIYADkdVePNlOvyrv1DnV7J8d92hiZhjSfeae1k4fP1EonS
-	YFqNyN21sujXAsrlguYxmrOdLO05HJiajqQB9Y0VXljkABcc2aL8Z6Te
-X-Gm-Gg: AZFdTZc6K+I81tZIuNWIxf98GZ8axt7LwE90Ola2ezlFjvs0u7eSBEPbOtsj8dpOOM1
-	SKLZ0w3wNcuhyLzCSOjCNGQ5Zmfwsg0FaGbUM3HfoeRHZG1Z4TCfMmRmKmef8MRqRv03PCYOZj0
-	A47yojf6tlDumHrm/mzkyEL1l6Hz4hvVNcMCAJne/gwcBmDa7znZdFT3CvOa1rAR6e7Cq4nyIIG
-	IFudImH45Y13rAAnV3itrifFxooqL5BpuOiPk/pz9huYaWArelGF5zUR8wC6I72YZ6Ohhh+Tlm/
-	Gqnudo3OGTS7RQ1kVxxL4KKG2IMP5pjm6EcPkgwWOebw6nMez8d6jkTSK/QcH+y7t9joi0CPGAn
-	jChKMXM8BGP8BOwYNbrDKEH4OUwzTbSif+gs2fYYAlNkFvoM+wQZF7G2gGB7TWNVjwgrtfcjT9W
-	y6EM0VRr75YIXbXOU+6NR4JLdRwoM/UYVxYuhs7AXEMEvnhLg/EuEJH+cNZDIOkcOiyxpIaNC1i
-	g+GtColoWFJ11wwD64clGndP2iskCIosyBumKLEF3m9Whqghc1MhDpLiLQaE9q5lDdaXbZ/3ohd
-	NOga87o1oshuG+nfDaBU+KMNwO6NdVXcq36xUNlWSeYyakbvnLxC
-X-Received: by 2002:a17:903:b4f:b0:2ed:3c61:bb83 with SMTP id d9443c01a7336-2f03f1cee2amr448935045ad.16.1796216946238;
-        Wed, 02 Dec 2026 05:09:06 -0800 (PST)
-Received: from localhost.localdomain ([103.214.60.171])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84364sm204988585ad.5.2026.12.02.05.09.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:09:05 -0800 (PST)
-From: Vikrant Yadav <vikrantyadav4802@gmail.com>
-To: lorenzo@kernel.org,
-	john@phrozen.org,
-	linusw@kernel.org
-Cc: angelogioacchino.delregno@collabora.com,
-	benjamin.larsson@genexis.eu,
-	linux-mediatek@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	Vikrant Yadav <vikrantyadav4802@gmail.com>
-Subject: [PATCH v2] pinctrl: airoha: fix parent IRQ vs gpiochip registration order
-Date: Wed,  2 Dec 2026 18:38:45 +0530
-Message-Id: <20261202130845.30868-1-vikrantyadav4802@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xYkC2-0000000BZCR-0U2u;
+	Wed, 02 Dec 2026 13:16:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E267B61F8B;
+	Wed,  2 Dec 2026 13:16:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E195C1F00893;
+	Wed,  2 Dec 2026 13:15:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217376;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cUYix0yXptxyM/8sw9L5dQDygPwqjEopw8EgPhCwdLGb8NQ42XwcbXugSVnw2K3sl
+	 IAARNvYBd39PLoTH2id3bAjHLzjMZOVAIBuG6icf1zgJWg+f3Aw2o7rUcA5EEoq0Ho
+	 lU59jxlnXikeR0rXcMxKHIAtdgbxWdaniFBIGOkW3PGB+cHUGnNUtrZ6In1lxBy3EY
+	 /3p3OOKjALu2GaXd5HnhcWjaAluhUpHgMwifcr21uWIjfM/t9Rro+3qOHwSkPTr0+G
+	 vpK84d5VAjzBrZZ9s1J+Xmrj+yYvflbohj4aTHYokfZNqzMDRW0zYbmOxbzuqdKTYs
+	 LP5K9lla5uCAg==
+Message-ID: <e9bd2bc9-19ef-4618-b23b-801e738b1f55@kernel.org>
+Date: Wed, 2 Dec 2026 14:15:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_050907_392396_41648423 
-X-CRM114-Status: GOOD (  13.93  )
-X-Spam-Score: -1.9 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>,
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, Christian Brauner
+ <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>,
+ Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>,
+ Fugang Duan <fugang.duan@cixtech.com>,
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
+ David Sterba <dsterba@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
+ Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-mm@kvack.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ sophgo@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, bpf@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+ llvm@lists.linux.dev, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,69 +167,28 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The parent IRQ is requested before devm_gpiochip_add_data(), so the
-handler is live while the gpiochip and its IRQ domain do not exist.
+> >>
+>>  .clang-format                                 |    807 +
+> 
+> <... 12 MiB of text ...>
+> 
 
-On unbind, devm releases resources in reverse order: gpiochip_remove()
-runs first and frees the IRQ domain, while the shared parent IRQ is
-still registered. gpiolib does not clear gc->irq.domain, so a late
-interrupt makes generic_handle_domain_irq() use a stale pointer.
+Lol, Thundbird froze trying to reply to the original message. Not sure what went
+wrong here.
 
-On probe, the handler can run before the gpiochip is added, while
-gc->irq.domain is still NULL.
+Congrats Eric, you are the first person (agent?) to crash my mail client with AI
+schlop.
 
-Register the gpiochip first and request the parent IRQ afterwards.
-The IRQ is then requested only once the domain exists, and freed
-before the domain is removed.
-
-Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Reviewed-by: John Crispin <john@phrozen.org>
----
-Changes in v2:
-- Fix description: domain pointer is stale (not NULL) after
-  gpiochip_remove(); NULL case is on probe side (John Crispin)
-- Collect Reviewed-by from John Crispin
-
-Link to v1: https://lore.kernel.org/linux-gpio/20261201145624.30092-1-vikrantyadav4802@gmail.com/
-
- drivers/pinctrl/airoha/pinctrl-airoha.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pinctrl/airoha/pinctrl-airoha.c b/drivers/pinctrl/airoha/pinctrl-airoha.c
-index 32d4af044ae1..4a0d31a6e08c 100644
---- a/drivers/pinctrl/airoha/pinctrl-airoha.c
-+++ b/drivers/pinctrl/airoha/pinctrl-airoha.c
-@@ -390,12 +390,17 @@ static int airoha_pinctrl_add_gpiochip(struct airoha_pinctrl *pinctrl,
- 	if (irq < 0)
- 		return irq;
- 
--	err = devm_request_irq(dev, irq, airoha_irq_handler, IRQF_SHARED,
--				dev_name(dev), pinctrl);
-+	/*
-+	 * Register the gpiochip (and thus the IRQ domain) before requesting
-+	 * the parent IRQ. devm unwinds in reverse order, so free_irq() runs
-+	 * before gpiochip_remove() and the handler never sees a missing domain.
-+	 */
-+	err = devm_gpiochip_add_data(dev, gc, pinctrl);
- 	if (err)
- 		return err;
- 
--	return devm_gpiochip_add_data(dev, gc, pinctrl);
-+	return devm_request_irq(dev, irq, airoha_irq_handler, IRQF_SHARED,
-+				dev_name(dev), pinctrl);
- }
- 
- /* pinmux callbacks */
 -- 
-2.34.1
+Cheers,
 
+David
 
