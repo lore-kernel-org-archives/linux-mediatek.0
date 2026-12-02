@@ -2,73 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8C0606A33D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 23:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE104606A322
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 23:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UAZM2oZU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeIvzdqL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zcsju5q2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1P85AF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5kT3bYEr7Z7X9riKet/y0D33QtxKDvIOk9Jukn+xOj4=; b=UAZM2oZUsRIao0
-	KYWGyMQo0cYSHmH3nVBYc35SdaaQ+4TweSKdiEoVVcuO6fd4nGtIEG4RJbm5lmlpIn3Gpk1V4RmMS
-	KdC+6bQ7wYEoUldZwBm7enHRy0OLlC/s/46G+5SBDn3RnLl/yMvEzdB1In9LQq1l58OPm08knJQKk
-	Zf1jc/HCq2RtvRk+xgW9nnS17jgktGVgROukUP6tiITIanNWqZMH/0gMXtnOGXbYNsbokIVvBlY+H
-	CLktlSEo8DzsBuhmZP9RsS+mHRS5fo+VrS/tLy6/2UAcWQmwHXFjroX+kaqd6gaQaR5cARXy6QTs5
-	4lhC/YXDbpMQ3wP2xEVg==;
+	List-Owner; bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=; b=zcsju5q2nJ5jk5
+	DuK6uJblGUtZBziRQrvo27y4SKiXoSDBZEmyC6Wv8e3985NScFyAbg//u5Hw5CWVRGTowULrOmEFZ
+	tVcjFzq/WhQEEJKaYIbUnDDPQt3xHtsdLM5bV2EP06CWthAKCYmlooqAyiDM5gTJPjuL5EjLdg7pM
+	yvUvNy1XcTMUJc2hi8YvvMZT/Bmoob9GqqjSDSFQuuFzXq0ZiYaXiRgvMfZDa+Z/MCXY0VdL1nCNd
+	RGokFA87D/URuScMLaLbjZorHPhgxyUWBDJA3e/G2apdb3W9AE5K0CVKS3SYEb+CmMwzW5MlZxtGN
+	iUKen6B7wuFljNounPhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYu4b-0000000D1Yz-3sfX;
-	Wed, 02 Dec 2026 23:49:17 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYuDP-0000000D39L-2Z1X;
+	Wed, 02 Dec 2026 23:58:23 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYu4a-0000000D1Yn-0pT7
+	id 1xYuDM-0000000D38u-3Dbv
 	for linux-mediatek@lists.infradead.org;
-	Wed, 02 Dec 2026 23:49:16 +0000
+	Wed, 02 Dec 2026 23:58:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B762843E25
-	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:49:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ACF11F00893
-	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:49:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3B39462036
+	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87AB1F000C1
+	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796255355;
-	bh=5kT3bYEr7Z7X9riKet/y0D33QtxKDvIOk9Jukn+xOj4=;
+	s=k20260515; t=1796255899;
+	bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LeIvzdqLTdpuZQBGR1Vw62+k1bdM/FpDIroioYb5GbvBQjat0JVoGtugErUvQOgGS
-	 2DNTeB2y+8XqwzjGwdDUSGf0MeGi+rqV0hJw11L3v9naognfNJBAMHr1qALDf9CAZL
-	 evXs838/q3qsWfUj5g6d0joWmuNXRMrPDDXPHHUpIePk2MWGxXgKUQYBUyuSiW0k+v
-	 SqvXUP4xx7BwWQMfS778eH2aaCrQqmxI6kSrjT+W4nXMAcofinwO9jPa/nNXeyoE86
-	 O+jnSp3CP2ykn2g/Y7GO102T/BIt4JtJ8wq9Q2Y97HEq8NUw7if7yHQenenl2EQu1H
-	 TtfAHCYSd3yAw==
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-170135e43c7so8000152c88.0
-        for <linux-mediatek@lists.infradead.org>; Wed, 02 Dec 2026 15:49:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9wNmpREjdbMSeaHCAEU+2jo+CtkgSsQrChK9Avr33ZSToHWGJo9MD0W55UQbqYV2eMHNnh4oCvQ5PGVKwlw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+fTG4f4ODO052TXNbtypGxJvCSSMM8EkhAPGp0Ufg+PAOU7kyB
-	TKdA71+xpsyII7PjYC13YEqf/e+XXVJNxvzFx1TZ4XiZgd1f4RB28JWMVasZOHlOMQEqtBAhxTw
-	XISuImvbPecPEaTPfWP82setTA0FXQg==
-X-Received: by 2002:a05:701b:4513:10b0:1b5:56d8:d596 with SMTP id
- a92af1059eb24-1b556d8d6fdmr40741185c88.12.1796255355071; Wed, 02 Dec 2026
- 15:49:15 -0800 (PST)
+	b=Jm1P85AFRgWSEVlI9cuCkl17XXilTeSCR1ZZXbn9ei4ySamWZno5Wd5JX2B/KEcwd
+	 VcYb2Qxsku32pwo7JZ5q0oJSmFvjSySl2h4U5dxCCbBlohbsKs7sYEKQgfApQvGqRc
+	 6iws53/Vqkw04Pgp/QCjNnT6grLF9PpS+UdO+pRBNHXSa2sE0x539d23svSSuekhGx
+	 QjesgBWYZH6EQfIFvLNlLI2uK3+KRvS5IOIW4YaSmOGkWbTC5HkUICpxvnKMnE8rGI
+	 m0sp0W9LwX4i7HYXJpObZdyamzkBSieOQaAGsjYsYVrnjDnQHR9cTApAmtmky9nQqM
+	 1rpKAJNyWz5PQ==
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so9303833c88.1
+        for <linux-mediatek@lists.infradead.org>; Wed, 02 Dec 2026 15:58:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHmvANXxmpY2inMbCB7b8tGUih0+Y/1Kje7SKnyM8Uf0RdNu9Ue9tY3uAIlaTder9492sirpGKSFrbdD9LU4Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9CqkzSvBLp0i8pvKQJTo8NSv0uEMyIXYS0yyQCKkWkgDcCF0oz
+	St+UKzwJCqsIj08mCxpUxVv2QjT4WyxYR65weQn/ZzLJNL3hkKMHj+eaktwhoyZzJVIHJyCbdsf
+	SB/yQAyoQ2gitpFGn/A1zBHI43CWc8g==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id
+ a92af1059eb24-1b556898c1bmr42042608c88.15.1796255899401; Wed, 02 Dec 2026
+ 15:58:19 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119031734.2797802-1-haoxiang_li2024@163.com>
-In-Reply-To: <20261119031734.2797802-1-haoxiang_li2024@163.com>
+References: <20261119171053.1537233-1-irogers@google.com>
+In-Reply-To: <20261119171053.1537233-1-irogers@google.com>
 From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Date: Wed, 2 Dec 2026 23:49:02 +0000
-X-Gmail-Original-Message-ID: <CAAOTY_9L_+AObLcx6R6ALzoTVdY7WjpdiS2RD_RBt1wV62nFjg@mail.gmail.com>
-X-Gm-Features: Aa3M54qxjp9a_dOmSuksdL0LCW0FJSz3uloNqX-0_Kj41ZQ-KgKn7dYw2_kixLA
-Message-ID: <CAAOTY_9L_+AObLcx6R6ALzoTVdY7WjpdiS2RD_RBt1wV62nFjg@mail.gmail.com>
-Subject: Re: [PATCH] drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
-To: Haoxiang Li <haoxiang_li2024@163.com>
-Cc: chunkuang.hu@kernel.org, p.zabel@pengutronix.de, airlied@gmail.com, 
-	simona@ffwll.ch, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, junzhi.zhao@mediatek.com, 
-	jie.qiu@mediatek.com, dri-devel@lists.freedesktop.org, 
+Date: Wed, 2 Dec 2026 23:57:51 +0000
+X-Gmail-Original-Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+X-Gm-Features: Aa3M54oGpVJjq_FhI_909e4W8rQYCQ1Gbv1B6Tt-YytXq7STHZvNbW_JQOXzZt4
+Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
+To: Ian Rogers <irogers@google.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, dri-devel@lists.freedesktop.org, 
 	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -89,19 +90,21 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Haoxiang Li <haoxiang_li2024@163.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=
-=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=883:17=E5=AF=AB=E9=81=93=EF=BC=
-=9A
+Ian Rogers <irogers@google.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=E6=97=
+=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:10=E5=AF=AB=E9=81=93=EF=BC=9A
 >
-> mtk_hdmi_get_all_clk() acquires clock references using
-> of_clk_get_by_name(), but these references are never released.
-> They leak when a later clock lookup or subsequent probe step
-> fails, as well as on driver unbind.
+> of_graph_is_present() returns true when a port or ports node exists in
+> Device Tree even if it has zero enabled endpoint children. In that
+> case, for_each_endpoint_of_node() in mtk_drm_of_ddp_path_build()
+> executes zero iterations and 'if (ret)' evaluates an uninitialized
+> stack variable, aborting probe with stack garbage.
 >
-> Use devm_clk_get() to automatically release each successfully acquired
-> clock reference on probe failure or driver unbind. Remove the now
-> unused device-node parameter from mtk_hdmi_get_all_clk() and update
-> its caller.
+> Initialize ret to 0.
+>
+> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
+> build. Verified by building drivers/gpu/drm/mediatek/mtk_drm_drv.o
+> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
+> runtime-tested on MediaTek SoC hardware.
 
 Applied to mediatek-drm-fixes [1], thanks.
 
@@ -112,7 +115,8 @@ Regards,
 Chun-Kuang.
 
 >
-> Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+> Fixes: 4c932840db1d ("drm/mediatek: Implement OF graphs support for displ=
+ay paths")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
 
