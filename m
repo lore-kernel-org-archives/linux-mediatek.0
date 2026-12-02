@@ -2,79 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB9A606A32C
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 23:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D64D606A33D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 23:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ifxQ3OzD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtfAmw2u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T9i4BqpS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba16xGwb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=; b=ifxQ3OzDOmoDahU6TBHU/UblJC
-	8ultvGXaUN0wMYYUsXM8AM0JMF34tmlR74mfJ0YPDBuUC/TbVjmdLgtVVKj40KMP4RiWyKKpvy/Ar
-	YZBbqulgwkoxauHH7/5Fko/JunfrS3Xnr2MunWaXheV5sCDpX/Z1LdaO84OCFpo8utTnMpqtPe4rx
-	fO9ac5b0PWIBbPPXJV0zZDX71Bm0P53S3qAhFFHJkE+WgvTgFlbSD0sWdiosZm5CFhG4Avi4zQAnE
-	MRZCo/rPbhPeN1pNHi3fQX1D5wLwhif2F9tV+wHqWk3jOWei4IKGdvs5b9khgHhMRs+dhVN3IcSxq
-	QOYhzyyg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=; b=T9i4BqpS4eOkwH
+	gfEneta2N/nn1vGYzR50uut61nNASCRjLVTVdj3b32zgwxscO6yoQ1dW5t7ib7ZGz7PlbErXGlXpl
+	QG7ldCAY8dirwIWie5cV3GaBy4DjzI2D3VyVsQMoJY9HYhTydzIxyu/giSZHLHZrgoipF4+hPeRkG
+	m8X7YhXWJnewrgue9QRtEvOs8L4We5EVHk/hSBX80BGH3jT1syibhdmR3a9cmJhnASHUGpPJg//Ye
+	6MJ8sP0vDhC58bTp/0y20toC50d2hsw71TS6qesqgiOUo4mpKhbwr2wTWP8S5jft50SEYydDaySN8
+	s+zfkDCv8BmOfK0VCLSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtlm-0000000CzrD-0UHy;
-	Wed, 02 Dec 2026 23:29:50 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYtso-0000000D0ch-0WMy;
+	Wed, 02 Dec 2026 23:37:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtlk-0000000Czqz-2AIT;
-	Wed, 02 Dec 2026 23:29:48 +0000
+	id 1xYtsm-0000000D0cS-2avf
+	for linux-mediatek@lists.infradead.org;
+	Wed, 02 Dec 2026 23:37:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A578D600CB;
-	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA7D1F00896;
-	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 09297408CE
+	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:37:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08831F00896
+	for <linux-mediatek@lists.infradead.org>; Wed,  2 Dec 2026 23:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796254187;
-	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EtfAmw2uQVSQh/s3ybEpd4esOH+12qRhVBp6g7gfcxQ8vi3mFh6pHvHXwNunqQIxD
-	 XynDJd2/J2bWmjEY9bxYAhowiOUiRLUMxFoazieuOEYtuAmCztZ8DVE3cVnb2pNa4Z
-	 lGa0JDkgBMkIcC6vgYLlE36/+iaWdm0ZYd2vBcEbrjQAlZRazvJ0lsLGmtGumEHEwL
-	 YcGbARoEr/x2fvEteIKHOZRUmo3NJfHj85MSiR492WOrt9zM54gUUcozAI6vxibGI1
-	 xyHaJUJhomYZVt7xIqUCSYf7spCT37t6/v59j1j3tALU/+Is+57kuOYA37v7DydU9p
-	 QQ2Q2kbXVL4xA==
-Date: Wed, 2 Dec 2026 17:29:41 -0600
-From: Rob Herring <robh@kernel.org>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hans Verkuil <hverkuil@xs4all.nl>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Nathan Hebert <nhebert@chromium.org>, Arnd Bergmann <arnd@arndb.de>,
-	Irui Wang <irui.wang@mediatek.com>,
-	George Sun <george.sun@mediatek.com>, linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: Re: [PATCH v13 01/10] dt-bindings: media: mediatek: decoder: Add
- MT8189 mediatek,vcodec-decoder
-Message-ID: <20261202232941.GA2039525-robh@kernel.org>
-References: <20261128095014.3128536-1-kyrie.wu@mediatek.com>
- <20261128095014.3128536-2-kyrie.wu@mediatek.com>
+	s=k20260515; t=1796254623;
+	bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Ba16xGwbhGe9vnXjJGenz1wV/fe+ELmED7S2l3Q0MkO4qtADPvrDkQk2ghEJ9A7YJ
+	 vR8pEzXHEHCUBFTbRhpFcmPPzFoPfqWAcVtfMsRyX+PPdqJkaMaJPONIE8qoxJTKuU
+	 Gc3skmPNzl+iCGbRiWdtGzALAh1W1PXT+oJe0CIMVx3h1gumhkyh29LKBNeX2tvxka
+	 e9He8RX7RNflnpOdVxmoiCsBHG6dlVVt1jNo+/CD/gLLoB1ENEoUI5ycYlJKq9volo
+	 GJt5DpYeA1htDJnj7IIdeqr204V7TA4fdS2PzT6OGMzSQHvYjFXwCkeJFxWb5/LeDP
+	 IeG4KHchpaclQ==
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c71feeeaso11660901eec.0
+        for <linux-mediatek@lists.infradead.org>; Wed, 02 Dec 2026 15:37:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGkDvnfwszPUrNo+tGbcsr0ZJ0Nn7ZT0BmbVU8Yr+v8md0dpwQdRUsd2nNu3Mb2NXApQs9DioYdgJTIZbTwuA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9dFS9HGuIWeHpNYbYgtiO4BBkGkmDE0dOTgH8TGQ7+zjD7+ZHa
+	B2N6Kmx5LqbidvLvuTsNRnT1ju77sM5GK0ebmVQMPLwbUhATF6KM5ohGMfUKPmk/9STNMLsTg+a
+	g3W4wsvBt4xF7Ebx/y5lI9+jmenh+5A==
+X-Received: by 2002:a05:7300:6782:b0:387:2e08:8085 with SMTP id
+ 5a478bee46e88-3872e0883dfmr5705905eec.31.1796254623326; Wed, 02 Dec 2026
+ 15:37:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128095014.3128536-2-kyrie.wu@mediatek.com>
+References: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
+In-Reply-To: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Wed, 2 Dec 2026 23:36:50 +0000
+X-Gmail-Original-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
+X-Gm-Features: Aa3M54qHaUVu3rc7VeltDcyEE7jHLbnIvV5hzSbX77b-Or5-hlfKONvqIdpSvTQ
+Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
+To: zi-hao.huang@mediatek.com
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	shaoming chen <shaoming.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, CK Hu <ck.hu@mediatek.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,101 +84,60 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 05:50:05PM +0800, Kyrie Wu wrote:
-> Add compatible for video decoder on MT8189 platform. Compared with
-> former ICs, the MT8189 decoder use iommu to instead of smmu, and
-> use scp architecture, the frequency is only 406MHZ, and cannot reach
-> more than 700MHZ. It uses two clocks named soc-vdec and vdec. At the
-> same time, the decoder supports the vp9 decoding protocol for the first
-> time in single IC.
-> 
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Zi-Hao Huang via B4 Relay
+<devnull+zi-hao.huang.mediatek.com@kernel.org> =E6=96=BC 2026=E5=B9=B411=E6=
+=9C=8818=E6=97=A5=E9=80=B1=E4=B8=89
+=E4=B8=8A=E5=8D=889:33=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+>
+> mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
+> wait_event_interruptible_timeout(). If it returns early, for example
+> with -ERESTARTSYS when a signal is pending, both callers still treat the
+> command as done, because they only handle a return value of 0 as a
+> failure.
+>
+> On an MT8196 board this led to a hard lockup during shutdown. The wait
+> returned before the IRQ arrived, the panel disable sequence went on and
+> restarted video mode, and the late CMD_DONE interrupt was then handled
+> by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
+> clears, but DSI_BUSY stays set while video mode is running, so the CPU
+> never leaves the handler until the watchdog fires. Forcing the wait to
+> return early reproduces the lockup every time, and it no longer
+> happens once the wait cannot return early.
+>
+> The wait synchronises the driver with the hardware, and it is bounded by
+> its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
+> the timeout.
+>
+> wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
+> switch mtk_dsi_irq() to wake_up(). Without it every wait would last
+> until its timeout.
+
+Applied to mediatek-drm-fixes [1], thanks.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
+
+Regards,
+Chun-Kuang.
+
+>
+> Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
+> Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+> Reviewed-by: CK Hu <ck.hu@mediatek.com>
 > ---
->  .../media/mediatek,vcodec-subdev-decoder.yaml | 38 ++++++++++++++++++-
->  1 file changed, 37 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> index 90722552d..5e8a9e11d 100644
-> --- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> +++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> @@ -76,6 +76,7 @@ properties:
->        - mediatek,mt8192-vcodec-dec
->        - mediatek,mt8186-vcodec-dec
->        - mediatek,mt8188-vcodec-dec
-> +      - mediatek,mt8189-vcodec-dec
->        - mediatek,mt8195-vcodec-dec
->        - mediatek,mt8196-vcodec-dec
->  
-> @@ -138,7 +139,7 @@ patternProperties:
->            Refer to bindings/iommu/mediatek,iommu.yaml.
->  
->        clocks:
-> -        minItems: 4
-> +        minItems: 2
->          maxItems: 5
->  
->        clock-names:
-> @@ -163,6 +164,11 @@ patternProperties:
->                - const: lat
->                - const: top
->  
-> +          - description: MT8189 clocks
-> +            items:
-> +              - const: soc-vdec
-> +              - const: vdec
-> +
->        assigned-clocks:
->          maxItems: 1
->  
-> @@ -202,6 +208,35 @@ required:
->    - ranges
->  
->  allOf:
-
-If this was based on my fix, there is no allOf...
-
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: mediatek,mt8189-vcodec-dec
-> +
-> +    then:
-> +      patternProperties:
-> +        '^video-codec@[0-9a-f]+$':
-> +          properties:
-> +            clocks:
-> +              minItems: 2
-> +              maxItems: 2
-> +
-> +            clock-names:
-> +              items:
-> +                - const: soc-vdec
-> +                - const: vdec
-
-Why define the names twice?
-
-> +
-> +    else:
-> +      patternProperties:
-> +        '^video-codec@[0-9a-f]+$':
-> +          properties:
-> +            clocks:
-> +              minItems: 4
-> +
-> +            clock-names:
-> +              minItems: 4
-
-In my fix, I didn't try to maintain this complex if/then schema, so why 
-are you adding it back? 
-
-Rob
+> Changes in v2:
+> - Drop the remark that the wait is not made on behalf of userspace, since
+>   a userspace backlight change can reach it (CK)
+> - Collect Reviewed-by
+> - Link to v1: https://lore.kernel.org/r/20261118-mtk-dsi-irq-wait-v1-1-20=
+5f25fac8b2@mediatek.com
+> ---
 
