@@ -2,73 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C646606A337
-	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 20:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E74606A68D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  2 Dec 2026 20:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vH4V6Qj/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7HTK/Pq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hn6l3Mxj;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=IDzWnH3S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=; b=vH4V6Qj/iwVVSk
-	tnN75GdaIs1EtYuskEHhGuD1YZL0S3V/PhOmLL+mog9drV9AFTlSAVp5yFsfpVLQG0+8h9qsoYGn9
-	0QS9DL13HFw3mmDPGtS0KtsDT+lwt1BNMmiFwZpB5lcDTsXBYT5aLVVWEwtabeDkGxV0xVBte9Ldz
-	dfcml39HxF6yHxrt83OcoYTsQVN/uVkOrNe2FbcQV5iSJ6F6ubn7I6u4tpY2jKaeT0x3ZQj8MykCv
-	6tENxkifw2n9Rn03u+IF90N1YT6WFpAnFtMZeUXlFIGANlLZEgN9YUenyea7yViGoqMoXQJnPjSJ1
-	4UfVRGRhCbY57Cky1jZw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4rrN2SETQ+Nd29hX9CoJHundHpw7Ftsab7lhnWSxArM=; b=hn6l3Mxja2BYSxSka1cmb0gEEH
+	KGDc+ucEqHMWJPBIO9cVyOM+zJEaiZDbcItqbgGLeR2g0i8nmTpt6wHKvzMLby7//ZZmm+zs7bcGw
+	j/V86tWfQGBB0Epi9sfFleoOc/bfIrClTSc4A75von3Bn2tOTyQzEth3NkdGHzY9JcZ1YF8N1RkdB
+	36JHLziPvJPXjgna3gNv5eE6ZYhV+6vsq58PMFJ+K9Y6Rh5lJvUuIHUR5I84UlbtVU2iL+Unbjtd6
+	EQ8yrryOnbXxADOma+bsMkwTbSkvrH95OFBY8z63f2IzajjDQwu3UFoby2B2P/bAxozjxcxypAoB9
+	3uwxCZjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqqv-0000000CiVq-0PVI;
-	Wed, 02 Dec 2026 20:22:57 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYqzm-0000000Cjtw-1Y84;
+	Wed, 02 Dec 2026 20:32:06 +0000
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqqt-0000000CiUf-1U6P;
-	Wed, 02 Dec 2026 20:22:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8980562205;
-	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EB81F00896;
-	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242974;
-	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7HTK/Pq7xa3Vj5sPw25F5ykH4o0jmDf1gipGqQAcKS3thvt3kuMkQU1LpZs1SmDG
-	 0E7wGCA+cgTk6GJ733STfNnzQhyrOb7103fnUZ9AYUG8P0FKXebxUZF9+uHvsU1RXI
-	 ypoq+UHsmtotgu79Dqqojg5ZXxdbXLG0kt0Ez74HanNE97OBNwIGP5XvAkvRsZL2ls
-	 hTD1nUbpcTbUuwiTewhl32mVZx4TB0q6aKI+pUFzO5tweBCzfAAH3okH5mrv3zaMmo
-	 NA8QOhX82WqOoTwVp43mVPK1D05pvgLqeiVlFkwjXpUJ/+eaBI1suSVWJCO+DrTfOR
-	 IQpQuEF8PCEHQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	"Tianping.Fang" <tianping.fang@mediatek.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rtc@vger.kernel.org,
+	id 1xYqzk-0000000Cjsq-04Zv;
+	Wed, 02 Dec 2026 20:32:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VqA9ByyMU0Oeui7FWVzKxIeeIWA+wMXuTB4GLxM1dkvhSO8sAJneEKn7s48UyvgWS1HMRw+Dt0kQSdVfjq6Mg6UQYmv7H7C6VrgIGVDqPcDMZwE23tQd9IZmg2YSYb5utA4bwSZ8++xlMHnsTC9l2cQb+6N2FK5tVJ60icCfTWIT5XPduxFb1B8a7JhXAAamreTuEGZUE5qjkAHZI/3s50m7If0DhlLUdufwulboEo5GYjloxgb+AqLHMENA7egbXqJRxJ5TzVL/iwHnawWpNBNVm3iXP31R1CmDjMWxRYL7NCQsr4u5Ljqv+YHyGVVKbQpz4IdyV4N3zwAFqo21+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4rrN2SETQ+Nd29hX9CoJHundHpw7Ftsab7lhnWSxArM=;
+ b=YR4k458s0T+QTfjIKvL9bvvuUGNlaxoAsOKj+jXhbdEo/LxwH4st9IXspRvkKs5CvwEO7eZ9DyAIbJJIG4h2N2jdO7XSBEcylKOCQ/ZjavOjUyKxYSu1LM40ReO8Y3zcAsIIxeJni982Od5RklLJynoB1C/AOR4lMdePk+W43irMiPt1JkzQZzjLmIleZRTqo4hWfhMzt5Hjeh01oTSUoEduOITeLoCDGLSUNba9g4EGIC2DyfxIGP6mRwSWqjd+uv9FVP1ym1D+3OVr6+k/wC95mB7HOh6Uows+Y8g7PNTGNJirNClbd82OXrCLNRo18OHGhEToTEHs3ARNwYidsA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4rrN2SETQ+Nd29hX9CoJHundHpw7Ftsab7lhnWSxArM=;
+ b=IDzWnH3SMO2n1pNVMr+Wj3AcoCewJyaXmfqNbjz7RQ33CBklUVaNuXUN9BX/qBrSGxUtBIGEJTy9lyUyZkcvxCzpWxPUJOLSabcUeukhaCWX1RT8JX7EK2PtQixGyMgZ3zYokerZwL1b84OzJyk4y7mIoDOxuyI0rkwrWvuJjDh0XWapfdGrCaRdUJg7he36U5WNnaiCrK07P+pQwqBktjTDQd23jvIcIaOTK4mORWiOZwaa7I4j36nI1aNREKdINpgYxsEa6mPWUPIrn9jrUhOltsptUzH8XatQfIKb6IDnmnr1e9lC+tBaw2JmdZS2G6A2pRlXeUJMhkiksKYdoA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB11615.eurprd04.prod.outlook.com (2603:10a6:800:2fa::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 20:32:00 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:32:00 +0000
+Date: Wed, 2 Dec 2026 14:31:49 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	Ran Bi <ran.bi@mediatek.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Yingjoe Chen <yingjoe.chen@mediatek.com>
-Subject: [PATCH v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
-Date: Wed,  2 Dec 2026 20:22:31 +0000
-Message-ID: <f9beaf6f8001e896baac97978b48dea7017ea8d0.1796242916.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796242916.git.lee@kernel.org>
-References: <cover.1796242916.git.lee@kernel.org>
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dmaengine: mediatek: mtk-cqdma: fix active
+ descriptor lookup in tx_status
+Message-ID: <axCANYk_1MctvnZw@SMW015318>
+References: <20261202064537.1605363-1-zihengw03@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202064537.1605363-1-zihengw03@163.com>
+X-ClientProxiedBy: PH7P220CA0167.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:33b::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11615:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07c1c390-6690-44ea-1a66-08df50b35113
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|7416014|376014|261022075727099003|10067099003|56012099006|261022105027099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: miB6bgV94iZbLJqPsUKgXPQnt8pJ42AEMzy1ANzEiyMk6PRFoDArgv5Xr5n/Dk0bSc1ZX97iGXbXlzUNBalTo2FptUoWtzjPXAoXvUk4pj69oNoD39vdRDX2An+tBF85wqnq92LHyV2uR3EuwW0AKsWbkg9GiJA4XJMmTnU2i9/MutGdxs1njXTtdF0FoxhgX3KKPCzzLRfz8SPwgZxQDtUlBFInaUqMgMNTw3MppJdYPiM4THN8huI08/H9vUSPZhKWvLmxsuH3R3lJLJvCeltEFilrv4W13B9zeHhAg8OQUMXDFawnG12mt5HYAEcQyNJBb6JaCWdbs95FnrsNGYadXrShCO0ZUCgwLgDz2mvsIZRvoX8Hu5Y3Mm2B7ireKx1TBQwBSf/LBoXvTFWspYru3jgE+OQYcNlFRCEmbun4GxMKRKM92MclE2zRzZTob5TE130FrEf3vN1qiqvc2pK3duUXguG6fhDdcTICngLmx5of55+mvsthT8UfOoQlWyhOMFM9vhF6T1Mpy8LFQLiqenDuywd3kIISr2dSqQ1KM2MCr/gCcNQBFusie7K+0q1x30HogEOkHL8zOtpgHmUfbqBWDSOO2Rjvs+A/VXxxigbssnNbl0yHm/2yfU08
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(7416014)(376014)(261022075727099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yjv2G7nXbrlIEWfUGcQi+MxnIml24v3gNiyPWSk+zN/DKtWbB19Ia+irXwCB?=
+ =?us-ascii?Q?4Y1kTfOjSyx0Up3yXBfSBoqUtsvw/W1RvhQXfCWavlyqDWrNv69/a6KdLL5k?=
+ =?us-ascii?Q?r4yvHZKQbJdHslVHAJNnHfy0FKk+s4I6SQlHxPctWedo4q/fAsva+ACuFmY6?=
+ =?us-ascii?Q?9AJaNr+6zk808NfPJg6IKTiileO4LKW0GZ1eYDIGh+fKphCWe527ArFO6YCO?=
+ =?us-ascii?Q?Kyu7e0YuSUKOSK6LL+zxdBr0rR5q0heYcEW1z41W1s5qQrAXC5Lknc6oP1Ld?=
+ =?us-ascii?Q?mwppnFnnysWsVpJeYmGE3mKMAv+RN68fT7iFd+VDDFuHXVRQwezhxsao/Wy3?=
+ =?us-ascii?Q?HctR1I/7ufx/SIIMb4RnIrqgjWrKETwNcUOTbeNMkdzFobTKRQjNJsgMhts7?=
+ =?us-ascii?Q?pHL+4QrNkz/bRatKdTxz+02zw1aUaeKSj7N7FgeQTvLjVmbO1huEgQiIZ1Jf?=
+ =?us-ascii?Q?1z5DPt1V/aLcVSn6Oj3TG8I2eG451sT1hqRyUOwOQpUTYwcMqplwJ6ndaanL?=
+ =?us-ascii?Q?17NA16s2SE3XiJS/Kg4j9BvukBu8ZEDqTc5kJtD0UmUg0x+fRBGC9Y+6LITv?=
+ =?us-ascii?Q?CMiF72yAzyjecnGDAjxaqxyN2SAwWOVQtn3HH/wrQI2HkrzyCoCE6wqUxERo?=
+ =?us-ascii?Q?8N/p5D0oiLRTCAL7yeC7Z0x5W61AIggZwD8rsbX99hsI/JxBeIz2hNkhSO96?=
+ =?us-ascii?Q?4jdeQrZzlFvOcqJXSzuU3ozzm50/Pp1RfEDeIcQ1qIMOvPsy8Lxyo6iJjHyx?=
+ =?us-ascii?Q?SZCM7GONMnxXPWI3lFt31osEaky3cMdON/LphKSHGfAb/UPglLkEYVTLJnP1?=
+ =?us-ascii?Q?xiaVtcZBdN3x1p83QxDFiLCrblo107o/TKES4OhTcpVT/HHX8Zm2+NGMGkYL?=
+ =?us-ascii?Q?w8tlN2RQHdPuS2e/x78HplIbHGHqPNQP7ySJ83jcJsxvZdSGLroolckRrfsj?=
+ =?us-ascii?Q?D4TCCLEM9HdsqkjgbET/2eqs/rHfRAP3T0OPCQsw47ZeEOlnkKt74kiL1Ef8?=
+ =?us-ascii?Q?/XSzxcNpMtS/B8KUMDo3ZAfgdC+uPtiXxjVQpZ2UzN7hi9LUOJ4e8oi1h8ws?=
+ =?us-ascii?Q?UfUgFzHdstNEw2dM7ULIxnJrkvx/0W2EvP23hFBxAO8mGBpdJebxFymT3y9t?=
+ =?us-ascii?Q?G5TK+hhCuYQtx2NJj6wnVc4Kw47cLmDbu8BOLrjfydo65jqEsiPc33ZzWMpu?=
+ =?us-ascii?Q?TVwibmu7lwX1o10Vq9gUqA7EQAfSJQ7dWH6afAKibHeuvaPDx2qgupZN/F6F?=
+ =?us-ascii?Q?FvWzxy0rMxPM9KvdgtsH/RLoF3kZQSX6FUHSpS9lw9x2s3NQ/eNjarLnHnwP?=
+ =?us-ascii?Q?le9hRg7dpUKljpSdZVi8CyQN3c0Tc1sMH1KI2IHavfDZOEomcGd3vt54tNzw?=
+ =?us-ascii?Q?cyl77IB8qYNZtNMYDeuuZE+3i3IFXfmtLne5ZcoVSZJPeRdAGQYMJYNSTzat?=
+ =?us-ascii?Q?WVZwa6UfH+r2fKZE+brtioAhhMm0hv4yRqdCkqSF59DkkRPlxHfsSNeotAfX?=
+ =?us-ascii?Q?G/AjvUvw9icP9x2kXubaLq8ZCltPBb5nF6BSvJIsve390tLES/6jewmSjlMQ?=
+ =?us-ascii?Q?RI6mouRfxVjoSX1VdS80rzXbzXVSW///jgo1jz/dQZllToTBasAhZCNLFMil?=
+ =?us-ascii?Q?TaQPgy9jxxkswvE3OI2kehzwdVdnWnFiPGqlHxwte8beiYMR/HyZfZZo17UQ?=
+ =?us-ascii?Q?Y/fheSN5HEi4QzrMnTKQ/mznof1LF6/J44CMkGSYaQwNbvbaFiZjcVaWkYB/?=
+ =?us-ascii?Q?pCzvpRQT1LTc7qG54aluLKEViK9+38syzZA3jI2LUnkk+1tpA5L8?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07c1c390-6690-44ea-1a66-08df50b35113
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:32:00.1443
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LMIlxMi4ujvFi5utr436VzEp7JDeMJtF6grcIJ7OzotrnZzrfdKrABdGeCs5KSvoZwDHiLJFRtgTdsIaznZpS79Ee3LA1PUsXgzR0uEbn9r35aIuZFjZq4XrNcIalEJv
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11615
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_123204_061632_FE1D995D 
+X-CRM114-Status: GOOD (  19.22  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,96 +140,76 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The parent MediaTek PMIC MFD driver instantiates RTC platform
-subdevices even when the optional RTC child Device Tree node is omitted,
-and devices can also be bound via sysfs driver_override.  In those
-cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
-succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
-subsequently crashes when dereferencing rtc->data->wrtgr.
+On Wed, Dec 02, 2026 at 02:45:36PM +0800, Ziheng Wei wrote:
+> mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue
+> via struct mtk_cqdma_vdesc::node, whereas mtk_cqdma_find_active_desc()
+> walks pc->queue using struct virt_dma_desc::node.
+>
+> Because the recovered pointer is shifted inside struct mtk_cqdma_vdesc,
+> vd->tx.cookie reads an unrelated field instead of the descriptor cookie.
+> In typical runs this fails to match cookie so mtk_cqdma_find_active_desc()
+> returns NULL and mtk_cqdma_tx_status() silently reports zero residue,
+> which hid the bug; if the misread field happens to match cookie,
+> to_cqdma_vdesc(vd)->residue reads past the end of the allocation.
+>
+> In addition, multiple virtual channels share pc->queue and maintain
+> independent per-channel cookies, so scanning pc->queue without checking
+> cvd->ch == c can match another virtual channel's active descriptor.
+>
+> Walk pc->queue as struct mtk_cqdma_vdesc and check cvd->ch == c.
+>
+> Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
+> (slab-out-of-bounds before the fix; 0 KASAN findings after).
+>
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
 
-Provide a platform_device_id table covering the MediaTek PMIC RTC cells
-and fall back to platform_get_device_id() when no OF match data is
-present, returning -ENODEV if neither match path provides driver data.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
-Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v1 => v2:
- - No changes
-
-Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Eddie Huang <eddie.huang@mediatek.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: linux-rtc@vger.kernel.org
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Ran Bi <ran.bi@mediatek.com>
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Sean Wang <sean.wang@mediatek.com>
-Cc: Sebastian Reichel <sre@kernel.org>
-Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
-
- drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index d6e156516aa6..248073b22a3e 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	rtc->addr_base = res->start;
- 
- 	rtc->data = of_device_get_match_data(&pdev->dev);
-+	if (!rtc->data) {
-+		const struct platform_device_id *id = platform_get_device_id(pdev);
-+
-+		if (!id)
-+			return -ENODEV;
-+
-+		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
-+	}
- 
- 	rtc->irq = platform_get_irq(pdev, 0);
- 	if (rtc->irq < 0)
-@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
- 
-+static const struct platform_device_id mt6397_rtc_id[] = {
-+	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
-+	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
-+	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
-+
- static struct platform_driver mtk_rtc_driver = {
- 	.driver = {
- 		.name = "mt6397-rtc",
-@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
- 		.pm = &mt6397_pm_ops,
- 	},
- 	.probe	= mtk_rtc_probe,
-+	.id_table = mt6397_rtc_id,
- };
- 
- module_platform_driver(mtk_rtc_driver);
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> v2 -> v3:
+> - Split the lookup fix and locking fix into two patches (Frank Li).
+> - Explain why the wrong list entry type went unnoticed previously
+>   (Frank Li).
+>
+> v2: https://lore.kernel.org/r/20261130134245.1412154-1-zihengw03@163.com
+> v1: https://lore.kernel.org/r/20261130103317.1383850-1-zihengw03@163.com
+>
+>  drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+> index a7000608d..758452c5d 100644
+> --- a/drivers/dma/mediatek/mtk-cqdma.c
+> +++ b/drivers/dma/mediatek/mtk-cqdma.c
+> @@ -419,12 +419,12 @@ static struct virt_dma_desc *mtk_cqdma_find_active_desc(struct dma_chan *c,
+>  							dma_cookie_t cookie)
+>  {
+>  	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
+> +	struct mtk_cqdma_vdesc *cvd;
+>  	struct virt_dma_desc *vd;
+>
+> -	list_for_each_entry(vd, &cvc->pc->queue, node)
+> -		if (vd->tx.cookie == cookie) {
+> -			return vd;
+> -		}
+> +	list_for_each_entry(cvd, &cvc->pc->queue, node)
+> +		if (cvd->ch == c && cvd->vd.tx.cookie == cookie)
+> +			return &cvd->vd;
+>
+>  	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
+>  		if (vd->tx.cookie == cookie)
+>
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> --
+> 2.43.0
+>
 
