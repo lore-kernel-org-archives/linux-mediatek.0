@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427F4606A6A9
-	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 02:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89684606A33F
+	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 02:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pc2SRQQz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIgfUVNB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BBqh9wWR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP6tX3ks
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=; b=pc2SRQQzo2iktYP6n87QLwiOLC
-	gk+f4cYtz/Afdkl9qiZjVFmWmjP6RbDXQW8BGXQJgXzN5KrCI75hlyXx3zIHocpJUndR+52EtIROo
-	mML4yvx+003sx2mnK4rHVsq79CNXpaFY7+0jUYkB/jIC6K1Gk10H26clq4HXx6UytqDHTyOXDomnx
-	44rL0Bx/Ov1yEsGvVi6lkcTpEhQYTUh0jacGgKFTXpJNSjWNgeacphYNU2k+cGGKsOdAj4PAKLwFJ
-	GrBZ13V1wMPD2hY8XcaVo9pLAacySNK3Gvu60C5uv7bYzH1KMDYw9hCpp4UTTW38yKlBBr9LdiO+6
-	BkCYWhHA==;
+	bh=q/3DvEAJ3svjNh0IX1YdtWknFMV0fPwn2QMaqZQpLKE=; b=BBqh9wWRVVZmDbImgxEseJjM2c
+	wcsy4rzDFitVV0mGn+zzBoCb+eJxsOUDWq/M+Fjmuu5SZadKal74GicrViQVlKgToxq20S0yUp9BN
+	tST6aqbp1AC5CyA5gGEgFDo9FHI4RZF8oECmMNy6FE2KlrQHLzWQL7c0rX25WYeRt4EivqWjMn+g/
+	3Yq8KhUmmOl9CR6CdmOR7uHMefCtb4z+LubqiURI+OPkvTZiBFZQtuEqOGrr7zQeD+qgZujIsdN7g
+	Ppuuw8myFD6Apohh/apx0K3/+sho3V2xzEPKa33XepDtJQCygqJX2nZ9r3KgX/jbaPGFeQmbVhrL+
+	hPNAhLgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwQW-0000000DDCv-3Hja;
-	Thu, 03 Dec 2026 02:20:04 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYwQb-0000000DDHN-0uyj;
+	Thu, 03 Dec 2026 02:20:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwQR-0000000DD6d-45TD;
+	id 1xYwQS-0000000DD6n-1oLP;
 	Thu, 03 Dec 2026 02:20:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6BE6860E33;
+	by sea.source.kernel.org (Postfix) with ESMTP id E5BE6454DA;
 	Thu,  3 Dec 2026 02:19:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796264399;
-	b=Nh9VMozm+0bsyKCZDxSgbEZ1zEab4S+PArwOtPtGZL3UhWlb8UGpGtp4xefXWbs/DPzs
-	 Kh/xQbMcu4umfBngL2KTK7OAG22yKph1EFTxwSQtnrj0Re8xnFFXFsVV5VvWgkZdSnzII
-	 lu72megtSs7uLCvy0KqkheUyC3krT3xpzvkkzqVOTIL4bOon0/xm0NNA07E+uZVtcjkGZ
-	 R1gAwj08ix/PJO9/ww62XBLvbksWg3hVokDKmQFoVJmRQJQXOcXOav1E8CjVhSRZZ+ip2
-	 0eI9ptjFk8Kx9AAmBZqpwXhPjzDBi/rg+zBjH3cHNcjOocAYBmkanmYSPvjBOLZrwkw==
+	b=JYX0YTZK3t6uGZRkGBPCdopPddBQPK7BrBfdEBQJN0CYLKxzTkabpAs+NBi2rwdP3H+D
+	 JbOJ+nLn0Fu5ypnjs5AgEa+5yhsCeO8tZBoJkflCu6h0oCYCnpGIBDmCFDXUdvaCwWdle
+	 XhrV68mQX6lZve5D7bdg8N4UcAc7AN6vvvkq8YnNkvXkme116llPTS8XKR5MDaWknCG1N
+	 /h9Vh3/r0xHLRvZegAnwFMcYsrwHHPLGNJCTER0sMBRyw7abxPN2kY8qXwKTZCuUx1Ux4
+	 yu8KoZV1PbUTIaBUdFdX+PIwSAHcqGPZdgrA1LhWG5ZFpRzySxM4vgHRSbIweAklnyw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796264399;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=;
-	b=wBbTC5D6Mj3sQE8ThN/GhXqqIWkkA0mJQQQzUFZh8MBUOhgcIFCnDswyhD8eXMu+NPVl
-	 687EmSvm3SyNQbNwxF97i+BMmEQBfuNUENVMuq+vqX9xYdKaFz6fAlx5i4ZRMPEdNTJXZ
-	 bFx95c2PeqNXVi41UzkhhEiqgegYR3aoDRF7ed0xcvpEUAM8qAFVQbRW6PYYsOFNs9SCN
-	 Ei9YUpoFUJoxEuNargIXfCNGIJe74KJn0BtgTGL2lFZJFsGWHl+hOOK+IZPPpnssdONf9
-	 6bGHIHTavFeMtzZ+IMg99o2ROtlvCOIxAd+dZxl7L3RE82yUGuvKJelSCPh6GAmn2ng==
+	bh=q/3DvEAJ3svjNh0IX1YdtWknFMV0fPwn2QMaqZQpLKE=;
+	b=K/IHSmVAXKyx99/FLmPHnvmUv1wAANfRguI8H4csHWT5DP8UUxrjURENDeXa9vy9uVEi
+	 BPzn1vzDzKTCInul5hF2VarVIJ3+fBPG5PQ9hS7BuJP/qDaZkPNtCWj4tjkwDlsTemJMp
+	 VLpeOVOm/92d/ZPiyTAjI41bpyqzjkjW8l31puMzN6YrOBSAnNclRwPQMKpjYhxujQ5GG
+	 6xC0StQ7Iv+Wk7lB0oVf+y3bac9qrLFzsDcEplJWY8jXDRNjm31O/cJ1X253IdgyKJnwE
+	 CzaKQi6kZikig8Hlgls1K3OlS6q5ruPyZPbL2xM2W/cunQ89vuFneertRqEbmnO8M7Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6BA501F00896;
-	Thu,  3 Dec 2026 02:19:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CF4A1F008A0;
+	Thu,  3 Dec 2026 02:19:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796264399;
-	bh=lj2+cu8YjyXRAzl/9cxHan7SLFf0Zf4Tt9VRQ1ijL38=;
+	bh=q/3DvEAJ3svjNh0IX1YdtWknFMV0fPwn2QMaqZQpLKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=QIgfUVNBy+9h23jM+cL5SVsN5mUXaFY4S+SaNLpXcE1+YkOpLTUx2dfuE5Uempt06
-	 cw6mTcL1zNCcF62+NWTXLv7Lyoh9cKlqP+tyHVekXBLkGy7jt7GduVYE3SThc2LzU1
-	 6dTzDq7kBooOCvY7wCfixJso8MDeBFyHnbXknFY0HsA554HkB0RCnWREdyKWEFM1KW
-	 y8O3S1z88VOlm6R/7IdQhBgJs4wDU1erV0DAqLPsuNWwyAkumkPikD9Bhb3XMS0TvL
-	 hU/WnRamFllPAiYrtdW8+fXtemh299o458Cl+z18I6AoQobG/sISGvCeRGMnE7mhjO
-	 E6CLMmREAlXMQ==
+	b=HP6tX3ksicXjx5qA7PZm1DXxVjInhPOfaCA0ji1hWtZy/jfd8FqE7hHKFtj+JJHDJ
+	 /WW4kc9A6iq6oDXcCmLFZQSO2mzhsvBYhfwxrzzLSkeouiEHJ8uFOSKQk+RIcnUv9e
+	 sKbvVxdBLd6geNRzrazhsqbUj3TAfOIUwEHCGFcwmYj3T08DwyujIkX3dPDZyulsgo
+	 lkaueTN60RdqaGxCq7y3iEY/UsXUovUfiSfdSgCGq4uHNewhYI0RRKbozQWMBlX6Gv
+	 cUjo+XLqi7/HUVuygeeBcmWtqwrv1Q5vWrYfhi9sZ9xezai3Dbl3bHLt4LxYmKZgGS
+	 xmpmNAX8f1Fxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EBB764F754;
-	Thu,  3 Dec 2026 02:19:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4C3D34F75C;
+	Thu,  3 Dec 2026 02:19:58 +0000 (UTC)
 From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
 To: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
  lukasz.luba@arm.com
@@ -79,21 +79,21 @@ Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
  bchihi@baylibre.com, nfraprado@collabora.com, linux-pm@vger.kernel.org, 
  linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/5] thermal/drivers/mediatek/lvts: serialize
- lvts_set_trips() per ctrl
-Date: Thu, 03 Dec 2026 02:19:59 +0000
-Message-Id: <20261203021956.43607-4-iasnezhkov@gmail.com>
+Subject: [PATCH v2 5/5] thermal/drivers/mediatek/lvts: skip sensors without
+ tz in IRQ
+Date: Thu, 03 Dec 2026 02:20:01 +0000
+Message-Id: <20261203021956.43607-6-iasnezhkov@gmail.com>
 In-Reply-To: <20261203021956.43607-1-iasnezhkov@gmail.com>
 References: <20261203021956.43607-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796264396; l=2410;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796264396; l=1558;
  i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=UA2uf0fWs08E58FTdOaKbB2OPmO8L5ckiPmUlNVnhTo=;
- b=6uCA0rL/z8AOMCahPpIRQiuAK6SU5dgT2uNGfzeTKQGU8ROROMdIxyrCyL3TLWBQ28aZZoLR2
- F22MMrmqVHJCH+UUixaLyfhNXxYBlzOy+MwkiPQ2qsXSmUq0WXCGPMd
+ bh=7TChn4l99NNGihwGGvCYvs3sRGCZRS4rLPvfIWBRZDM=;
+ b=mbOE2WQwaz4tX6moy/xgS/2ys8UzcRA3D7N/2k7TYWchhuG32OKwRtuDYtaSzH16RKFRklKwa
+ Je4z5Zfzd8nApRACEdA+kEUe8OWZbfUGT7MYPeGcoobbA8enGyLH2Oj
 X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
  pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
 X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
@@ -121,74 +121,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Each struct lvts_ctrl manages up to four sensors, each registered as an
-independent thermal_zone_device with its own tz->lock. Concurrent
-lvts_set_trips() calls for sensors sharing a controller therefore run
-without mutual exclusion while updating lvts_ctrl->{low,high}_thresh,
-performing a read-modify-write on LVTS_MONINT in lvts_update_irq_mask(),
-and writing LVTS_OFFSETL and LVTS_OFFSETH.
+lvts_ctrl_start() skips sensors absent from valid_sensor_mask as well
+as sensors whose thermal zone is not present in the device tree
+(-ENODEV), leaving lvts_ctrl->sensors[i].tz as NULL.
 
-Two concurrent callers can lose each other's LVTS_MONINT enable bits or
-leave the programmed threshold registers inconsistent with the stored
-controller thresholds.
+lvts_ctrl_irq_handler(), however, loops over all four sensor slots and
+passes lvts_ctrl->sensors[i].tz unconditionally to
+thermal_zone_device_update(), which dereferences tz immediately if a
+status bit for an unpopulated sensor slot is set in LVTS_MONINTSTS.
 
-Add a per-controller spinlock_t to struct lvts_ctrl and serialize
-lvts_set_trips() with guard(spinlock)(&lvts_ctrl->lock).
+Check lvts_ctrl->sensors[i].tz before calling
+thermal_zone_device_update() while still acknowledging the status bit
+with W1C.
 
-Fixes: 2bba1acf7a4c ("thermal/drivers/mediatek/lvts_thermal: Manage threshold between sensors")
+Fixes: f5f633b18234 ("thermal/drivers/mediatek: Add the Low Voltage Thermal Sensor driver")
 Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 ---
 No code changes since v1.
 Found and drafted with an AI coding assistant.
 
- drivers/thermal/mediatek/lvts_thermal.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/thermal/mediatek/lvts_thermal.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 6d39025..aaadc00 100644
+index 7b4ede8..82707be 100644
 --- a/drivers/thermal/mediatek/lvts_thermal.c
 +++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -4,6 +4,7 @@
-  * Author: Balsam CHIHI <bchihi@baylibre.com>
-  */
+@@ -642,8 +642,9 @@ static irqreturn_t lvts_ctrl_irq_handler(struct lvts_ctrl *lvts_ctrl)
+ 		if (!(value & masks[i]))
+ 			continue;
  
-+#include <linux/cleanup.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/delay.h>
-@@ -16,6 +17,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-+#include <linux/spinlock.h>
- #include <linux/thermal.h>
- #include <dt-bindings/thermal/mediatek,lvts-thermal.h>
- 
-@@ -181,6 +183,7 @@ struct lvts_ctrl {
- 	void __iomem *base;
- 	int low_thresh;
- 	int high_thresh;
-+	spinlock_t lock; /* protects thresholds and LVTS_MONINT */
- };
- 
- struct lvts_domain {
-@@ -451,6 +454,8 @@ static int lvts_set_trips(struct thermal_zone_device *tz, int low, int high)
- 	u32 raw_high = lvts_temp_to_raw(high, lvts_data);
- 	bool should_update_thresh;
- 
-+	guard(spinlock)(&lvts_ctrl->lock);
-+
- 	lvts_sensor->low_thresh = low;
- 	lvts_sensor->high_thresh = high;
- 
-@@ -987,6 +992,7 @@ static int lvts_ctrl_init(struct device *dev, struct lvts_domain *lvts_td,
- 
- 		lvts_ctrl[i].low_thresh = INT_MIN;
- 		lvts_ctrl[i].high_thresh = INT_MIN;
-+		spin_lock_init(&lvts_ctrl[i].lock);
+-		thermal_zone_device_update(lvts_ctrl->sensors[i].tz,
+-					   THERMAL_TRIP_VIOLATED);
++		if (lvts_ctrl->sensors[i].tz)
++			thermal_zone_device_update(lvts_ctrl->sensors[i].tz,
++						   THERMAL_TRIP_VIOLATED);
+ 		iret = IRQ_HANDLED;
  	}
  
- 	/*
 -- 
 2.54.0 (Apple Git-157)
 
