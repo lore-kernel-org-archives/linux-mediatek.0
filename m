@@ -2,84 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A17606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D32A606A687
 	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 12:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=24gXjEPZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1L+jhDP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aVHTH1i4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjNDsWez
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=; b=24gXjEPZgiAMYLqO4AmvWABxm7
-	zPfYk/AssS10shYr+JTsJHduOxrYsIogmQ3NNOU2FOQhZCFg+h85mgVUS4NwmUhdYZYAEiCIZrOzq
-	MpYAUl9J86+5X5XsuP1aKSaqI2LRM31JmHEkxde9mrXQ+5xQMFvp0SPW241NOOTnYubln9XLIpU0v
-	HKQmBV3phmG1CX7COciiIPyV8HFNQUBtDXf9KTdTYww66Ldanxg1sgASl3zFj5NT96jPPhmFTddOE
-	BvqeAZyjLuwKWVrWJqb2+PoA3FoNwHYiKLMxo57CEUIJYV8/PlClsMDmaFuUkqqRqwSoaKHSmN8UX
-	cbzDwWSg==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=; b=aVHTH1i4hI+prj
+	wiWjGaX2t0wtY9eRnc4SDTQTHTkxvM7DzUEcaC4nhFKACr2ZSOOl8Im+Ov/VXBC6j/fMWdRRAKLmP
+	5yHITA71ii5lKBgCkUsGdHKS81VVuMY63hnNoO7t6Ui9u239Nm4PpB8553G/h0cJEBUwqojO3Chda
+	XckAuIF4ZjJTqYsUiAIqzS+gDCk+aC1bJKEjlanfylwCUSMayU3jSZNbr46IMqqMsO07G1bhDut6u
+	r/GrcRcIY2m4H7y/eyVwa+wYrrR4s1JzYXNNUMSuDUdiPy0fGqqmF2eGMDoxLczCYSQkHGnAXobWm
+	00pkDUN1ZdFi7geA4nmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5XK-0000000EVWl-3ogb;
-	Thu, 03 Dec 2026 12:03:42 +0000
+	id 1xZ5XL-0000000EVXV-0w1p;
+	Thu, 03 Dec 2026 12:03:43 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5XJ-0000000EVVZ-07I7;
-	Thu, 03 Dec 2026 12:03:41 +0000
+	id 1xZ5XJ-0000000EVVd-3n3m;
+	Thu, 03 Dec 2026 12:03:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0FAF240089;
+	by sea.source.kernel.org (Postfix) with ESMTP id C2D4D45963;
 	Thu,  3 Dec 2026 12:03:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299419;
-	b=xwndX7ObCB560e7ObXHLtlpY2D32o2V3gn2EvwPQ0XsPg+6nbnpVxUFyIryG4GrItor9
-	 5XVLeQdb7Ly6AZ+VplDMGVLytiHZx7Z/1V3W06Dy+vVoHW6ugE4UeO1k130WcO7Pa6Mwx
-	 P+fWYQDZSDx2bR9WYr8waIgXnWTTBXYLiSWeNYsBtiR08gYlfdkW7X20Rbis6q1GsuLuL
-	 MW15T+KWb4yOZ85te/ge+5HGEs59jnDLpXRx/dQA6oWyCg4YINxBZhBjNcQEniY/5GlPL
-	 fZUanCB6+VvdSZuUL9Ub+xZGW+x6vGFUcZCLA+cfLY/tfTAoAQMmSOIVlGbfPQccbaQ==
+	t=1796299420;
+	b=2i894WS41VwfzZOptlM4yIztV43X5rBl9l3FB1zPbJ4kGJeNhEGi3YW07V2i59lUD0bT
+	 Ypp8OxmtLQ0pn+Zu21sWg5cFmaLTUY7fw4RxhaAnzhrpeBYB9zwwArM4fgt1ur/Dc4mrb
+	 DIfzTYViLMRZYdjrKHsn58MnAe48av7Zrg66LnCPh3u+sTP9F+qfBzOOnnLfWD7ZUh75V
+	 QCth7ErtTWQg3AMQnD3HnTZEocyWsvkf6Z+Fwz1UbscFz41b/MLmr0HqS8/QE7CLydn4o
+	 EoOuLcEA5AIjjlZvA18H4egKNAKWnkN5vEL+tDO2NaDQNdCCrtaOZdf32UdGI1Xe+Dg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299419;
+	c=relaxed/relaxed; t=1796299420;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
-	b=GqTY3bxZcmkxwOt0uaxeTTrolyHlK+Oc6VHtDsW6Kd/Liiq6Sfl4PDxidxxz00jlPhNv
-	 oU4bGlimGYJeMRG4TlaxdybzO0P9UtBB+P5qEm6B6o7wNGluZvXrKopgHrvSbnBc2Y4MG
-	 eif33VhTd9jZnj9ZG/sXEQAsm0FvGs4470u7FA8l2h0vDs3zeZxq7W0Ncd2ksnwHboPVt
-	 R56Lrw5TIqbRDFvuJJyiv9eFrTCpA31gfY3ge85O69oqCwAFWSWD04vAdTwuRSclQsJle
-	 LrDLooN0je4iCdpUlGccG3XyxxsUsvZKDqqHfqXV3Zxti/XWlm0ZUUM+wPM3LsW+RTw==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=;
+	b=Jj5BkKwJfpNZLXaxo/5hmihuy8uIJjaHDPc+Ao9a5xXSkvOyRuZb/caFx/QcC1i22sdQ
+	 fGozslcNM7sKlFD9adIxMbT7jUASSHJLNIgYliPltGQegBihHg/hJUxk5FXx/lPfWsAbw
+	 9AwRW8WPw63Q/HH4bRttlPYj7u1nsvVJVSO6wLDApXF/M0COne/90HAyJqsKt/Tw9UrWU
+	 TcC61wwU6PsKz5mK+dnRBxea2e7FLLwffDBXhbNLhwsMXCRIV+9q7eFa56YY/ZrGXLKc2
+	 3JwIOOktumZn9Yus471EBsXi6FUhUbWIg43jZR/0pW+mCbjUYnMBobz5uDyuDT3r5zQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A46921F00896;
+	by smtp.kernel.org (Postfix) with ESMTPS id EB88E1F00899;
 	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299419;
-	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	s=k20260515; t=1796299420;
+	bh=1Ap+svRU+01GwyfpNXcj9HBLlyy5WUNxlxJdGRIcFhw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e1L+jhDPVeyZ77GTZb9uU8KOSfnP5+vDl+DONrqTsfsn3smXU+fszHf4yK1HK+rFl
-	 wHRyEC+Oxj3xauv3XGqyNwvl0KHHDkVdDA7YqhYU3KbC+STXxb7bNtbiAXFr6XjR+A
-	 8Br0XaEfWXDCXRxnRsIN2+MJxY72ibi6HTcwrC2W2iNzTWvOksrboov2nDA/kV0ytL
-	 QuIk6J0mTq+ffubjBzDRXHT5XSW9Hjr+u4A8HKxV1/Y8aqMmxGqvae/I8rvX5O0u91
-	 VnjqJWhIx9YZ6F+K/t7S93g2TG/lWS/+ghtjF+rheohwi7haK0QAQvpKoprZof4pdE
-	 O2PYLb/+L3aHw==
+	b=IjNDsWezaEjr132D6uotKYKigQeE0Dgka9BwiDtoJ8WSDdtCVxZ5qpFtr1W7Fag71
+	 2Lpk7z7F7diXOh/eLulqogK4FJ0x/N9puocM3cOiAspmlSYVfpvXH73jlGEAhLXm9e
+	 UZnWyd7RL5LIoJ9oPdB+DdPNxFMsgqxfnbqHnn6k2plKEZYIJkm7v0QbsNKeSZ8tzl
+	 SVZ3MU76kGm9W3uWNJwpqhA74Gq7J/6Ssikz3MKneYnvYT86/Jl25YXlRRRrdq3waU
+	 aLQkWYHFZ4aj7dS20TdeJrSvG/yPQMR7H/CGE8T1qXURYU+unXxOW+6booPeLXBeXD
+	 sazNes9YGw6Mw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3079D4F959;
+	by lkml.kernel.org (Postfix) with ESMTP id 789404F964;
 	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
 From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Thu, 03 Dec 2026 12:03:24 +0000
-Subject: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration
- support for mobile SoCs
+Date: Thu, 03 Dec 2026 12:03:26 +0000
+Subject: [PATCH 3/4] dt-bindings: thermal: mediatek,thermal: Add MT6797
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
 References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
 In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -94,17 +93,16 @@ Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org,
  linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  Ben Grisdale <bengris32@protonmail.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=5959;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=885;
  i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=WS8ReV65sjnNHvaIFybXOIPhlhR6ZDg5eEL74TThZVs=;
- b=drdv4yEJF3o5pef00Ysx7HWhL/bGL4pdTV7itkjelEv73suySt868miWn2bC/Rk7pzFNKxJ+S
- kXmXnWmJKJwClu4V7+xk0Y/+IDpvKWciCpv/wotk4C7xa5NDbgfrmqc
+ bh=SXkGpfqus55aOb1UqSNBpYNN8GSa2EUojXpyUybQlt4=;
+ b=7TgxEuzxihDNKNC+1KUMkVmyByqhhSPRj8dvkw9j7L4cAVbXXcMh79qhPlIdXF6fBYManAQMK
+ 6wYacTB9exBCxa4HOOoBkeEV/yaOCcAzeND2IwC+dU0VJaJAF66oh6U
 X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
  pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
 X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
  auth_id=1233
 X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,187 +114,36 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Reply-To: bengris32@protonmail.ch
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+From: Roman Vivchar <rva333@protonmail.com>
 
-The efuse calibration layout on mobile MediaTek SoCs (MT67xx / MT68xx)
-seems to sit in between the V1 and V2 layout. Whilst it overall is
-mostly V1, it has additional entries for ADC_OE, which is otherwise
-only seen in the V2 efuse layout [1] [2] [3] [4].
+Add a compatible string for the mt6797 SoC.
 
-The downstream driver's implementation for raw_to_mcelsius uses a modified
-version of the V2 calculations, with differences being: VTS value for each
-sensor and slightly adjusted constants / slope correction.
-
-Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
-Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/mediatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
-Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
-Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
-[rva333: select calibration value from the struct field instead]
 Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
- drivers/thermal/mediatek/auxadc_thermal.c | 93 ++++++++++++++++++++++++++++++-
- 1 file changed, 91 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
-index 434f856c0f04..5b116cbb0af9 100644
---- a/drivers/thermal/mediatek/auxadc_thermal.c
-+++ b/drivers/thermal/mediatek/auxadc_thermal.c
-@@ -140,6 +140,12 @@
- #define CALIB_BUF0_O_SLOPE_SIGN_V1(x)	(((x) >> 7) & 0x1)
- #define CALIB_BUF1_ID_V1(x)		(((x) >> 9) & 0x1)
- 
-+/*
-+ * Layout of the fuses providing the calibration data
-+ * These macros could be used for MT67XX and MT68XX.
-+ */
-+#define CALIB_BUF1_ADC_OE_V1_5(x)	(((x) >> 12) & 0x3ff)
-+
- /*
-  * Layout of the fuses providing the calibration data
-  * These macros could be used for MT7622.
-@@ -180,6 +186,7 @@ enum {
- 
- enum mtk_thermal_version {
- 	MTK_THERMAL_V1 = 1,
-+	MTK_THERMAL_V1_5,
- 	MTK_THERMAL_V2,
- 	MTK_THERMAL_V3,
- };
-@@ -724,6 +731,37 @@ static int raw_to_mcelsius_v1(struct mtk_thermal *mt, int sensno, s32 raw)
- 	return mt->degc_cali * 500 - tmp;
- }
- 
-+static int raw_to_mcelsius_v1_5(struct mtk_thermal *mt, int sensno, s32 raw)
-+{
-+	s32 format_1;
-+	s32 format_2;
-+	s32 g_oe;
-+	s32 g_gain;
-+	s32 g_x_roomt;
-+	s32 tmp;
-+
-+	if (raw == 0)
-+		return 0;
-+
-+	raw &= 0xfff;
-+	g_gain = 10000 + (((mt->adc_ge - 512) * 10000) >> 12);
-+	g_oe = mt->adc_oe - 512;
-+	format_1 = mt->vts[sensno] + 3350 - g_oe;
-+	format_2 = (mt->degc_cali * 10) >> 1;
-+	g_x_roomt = (((format_1 * 10000) >> 12) * 10000) / g_gain;
-+
-+	tmp = (((((raw - g_oe) * 10000) >> 12) * 10000) / g_gain) - g_x_roomt;
-+	tmp = tmp * 15 / 18;
-+
-+	if (mt->o_slope_sign == 0)
-+		tmp = (tmp * 1000) / (mt->conf->cali_val + mt->o_slope * 10);
-+	else
-+		tmp = (tmp * 1000) / (mt->conf->cali_val - mt->o_slope * 10);
-+
-+	tmp = tmp - (tmp << 1);
-+	return (format_2 + tmp) * 100;
-+}
-+
- static int raw_to_mcelsius_v2(struct mtk_thermal *mt, int sensno, s32 raw)
- {
- 	s32 format_1;
-@@ -930,7 +968,8 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
- 	writel(auxadc_phys_base + AUXADC_CON1_CLR_V,
- 	       controller_base + TEMP_ADCMUXADDR);
- 
--	if (mt->conf->version == MTK_THERMAL_V1) {
-+	if (mt->conf->version == MTK_THERMAL_V1 ||
-+	    mt->conf->version == MTK_THERMAL_V1_5) {
- 		/* AHB address for pnp sensor mux selection */
- 		writel(apmixed_phys_base + APMIXED_SYS_TS_CON1,
- 		       controller_base + TEMP_PNPMUXADDR);
-@@ -1034,6 +1073,50 @@ static int mtk_thermal_extract_efuse_v1(struct mtk_thermal *mt, u32 *buf)
- 	return 0;
- }
- 
-+static int mtk_thermal_extract_efuse_v1_5(struct mtk_thermal *mt, u32 *buf)
-+{
-+	int i;
-+
-+	if (!(buf[0] & CALIB_BUF0_VALID_V1))
-+		return -EINVAL;
-+
-+	mt->adc_ge = CALIB_BUF1_ADC_GE_V1(buf[1]);
-+	mt->adc_oe = CALIB_BUF1_ADC_OE_V1_5(buf[1]);
-+
-+	for (i = 0; i < mt->conf->num_sensors; i++) {
-+		switch (mt->conf->vts_index[i]) {
-+		case VTS1:
-+			mt->vts[VTS1] = CALIB_BUF0_VTS_TS1_V1(buf[0]);
-+			break;
-+		case VTS2:
-+			mt->vts[VTS2] = CALIB_BUF0_VTS_TS2_V1(buf[0]);
-+			break;
-+		case VTS3:
-+			mt->vts[VTS3] = CALIB_BUF1_VTS_TS3_V1(buf[1]);
-+			break;
-+		case VTS4:
-+			mt->vts[VTS4] = CALIB_BUF2_VTS_TS4_V1(buf[2]);
-+			break;
-+		case VTS5:
-+			mt->vts[VTS5] = CALIB_BUF2_VTS_TS5_V1(buf[2]);
-+			break;
-+		case VTSABB:
-+			mt->vts[VTSABB] =
-+				CALIB_BUF2_VTS_TSABB_V1(buf[2]);
-+			break;
-+		default:
-+			break;
-+		}
-+	}
-+
-+	mt->degc_cali = CALIB_BUF0_DEGC_CALI_V1(buf[0]);
-+	mt->o_slope_sign = CALIB_BUF0_O_SLOPE_SIGN_V1(buf[0]);
-+	if (CALIB_BUF1_ID_V1(buf[1]))
-+		mt->o_slope = CALIB_BUF0_O_SLOPE_V1(buf[0]);
-+
-+	return 0;
-+}
-+
- static int mtk_thermal_extract_efuse_v2(struct mtk_thermal *mt, u32 *buf)
- {
- 	if (!CALIB_BUF1_VALID_V2(buf[1]))
-@@ -1110,6 +1193,9 @@ static int mtk_thermal_get_calibration_data(struct device *dev,
- 	case MTK_THERMAL_V1:
- 		ret = mtk_thermal_extract_efuse_v1(mt, buf);
- 		break;
-+	case MTK_THERMAL_V1_5:
-+		ret = mtk_thermal_extract_efuse_v1_5(mt, buf);
-+		break;
- 	case MTK_THERMAL_V2:
- 		ret = mtk_thermal_extract_efuse_v2(mt, buf);
- 		break;
-@@ -1270,11 +1356,14 @@ static int mtk_thermal_probe(struct platform_device *pdev)
- 
- 	mtk_thermal_turn_on_buffer(mt, apmixed_base);
- 
--	if (mt->conf->version != MTK_THERMAL_V1)
-+	if (mt->conf->version != MTK_THERMAL_V1 &&
-+	    mt->conf->version != MTK_THERMAL_V1_5)
- 		mtk_thermal_release_periodic_ts(mt, auxadc_base);
- 
- 	if (mt->conf->version == MTK_THERMAL_V1)
- 		mt->raw_to_mcelsius = raw_to_mcelsius_v1;
-+	else if (mt->conf->version == MTK_THERMAL_V1_5)
-+		mt->raw_to_mcelsius = raw_to_mcelsius_v1_5;
- 	else if (mt->conf->version == MTK_THERMAL_V2)
- 		mt->raw_to_mcelsius = raw_to_mcelsius_v2;
- 	else
+diff --git a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
+index 7bd0955e6d04..9f85d37d925a 100644
+--- a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
+@@ -24,6 +24,7 @@ properties:
+       - enum:
+           - mediatek,mt2701-thermal
+           - mediatek,mt2712-thermal
++          - mediatek,mt6797-thermal
+           - mediatek,mt7622-thermal
+           - mediatek,mt7986-thermal
+           - mediatek,mt8173-thermal
 
 -- 
 2.56.0
