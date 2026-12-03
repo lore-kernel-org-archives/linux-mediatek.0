@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9855A606A693
-	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 09:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE775606A68B
+	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 09:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w9ntOz+J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YA07uFfE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=slN7AJ8Y;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFeGKiSw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=; b=w9ntOz+J8tla0vlCgYOcCadeZw
-	kFzkoIwN7ZuK5PoTUVW7JDsndeaEbSQ4lDUH+qQbU6qry9zgYTbSRr8mBENvFRPos7vbgH3hhNHE2
-	L9NQNmfY5ML2RvGQoYT0ngvN9B5ftJfHgSPF7gF8NVGbQVV624whEAq0M/VEpQSyI6zo9lJUmpUs4
-	uPzIrp/Jk0xb27n6a+I2WpoFet565p3dDULNfjxtAO3CwDVmzarPFFyd8+IK4btQlJ/Sdu3JWFiDf
-	idxrzAS+iWdvY6yakDF3y4fWL2QuAdRayd/vIH/qnSh5CWUomjIZgnxbRqypo5iHIPInw059smnEO
-	fcW1QjUA==;
+	bh=our0FkRC/jaHCQaQjYhE9nxV3TomDlWuSAu+vbX7894=; b=slN7AJ8YIu7L5+xud3m4swziZS
+	EcgTa1XWQa2Y6jxRnLUzyeEwp878+p4DyLUUQjUH3yeEBnDCt62X7TtOlRqB3AQTUhQSt937cCc4O
+	uDvEyt3d+bowPf18roxOxbBilMv7m6Ccka2+8f49UvQAxT56RtgpRwqiIT71HT2DWzojcVy02VfRB
+	U+YkMPlXOo9KoU5sgYwiVEdVsx5S4WDR4l6uYBbF71RwM03iz8A/xnvnI4C4LobGtM5LXx3mm+1xh
+	CGU1P6R86gJRlPzA6QfuBuXHz9ruXD1Gie+ogqIDNutFWc9jMjVDO/Khb+fc4e3Myqh8Vgj/uwniz
+	5K1I6l5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3Ol-0000000E2YR-1N3f;
-	Thu, 03 Dec 2026 09:46:43 +0000
+	id 1xZ3Oo-0000000E2ao-2Qwk;
+	Thu, 03 Dec 2026 09:46:46 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3Og-0000000E2WE-1T0F;
-	Thu, 03 Dec 2026 09:46:38 +0000
+	id 1xZ3Oi-0000000E2Wm-0bgE;
+	Thu, 03 Dec 2026 09:46:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D45D5413F0;
-	Thu,  3 Dec 2026 09:46:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77DB91F0089B;
-	Thu,  3 Dec 2026 09:46:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E1D04413D9;
+	Thu,  3 Dec 2026 09:46:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6354C1F00899;
+	Thu,  3 Dec 2026 09:46:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291197;
-	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=;
+	s=k20260515; t=1796291199;
+	bh=our0FkRC/jaHCQaQjYhE9nxV3TomDlWuSAu+vbX7894=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YA07uFfEmESzuUB7Fle9klWbJ5Qw4Z+XDBaE8X/HiOWLBhcxubc5Bhh8onwP3IelX
-	 RzdtkRnulUna1aknSdPhCyJ9nOOMgSGdeeOd4T780UfzhdUJq2WjVSL1DWGmhIsdN2
-	 a2M3kS3SY+tnYAdvo3E2FfOcM3TnZpVNyXGO00YsFDvkrLPiVKriHHu0iKb7PsBMiy
-	 qFfTM0qTWLf72MM25k4/gFc9kNmV4gbw6m+JdG4rZ8YBs45Ajl/757eRSpAE6Zm2rw
-	 4oyKMq3Z7VNxdNf7NNf/h5GcYbV4QFFxNVkE+exeP4OnwWlvv0Q11gGI7R1GhVIBuE
-	 RpubcE8QUCHQg==
-Subject: Re: [PATCH net-next v14 1/6] net: wwan: t9xx: Add PCIe core
+	b=jFeGKiSwwKFW3YooGSl5zHrE0o1ei6WJk5R5gcjaEh1ihmC/oNomhIiRISKTCm+CV
+	 CM3RPMatBKI9gJPkl6BdQ9QMJ94DHCIP9SFVgVwctZ0LW1EQDQfdvV/RqlWe5yGU7Q
+	 Y1Pug4OwUBfHTODxLb851+mV064Zlt4hDciM+bHzO350EjI3A1EnSRDWDH0eWP1eEx
+	 2oXdQs60kDcS0bvnZtfT38znJHCY6H6Eh2+PDdmB4/ZKju9pzVW84pPhygsybDOEZX
+	 nGx/fsJjlgBkBa14yncgbPCkFcZUeliS1Zbl3dlpZm6TjabHchN2pKukGnuc2vxvyj
+	 Pqdw1u6e/vbTg==
+Subject: Re: [PATCH net-next v14 3/6] net: wwan: t9xx: Add control DMA interface
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -55,11 +55,11 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 09:46:36 +0000
-Message-ID: <179629119600.3146.12340573869676520153@kernel.org>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 09:46:37 +0000
+Message-ID: <179629119791.3146.810711113974734318@kernel.org>
+In-Reply-To: <20261202-t9xx_driver_v1-v14-3-08ebc870ea94@compal.com>
+References: <20261202-t9xx_driver_v1-v14-3-08ebc870ea94@compal.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -81,226 +81,87 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] After MRST._RST succeeds, mtk_pci_remove()
-  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1004-1029) polls PCI_COMMAND via…
-- [Low] In mtk_pci_remove() (drivers/net/wwan/t9xx/pcie/mtk_pci.c), the
-  branch `else if (!mtk_pci_link_check(mdev))` is the 'PLDR failed and…
-- [Low] mtk_pci_hold_active()
-  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:645-660) sets FORCE_MAC_ACTIVE…
-- [Low] mtk_pci_err_handler
-  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1053-1055) provides only…
+- [Low] mtk_cldma_get_rx_curr_addr()
+  (drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c) re-reads the RX cursor…
 
 --
 
-net: wwan: t9xx: Add PCIe core
+net: wwan: t9xx: Add control DMA interface
 
-This commit adds the PCIe core of the MediaTek T9xx 5G WWAN modem driver.
-It covers probe and removal, MSI-X setup, the MHCCIF event channels and
-reset doorbell, and the register and interrupt helpers. Probe holds the
-device out of its low-power states. Removal and kexec shutdown reset the
-modem through ACPI MRST._RST, or the MHCCIF doorbell if that fails, and
-then restore config space.
+This commit adds the CLDMA (Cross Layer DMA) driver, which handles the
+control plane's GPD-ring based TX and RX hardware queues. It also adds
+the transaction control layer with its TRB service thread. Probe and
+remove now call new mtk_pci_dev_init()/mtk_pci_dev_exit() hooks, which
+attach the transaction context to the control plane.
 
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
 > new file mode 100644
-> index 0000000000000..12ad8ec202ea8
+> index 0000000000000..72c821c4a3cd6
 > --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-> @@ -0,0 +1,1069 @@
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
 
 [ ... ]
 
-> +/* Keep the device out of its low-power states; only a failed probe or a
-> + * reset of the device releases it.
-> + */
-> +static void mtk_pci_hold_active(struct mtk_md_dev *mdev)
+> +u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno)
 > +{
-> +	struct mtk_pci_priv *priv = mdev->hw_priv;
-> +	u32 val;
+> +	const struct cldma_hw_regs *hw_regs;
+> +	u32 curr_addr_h, curr_addr_l;
+> +	struct mtk_md_dev *mdev;
+> +	u64 addr_h, addr_l;
+> +	int base;
 > +
-> +	val = mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL);
-> +	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL, val | MTK_FORCE_MAC_ACTIVE);
-> +	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_SET_0, MTK_DIS_LOWPWR_L1);
+> +	hw_regs = drv_info->hw_regs;
+> +	base = drv_info->base_addr;
+> +	mdev = drv_info->mdev;
 > +
-> +	if (read_poll_timeout(mtk_pci_mac_read32, val,
-> +			      val == U32_MAX ||
-> +			      (val & MTK_RESOURCE_ACTIVE_MASK) == MTK_RESOURCE_ACTIVE_MASK,
-> +			      MTK_RESOURCE_POLL_US, MTK_RESOURCE_TIMEOUT_US, false,
-> +			      priv, REG_PCIE_RESOURCE_STATUS) || val == U32_MAX)
-> +		dev_warn(mdev->dev, "device not active, resource status %#x\n", val);
+> +	addr_h = base + hw_regs->reg_cldma_so_current_addrh_0 + (u64)qno * ADDR_STRIDE;
+> +	addr_l = base + hw_regs->reg_cldma_so_current_addrl_0 + (u64)qno * ADDR_STRIDE;
+> +	/* the cursor may have moved to a GPD with another high word in between */
+> +	do {
+> +		curr_addr_h = mtk_pci_read32(mdev, addr_h);
+> +		curr_addr_l = mtk_pci_read32(mdev, addr_l);
+> +	} while (mtk_pci_read32(mdev, addr_h) != curr_addr_h);
+
+[Severity: Low]
+Can this loop run forever? It has no retry bound and no cond_resched().
+Only the values the device returns decide when it ends.
+
+A dead link does end it, because every read returns 0xFFFFFFFF. A
+device that keeps changing SO_CUR_ADDRH between the two reads would
+keep it going, though. Faulty modem firmware, or a partly failed link
+that returns inconsistent values that are not all-ones, could do that.
+
+The caller runs on the CLDMA workqueue:
+
+mtk_cldma_rx_done_work()
+  mtk_cldma_check_rx_req()
+    mtk_cldma_get_rx_curr_addr()
+
+In that case the kworker would spin on MMIO reads with no way out, and
+RX processing for the instance would stop.
+
+The other device-dependent waits in this patch are bounded: the
+WAIT_HWO_ROUND loop in mtk_cldma_check_rx_req(), and read_poll_timeout()
+in mtk_cldma_stop_queue().
+
+Would it make sense to cap the retries and then return 0? The caller
+would then take its existing -ENXIO path:
+
+	curr_addr = mtk_cldma_get_rx_curr_addr(drv_info, rxq->rxqno);
+	if (unlikely(!curr_addr))
+		return -ENXIO;
+
+> +	/* no GPD address has an all-ones half, so either one means link loss */
+> +	if (curr_addr_h == LINK_ERROR_VAL || curr_addr_l == LINK_ERROR_VAL)
+> +		return 0;
+> +	return ((u64)curr_addr_h << 32) | curr_addr_l;
 > +}
-
-[Severity: Low]
-If this poll times out before all the resource bits are set, should probe
-still continue?
-
-The commit message says "a device in low power loses MMIO writes".
-However, mtk_pci_hold_active() returns void, and mtk_pci_probe() carries
-on regardless:
-
-    mtk_pci_hold_active(mdev);
-
-    ret = mtk_pci_atr_init(mdev);
-
-The ATR table writes come next. After them come the MHCCIF EP2RC mask
-write through the BAR2/3 window, the IMASK writes and the MHCCIF unmask.
-Nothing checks that any of these writes landed. The read-back in
-mtk_pci_setup_atr() discards its value:
-
-    /* Ensure ATR is set */
-    mtk_pci_mac_read32(priv, addr);
-
-The all-ones case is caught later, when mtk_pci_link_check() makes probe
-return -ENOLINK. A plain timeout is not caught.
-
-Can probe then report success with the ATR window and the MHCCIF masks
-never programmed? Would it be better for mtk_pci_hold_active() to return
-an error on timeout and fail the probe?
-
-[ ... ]
-
-> +static void mtk_pci_remove(struct pci_dev *pdev)
-> +{
-
-[ ... ]
-
-> +	/* Reset last: the endpoint comes back at power-on defaults, so no MMIO
-> +	 * and no MSI-X teardown may follow it.
-> +	 */
-> +	ret = mtk_pci_pldr(mdev);
-> +	if (!ret) {
-> +		/* Already hot-removed: its config space is out of reach, so
-> +		 * there is nothing to wait for and nothing to restore.
-> +		 */
-> +		if (pci_dev_is_disconnected(pdev))
-> +			return;
-> +		polls = MTK_PLDR_READY_POLLS;
-> +	} else if (!mtk_pci_link_check(mdev)) {
-> +		dev_warn(dev, "PLDR failed (%d) and link is down, modem not reset\n", ret);
-
-[Severity: Low]
-This branch issues no reset and leaves polls at 0. It has no early return,
-so mtk_pci_remove() still reaches the pci_restore_state() at its end. The
-comment there says "The reset returned the endpoint to its power-on
-defaults", which is not true on this path.
-
-The PLDR success branch returns early for a disconnected device, but this
-branch has no such guard.
-
-pci_restore_state() does not check state_saved. If the earlier link check
-in front of pci_save_state() also failed, the snapshot written back is
-the pre-bind one taken in pci_bus_add_device().
-
-The link check might also fail only briefly. One example is a device that
-answers with RRS after a partly executed MRST._RST returned -EIO. In that
-case the restore reaches the device with no readiness wait, and the
-config writes can be lost.
-
-If the device really is disconnected, the config accessors return at once
-and the restore does nothing.
-
-Should the restore be skipped when no reset was issued?
-
-> +	} else {
-> +		if (ret == -ENODEV)
-> +			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
-> +		else
-> +			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
-> +		mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET);
-> +		polls = MTK_MHCCIF_RESET_POLLS;
-> +	}
-> +
-> +	/* Wait for the reset to show before the restore below: a config
-> +	 * write the device does not take is simply lost, and one it takes
-> +	 * before the reset is wiped by it.
-> +	 */
-> +	for (i = 0; i < polls && !mtk_pci_reset_seen(pdev); i++)
-> +		msleep(MTK_PLDR_READY_POLL_MS);
-> +	if (polls && !mtk_pci_reset_seen(pdev))
-> +		dev_warn(dev, "device not back %d ms after reset, its config space may not be restored\n",
-> +			 polls * MTK_PLDR_READY_POLL_MS);
-> +
-> +	/* The reset returned the endpoint to its power-on defaults: put back
-> +	 * the saved config space for the next driver that binds.
-> +	 */
-> +	pci_restore_state(pdev);
-> +}
-
-[Severity: Medium]
-Is 1 s enough after a successful MRST._RST? In that case polls is
-MTK_PLDR_READY_POLLS, which gives 50 x 20 ms. On timeout the code only
-warns and still calls pci_restore_state().
-
-drivers/pci/pci.c notes that devices may extend the post-reset period:
-
-    /*
-     * Devices may extend the 1 sec period through Request Retry Status
-     * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
-     * limit, but 60 sec ought to be enough for any device to become
-     * responsive.
-     */
-    #define PCIE_RESET_READY_POLL_MS 60000 /* msec */
-
-The polling also starts as soon as the ACPI method returns. The core waits
-100 ms after a reset before it accesses the device; this code does not.
-
-The comment above the loop says a config write the device does not take
-is lost. So if the modem holds off readiness past 1 s with RRS, the
-restore writes are lost. The BARs and the Command register then stay at
-their reset values, while the PCI core believes they were restored. A
-later bind on the same pci_dev cannot reach the device's MMIO.
-
-Could the wait follow the core's timing? Alternatively, could the restore
-be skipped when the device never became ready?
-
-[ ... ]
-
-> +static const struct pci_error_handlers mtk_pci_err_handler = {
-> +	.error_detected = mtk_pci_error_detected,
-> +};
-
-[Severity: Low]
-What happens if the PCI core resets the function while the driver is
-bound? There are no .reset_prepare or .reset_done callbacks. A root write
-to the sysfs reset attribute, for example, goes through:
-
-pci_reset_function()
-  pci_dev_save_and_disable()   /* no reset_prepare, only pci_warn */
-  FLR, PM or bus reset
-  pci_dev_restore()            /* no reset_done */
-
-pci_dev_restore() puts back config space and MSI-X state. It does not put
-back the BAR0 MAC state that probe set up:
-
-  - the ATR tables: the BAR2/3 window to 0x10000000 and the transparent
-    AXIS DMA tables
-  - FORCE_MAC_ACTIVE in REG_PCIE_MISC_CTRL
-  - DIS_ASPM_LOWPWR
-  - IMASK
-  - the MHCCIF EP2RC mask
-
-After the reset, mtk_mhccif_isr_work(), mtk_pci_mask_ext_evt(),
-mtk_pci_unmask_ext_evt() and the reset doorbell in mtk_pci_remove() all
-access a BAR2/3 window that is no longer translated. The device can also
-drop back into low power, where writes are lost. The modem stays unusable
-until the driver is bound again.
-
-The commit message covers AER recovery and system PM, but not resets
-started by the PCI core.
-
-Should reset_prepare and reset_done be implemented, or should the commit
-message document this limitation?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-t9xx_driver_v1-v14-0-08ebc870ea94%40compal.com
