@@ -2,124 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A98606A322
-	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 10:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D81606A336
+	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 10:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=utDjfE7r;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tJaEKd4J;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI/LK9Dg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=; b=utDjfE7rgOpBDn
-	VtVGLVx1E6G7qKnJ97LuY0wqK/Dsex8vm8/p9YHf+hQW4iFXKVmeCNx5tXS71U2TxbZJ15Pgc9dEu
-	Cz8T6DZFFIEpHgN+yB59zgv+zkyYUWpnS/htqJ66I8Xzf53GwcY/1vWSl84DdemXOIK84x78MZHx5
-	ibkUZr9/zhuip3ir8wTRzROTxMejXO2GsPelgwaJg563zMrT91PzfgH+22FEUgDNWoQXBSq4mNDXf
-	ezZRo2OPKRDAkHRvkO9yVuhmcutHtRKkOHZ+yp6M3QRD9WklASHp+ORSi18Xvq0zHcrxYp2X27+r1
-	KBAAY5Y7xRLYFnOllzeA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=; b=tJaEKd4JU5bgpfVxSHb6e0C/0n
+	Jni34Nsf3ta2d9jzGnegMXoFjmbz9m7IKHqrpkMcY92BrZ4H8DL+pD3qUs2Du9JP8dXvMTQZWCSaZ
+	5hrPgyBCYV4bQxmr0JqjkS49SUUE80dBCzWpomnPRPYHPf45mbT3dEu2baFYHG4W204e072fvV7AT
+	jGeNLKLx4jqKh3XFIvfF9py7FKYQlIJUpba/Icb9q82iozmVSJ/FP7/Y3IUxA5mgJUwgFYYgypDEj
+	kzdOxNMHJzzb0XfkRR2WCG3y7+t3tVysm9mDdhfhYYeOD7l0gugj8vY7JWJD6SCbOZjw+YXrtW2qG
+	UMrydtxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Kz-0000000ECxD-1Fx0;
-	Thu, 03 Dec 2026 10:46:53 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xZ4Lq-0000000EEXu-3j4Y;
+	Thu, 03 Dec 2026 10:47:46 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Kt-0000000ECqw-42qK;
-	Thu, 03 Dec 2026 10:46:49 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8A0621A18FE;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 55BF6604ED;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
-	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
-	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
-	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
-	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
-	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
-  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
- <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
-  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
- <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
- <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
- <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
- <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
-  linux-hardening@vger.kernel.org,  Arseniy Krasnov
- <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
-  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
-  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
-  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
-  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
- <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
-  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
- <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
- <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
-  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
- <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
- <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
- <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
- <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-  linux-mediatek@lists.infradead.org,  Matthias Brugger
- <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
-  linux-rockchip@lists.infradead.org,  Yifeng Zhao
- <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
-  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
-  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
-  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
-  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
- <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
-  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
- <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
- <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
- <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
- <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
-  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
- <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
-	<87v75tc7i5.fsf@bootlin.com>
-	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 11:46:07 +0100
-Message-ID: <878q26k5g0.fsf@bootlin.com>
+	id 1xZ4Lj-0000000EEK9-43Fc
+	for linux-mediatek@lists.infradead.org;
+	Thu, 03 Dec 2026 10:47:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 480E262219;
+	Thu,  3 Dec 2026 10:47:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 752D91F00896;
+	Thu,  3 Dec 2026 10:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796294859;
+	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lI/LK9DgymiIgrHUY71eajbZ+tv5TAtmlL6ti8c2rEq/IfzZ7q/aQY/3wxWZemkxC
+	 IjLk4bI5Oq9n88gd9jSHjxJlr0jNmFrU5iVCsqgn+NKfQDrMgdebRRXHo9BL9IkVy5
+	 dkTn7fRTlQUvRbM5ggNyMMfPeCmh0opozNXtn1L+Pc/2avB0uFLlCVSKDXL8jEN5k/
+	 NI/HD6WVWwtoSRwtJIgVVh9cTSbq+zrHiC/rf0vwC8i2v79vgQCNIp3EYQBwyCQSPX
+	 ZRQfhi0mfIFVM+JracZWuiq74dtrlK8znKQc09cUiUr6GFlxA1ZYmJNLl6gScEI8Us
+	 GX04e3jV0CN8Q==
+Date: Thu, 3 Dec 2026 11:47:36 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
+	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+Message-ID: <axE-SRESi4pZFykp@monoceros>
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-4-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_024648_145969_223D3D47 
-X-CRM114-Status: GOOD (  26.45  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gsqawekepdgi3ae6"
+Content-Disposition: inline
+In-Reply-To: <20261201194434.3132187-4-john@phrozen.org>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,67 +74,317 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
 
->> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
->> orderging? I don't know, I haven't looked in depth at all the
->> patches. But the current approach is clearly not acceptable.
->
-> The issue is what the MTD reference owns. The change in [1] defers MTD
-> core cleanup until the last reference is dropped. In raw NAND, though,
-> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> keep the driver's allocation containing that chip alive. Reordering
-> devres cleanup can't protect a close that happens after detach.
->
-> One way to keep the fix in the core would be to give consumers an MTD
-> object whose storage is separate from the chip. At unregister, the core
-> could disconnect that object from the driver and drain operations that
-> already have access to it, much like NVMEM does for provider operations
-> [2]. The driver could then free its private state. Reads and writes on
-> the old file would return -ENODEV, and close would drop the reference
-> without calling the driver. The main change for raw NAND is that it
-> could no longer recover the chip from the consumer's mtd_info by
-> assuming one is embedded in the other.
+--gsqawekepdgi3ae6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+MIME-Version: 1.0
 
-We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-transition could be rather smooth. But storing the framework device in
-the driver data is very common practice, so there must be another way to
-handle the problem.
+Hello John,
 
-> The other way to free the chip at removal is to keep the current layout
-> and have every consumer drop its MTD pointer at unregister.
+On Tue, Dec 01, 2026 at 08:44:34PM +0100, John Crispin wrote:
+> The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
+> the channel enable moves out of the map word into a separate register
+> at 0xe0, one bit per channel.
+>=20
+> Describe both layouts in match data. A SoC with an enable register uses
+> it in place of the enable bit of the map word. That register holds 32
+> channels, so the channel count moves into the match data as well: 32
+> for the AN7589, 33 for the EN7581 as before.
+>=20
+> The AN7589 PWM controller has no device tree node of its own. The GPIO
+> system controller MFD driver registers it as a cell. Match the cell by
+> name and use the device tree node of the parent, which is the PWM
+> provider.
 
-There is already an mtd_unregister* call, so that would be pretty self
-contained.
+Why do we have this difference? And why is the PWM's parent device the
+PWM provider?
 
-> That could
-> work for mtdchar, but it would also have to cover in-kernel consumers
-> such as UBI. Fixing the close path alone wouldn't be enough.
->
-> A shared allocation helper or a per-provider reference, as proposed for
-> SPI NOR [3], would keep the allocation until the last put. That's not a
-> permanent leak, but an idle file could still pin driver-private memory
-> indefinitely.
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+>  drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
+>  1 file changed, 104 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
+> index 0cf6b011520a..14f8948dc6ea 100644
+> --- a/drivers/pwm/pwm-airoha.c
+> +++ b/drivers/pwm/pwm-airoha.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/mfd/syscon.h>
+>  #include <linux/module.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/property.h>
+>  #include <linux/pwm.h>
+>  #include <linux/regmap.h>
+>  #include <linux/types.h>
+> @@ -53,6 +54,7 @@
+>  #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
+>  #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
+>  #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
+> +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
 
-What's the problem? Isn't that normal behavior? If there is an user,
-there is an user. I don't get why that's a problem.
+What is bit 3 for en7581? If it's reserved and reads as zero, you can
+set it to GENMASK(3, 0) unconditionally.
 
-> Waiting for the last put during removal would instead let
-> the same file block removal indefinitely.
->
-> Would it make sense to pursue the core-owned MTD object, so an open
-> file can survive removal without keeping any driver-private memory
-> alive?
+>  /* Register map is equal to GPIO flash map */
+>  #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
+> @@ -61,6 +63,8 @@
+>  #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
+>  #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
+> =20
+> +#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
+> +
+>  /* GPIO/SIPO flash map handles 8 pins in one register */
+>  #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
+>  /* Cycle(Period) registers handles 4 generators in one 32-bit register */
+> @@ -78,6 +82,14 @@
+>  #define AIROHA_PWM_NUM_GPIO			16
+>  #define AIROHA_PWM_NUM_SIPO			17
+>  #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_=
+SIPO)
+> +#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
+> +
+> +struct airoha_pwm_soc_data {
+> +	unsigned int npwm;
+> +	u32 flash_set_id_mask;
+> +	u32 flash_en_mask;
+> +	u32 flash_en_reg;
+> +};
+> =20
+>  struct airoha_pwm_bucket {
+>  	/* Concurrent access protected by PWM core */
+> @@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
+> =20
+>  struct airoha_pwm {
+>  	struct regmap *regmap;
+> +	const struct airoha_pwm_soc_data *soc;
+> =20
+>  	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
+> =20
+> @@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *p=
+c)
+>  			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
+>  }
+> =20
+> +static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
+> +					unsigned int hwpwm, u32 shift,
+> +					u32 *addr, u32 *mask)
+> +{
+> +	const struct airoha_pwm_soc_data *soc =3D pc->soc;
+> +
+> +	if (!soc->flash_en_reg) {
 
-You can try, but I will definitely discard v1's idea.
+This register selection is quite complicated already. Is it possible to
+set .flash_en_reg and .flash_en_mask for all device variants and drop
+the condition check here or simplify otherwise?
 
-Thanks,
-Miqu=C3=A8l
+> +		*mask =3D soc->flash_en_mask << shift;
+> +		return;
+> +	}
+> +
+> +	*addr =3D soc->flash_en_reg;
+> +	*mask =3D BIT(hwpwm);
+> +}
+> +
+> +static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int h=
+wpwm,
+> +				   u32 addr, u32 shift, bool enable)
+> +{
+> +	u32 mask;
+> +
+> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
+> +
+> +	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
+> +}
+> +
+> +static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int =
+hwpwm,
+> +				    u32 addr, u32 shift, bool *enabled)
+> +{
+> +	u32 mask, val;
+> +	int ret;
+> +
+> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
+> +
+> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*enabled =3D !!(val & mask);
+> +
+> +	return 0;
+> +}
+> +
+>  static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
+>  				       unsigned int hwpwm, int index)
+>  {
+> +	u32 set_id_mask =3D pc->soc->flash_set_id_mask;
+>  	unsigned int addr;
+>  	u32 shift;
+>  	int ret;
+> @@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoh=
+a_pwm *pc,
+>  		 * If we need to disable the PWM, we just put low the
+>  		 * GPIO. No need to setup buckets.
+>  		 */
+> -		return regmap_clear_bits(pc->regmap, addr,
+> -					 AIROHA_PWM_GPIO_FLASH_EN << shift);
+> +		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
+>  	}
+> =20
+> -	ret =3D regmap_update_bits(pc->regmap, addr,
+> -				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
+> -				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
+> +	ret =3D regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
+> +				 field_prep(set_id_mask, index) << shift);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << sh=
+ift);
+> +	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
+>  }
+> =20
+>  static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *p=
+wm,
+> @@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
+ip, struct pwm_device *pwm,
+> =20
+>  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
+> =20
+> -	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enable=
+d);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
+>  	if (!state->enabled)
+>  		return 0;
+> =20
+> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	if (ret)
+> +		return ret;
+> +
+>  	state->polarity =3D PWM_POLARITY_NORMAL;
+> =20
+> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
+> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
+>  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
+>  				     &state->duty_cycle);
+>  }
+> @@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops =3D {
+> =20
+>  static int airoha_pwm_probe(struct platform_device *pdev)
+>  {
+> +	const struct airoha_pwm_soc_data *soc;
+> +	const struct platform_device_id *id;
+>  	struct device *dev =3D &pdev->dev;
+>  	struct airoha_pwm *pc;
+>  	struct pwm_chip *chip;
+>  	int ret;
+> =20
+> -	chip =3D devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
+> +	id =3D platform_get_device_id(pdev);
+> +	if (id) {
+> +		soc =3D (const struct airoha_pwm_soc_data *)id->driver_data;
+> +		device_set_of_node_from_dev(dev, dev->parent);
+> +	} else {
+> +		soc =3D device_get_match_data(dev);
+> +	}
+> +	if (!soc)
+> +		return -EINVAL;
+> +
+> +	chip =3D devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
+>  	if (IS_ERR(chip))
+>  		return PTR_ERR(chip);
+> =20
+>  	chip->ops =3D &airoha_pwm_ops;
+>  	pc =3D pwmchip_get_drvdata(chip);
+> +	pc->soc =3D soc;
+> =20
+>  	pc->regmap =3D device_node_to_regmap(dev_of_node(dev->parent));
+>  	if (IS_ERR(pc->regmap))
+> @@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device =
+*pdev)
+>  	return 0;
+>  }
+> =20
+> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
+> +	.npwm =3D AIROHA_PWM_MAX_CHANNELS,
+
+EN7581_PWM_NUM_CHANNELS?
+
+> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
+> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
+> +};
+> +
+> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
+> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
+> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
+> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
+> +};
+> +
+>  static const struct of_device_id airoha_pwm_of_match[] =3D {
+> -	{ .compatible =3D "airoha,en7581-pwm" },
+> +	{ .compatible =3D "airoha,en7581-pwm", .data =3D &en7581_pwm_soc_data },
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
+> =20
+> +static const struct platform_device_id airoha_pwm_id_table[] =3D {
+> +	{
+> +		.name =3D "airoha-an7589-pwm",
+> +		.driver_data =3D (kernel_ulong_t)&an7589_pwm_soc_data,
+> +	},
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
+> +
+>  static struct platform_driver airoha_pwm_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "pwm-airoha",
+> @@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver =3D {
+>  		.of_match_table =3D airoha_pwm_of_match,
+>  	},
+>  	.probe =3D airoha_pwm_probe,
+> +	.id_table =3D airoha_pwm_id_table,
+
+By introducing the id_table you make platform_match() stop match for
+devices with (strcmp(pdev->name, "pwm-airoha"). Did you check this
+doesn't matter? Please mention that change in the commit log.
+
+>  };
+>  module_platform_driver(airoha_pwm_driver);
+> =20
+
+Best regards
+Uwe
+
+--gsqawekepdgi3ae6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRSMYACgkQj4D7WH0S
+/k72dQf/TVVkdz+Ws6Pxqc0fVnmRWTs/zHCLWmhI3eM7gzuYLixd8qUZ/3WZ1cVd
+5MUslAhlWl2Og6A7gQSyVxoX7f8OcfDc9wM1/PvNZ9mj35zWL2K+ES0J6y6jWa87
+pUqQKiz7rb57n3C9GrylG7Oldn8F575PnyfkTwy037YttAnvhlXClJhaxiTof5bK
+TEtn/aHX20Uo2bF6yx8tVYDx2ALwuMQxN1DLlZj8Ddr7dbXHfq4gZv6q2LpMeRFy
+e7PX+fT1Tf4fxrRb60mmhNXxIglYkX/IzWq5r1kdh1Okbc84PN0vH4eweAtGZW+4
+p8ZRFdf0eVLwwTzk1I6bB18xLmOCsg==
+=nBho
+-----END PGP SIGNATURE-----
+
+--gsqawekepdgi3ae6--
 
