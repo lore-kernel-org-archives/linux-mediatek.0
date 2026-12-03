@@ -2,135 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3D6606B1ED
-	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 12:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F05606A32D
+	for <linux-mediatek@archiver.kernel.org>; Thu,  3 Dec 2026 13:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDA39BN9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sYBCXmhg;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=YDCHKcS6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=; b=IDA39BN9DIF9ea3O/C8CXHtqYe
-	xcHlzzEWLYBqatHmJvy38gcoriMB4JMLrGoulu3/+bc1jYHWJyfZuuZ0XbLcOEbZVIaJy3XegJoCM
-	I+rAyiJtJ8aEL+IvmpV/VLmOA5C1nzkno1jONPfFjr/+RIjzXkvHjVDeOorDh/KIQbL37vAkUbREs
-	NbQx4rdUMnVI93dPzLFE+nxm9hK0Uoey/jYVrYXM9dTquL71V9D0ODDfBexxz0q9hBLzJwxqFQj+X
-	YO8rZ+h9cYTasR3J3+w9qMwBkgDTqRbmqDH+yaQYFYV4LDXvdC0qLdD89WzsCY0z8MoNZCvdl9JRr
-	XVnQ5eFQ==;
+	bh=YYyl3VRgcjPo3QWicC4efWFbgkbp90vN+OucOR1OX7U=; b=sYBCXmhgIoIR68lLaRCoXcmTZS
+	p88KuD/e0XiehtVrKlJNQ/y8Tv/3pTKD9a20pxRGjXkkokiIIcQnxBg/S/V3GJXlO7pNu+6Rvl++X
+	/5Gh1GoGEGCZsTHplJJ/xi9FqjitO1vW1OAXC0iWKb8XuGqsUTQrIy/JBKuTmgmVKXYBVKutqKZv5
+	7g4fBJyjrb7WTLgxTXzJR2td7k2IdIaQ/yJDqUrJcUL5YIICp6fIIgSnpLCPQLnpfCjE0MDoG64iL
+	ihjsQ+J6CYg2mbxQ4u5ovoWK4dauSdVJQLiSYijOyZLtz7ardAAahs/NRiaDo7J/qx/ILfCsjWCVp
+	m2gQ73sQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5i9-0000000EY8g-0vTM;
-	Thu, 03 Dec 2026 12:14:53 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZ6VZ-0000000Efm4-3dq1;
+	Thu, 03 Dec 2026 13:05:57 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5i7-0000000EY87-3HKb;
-	Thu, 03 Dec 2026 12:14:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 93243626A0;
-	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
-	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300090;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
-	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
-	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
-	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
-	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
-	 O+ezW6p9n3vFg==
-Date: Thu, 3 Dec 2026 14:14:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Russell King <linux@armlinux.org.uk>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Gary Yang <gary.yang@cixtech.com>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
-	llvm@lists.linux.dev, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <20261203121445.GQ31440@unreal>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
- <axAo7QTXweUmrJry@gremlin>
+	id 1xZ6VP-0000000Efhw-0aCy;
+	Thu, 03 Dec 2026 13:05:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796303144;
+	bh=FVOik+cAg4qi9kOumwpnIsuHxwJtE5SK1ka+TMsnxGY=;
+	h=From:Subject:Date:To:Cc:From;
+	b=YDCHKcS64EsYevRvekftTnsE2zelduO1Xuzwp1WmE67JL8SJYBz2ShSkdksbLgeYT
+	 jY5doBsCKHp+7mxp0gVrJucns0IKn4nHUXOIgh1n0pNOwtPyOonFEuTy8ePQqQqEl4
+	 k19CKZKz+lm6lFpTO26TgAQQr1G57FNu5eDdRC8QaGkKSlNl0CJR23/iXmRZ7hcLc+
+	 EmqoBTJjYS4C+FiP6J4swgwos3usXZ3QkSwAmlizOdc0WSuHVlCm8rALX79NFq/tgT
+	 Qt6a6v+OHGFAJTzQ5u1Z8lYYaDmh7c8LmET4PwA+XphXznZuhgBxQ7Qkv1q/v4i2P4
+	 fo7bHajvpg5Og==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B785417E0048;
+	Thu, 03 Dec 2026 14:05:43 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Subject: [PATCH 0/2] pinctrl: mediatek: support PCIe on MT8196 pins 169-171
+Date: Thu, 03 Dec 2026 14:05:36 +0100
+Message-Id: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAo7QTXweUmrJry@gremlin>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgIvh3ldKFTiY60saQRBHEu
+ zety2/x3gmRg3CEvjgh8C5RVpehHgXQPLiJUUw26FLXSpcVflKruho9CaMXRym8cRitNp2tSDU
+ GcukDWzn+1+frdtzGhSn9VnBdX2AOKF13AAAA
+X-Change-ID: 20261203-mt8196-pcie-pinctrl-abf2d9f3c17d
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-gpio@vger.kernel.org, Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=715;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=FVOik+cAg4qi9kOumwpnIsuHxwJtE5SK1ka+TMsnxGY=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEWkncjOdD782R407yGF5GzY4NmKeeoF2UlRe6
+ MuKVk2tkE6JAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxFpJwAKCRDT67WWa7mR
+ lqr5D/0fft6XHftsQHPNr5M6RVA0ZJiAivO4PawiKO4QxHYKJuYFlqxt5draE0sx7rHhESBssV3
+ SKBL+iN9nlrJX/6pxg3XlbxqByGy2KYiaBEBzg3rnK7no4Zg0xaNTEWKDpR7aemJS4sNb15+TdK
+ 5b5L0BM8PgA0eRC4UYB4RAJp/1sru2AsPCocAeTzG/QGb4pFznOrFQemEwZJwvSRHS0lWHoAFK3
+ Tw1TZg+VFQvw8sqxNIccIRRTgK6BAGfKh7FHCk5cqp0ex/XND/4nU/yfDYJocRto+jP/W4AsOQq
+ 6kGrhG8Cdts13s0RkYou7/oGneQor8kLYYoHgDxUSgIRYjQH0l3ajFgu9SrKbNL3THTnM4z7CMH
+ 6zzf2tSwWLqw+csS3+uRxsTjVDyCOJTj6xbamDDsTsFVJ0tlF7rYLBTtivYTan84jvz5o5loI5o
+ Ksh2QvMer6wGEjakyII23FrDXPonIQKy9MA+uzaarxTSa4IoixpH5+c1eRpyyRLAjOrCepcQN2k
+ fp6B3McBT1jiloWFSUPwHwZaUIEjlyHlcvRWwzwLTxe2KAlH+5InC6DK2JF26nxBjSSqpD4vjNx
+ U0t5FXJ421q/O5E86XMklU14x1uMUalcpbRiO7CyKqtDEtub+4fvmpd+Mf/pMiG9bzlbcB/2Sm9
+ xx6Ev61ev+AKxmA==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_050551_120545_1B4C168D 
+X-CRM114-Status: UNSURE (   7.75  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,22 +98,32 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+Pins 169 to 171 can be used for PCIe port 0 when selecting alternate
+mode 6, support this configuration as used on the Genio Pro 5100 EVK.
 
-I didn't expect anything else after that "<... 12 MiB of text ...>" line.
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+---
+Arnaud Ferraris (2):
+      arm64: dts: mediatek: mt8196-pinfunc: Add missing PCIe functions
+      pinctrl: mediatek: mt8196: support PCIe functions for pins 169-171
 
-Thanks
+ arch/arm64/boot/dts/mediatek/mt8196-pinfunc.h | 3 +++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h | 3 +++
+ 2 files changed, 6 insertions(+)
+---
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+change-id: 20261203-mt8196-pcie-pinctrl-abf2d9f3c17d
 
-> 
-> --
-> Cheers, Lorenzo
-> 
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
+
 
