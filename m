@@ -2,76 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71808606A32F
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 18:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520D9606A32C
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 18:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tcLD1P1E;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPoY5cWi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lEHRonLl;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8K897Ab
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=; b=tcLD1P1EHz/pjw4GHJ34JhYuNt
-	LAMHbY89oeCEiM+MejKzqySGMww5JAKf2pg+BsXYE9aIoQWVJTyvPAD2OBiUPRHBXiNYXUUKYOSll
-	sT+ECfyiiV33tDpFf5PITN4MzBzOoEwuBgUDJYHuJCX0bYK63bB8t2UspByuhmqVyRObDsv/elKiy
-	z0U0IRawhMl0AUD/7axS8JD3x0uhX/zrpXtF0rJlGKbgOq3XSrLmyY5gTehshYJTtlHKw+X+/l0iL
-	8VH3hFbp1YjrMFTJdHoYifJXoYL39F/xK03/Os5mJ2A5mi2nd5ZSUyvfoY7+YeX4OAGLI8rlfZApV
-	xEJ7j+Pg==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=; b=lEHRonLl90Rc+I
+	UO0H6nZr1y1F4T/aVoqIdJubdnquDJPuJAhMTZflw17k/OfPLII5PucOB68V3yOYW8hHI/hcef97N
+	pVgARcQZ5CnGag/5/hm+p/x7wD4adqxa/27JzLQ4Ykc0hAsavLTcRL3+WbPhTmGgx8Y1/ZvWxp5sn
+	dG2f0QTm0P3k5Y7FiuWOhunbvefU3h2BxketA29rMYM5XTrf1+f4ACQyn9CGyoDUaxxNgSueFgP36
+	KfzBMAleF0Roy6glaF2HudX7pU44Vdsx9EUhHMq4d9y8RgIUciE5FpUjGmomINhuJzDIyYISVkZaO
+	cbB5Vn+4fjVHVISn+Ljg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYMS-00000001DBW-47zG;
-	Fri, 04 Dec 2026 18:50:24 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xZYMz-00000001DF7-0EQs;
+	Fri, 04 Dec 2026 18:50:57 +0000
+Received: from mail-dl1-x1233.google.com ([2607:f8b0:4864:20::1233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYMP-00000001DAe-2rJx
+	id 1xZYMq-00000001DEP-12em
 	for linux-mediatek@lists.infradead.org;
-	Fri, 04 Dec 2026 18:50:23 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-170135e43c7so2609016c88.0
-        for <linux-mediatek@lists.infradead.org>; Fri, 04 Dec 2026 10:50:20 -0800 (PST)
+	Fri, 04 Dec 2026 18:50:55 +0000
+Received: by mail-dl1-x1233.google.com with SMTP id a92af1059eb24-1b546061d58so2933641c88.1
+        for <linux-mediatek@lists.infradead.org>; Fri, 04 Dec 2026 10:50:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410220; x=1797015020; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
-        b=PPoY5cWiuXrknc15yEiPMce4WnCd9im/+ReRhVYZFSpx72afdVz9zuLQP6E5o79s+T
-         bzfeYshmqjRtrLEPaLsuA+dmfo18ATZwnfe1CCMYbCtx9rWH461zjZzwbSDvd5khCv2w
-         dzzjif+f4657822GT7fjh7hbYygfKXVfxcxDsITt9M48XjIFVp+61w3NsJ/mBt9bjGLZ
-         3syqFXdOjmf4Wil8FaP5j6YZcr+MyWkoJL0AZ8Ub1lnbiYvCqR5Qfdif32Zhm06Cmpu+
-         /37uKcjNuu2Ou9hn9n7QKeFG2uqG0R2oGm+Tk1RaxPsFH78PdMVRxMJ8ngWqp2us1Eif
-         lKqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410220; x=1797015020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796410247; x=1797015047; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
-        b=Lr0iK2s/73987yFwRzPteivWCQ1M+WYUfLo0Pd6y+5aduHeYoUQF/Mc2V4hSj8oUyr
-         o4T846tQu0Ivvgi+efBgsbQ29v+P/XBVyDAj7LRzT4QX6r5iUJervIYONjze0dbFSbMp
-         dOL05vH/DLXo7eSbDaUJet9zZxhN/2YufKeir8nUpJodgfDAuLzB3aedTQggGWkLXWFt
-         fXxEVE5XMS0xYEMaiRRkl7ZnG/yfiC5lMoCqIaEE0nF1poToX4OVhbuLsgoO0IlTnAgr
-         dcSMCZeFaznR+jrvCv+dmQvd3sOdZcy4/d2o9aY1o111LgLQuzYeQvukBxR5CPOoYEqp
-         qbaA==
-X-Forwarded-Encrypted: i=1; AL+hErFCeEoiuJbzBJWgBDud29nqmBSI763yi9sCUQ0NTlgPPmq87TGF5Q9tDyFMeo1NeJ3t7odawN8QYlFk0SDPAg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9B7qvsLBY5EcpwfSORfK/f1NWzxPruS7tLduXzrB3iy6V8aTPS
-	9BFo1F150pdrNtf9JJpFgAUZkJdBBDuFxFVHaB860WZdmh+kWuyeSR6L
-X-Gm-Gg: AZFdTZdzFEI4yroz3l41+/174BUVe9TMcwWPvAJ0zsefHVmkUopxQDO/QHxbQ+IDmUZ
-	D6KYO4K5Chhxl6wKaVXxwsyYTHWFvFIO3F2YcmtSqCKKpxv/DzWdkjUVB+UGtdJNzLEvdz60D3W
-	namjL+zKjxAWiexrWnT9fkXYAR7uST2xCGIPJHH10DoQy41EBJlyditMwbXutZqqnVsdXLZknc6
-	K/qZ2PXLl8O40wsQu4GNITAef32mL849Baa0BPh5AUdXvaEgYQOeMZKk4RNC34dQbNEOyO9HDxu
-	UAuNxLSEsHYkC1Rt53kgx0WAjyxSspEtraNIxJZYYmOmkHz1QN5uM0xal77afHU84H9+SwgDGSF
-	3osC31AYF1q5uTbVX4+PAVlKeU0nHKFRsfpFL0QGXXH9VYcKRtMYDwPgmvSHAQisJWMmm7aef7n
-	cp+SsObAEDydcCMJycZpAi78CGq9FOh2c1RRpkNDa+LFaIiojZuPzS+mBZwbIb4cEkT6MVBP2XY
-	IP+DqeQd3zAKeWd8OcGVcidkyG0D2bj+fh9x9pYqlO89mWoOv10cuqGklLzkqYb0kcgWLj8Ksc2
-	y8eHWVyb8l7ql8zYNop8vR/mB1ukEhceXCCgni0I7pf75U7QcPvbdq5zIhAvjP74izNy
-X-Received: by 2002:a05:701b:424e:20b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1b5d710d5c2mr3082777c88.31.1796410220172;
-        Fri, 04 Dec 2026 10:50:20 -0800 (PST)
+        bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=;
+        b=M8K897AbsxYBjIdx/y7t3YzirtIGCLXu3y5XtQASXtYvMAH/6f7jB0lQ2bxSY6SFzM
+         uZxV0pmnnzUQ7YoDR2XYwu0u7+A+LeGie8dFQjL/ZRUnFDAUKD4fVbr+323JNaW3rBbD
+         4gZ+FVU/bSUND4AIbvZ6+ELKxAYQ5WuMZiUMa4KugwECqcc/Aepet5NzPFr6ZMkes73a
+         +PkdEYMOfPhdwdU3Ok/xgdCS/fKlMZ+mIhc9MAxO4cJEUZ/IbpRhcaLbBiOfXxhAWF8k
+         fIsR/m9fPUA0xlXx1fh4lLh44QHD6swua9BOuWHjpALf7CBn7IEX2dqrBAvY863B+UqJ
+         HCzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410247; x=1797015047;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mgHi6BxutEWZ+vXRKNTDwnv2Rgn3qIXZvhYqRTFbqD0=;
+        b=tUxnVl2pgiMYX+BUZxHkp324+RkDCpgt5v1LXqd/kBjgBK+5wi0zV38P4HkVWHhV/a
+         v4oODUekgwr39J+fZZVQf5D3c80UpHV+Q1iJzv+rJH9BJ82IiRdxzstiDr3Ethf41Y5r
+         SdGXZk+2QgcisVU08eTvkTgAWhJsA4944g1jyeRTZ3OwClP1oFLv9+pAKuClBF1N2qWz
+         GpqhNoR/6PUX9v8Jf376hJittw9l/2EQgPxhbcKKX0QxRFE3VgrexmG66t8wUqod6oD9
+         jji6qlNRCTQNHQVtqt9EAKyGvSk0crPybvOM4aWDNG/soMJrZt1pkuMeuh5SJlZJbfyw
+         gG6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHL0f9ZxpzH215HAINA1M7UvoCCC/F39LD9n21RSBG1W7ipLxzAYPOUBV1Fu0wYYCuMcqshy0htLuaxqgcLmQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z94a8+bCOPFDQwDK56YCsQMRI7JEnbbdb50jhLWXhLD0Xunfa8m
+	XpHiAFnCU2f8GdJBExb4/YR7LLVacAFLnBE2lhAoHCIaopvGIsCXnMW3
+X-Gm-Gg: AZFdTZd+7jVO8FN+ZhteXAJyxLloDeL/xSCPlKYb5fYAQQEroozzoeL+4TYsKCkEqoL
+	3kh0Jmj/x4iO06mEzyIbLmo8CJNyuLJhBdtbtmosFF6uzZ0ImZ1ZE5nhyMx7aNJOBmTMKqKixo/
+	QJZsIYx3woHbX36rT7RZmZt4n87PgOrd7aQ7C9cgT/NMGfs/03mZADDV5rBdTrWqPb/WFsTESgG
+	XMO1q0hILUo0xZR/vqTVIDX9jcBpJXOP1POF0LZmmgizcAASu072WtqB64GID3Z1T6c9Fsvhi0X
+	mUmUhF9wP/6UttMjAX/yRSBC2lLShvI7QtxsEkTrONJex9Q4NWsxwCyox0cGSNOr4lBpN++z2Ge
+	SoBB0bfM6RAcn3oC5Cj2J7nZ8jQTYoVOwB4ikm5v4sOfWJYeEpmARnwQBx4n/oSQ+PNtEf/ZNP7
+	t7jrIIBlY+5k5k3oI7DIEw6la9SrpaisvGDwmVz2Zs8VLFotT2tQRdaDqwVv2zcc3PnCq5BgZNh
+	h7OmIk6/L7eoCkNXWSOSXnYryPVHZvvuWhBM9KsdWWc5fwx+UJ8FPwqq7jQDQbqwcwoxrik2kEy
+	ES6Y4n3pWvTF6CgtlPj6yy9qVJjOfwXEy8npRHzoDef+9ORiBCfzWcKoQvIuOQ/eDsaSDqJo5g9
+	r+NPXfNsIUtM1Sg==
+X-Received: by 2002:a05:701a:ccdc:20b0:1b5:b1a2:9873 with SMTP id a92af1059eb24-1b5d7103e17mr2493863c88.25.1796410247220;
+        Fri, 04 Dec 2026 10:50:47 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm9944981c88.8.2026.12.04.10.50.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm9944981c88.8.2026.12.04.10.50.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:50:19 -0800 (PST)
+        Fri, 04 Dec 2026 10:50:46 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
@@ -82,16 +83,18 @@ Cc: Matthias Brugger <matthias.bgg@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] Bluetooth: btusb: Use a PM reference during QCA memory dumps
-Date: Fri,  4 Dec 2026 10:50:16 -0800
-Message-Id: <20261204185017.1687516-1-praneethb2002@gmail.com>
+Subject: [PATCH 2/2] Bluetooth: btusb: mediatek: Use a PM reference when the firmware dumps
+Date: Fri,  4 Dec 2026 10:50:17 -0800
+Message-Id: <20261204185017.1687516-2-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204185017.1687516-1-praneethb2002@gmail.com>
+References: <20261204185017.1687516-1-praneethb2002@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_105021_729461_1C23D80F 
-X-CRM114-Status: GOOD (  20.30  )
+X-CRM114-CacheID: sfid-20261204_105054_304562_57848D45 
+X-CRM114-Status: GOOD (  23.52  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,29 +114,26 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-handle_dump_pkt_qca() calls usb_disable_autosuspend() when a QCA memory
-dump starts and usb_enable_autosuspend() when it ends. Both change the
-autosuspend policy that user space sets through power/control, and
-their kernel-doc says that the caller must hold the udev device lock.
-handle_dump_pkt_qca() runs in the receive path, from URB completion,
-where that lock cannot be taken. The enable at the end is also
-unconditional: after a dump, autosuspend is on even if the user set
-power/control to "on" or loaded btusb with enable_autosuspend=0.
+btmtk_usb_recv_acl() calls usb_disable_autosuspend() for every firmware
+dump packet (handle 0xfc6f), because a hung firmware can no longer
+suspend. usb_disable_autosuspend() changes the autosuspend policy that
+user space sets through power/control, and its kernel-doc says that the
+caller must hold the udev device lock. btmtk_usb_recv_acl() runs in the
+receive path, from URB completion, where that lock cannot be taken.
 
 Keep the device awake with a runtime PM reference on the interface
-instead, as the reset path does with BTUSB_RESET: take it with
-usb_autopm_get_interface_no_resume() when the dump starts and drop it
-with usb_autopm_put_interface_no_suspend() when it ends. Both may be
-called in atomic context. A new BTUSB_DUMP_AWAKE flag makes sure that
-the reference is taken only once, and btusb_disconnect() drops it if a
-dump never completed, since the USB core does not reset the usage count
-of an unbound interface.
+instead, using the BTUSB_DUMP_AWAKE flag from the previous patch. btusb
+now takes the reference on the first dump packet, in a small wrapper
+around btmtk_usb_recv_acl(), and btusb_disconnect() drops it when the
+device is unbound, for example after a USB reset. As before, the device
+stays awake until then, but the user's autosuspend setting is left
+alone. btusb is the only user of btmtk_usb_recv_acl().
 
 The missing lock was found by a static check that turns the locking rule
 in a function's comment into a Clang context-analysis requirement on its
 callers.
 
-Fixes: 20981ce2d5a5 ("Bluetooth: btusb: Add WCN6855 devcoredump support")
+Fixes: 0b10c8c84c0c ("Bluetooth: btusb: Record debug log for Mediatek Chip.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -152,65 +152,71 @@ Notes:
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
     have not observed the race myself.
 
- drivers/bluetooth/btusb_main.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/bluetooth/btmtk.c      |  6 +-----
+ drivers/bluetooth/btusb_main.c | 19 ++++++++++++++++++-
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index 1b3dab0d10bb..d868e7ba4745 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -1439,7 +1439,6 @@ EXPORT_SYMBOL_GPL(btmtk_usb_subsys_reset);
+ 
+ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+-	struct btmtk_data *data = hci_get_priv(hdev);
+ 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+ 
+ 	/* The handles below are vendor-reserved values MTK firmware uses to
+@@ -1451,10 +1450,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
+ 	 */
+ 	switch (handle) {
+ 	case 0xfc6f:		/* Firmware dump from device */
+-		/* When the firmware hangs, the device can no longer
+-		 * suspend and thus disable auto-suspend.
+-		 */
+-		usb_disable_autosuspend(data->udev);
++		/* btusb keeps the device awake, see btusb_recv_acl_mtk() */
+ 
+ 		/* We need to forward the diagnostic packet to userspace daemon
+ 		 * for backward compatibility, so we have to clone the packet
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 95398e2ca098..468415530e3e 100644
+index 468415530e3e..088bea4bb594 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -1016,6 +1016,7 @@ struct btqca_data {
- #define BTUSB_HW_SSR_ACTIVE	17
- #define BTUSB_WAKEUP_BROKEN	18
- #define BTUSB_RESET		19
-+#define BTUSB_DUMP_AWAKE	20
+@@ -3063,6 +3063,23 @@ static void btusb_mtk_release_iso_intf(struct hci_dev *hdev)
+ 	clear_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags);
+ }
  
- #define BTUSB_PROTO_LEGACY	0x00
- #define BTUSB_PROTO_H4		0x01
-@@ -3412,7 +3413,6 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
- 	struct btusb_data *btdata = hci_get_drvdata(hdev);
- 	struct btqca_data *btqca_data = hci_get_priv(hdev);
- 	struct qca_dump_info *qca_dump_ptr = &btqca_data->qca_dump;
--	struct usb_device *udev = btdata->udev;
- 
- 	pkt_type = hci_skb_pkt_type(skb);
- 	skip = sizeof(struct hci_event_hdr);
-@@ -3444,7 +3444,12 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
- 
- 		skb_pull(skb, offsetof(struct qca_dump_hdr, data0));
- 
--		usb_disable_autosuspend(udev);
-+		/* Keep the device awake until the dump is done. This runs in
-+		 * URB completion context, so hold a PM reference rather than
-+		 * change the autosuspend policy, which needs the device lock.
-+		 */
-+		if (!test_and_set_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
-+			usb_autopm_get_interface_no_resume(btdata->intf);
- 		bt_dev_info(hdev, "%s memdump size(%u)\n",
- 			    (pkt_type == HCI_ACLDATA_PKT) ? "ACL" : "event",
- 			    dump_size);
-@@ -3482,8 +3487,8 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
- 	return ret;
- 
- out:
--	if (qca_dump_ptr->ram_dump_size)
--		usb_enable_autosuspend(udev);
-+	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
-+		usb_autopm_put_interface_no_suspend(btdata->intf);
- 	qca_dump_ptr->ram_dump_size = 0;
- 	qca_dump_ptr->ram_dump_seqno = 0;
- 	clear_bit(BTUSB_HW_SSR_ACTIVE, &btdata->flags);
-@@ -4893,6 +4898,10 @@ static void btusb_disconnect(struct usb_interface *intf)
- 	if (test_and_clear_bit(BTUSB_RESET, &data->flags))
- 		usb_autopm_put_interface_no_suspend(data->intf);
- 
-+	/* Drop the reference of a firmware dump that did not complete */
-+	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &data->flags))
-+		usb_autopm_put_interface_no_suspend(data->intf);
++static int btusb_recv_acl_mtk(struct hci_dev *hdev, struct sk_buff *skb)
++{
++	struct btusb_data *data = hci_get_drvdata(hdev);
 +
- 	if (intf == data->intf) {
- 		if (data->isoc)
- 			usb_driver_release_interface(&btusb_driver, data->isoc);
++	/* When the firmware hangs, it sends a dump on handle 0xfc6f and the
++	 * device can no longer suspend. Keep it awake until it is reset and
++	 * rebound; btusb_disconnect() drops the reference. This runs in URB
++	 * completion context, so hold a PM reference rather than change the
++	 * autosuspend policy, which needs the device lock.
++	 */
++	if (le16_to_cpu(hci_acl_hdr(skb)->handle) == 0xfc6f &&
++	    !test_and_set_bit(BTUSB_DUMP_AWAKE, &data->flags))
++		usb_autopm_get_interface_no_resume(data->intf);
++
++	return btmtk_usb_recv_acl(hdev, skb);
++}
++
+ static int btusb_mtk_disconnect(struct hci_dev *hdev)
+ {
+ 	/* This function describes the specific additional steps taken by MediaTek
+@@ -4628,7 +4645,7 @@ static int btusb_probe(struct usb_interface *intf,
+ 		hdev->send = btusb_send_frame_mtk;
+ 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN);
+ 		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
+-		data->recv_acl = btmtk_usb_recv_acl;
++		data->recv_acl = btusb_recv_acl_mtk;
+ 		data->recv_event = btmtk_recv_event;
+ 		data->suspend = btmtk_usb_suspend;
+ 		data->resume = btmtk_usb_resume;
 -- 
 2.25.1
 
