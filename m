@@ -2,80 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48AD606A333
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 11:01:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FEE606A335
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 11:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z3+0WPnO;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=h89dGAhI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gl5e60Gc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=EBsuVnZn;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nG+jKWua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pnQkq93v20F2pCh026XMGB3+SS4yoRKUm6nXPUMYaDs=; b=z3+0WPnOlAWAhNMBU+lwdRanxD
-	Stz6aa2VuYK3T/wI1nyDBN8UjZSLuiD6fykBlUGYeHdE5HI3t3ZFAiHF4P5IhEHnRahXPRn3QN0Rp
-	Me2QF3ewIWsMF8nl7S5q0rLC4rZXcXNaKvr3wYBFnahrYWNvRYJOjI0RKnUWuTu2njQbcJUhZKeD8
-	WKfp+Ev12KCcWorSqwz2I3TJsGx2IQ5BU5NWUhp5KuzbZP6hkYTAY5vG3RuhL8IXBcFhNDR53OYm/
-	e1cjtJRAQRQhJRj5zh5vrknZKKDvnQsrWpuDa8n1dmOfNF25+qF3hcHHIG/aBxiirmxP5sE6buYOW
-	d4J0WeNQ==;
+	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=; b=Gl5e60GcTNyzJ7qn1kMw4nvt3Q
+	3RGvySQlh8tgsLZDq5cauiSb1VyV1TiKu1jxJvIO4pfRlzr8tlHiQ/CG6dONpq92E/CVan5jxG7qv
+	i4PRQx1eoNF67jfTM6S7ZlhaCOFAS9uh34CqvAkzfry1lLH04Kp4HYbTXZKUkTp0hrwQyDNHQqmcO
+	GYxmeL2m2d5PElMT7AL+PCOSKkRBduO8zUq+AkxiB6rIXivaEgzCRpbNtJlQqzNGZMJckGPZMYx45
+	sndEvVYXm2XofTSeuMaLuebg1qDB33+uQFP71e3Hcye6v3Ax7YrsbUEWoenDzNm+49VBRl4qgacIb
+	8UFwyWtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR2V-000000003yn-1auu;
-	Fri, 04 Dec 2026 11:01:19 +0000
-Received: from mail.simonwunderlich.de ([23.88.38.48])
+	id 1xZROs-000000008u6-3jfV;
+	Fri, 04 Dec 2026 11:24:26 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR2N-000000003xa-48k7;
-	Fri, 04 Dec 2026 11:01:17 +0000
-Received: by mail.simonwunderlich.de (Postfix) id 5A880FA004;
-	Fri, 04 Dec 2026 12:01:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796382065;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=pnQkq93v20F2pCh026XMGB3+SS4yoRKUm6nXPUMYaDs=;
-	b=h89dGAhIN1xHfix6oXOs8P2eecKfd7kbRW3FN91cO+h97xr/uNaJZnm8VaGxoPIS7u3kbi
-	BWZxBdDDQbbmr3PhLrzw3q2vLVLHpKqpRnVaoqIhP6l9CQhA2+gmJhwuUCtPnYbcivzGN8
-	0/tS5Ojzwf2XfSc/5eQEQUGx/KejSuw+IqvvWQlBBu2k9SaqJvQ3cME24VDaOiqk3nqkIm
-	4WOnD/2SVST3XXkOXlRANH0QlkTvNrZtoj6my+RjMCGPl4MfqXJOa+OgjwawGN04AKs8ZX
-	eURz/fLfwL7qxJ3VuqGa5SYoEmT0z/xAlLa5IVSnzmukfLO7dkNwxS7ddxAZ1Q==
-From: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 04 Dec 2026 11:55:27 +0100
-Subject: [PATCH RFC mt76-next] wifi: mt76: mt7996: support spectrum scan /
- IQ capture
+	id 1xZROr-000000008tQ-355d
+	for linux-mediatek@bombadil.infradead.org;
+	Fri, 04 Dec 2026 11:24:25 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:Subject:Message-ID:
+	Date:From:In-Reply-To:References:MIME-Version:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=; b=EBsuVnZnvo3FgG1zsLcj+StTzZ
+	92lZcaDn1UmuBh/znLfVJU7E8iqUVzf+rHz8BF5MiJJGGOVSiK++qln1a/t2KOyv/rD9TDwIlto4E
+	pQBqlSYjDWHLUKyC3fPb9QQdaXKRU80H6TQMOK9HLpaQMG9hONWBDBFeZCzKY65kOk8PwG+wG4EjM
+	RjV3CibTxYwW7kJnqZWj1YslTeKMDMJV196Zp/GeS19M5NyJz6qYrbUqA1CWRfW1nOpQ6H0gz0rh7
+	ltO6tj+Ao+phwHqAHgZL8MbgwtuYEFIrKxEqXhKqkO6HfP9Hdif253/YtCZUKrllif6CUMB4+uSyF
+	xeg8K8pA==;
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZROp-0000000EJzh-0bg7
+	for linux-mediatek@lists.infradead.org;
+	Fri, 04 Dec 2026 11:24:24 +0000
+Received: by mail-pg1-x529.google.com with SMTP id 41be03b00d2f7-cdece95eca4so422023a12.1
+        for <linux-mediatek@lists.infradead.org>; Fri, 04 Dec 2026 03:24:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796383460; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LpmJawwYDAgIiEmbmkpIcOaQ/Sovu9F1CIeZugqjXTdWW14SINPR/bt+u+782dwmCB
+         lEf85nCsJgj5fepVh3FnKDIHDsemHcRPZs6RXJPlstVVnSEB9Sb8knO5l0n7jiAgmS6b
+         TADIaZoSfT387NyWSLCPpFPP5ygUrCXZKDTANw9+jcha3Bp8ctRu7Clx5Tgdy5UR8VXg
+         kbs8RuXr0a+vxjrUJndgA0lxevZ0els1YZk6rvIdNFMJFYk9mDd0WAdX+BDq3LyVcMUA
+         sG/wW2KahkQHYYVQ5J4tgmlJq7kqZJ9MOKqRTMdRbxncMX/uFYLOCbCIDhF7ufnxqvct
+         5JEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        fh=xFhiJalRH+CHECehVEcfw0WSosKqDFB5WP4hYtXxb7c=;
+        b=m+mJH5TakSk4xYzBD1xdEayEH/tS939FTKn5smTMP90I7YJp9cYErQvZISE0qn0ety
+         51gX10kKDuTgGQ6asZcPA4HH+bjeTo+yMZOdyBTEJoOcjGNeQsNbHvvXzXMt4ImSdrYk
+         R8sYP0BcYtUYEUNF9rX5hl9iiMs/dyKfJsJDNXaBF1INOctczZS2lAV11Q5/w3wvyOrv
+         nzVm5OcKrRoLPhpDJwU9LKVOINHzuKUmOGnz+9laE8QG/c6w1YMrt1Pk3e0pD04MJpPh
+         OFK3jERgjVTN4GyYq8CZXZLsLusUSnTrMHKl/9Y7f25MNaIg4J9MwvxRTPTpyAEvFgvo
+         ARng==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796383460; x=1796988260; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=nG+jKWua8vw5eJ7T9YY0kFezUt707vTZ4FykxORVbeco30i3zBEYUJZ1SMIHS5euAY
+         I13BI73m+G+jD8YVntNR55b0fMcu9uxfoBahDcCWDV/lf8nfJZ4xfpZKb9Ur3Au7pEry
+         GxzM3kpteDj3CZi3mleYYs1MaBgLaNHL/CcUy/LbCRJ7FaxLiOuwvEzhQyfhC4DqiK8g
+         4r5RLKQJ/puGGoOGPFSBXU9/o0Wb6GSXsesdFZHtl5bnZ416BDpzLNnaBmJyLQ7oHr2M
+         1lhETGLe4oE8jx+qy11zf7PG9R+IrpH862LETVRNp6Ej3WRQsN1h/yJtHtEIq5O97xvY
+         p6Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383460; x=1796988260;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=BY2iVMcqajQvozXOls2x/TQwBK3CyOc7IQuWfmBVGSFCWm5iBd7EP1uEH5pQAeBR8e
+         YO61E/GV185v/XEEe6XunJIvXRZWQt6xuVMmomm7WUW3H7+yMKWWR1idclQFVCErlceb
+         qrvss9ntMJp35YCr2MWweqNYF2SzHmZx9khaEQou7safyTKIschvhuWs74N5J/P2+pdi
+         VQtcCPLVh7ScWo9FSLfHVCJ+OoxKN3rDf7t89EPnEmgEVnjcRegEM08dqjJ+fzbyxmG2
+         QvPn4BrPuE3F1osCdqly8blkZTX8jfXBzdNgSz9C1OgP3dM7CTs0F/v91G2PiRVGbwBy
+         8kgA==
+X-Forwarded-Encrypted: i=1; AL+hErHRCnnyvoHUMgfTFwofK9bBe/DcGS4J8vWxWAMfP77KelVptBv3X/VJgn1hGzyCIZCMYVGHrwcYvZqd7c7LQw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/fNayBbwhY4Lc7IqF9dJxNgodQspiM5+11wFr/TE3HWL5DCvtL
+	U9wIrav+J5mfRQEeuqEWnXa6lWTu2aT4P2MLo/kNX4PFIPB79zRBR4lnc85mPyp3c6d6oGVgS0o
+	rSrCywhhMp8mNZ+WhAaO0xbjcbJbU60My9orxMtDTQg==
+X-Gm-Gg: AZFdTZfgvyPetH8ffPJ46bo+F2Lh8FaIbBFH9Si7nLmMK7yZHXr49D/+YY45SPiKFWu
+	Av94DddWuClxP3vLuvztkYyoqe9OraH2UbHrU0DIhxwX3I1GSiJEXohvqYvKJyp6a27KUGCtqaM
+	DDseUG/ApoKCi2l/ON86YcDfkthJLcO7B3SK070Ka49DNHpVgn3TtS/rQo5XuJoYc1/slOOYfH0
+	40WYUaejRhO3itV/g5vPU08VEruN6duiJIs35kp6F+RH5hmeSnn2DdvLGCHVeTKN/31K+XiqwRt
+	B+Gl+HseqG1hgonyW8VbQnEVrlT4VjS3/IgH/oTqWS1DQXB2Lbiz67X0hyfhv06RVxmxSJus+kD
+	zqATaZANChWrPpy32em5Qb0V5nMGiPek9YtU=
+X-Received: by 2002:a05:6a21:6450:b0:3e2:7c10:d465 with SMTP id
+ adf61e73a8af0-41562d15437mr1343002637.83.1796383460293; Fri, 04 Dec 2026
+ 03:24:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de>
-X-B4-Tracking: v=1; b=H4sIAB6cEmsC/yWMTQrCMBBGrxJm7UATJVq3ggdwKy6SOLURmpaZV
- AqldzfR5ffz3gpCHEngrFZg+kSJYypB7xSE3qUXYXyWDKYxVuvGoEwUMs8DSnAJD60xdPJ733Y
- WCjMxdXH5+e5wu17UkI8WEy0ZHv9ZZv8uhuqsgHdC6Nml0Neq3mHbvtmbW2WXAAAA
-X-Change-ID: 20261102-spectrum-scan-4922e8b3b9f6
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- sw@simonwunderlich.de, se@simonwunderlich.de, 
- Harshal Gohel <hg@simonwunderlich.de>, 
- Benjamin Koerner <bk@simonwunderlich.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796382036; l=44388;
- i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
- bh=1dOmQJZUEtN8mNs5a7UEBQoadT+RPdeFr9n9hVlP3ZI=;
- b=NSQvxSoTsAu8IZAyc4HPvIonbdmlt+lHXu3DHtj5K8Adjx2OIVEhs76sTHL4hQcrAyQZpi0rU
- 5uPXDUaaEn3BkiKJCCgNEVFBWxoVKDVgUMmKW6d/ps4S2a47E/GtIwb
-X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
- pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com> <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Date: Fri, 4 Dec 2026 12:24:00 +0100
+X-Gm-Features: Aa3M54plhO-uOHiiH5ok6LFHjCH7U9rZNsdaluBcJR5c-cHU6kcX79Mdpe-ri4w
+Message-ID: <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Moudy Ho <moudy.ho@mediatek.com>, Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_030112_525889_9E7003D0 
-X-CRM114-Status: GOOD (  30.77  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_112423_094697_7B855B25 
+X-CRM114-Status: GOOD (  21.43  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,1551 +138,47 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware for mt7996 wifi chips can capture baseband IQ samples using
-the SPECTRUM UNI command (0x30). The mt7996 driver doesn't make use of
-it yet.
+On Tuesday, 1 December 2026 14:10:25 CET, Nicolas Frattaroli wrote:
+[...]
+> > On the test board, the value that the firmware
+> > reported stayed within one degree of the average of these sensors.
+>
+> Is any sensor compensation already done as part of the GPUEB firmware?
+> Usually hardware has some factory calibration fused into OTP registers,
+> though I don't know whether that's the case specifically for MT8196.
 
-Similar information is exported by ath family wlan drivers through
-their spectral scan feature. Unlike mt7996, the ath firmware doesn't
-provide IQ samples but already the result of an FFT.
+The efuse holds calibration data for the GPU sensors: lvts_thermal.c
+documents the GPU bytes, and the ChromeOS LVTS driver reads them. On
+the test board, the calibration registers of the GPU LVTS controller
+are already set with no Linux LVTS driver loaded, and the value that
+the GPUEB reports stays within one degree of the average of the two
+GPU sensors, converted with the efuse reference temperature. Which
+firmware programs that calibration, and whether the GPUEB applies more
+on top, is not documented in what I have.
 
-Expose the SPECTRUM command through the mt76 debugfs allowing a user to
-request IQ samples from the chip. Either a specific number of captures
-can be requested or continuously running background capture.
+[...]
 
-The following debugfs files can be used:
+> ACK from me for the general approach, as for implementation I haven't
+> looked too closely at it but am wondering whether this also means I messed
+> up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+> having a clock provider driver suckling on an auxiliary bus there. Any
+> thoughts on whether that should be refactored, i.e. if there's a benefit?
 
-- spectrum_samples:     requested number of IQ samples in each capture
-                        (def `256`, max `2048`)
-- spectrum_gain:        `auto`, `high` (def), `mid`, `low`
-- spectrum_band:        `2` (def), `5`, `6` GHz
-- spectrum_bandwidth:   `20` (def), `40`, `80`, `160`, `320` MHz, `auto`
-- spectrum_repeat:      number of captures (def `1`) each manual trigger
-- spectrum_trigger:     `disable` (def), `manual`, `background`
-- spectrum_data0:       relay channel with captured data
-
-The spectrum_data0 channel gets created at the first write of `manual`
-or `background` to spectrum_trigger. Writing `manual` while having set
-spectrum_repeat to 0 allows for creating the relay channel without
-publishing any data yet. While reading from the relay channel only
-`disable` may be written to spectrum_trigger to stop captures and flush
-the channel because `manual` or `background` resets the relay channel
-(discarding any unread data).
-
-If the relay channel is not read from fast enough, fewer captures than
-requested may arrive with sequence number gaps.
-
-For a user, a typical scan involves:
-
-    cd /sys/kernel/debug/ieee80211/phy0/mt76
-    echo 2 > spectrum_band          # 2.4 GHz band
-    echo 20 > spectrum_bandwidth    # 20 MHz bandwidth
-    echo 256 > spectrum_samples     # decrease if whole scan does not
-                                    # fit in channel buffer or read
-                                    # continuously from channel
-    echo background > spectrum_trigger
-    iw dev phy0.0-ap0 scan passive
-    echo disable > spectrum_trigger
-    cat spectrum_data0 > /tmp/spectrum_data
-
-The captured data are raw I/Q values. To get actual spectrum data, an
-FFT can be performed in userspace.
-
-The ABI format in drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-is compatible with ath family wlan drivers' TLV-based sample format.
-
-Tested-on: MT7996 rev 79900000 PCI hw/sw version 0x8a108a10 20250904203308a
-
-Co-developed-by: Harshal Gohel <hg@simonwunderlich.de>
-Signed-off-by: Harshal Gohel <hg@simonwunderlich.de>
-Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
----
-This patch has been tested on a board using the MT7988A SoC and MT7996
-Wi-Fi chip with an OpenWrt kernel (backporting took place as necessary).
-However, the patch should just work fine in the normal kernel tree.
-
-Obtained data can be visualized, e. g., using FFT_eval. FFT_eval is
-updated alongside this patch at
-https://github.com/simonwunderlich/FFT_eval/pull/25.
-
-As this is my first patch submission to the Linux kernel, I am very
-glad for any feedback in order to improve this patch.
-
-Thank you very much!
----
- .../net/wireless/mediatek/mt76/mt76_connac_mcu.h   |   2 +
- drivers/net/wireless/mediatek/mt76/mt7996/Makefile |   2 +-
- drivers/net/wireless/mediatek/mt76/mt7996/init.c   |   4 +
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c    | 346 +++++++++++
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.h    |  95 +++
- drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h | 105 ++++
- .../net/wireless/mediatek/mt76/mt7996/spectrum.c   | 668 +++++++++++++++++++++
- .../net/wireless/mediatek/mt76/mt7996/spectrum.h   | 102 ++++
- 8 files changed, 1323 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-index 2ced2a526fb9..7a788849d4a1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-@@ -1104,6 +1104,7 @@ enum {
- 	MCU_UNI_EVENT_MBMC = 0x28,
- 	MCU_UNI_EVENT_BSS_IS_ABSENCE = 0x29,
- 	MCU_UNI_EVENT_TX_DONE = 0x2d,
-+	MCU_UNI_EVENT_SPECTRUM = 0x30,
- 	MCU_UNI_EVENT_THERMAL = 0x35,
- 	MCU_UNI_EVENT_RSSI_MONITOR = 0x41,
- 	MCU_UNI_EVENT_NIC_CAPAB = 0x43,
-@@ -1345,6 +1346,7 @@ enum {
- 	MCU_UNI_CMD_SET_POWER_LIMIT = 0x2c,
- 	MCU_UNI_CMD_EFUSE_CTRL = 0x2d,
- 	MCU_UNI_CMD_RA = 0x2f,
-+	MCU_UNI_CMD_SPECTRUM = 0x30,
- 	MCU_UNI_CMD_MURU = 0x31,
- 	MCU_UNI_CMD_TESTMODE_RX_STAT = 0x32,
- 	MCU_UNI_CMD_BF = 0x33,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/Makefile b/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-index 69d2d4bb9e69..358a17e5c4ab 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-@@ -3,7 +3,7 @@
- obj-$(CONFIG_MT7996E) += mt7996e.o
- 
- mt7996e-y := pci.o init.o dma.o eeprom.o main.o mcu.o mac.o \
--	     debugfs.o mmio.o
-+	     debugfs.o mmio.o spectrum.o
- 
- mt7996e-$(CONFIG_MT7996_NPU) += npu.o
- mt7996e-$(CONFIG_DEV_COREDUMP) += coredump.o
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/init.c b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-index 8962d4dab678..79f32bbdfb8d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-@@ -1302,6 +1302,7 @@ static int mt7996_init_hardware(struct mt7996_dev *dev)
- 	for (i = 0; i < ARRAY_SIZE(dev->wed_rro.page_map); i++)
- 		INIT_LIST_HEAD(&dev->wed_rro.page_map[i]);
- 	spin_lock_init(&dev->wed_rro.lock);
-+	spin_lock_init(&dev->spectrum.lock);
- 
- 	ret = mt7996_variant_type_init(dev);
- 	if (ret)
-@@ -1832,6 +1833,8 @@ int mt7996_register_device(struct mt7996_dev *dev)
- 	if (ret)
- 		goto unregister;
- 
-+	mt7996_spectrum_init(dev);
-+
- 	return 0;
- 
- unregister:
-@@ -1851,6 +1854,7 @@ int mt7996_register_device(struct mt7996_dev *dev)
- void mt7996_unregister_device(struct mt7996_dev *dev)
- {
- 	mt7996_set_hw_init_done(dev, false);
-+	mt7996_spectrum_free(dev);
- 	cancel_work_sync(&dev->dump_work);
- 	cancel_work_sync(&dev->wed_rro.work);
- 	cancel_work_sync(&dev->reset_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 65f2563d856a..b0742cd2d5b1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -1039,6 +1039,108 @@ mt7996_mcu_rx_ps_sync(struct mt7996_dev *dev, struct sk_buff *skb)
- 	}
- }
- 
-+static void
-+mt7996_spectrum_copy_samples(struct mt7996_dev *dev,
-+			     struct mt7996_mcu_spectrum_data_event *event)
-+	__must_hold(&dev->spectrum.lock)
-+{
-+	u32 data_len, pkt_num, base, end;
-+
-+	data_len = le32_to_cpu(event->data_len);
-+	pkt_num = le32_to_cpu(event->pkt_num);
-+
-+	if (check_mul_overflow(pkt_num, MT7996_SPECTRUM_EVENT_DATA_LEN, &base) ||
-+	    check_add_overflow(base, data_len, &end) ||
-+	    end > MT7996_SPECTRUM_MAX_SAMPLES * 2)
-+		return;
-+
-+	static_assert(MT7996_SPECTRUM_MAX_SAMPLES * 2 <=
-+		      MT7996_SPECTRUM_EVENT_DATA_LEN * BITS_PER_TYPE(u32));
-+	if (dev->spectrum.rx.pkt_mask & BIT(pkt_num)) {
-+		dev->spectrum.rx.invalid_event = true;
-+		return;
-+	}
-+
-+	dev->spectrum.rx.pkt_mask |= BIT(pkt_num);
-+	dev->spectrum.rx.received += data_len;
-+
-+	static_assert(sizeof(*dev->spectrum.buf) == sizeof(*event->data));
-+	memcpy(&dev->spectrum.buf[base], &event->data,
-+	       data_len * sizeof(*dev->spectrum.buf));
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_data_event(struct mt7996_dev *dev,
-+				  struct mt7996_mcu_spectrum_data_event *event)
-+{
-+	u32 data_len = le32_to_cpu(event->data_len);
-+
-+	/* Data events have to be checked to have occurred while the mutex is
-+	 * held while mt7996_mcu_spectrum_get_data() is waiting for events. This
-+	 * is facilitated by the spinlock, data_requested flag and
-+	 * all_data_arrived completion.
-+	 */
-+	spin_lock(&dev->spectrum.lock);
-+	if (!dev->spectrum.rx.data_requested)
-+		goto out;
-+
-+	/* MT7996_SPECTRUM_EVENT_DATA_LEN __le32 values (alternating I and Q)
-+	 * per event. data_len == 0 marks end of dump.
-+	 */
-+	if (data_len) {
-+		mt7996_spectrum_copy_samples(dev, event);
-+	} else {
-+		dev->spectrum.rx.data_requested = false;
-+		complete(&dev->spectrum.all_data_arrived);
-+	}
-+
-+out:
-+	spin_unlock(&dev->spectrum.lock);
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_data_event_check(struct mt7996_dev *dev,
-+					struct sk_buff *skb)
-+{
-+	const size_t header_size = offsetof(struct mt7996_mcu_spectrum_data_event, data);
-+	struct mt7996_mcu_spectrum_data_event *e;
-+	u32 avail_len, data_len;
-+
-+	if (skb->len < header_size)
-+		return;
-+
-+	e = (struct mt7996_mcu_spectrum_data_event *)skb->data;
-+
-+	data_len = le32_to_cpu(e->data_len);
-+	avail_len = (skb->len - header_size) / sizeof(__le32);
-+	if (data_len > avail_len || data_len > MT7996_SPECTRUM_EVENT_DATA_LEN)
-+		return;
-+
-+	mt7996_mcu_rx_spectrum_data_event(dev, e);
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_event(struct mt7996_dev *dev, struct sk_buff *skb)
-+{
-+	struct mt7996_mcu_spectrum_event *event;
-+	u16 tag;
-+
-+	skb_pull(skb, sizeof(struct mt7996_mcu_rxd));
-+	if (skb->len < sizeof(struct mt7996_mcu_spectrum_event))
-+		return;
-+
-+	event = (struct mt7996_mcu_spectrum_event *)skb->data;
-+	tag = le16_to_cpu(event->tag);
-+
-+	switch (tag) {
-+	case UNI_EVENT_SPECTRUM_DATA:
-+		mt7996_mcu_rx_spectrum_data_event_check(dev, skb);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
- static void
- mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
- {
-@@ -1063,6 +1165,9 @@ mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
- 	case MCU_UNI_EVENT_PS_SYNC:
- 		mt7996_mcu_rx_ps_sync(dev, skb);
- 		break;
-+	case MCU_UNI_EVENT_SPECTRUM:
-+		mt7996_mcu_rx_spectrum_event(dev, skb);
-+		break;
- 	default:
- 		break;
- 	}
-@@ -6064,3 +6169,244 @@ int mt7996_mcu_set_dup_wtbl(struct mt7996_dev *dev)
- 	return mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(CHIP_CONFIG), &req,
- 				 sizeof(req), true);
- }
-+
-+static int mt7996_spectrum_chan_bw(struct cfg80211_chan_def *chandef,
-+				   enum mt7996_spectrum_bw *bw)
-+{
-+	u8 chan_bw = mt76_connac_chan_bw(chandef);
-+
-+	switch (chan_bw) {
-+	case CMD_CBW_20MHZ:
-+		*bw = MT7996_SPECTRUM_BW_20;
-+		break;
-+	case CMD_CBW_40MHZ:
-+		*bw = MT7996_SPECTRUM_BW_40;
-+		break;
-+	case CMD_CBW_80MHZ:
-+		*bw = MT7996_SPECTRUM_BW_80;
-+		break;
-+	case CMD_CBW_160MHZ:
-+		*bw = MT7996_SPECTRUM_BW_160;
-+		break;
-+	case CMD_CBW_320MHZ:
-+		*bw = MT7996_SPECTRUM_BW_320;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_prepare_params(struct mt7996_dev *dev)
-+	__must_hold(&dev->mt76.mutex)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	enum mt7996_spectrum_bw bw, chandef_bw;
-+	enum mt7996_spectrum_gain gain;
-+	enum nl80211_band band;
-+	struct mt7996_phy *phy;
-+	u32 samples;
-+	int ret = 0;
-+
-+	samples = READ_ONCE(dev->spectrum.user.samples);
-+	band = READ_ONCE(dev->spectrum.user.band);
-+	bw = READ_ONCE(dev->spectrum.user.bw);
-+	gain = READ_ONCE(dev->spectrum.user.gain);
-+
-+	phy = mt7996_band_phy(dev, band);
-+	if (!phy)
-+		return -EINVAL;
-+
-+	if (!test_bit(MT76_STATE_RUNNING, &phy->mt76->state))
-+		return -ENETDOWN;
-+
-+	/* setting the capture bandwidth higher than the bandwidth the
-+	 * channel is configured with results in invalid data (every
-+	 * sample duplicated)
-+	 */
-+
-+	ret = mt7996_spectrum_chan_bw(&phy->mt76->chandef, &chandef_bw);
-+	if (ret)
-+		return ret;
-+
-+	if (bw == MT7996_SPECTRUM_BW_AUTO)
-+		bw = chandef_bw;
-+	else if (bw > chandef_bw)
-+		return -EINVAL;
-+
-+	dev->spectrum.curr.timestamp    = ktime_get_boottime_ns();
-+	dev->spectrum.curr.capture_node = MT7996_SPECTRUM_CAP_NODE_WF0;
-+	dev->spectrum.curr.center_freq  = phy->mt76->chandef.center_freq1;
-+	dev->spectrum.curr.samples      = min(samples,
-+					      MT7996_SPECTRUM_MAX_SAMPLES);
-+	dev->spectrum.curr.band         = band;
-+	dev->spectrum.curr.bw           = bw;
-+	dev->spectrum.curr.gain         = gain;
-+	dev->spectrum.curr.band_idx     = phy->mt76->band_idx;
-+
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_set_param() - request and execute a spectrum capture
-+ * @dev: mt7996 device
-+ *
-+ * This waits on the MCU to finish the capture. On success, the MCU filled its
-+ * internal capture buffer.
-+ *
-+ * If called consecutively without reading the buffer, the unread data gets
-+ * lost.
-+ *
-+ * Context: Takes and releases @dev->mt76.mutex.
-+ *
-+ * Return: %0 on success, %-Exxx on error
-+ */
-+static int mt7996_mcu_spectrum_set_param(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_mcu_spectrum_status_event *event;
-+	struct mt7996_mcu_spectrum_set_param req = {
-+		.tag = cpu_to_le16(UNI_CMD_SPECTRUM_SET_PARAM),
-+		.len = cpu_to_le16(sizeof(req) - 4),
-+
-+		.trigger = cpu_to_le32(1),
-+		.en_bit_width = cpu_to_le32(MT7996_SPECTRUM_CAP_96_BIT),
-+		.architech = cpu_to_le32(MT7996_SPECTRUM_CAP_ON_CHIP),
-+	};
-+	struct sk_buff *skb;
-+	int ret;
-+
-+	/* channel must not switch between preparing the parameters and
-+	 * executing the capture command
-+	 */
-+
-+	mutex_lock(&dev->mt76.mutex);
-+
-+	ret = mt7996_spectrum_prepare_params(dev);
-+	if (ret)
-+		goto out;
-+
-+	req.capture_node = cpu_to_le32(dev->spectrum.curr.capture_node);
-+	req.capture_len = cpu_to_le32(dev->spectrum.curr.samples);
-+	/* because of DBDC: firmware wants 0 in band_idx, actual band in phy_idx */
-+	req.band_idx = cpu_to_le32(0);
-+	req.phy_idx = cpu_to_le32(dev->spectrum.curr.band_idx);
-+	req.bw = cpu_to_le32(dev->spectrum.curr.bw);
-+	req.fix_rx_gain = cpu_to_le32(dev->spectrum.curr.gain);
-+
-+	ret = mt76_mcu_send_and_get_msg(&dev->mt76, MCU_WM_UNI_CMD(SPECTRUM),
-+					&req, sizeof(req), true, &skb);
-+	if (ret)
-+		goto out_print;
-+
-+	if (skb->len < sizeof(struct mt7996_mcu_spectrum_status_event)) {
-+		ret = -EPROTO;
-+		goto out_free_skb;
-+	}
-+
-+	event = (struct mt7996_mcu_spectrum_status_event *)skb->data;
-+	if (!le32_to_cpu(event->cap_done)) {
-+		ret = -EIO;
-+		goto out_free_skb;
-+	}
-+
-+out_free_skb:
-+	dev_kfree_skb(skb);
-+
-+out_print:
-+	dev_dbg(dev->mt76.dev,
-+		"spectrum: SET_PARAM(node = %u, len = %u, band = %u, bw = %u, gain = %u) -> %d\n",
-+		dev->spectrum.curr.capture_node, dev->spectrum.curr.samples,
-+		dev->spectrum.curr.band_idx, dev->spectrum.curr.bw,
-+		dev->spectrum.curr.gain, ret);
-+
-+out:
-+	mutex_unlock(&dev->mt76.mutex);
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_get_data() - process latest capture data
-+ * @dev: mt7996 device
-+ *
-+ * Return: %0 on success, %-EAGAIN on invalid/incomplete response,
-+ *         %-Exxx on error
-+ */
-+static int mt7996_mcu_spectrum_get_data(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_mcu_spectrum_get_data req = {
-+		.tag = cpu_to_le16(UNI_CMD_SPECTRUM_GET_DATA),
-+		.len = cpu_to_le16(sizeof(req) - 4),
-+	};
-+	unsigned long completed = 0;
-+	int ret;
-+
-+	reinit_completion(&dev->spectrum.all_data_arrived);
-+
-+	spin_lock_bh(&dev->spectrum.lock);
-+	memset(dev->spectrum.buf, 0,
-+	       MT7996_SPECTRUM_MAX_SAMPLES * 2 * sizeof(*dev->spectrum.buf));
-+	dev->spectrum.rx.data_requested = true;
-+	dev->spectrum.rx.invalid_event = false;
-+	dev->spectrum.rx.pkt_mask = 0;
-+	dev->spectrum.rx.received = 0;
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	ret = mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(SPECTRUM),
-+				&req, sizeof(req), false);
-+	if (ret)
-+		goto out;
-+
-+	completed = wait_for_completion_timeout(&dev->spectrum.all_data_arrived,
-+						msecs_to_jiffies(100));
-+
-+out:
-+	spin_lock_bh(&dev->spectrum.lock);
-+	dev->spectrum.rx.data_requested = false;
-+	/* Not every corner case of invalid data events can ever be handled
-+	 * because there is no identifier from GET_DATA preserved in the data
-+	 * events. After having checked most invalid states, arriving events
-+	 * have to be assumed to be valid. Invalid firmware behavior regarding
-+	 * spectrum data events hasn't been observed yet.
-+	 */
-+	if (!ret && (!completed ||
-+		     dev->spectrum.rx.invalid_event ||
-+		     dev->spectrum.rx.received != dev->spectrum.curr.samples * 2))
-+		ret = -EAGAIN;
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	dev_dbg(dev->mt76.dev, "spectrum: GET_DATA -> %d\n", ret);
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_capture() - do a spectrum capture
-+ * @dev: mt7996 device
-+ *
-+ * Captures spectrum data and waits until all data has been received and
-+ * processed.
-+ *
-+ * Context: Sleeps. Must hold @dev->spectrum.mutex.
-+ *
-+ * Return: %0 on success, %-EAGAIN on invalid/incomplete response,
-+ *         %-Exxx on error
-+ *
-+ * After an %-EAGAIN error, before calling mt7996_mcu_spectrum_capture() again,
-+ * caller should wait some time to make %-EAGAIN reappearing less likely.
-+ * %-EAGAIN may be returned indefinitely.
-+ */
-+int mt7996_mcu_spectrum_capture(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	int ret;
-+
-+	ret = mt7996_mcu_spectrum_set_param(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = mt7996_mcu_spectrum_get_data(dev);
-+
-+	return ret;
-+}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-index a39ed2dc9e65..bd04ff7ea020 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-@@ -1198,4 +1198,99 @@ struct fixed_rate_table_ctrl {
- 	u8 _rsv2;
- } __packed;
- 
-+enum {
-+	UNI_CMD_SPECTRUM_SET_PARAM,
-+	UNI_CMD_SPECTRUM_GET_STATUS,
-+	UNI_CMD_SPECTRUM_GET_DATA,
-+};
-+
-+enum {
-+	UNI_EVENT_SPECTRUM_STATUS,
-+	UNI_EVENT_SPECTRUM_DATA,
-+};
-+
-+#define MT7996_SPECTRUM_CAP_NODE_WF0	0x10504000	/* available on all chips */
-+#define MT7996_SPECTRUM_CAP_96_BIT	1
-+#define MT7996_SPECTRUM_CAP_ON_CHIP	0
-+
-+struct mt7996_mcu_spectrum_set_param {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 trigger;
-+	__le32 ring_cap_en;
-+	__le32 trigger_event;
-+	__le32 capture_node;
-+	__le32 capture_len;
-+	__le32 cap_stop_cycle;
-+	__le32 mac_trigger_event;
-+	__le32 source_addr_lsb;
-+	__le32 source_addr_msb;
-+	__le32 band_idx;
-+	__le32 bw;
-+	__le32 en_bit_width;
-+	__le32 architech;
-+	__le32 phy_idx;
-+	__le32 emi_start_addr;
-+	__le32 emi_end_addr;
-+	__le32 emi_msb_addr;
-+	__le32 cap_source;
-+	__le32 wifi_path;
-+	__le32 fix_rx_gain;
-+	__le32 rsv[2];
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_get_data {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 addr;
-+	__le32 addr_offset;
-+	__le32 bank;
-+	__le32 bank_size;
-+	__le32 wf_num;
-+	__le32 iq_type;
-+	__le32 rsv[6];
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_status_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 func_index;
-+	__le32 cap_done;
-+	__le32 _rsv2[15];
-+} __packed;
-+
-+#define MT7996_SPECTRUM_EVENT_DATA_LEN	256
-+
-+struct mt7996_mcu_spectrum_data_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 func_index;
-+	__le32 pkt_num;
-+	__le32 bank;
-+	__le32 data_len;	/* 2 * number of samples */
-+	__le32 wf_cnt;
-+	__le32 samp_cnt;	/* not the sample count, despite the name */
-+	__le32 _rsv2[6];
-+	__le32 data[MT7996_SPECTRUM_EVENT_DATA_LEN];
-+} __packed;
-+
- #endif
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-index fda43d2ae620..65278c70f229 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-@@ -8,8 +8,10 @@
- 
- #include <linux/interrupt.h>
- #include <linux/ktime.h>
-+#include <linux/completion.h>
- #include "../mt76_connac.h"
- #include "regs.h"
-+#include "spectrum.h"
- 
- #define MT7996_MAX_RADIOS		3
- #define MT7996_MAX_INTERFACES		19	/* per-band */
-@@ -546,6 +548,106 @@ struct mt7996_dev {
- 		u8 type:4;
- 		u8 fem:4;
- 	} var;
-+
-+	struct {
-+		/** @mutex: must be hold throughout a complete capture */
-+		struct mutex mutex;
-+
-+		/** @rearm_work: captures and emits data */
-+		struct delayed_work rearm_work;
-+
-+		/** @relay: capture data output */
-+		struct rchan *relay __guarded_by(&mutex);
-+
-+		/** @dead: %true if setting trigger is deactivated */
-+		bool dead __guarded_by(&mutex);
-+
-+		/**
-+		 * @trigger: current trigger state which controls the behavior
-+		 *           of @rearm_work
-+		 */
-+		enum mt7996_spectrum_trigger trigger __guarded_by(&mutex);
-+
-+		/** @lock: serializes spectrum event handling */
-+		spinlock_t lock;
-+
-+		/** @buf: buffer for stitching together received data */
-+		__le32 *buf __pt_guarded_by(&lock);
-+
-+		/**
-+		 * @all_data_arrived: completes after receiving the
-+		 *                    finishing spectrum data event
-+		 */
-+		struct completion all_data_arrived;
-+
-+		/** @run: state of the current run */
-+		struct {
-+			/**
-+			 * @seq: sequence number of the current capture since
-+			 *       the last restart of @rearm_work
-+			 */
-+			u32 seq;
-+
-+			/**
-+			 * @retries: consecutive failed attempts before stopping
-+			 */
-+			u32 retries;
-+		} run __guarded_by(&mutex);
-+
-+		/**
-+		 * @rx: state of the current spectrum data request and its
-+		 *      spectrum data event responses
-+		 */
-+		struct {
-+			/**
-+			 * @data_requested: %true if spectrum data events are
-+			 *                  currently expected to arrive. While
-+			 *                  %false, all spectrum data events
-+			 *                  will be ignored.
-+			 */
-+			bool data_requested:1;
-+
-+			/** @invalid_event: unreconcilably invalid data event */
-+			bool invalid_event:1;
-+
-+			/**
-+			 * @pkt_mask: data events (by pkt_num) seen for this
-+			 *            request
-+			 */
-+			u32 pkt_mask;
-+
-+			/**
-+			 * @received: number of I/Q values copied for this
-+			 *            request
-+			 */
-+			u32 received;
-+		} rx __guarded_by(&lock);
-+
-+		/** @curr: committed parameters of the current request */
-+		struct {
-+			u64 timestamp;
-+			u32 capture_node;
-+			u32 center_freq;
-+			u32 samples;
-+			enum nl80211_band band;
-+			enum mt7996_spectrum_bw bw;
-+			enum mt7996_spectrum_gain gain;
-+			enum mt76_band_id band_idx;
-+		} curr __guarded_by(&mutex);
-+
-+		/**
-+		 * @user: parameters exposed through debugfs
-+		 *
-+		 * Must be accessed through READ_ONCE()/WRITE_ONCE().
-+		 */
-+		struct {
-+			u32 repeat;
-+			u32 samples;
-+			enum nl80211_band band;
-+			enum mt7996_spectrum_bw bw;
-+			enum mt7996_spectrum_gain gain;
-+		} user;
-+	} spectrum;
- };
- 
- enum {
-@@ -985,6 +1087,9 @@ int mt7996_dfs_init_radar_detector(struct mt7996_phy *phy);
- void mt7996_set_stream_he_eht_caps(struct mt7996_phy *phy);
- void mt7996_set_stream_vht_txbf_caps(struct mt7996_phy *phy);
- void mt7996_update_channel(struct mt76_phy *mphy);
-+int mt7996_mcu_spectrum_capture(struct mt7996_dev *dev);
-+void mt7996_spectrum_init(struct mt7996_dev *dev);
-+void mt7996_spectrum_free(struct mt7996_dev *dev);
- int mt7996_init_debugfs(struct mt7996_dev *dev);
- void mt7996_debugfs_rx_fw_monitor(struct mt7996_dev *dev, const void *data, int len);
- bool mt7996_debugfs_rx_log(struct mt7996_dev *dev, const void *data, int len);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-new file mode 100644
-index 000000000000..aacbcf8fd5a3
---- /dev/null
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-@@ -0,0 +1,668 @@
-+// SPDX-License-Identifier: BSD-3-Clause-Clear
-+
-+#include <linux/relay.h>
-+#include <linux/debugfs.h>
-+#include <linux/completion.h>
-+#include "mt7996.h"
-+
-+#define MT7996_SPECTRUM_DEFAULT_DELAY		1
-+#define MT7996_SPECTRUM_CHANNEL_FULL_DELAY	(HZ / 25)
-+#define MT7996_SPECTRUM_RETRY_DELAY		(HZ / 2)
-+#define MT7996_SPECTRUM_MAX_RETRIES		3
-+#define MT7996_SPECTRUM_ADC_BITS		14
-+#define MT7996_SPECTRUM_OVERSAMPLING		2
-+#define MT7996_SPECTRUM_MAX_SAMPLERATE		320
-+
-+static int mt7996_spectrum_repeat_get(void *data, u64 *val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	*val = READ_ONCE(dev->spectrum.user.repeat);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_repeat_set(void *data, u64 val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	if (val > U32_MAX)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.repeat, val);
-+
-+	return 0;
-+}
-+
-+DEFINE_DEBUGFS_ATTRIBUTE(fops_spectrum_repeat, mt7996_spectrum_repeat_get,
-+			 mt7996_spectrum_repeat_set, "%llu\n");
-+
-+static int mt7996_spectrum_samples_get(void *data, u64 *val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	*val = READ_ONCE(dev->spectrum.user.samples);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_samples_set(void *data, u64 val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	if (val < 1 || val > MT7996_SPECTRUM_MAX_SAMPLES)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.samples, val);
-+
-+	return 0;
-+}
-+
-+DEFINE_DEBUGFS_ATTRIBUTE(fops_spectrum_samples,
-+			 mt7996_spectrum_samples_get,
-+			 mt7996_spectrum_samples_set, "%llu\n");
-+
-+static ssize_t
-+mt7996_spectrum_band_read(struct file *file, char __user *user_buf,
-+			  size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum nl80211_band band;
-+	const char *string;
-+	size_t len;
-+
-+	band = READ_ONCE(dev->spectrum.user.band);
-+
-+	switch (band) {
-+	case NL80211_BAND_2GHZ:
-+		string = "2\n";
-+		break;
-+	case NL80211_BAND_5GHZ:
-+		string = "5\n";
-+		break;
-+	case NL80211_BAND_6GHZ:
-+		string = "6\n";
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static ssize_t
-+mt7996_spectrum_band_write(struct file *file, const char __user *user_buf,
-+			   size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum nl80211_band band;
-+	char buf[32];
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "2"))
-+		band = NL80211_BAND_2GHZ;
-+	else if (sysfs_streq(buf, "5"))
-+		band = NL80211_BAND_5GHZ;
-+	else if (sysfs_streq(buf, "6"))
-+		band = NL80211_BAND_6GHZ;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.band, band);
-+
-+	return count;
-+}
-+
-+static const struct file_operations fops_spectrum_band = {
-+	.read = mt7996_spectrum_band_read,
-+	.write = mt7996_spectrum_band_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static ssize_t
-+mt7996_spectrum_bw_read(struct file *file, char __user *user_buf,
-+			size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_bw bw;
-+	const char *string;
-+	size_t len;
-+
-+	bw = READ_ONCE(dev->spectrum.user.bw);
-+
-+	switch (bw) {
-+	case MT7996_SPECTRUM_BW_20:
-+		string = "20\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_40:
-+		string = "40\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_80:
-+		string = "80\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_160:
-+		string = "160\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_320:
-+		string = "320\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_AUTO:
-+		string = "auto\n";
-+		break;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static ssize_t
-+mt7996_spectrum_bw_write(struct file *file, const char __user *user_buf,
-+			 size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_bw bw;
-+	char buf[32];
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "20"))
-+		bw = MT7996_SPECTRUM_BW_20;
-+	else if (sysfs_streq(buf, "40"))
-+		bw = MT7996_SPECTRUM_BW_40;
-+	else if (sysfs_streq(buf, "80"))
-+		bw = MT7996_SPECTRUM_BW_80;
-+	else if (sysfs_streq(buf, "160"))
-+		bw = MT7996_SPECTRUM_BW_160;
-+	else if (sysfs_streq(buf, "320"))
-+		bw = MT7996_SPECTRUM_BW_320;
-+	else if (sysfs_streq(buf, "auto"))
-+		bw = MT7996_SPECTRUM_BW_AUTO;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.bw, bw);
-+
-+	return count;
-+}
-+
-+static const struct file_operations fops_spectrum_bw = {
-+	.read = mt7996_spectrum_bw_read,
-+	.write = mt7996_spectrum_bw_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static ssize_t
-+mt7996_spectrum_gain_read(struct file *file, char __user *user_buf,
-+			  size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_gain gain;
-+	const char *string;
-+	size_t len;
-+
-+	gain = READ_ONCE(dev->spectrum.user.gain);
-+
-+	switch (gain) {
-+	case MT7996_SPECTRUM_GAIN_AUTO:
-+		string = "auto\n";
-+		break;
-+	case MT7996_SPECTRUM_GAIN_HIGH:
-+		string = "high\n";
-+		break;
-+	case MT7996_SPECTRUM_GAIN_MID:
-+		string = "mid\n";
-+		break;
-+	case MT7996_SPECTRUM_GAIN_LOW:
-+		string = "low\n";
-+		break;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static ssize_t
-+mt7996_spectrum_gain_write(struct file *file, const char __user *user_buf,
-+			   size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_gain gain;
-+	char buf[32];
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "auto"))
-+		gain = MT7996_SPECTRUM_GAIN_AUTO;
-+	else if (sysfs_streq(buf, "high"))
-+		gain = MT7996_SPECTRUM_GAIN_HIGH;
-+	else if (sysfs_streq(buf, "mid"))
-+		gain = MT7996_SPECTRUM_GAIN_MID;
-+	else if (sysfs_streq(buf, "low"))
-+		gain = MT7996_SPECTRUM_GAIN_LOW;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.gain, gain);
-+
-+	return count;
-+}
-+
-+static const struct file_operations fops_spectrum_gain = {
-+	.read = mt7996_spectrum_gain_read,
-+	.write = mt7996_spectrum_gain_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static struct dentry *
-+create_buf_file_cb(const char *filename, struct dentry *parent, umode_t mode,
-+		   struct rchan_buf *buf, int *is_global)
-+{
-+	*is_global = 1;
-+
-+	return debugfs_create_file(filename, mode, parent, buf,
-+				   &relay_file_operations);
-+}
-+
-+static int remove_buf_file_cb(struct dentry *f)
-+{
-+	debugfs_remove(f);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_relay_open(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	static const struct rchan_callbacks relay_cb = {
-+		.create_buf_file = create_buf_file_cb,
-+		.remove_buf_file = remove_buf_file_cb,
-+	};
-+
-+	dev->spectrum.relay = relay_open("spectrum_data", dev->debugfs_dir,
-+					 MT7996_SPECTRUM_SUBBUF_SIZE,
-+					 MT7996_SPECTRUM_SUBBUFS,
-+					 &relay_cb, NULL);
-+	if (!dev->spectrum.relay)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	if (!dev->spectrum.relay)
-+		return;
-+
-+	relay_close(dev->spectrum.relay);
-+	dev->spectrum.relay = NULL;
-+}
-+
-+static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	__le32 *buf;
-+	int ret;
-+
-+	if (dev->spectrum.buf)
-+		return 0;
-+
-+	buf = devm_kcalloc(dev->mt76.dev, MT7996_SPECTRUM_MAX_SAMPLES * 2,
-+			   sizeof(*buf), GFP_KERNEL);
-+	if (!buf) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+
-+	/* relay always NULL at this point, if buf was NULL */
-+
-+	ret = mt7996_spectrum_relay_open(dev);
-+	if (ret)
-+		goto err_free_buf;
-+
-+	dev->spectrum.buf = buf;
-+
-+	return 0;
-+
-+err_free_buf:
-+	devm_kfree(dev->mt76.dev, buf);
-+err:
-+	dev_warn_once(dev->mt76.dev,
-+		      "spectrum: error while allocating buffers\n");
-+	return ret;
-+}
-+
-+static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
-+				       enum mt7996_spectrum_trigger trigger)
-+{
-+	int ret = 0;
-+
-+	cancel_delayed_work_sync(&dev->spectrum.rearm_work);
-+
-+	mutex_lock(&dev->spectrum.mutex);
-+
-+	if (dev->spectrum.dead) {
-+		ret = -ENODEV;
-+		goto out;
-+	}
-+
-+	if (trigger == MT7996_SPECTRUM_TRIGGER_DISABLE) {
-+		if (dev->spectrum.relay)
-+			relay_flush(dev->spectrum.relay);
-+		dev->spectrum.trigger = trigger;
-+		goto out;
-+	}
-+
-+	ret = mt7996_spectrum_alloc(dev);
-+	if (ret)
-+		goto out;
-+
-+	relay_reset(dev->spectrum.relay);
-+
-+	dev->spectrum.trigger = trigger;
-+	dev->spectrum.run.seq = 0;
-+	dev->spectrum.run.retries = 0;
-+	queue_delayed_work(system_dfl_wq, &dev->spectrum.rearm_work, 0);
-+
-+out:
-+	mutex_unlock(&dev->spectrum.mutex);
-+	return ret;
-+}
-+
-+static ssize_t
-+mt7996_spectrum_trigger_write(struct file *file, const char __user *user_buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_trigger trigger;
-+	char buf[32];
-+	int ret;
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "disable"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+	else if (sysfs_streq(buf, "manual"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_MANUAL;
-+	else if (sysfs_streq(buf, "background"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_BACKGROUND;
-+	else
-+		return -EINVAL;
-+
-+	ret = mt7996_spectrum_trigger_set(dev, trigger);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+static ssize_t
-+mt7996_spectrum_trigger_read(struct file *file, char __user *user_buf,
-+			     size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_trigger trigger;
-+	const char *string;
-+	size_t len;
-+
-+	if (mutex_lock_interruptible(&dev->spectrum.mutex))
-+		return -ERESTARTSYS;
-+
-+	trigger = dev->spectrum.trigger;
-+	mutex_unlock(&dev->spectrum.mutex);
-+
-+	switch (trigger) {
-+	case MT7996_SPECTRUM_TRIGGER_DISABLE:
-+		string = "disable\n";
-+		break;
-+	case MT7996_SPECTRUM_TRIGGER_MANUAL:
-+		string = "manual\n";
-+		break;
-+	case MT7996_SPECTRUM_TRIGGER_BACKGROUND:
-+		string = "background\n";
-+		break;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static const struct file_operations fops_spectrum_trigger = {
-+	.read = mt7996_spectrum_trigger_read,
-+	.write = mt7996_spectrum_trigger_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static int mt7996_spectrum_bw_to_mhz(enum mt7996_spectrum_bw bw, u16 *mhz)
-+{
-+	switch (bw) {
-+	case MT7996_SPECTRUM_BW_20:
-+		*mhz = 20;
-+		break;
-+	case MT7996_SPECTRUM_BW_40:
-+		*mhz = 40;
-+		break;
-+	case MT7996_SPECTRUM_BW_80:
-+		*mhz = 80;
-+		break;
-+	case MT7996_SPECTRUM_BW_160:
-+		*mhz = 160;
-+		break;
-+	case MT7996_SPECTRUM_BW_320:
-+		*mhz = 320;
-+		break;
-+	default:
-+		return -1;
-+	}
-+
-+	return 0;
-+}
-+
-+static u16 mt7996_spectrum_band_gain_db(enum nl80211_band band)
-+{
-+	return band == NL80211_BAND_2GHZ ? 46 : 44;
-+}
-+
-+static u16 mt7996_spectrum_gain_db(u8 gain)
-+{
-+	const u16 gain_db[] = { 1, 55, 47, 39 };
-+
-+	if (gain < ARRAY_SIZE(gain_db))
-+		return gain_db[gain];
-+
-+	return 1;
-+}
-+
-+static int mt7996_spectrum_relay_emit(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_spectrum_capture capture = {
-+		.tlv.type = MT7996_SPECTRUM_TYPE,
-+	};
-+	u16 samplerate;
-+	u32 data_size;
-+	u16 gain_mb;
-+	u16 bw_mhz;
-+	void *dest;
-+
-+	if (WARN(mt7996_spectrum_bw_to_mhz(dev->spectrum.curr.bw, &bw_mhz),
-+		 "%s encountered unresolved bandwidth", __func__)) {
-+		return -EINVAL;
-+	}
-+
-+	samplerate = min(bw_mhz * MT7996_SPECTRUM_OVERSAMPLING,
-+			 MT7996_SPECTRUM_MAX_SAMPLERATE);
-+
-+	gain_mb = 100 * (mt7996_spectrum_band_gain_db(dev->spectrum.curr.band) +
-+			 mt7996_spectrum_gain_db(dev->spectrum.curr.gain));
-+
-+	capture.adc_bits = MT7996_SPECTRUM_ADC_BITS;
-+	capture.seq = cpu_to_le32(dev->spectrum.run.seq);
-+	capture.timestamp = cpu_to_le64(dev->spectrum.curr.timestamp);
-+	capture.capture_node = cpu_to_le32(dev->spectrum.curr.capture_node);
-+	capture.center_freq_mhz = cpu_to_le32(dev->spectrum.curr.center_freq);
-+	capture.bandwidth_mhz = cpu_to_le16(bw_mhz);
-+	capture.samplerate_mhz = cpu_to_le16(samplerate);
-+	capture.gain_mb = cpu_to_le16(gain_mb);
-+	capture.band = dev->spectrum.curr.band;
-+
-+	data_size = dev->spectrum.curr.samples * sizeof(capture.data[0]);
-+
-+	capture.tlv.length = cpu_to_be16(sizeof(capture) - sizeof(capture.tlv) +
-+					 data_size);
-+
-+	dest = relay_reserve(dev->spectrum.relay, sizeof(capture) + data_size);
-+	if (!dest) {
-+		dev_warn_ratelimited(dev->mt76.dev,
-+				     "spectrum: relay full, dropped capture %u\n",
-+				     le32_to_cpu(capture.seq));
-+		return -ENOBUFS;
-+	}
-+
-+	memcpy(dest, &capture, sizeof(capture));
-+	spin_lock_bh(&dev->spectrum.lock);
-+	memcpy(dest + sizeof(capture), dev->spectrum.buf, data_size);
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	return 0;
-+}
-+
-+static void mt7996_spectrum_rearm_work(struct work_struct *work)
-+{
-+	struct mt7996_dev *dev = container_of(work, struct mt7996_dev,
-+					      spectrum.rearm_work.work);
-+	unsigned long delay = MT7996_SPECTRUM_DEFAULT_DELAY;
-+	u32 repeat;
-+	int ret;
-+
-+	mutex_lock(&dev->spectrum.mutex);
-+
-+	if (dev->spectrum.trigger == MT7996_SPECTRUM_TRIGGER_DISABLE)
-+		goto out;
-+
-+	if (WARN_ON(!dev->spectrum.buf)) {
-+		dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+		goto out;
-+	}
-+
-+	repeat = READ_ONCE(dev->spectrum.user.repeat);
-+	if (dev->spectrum.run.seq >= repeat &&
-+	    dev->spectrum.trigger != MT7996_SPECTRUM_TRIGGER_BACKGROUND) {
-+		relay_flush(dev->spectrum.relay);
-+		dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+		goto out;
-+	}
-+
-+	/* Test for MCU reset. If this doesn't catch a reset, the capture will
-+	 * fail and stop anyway.
-+	 */
-+	if (test_bit(MT76_RESET, &dev->mphy.state) ||
-+	    test_bit(MT76_MCU_RESET, &dev->mphy.state)) {
-+		relay_flush(dev->spectrum.relay);
-+		dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+		goto out;
-+	}
-+
-+	ret = mt7996_mcu_spectrum_capture(dev);
-+	if (ret)
-+		goto err;
-+
-+	ret = mt7996_spectrum_relay_emit(dev);
-+	if (ret)
-+		delay = MT7996_SPECTRUM_CHANNEL_FULL_DELAY;
-+
-+	dev->spectrum.run.seq++;
-+	dev->spectrum.run.retries = 0;
-+
-+	goto requeue;
-+
-+err:
-+	delay = MT7996_SPECTRUM_RETRY_DELAY;
-+	dev->spectrum.run.retries++;
-+	if (ret != -EAGAIN ||
-+	    dev->spectrum.run.retries > MT7996_SPECTRUM_MAX_RETRIES) {
-+		dev_warn(dev->mt76.dev, "spectrum: capture failed (%d), stopping after %d tries\n",
-+			 dev->spectrum.run.retries, ret);
-+		relay_flush(dev->spectrum.relay);
-+		dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+	}
-+
-+requeue:
-+	queue_delayed_work(system_dfl_wq, &dev->spectrum.rearm_work, delay);
-+
-+out:
-+	mutex_unlock(&dev->spectrum.mutex);
-+}
-+
-+void mt7996_spectrum_init(struct mt7996_dev *dev)
-+	__context_unsafe(init)
-+{
-+	struct dentry *dir = dev->debugfs_dir;
-+
-+	mutex_init(&dev->spectrum.mutex);
-+	init_completion(&dev->spectrum.all_data_arrived);
-+	INIT_DELAYED_WORK(&dev->spectrum.rearm_work,
-+			  mt7996_spectrum_rearm_work);
-+
-+	WRITE_ONCE(dev->spectrum.user.repeat, 1);
-+	WRITE_ONCE(dev->spectrum.user.samples, 256);
-+	WRITE_ONCE(dev->spectrum.user.band, 0);
-+	WRITE_ONCE(dev->spectrum.user.bw, MT7996_SPECTRUM_BW_20);
-+	WRITE_ONCE(dev->spectrum.user.gain, MT7996_SPECTRUM_GAIN_HIGH);
-+
-+	debugfs_create_file_unsafe("spectrum_repeat", 0600, dir, dev,
-+				   &fops_spectrum_repeat);
-+	debugfs_create_file_unsafe("spectrum_samples", 0600, dir, dev,
-+				   &fops_spectrum_samples);
-+	debugfs_create_file("spectrum_band", 0600, dir, dev,
-+			    &fops_spectrum_band);
-+	debugfs_create_file("spectrum_bandwidth", 0600, dir, dev,
-+			    &fops_spectrum_bw);
-+	debugfs_create_file("spectrum_gain", 0600, dir, dev,
-+			    &fops_spectrum_gain);
-+	debugfs_create_file("spectrum_trigger", 0600, dir, dev,
-+			    &fops_spectrum_trigger);
-+}
-+
-+void mt7996_spectrum_free(struct mt7996_dev *dev)
-+{
-+	disable_delayed_work_sync(&dev->spectrum.rearm_work);
-+	mutex_lock(&dev->spectrum.mutex);
-+	dev->spectrum.dead = true;
-+	mt7996_spectrum_relay_close(dev);
-+	mutex_unlock(&dev->spectrum.mutex);
-+}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-new file mode 100644
-index 000000000000..ebe7797a3594
---- /dev/null
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-@@ -0,0 +1,102 @@
-+/* SPDX-License-Identifier: BSD-3-Clause-Clear */
-+
-+#ifndef __MT7996_SPECTRUM_H
-+#define __MT7996_SPECTRUM_H
-+
-+#include <linux/types.h>
-+
-+#define MT7996_SPECTRUM_SUBBUF_SIZE	(17 * 1024)
-+#define MT7996_SPECTRUM_SUBBUFS		32
-+
-+enum mt7996_spectrum_bw {
-+	MT7996_SPECTRUM_BW_20 = 0,
-+	MT7996_SPECTRUM_BW_40,
-+	MT7996_SPECTRUM_BW_80,
-+	MT7996_SPECTRUM_BW_160,
-+	MT7996_SPECTRUM_BW_320,
-+	MT7996_SPECTRUM_BW_AUTO,
-+};
-+
-+enum mt7996_spectrum_trigger {
-+	MT7996_SPECTRUM_TRIGGER_DISABLE = 0,
-+	MT7996_SPECTRUM_TRIGGER_MANUAL,
-+	MT7996_SPECTRUM_TRIGGER_BACKGROUND,
-+};
-+
-+enum mt7996_spectrum_gain {
-+	MT7996_SPECTRUM_GAIN_AUTO = 0,
-+	MT7996_SPECTRUM_GAIN_HIGH,
-+	MT7996_SPECTRUM_GAIN_MID,
-+	MT7996_SPECTRUM_GAIN_LOW,
-+};
-+
-+/**
-+ * MT7996_SPECTRUM_TYPE - MT7996 spectrum type
-+ *
-+ * Extension of &enum ath_fft_sample_type.
-+ */
-+#define MT7996_SPECTRUM_TYPE	5
-+
-+/**
-+ * MT7996_SPECTRUM_MAX_SAMPLES - maximum number of samples in a single capture
-+ */
-+#define MT7996_SPECTRUM_MAX_SAMPLES	2048
-+
-+/**
-+ * struct mt7996_spectrum_tlv - spectrum base data format
-+ * @type: type different from &enum ath_fft_sample_type
-+ * @length: number of bytes following the tlv header
-+ *
-+ * Analogous to &struct fft_sample_tlv with types &enum ath_fft_sample_type.
-+ */
-+struct mt7996_spectrum_tlv {
-+	u8 type;	/* see ath_fft_sample */
-+	__be16 length;
-+} __packed;
-+
-+/**
-+ * struct mt7996_spectrum_capture - spectrum data format
-+ * @tlv:                with @tlv.type being %MT7996_SPECTRUM_TYPE
-+ * @adc_bits:           number of bits of a full scale data value
-+ * @seq:                sequence number, %0 on first capture after
-+ *                      (re)triggering
-+ * @timestamp:          time since boot in nanoseconds
-+ * @capture_node:       data origin along the internal signal path
-+ * @center_freq_mhz:    frequency (MHz) the radio was tuned to
-+ * @bandwidth_mhz:      bandwidth (MHz) for which the capture was requested
-+ * @samplerate_mhz:     samplerate (MHz) of the capture
-+ * @gain_mb:            gain in mB applied before analog-digital conversion
-+ * @band:               band, one of &enum nl80211_band
-+ * @data:               raw I/Q values (signed)
-+ *
-+ * The number of I/Q pairs in @data is
-+ * ``(tlv.length -
-+ *    (sizeof(struct mt7996_spectrum_capture) -
-+ *     sizeof(struct mt7996_spectrum_tlv))) / (2 * sizeof(__le32))``.
-+ *
-+ * @seq increases on each successful capture. A gap in the sequence numbers
-+ * indicates that some captures have been dropped because the relay channel was
-+ * full due to not being read from.
-+ */
-+struct mt7996_spectrum_capture {
-+	struct mt7996_spectrum_tlv tlv;
-+
-+	u8 adc_bits;
-+	__le32 seq;
-+	__le64 timestamp;
-+	__le32 capture_node;
-+	__le32 center_freq_mhz;
-+	__le16 bandwidth_mhz;
-+	__le16 samplerate_mhz;
-+	__le16 gain_mb;
-+	u8 band;
-+	/* private: padding */
-+	u8 _rsv;
-+	/* public: */
-+
-+	struct {
-+		__le32 i, q;
-+	} data[];
-+} __packed;
-+
-+#endif /* __MT7996_SPECTRUM_H */
-
----
-base-commit: 04f839dd9028a04413b99b45b50265715f3c40d3
-change-id: 20261102-spectrum-scan-4922e8b3b9f6
-
-Best regards,
---  
-Benjamin Koerner <bk@simonwunderlich.de>
-
+A split would not change the DT: an auxiliary device created with
+devm_auxiliary_device_create() shares the node of the gpufreq device,
+so the clock provider would stay on that node. The two clocks only
+report the rate that the GPUEB gives, and the DVFS goes through the
+performance states of the power domain, so the clock driver would only
+hold that read. The benefit would be mostly organisational: the clock
+code would live in drivers/clk and reach the clk maintainers, the same
+way the thermal sensor reaches the thermal ones in this series. If you
+and the maintainers find it worth the churn, I can look at it in a
+separate series after this one.
 
