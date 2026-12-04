@@ -2,37 +2,36 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FDB606A332
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 19:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8656A606A69C
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 19:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R22kA1Sk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lqM/ECX7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=xZGspy2+9Tw/KNCyctaqM8nU/aT2VW9y2QxJSMxZrDE=; b=R22kA1Sknk6MG+d6DakLQHGcLi
-	h1j2xFaMZafZT1ijLTUjEDAvOmpABJ/Gl/ip/H5b0SL6Vgv6E1fPumEZLrAewBOfsbUMFRbkv0BKz
-	wlQjp3f9nsOEV8S12uVdhzAhk1Uq7ANU/WD8uOU8wuJECyo/pcrJ/aXHXBkTk8/2RsOKlMbAf96b9
-	v86gMdFvtlhr0lyFrpW4HBihr6hUJP6k4ITrN83iA2/IFUtdBFKyqAYlULrBuaWonB5OJlFIl2i9p
-	qbvIX45IqAfiEwImk1d3z34R1vbKUciAW6XD5JphWVnTy5XzxeQnW16St3UPd1wcz1DRrs/5Ivchk
-	FNaNiJdA==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZuDAubEbLkdRWME5iwxlpIZNh+M0GMDh5U8WE9v6zx8=; b=lqM/ECX7Ju+XKk
+	PoyFcb/6SePejj76os6Xqf/EAlInpXubQYHt4J7kL590TvhvVttg7EdoHNZ4dQqWXTipuEXVNiwij
+	6FfnOeP+smXMjCbnrTC+c4ERZGfLxHwzsi7cQ5ltAPFU8fZ7h0pBTN9tF96XFJRXXJBYlrTxS+ItJ
+	YVLqhju+R2F6uD05ZbdsTIX+rmXNuJZTUpVDbBdXJ8KXkLamq15KnrePk2FEunJsTJDrxZPOYYl42
+	P+zqbkcVdYYm//giJHDRQyziobyRhMe5HbWqrbFF4r1WXo8UTtzBBTGGW41ndX+gmsmON1NpwA4tN
+	IbvM3W77mAe2bGV6bibg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZ8J-00000001JtI-2e3e;
-	Fri, 04 Dec 2026 19:39:52 +0000
+	id 1xZZ8N-00000001JwI-00M9;
+	Fri, 04 Dec 2026 19:39:56 +0000
 Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZ7h-00000001Jkw-1koV
+	id 1xZZ7h-00000001Jky-1k13
 	for linux-mediatek@lists.infradead.org;
-	Fri, 04 Dec 2026 19:39:36 +0000
+	Fri, 04 Dec 2026 19:39:25 +0000
 Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xZZ7X-00Cjpq-3D;
+	id 1xZZ7Y-00Cjpq-1K;
 	Fri, 04 Dec 2026 20:39:04 +0100
 From: John Crispin <john@phrozen.org>
 To: Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -53,16 +52,19 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH v2 0/3] pwm: airoha: add AN7589 support
-Date: Fri,  4 Dec 2026 20:38:54 +0100
-Message-Id: <20261204193857.3801624-1-john@phrozen.org>
+Subject: [PATCH v2 1/3] dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
+Date: Fri,  4 Dec 2026 20:38:55 +0100
+Message-Id: <20261204193857.3801624-2-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204193857.3801624-1-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_113914_559240_B4AD5688 
-X-CRM114-Status: GOOD (  12.23  )
+X-CRM114-CacheID: sfid-20261204_113914_508321_AA1E7573 
+X-CRM114-Status: UNSURE (   8.92  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,60 +76,56 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AN7589 PWM block is the EN7581 one with three differences: the
-flash set-id of a channel is 4 bits wide instead of 3, the channel
-enable moved into a register of its own with one bit per channel, and
-it has the 16 GPIO channels only.
+The AN7589 PWM controller sits in the GPIO system controller. It has
+no resources of its own, so it gets no child node. The system
+controller node is the PWM provider.
 
-The PWM controller lives in the GPIO system controller next to the pin
-controller. It has no resources of its own, so following Conor's
-comment on the pinctrl binding [1] it gets no child node and the system
-controller node itself carries #pwm-cells.
-
-Patch 1 adds #pwm-cells to the system controller binding. Patch 2 adds
-a small MFD driver that registers the PWM controller as a cell, and
-patch 3 teaches the PWM driver the AN7589 layout and lets it probe as
-that cell.
-
-Based on next-20261201, which has the AN7589 pinctrl series and with it
-the GPIO system controller binding.
-
-[1] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
-
+Signed-off-by: John Crispin <john@phrozen.org>
+---
 Changes in v2:
-- Patch 2: drop <linux/mod_devicetable.h> (Uwe).
-- Patch 3: describe the enable bits of both SoCs with a register, the
-  bit of channel 0 and the distance between two channels, so the
-  lookup has no condition (Uwe).
-- Patch 3: add EN7581_PWM_NUM_CHANNELS (Uwe).
-- Patch 3: say in the commit message why the PWM chip uses the node of
-  its parent and what the id_table changes for the name match (Uwe).
-- Patch 1 is unchanged.
-- Link to v1: https://lore.kernel.org/r/20261201194434.3132187-1-john@phrozen.org
+- None.
 
-John Crispin (3):
-  dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
-  mfd: add Airoha GPIO system controller driver
-  pwm: airoha: add support for AN7589
+ .../devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml  | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
- .../mfd/airoha,an7589-gpio-sysctl.yaml        |   6 +-
- MAINTAINERS                                   |   1 +
- drivers/mfd/Kconfig                           |  11 ++
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/airoha-gpio-sysctl.c              |  42 +++++++
- drivers/pwm/pwm-airoha.c                      | 116 +++++++++++++++---
- 6 files changed, 162 insertions(+), 15 deletions(-)
- create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
-
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+diff --git a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+index 0785b61bdda3..476f7241bb1b 100644
+--- a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
++++ b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+@@ -11,7 +11,7 @@ maintainers:
+ 
+ description:
+   Airoha AN7589 SoC GPIO system controller which provides a register map
+-  for controlling the GPIO and pins of the SoC.
++  for controlling the GPIO, pins and PWM of the SoC.
+ 
+ properties:
+   compatible:
+@@ -29,6 +29,9 @@ properties:
+     description:
+       Child node definition for AN7589 Pin controller
+ 
++  "#pwm-cells":
++    const: 3
++
+ required:
+   - compatible
+   - reg
+@@ -42,6 +45,7 @@ examples:
+     system-controller@1fbf0200 {
+       compatible = "airoha,an7589-gpio-sysctl", "syscon", "simple-mfd";
+       reg = <0x1fbf0200 0x100>;
++      #pwm-cells = <3>;
+ 
+       pinctrl {
+         compatible = "airoha,an7589-pinctrl";
 -- 
 2.34.1
 
