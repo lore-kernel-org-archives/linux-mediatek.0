@@ -2,63 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC891606A322
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 11:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD829606A32D
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 11:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YU+iV1TL;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=buqKstDT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ugk2GelH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=IwGU1xNw;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W7TvpYn0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
 	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kccSIvpXr0vUnH7bE3d5SdZBjAdn6hSuRh4hGP+rN1Y=; b=YU+iV1TLanlYPy
-	L78YbkHy7SkLoOXAGCGAB8wFpW7VT6P1JEqfniPgQajuuBnKefIVp41r3Y/dnadsQF0d7NDCYli44
-	Y7eLw3WsAgHPSuP4MxMslNzSXaIl6tLFgonX5gePSVO9plAITbAD3H8aO97KLFKGrRq6JbYl0fKY8
-	rdK87JSD6ofbenc9+y2T9dIyrZbY3Jj2D5HCOFeTngFu7MLT+w/8mt4/apVJQ2SstCu/n0KCS6GP1
-	8bmJfJrk9UTDCk/dyjsLeIZ+My4Y1iPWhMZKhWM+WQYkPG0RemM7xf1rBCRjvCxRfmn0pe7PvJEQM
-	8/6cjNI9e+FASv15M3nQ==;
+	List-Owner; bh=4uU2Xc4JwXq7XbXwS75KqSBCnRkpHRpM2NEtBTGDc/o=; b=Ugk2GelHLo0oJh
+	Udq/tG30HkITPELE9pQ30r2HqlyO8H2snLHBJTMxR3TMgORVGAXX1vG3HlejDVmmkZfhhL4JobL0C
+	fCHpSmNDMLCBv8pX7hPnyY4ePUgF3IsoLmbgpP682wObSF4Hw5Qa81BXfydzsM6h01ABAJ0AUXVTr
+	r5dZNeYgndD3JdYFUh9/v24+V5B6+IhpcQw2oRsm4En5/jCFJ/BZkLC/5F3e7RNIAChi2/plZRKCN
+	oopLaqP69VF1gaMP8ClIoXA4UC1mIubUdyJ4/TnTKzd1qiDO14opEs976ijoDQYkgrXAC9FY+DA49
+	Q5H7CYKuGDEFuxTJdvjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRlO-00000000Aeu-26AW;
-	Fri, 04 Dec 2026 11:47:42 +0000
-Received: from mail-10628.protonmail.ch ([79.135.106.28])
+	id 1xZRrG-00000000BON-1lFH;
+	Fri, 04 Dec 2026 11:53:46 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRkj-00000000ATK-39fF
-	for linux-mediatek@lists.infradead.org;
-	Fri, 04 Dec 2026 11:47:20 +0000
+	id 1xZRoD-00000000Avs-1Uo6;
+	Fri, 04 Dec 2026 11:52:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:To:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=4uU2Xc4JwXq7XbXwS75KqSBCnRkpHRpM2NEtBTGDc/o=; b=IwGU1xNwFJzBsqTmyV48nOL2Gf
+	q6xhoslC4IhByS2MLVfmt4hKdm9ZiRieTIN3bHkKRQLl+2x39xKHAR4Y2CyAgzkvAJ+fLIxmvNef8
+	r5ERgH+DIl/fv21j9hcyjxmuwz+pOdHaEkoieK//I3b8DwL+lHKKR19l+ICNEPGY58rxGiA5QiQui
+	YdlTxDFRx1AXCgze+Uy3YhsyTEmQ43G7yiO7cEOg1s+Z+e69ByM3r0OqGast6HHjoJw3EeEzZTKEF
+	ojmJKFNLkzXgk6vvVTdc9evrWRaLIruTRLmSP0dAhaSBznPecHEtj5F9BcZekBD1yfxS3bawpw93z
+	q/P2Sl3g==;
+Received: from mail-4322.protonmail.ch ([185.70.43.22])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZRoA-0000000ELnr-1Mti;
+	Fri, 04 Dec 2026 11:50:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796384798; x=1796643998;
-	bh=kccSIvpXr0vUnH7bE3d5SdZBjAdn6hSuRh4hGP+rN1Y=;
+	s=protonmail3; t=1796385024; x=1796644224;
+	bh=4uU2Xc4JwXq7XbXwS75KqSBCnRkpHRpM2NEtBTGDc/o=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=buqKstDTV/kmjNok26XK3uPxn+a7QSK1ic/WkUARjDBfAoYjEFQdzJFCnJC3TEXxR
-	 jSQU9q47wUJrBYAJSFj02iRUkbnznT78tEuw6B4FlWJ6fQBzizrwHhVpFBkqt0QU+m
-	 3aKmVsfDhi11ITIp7kYHe2sgB5irlUAXXgsUbhc1hrE6oqvGgihXj52zM9mtOfIu+W
-	 6nNf3gIn4JTZtU8Xj5f5cbPjSE3wjY4x1CjrH0fdjHfXiLQKpwya8i3ew+NlYHVoY6
-	 yOyNExylxbKGuM2VsZFwo1+oMDJMcpq+lyxuwy8RyJblbnXjR3f8Cx48CvUqSt2n0M
-	 fCspfQq8Y7PZw==
-Date: Fri, 04 Dec 2026 11:46:32 +0000
+	b=W7TvpYn0KmOEXPbeyswN2Iskeauxt+Xi8hDQeXpFMzD6xqOkmcIg06ttqMZYz582Q
+	 VDDhxns0eHaB+WxlS3nf3MPieE0qgW0rebSzLAzizTDiiBIXQm9tp0ezyLH+DYmfQe
+	 RlzAFH1lslAktUHg7jiD882eaEgWxvPuhGOOoL6EFyaIXHa2xgy/Iw+szE2Wo4Bq/3
+	 8Ofp7S6s8GrvTkZNkyDcouysk4kIfV5luzUEuRq+lGxOeIwyg676Rw4jPJGH5al6PY
+	 dD36+85ySDG8dVVVRhrjN5uZvzre2r844B52vZyTHuXCkb+JaHY2iz12gD8MudKHn/
+	 MpB2i6oDyFU/Q==
+Date: Fri, 04 Dec 2026 11:50:18 +0000
 To: bengris32@protonmail.ch
 From: Roman Vivchar <rva333@protonmail.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration support for mobile SoCs
-Message-ID: <i8wTZCUZPnZlzWAZh8xYdHpyqKGuvFQm63mgwsFGmLgAOFkOHSzmtnWu9VEPwbUGX-SSW-B4nxgbRQGsw6EahnEr-hrnR7KgAh_42sP0TKE=@protonmail.com>
-In-Reply-To: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch> <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
+Subject: Re: [PATCH 2/4] thermal/drivers/mediatek: Add support for setting sampling mode per SoC
+Message-ID: <4wTi9K04fnCrhDgrfFSk4ukt2BrKBvZqptwSbD0tb_-fwwBdCOU6AW5ZZtTTHleOM6dmRM1OQurmQqgWNtVjcHuwe4mIEB-Tp8V9DsAVaWA=@protonmail.com>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch> <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 2fd7e800c2e16275b97b3256e454c8bfd8d94083
+X-Pm-Message-ID: 250bbaa41cc61e6827d7d79efa8ad2234fbb3715
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_034709_139419_CB36C73C 
-X-CRM114-Status: UNSURE (   7.71  )
+X-CRM114-CacheID: sfid-20261204_115034_405522_5D07F562 
+X-CRM114-Status: UNSURE (   9.79  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.5 (--)
+X-Spam-Score: -0.7 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,7 +87,7 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -82,32 +96,24 @@ ull+bengris32.protonmail.ch@kernel.org> wrote:
 
 > From: Ben Grisdale <bengris32@protonmail.ch>
 >=20
-> The efuse calibration layout on mobile MediaTek SoCs (MT67xx / MT68xx)
-> seems to sit in between the V1 and V2 layout. Whilst it overall is
-> mostly V1, it has additional entries for ADC_OE, which is otherwise
-> only seen in the V2 efuse layout [1] [2] [3] [4].
+> The auxadc thermal controllers on MediaTek SoCs support hardware
+> sampling, controlled via the TEMP_MSRCTL0 register.
 >=20
-> The downstream driver's implementation for raw_to_mcelsius uses a modifie=
-d
-> version of the V2 calculations, with differences being: VTS value for eac=
-h
-> sensor and slightly adjusted constants / slope correction.
+> The sensors on some SoCs may suffer from a certain amount of
+> jitter between readings. To mitigate this, especially on mobile
+> SoCs, MediaTek usually enables this sampling functionality [1].
+>=20
+> Add a new member msr_sample to the compatible data for configuring
+> this on a per-SoC basis. No functional change intended for existing
+> SoCs as the default remains 0.
 >=20
 > Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/medi=
-atek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
-> Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/=
-mediatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
-> Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/line=
-age-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
-> Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/line=
-age-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
-> [rva333: select calibration value from the struct field instead]
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+atek/thermal/mt6797/src/mtk_tc.c#L898 [1]
 > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6595, mt6768, mt6797
+This makes thermal reporting more stable on the mt6797.
 
-Best regards,
-Roman
+Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
+)
 
