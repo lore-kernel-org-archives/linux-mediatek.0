@@ -2,121 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1998606A322
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 21:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA5C606A322
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 23:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zgbz/M3V;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UrME7ogB;
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=NSd9mBtv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=; b=zgbz/M3V89SgIU
-	Qq0XBNqndoZB6LCFscnK7D7fvq0xqwt44yTn8FezFpI3qyrmSDjrEYqnNZ0Ywq1RkSluTHxMpikfv
-	jbd9jkAtaF/QDQRE8g5EyQS6l4VK6tWPbyAd81ejaxJP3BqYDcPodE++RVB6Qz8R6gSFRrnu0+Wg+
-	szj9QR42a56TXrZAUhRe/e4znQ98rWV+ytOiAeIYbORzNTWz5lu9lilXl5wKSi5rYYlb8KhgDqhAL
-	iYqj2TX/7GrJIfnRdwAwIIgTrfA7zq1k93cPn6IrAjZAGIPDfP7MvzkcBZAhQe60Mt13z7BnKKWyM
-	m1wxcfQ6OtbW67+UWpWA==;
+	List-Owner; bh=mFQWYEaRGcJVzmy5fOhwVhX5UudPx9ugMBysM1xdJs8=; b=UrME7ogB4X7SBe
+	3a1Q7w+BT+HO6aONRBHVPdPX0EU6/Tnqull9RpS2TchZRXweDf/3yLPr/QwuqOThvEI/bkyLSYqMw
+	0BymTt2T3Okm7Ays1s6yD8ynlIF+C7u5L92ImsNF6CKu8IWNlaQ+mHeuiDsvoezVFo5GXC9GZ/g7t
+	Ak36PdCBtQ0+elYUlTQfRxipbQQ22Z0DYq9iWpyDrAm+mCA84+aDtYBh5IoIn3GWesAnr2TPxtI0c
+	BofZJUd4H1Xwgew0V8P51+NwRpqLWDe5Dl7t/yTXkjIgpn2Zi04IWxI1LNvSaxDIf0tQCdakKIhe2
+	186th7jqyU4dWHJiQKeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbCo-00000001bRt-3yQj;
-	Fri, 04 Dec 2026 21:52:39 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xZdBQ-00000001m4H-1P0s;
+	Fri, 04 Dec 2026 23:59:21 +0000
+Received: from out-152.mta0.migadu.com ([2001:41d0:1004:224b::98] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbBC-00000001awA-2RuW;
-	Fri, 04 Dec 2026 21:51:45 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 941651A1966;
-	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5A5106088A;
-	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38CA511EA17C9;
-	Fri, 04 Dec 2026 22:50:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796421052; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
-	b=S4okzAcHT2kgZ7xl49UZwpxeYBMaQhiZYwQ2777cgCjS+V5Mj4G9RncYgYJPRVSsDgbTFB
-	vRlVnCRmJgAGqAbMWHdLKb3DF2oDTP4yAIX6zA0KWSIwDU62U7YMIjjB3MZm6IRz8R5nbU
-	Tu/ZozscMyjXqdfoWZDEGg5y0QzkdQoTVYxox9bT8wtbjedYBJCVsdDUhgAjcJQhbaOR7A
-	DeItdRmenJgiMCW+WARaAbgxjNoeZJB3507I7Pd9hIlKX3/3biOdR8UuJ9f0UbFdv/8DGB
-	HYwpY4VGQqPjxRGv9xZiUx9oOzU4oMTglDQGB7hMHHZ+MFp+XGfiD9Uwm7oK8Q==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Joern Engel <joern@lazybastard.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
- Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Keguang Zhang <keguang.zhang@gmail.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Liang Yang <liang.yang@amlogic.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
- *_device_id arrays
-Message-Id: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:50:30 +0100
+	id 1xZdBN-00000001m3c-1lHn
+	for linux-mediatek@lists.infradead.org;
+	Fri, 04 Dec 2026 23:59:19 +0000
+X-Envelope-To: linux-mediatek@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=jtC39olOd9vGOrHa5rNGscXmm/5c8nDBfVp/5Ma1g4k=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796428754; v=1; x=1797033554;
+ b=NSd9mBtvDFZ8XBxrste41MgT6WFLxn9DitvPWR0qSakt+PIfCRJGDORZmNJr5VSlXOtSQEvL
+ 7DCyGXkj4KW+fpbzaL5E6KC7aGVlVHzc12jQCf8dHDX0ezRDVNPsB18v0YnpvTpUEVdnDzoqXb0
+ lmBGHjWLq6X2a0O8bgLo6HHqt+fIRQqvkkvt2QD6055bu5Vz5Ct+vs7QYc12ZCTmpbrNbj6WUUz
+ jsarY/mBfSZaNujcGD9UOO7y56hvYvgQgGqDjPhn0Y0kcFGWyKt957umyQhw1pXCfNiHMrTjZHh
+ d0N2O6dV84XAfcGkd4nW6hR2gO93wUtvYlZ1J0dE8Q73g==
+X-Envelope-To: linux-mediatek@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id bcc9e79780d00bf3;
+	Fri, 04 Dec 2026 23:59:14 +0000
+X-Mizu-Trace-ID: bcc9e79780d00bf3
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: Zhi-Jun You <hujy652@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Deren Wu <deren.wu@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	JB Tsai <jb.tsai@mediatek.com>,
+	linux-mediatek@lists.infradead.org,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH wireless 1/2] wifi: mt76: mt7925: let the firmware handle TX block ack
+Date: Fri,  4 Dec 2026 16:59:06 -0700
+Message-ID: <20261204235906.40978-1-lucid_duck@justthetip.ca>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179639218196.50044.14470548991559937611.b4-review@b4>
+References: <20261204020518.10166-1-lucid_duck@justthetip.ca> <20261204020518.10166-2-lucid_duck@justthetip.ca> <179639218196.50044.14470548991559937611.b4-review@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_135116_342238_0EEA7766 
-X-CRM114-Status: GOOD (  14.06  )
+X-CRM114-CacheID: sfid-20261204_155917_901024_AABB2A5C 
+X-CRM114-Status: UNSURE (   8.63  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,52 +81,45 @@ Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 16:18:46 +0000, Pawel Zalewski wrote:
-> This series is converting lists that contain the *_device_id structs,
-> to make use of named initializers (which they do not use currently).
-> This work is part of the on going effort in the kernel associated with
-> device-ids [1]
-> 
-> The plan is to convert *_device_id::driver_data to have an anonymous
-> union, like it is currently introduced for PCI and I2C device ID tables
-> and already converted in ieee1394 and zorro tables. The goal is to
-> increase type-safety (most of the existing casts are gone),
-> to improve readability and to make use intent a bit more clear:
-> 
-> [...]
+On Fri, 04 Dec 2026 21:49:41 +0800, Zhi-Jun You wrote:
+>> +	MCU_UNI_EVENT_BA_OFFLOAD = 0x2c,
+>
+> How did you figure this out?
 
-Applied to mtd/next, thanks!
+MediaTek's vendor driver defines it and its three reports:
 
-[01/10] mtd: maps: pismo: Use named initializers for i2c_device_id
-        commit: 749734102285f2a974c3ab9b2ff053f05643d0a2
-[02/10] mtd: spi-nor: Use named initializers for spi_device_id
-        commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
-[03/10] mtd: maps: int0800: Use named initializers for acpi_device_id
-        commit: f74b5c5ad88e6c69909b143e444a544ac497dee8
-[04/10] mtd: spi-nor: Unify of_device_id list terminator and padding
-        commit: c6cac3eb1433d8689d295016d0631ca528ae8763
-[05/10] mtd: devices: Unify list terminator for *_device_id lists
-        commit: 848bff8ba71a94f86d9c34cd7607bab92e2684e4
-[06/10] mtd: nand: raw: Unify list terminator for *_device_id lists
-        commit: 7cea719d10fd6f9000b05515ab65f7bce1abdb94
-[07/10] mtd: hyperbus: Unify list terminator for *_device_id lists
-        commit: c27bb0a65dea246f39ee44476dae7d15a10c3ce3
-[08/10] mtd: maps: Unify list terminator for of_device_id lists
-        commit: 26a05d669a55e6b42e5efb0494840ba3e2fac1a7
-[09/10] mtd: nand: Unify list terminator for *_device_id lists
-        commit: 0e339e7eb6ee15bb0a9a070432d2535068f2b0e9
-[10/10] mtd: parsers: Unify list terminator for of_device_id lists
-        commit: f74ef178391e7f3847202b2394a25d335d2073cf
+https://github.com/MotorolaMobilityLLC/vendor-mediatek-kernel_modules-connectivity-wlan-core-gen4-mt79xx/blob/7f93dfc5b08f/include/nic_uni_cmd_event.h#L2194
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
+Tracing then showed 20261126 sending it, and 20260813 and 20261016
+never.
 
-Kind regards,
-Miquèl
+>> +		dev->fw_ba_offload = true;
+>
+> Doesn't look right to set this with every event.
+> Wouldn't this always be true with latest fw? Maybe set this somewhere
+> during init?
 
+With 20261126 it is, and the flag is never cleared, so setting it
+again changes nothing. I keyed it on the event because that is the
+firmware saying it runs block ack, with no version check.
+
+For init there is one candidate. On a Netgear A9000 the capability
+reply differs in one byte between 20260813 and 20261126, the first of
+tag 0x48:
+
+	20260605   0
+	20260813   0
+	20261016   0
+	20261126   1
+
+Two loads of each gave the same reply. I can't find tag 0x48 named
+anywhere. If you or Felix prefer it at init, v2 can read the tag there
+and keep the event as a fallback.
+
+Devin
 
