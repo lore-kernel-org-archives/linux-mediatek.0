@@ -2,150 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B4C606A32C
-	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 18:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71808606A32F
+	for <linux-mediatek@archiver.kernel.org>; Fri,  4 Dec 2026 18:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dxWgDK3E;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Ngzdlzkv;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=XU8iH6fq;
-	dkim=neutral header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zmYySDou
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tcLD1P1E;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPoY5cWi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=dxWgDK3EutWKej
-	ntqDQavRKO2k2G9a5eqzZ5n3ceSSxTU2Xl5Rs+80005SxkmT9jImhyyyBhmr4K2Yjd/DzVIwCiTN2
-	tpma8tsoJI9atV4ZTl9rryqT4v+6mIMYv1socfESHZadqFJCAcQ3lZN4PCX2o1sgC7yQsY9/7BfHo
-	sxONOMRD3PevqywHxa/ogEawJlmQ7Fhny+8MzAZhV+2X5TBnt7Kj3eh1BF7++CDvOiUTcFPQnEFYq
-	NrA4PuiqM/U/uSYIOIDLmiHXFAIM3AVl2ihFV5PoJqKKkfmt56CxPot67kjf1nyx6IQAaBQx6V1wn
-	/kts6Kzn8ucoABmUk+WQ==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=; b=tcLD1P1EHz/pjw4GHJ34JhYuNt
+	LAMHbY89oeCEiM+MejKzqySGMww5JAKf2pg+BsXYE9aIoQWVJTyvPAD2OBiUPRHBXiNYXUUKYOSll
+	sT+ECfyiiV33tDpFf5PITN4MzBzOoEwuBgUDJYHuJCX0bYK63bB8t2UspByuhmqVyRObDsv/elKiy
+	z0U0IRawhMl0AUD/7axS8JD3x0uhX/zrpXtF0rJlGKbgOq3XSrLmyY5gTehshYJTtlHKw+X+/l0iL
+	8VH3hFbp1YjrMFTJdHoYifJXoYL39F/xK03/Os5mJ2A5mi2nd5ZSUyvfoY7+YeX4OAGLI8rlfZApV
+	xEJ7j+Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXxR-00000001A2a-1CxL;
-	Fri, 04 Dec 2026 18:24:33 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZYMS-00000001DBW-47zG;
+	Fri, 04 Dec 2026 18:50:24 +0000
+Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXqi-000000019lS-3RUy
-	for linux-mediatek@bombadil.infradead.org;
-	Fri, 04 Dec 2026 18:20:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:MIME-Version:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=Ngzdlzkv/l2n75ZnVT093MQzqj
-	2OYATZdjwA/sO4+R5DFvYGotDzogBrafn/wg8eBlpkzwh8Kazh+lp1VesEnOA/s76A+B9WACn6+w9
-	MDU9RbrBlt7+1OvArcQYqkz5oYZymVZy9DHjJUDbV90KnWX6Be+vDnpkA/pbGED8IUDBFlQ3cxzHF
-	Zmr8F49cHR/HYGMd+n3stBnODh0TWROHd639oNFs1ZVib03kdelf0fE5QoEf9xf0YkMkHQ5cP9dKI
-	IGG7dLXEDjiSRjP/mTDKkr8dKYdX16PQH88KVbEld4O5dhrGlghk/dEGJwqqMiPOe9DxYfj5GWbGZ
-	tdE0mFEQ==;
-Received: from fout-a1-smtp.messagingengine.com ([103.168.172.144])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXqe-0000000EgCm-3DqT
+	id 1xZYMP-00000001DAe-2rJx
 	for linux-mediatek@lists.infradead.org;
-	Fri, 04 Dec 2026 18:17:35 +0000
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfout.phl.internal (Postfix) with ESMTP id 129B5EC2BE8
-	for <linux-mediatek@lists.infradead.org>; Fri,  4 Dec 2026 13:17:28 -0500 (EST)
-Received: from phl-imap-03 ([10.202.2.93])
-  by phl-compute-08.internal (MEProxy); Fri, 04 Dec 2026 13:17:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796408248;
-	 x=1796494648; bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=
-	XU8iH6fqnuJyAoBfrl92fBJANSMZmDMWzxjWfua1AWfVVyVhVQyKTKMiEz5NE5Ig
-	dfixHXr2D47s4kIjNkkRHdBtUuBMDJ670ElfBTJvvGU+hPffauL6jjTZzr+sAfVT
-	ue3XGQ7OjrjqHNhVsjb0u6kqbcZxT6gB/IFzuv/N8tgBqPZf0zj3/5zehk8BzgvL
-	jMLoLRJ55VmiJDAUDrjff+/nMcPyUAhQxENdKjZXX6S3bf9lDgYfbXAM+1G1akju
-	QEuLthw270MKmD7LfZi9Q6zPyLyLsdN5AKfNLyQXmUya9Y3ZlDDyEAWuFzra/978
-	R2pJbCRp/tbSQCPitZa4Gg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796408248; x=
-	1796494648; bh=UFTcFJyb3GaN9snWenITyeSa+YOdE8wMP2bz64KFnNM=; b=z
-	mYySDouIs1Bhf47B8s4ZpPgV0yfaDEv+MdhR4FK5QZWg6tfqZ4jdPBxCRCR6urqe
-	dWWd2kgt4iRY9Qz5WlpWLWljijDQAuGci2HDR4VkYQu/NrOShzu45sqI4X5x9B5p
-	kq9SrxzXnZm/BgGxKJ2b2vW7jdtXzf33WD93jShQZ0s2deUdX78ATgiNXGaud1cC
-	2cbn2szRWSRR633wqL8B+Lnb11ydTDzJ/0OMiE5bxg/jcBzOAALxTYQNLV748sbE
-	cPzm/qBhZEL+7yzh07Q0bmqT08y2NgCKDCP9CX7IdhPvN7pOxDrZg2+BRAS/7ThO
-	m0t9kAU/eWaSeLycUaj3Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796408248; d=fastmail.com;
-	mf=PGNyaXN0aWFucGFjaGVjb0BmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LW1lZGlhdGVrQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm1:rsa-sha256:DuQJMoA2Axy2/Ia6QFC4oLq/G2MADs3rLOJAEZIP4pvZBSS
-	8vEUw5mdGxV1I5yYTlYNywlFZXFS3uV7Nl/fSXOOhCNg7KpwIqujuERoOG/utdeJ
-	oSNfK4cp8QecVDbvvkVZFDrDMr1jhszy66FAvyJpHDuT+oR/GbUxi+vqFCsBP74e
-	2gwutihvMLGS330cv/Q/rj2I43PsoK6RwBtpGFsWK6nn9/l+GhZ5HwnzHYi7te7T
-	fp4KTU0KU8pQo36j03c5j7KMOcVQMrId57/onoKqpU8J5xz4GKqDwi1JCopoSNsz
-	J/bf53CmnDw1CBN8fZlmYXbG0JYG5HgktYLA4Gw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qraVjavDd9DOpCLB3/Pq4t05Y63IZAkUEpQyJqgh4yw=:SBoIBZ/+Us/LwdM1e523Yh9cTgd4I/xoOCKZE+UUlrI=;
-X-ME-Sender: <xms:tgMTa9QS8fSno3yHXX4J31NWlXLU9xZLUGqD2Yy_4LjNYbXstDe-9Q>
-    <xme:tgMTaxlQjvDxiSzHsrYzWQw-oQJexjG28_g1EngOM5O4NW5QviOXCuY78OtAJAEU8
-    dBrOOOVWGp963QlCI781VsY_HDrp5qUShcI56WYJPt8ORmkjag7XdYS>
-X-ME-Proxy-Cause: dmFkZTG4Bgp/P9AWSo3JhMvpIs8N3q8ta+nVDkmLRFJjPWr4113UDmCcMDnb5u+qn1Mlhh
-    OoOy1Z4mhOFlWvVh2QqMu8WvjwIRGKierzCxubttfBHBCSrRobOYBzJrC/WTBpWCYipbu1
-    h4wudXADQcms+Wc0PSAlLPEmoNZmqs1wboDuHufOYFNgKuZgAiSs4FDyLWKDs9AvK2NuFy
-    NEwnZqdoC1o+kBQTqBt8ZA6V3wer+F0YArIK+75zTgmo64dZO2zXj9qioCdEfKu5AAl5+b
-    VN52Uvmum6MJZ0wGxgZXF2C5EJBdgR+6Dyh/UEnfWhl9YP/bV7Q0kDTa9BpDn+TVKVqUBB
-    a8zuArEzrl+tU2MOnSTsNbPPYu/I0hdpXZxE1umH/KhOoaV/xN0T7AcRhPZjBDrJakuU8O
-    x/yXCh4tZeODgIGpZb34elNP1iXWQ1Mf08Ghl4axme/MNgqQwSsRKZCfJ2XemAhL/Qr3il
-    Ev0sdFUToZJmCpOv/eBklIL7XDAdOly5aMTVxtK2ZxIDQVxIu6pAoGkC54mZREHFsQCTdT
-    nBzZwCWBkhgvKz3hYyDmxEYaAr3n3FkO3o4kFg70Skdap5R53y+pUsSDSgAc9eFZ5IQ93P
-    xOMFE9a6vVkHGwpFh3cZ6O/t7Hc5iVA7KqLoePazS02gXRXvHPyJyLsesfiA
-X-ME-Proxy: <xmx:tgMTaxNVmZ-rDgq4UvmpE71QVf_IrLHy2sIs5WZTwAeGkSi2DyaWCQ>
-    <xmx:twMTa6XJpvDNngxNRRLhahU1x5ei35NTOUtorujxC4iVbznZHmI2mg>
-    <xmx:twMTa8g6Osc_irowyZwDrGZDZhZbwzAG91AQpcuJUUEabxxd540Bsw>
-    <xmx:twMTa7hWaCpw73qQOpNxIui1sVaWRAZOWy-m6G3lsV7zOXcUVPhPkA>
-    <xmx:uAMTa3Y7V0hQI9Jn7w_1y44zKdXmbpf0t2HldmTjKI28ngiZyw5GMcTU>
-Feedback-ID: i3a0e4abe:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D7AD718E006C; Fri,  4 Dec 2026 13:17:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Fri, 04 Dec 2026 18:50:23 +0000
+Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-170135e43c7so2609016c88.0
+        for <linux-mediatek@lists.infradead.org>; Fri, 04 Dec 2026 10:50:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796410220; x=1797015020; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
+        b=PPoY5cWiuXrknc15yEiPMce4WnCd9im/+ReRhVYZFSpx72afdVz9zuLQP6E5o79s+T
+         bzfeYshmqjRtrLEPaLsuA+dmfo18ATZwnfe1CCMYbCtx9rWH461zjZzwbSDvd5khCv2w
+         dzzjif+f4657822GT7fjh7hbYygfKXVfxcxDsITt9M48XjIFVp+61w3NsJ/mBt9bjGLZ
+         3syqFXdOjmf4Wil8FaP5j6YZcr+MyWkoJL0AZ8Ub1lnbiYvCqR5Qfdif32Zhm06Cmpu+
+         /37uKcjNuu2Ou9hn9n7QKeFG2uqG0R2oGm+Tk1RaxPsFH78PdMVRxMJ8ngWqp2us1Eif
+         lKqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410220; x=1797015020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sAQXs2JQrS47cSww86dtKsAvLzW4EGx+plSbMGsrAlY=;
+        b=Lr0iK2s/73987yFwRzPteivWCQ1M+WYUfLo0Pd6y+5aduHeYoUQF/Mc2V4hSj8oUyr
+         o4T846tQu0Ivvgi+efBgsbQ29v+P/XBVyDAj7LRzT4QX6r5iUJervIYONjze0dbFSbMp
+         dOL05vH/DLXo7eSbDaUJet9zZxhN/2YufKeir8nUpJodgfDAuLzB3aedTQggGWkLXWFt
+         fXxEVE5XMS0xYEMaiRRkl7ZnG/yfiC5lMoCqIaEE0nF1poToX4OVhbuLsgoO0IlTnAgr
+         dcSMCZeFaznR+jrvCv+dmQvd3sOdZcy4/d2o9aY1o111LgLQuzYeQvukBxR5CPOoYEqp
+         qbaA==
+X-Forwarded-Encrypted: i=1; AL+hErFCeEoiuJbzBJWgBDud29nqmBSI763yi9sCUQ0NTlgPPmq87TGF5Q9tDyFMeo1NeJ3t7odawN8QYlFk0SDPAg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9B7qvsLBY5EcpwfSORfK/f1NWzxPruS7tLduXzrB3iy6V8aTPS
+	9BFo1F150pdrNtf9JJpFgAUZkJdBBDuFxFVHaB860WZdmh+kWuyeSR6L
+X-Gm-Gg: AZFdTZdzFEI4yroz3l41+/174BUVe9TMcwWPvAJ0zsefHVmkUopxQDO/QHxbQ+IDmUZ
+	D6KYO4K5Chhxl6wKaVXxwsyYTHWFvFIO3F2YcmtSqCKKpxv/DzWdkjUVB+UGtdJNzLEvdz60D3W
+	namjL+zKjxAWiexrWnT9fkXYAR7uST2xCGIPJHH10DoQy41EBJlyditMwbXutZqqnVsdXLZknc6
+	K/qZ2PXLl8O40wsQu4GNITAef32mL849Baa0BPh5AUdXvaEgYQOeMZKk4RNC34dQbNEOyO9HDxu
+	UAuNxLSEsHYkC1Rt53kgx0WAjyxSspEtraNIxJZYYmOmkHz1QN5uM0xal77afHU84H9+SwgDGSF
+	3osC31AYF1q5uTbVX4+PAVlKeU0nHKFRsfpFL0QGXXH9VYcKRtMYDwPgmvSHAQisJWMmm7aef7n
+	cp+SsObAEDydcCMJycZpAi78CGq9FOh2c1RRpkNDa+LFaIiojZuPzS+mBZwbIb4cEkT6MVBP2XY
+	IP+DqeQd3zAKeWd8OcGVcidkyG0D2bj+fh9x9pYqlO89mWoOv10cuqGklLzkqYb0kcgWLj8Ksc2
+	y8eHWVyb8l7ql8zYNop8vR/mB1ukEhceXCCgni0I7pf75U7QcPvbdq5zIhAvjP74izNy
+X-Received: by 2002:a05:701b:424e:20b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1b5d710d5c2mr3082777c88.31.1796410220172;
+        Fri, 04 Dec 2026 10:50:20 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm9944981c88.8.2026.12.04.10.50.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:50:19 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] Bluetooth: btusb: Use a PM reference during QCA memory dumps
+Date: Fri,  4 Dec 2026 10:50:16 -0800
+Message-Id: <20261204185017.1687516-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A1-x0njZ8fEZ
-Date: Fri, 04 Dec 2026 12:17:05 -0600
-From: "Cristian Pacheco" <cristianpacheco@fastmail.com>
-To: "Mario Limonciello" <mario.limonciello@amd.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>
-Cc: "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "Thorsten Leemhuis" <regressions@leemhuis.info>
-Message-Id: <def5e9e5-e3f8-41ff-ae79-82d022cdebb7@app.fastmail.com>
-In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
- <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
- <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware
- 20261124 on 7.3.x; fine on 6.18 LTS
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_181733_736884_1C47EDFD 
-X-CRM114-Status: GOOD (  28.14  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261204_105021_729461_1C23D80F 
+X-CRM114-Status: GOOD (  20.30  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,206 +103,115 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+handle_dump_pkt_qca() calls usb_disable_autosuspend() when a QCA memory
+dump starts and usb_enable_autosuspend() when it ends. Both change the
+autosuspend policy that user space sets through power/control, and
+their kernel-doc says that the caller must hold the udev device lock.
+handle_dump_pkt_qca() runs in the receive path, from URB completion,
+where that lock cannot be taken. The enable at the end is also
+unconditional: after a dump, autosuspend is on even if the user set
+power/control to "on" or loaded btusb with enable_autosuspend=0.
 
-On 12/4/26 08:22, Mario Limonciello wrote:
-> I didn't do any commits.  I accepted pull requests from the robot from
-> Mediatek requested firmware changes.
->
-> If a revert is needed and Mediatek agrees; send a PR with a revert.
+Keep the device awake with a runtime PM reference on the interface
+instead, as the reset path does with BTUSB_RESET: take it with
+usb_autopm_get_interface_no_resume() when the dump starts and drop it
+with usb_autopm_put_interface_no_suspend() when it ends. Both may be
+called in atomic context. A new BTUSB_DUMP_AWAKE flag makes sure that
+the reference is taken only once, and btusb_disconnect() drops it if a
+dump never completed, since the USB core does not reset the usage count
+of an unbound interface.
 
-Thanks, Mario, that makes sense.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-Sean, Ryder, Shayne: do you agree to a revert? Because main now also
-has 15110556 (which is still broken), the revert would put both files
-back to the 3c11e660 blobs (20260813113015a / 20260813113118), which
-work with both 6.18 and 7.3. I will prepare the merge request and post
-the link here. An Acked-by from MediaTek on it would be enough for it
-to be merged.
+Fixes: 20981ce2d5a5 ("Bluetooth: btusb: Add WCN6855 devcoredump support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
 
-If you would rather fix this on the firmware or driver side, I can help
-with that too. 6.18.65 works with the new firmware and 7.3.x does not,
-so the driver change that matters is somewhere between those two
-versions. I can bisect the kernel with the new firmware to find it if
-that would be useful, or test a new firmware build.
+Notes:
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
-Thanks,
-Cristian Pacheco
+ drivers/bluetooth/btusb_main.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 95398e2ca098..468415530e3e 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -1016,6 +1016,7 @@ struct btqca_data {
+ #define BTUSB_HW_SSR_ACTIVE	17
+ #define BTUSB_WAKEUP_BROKEN	18
+ #define BTUSB_RESET		19
++#define BTUSB_DUMP_AWAKE	20
+ 
+ #define BTUSB_PROTO_LEGACY	0x00
+ #define BTUSB_PROTO_H4		0x01
+@@ -3412,7 +3413,6 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
+ 	struct btusb_data *btdata = hci_get_drvdata(hdev);
+ 	struct btqca_data *btqca_data = hci_get_priv(hdev);
+ 	struct qca_dump_info *qca_dump_ptr = &btqca_data->qca_dump;
+-	struct usb_device *udev = btdata->udev;
+ 
+ 	pkt_type = hci_skb_pkt_type(skb);
+ 	skip = sizeof(struct hci_event_hdr);
+@@ -3444,7 +3444,12 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
+ 
+ 		skb_pull(skb, offsetof(struct qca_dump_hdr, data0));
+ 
+-		usb_disable_autosuspend(udev);
++		/* Keep the device awake until the dump is done. This runs in
++		 * URB completion context, so hold a PM reference rather than
++		 * change the autosuspend policy, which needs the device lock.
++		 */
++		if (!test_and_set_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
++			usb_autopm_get_interface_no_resume(btdata->intf);
+ 		bt_dev_info(hdev, "%s memdump size(%u)\n",
+ 			    (pkt_type == HCI_ACLDATA_PKT) ? "ACL" : "event",
+ 			    dump_size);
+@@ -3482,8 +3487,8 @@ static int handle_dump_pkt_qca(struct hci_dev *hdev, struct sk_buff *skb)
+ 	return ret;
+ 
+ out:
+-	if (qca_dump_ptr->ram_dump_size)
+-		usb_enable_autosuspend(udev);
++	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &btdata->flags))
++		usb_autopm_put_interface_no_suspend(btdata->intf);
+ 	qca_dump_ptr->ram_dump_size = 0;
+ 	qca_dump_ptr->ram_dump_seqno = 0;
+ 	clear_bit(BTUSB_HW_SSR_ACTIVE, &btdata->flags);
+@@ -4893,6 +4898,10 @@ static void btusb_disconnect(struct usb_interface *intf)
+ 	if (test_and_clear_bit(BTUSB_RESET, &data->flags))
+ 		usb_autopm_put_interface_no_suspend(data->intf);
+ 
++	/* Drop the reference of a firmware dump that did not complete */
++	if (test_and_clear_bit(BTUSB_DUMP_AWAKE, &data->flags))
++		usb_autopm_put_interface_no_suspend(data->intf);
++
+ 	if (intf == data->intf) {
+ 		if (data->isoc)
+ 			usb_driver_release_interface(&btusb_driver, data->isoc);
+-- 
+2.25.1
 
-On Fri, Dec 4, 2026, at 8:22 AM, Mario Limonciello wrote:
-> On 12/4/26 01:40, Thorsten Leemhuis wrote:
->> On 12/2/26 21:46, Cristian Pacheco wrote:
->>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
->>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
->>>
->>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>
->>> Thanks, Thorsten. Issues appear to be disabled on that project: there
->>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
->> Ohh, that must have changed recently, as I think the path I outlined
->> worked a few months ago for two other reverts (or I'm confused). Anyway,
->> no problem, in that case lets get Mario into the loop:
->> 
->> Mario did some of the most recent commits, can tell us what the right
->> approach is, or maybe even directly take care of the revert.
->
-> Hi,
->
-> I didn't do any commits.  I accepted pull requests from the robot from 
-> Mediatek requested firmware changes.
->
-> If a revert is needed and Mediatek agrees; send a PR with a revert.
->
-> Thanks,>
->> Ciao, Thorsten
->> 
->>> Two updates:
->>>
->>> 1. Culprit commit in linux-firmware
->>>
->>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
->>>     20261019.
->>>
->>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20261016232915a / 20261016233029, first
->>>     shipped in tag 20261124.
->>>
->>>     The versions match exactly what the driver logs in the good and bad
->>>     cases.
->>>
->>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
->>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
->>>
->>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
->>>     (the driver logged Build Time 20261126112940a / 20261126113102):
->>>
->>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
->>>       tx packets 33 / tx retries 196 / tx failed 14
->>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
->>>       no DHCP lease
->>>     5 GHz, 5785 MHz, signal -31 dBm:
->>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
->>>       tx packets 27 / tx retries 85 / tx failed 0
->>>
->>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
->>>     still unusable.
->>>
->>>     For comparison, same kernel and AP with 3c11e660:
->>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
->>>
->>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
->>> linux-firmware until a firmware that works with current mainline is
->>> available? Alternatively, let me know if there is a driver change for
->>> 7.3.x that the new firmware needs. I am happy to test patches or new
->>> firmware builds.
->>>
->>> Thanks,
->>> Cristian Pacheco
->>>
->>>
->>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
->>>> On 12/1/26 04:09, Cristian wrote:>
->>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
->>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
->>>>> completes the 4-way handshake but never gets an IP (almost every TX frame
->>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
->>>>> heavy retries. Downgrading only the firmware fixes it on the same
->>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
->>>>
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while  describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>>
->>>> Ciao, Thorsten
->>>>> Hardware / software
->>>>> -------------------
->>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
->>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->>>>>    Driver:    mt7925e
->>>>>    Distro:    Arch Linux
->>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
->>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
->>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
->>>>>
->>>>> Firmware versions (as reported by the driver)
->>>>> ---------------------------------------------
->>>>>    linux-firmware 20261019 (good):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
->>>>>    linux-firmware 20261124 (bad):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
->>>>>
->>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
->>>>>
->>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
->>>>> -----------------------------------------------------------
->>>>>    kernel           firmware   result
->>>>>    7.3.5-arch1-1    20261019   OK
->>>>>    7.3.5-arch1-1    20261124   BROKEN
->>>>>    7.3.6-arch1-2    20261019   OK
->>>>>    7.3.6-arch1-2    20261124   BROKEN
->>>>>    6.18.65 (LTS)    20261124   OK
->>>>>
->>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->>>>>    signal: -44 dBm
->>>>>    tx packets: 21   tx retries: 210   tx failed: 15
->>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->>>>>    NetworkManager stuck in "getting IP configuration".
->>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
->>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
->>>>>
->>>>> Broken case, 5 GHz (control, 5785 MHz):
->>>>>    Association and DHCP succeed, but TX is degraded:
->>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->>>>>           tx packets 53 / tx retries 305 / tx failed 7
->>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
->>>>>
->>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
->>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->>>>>    tx packets 45 / tx retries 29 / tx failed 0
->>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
->>>>>
->>>>> Since the receive side works and only TX is affected, and since the
->>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
->>>>> this looks like an incompatibility between the 20261124 firmware and the
->>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
->>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
->>>>>
->>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
->>>>> packet captures are available on request.
->>>>>
->>>>> #regzbot introduced: linux-firmware 20261019..20261124
->>>>>
->>>>> Thanks,
->>>>> Cristian Pacheco
->>
 
