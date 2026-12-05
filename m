@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE7E606A333
-	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 08:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB5F606A322
+	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 08:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=35OCcjL3;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EZnY6M6+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AZlvnoG9;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=A7dOicOK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vFFbNc8x25wDZuaNapct+ltoP/vtp5LPA0Az6Il3T4U=; b=35OCcjL3K1FeDXkCKHdi3lPISD
-	4i+VZzGPOjl5nt1WuzAz+kAg13u8TCrIfzPDfCmD7dd7S2jxcrmTwDtTd5yB8eiS0EQLDZeTdskUs
-	Ccd0zmJ5vHsNNNkFEcmF93BsYLbeKBmksBNsjrlNj81WMGV9Hj2ZUvqJt5KLL/YyIZrL0a1hsp5I5
-	ufKsxWU69BWwe8cFleKfeKkZRLUBlFMg0krOehZMhQAvRCFf+Vv1p2P/FHz5J+JAEG0jHcj5j30C+
-	HilcgXpfc7jc3uuAYnnlIrt/Ffeah2i8beFStNyBOAZLKpuDJ3yPNRQZPPij0/olE6oQyz0G8xVxz
-	Kcg3ye5w==;
+	bh=e8BUMeXgwn85oTWPje1neH+HxrJDLxnCUt3ajWUUp2k=; b=AZlvnoG9PVdpDusgx3Q4IttY7v
+	Ro7IGwTaNLZqWxKpH2wD4fnlbD6s1Dt19PZpNZY3BGMxiLlvjJsFELRwiZoqApLC9/AFjaYppYknx
+	1law60ktBaie2fhqCRUVw8j2Cjiox98rj8iN1LlbXVyVPcZ57AwQbciBFwvzVGI2Ax3X6WGB4KX7l
+	lE/0qGq3EmaepBioy4N8X6OkN90bS/Jwz+01e2LHmA2LNfe5Fr6zPQ+3KeI4KcR8eqCZziHIb+dDV
+	iZNvUBZ74lid11ycroUmlixQr39R2vwpif3/V6D7eE1xcWkJmqqthx2LNKvxNs5xIjvkLrDIxO17d
+	1zdMlfRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlED-00000002AJg-0bp9;
-	Sat, 05 Dec 2026 08:34:45 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xZlEL-00000002APl-2a4t;
+	Sat, 05 Dec 2026 08:34:54 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlDg-000000029sc-0znq;
-	Sat, 05 Dec 2026 08:34:15 +0000
-X-UUID: a3267600f08611f1a170bf5142e12a73-20261205
+	id 1xZlDg-000000029vd-3uDl;
+	Sat, 05 Dec 2026 08:34:17 +0000
+X-UUID: a40a2170f08611f1a36277631523a8d6-20261205
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=vFFbNc8x25wDZuaNapct+ltoP/vtp5LPA0Az6Il3T4U=;
-	b=EZnY6M6+uR1rrBozIdF3MKTViwzVZA4Ye+PpAdIXJOns5jmY4Kg97+SBFv7sGWWhuzQITT3rxrrT/OOH+HM6XcHed1BgS0c1y8GnXqh51cSUkTIXyvGdRz0ppUAJ8ekXfc/9ruzmzfoIBDbCAgxWv4scvTrOVf2LbzIeWByVarM=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=e8BUMeXgwn85oTWPje1neH+HxrJDLxnCUt3ajWUUp2k=;
+	b=A7dOicOKeMo/nSHRUnxSSMZnUgEk3RF0hbbSGpPORb90Qv1NyeaNtZoUOJu7Uj/H/vr/V/wgj/FY864ftxzuuHDdadqdOsnNqplQOihBh/jeaK1aOCMigbSzVEukLf8p+yU5egzuCJtzLp2yhIczS9Nr9sG2nRkHXtJTBbYDiPY=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:726ef805-1b25-4ef1-bd5a-6d7b81857c43,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:b463c631-f289-4656-bb36-27baf4489f11,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:e33b1dec-b1b5-4ba8-9b28-330c06559632,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:0a027e1a-ae4c-4a2b-b1c4-72e411efd0c9,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
 	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,18 +44,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a3267600f08611f1a170bf5142e12a73-20261205
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+X-UUID: a40a2170f08611f1a36277631523a8d6-20261205
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
 	(envelope-from <chunfeng.yun@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1104282097; Sat, 05 Dec 2026 01:34:07 -0700
+	with ESMTP id 574237989; Sat, 05 Dec 2026 01:34:09 -0700
 Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 16:34:05 +0800
+ 15.2.2562.56; Sat, 5 Dec 2026 16:34:08 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:34:04 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:34:07 +0800
 From: Chunfeng Yun <chunfeng.yun@mediatek.com>
 To: Mika Westerberg <westeri@kernel.org>
 CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
@@ -66,9 +66,9 @@ CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
 	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
 	<chunfeng.yun@mediatek.com>
-Subject: [PATCH v4 10/14] thunderbolt: Make nhi->ops optional
-Date: Sat, 5 Dec 2026 16:33:35 +0800
-Message-ID: <20261205083342.4009278-11-chunfeng.yun@mediatek.com>
+Subject: [PATCH v4 13/14] thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and TB_PORT_UP
+Date: Sat, 5 Dec 2026 16:33:38 +0800
+Message-ID: <20261205083342.4009278-14-chunfeng.yun@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
@@ -78,8 +78,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_003412_386307_34DABD48 
-X-CRM114-Status: GOOD (  18.46  )
+X-CRM114-CacheID: sfid-20261205_003413_132412_4F6A9F1A 
+X-CRM114-Status: GOOD (  16.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,184 +99,60 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit dd60fb487e55 ("thunderbolt: Require nhi->ops be valid")
-previously added a mandatory sanity-check in tb_nhi_probe() because
-ops->init_interrupts() was required for all drivers.
+When a USB4 router wakes up due to a device disconnect, there is no need
+to wait the full 2 seconds in TB_PORT_UNPLUGGED.
 
-Now that non-MSI-X interrupt handling has been internalized into
-the NHI core, simple platform NHI drivers that use native software
-Connection Manager may not need to supply any custom callbacks,
-leaving nhi->ops as NULL. So make struct tb_nhi_ops optional again.
+Although the USB4 specification does not define an overall timeout for
+Phases 2-4 (before the port transitions from CLd/TB_PORT_UNPLUGGED to
+Training/TB_PORT_CONNECTING), empirical testing across various devices
+shows that Phases 2-4 typically take at most ~200ms after router resume.
+
+Wait at most 400ms (2x margin) for the port to leave TB_PORT_UNPLUGGED;
+if it remains in TB_PORT_UNPLUGGED after that, treat it as disconnected
+and return early.
 
 Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 ---
-new patch
+v4: modify commit message
+v3: fix code style
+v2: new patch
 ---
- drivers/thunderbolt/nhi.c    | 27 ++++++++++++---------------
- drivers/thunderbolt/nhi.h    |  2 ++
- drivers/thunderbolt/switch.c |  6 +++---
- 3 files changed, 17 insertions(+), 18 deletions(-)
+ drivers/thunderbolt/switch.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
-index a2d5a5b13b9b..d8acc934a318 100644
---- a/drivers/thunderbolt/nhi.c
-+++ b/drivers/thunderbolt/nhi.c
-@@ -669,7 +669,7 @@ static struct tb_ring *tb_ring_alloc(struct tb_nhi *nhi, u32 hop, int size,
- 	if (!ring->descriptors)
- 		goto err_free_ring;
- 
--	if (!(flags & RING_FLAG_NO_INTERRUPT) && nhi->ops->request_ring_irq) {
-+	if (!(flags & RING_FLAG_NO_INTERRUPT) && TB_NHI_HAS_OP(nhi, request_ring_irq)) {
- 		if (nhi->ops->request_ring_irq(ring, flags & RING_FLAG_NO_SUSPEND))
- 			goto err_free_descs;
- 	}
-@@ -680,7 +680,7 @@ static struct tb_ring *tb_ring_alloc(struct tb_nhi *nhi, u32 hop, int size,
- 	return ring;
- 
- err_release_msix:
--	if (nhi->ops->release_ring_irq)
-+	if (TB_NHI_HAS_OP(nhi, release_ring_irq))
- 		nhi->ops->release_ring_irq(ring);
- err_free_descs:
- 	dma_free_coherent(ring->nhi->dev,
-@@ -918,7 +918,7 @@ void tb_ring_free(struct tb_ring *ring)
- 	}
- 	spin_unlock_irq(&ring->nhi->lock);
- 
--	if (nhi->ops->release_ring_irq)
-+	if (TB_NHI_HAS_OP(nhi, release_ring_irq))
- 		nhi->ops->release_ring_irq(ring);
- 
- 	dma_free_coherent(ring->nhi->dev,
-@@ -1030,7 +1030,7 @@ static int __nhi_suspend_noirq(struct device *dev, bool wakeup)
- 	if (ret)
- 		return ret;
- 
--	if (nhi->ops->suspend_noirq) {
-+	if (TB_NHI_HAS_OP(nhi, suspend_noirq)) {
- 		ret = nhi->ops->suspend_noirq(tb->nhi, wakeup);
- 		if (ret)
- 			return ret;
-@@ -1091,9 +1091,9 @@ static int nhi_resume_noirq(struct device *dev)
- 	 * unplugged last device which causes the host controller to go
- 	 * away on PCs.
- 	 */
--	if ((nhi->ops->is_present && !nhi->ops->is_present(nhi))) {
-+	if (TB_NHI_HAS_OP(nhi, is_present) && !nhi->ops->is_present(nhi)) {
- 		nhi->going_away = true;
--	} else if (nhi->ops->resume_noirq) {
-+	} else if (TB_NHI_HAS_OP(nhi, resume_noirq)) {
- 		ret = nhi->ops->resume_noirq(nhi);
- 		if (ret)
- 			return ret;
-@@ -1134,7 +1134,7 @@ static int nhi_runtime_suspend(struct device *dev)
- 	if (ret)
- 		return ret;
- 
--	if (nhi->ops->runtime_suspend) {
-+	if (TB_NHI_HAS_OP(nhi, runtime_suspend)) {
- 		ret = nhi->ops->runtime_suspend(tb->nhi);
- 		if (ret)
- 			return ret;
-@@ -1148,7 +1148,7 @@ static int nhi_runtime_resume(struct device *dev)
- 	struct tb_nhi *nhi = tb->nhi;
- 	int ret;
- 
--	if (nhi->ops->runtime_resume) {
-+	if (TB_NHI_HAS_OP(nhi, runtime_resume)) {
- 		ret = nhi->ops->runtime_resume(nhi);
- 		if (ret)
- 			return ret;
-@@ -1182,7 +1182,7 @@ static void nhi_shutdown(struct tb_nhi *nhi)
- 		flush_work(&nhi->interrupt_work);
- 	}
- 
--	if (nhi->ops->shutdown)
-+	if (TB_NHI_HAS_OP(nhi, shutdown))
- 		nhi->ops->shutdown(nhi);
- }
- 
-@@ -1226,7 +1226,7 @@ static struct tb *nhi_select_cm(struct tb_nhi *nhi)
- 	 * USB4 case is simple. If we got control of any of the
- 	 * capabilities, we use software CM.
- 	 */
--	if (!tb_acpi_is_native() && nhi->ops->select_cm) {
-+	if (!tb_acpi_is_native() && TB_NHI_HAS_OP(nhi, select_cm)) {
- 		tb = nhi->ops->select_cm(nhi);
- 		if (tb)
- 			return tb;
-@@ -1236,7 +1236,7 @@ static struct tb *nhi_select_cm(struct tb_nhi *nhi)
- 	if (!tb)
- 		return NULL;
- 
--	if (nhi->ops->add_links)
-+	if (TB_NHI_HAS_OP(nhi, add_links))
- 		linked = nhi->ops->add_links(nhi);
- 	if (!linked)
- 		linked = tb_acpi_add_links(nhi);
-@@ -1257,9 +1257,6 @@ int tb_nhi_probe(struct tb_nhi *nhi)
- 	struct tb *tb;
- 	int res;
- 
--	if (!nhi->ops)
--		return dev_err_probe(dev, -EINVAL, "NHI ops not set\n");
--
- 	res = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
- 	if (res)
- 		return dev_err_probe(dev, res, "failed to set DMA mask\n");
-@@ -1295,7 +1292,7 @@ int tb_nhi_probe(struct tb_nhi *nhi)
- 		}
- 	}
- 
--	if (nhi->ops->init) {
-+	if (TB_NHI_HAS_OP(nhi, init)) {
- 		res = nhi->ops->init(nhi);
- 		if (res) {
- 			dev_err_probe(dev, res, "NHI specific init failed\n");
-diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
-index 837bbc87c63f..a858d57b4d19 100644
---- a/drivers/thunderbolt/nhi.h
-+++ b/drivers/thunderbolt/nhi.h
-@@ -64,6 +64,8 @@ struct tb_nhi_ops {
- 	struct tb *(*select_cm)(struct tb_nhi *nhi);
- };
- 
-+#define TB_NHI_HAS_OP(nhi, op)	((nhi)->ops && (nhi)->ops->op)
-+
- /*
-  * PCI IDs used in this driver from Win Ridge forward. There is no
-  * need for the PCI quirk anymore as we will use ICM also on Apple
 diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-index 63ffc48738c9..760da4f5ebec 100644
+index e0bbdc5fb2f6..f25c358181dd 100644
 --- a/drivers/thunderbolt/switch.c
 +++ b/drivers/thunderbolt/switch.c
-@@ -254,7 +254,7 @@ static int nvm_authenticate(struct tb_switch *sw, bool auth_only)
+@@ -489,8 +489,9 @@ int tb_port_state(struct tb_port *port)
+  * Wait up to 2 seconds for a port to reach state TB_PORT_UP. If
+  * wait_if_unplugged is set then we also wait if the port is in state
+  * TB_PORT_UNPLUGGED (it takes a while for the device to be registered after
+- * switch resume). Otherwise we only wait if a device is registered but the link
+- * has not yet been established.
++ * router resume, Wait at most 400 ms for link to start connecting,
++ * if timeout, means the device is disconnected). Otherwise we only wait
++ * if a device is registered but the link has not yet been established.
+  *
+  * Return:
+  * * %0 - If the port is not connected or failed to reach
+@@ -500,6 +501,7 @@ int tb_port_state(struct tb_port *port)
+  */
+ int tb_wait_for_port(struct tb_port *port, bool wait_if_unplugged)
+ {
++	int unplugged_retries = 4;
+ 	int retries = 20;
+ 	int state;
+ 	if (!port->cap_phy) {
+@@ -519,7 +521,7 @@ int tb_wait_for_port(struct tb_port *port, bool wait_if_unplugged)
+ 			return 0;
  
- 	sw->nvm->authenticating = true;
- 	if (!tb_route(sw)) {
--		if (nhi->ops->pre_nvm_auth)
-+		if (TB_NHI_HAS_OP(nhi, pre_nvm_auth))
- 			nhi->ops->pre_nvm_auth(nhi);
- 		ret = nvm_authenticate_host_dma_port(sw);
- 	} else {
-@@ -2819,7 +2819,7 @@ static int tb_switch_add_dma_port(struct tb_switch *sw)
- 	nvm_get_auth_status(sw, &status);
- 	if (status) {
- 		if (!tb_route(sw)) {
--			if (nhi->ops->post_nvm_auth)
-+			if (TB_NHI_HAS_OP(nhi, post_nvm_auth))
- 				nhi->ops->post_nvm_auth(nhi);
- 		}
- 		return 0;
-@@ -2836,7 +2836,7 @@ static int tb_switch_add_dma_port(struct tb_switch *sw)
- 
- 	/* Now we can allow root port to suspend again */
- 	if (!tb_route(sw)) {
--		if (nhi->ops->post_nvm_auth)
-+		if (TB_NHI_HAS_OP(nhi, post_nvm_auth))
- 			nhi->ops->post_nvm_auth(nhi);
- 	}
- 
+ 		case TB_PORT_UNPLUGGED:
+-			if (wait_if_unplugged) {
++			if (wait_if_unplugged && unplugged_retries--) {
+ 				/* used during resume */
+ 				tb_port_dbg(port,
+ 					    "is unplugged (state: 7), retrying...\n");
 -- 
 2.45.2
 
