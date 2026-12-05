@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10251606A699
-	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 08:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C829360A5BE3
+	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 08:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g1qyS7JD;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XFKvhCOm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=COj6ODia;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hBkWOUDv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=m+I+LsU5wVqaA5RFfLxDs1XuFQukeQq9J4H4pyzLtWg=; b=g1qyS7JDuyz0jbfWgGlkWFW8fX
-	BWHVUYb2o9mVV4s4ptDVUPSpPm/WCPB/dYsgGQvvQGuzoKyHmR8fRbcWIrHpTMWnYxEd6zQ5pJo1l
-	ZEdTo1x/ituFxyykWx2X1+CHDqzcbJWGbOayUPpQS2oXGjWyQ0SGXdp0p11f4mT6lK5zoczyvmSZp
-	ITzFuAit3p/GwzbZxoP4mtJ8vOk5krYJjobSh0Pywe+nxkqvHFWRmttLEZu296qF6J4FCpPeDRvld
-	hw6D3LDSq3pHCdtZLjFNCa1JyO/LU7Crlox5BCOeyLqV4oc8s2sjBkRTjmWGMeH3fj6NyJMSMdVRx
-	vrCnufXA==;
+	bh=2mlsBHxzhOMGBtGQK0hKOC/NQrUh3vWDV0hraU8hfjk=; b=COj6ODiaoQ7QqrPwqHWrcDfWXy
+	tu2h91r0IGMle6M6A6KN7xEoM0MVUtqsUF0JvaNQst4NUJ4q3bReQZogFMMDApqvUa4XqG49iEvcI
+	lJgaMtvqhNFN1F0ktSVBKZ1MMNDUTK4RIL5BPV3eEyS5eyg4RtIuM4/agWiPMUGefXkmNgPZd55Sx
+	2MiRlniIFfdxs7SKPdPKAkEnmjcf+okopp+4isuSaqXIw3ebvo4zgvsusaKVkPsAqZa2VenUU1Mkp
+	+LjGciYGSR4SlbEMX0NasdfzCGPY/mL5OIF5Lx42eYSurwFEPvQ35erBzHj/YiAwmVJXcZI07ghoX
+	2Jweml4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlDg-000000029v5-0WIT;
-	Sat, 05 Dec 2026 08:34:12 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xZlDl-00000002A02-3NH3;
+	Sat, 05 Dec 2026 08:34:18 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlDb-000000029sd-2LR8;
-	Sat, 05 Dec 2026 08:34:10 +0000
-X-UUID: 9e442ac4f08611f1a36277631523a8d6-20261205
+	id 1xZlDb-000000029sc-3ZnA;
+	Sat, 05 Dec 2026 08:34:12 +0000
+X-UUID: 9ec74bdef08611f1a170bf5142e12a73-20261205
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=m+I+LsU5wVqaA5RFfLxDs1XuFQukeQq9J4H4pyzLtWg=;
-	b=XFKvhCOmZOUAXWjequD07fkPuk7+2yewU8LTSmp8Yz+TToCFV7ffTSkfoYu7vXapADhcYXWJT/2KWON8LY9FkAkwizI5ZAH43Wzfdj1tASoFMQQ64Ved9jBMfKkb0dWF89d7ppCOzWURN2XxCRnhFaB/7jSfTxFHGo5shdQdIT4=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=2mlsBHxzhOMGBtGQK0hKOC/NQrUh3vWDV0hraU8hfjk=;
+	b=hBkWOUDvQdsNVSHRdxg+4+ZGrrm2IIMS8iUUjfJZfxYcEoA4OeuyQ0gpTkQP531PBfDN78ShvY6RuYloxmyAFaeSc3Vwp5vGNUN32pQMKQLkf9mxsSAF54M2a40FS1R6UVT9GrFYd6EuePNPcPirJFAptB8GBBzCQvCstIhMcwg=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:7d07b6e9-7cfe-4b50-8d3c-66fad885f164,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:a99da78a-a998-43e3-904e-d269a385a2de,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:6e63c631-f289-4656-bb36-27baf4489f11,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:d36851b,CLOUDID:d1017e1a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
+	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9e442ac4f08611f1a36277631523a8d6-20261205
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
+X-UUID: 9ec74bdef08611f1a170bf5142e12a73-20261205
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
 	(envelope-from <chunfeng.yun@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2127481207; Sat, 05 Dec 2026 01:33:59 -0700
+	with ESMTP id 524210689; Sat, 05 Dec 2026 01:34:00 -0700
 Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Sat, 5 Dec 2026 16:33:57 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:33:56 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:33:57 +0800
 From: Chunfeng Yun <chunfeng.yun@mediatek.com>
 To: Mika Westerberg <westeri@kernel.org>
 CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
@@ -66,18 +66,20 @@ CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
 	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
 	<chunfeng.yun@mediatek.com>
-Subject: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and modularize PCIe NHI
-Date: Sat, 5 Dec 2026 16:33:25 +0800
-Message-ID: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+Subject: [PATCH v4 01/14] thunderbolt: Fix error handling and unwind paths in nhi_probe()
+Date: Sat, 5 Dec 2026 16:33:26 +0800
+Message-ID: <20261205083342.4009278-2-chunfeng.yun@mediatek.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_003407_684539_0D12DE45 
-X-CRM114-Status: GOOD (  17.22  )
+X-CRM114-CacheID: sfid-20261205_003407_900512_F06F2D56 
+X-CRM114-Status: GOOD (  14.24  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,172 +91,133 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Historically, the USB4 / Thunderbolt subsystem has had a hard dependency
-on PCI, bundling the core framework, the PCIe-attached Native Host
-Interface (NHI) driver (pci.c), and the Intel Connection Manager (icm.c)
-into a single module (thunderbolt.ko).
+Currently, nhi_probe() has several issues in its error unwind
+paths:
 
-Modern ARM64 SoCs (such as MediaTek MT8901 / MT8992) integrate the USB4
-host router and NHI directly as a memory-mapped platform device described
-via ACPI ("ACPI0015"). Furthermore, embedded and SoC-based platforms
-often lack PCIe-attached host routers and do not require Intel ICM
-support, making a mandatory PCI dependency and bundled PCIe code
-undesirable.
+1. Incomplete cleanup on failure:
+If an error occurs after interrupts are initialized, such as in
+nhi->ops->init() or nhi_select_cm(), nhi_probe() immediately
+returns without calling nhi_shutdown().
+This leaves resources uncleaned:
+- Hardware interrupt registers remain unmasked.
+- Any scheduled nhi->interrupt_work is not flushed before the driver
+  core frees the tb_nhi structure, risking a use-after-free.
+- For Ice Lake PCIe controllers, icl_nhi_ops.init powers on the
+  controller, but icl_nhi_shutdown() is never called to turn
+  force-power back off, leaking power.
 
-This series:
-1. Fixes an initialization race and error unwind issue in nhi_probe().
-2. Refactors and encapsulates internal subsystem interfaces (interrupt
-   handling, router device type checks, bus walks, and teardown).
-3. Decouples PCIe NHI and Intel ICM support from the core framework into
-   an opt-in module (thunderbolt_pci.ko).
-4. Makes struct tb_nhi_ops optional for simple drivers.
-5. Introduces a standalone platform NHI driver (thunderbolt_platform.ko).
-6. Improves link training timeouts and disconnect handling under dynamic
-   runtime conditions.
+2. Fragile initialization order:
+dma_set_mask_and_coherent() and spin_lock_init(&nhi->lock) are called
+after nhi->ops->init_interrupts(). If a hardware interrupt fires
+immediately upon registration, nhi_msi() schedules interrupt_work,
+which acquires &nhi->lock before it is initialized. Furthermore, if
+DMA mask configuration fails, interrupts have already been allocated
+and must be torn down.
 
-Overview of Changes
-===================
+Improve the probe sequence and error handling:
+- Move dma_set_mask_and_coherent() and spin_lock_init() before
+  nhi->ops->init_interrupts(). If DMA mask setup fails, exit early
+  before interrupts are enabled.
+- Handle post-interrupt error paths by nhi_shutdown().
 
-1. Standalone Core Bugfix (Patch 1)
-   - Fixes initialization order and error unwind paths in nhi_probe().
-     Initializes &nhi->lock and configures the DMA mask before enabling
-     interrupts to prevent race conditions with early interrupts, and
-     consolidates post-interrupt failure paths to invoke nhi_shutdown().
+Fixes: e241d98e04ef ("thunderbolt: Separate out common NHI bits")
 
-2. Subsystem Interface Encapsulation (Patches 2-8)
-   In preparation for modularizing PCIe NHI support, several internal
-   abstractions are cleaned up to avoid leaking core internals across
-   module boundaries:
-   - Patch 2 renames core ring and NHI symbols to use standard tb_/tb_ring_
-     prefixes.
-   - Patch 3 internalizes non-MSI-X interrupt request and work handling
-     into nhi.c, allowing nhi_isr(), nhi_interrupt_work(), and
-     nhi_disable_interrupts() to become static, and drops the
-     .init_interrupts callback from struct tb_nhi_ops.
-   - Patch 4 encapsulates router type checking within switch.c by moving
-     tb_to_switch() out-of-line and introducing tb_switch_has_children(),
-     keeping struct device_type tb_switch_type private to switch.c.
-   - Patch 5 encapsulates the bus iteration for runtime resume completion
-     into domain.c as tb_domain_complete_rpm(), keeping tb_bus_type
-     private to domain.c.
-   - Patch 6 consolidates domain and NHI teardown into tb_nhi_remove(),
-     making nhi_shutdown() static and eliminating the need to export
-     tb_domain_remove() and nhi_shutdown().
-   - Patch 7 moves Intel ICM mailbox helpers (nhi_mailbox_cmd/mode) into
-     icm.c as static functions.
-   - Patch 8 decouples ICM probing from the NHI core by introducing an
-     optional .select_cm() hook in struct tb_nhi_ops.
+Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+---
+v4: no changes, but move the patch earlier in the series
+v3: new patch
+---
+ drivers/thunderbolt/nhi.c | 34 +++++++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-3. Modularizing PCIe NHI & Making Ops Optional (Patches 9-10)
-   - Patch 9 drops the hard "depends on PCI" from CONFIG_USB4, adds
-     CONFIG_USB4_PCI (defaulting to USB4) to build PCIe NHI and ICM as
-     thunderbolt_pci.ko, and exports the minimal set of remaining APIs.
-     Thanks to patches 2-8, internal structures like tb_bus_type and
-     tb_switch_type do not need to be exported.
-   - Patch 10 makes struct tb_nhi_ops completely optional by introducing
-     the TB_NHI_HAS_OP() helper macro and dropping the mandatory
-     "if (!nhi->ops)" check in tb_nhi_probe(), allowing platform drivers
-     to operate without any ops table.
-
-4. Platform NHI Driver (Patch 11)
-   - Introduces CONFIG_USB4_PLATFORM (thunderbolt_platform.ko), adding
-     support for memory-mapped USB4 NHIs via ACPI ("ACPI0015").
-   - Supports an optional dedicated wakeup interrupt from an always-on
-     power domain (registered via dev_pm_set_dedicated_wake_irq()),
-     necessary for SoCs where the primary NHI power domain is gated
-     during system sleep.
-
-5. Link Training and Disconnect Improvements (Patches 12-14)
-   - Patch 12 increases the port link training timeout in
-     tb_wait_for_port() from 1s to 2s to accommodate Phase 5 equalization
-     and retimer propagation delays across multi-retimer topologies
-     during wakeups.
-   - Patch 13 decouples TB_PORT_UNPLUGGED wait time from the overall 2s
-     link-up timeout, capping it to 400ms so genuine disconnects are
-     handled promptly.
-   - Patch 14 drops an unnecessary WARN_ON() in tb_disconnect_pci() when
-     userspace deauthorizes a router after a tunnel was already torn down.
-
-Differences since v3
-====================
-- Re-ordered the nhi_probe() error handling and race condition fix to
-  Patch 1 as a standalone bugfix with a Fixes: tag.
-- Decomposed the previous monolithic modularization patch into discrete
-  preparatory encapsulation patches (Patches 2-8):
-  * Internalized primary interrupt request and work into nhi.c.
-  * Encapsulated router type checks (tb_to_switch / tb_switch_has_children)
-    in switch.c.
-  * Encapsulated rpm_complete bus walk in domain.c.
-  * Consolidated teardown into tb_nhi_remove().
-  * Decoupled ICM mailbox helpers and probe logic.
-- Avoided exporting tb_bus_type, tb_switch_type, tb_domain_remove, and
-  nhi_shutdown in the PCIe modularization patch.
-- Added TB_NHI_HAS_OP() and made struct tb_nhi_ops optional (Patch 10).
-- In the platform driver (Patch 11):
-  * Wrapped wake_irq in a local driver structure (struct tb_nhi_platform)
-    instead of modifying include/linux/thunderbolt.h.
-  * Corrected wake IRQ registration order by setting wakeup capability
-    before dev_pm_set_dedicated_wake_irq().
-  * Added cleanup for sysfs wakeup nodes on error and device removal.
-
-Testing
-=======
-This series has been tested on MediaTek ARM64 SoC platforms with an
-integrated platform USB4 NHI, verifying:
-- Cold boot, device discovery, and tunnel allocation (PCIe, USB3).
-- System/runtime suspend and wake-on-connect/disconnect/remote wakeup.
-- Link training across wakeups with dual-retimer topologies.
-- Concurrent sysfs deauthorization during disconnect events (verifying
-  absence of WARN_ON splats).
-- Modular builds with CONFIG_USB4=m, CONFIG_USB4_PCI=m, and
-  CONFIG_USB4_PLATFORM=m, as well as built-in configurations.
-
-Chunfeng Yun (13):
-  thunderbolt: Fix error handling and unwind paths in nhi_probe()
-  thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
-  thunderbolt: Internalize non-MSI-X interrupt request and work in NHI
-    core
-  thunderbolt: Encapsulate router device type checks in switch.c
-  thunderbolt: Move rpm_complete bus walk to domain.c
-  thunderbolt: Consolidate domain and NHI teardown into tb_nhi_remove()
-  thunderbolt: Move ICM mailbox functions to icm.c
-  thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
-  thunderbolt: Make nhi->ops optional
-  thunderbolt: Add platform NHI driver
-  thunderbolt: Increase the lane adapter link-up timeout value
-  thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
-    TB_PORT_UP
-  thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
-
-Konrad Dybcio (1):
-  thunderbolt: Make PCIe NHI support opt-in
-
- drivers/thunderbolt/Kconfig    |  22 +++-
- drivers/thunderbolt/Makefile   |  10 +-
- drivers/thunderbolt/ctl.c      |   6 +-
- drivers/thunderbolt/domain.c   |  37 +++++-
- drivers/thunderbolt/icm.c      |  76 ++++++++++---
- drivers/thunderbolt/nhi.c      | 200 +++++++++++++++------------------
- drivers/thunderbolt/nhi.h      |  20 ++--
- drivers/thunderbolt/pci.c      | 124 +++++++-------------
- drivers/thunderbolt/platform.c | 155 +++++++++++++++++++++++++
- drivers/thunderbolt/switch.c   |  63 +++++++++--
- drivers/thunderbolt/tb.c       |   4 +-
- drivers/thunderbolt/tb.h       |  12 +-
- drivers/thunderbolt/tunnel.c   |   1 +
- drivers/thunderbolt/xdomain.c  |   5 +
- include/linux/thunderbolt.h    |   2 +
- 15 files changed, 490 insertions(+), 247 deletions(-)
- create mode 100644 drivers/thunderbolt/platform.c
-
+diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
+index e99a3fcc4a29..d998d3caad75 100644
+--- a/drivers/thunderbolt/nhi.c
++++ b/drivers/thunderbolt/nhi.c
+@@ -1318,6 +1318,10 @@ int nhi_probe(struct tb_nhi *nhi)
+ 	if (!nhi->ops->init_interrupts)
+ 		return dev_err_probe(dev, -EINVAL, "missing required NHI ops\n");
+ 
++	res = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
++	if (res)
++		return dev_err_probe(dev, res, "failed to set DMA mask\n");
++
+ 	nhi->hop_count = ioread32(nhi->iobase + REG_CAPS) & 0x3ff;
+ 	dev_dbg(dev, "total paths: %d\n", nhi->hop_count);
+ 
+@@ -1331,6 +1335,8 @@ int nhi_probe(struct tb_nhi *nhi)
+ 	if (!nhi->tx_rings || !nhi->rx_rings || !nhi->interrupt_mask)
+ 		return -ENOMEM;
+ 
++	spin_lock_init(&nhi->lock);
++
+ 	nhi_reset(nhi);
+ 
+ 	/* In case someone left them on. */
+@@ -1340,24 +1346,22 @@ int nhi_probe(struct tb_nhi *nhi)
+ 	if (res)
+ 		return dev_err_probe(dev, res, "cannot enable interrupts, aborting\n");
+ 
+-	spin_lock_init(&nhi->lock);
+-
+-	res = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+-	if (res)
+-		return dev_err_probe(dev, res, "failed to set DMA mask\n");
+-
+ 	if (nhi->ops->init) {
+ 		res = nhi->ops->init(nhi);
+-		if (res)
+-			return dev_err_probe(dev, res, "NHI specific init failed\n");
++		if (res) {
++			dev_err_probe(dev, res, "NHI specific init failed\n");
++			goto err;
++		}
+ 	}
+ 
+ 	init_completion(&nhi->domain_released);
+ 
+ 	tb = nhi_select_cm(nhi);
+-	if (!tb)
+-		return dev_err_probe(dev, -ENODEV,
+-			"failed to determine connection manager, aborting\n");
++	if (!tb) {
++		res = dev_err_probe(dev, -ENODEV,
++				    "failed to determine connection manager, aborting\n");
++		goto err;
++	}
+ 
+ 	dev_dbg(dev, "NHI initialized, starting thunderbolt\n");
+ 
+@@ -1371,8 +1375,8 @@ int nhi_probe(struct tb_nhi *nhi)
+ 		 */
+ 		tb_domain_put(tb);
+ 		wait_for_completion(&nhi->domain_released);
+-		nhi_shutdown(nhi);
+-		return dev_err_probe(dev, res, "failed to add domain\n");
++		dev_err_probe(dev, res, "failed to add domain\n");
++		goto err;
+ 	}
+ 	dev_set_drvdata(dev, tb);
+ 
+@@ -1384,6 +1388,10 @@ int nhi_probe(struct tb_nhi *nhi)
+ 	pm_runtime_put_autosuspend(dev);
+ 
+ 	return 0;
++
++err:
++	nhi_shutdown(nhi);
++	return res;
+ }
+ 
+ /*
 -- 
 2.45.2
 
