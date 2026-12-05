@@ -2,103 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D268606A334
-	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 02:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1072A60A5BCB
+	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 08:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xgvPWQju;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqnyTAD+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fqdBK2X9;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Wo0Jmxxd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rWHsGy9As0tUmLsRguIjm01tdieQboim7wr43mFp/NU=; b=xgvPWQjuUbXk3jSUCdJ1EnNjzP
-	n1TncXAc9AWat1GfJsYP35qdnlAlbvrMIA5cLSYYtozXQi0TEGHLNZc14SPUykBEamH1c7XeeR9hF
-	yrK5LBNiLkgXL68nWTfutiohv4RpPNKhmcQboRJkVmxrftDcMGI1J2i1vXy//AddPjp6Du+jfpeio
-	vU96YPaUeyuaj1bKD5JAO3UdY87oemSR3mh6Pc3iH+CxHnzU0YVugubGyDJgGu9hwp4bDU62GSC1f
-	L4NHB0a9tJocPsJQJ/67WUSWIdXKCgKbQNJTM2Bz1kMi2cyVevCtv5Yc0PPCrWqrPygt5sVAEucFt
-	b+DCn0fw==;
+	bh=LMYBFYYgPxsbFYtvMXO8AwU60b6XvkNs2galZCV2QTQ=; b=fqdBK2X9dwNaDQJQ9ia3L39lBs
+	EciSEf0uzxFaHwx2Ed3QUlQqiv0XgFauHInM5MQGaoXhOsuTX1oHpDsLIzChGMlAZq3jAZKWeRUMO
+	IgiGeFi7+UUmyntBO3czI2gFrwedgvgdJwNhMWbKWe4Tt6q0iUy2VQNGBj2MUkoI7f5TqGA24w9lj
+	r2p3y96Hjmljft+aKT53eui7bGNVjzZULovlMdCq6A1l7wtSKWSaKlrFxNk72Tt4o8Dfhm0kHVJeP
+	yk8tKtyjT4Aws/dH0wIMxjQVWUhkDaFYZBlU3Qgyy4wBTPlqJ3ZX+SYAUcJU8xWz5Z0tPTwMJHPWh
+	BHObQ5Kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfvs-00000001vZI-2r3l;
-	Sat, 05 Dec 2026 02:55:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZlDf-000000029uq-2gSb;
+	Sat, 05 Dec 2026 08:34:11 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfvq-00000001vWc-07gF;
-	Sat, 05 Dec 2026 02:55:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2674F60E12;
-	Sat,  5 Dec 2026 02:55:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796439325;
-	b=Bv6+6Af41LYtIrbsHX/ELEYspDPIKhYrsYa4+c6UfMnygkS76VkAI/Kci36V+RsTyQqb
-	 rEjc6+MQjXW+36NWKlq/3BnC1Yp63eV0iFUeL+22yPraKTMdDEI6oKbpsn1Rt//9Sv7A4
-	 mWNh8YZnqgPIVSpnec6L2WJr1EvvHIC0Lm3H/1Ppye9CrxUabO2CGsqOvFGlz+8BdOm5S
-	 OUik2lzO+oZNCpZfJuL2BTKmKVIbM3fIYFChcaJjrOkDCFUjeHZIG4nh8WPy931jpkDgu
-	 QbX91p0NDKiq2zV6Z3E9ZbGh5ZoJQBYOTYHp+ltHTsbQt6d9lNWziZbn//hfDHmB/3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796439325;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=rWHsGy9As0tUmLsRguIjm01tdieQboim7wr43mFp/NU=;
-	b=FzITKI04kXiUCES0pvdEGiUddWTSpkHe9dJFwL1RvoBLvqFAOvZ3Kp3kAW4o4KjQd0KR
-	 XFMkLlyaXNoMjBRwIk0d7IcJstmZq0P3EDCI4ei2NXi3qcV/BjoderP2IrJgzgDtBaHfG
-	 febnabuVI/4bXv90dlAiiiG+T0BBnQoyHZw2x4EIgkxwSniXOR1pG03fbc01IQWvPsKxf
-	 QLsf/n6MgA6j4c/BvvVHsDUMrLONFZAJcJm4g4NYU+dqkuvk/4c1NnBnNcxD84ltcNeTg
-	 QMvjaCdlrYhrC4XbO90ZhikqF539q78dp/94ffnWxlWJGCpblxZs1pstUbTDClDsfSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 01A2C1F00A07;
-	Sat,  5 Dec 2026 02:55:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439324;
-	bh=rWHsGy9As0tUmLsRguIjm01tdieQboim7wr43mFp/NU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=mqnyTAD+XjAh8ss8PnHyHOAOQcPXQbVkipI9bp2hnPdXyn0I9ZYp7+K1/7PstdWtt
-	 eURYTfWpC1j1u6QO0YXX3CFuld3PcsQvkDQlLomfzqHgoJteCd1mlaBzn10XgsVArq
-	 EYoMZoOTBKuf5pohoYVir1eRbtRqM1GSaGjUZtaBy05n0l0VOlX5Y1j1y+oBGBZWqb
-	 6OhaDozzY+gLlv5tcObjfhGOpnYw/ln+h0Sf4bht/AMEYWgbU6CijvQu9VAlIWP+kN
-	 5sU+XMnCXi9FzIk4cGSXAJlX1vRSl0TDH7W/tZAKdWSh5FvPLVcaqKBDZp9Cjx7gd/
-	 fFzNDHRoTq5bQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 867F15015D;
-	Sat,  5 Dec 2026 02:55:23 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
- devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
-Date: Sat, 05 Dec 2026 02:55:25 +0000
-Message-Id: <20261205025522.1434-4-iasnezhkov@gmail.com>
-In-Reply-To: <20261205025522.1434-1-iasnezhkov@gmail.com>
-References: <20261205025522.1434-1-iasnezhkov@gmail.com>
+	id 1xZlDb-000000029se-2MRm;
+	Sat, 05 Dec 2026 08:34:09 +0000
+X-UUID: 9f47d196f08611f1a170bf5142e12a73-20261205
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=LMYBFYYgPxsbFYtvMXO8AwU60b6XvkNs2galZCV2QTQ=;
+	b=Wo0Jmxxd4d4IcBh0/aWVF9Ogu4N6LXcwkYoPq5OHYlsSPqYHnarEEJQ28WG4KJ7BKoRcZSRmgyUysxZWH6EmR2nR8XYZz8AtKeSkho8LEWx57q0rtby7RKGseQWkau30nmcA2F7kjVzSUmVjGiikLx08LnnLCbz3qAZG2aQZqKE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:0d6e5133-e228-4dee-ba1e-c7fd91a67895,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:d2017e1a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
+	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
+	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 9f47d196f08611f1a170bf5142e12a73-20261205
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 761095796; Sat, 05 Dec 2026 01:34:01 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 5 Dec 2026 16:33:58 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:33:58 +0800
+From: Chunfeng Yun <chunfeng.yun@mediatek.com>
+To: Mika Westerberg <westeri@kernel.org>
+CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
+	<konrad.dybcio@oss.qualcomm.com>, Sven Peter <sven@kernel.org>, Yehezkel
+ Bernat <YehezkelShB@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, <linux-kernel@vger.kernel.org>,
+	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
+	<chunfeng.yun@mediatek.com>
+Subject: [PATCH v4 02/14] thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
+Date: Sat, 5 Dec 2026 16:33:27 +0800
+Message-ID: <20261205083342.4009278-3-chunfeng.yun@mediatek.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796439322; l=3224;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=S01xo/U+apYUqPUkVyWviy5/p0nPf55n0WWey+i57qM=;
- b=lBiR/IuJ0/iOUdr0bAKVqq5SRN7kipHx5OPf3VxOP2yluxt5/bIniiP8bO7G6klcAs46i2ieR
- P2zBzcHVEr4ChRqrwOO00vn2foMQDlxdVfPH1a84+QInaI3pz79wDwx
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_003407_684027_A9487103 
+X-CRM114-Status: GOOD (  16.19  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,110 +90,139 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: iasnezhkov@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arseniy Velikanov <me@adomerle.pw>
+In preparation for modularizing PCIe NHI support and allowing PCIe
+and platform NHI drivers to be built as separate modules atop the
+Thunderbolt core framework, several NHI functions and structures will
+need to be exported.
 
-Add PMIC-Wrapper support for the MediaTek MT6789 (Helio G99/G99+/G100/
-G200 and tablet/IoT variant MT8781) SoC.
+Currently, several of these functions lack standard subsystem prefixes,
+risking namespace pollution or collisions across the flat kernel symbol
+namespace:
 
-MT6789 uses the PMIF-SPI arbiter interface with a register layout
-similar to MT8195 (TIMER_EN at 0x3E4 and WACS2 software interface at
-0x880..0x8A8), using PMIF bank 3 for its primary interrupt registers
-(INT_EN at 0x450, INT_FLG at 0x458, INT_CLR at 0x45C, mask 0x180000,
-matching PWRAP_INT1_* on MT8195 and PMIF_IRQ_*_3 in
-drivers/spmi/spmi-mtk-pmif.c). Register offsets and wrapper parameters
-were verified on MT6789 hardware (iKKO MindOne, MT6366 PMIC).
+- ring_msix() lacks any subsystem prefix and diverges from all other
+  exported ring functions in the driver, which use the "tb_ring_" prefix.
+- nhi_probe() and nhi_pm_ops lack the standard "tb_" prefix used across
+  the Thunderbolt public interface (such as struct tb_nhi and struct
+  tb_nhi_ops).
 
-Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+Rename these functions and symbols to conform to Thunderbolt subsystem
+naming conventions before exporting them:
+
+- ring_msix       -> tb_ring_msix
+- nhi_probe       -> tb_nhi_probe
+- nhi_pm_ops      -> tb_nhi_pm_ops
+
+Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 ---
-Changes since v6:
-- None.
+v4: Dropped renaming of nhi_msi and nhi_shutdown
 
-Updated with an AI coding assistant.
+v3: no changes
+v2: new patch
+---
+ drivers/thunderbolt/nhi.c | 8 ++++----
+ drivers/thunderbolt/nhi.h | 6 +++---
+ drivers/thunderbolt/pci.c | 6 +++---
+ 3 files changed, 10 insertions(+), 10 deletions(-)
 
- drivers/soc/mediatek/mtk-pmic-wrap.c | 29 ++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/soc/mediatek/mtk-pmic-wrap.c b/drivers/soc/mediatek/mtk-pmic-wrap.c
-index bdc0f90..a395b96 100644
---- a/drivers/soc/mediatek/mtk-pmic-wrap.c
-+++ b/drivers/soc/mediatek/mtk-pmic-wrap.c
-@@ -640,6 +640,19 @@ static const int mt6779_regs[] = {
- 	[PWRAP_WACS2_VLDCLR] =		0xC28,
+diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
+index d998d3caad75..01311ad1f693 100644
+--- a/drivers/thunderbolt/nhi.c
++++ b/drivers/thunderbolt/nhi.c
+@@ -535,7 +535,7 @@ static void ring_clear_msix(const struct tb_ring *ring)
+ 			  4 * (ring->nhi->hop_count / 32));
+ }
+ 
+-irqreturn_t ring_msix(int irq, void *data)
++irqreturn_t tb_ring_msix(int irq, void *data)
+ {
+ 	struct tb_ring *ring = data;
+ 
+@@ -935,7 +935,7 @@ void tb_ring_free(struct tb_ring *ring)
+ 
+ 	/*
+ 	 * ring->work can no longer be scheduled (it is scheduled only
+-	 * by nhi_interrupt_work, ring_stop and ring_msix). Wait for it
++	 * by nhi_interrupt_work, ring_stop and tb_ring_msix). Wait for it
+ 	 * to finish before freeing the ring.
+ 	 */
+ 	flush_work(&ring->work);
+@@ -1306,7 +1306,7 @@ static struct tb *nhi_select_cm(struct tb_nhi *nhi)
+ 	return tb;
+ }
+ 
+-int nhi_probe(struct tb_nhi *nhi)
++int tb_nhi_probe(struct tb_nhi *nhi)
+ {
+ 	struct device *dev = nhi->dev;
+ 	struct tb *tb;
+@@ -1399,7 +1399,7 @@ int nhi_probe(struct tb_nhi *nhi)
+  * the tunnels asap. A corresponding pci quirk blocks the downstream bridges
+  * resume_noirq until we are done.
+  */
+-const struct dev_pm_ops nhi_pm_ops = {
++const struct dev_pm_ops tb_nhi_pm_ops = {
+ 	.suspend_noirq = nhi_suspend_noirq,
+ 	.resume_noirq = nhi_resume_noirq,
+ 	.freeze_noirq = nhi_freeze_noirq,  /*
+diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
+index 88af9ab9fde7..594a38b4225d 100644
+--- a/drivers/thunderbolt/nhi.h
++++ b/drivers/thunderbolt/nhi.h
+@@ -33,10 +33,10 @@ void nhi_enable_int_throttling(struct tb_nhi *nhi);
+ void nhi_disable_interrupts(struct tb_nhi *nhi);
+ void nhi_interrupt_work(struct work_struct *work);
+ irqreturn_t nhi_msi(int irq, void *data);
+-irqreturn_t ring_msix(int irq, void *data);
+-int nhi_probe(struct tb_nhi *nhi);
++irqreturn_t tb_ring_msix(int irq, void *data);
++int tb_nhi_probe(struct tb_nhi *nhi);
+ void nhi_shutdown(struct tb_nhi *nhi);
+-extern const struct dev_pm_ops nhi_pm_ops;
++extern const struct dev_pm_ops tb_nhi_pm_ops;
+ 
+ /**
+  * struct tb_nhi_ops - NHI specific optional operations
+diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
+index 4408229d8ac7..9cdfadf8b1b7 100644
+--- a/drivers/thunderbolt/pci.c
++++ b/drivers/thunderbolt/pci.c
+@@ -281,7 +281,7 @@ static int nhi_pci_ring_request_msix(struct tb_ring *ring, bool no_suspend)
+ 	ring->irq = ret;
+ 
+ 	irqflags = no_suspend ? IRQF_NO_SUSPEND : 0;
+-	ret = request_irq(ring->irq, ring_msix, irqflags, "thunderbolt", ring);
++	ret = request_irq(ring->irq, tb_ring_msix, irqflags, "thunderbolt", ring);
+ 	if (ret)
+ 		goto err_ida_remove;
+ 
+@@ -588,7 +588,7 @@ static int nhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 
+ 	pci_set_master(pdev);
+ 
+-	return nhi_probe(&nhi_pci->nhi);
++	return tb_nhi_probe(&nhi_pci->nhi);
+ }
+ 
+ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
+@@ -724,7 +724,7 @@ static struct pci_driver nhi_driver = {
+ 	.probe = nhi_pci_probe,
+ 	.remove = nhi_pci_remove,
+ 	.shutdown = nhi_pci_shutdown,
+-	.driver.pm = &nhi_pm_ops,
++	.driver.pm = &tb_nhi_pm_ops,
  };
  
-+static const int mt6789_regs[] = {
-+	[PWRAP_INIT_DONE2] =		0x0,
-+	[PWRAP_TIMER_EN] =		0x3E4,
-+	[PWRAP_INT_EN] =		0x450,
-+	[PWRAP_INT_FLG] =		0x458,
-+	[PWRAP_INT_CLR] =		0x45C,
-+	[PWRAP_WACS2_CMD] =		0x880,
-+	[PWRAP_SWINF_2_WDATA_31_0] =	0x884,
-+	[PWRAP_SWINF_2_RDATA_31_0] =	0x894,
-+	[PWRAP_WACS2_VLDCLR] =		0x8A4,
-+	[PWRAP_WACS2_RDATA] =		0x8A8,
-+};
-+
- static const int mt6795_regs[] = {
- 	[PWRAP_MUX_SEL] =		0x0,
- 	[PWRAP_WRAP_EN] =		0x4,
-@@ -1317,6 +1330,7 @@ enum pwrap_type {
- 	PWRAP_MT6572,
- 	PWRAP_MT6765,
- 	PWRAP_MT6779,
-+	PWRAP_MT6789,
- 	PWRAP_MT6795,
- 	PWRAP_MT6797,
- 	PWRAP_MT6873,
-@@ -1859,6 +1873,7 @@ static int pwrap_init_cipher(struct pmic_wrapper *wrp)
- 	case PWRAP_MT7622:
- 		pwrap_writel(wrp, 0, PWRAP_CIPHER_EN);
- 		break;
-+	case PWRAP_MT6789:
- 	case PWRAP_MT6873:
- 	case PWRAP_MT8183:
- 	case PWRAP_MT8195:
-@@ -2327,6 +2342,19 @@ static const struct pmic_wrapper_type pwrap_mt6779 = {
- 	.init_soc_specific = NULL,
- };
- 
-+static const struct pmic_wrapper_type pwrap_mt6789 = {
-+	.regs = mt6789_regs,
-+	.type = PWRAP_MT6789,
-+	.arb_en_all = 0x777f,
-+	.int_en_all = 0x180000,
-+	.int1_en_all = 0,
-+	.spi_w = PWRAP_MAN_CMD_SPI_WRITE,
-+	.wdt_src = PWRAP_WDT_SRC_MASK_ALL,
-+	.caps = PWRAP_CAP_ARB,
-+	.init_reg_clock = pwrap_common_init_reg_clock,
-+	.init_soc_specific = NULL,
-+};
-+
- static const struct pmic_wrapper_type pwrap_mt6795 = {
- 	.regs = mt6795_regs,
- 	.type = PWRAP_MT6795,
-@@ -2474,6 +2502,7 @@ static const struct of_device_id of_pwrap_match_tbl[] = {
- 	{ .compatible = "mediatek,mt6572-pwrap", .data = &pwrap_mt6572 },
- 	{ .compatible = "mediatek,mt6765-pwrap", .data = &pwrap_mt6765 },
- 	{ .compatible = "mediatek,mt6779-pwrap", .data = &pwrap_mt6779 },
-+	{ .compatible = "mediatek,mt6789-pwrap", .data = &pwrap_mt6789 },
- 	{ .compatible = "mediatek,mt6795-pwrap", .data = &pwrap_mt6795 },
- 	{ .compatible = "mediatek,mt6797-pwrap", .data = &pwrap_mt6797 },
- 	{ .compatible = "mediatek,mt6873-pwrap", .data = &pwrap_mt6873 },
+ static int __init nhi_init(void)
 -- 
-2.54.0 (Apple Git-157)
-
+2.45.2
 
 
