@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD06B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93AE606A32F
 	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 01:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XRPlYMQx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DS2ev6vB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dzJXsG6U;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmhLyUfz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=; b=XRPlYMQxIYZmb7LzEquJrZa/jx
-	8jIZTUca2p07WZLzmaP7HSZ2SS3QRiE8iEUhn5X/X0YZSw+3DovozOwql8h8SSOTowH6diUyPErlg
-	uGbcXww/J9qbCbaGi9Ks+Oolpn6VCllocy+3cGLLjO5TVZJhNUWIciaHjeeaOyn0tSKQxtUWEumD0
-	J6pKxPsGCbxMIcTF5neKJuBNwzHfRnZLDOz35UWGD/m+dBPt8maJFIKvE3KYMxGkeoyEcFVDaqxNR
-	VWBDTcEAeEdgxIc2svxQe+tSUMJLu27NQwPiVhlI5cAuircIV97OzZMIT5zElCSrnhZrPiB18CfMo
-	AicSMtCg==;
+	bh=MHDKI/XgS/pZ9U6kkYj2QJwnwc1p0BBIwO72TtXES4M=; b=dzJXsG6ULTNCQBMyKqJI5DSvMa
+	aqizoQlQHjZ5LSZtlOvj3HyWb3PGVNfpFeC0jDsjZ/Av+pQFtouk+D5coLMYv0BbbUu0XlAmQaiaY
+	5qx4j7C3zF3vap9z18X6HtqDI1UOgH2XNr1ywnaeTRUk4CwJ3rbT5itDITaYA1YcSrqzCZmKqhqvd
+	E0u5i0nveO8mRsDRsvfNiYFr3cYZooQrhQZzibEJLxS44x6MNKjMf3QwB9yKWpBP8od3SzMky5aGa
+	yA7PaY0FpxFTpaWK2lyN4IdyPGVILuniXjWW0Fdbp2RpDLcg8kBkQ9QsmxUD0Hl7tZnDYCbpXcaOf
+	FrJSI1yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZeuB-00000001slq-1W8i;
+	id 1xZeuB-00000001sly-21wj;
 	Sat, 05 Dec 2026 01:49:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZeu1-00000001sjd-3768;
-	Sat, 05 Dec 2026 01:49:29 +0000
+	id 1xZeu2-00000001sjg-0mFn;
+	Sat, 05 Dec 2026 01:49:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FB024337F;
+	by tor.source.kernel.org (Postfix) with ESMTP id 3D4AA61407;
 	Sat,  5 Dec 2026 01:49:29 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796435369;
-	b=WYc2G4yUMimQRvMQrYY4qNVqBfbpaBQUwGXNODAf/qXEfu8WldGkmKbGa0lxTOgHJv4N
-	 I/VITQPp+4W0t8+oOXn2TwycXjY5jzwLPaJiqIupTv4hjrv1t4dFea38IngDFtxfT1YfS
-	 DBsKTpalqeMV1HEQEXP/X5t9nSYy5rEei3jzbR3IAc/KVbULYqfrU+ALBu5Tb6ZQ3AKu/
-	 INlQ+Oid/VOh3FVcFIiAQcsI8DVYeEy+xOKji2JXwCOLgGCyBywBYn3NXAoN4sKLzvqmC
-	 m4CZphgY093lBCKSGiOdIRImv3cBcAFUy352BnxSQa/ZoSAymjZOhCnEaU7gNy/QbKQ==
+	b=ISh/8Zj0RfWo+AeKzSMif5M93EuLir5N6s4KTLq2rsoS6pz0snvl4if1/mwOB5N49CWK
+	 vEI3b8AtHxSSuYDph5dulMkxeYZQpz5ZBqayucUQGS8rvDbvuwUmCkQtINAzTnDVK2+G0
+	 /U0fHYc5xbg5a2hvE625sC6D/U3KCGiGmNvySEoRhChNKEdy3Wwa62DiNmH4BshJ6I4Go
+	 KiYs+b8HxZxcEOginKY28drDMVd4w41XhZi24YxgarzdrA7J6Oi0r9DsVQ3ml3rjiin7z
+	 rUnbfKpaHeJMd5XX+4UpOokDeK6wqRHBIgdtx5OyP+gipTZaR7clrKlnYJLjHboMqAA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796435369;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=;
-	b=BiXagKPCxiZ8pfSIVU+MlcW8AASobpykYtf4OHN/PPNHuaAO6qVFFQSK0H6sMJkvtBiC
-	 iOjdpSqlpnsa+sR3OAjj/tltAAsR+NuA9J9kQ/euCMVEcNvdDZjQbaCtR7X8mwYvIofPd
-	 +JpMxO6pcWeP1DjhWrWiAAx5mQVHtCqSRIf7KEKE1Rq9nWi4gOrzJJNPo9MKiTCb1PCVW
-	 25m5B+z1VC6SiVu7Tf050L8HWBQYkUBimYlpWVqWcnCD5sQR4XgEXZRiJ8O6o0T01wBS3
-	 jJdh6ItW5N998Aa5hfMsVu5r0LQO1BMWs+6W9M21F/SKZ4QKqgxbv6AOk0dINeeuCzA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MHDKI/XgS/pZ9U6kkYj2QJwnwc1p0BBIwO72TtXES4M=;
+	b=nMh4HINwx/bQxuzzv7nCs4YJLAu5TZ+CenC875JISmw2YAUVPVMqu2OS6e2FGgCMiqhl
+	 wGp0nUupRaI+jhahww0NKYyDPAAQgTpcacM8pxqiGKm2Ya28Di5ou+pmP2u0q2TxgKbR+
+	 RCUQwIKMYQWgrTBr2uvI5Q8vO2XP068GU4osyl9IVxO0NxYe95f/cS+uKugtTdKg3yB4C
+	 jMDK8euMQmOL2gq5O8gQ/DsUSLLeP7+JrTlQMrlDxCqzr475qDiYr3WUxt8we2iJr7mgC
+	 22U6UEYZox8A3CdIODiF1m6UfKH/W2kMC1ED9AyDXKFhuXbG28mS512+C7Na07dtP8Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C94C1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 25D2B1F00A06;
 	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796435369;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=;
+	s=k20260515; t=1796435368;
+	bh=MHDKI/XgS/pZ9U6kkYj2QJwnwc1p0BBIwO72TtXES4M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=DS2ev6vBIcE7DtRAomEGyIKpvLzNgjrFtwdF95B+JSNhOZetH2s8b6P6oyUPd6M65
-	 NTlJfppp9KRIl9/oGiO+e3QtWwKow/l/SRfuiYb5gchrt0FOuVtHpYPiDv3yrW33EI
-	 hzt+86VwcQs+8aTgTJWl2ofcgueAtZnoQ7mqT5T2XNvDNmB6LuiimBDBpzIqtWLxlC
-	 2iEA0l28WnTVzzkIm/sUSnfUY9y1aq6X2dkyMymO6mNjBETYF5TcnfGu3TRHvv1FlA
-	 WckS1LISCS/yOS9AjKQCgUUvYJs/bAKbYDU1cHzD3/r/zm1QnIevrLfmU0K4fPPGij
-	 gcRulbMV3Lr0A==
+	b=KmhLyUfzs6jL/sQGm25XASZz8y4oPo38sEo8DwrDr92a1s2TrXTX2yspHrUVhGb4O
+	 cKhQjmV1ljfbpcW+JBewq3JaRFOitOQJz7BFYyA3YblKf8pqc3eY4LAO3BzCbiWxex
+	 9YYXnfrycgVhYylXXMOlxdthHVF+f85uvTloc8WA6KjUmemDg3R/oZpMSjNt6Pl1zM
+	 CupWbNl8Fy6rdkc576eivsJO/7m11v8oW4p6EwtNJUetuMT5jF18Uwr0OonP8PWeYL
+	 ymMdRVBidp22wnRJpf2XapTld9a38zcHm/pX/Zvn3HPX6GTKXHCdmP3Hev1B9z1cOc
+	 Q89pC8Z0ak99w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D169C50129;
+	by lkml.kernel.org (Postfix) with ESMTP id A761650116;
 	Sat,  5 Dec 2026 01:49:27 +0000 (UTC)
 From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
 To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
@@ -79,27 +79,27 @@ Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw,
  devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/3] soc: mediatek: mtk-pmic-pwrap: Skip WDT source and
- init on arbiter SoCs
-Date: Sat, 05 Dec 2026 01:49:28 +0000
-Message-Id: <20261205014926.58916-3-iasnezhkov@gmail.com>
+Subject: [PATCH v6 1/3] dt-bindings: soc: mediatek: pwrap: Add compatible
+ for MT6789
+Date: Sat, 05 Dec 2026 01:49:27 +0000
+Message-Id: <20261205014926.58916-2-iasnezhkov@gmail.com>
 In-Reply-To: <20261205014926.58916-1-iasnezhkov@gmail.com>
 References: <20261205014926.58916-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435366; l=3079;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435366; l=1081;
  i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=m0xuj9za68Br/7PCJVwUv+MuyKjVcTO9grIIogMp69M=;
- b=hznODdWAh8Pnva33NQVgp3Xj/zZYzepSOXW+k6qiQp2Kmo5DUjJ2+mPtVwDQR4LECPU+x/UiL
- ZsfYlczTeVXDfmmaVrp4zYSjFgwgIdoPryvGoGP5wuRY6dlQneLvVUg
+ bh=mzZuQKgopXb9XWY7CfUrLZ0m/v+qKvyLpzeS71cpaLo=;
+ b=U76Gxzc2uJotkJc4gBMO5BhNjXJaPMK05ounbs25oHsB3SNuBIWlYoVYQSQvAwh3Yg4Nbl8Jb
+ Drz6IyorpZQCrjQGABdBaLMdXfmO9kvjOhk91t00Pz1oRiE+nUvUZva
 X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
  pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
 X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
  auth_id=1643
 X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,79 +119,33 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+From: Arseniy Velikanov <me@adomerle.pw>
 
-Commit 9d498d0b4043 ("soc: mediatek: pwrap: add arbiter capability")
-added PWRAP_CAP_ARB for PMIF-SPI arbiter SoCs (MT6873, MT8195, and the
-upcoming MT6789), where the bootloader already initializes the wrapper
-and the watchdog registers (PWRAP_WDT_UNIT, PWRAP_WDT_SRC_EN, and
-PWRAP_WDT_SRC_EN_1) are absent from the per-SoC register tables.
+Add a compatible for the PMIC Wrapper found on the MT6789 SoC.
 
-However, pwrap_probe() only guarded PWRAP_WDT_UNIT with
-!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB), leaving the writes to
-PWRAP_WDT_SRC_EN and PWRAP_WDT_SRC_EN_1 unconditional. Because omitted
-entries in static const int regs[] default to 0, those writes land at
-offset 0x0 (PWRAP_INIT_DONE2) and overwrite it with wdt_src
-(0xffffffff) on every probe. Similarly, falling into pwrap_init() on
-PWRAP_CAP_ARB SoCs would write legacy non-arbiter registers whose
-offsets also default to 0x0.
-
-Extend the !HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB) guard in
-pwrap_probe() to cover PWRAP_WDT_SRC_EN, PWRAP_WDT_SRC_EN_1, and the
-cold pwrap_init() fallback.
-
-Fixes: 9d498d0b4043 ("soc: mediatek: pwrap: add arbiter capability")
+Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 ---
 Changes since v5:
 - None.
 
-Added in v3. Drafted with an AI coding assistant.
+ .../devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml         | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/soc/mediatek/mtk-pmic-wrap.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/soc/mediatek/mtk-pmic-wrap.c b/drivers/soc/mediatek/mtk-pmic-wrap.c
-index 11f6f30..bdc0f90 100644
---- a/drivers/soc/mediatek/mtk-pmic-wrap.c
-+++ b/drivers/soc/mediatek/mtk-pmic-wrap.c
-@@ -2553,7 +2553,8 @@ static int pwrap_probe(struct platform_device *pdev)
- 	 * The PMIC could already be initialized by the bootloader.
- 	 * Skip initialization here in this case.
- 	 */
--	if (!pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
-+	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB) &&
-+	    !pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
- 		ret = pwrap_init(wrp);
- 		if (ret)
- 			return dev_err_probe(wrp->dev, ret, "init failed\n");
-@@ -2571,16 +2572,18 @@ static int pwrap_probe(struct platform_device *pdev)
- 				     "initialization isn't finished\n");
- 
- 	/* Initialize watchdog, may not be done by the bootloader */
--	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
-+	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB)) {
- 		pwrap_writel(wrp, 0xf, PWRAP_WDT_UNIT);
- 
--	/*
--	 * Since STAUPD was not used on mt8173 platform,
--	 * so STAUPD of WDT_SRC which should be turned off
--	 */
--	pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
--	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
--		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN_1);
-+		/*
-+		 * Since STAUPD was not used on mt8173 platform,
-+		 * so STAUPD of WDT_SRC which should be turned off
-+		 */
-+		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
-+		if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
-+			pwrap_writel(wrp, wrp->master->wdt_src,
-+				     PWRAP_WDT_SRC_EN_1);
-+	}
- 
- 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
- 		pwrap_writel(wrp, 0x3, PWRAP_TIMER_EN);
+diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+index 6546eed..e85e221 100644
+--- a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
++++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+@@ -34,6 +34,7 @@ properties:
+               - mediatek,mt6572-pwrap
+               - mediatek,mt6765-pwrap
+               - mediatek,mt6779-pwrap
++              - mediatek,mt6789-pwrap
+               - mediatek,mt6795-pwrap
+               - mediatek,mt6797-pwrap
+               - mediatek,mt6873-pwrap
 -- 
 2.54.0 (Apple Git-157)
 
