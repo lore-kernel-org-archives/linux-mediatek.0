@@ -2,98 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFAD606A322
-	for <linux-mediatek@archiver.kernel.org>; Sat,  5 Dec 2026 20:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEC5606A31F
+	for <linux-mediatek@archiver.kernel.org>; Sun,  6 Dec 2026 08:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G7uiIVMv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AEqrMgke
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I34IC4wu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACM2kRlp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CiQKo1Lyyvi7tfJdi+xkBStneymU9UBsHrr6M+qSKaY=; b=G7uiIVMvFqLv1uYixZvxuv8Ivs
-	9TLKExEgQnnaRTOR8oRFc8ybY1qftcOp94OkilNH7fNuqUmWGLDgmLp00fe8TY53S7+vbSzd+Wlwd
-	DoGjLNbG+74qmsKMFMYM9w8vBFWj5hwBvh2pt2lwkb8sJQxFjLHeI2pB+ndcKfdhoCGVpoXNhpKK7
-	ouXiWm9iTpS3YFVgYss0NoO6DdvmFvT+qke7/imzKZkj8PEGcEq/z2wy59U3zxvokl9E0mD8K0UyN
-	dSC6CSGMu7jw/bVG4QNVZC2x+hASUiZ3Ps/FlGIucFk7Ff0Vz04y9p2nY3L1STyH7T/+b4kRxFLXs
-	91THpU1A==;
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=y5f8iZFZLefiVSwxcRaJUygVKPFXUBjF6kcuNIzAJXQ=; b=I34IC4wu7oxVii
+	ta5RAweSdIZXRVtRBi/+cUqQQPyMSNZjTIYFa+w3+bl+V5O/+pd7++lLQpwaSynhz30p9HNkAYL9h
+	JvGBftG4erD950p7Ljs3tmqUNKjAvvARCSWIDm5CMgpBxPVCyoUjx/Retp4QPYPIx/xSg/6apVSxF
+	eaMUhgfxo/xNih8zudgU/I4biZWoGuMtH629SgV9VpUIBKPOQdB8SzKLUJpBwQNic6Rarekdfhqgy
+	QE+31+0/w872d6WrO+3zZVVxuX54kgWkTh0mOrfy3+bvm3Ht1aAqBxWTF1Jph1tml32Qqg7Hw69FV
+	z7xlQ4xLU4IRsx8x4Avw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZwc8-00000002sds-2xJP;
-	Sat, 05 Dec 2026 20:44:12 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xa7hs-00000003Pjp-1STN;
+	Sun, 06 Dec 2026 08:34:52 +0000
+Received: from mail-oa1-x2b.google.com ([2001:4860:4864:20::2b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZwc5-00000002sdH-3GfB
+	id 1xa7hp-00000003Pj8-2WYA
 	for linux-mediatek@lists.infradead.org;
-	Sat, 05 Dec 2026 20:44:11 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1208211f8f.0
-        for <linux-mediatek@lists.infradead.org>; Sat, 05 Dec 2026 12:44:08 -0800 (PST)
+	Sun, 06 Dec 2026 08:34:51 +0000
+Received: by mail-oa1-x2b.google.com with SMTP id 586e51a60fabf-451a49abd8aso2343631fac.3
+        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 00:34:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796546088; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IbqsbhpbLpiFD95NJUpItIlPpKkhrut/Is+EaHSQiwWP45FnjsyfbT9u9jMoySux7D
+         nZZR9vol9+369vWCmBEFgx3yEcOWmfyKw/dQE+P1c+/D0PQptTAyiJLYN6NfZw0NQ5d2
+         pK9gwe7qPsLMa7QUNn85ZzOqY1X0qreAzs6ekaKuxaIdoMAzZQmDvqnGK7SinshhQhWz
+         qkmVBpbtdRj7dfek5QA29SkdR2F+2emx3S3f4i+ywuc6jo8etIjxK/tchXoSAncZdJV1
+         PITDG2q2J9iE+m0kPuzUbCtsxromuwYRr4hUkIvxP6xd0nrA6dKMscjmpevdyWJBdK7M
+         ebMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=y5f8iZFZLefiVSwxcRaJUygVKPFXUBjF6kcuNIzAJXQ=;
+        fh=fAskNqRx05bGKeMp7mzSKxMnAR0z5+iaEqhaX/ygqhg=;
+        b=s0TZcALTSy7xpiUp5uVKw/4xjIiNinAiLSrN8ts4k5MH9pRFjuuA/4nx0tOuT5X7kE
+         v6EnW6dJGqGFDaD27iAUwp0epL04nON94BC+HA5LjeI68NfgRhNaUhP5r81tcxIuSQyj
+         ew5Jd8zeOldV2FFoA2ilwHyZS/eWGGBK939j4HBPc2V9c4rcWtnaIc2A74M+mSCbBrmZ
+         qx8b86OjFDfc0aRxBZ1LlYIm9RlHX+BUA8HRmjwXHlv0iXhRLI+QNix0Ov5/fd1Vg/9s
+         /KgsigZXW04cZHeCY8K7nfWMY9VJQpVR0VrEahb+MIZM+tOy4RWMuA3ubltIrKtI21Qj
+         EARA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796503447; x=1797108247; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CiQKo1Lyyvi7tfJdi+xkBStneymU9UBsHrr6M+qSKaY=;
-        b=AEqrMgkeQyyjL1o5eO4n79YgzB58C13N9ujzbM2BYjGpJJ0gniBQwaAgEP1sAD+MLA
-         QwGHMgTKToowL1C4jEddKB5ypE+xaGOsvn3sERBPRPaR14FGwF1fUcxqbFPsVakHTqks
-         +lTTeRkwRMkC576tMlr5NUsYhjU3OMIN+YRAjLCfTYPb0QkCkMIW4NuddKpBD1kQczLZ
-         D3hJiICkZ8RztUCRk1k6SSVKTqv/qeGTdM8foYGiaobxTSSJk6D7cHQzPSVpDQkQdVpB
-         enZGWIuL8039j1Sdc9MJwCi47v/i0/dQYzsvI1I+dbTYNTkntgWF1HoOZctTBtdwDIeD
-         SIHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796503447; x=1797108247;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796546088; x=1797150888; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CiQKo1Lyyvi7tfJdi+xkBStneymU9UBsHrr6M+qSKaY=;
-        b=DPin8MZG8RX2po7mSk+zW+gjxaniHcY3QU/tdoIeBpZF20v3FKtdyzPVtUe00mpP7O
-         r+lHdBJDQRzmkQKVIkwdK9p9ewiiJd3xOIh1y+q2N7hlID0ffSI6TrNe6fy86FV4OFo0
-         GjBK4NAsV7hqo+26DoATkU5jEDyPZKaUMLFrKXPEHGO2U0TT5BFHw+NVg/Pgz0AfLPeY
-         q/fEgdCo9V7YV2mQ+3QWdKqKBuDojDRmkG0QUZQUV9e9BsKD5MrR3JtdPA739bc63SqH
-         weZwzfLvW5/S/HsssVM1AuXhekXGMUy3uVe+mBGOG+TpGJplJFqnSn1kl40XvSvAgzLn
-         k8Og==
-X-Forwarded-Encrypted: i=1; AL+hErGYKsvk0PZzTi/IPo67HsIAodpyTXlkVN+8+yAvTbH14ZLV070v/XmQG9nDxTQ0vmf1eVE3vbPWp/n3heZwNw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHNCtnTfmXJ1jTuBUauHsRDqLNpPI3i9Nv8Xa4JaID6yv9sZiyf
-	0hp03lDF53kd5yAO5GE60XlqsuzPrsyOZRvTxfW1twfAKgRvD8i67HhBXO1boPtDOsE=
-X-Gm-Gg: AZFdTZfGsWs6Sdlh87jZZzSxR5wgD4ol5XDNU3XJEb4UqupM8yoUHxZADawEJL2gCq/
-	So4g0par6mP3JlPGzChWOtFl1ydUWUxelByWlY/j47MUCDPwxw9YJj1zrmAnsffeP/SCGbYKXE0
-	5wo+IsZuBVhldRpWxmxUbnTWJ/jDxU1aKavy9ZSeCFZ7ApJCXDrhh0MAOV+e8k4eWSY3+BK36p3
-	vW/esrf7zOaS47itnf6M0JzJHJr8L5Jv5Gm+FYSyziX89daESMrEFLksbY3hBqMZnEXfVQCR6rb
-	UtGFnml7GDIue+e3LaMZh6hTkTOLvDkuPt/8cSO8JTnd07gDN8ppCMadqYt4ehn5DQgsI2RoCN3
-	v7zSIFrzT7ZUrMp9AbkbCdIaMN1TCuO/fY6jlshs5KjVYcYv3vbx4DgZE025BPMDeOtlBPptclA
-	UxvE2XHbJm9Y5Ceo3113xUNIsgei6xcSDAjcfk5IwbLTURXW/4c7Xgj6vzjLT1awQqXU7m2Tywz
-	rJ6Wk1oicrETkvmYrUxt6Qeh3SdrQ827m9AsJZtoHm22LQbjqeuGpptsRPVDENyu67RrO91gU7r
-	vgRZJTMAPPZ6QtpIFcR7IMHBWNc=
-X-Received: by 2002:a05:6000:25c2:b0:4d1:41c0:23ad with SMTP id ffacd0b85a97d-4d1ea4b3934mr14077894f8f.24.1796503447069;
-        Sat, 05 Dec 2026 12:44:07 -0800 (PST)
-Received: from stargate ([2a04:6ec0:243:2560:fc9a:eebf:118a:6197])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm13400736f8f.29.2026.12.05.12.44.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 12:44:06 -0800 (PST)
-From: =?UTF-8?q?Sebastian=20M=C3=BCller?= <thxgiving@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: nbd@nbd.name,
-	lorenzo@kernel.org,
-	ryder.lee@mediatek.com,
-	shayne.chen@mediatek.com,
-	sean.wang@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	=?UTF-8?q?Sebastian=20M=C3=BCller?= <thxgiving@gmail.com>
-Subject: [PATCH mt76] wifi: mt76: mt7996: register LEDs for the other bands
-Date: Sat,  5 Dec 2026 21:44:04 +0100
-Message-ID: <20261205204404.3717178-1-thxgiving@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=y5f8iZFZLefiVSwxcRaJUygVKPFXUBjF6kcuNIzAJXQ=;
+        b=ACM2kRlpsqWY3vSrs43D6jA4Z983ASroaGgpVMBCirXSIxKHqG3ZC8/aCktLLQNSYF
+         6zr+TWhjp8YelAY8XWUEa+C9GIU6MAnOZTpnxhtX/3lj5HdOT02Try9AJTiaeM2PXMFa
+         QzSMr8FZ4A14V5q29CDcx4NxTVtZCDemzbwZtcDHSaVDBVqfd5aOtl2cImMz3FPMzarC
+         xYjix6XOlXyllXSijRqh50GFaKff7rphmcLXNAjgbzSUqCGrGK/qPv8pIsm/nU9Nf7Ms
+         Lk9kLwdycRhvYUCseS5jjRkdoUQn0YWHmyXGeacr1acMu7fex9hn/mPkV28LTz6k+k/W
+         wvpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796546088; x=1797150888;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y5f8iZFZLefiVSwxcRaJUygVKPFXUBjF6kcuNIzAJXQ=;
+        b=SEBpTg4itFdDa6uk3RFSLWu9PolgZVGx1ShMzuG1bGLpOvxRTXg1TfXCOd3hRKD5YW
+         9gAYlb5bG8jFxDhoQfZEvd0H/eSQVQpa3n3RpvO29BQfIJzAU3axpgxSJbcCD6Q+APc1
+         /E2EyKaNgz2dci59X6YDKTGRFcQNTaEeiUfqm13pjtWdBATMwn8LL6g3Q4Y0oZfVaKps
+         BVeDuXTaSzJRem5rsapmMwQz0nkTDe6VAWzph9X6vWE0/vpgzHTwE58ksB2PBlMvhSe6
+         pd46E7P2AdksqSYiDqiSnEOLkurFDBs3jcVa7FsF7Wrq3q4PU3nNLHPpG69HOhZBp6sO
+         N0wA==
+X-Forwarded-Encrypted: i=1; AL+hErHnW0SiFG3oOK1lpYJtxwC9WCPZ1YsQTndQZjR9GqMl09H+Mml/eD+Htz8EtxMwUdnT0EN7iBer6zXDOn5nqA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uG7UuN0Qsx8eKXretRY58JsSYK5bvKGV6Uie7EbyhRatOrp/x+o
+	29eVTb4svtSHb5DTa48KRWHpu2KagEaF6LFlh0HYsr3rtrsCi3IvQ7O3Y2zFZ3YEAMuElL7fDxG
+	6t6O4OAEVLtdXFhSYwo0R71ZwXu3gkJw=
+X-Gm-Gg: AZFdTZdAiOsMhaK2VBX938mG81QyKiY3ZQ2Krdn2oaUrAXXAjmHCe3VSflUrmnQamUx
+	mRuzEmJBysj0EnZ+k+nTc+h5QR/LN8t9K8estuR7Y94a2L7txlXNK7CZb32TWzehmPWMJsvUOZ3
+	jJyah1vLtP82eocGkKDiwFaqk9IQSiMCbUXvvSUxhuu27JpqUZ5e7G4aBji6LBnOEXMbF9kmGpf
+	pTw4s4mrV2BT69Zqt3lS+yOb0SqpYi3jJspUfekAiSoWf4qU9f1ts/cSDJU5KN9zGZBewOy7tVn
+	BKkfr/fKhr3ufqgtjWY75wBWYQlKCEW7szR+xA4mfyQghXh5vWtOTg9NsiFvsdV177nv+K2q4QF
+	WvaieNhNbMn0ekMEH7Mq/LRHRnNsk+fmq+23hW/YMxELp6DBPsBfpxBimew==
+X-Received: by 2002:a05:6871:3321:b0:494:a340:b2b5 with SMTP id
+ 586e51a60fabf-4e3d5e2beb5mr5707058fac.15.1796546088236; Sun, 06 Dec 2026
+ 00:34:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261204020518.10166-1-lucid_duck@justthetip.ca>
+ <20261204020518.10166-2-lucid_duck@justthetip.ca> <179639218196.50044.14470548991559937611.b4-review@b4>
+ <20261204235906.40978-1-lucid_duck@justthetip.ca>
+In-Reply-To: <20261204235906.40978-1-lucid_duck@justthetip.ca>
+From: Zhi-Jun You <hujy652@gmail.com>
+Date: Sun, 6 Dec 2026 16:34:38 +0800
+X-Gm-Features: Aa3M54r84uwtJg_rhGemk-fqlDwZ4KcRX7PQi2SBZgjTUcoY4QWo0_lGj4dheL4
+Message-ID: <CAHGaMk_Nb5-Yti0vXAHf9q-hVFWiOWfv=KMKg7pd1aT7z1Vp9A@mail.gmail.com>
+Subject: Re: [PATCH wireless 1/2] wifi: mt76: mt7925: let the firmware handle
+ TX block ack
+To: Devin Wittmayer <lucid_duck@justthetip.ca>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Deren Wu <deren.wu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Shayne Chen <shayne.chen@mediatek.com>, JB Tsai <jb.tsai@mediatek.com>, 
+	linux-mediatek@lists.infradead.org, linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_124409_874478_92481C02 
-X-CRM114-Status: GOOD (  18.91  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261206_003449_649868_C39C4D8E 
+X-CRM114-Status: GOOD (  16.88  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,245 +122,67 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The LED controller of MT7996 has one channel per band
-(MT_LED_CTRL(band), MT_LED_EN(band), MT_LED_TX_BLINK(band)), and
-boards like the Banana Pi BE14 card wire one LED per band.
-Since the switch to a single multi-radio wiphy only band0 gets a LED
-class device (mt76-phyN). The LEDs of band1 and band2 keep the
-firmware default and cannot be controlled.
+On Sat, Dec 5, 2026 at 7:59=E2=80=AFAM Devin Wittmayer <lucid_duck@justthet=
+ip.ca> wrote:
+>
+> On Fri, 04 Dec 2026 21:49:41 +0800, Zhi-Jun You wrote:
+> >> +    MCU_UNI_EVENT_BA_OFFLOAD =3D 0x2c,
+> >
+> > How did you figure this out?
+>
+> MediaTek's vendor driver defines it and its three reports:
+>
+> https://github.com/MotorolaMobilityLLC/vendor-mediatek-kernel_modules-con=
+nectivity-wlan-core-gen4-mt79xx/blob/7f93dfc5b08f/include/nic_uni_cmd_event=
+.h#L2194
 
-Move the register programming of mt7996_led_set_config() into
-__mt7996_led_set_config(dev, band, ...) and register one LED class
-device for each additional band, named after its frequency band
-(mt76-phyN-5g, mt76-phyN-6g). They use the throughput trigger of the
-wiphy by default and can be controlled from userspace like the band0
-LED.
+I see. Thanks for sharing.
 
-Tested on a Banana Pi BPI-R4 with the BE14 (MT7996) card, on the
-mt76 version of OpenWrt 25.12: each of the three LEDs
-(2.4/5/6 GHz) can be switched individually.
+>
+> Tracing then showed 20261126 sending it, and 20260813 and 20261016
+> never.
+>
+> >> +            dev->fw_ba_offload =3D true;
+> >
+> > Doesn't look right to set this with every event.
+> > Wouldn't this always be true with latest fw? Maybe set this somewhere
+> > during init?
+>
+> With 20261126 it is, and the flag is never cleared, so setting it
+> again changes nothing. I keyed it on the event because that is the
+> firmware saying it runs block ack, with no version check.
+>
+> For init there is one candidate. On a Netgear A9000 the capability
 
-Signed-off-by: Sebastian Müller <thxgiving@gmail.com>
----
- mt7996/init.c   | 124 +++++++++++++++++++++++++++++++++++++++++-------
- mt7996/mt7996.h |   9 ++++
- 2 files changed, 116 insertions(+), 17 deletions(-)
+Which one are you referring to?
+mt792x_get_offload_capability or mt7925_mcu_get_nic_capability?
 
-diff --git a/mt7996/init.c b/mt7996/init.c
-index 4638bbc..8bf38b3 100644
---- a/mt7996/init.c
-+++ b/mt7996/init.c
-@@ -288,26 +288,21 @@ static int mt7996_thermal_init(struct mt7996_phy *phy)
- 	return 0;
- }
- 
--static void mt7996_led_set_config(struct led_classdev *led_cdev,
--				  u8 delay_on, u8 delay_off)
-+static void __mt7996_led_set_config(struct mt7996_dev *dev, u8 band,
-+				    bool al, u8 delay_on, u8 delay_off)
- {
--	struct mt7996_dev *dev;
--	struct mt76_phy *mphy;
- 	u32 val;
- 
--	mphy = container_of(led_cdev, struct mt76_phy, leds.cdev);
--	dev = container_of(mphy->dev, struct mt7996_dev, mt76);
--
- 	/* select TX blink mode, 2: only data frames */
--	mt76_rmw_field(dev, MT_TMAC_TCR0(mphy->band_idx), MT_TMAC_TCR0_TX_BLINK, 2);
-+	mt76_rmw_field(dev, MT_TMAC_TCR0(band), MT_TMAC_TCR0_TX_BLINK, 2);
- 
- 	/* enable LED */
--	mt76_wr(dev, MT_LED_EN(mphy->band_idx), 1);
-+	mt76_wr(dev, MT_LED_EN(band), 1);
- 
- 	/* set LED Tx blink on/off time */
- 	val = FIELD_PREP(MT_LED_TX_BLINK_ON_MASK, delay_on) |
- 	      FIELD_PREP(MT_LED_TX_BLINK_OFF_MASK, delay_off);
--	mt76_wr(dev, MT_LED_TX_BLINK(mphy->band_idx), val);
-+	mt76_wr(dev, MT_LED_TX_BLINK(band), val);
- 
- 	/* turn LED off */
- 	if (delay_off == 0xff && delay_on == 0x0) {
-@@ -315,26 +310,39 @@ static void mt7996_led_set_config(struct led_classdev *led_cdev,
- 	} else {
- 		/* control LED */
- 		val = MT_LED_CTRL_BLINK_MODE | MT_LED_CTRL_KICK;
--		if (mphy->band_idx == MT_BAND1)
-+		if (band == MT_BAND1)
- 			val |= MT_LED_CTRL_BLINK_BAND_SEL;
- 	}
- 
--	if (mphy->leds.al)
-+	if (al)
- 		val |= MT_LED_CTRL_POLARITY;
- 
--	mt76_wr(dev, MT_LED_CTRL(mphy->band_idx), val);
--	mt76_clear(dev, MT_LED_CTRL(mphy->band_idx), MT_LED_CTRL_KICK);
-+	mt76_wr(dev, MT_LED_CTRL(band), val);
-+	mt76_clear(dev, MT_LED_CTRL(band), MT_LED_CTRL_KICK);
-+}
-+
-+static void mt7996_led_set_config(struct led_classdev *led_cdev,
-+				  u8 delay_on, u8 delay_off)
-+{
-+	struct mt7996_dev *dev;
-+	struct mt76_phy *mphy;
-+
-+	mphy = container_of(led_cdev, struct mt76_phy, leds.cdev);
-+	dev = container_of(mphy->dev, struct mt7996_dev, mt76);
-+
-+	__mt7996_led_set_config(dev, mphy->band_idx, mphy->leds.al,
-+				delay_on, delay_off);
- }
- 
-+#define HW_TICK		10
-+#define TO_HW_TICK(_t)	(((_t) > HW_TICK) ? ((_t) / HW_TICK) : HW_TICK)
-+
- static int mt7996_led_set_blink(struct led_classdev *led_cdev,
- 				unsigned long *delay_on,
- 				unsigned long *delay_off)
- {
- 	u16 delta_on = 0, delta_off = 0;
- 
--#define HW_TICK		10
--#define TO_HW_TICK(_t)	(((_t) > HW_TICK) ? ((_t) / HW_TICK) : HW_TICK)
--
- 	if (*delay_on)
- 		delta_on = TO_HW_TICK(*delay_on);
- 	if (*delay_off)
-@@ -354,6 +362,85 @@ static void mt7996_led_set_brightness(struct led_classdev *led_cdev,
- 		mt7996_led_set_config(led_cdev, 0xff, 0);
- }
- 
-+static int mt7996_band_led_set_blink(struct led_classdev *led_cdev,
-+				     unsigned long *delay_on,
-+				     unsigned long *delay_off)
-+{
-+	struct mt7996_band_led *led =
-+		container_of(led_cdev, struct mt7996_band_led, cdev);
-+	u16 delta_on = 0, delta_off = 0;
-+
-+	if (*delay_on)
-+		delta_on = TO_HW_TICK(*delay_on);
-+	if (*delay_off)
-+		delta_off = TO_HW_TICK(*delay_off);
-+
-+	__mt7996_led_set_config(led->dev, led->band, led->dev->mphy.leds.al,
-+				delta_on, delta_off);
-+
-+	return 0;
-+}
-+
-+static void mt7996_band_led_set_brightness(struct led_classdev *led_cdev,
-+					   enum led_brightness brightness)
-+{
-+	struct mt7996_band_led *led =
-+		container_of(led_cdev, struct mt7996_band_led, cdev);
-+	bool al = led->dev->mphy.leds.al;
-+
-+	if (!brightness)
-+		__mt7996_led_set_config(led->dev, led->band, al, 0, 0xff);
-+	else
-+		__mt7996_led_set_config(led->dev, led->band, al, 0xff, 0);
-+}
-+
-+static void mt7996_band_leds_register(struct mt7996_dev *dev)
-+{
-+	int i;
-+
-+	if (!IS_ENABLED(CONFIG_MT76_LEDS) ||
-+	    !dev->mphy.leds.cdev.brightness_set)
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(dev->band_leds); i++) {
-+		struct mt7996_band_led *led = &dev->band_leds[i];
-+		struct mt7996_phy *phy = __mt7996_phy(dev, MT_BAND1 + i);
-+		const char *sfx;
-+
-+		if (!phy)
-+			continue;
-+
-+		if (phy->mt76->cap.has_6ghz)
-+			sfx = "6g";
-+		else if (phy->mt76->cap.has_5ghz)
-+			sfx = "5g";
-+		else
-+			sfx = "2g";
-+
-+		led->dev = dev;
-+		led->band = MT_BAND1 + i;
-+		snprintf(led->name, sizeof(led->name), "%s-%s",
-+			 dev->mphy.leds.name, sfx);
-+		led->cdev.name = led->name;
-+		led->cdev.brightness_set = mt7996_band_led_set_brightness;
-+		led->cdev.blink_set = mt7996_band_led_set_blink;
-+		led->cdev.default_trigger = dev->mphy.leds.cdev.default_trigger;
-+
-+		dev_info(dev->mt76.dev, "registering led '%s'\n", led->name);
-+		if (led_classdev_register(dev->mt76.dev, &led->cdev))
-+			led->cdev.dev = NULL;
-+	}
-+}
-+
-+static void mt7996_band_leds_unregister(struct mt7996_dev *dev)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dev->band_leds); i++)
-+		if (dev->band_leds[i].cdev.dev)
-+			led_classdev_unregister(&dev->band_leds[i].cdev);
-+}
-+
- static void __mt7996_init_txpower(struct mt7996_phy *phy,
- 				  struct ieee80211_supported_band *sband)
- {
-@@ -1817,6 +1904,8 @@ int mt7996_register_device(struct mt7996_dev *dev)
- 	mt7996_for_each_phy(dev, phy)
- 		mt7996_thermal_init(phy);
- 
-+	mt7996_band_leds_register(dev);
-+
- 	ieee80211_queue_work(mt76_hw(dev), &dev->init_work);
- 
- 	mt7996_set_hw_init_done(dev, true);
-@@ -1850,6 +1939,7 @@ void mt7996_unregister_device(struct mt7996_dev *dev)
- 	mt7996_unregister_phy(mt7996_phy2(dev));
- 	mt7996_unregister_thermal(&dev->phy);
- 	mt7996_coredump_unregister(dev);
-+	mt7996_band_leds_unregister(dev);
- 	mt76_unregister_device(&dev->mt76);
- 	mt7996_wed_rro_free(dev);
- 	for (i = 0; i < ARRAY_SIZE(dev->mt76.napi); i++) {
-diff --git a/mt7996/mt7996.h b/mt7996/mt7996.h
-index 94555a6..57f1046 100644
---- a/mt7996/mt7996.h
-+++ b/mt7996/mt7996.h
-@@ -484,6 +484,15 @@ struct mt7996_dev {
- 
- 	struct mt7996_phy *radio_phy[MT7996_MAX_RADIOS];
- 	struct wiphy_radio radios[MT7996_MAX_RADIOS];
-+
-+	/* LEDs of band1/band2 (band0 uses mphy.leds) */
-+	struct mt7996_band_led {
-+		struct led_classdev cdev;
-+		struct mt7996_dev *dev;
-+		char name[32];
-+		u8 band;
-+	} band_leds[2];
-+
- 	struct wiphy_radio_freq_range radio_freqs[MT7996_MAX_RADIOS];
- 	struct mac_address radio_addrs[MT7996_MAX_RADIOS];
- 
--- 
-2.55.0
+> reply differs in one byte between 20260813 and 20261126, the first of
+> tag 0x48:
+>
+>         20260605   0
+>         20260813   0
+>         20261016   0
+>         20261126   1
+>
+> Two loads of each gave the same reply. I can't find tag 0x48 named
 
+That would be preferred if there is such tag.
+
+Best to ask MediaTek people about it.
+
+Zhi-Jun
+
+> anywhere. If you or Felix prefer it at init, v2 can read the tag there
+> and keep the event as a fallback.
+>
+> Devin
 
