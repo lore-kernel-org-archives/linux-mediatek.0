@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29317606A31D
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1E4606A336
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iiEcITDj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYhgI3ut
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ir+2x0Dy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISDInU/P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/iObMg6p5WcQr8GjZL0kEx2Z/7dvy0hV3kKMVEhO0kc=; b=iiEcITDj07U6d8
-	D9FQoWEm5iISRKyMkdmxaB3GhmbvscdgIf19C89uvHB63XN7f58862zwtMVKJVJ6Z0AO4rP0LcmOQ
-	jOEuzl1IGzF8+iv5nOZYfOBzDdxGh3ULHm7Qzw+fRsXHtDZS2TA8Rw46lQwh0Go/7yfSnkzQyPBq7
-	X0OEBSP6Onj7bzEReEkFoE+enhiU4y0sQQ6bMYG1U7yxz1dgRXJvyQ1bwuN2+B01W4PbcDPos0BhC
-	5bTACj+8WFFb34Brwu7fbLo1qZ/j5szWJRtN5Wy2tAr4dUSvpQafCSQJopyIn7NPOs0AySs6DzqMP
-	YCLDvV59dYCzeWQYNTCw==;
+	List-Owner; bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=; b=ir+2x0DyPWIpG1
+	rDQt03kiRwanFYA8YhZiPAxDR5NJfElbFbVQFqplHBON3wOyZ8RY7WPkuME55Rm4ZxrSETID6rT/o
+	LKIC4BdzoOnDj96mawj76Rc/NUrps+mka/mBZC105xpOLeS8iqqPPTbRIDd4BwxgJEh0OX6CMnB2J
+	gtm8vBxWh2Tc4HTYZcGjGD7LYu0yTrzbwswdwupjEY9jekZi+CaHo1M4WcPOmJJ6U+Oa4kLC3vWmH
+	AK/upA7A7mBwSaI6isULFEM3mt6hQ28uqQZ+FmoHnquLz4qGtPO9kGTeXphoirzxE2+qcEVSSuxK6
+	wI1LpQDsje7Vq9UM1c5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabmM-00000006VIK-3fe6;
-	Mon, 07 Dec 2026 16:41:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xabmd-00000006VNl-0YAC;
+	Mon, 07 Dec 2026 16:41:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabmK-00000006VI1-0oah;
-	Mon, 07 Dec 2026 16:41:28 +0000
+	id 1xabmb-00000006VNJ-1PwU;
+	Mon, 07 Dec 2026 16:41:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5DD6161285;
+	by sea.source.kernel.org (Postfix) with ESMTP id D2DA843C3C;
+	Mon,  7 Dec 2026 16:41:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69C71F0093B;
 	Mon,  7 Dec 2026 16:41:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170171F0093B;
-	Mon,  7 Dec 2026 16:41:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661687;
-	bh=/iObMg6p5WcQr8GjZL0kEx2Z/7dvy0hV3kKMVEhO0kc=;
+	s=k20260515; t=1796661704;
+	bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GYhgI3utHfiebYp5MlAogRlMUcKMD3BMsb2VMqnoOEF3oevfT76x8vbZ4YBYXCZ6k
-	 o/neEtSi79rOlNktYtC/SPK+0QnvqJGZb0OsLbb3zeE6MCavbqn0oZKOEqLJpmEkVI
-	 X5uY/VlOfFN3W8ddtKOrsWX0eXz7WGGEwHubwUevRVqT0jOPB8TJRTvDwK16Ee83d2
-	 GdXoPPGZAhjmTqLmde7sU6jptN6tjHiCABtSw/zY+cBqOwlD9sMk/Amvn9XS90FWlB
-	 EoPjnYEF5ai0O+oUkGiXWH6uBeTLVieZdtTu6HMI3lcWGwDMCXO5T3MX5UXkTIWK8U
-	 KkN2kwN8xLoPw==
+	b=ISDInU/PymnDqHqvNfrtdBBMymZurFJ+jBtYsjFTd/wlUbvYPnVgCLOnHBu80DAsj
+	 zd7s34snbfNHnR90i8Bw0YvXNKDH8h8YnaSPrtJZgdlWcHWQfKWR77lAlqqLrU2S6i
+	 MjnP/39zNll30iQ9/NEA4zauwKecA+QzE41/GbAHm6NIkELHnbAV7rvVdy7p5cyVIi
+	 oeAe0JJsDquhciiFOY9TR6BH9izxF/i4kMOOZVzokOi26E9//t9ECffp9+lY/ycXcZ
+	 lY/6rh+MBgNmTdUjqjUV0F0RdQ13dYGRwPYkz2I2zRKRugs/G1ytyjb6gyM8DVIcK6
+	 JbCFvZumgBEaQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:38 +0100
-Subject: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:39 +0100
+Subject: [PATCH RFT 02/19] clk: aspeed: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-2-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1849;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=4090;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=yGOV5pBZKyk2JHTYo2bCXKKeABUb1VosmM72TkviGhE=;
- b=nMl5PU7tKv/LLtXkB7SYCvncISGj3UpGOiSxgq9oWfVQyF0Lp4bGLtD/Twpu0AtTaShVaZ6pA
- oRu9XV7n6fPBhC0eMAGKbYj48TIGGNNRdmrJml8RsqRvDeJ+CMVv5Jb
+ bh=lEFI9nG0D+54+wfK3tadVRosY4is0mugUImC/jD+zTM=;
+ b=OMAdMA7uQWZsHdeu5vlY4DTvZ2xlYtsLPeI3wNhVrkY1hiJ/6yQJkP+Rkovh9Gk0GJXkYly8f
+ zbpCbIj7IEgCTHVhOcZRmuZhpM+roevpEcdMCsGknIScJ4NaBQHlbLj
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,47 +132,100 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/acpi/x86/lpss.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/clk/aspeed/clk-aspeed.c | 16 ++++++++--------
+ drivers/clk/aspeed/clk-aspeed.h |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/acpi/x86/lpss.c b/drivers/acpi/x86/lpss.c
-index fa0f1b61614d..b5cbcdeb45d7 100644
---- a/drivers/acpi/x86/lpss.c
-+++ b/drivers/acpi/x86/lpss.c
-@@ -431,13 +431,13 @@ static int register_device_clock(struct acpi_device *adev,
- 	prv_base = pdata->mmio_base + dev_desc->prv_offset;
+diff --git a/drivers/clk/aspeed/clk-aspeed.c b/drivers/clk/aspeed/clk-aspeed.c
+index fe9058edd9e8..a0901da955ca 100644
+--- a/drivers/clk/aspeed/clk-aspeed.c
++++ b/drivers/clk/aspeed/clk-aspeed.c
+@@ -126,7 +126,7 @@ static const struct clk_div_table ast2500_div_table[] = {
+ 	{ 0 }
+ };
  
- 	if (pdata->fixed_clk_rate) {
--		clk = clk_register_fixed_rate(NULL, devname, parent, 0,
-+		clk = clk_register_fixed_rate(&adev->dev, devname, parent, 0,
- 					      pdata->fixed_clk_rate);
- 		goto out;
+-static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
++static struct clk_hw *aspeed_ast2400_calc_pll(struct device *dev, const char *name, u32 val)
+ {
+ 	unsigned int mult, div;
+ 
+@@ -142,11 +142,11 @@ static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
+ 		mult = (2 - od) * (n + 2);
+ 		div = d + 1;
+ 	}
+-	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
++	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
+ 			mult, div);
+ };
+ 
+-static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
++static struct clk_hw *aspeed_ast2500_calc_pll(struct device *dev, const char *name, u32 val)
+ {
+ 	unsigned int mult, div;
+ 
+@@ -163,7 +163,7 @@ static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
+ 		div = p + 1;
  	}
  
- 	if (dev_desc->flags & LPSS_CLK_GATE) {
--		clk = clk_register_gate(NULL, devname, parent, 0,
-+		clk = clk_register_gate(&adev->dev, devname, parent, 0,
- 					prv_base, 0, 0, NULL);
- 		parent = devname;
- 	}
-@@ -450,7 +450,7 @@ static int register_device_clock(struct acpi_device *adev,
- 		clk_name = kasprintf(GFP_KERNEL, "%s-div", devname);
- 		if (!clk_name)
- 			return -ENOMEM;
--		clk = clk_register_fractional_divider(NULL, clk_name, parent,
-+		clk = clk_register_fractional_divider(&adev->dev, clk_name, parent,
- 						      0, prv_base, 1, 15, 16, 15,
- 						      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
- 						      NULL);
-@@ -461,7 +461,7 @@ static int register_device_clock(struct acpi_device *adev,
- 			kfree(parent);
- 			return -ENOMEM;
- 		}
--		clk = clk_register_gate(NULL, clk_name, parent,
-+		clk = clk_register_gate(&adev->dev, clk_name, parent,
- 					CLK_SET_RATE_PARENT | CLK_SET_RATE_GATE,
- 					prv_base, 31, 0, NULL);
- 		kfree(parent);
+-	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
++	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
+ 			mult, div);
+ }
+ 
+@@ -437,7 +437,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
+ 	 * bootloader, and is exposed to Linux as a read-only clock rate.
+ 	 */
+ 	regmap_read(map, ASPEED_MPLL_PARAM, &val);
+-	hw = soc_data->calc_pll("mpll", val);
++	hw = soc_data->calc_pll(dev, "mpll", val);
+ 	if (IS_ERR(hw))
+ 		return PTR_ERR(hw);
+ 	aspeed_clk_data->hws[ASPEED_CLK_MPLL] =	hw;
+@@ -508,7 +508,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
+ 	aspeed_clk_data->hws[ASPEED_CLK_BCLK] = hw;
+ 
+ 	/* Fixed 24MHz clock */
+-	hw = clk_hw_register_fixed_rate(NULL, "fixed-24m", "clkin",
++	hw = clk_hw_register_fixed_rate(dev, "fixed-24m", "clkin",
+ 					0, 24000000);
+ 	if (IS_ERR(hw))
+ 		return PTR_ERR(hw);
+@@ -618,7 +618,7 @@ static void __init aspeed_ast2400_cc(struct regmap *map)
+ 	 */
+ 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
+ 	if (val & AST2400_HPLL_PROGRAMMED)
+-		hw = aspeed_ast2400_calc_pll("hpll", val);
++		hw = aspeed_ast2400_calc_pll(NULL, "hpll", val);
+ 	else
+ 		hw = clk_hw_register_fixed_rate(NULL, "hpll", "clkin", 0,
+ 				hpll * 1000000);
+@@ -669,7 +669,7 @@ static void __init aspeed_ast2500_cc(struct regmap *map)
+ 	 * and we assume that it is enabled
+ 	 */
+ 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
+-	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll("hpll", val);
++	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll(NULL, "hpll", val);
+ 
+ 	/* Strap bits 11:9 define the AXI/AHB clock frequency ratio (aka HCLK)*/
+ 	regmap_read(map, ASPEED_STRAP, &val);
+diff --git a/drivers/clk/aspeed/clk-aspeed.h b/drivers/clk/aspeed/clk-aspeed.h
+index 5296b15b1c88..2bc17ff607da 100644
+--- a/drivers/clk/aspeed/clk-aspeed.h
++++ b/drivers/clk/aspeed/clk-aspeed.h
+@@ -72,11 +72,11 @@ struct aspeed_reset {
+  * @div_table: Common divider lookup table
+  * @eclk_div_table: Divider lookup table for ECLK
+  * @mac_div_table: Divider lookup table for MAC (Ethernet) clocks
+- * @calc_pll: Callback to maculate common PLL settings
++ * @calc_pll: Callback to calculate common PLL settings; dev is NULL on early init
+  */
+ struct aspeed_clk_soc_data {
+ 	const struct clk_div_table *div_table;
+ 	const struct clk_div_table *eclk_div_table;
+ 	const struct clk_div_table *mac_div_table;
+-	struct clk_hw *(*calc_pll)(const char *name, u32 val);
++	struct clk_hw *(*calc_pll)(struct device *dev, const char *name, u32 val);
+ };
 
 -- 
 2.56.1
