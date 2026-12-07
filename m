@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF693606A31F
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38825606A322
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ro4ZbkwG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6FpVpsM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uoJhmFXM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfGuDNej
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LofREbna7g6Z2t/v24h2bp1xJZxG3Kt0fS7BpyC9PHc=; b=Ro4ZbkwGpIuh+o
-	tDrnmRhQge1uWcfdr+3z4wE/khD9Lex19wa6sPgppmOfuAnsQb3KF0zhMLLSdmNRE6zGTkkJaKLDg
-	uhybI1SrzYfCZuLs2B4DEENNrTMDITPaNMYBWPUEfBVuAy4OMxCo6zOLjevdtcchdLE4gUJwQewOS
-	SnudyJkf1soqhkBC/MwVlyzPoavFnNuQV/tn4rosTqXgREEd5P3MzjQvpsTNRyFQJNSRaDSdf3Lfj
-	bbdhtqlLSYcKCjKTT2acye93Dmbz4ZcgVvCnCR4tdoPOa3PtvPnzQMYZza7Ig/jOHK7v5xuudzu/3
-	Q9iYuD9S8LFHXrcFrV0Q==;
+	List-Owner; bh=mX8NmCKCQWUvnC2h6fisg51Mthf/7Ik9HBHEEoeEpmg=; b=uoJhmFXMtsb4h4
+	YAJ15Q9XI0CxR9CCiClskmSW2o/xowmkJWYApRFJjzlnIIOPbG0imZxFFMnR77thnCeZL6M/lbrpK
+	JfNDQaJJci+SnsYpJPUsoTIjn4vOXy8HoM8/Be/F3v+yisI6lI8oAr1AYk6UwM7zY4hOJ4cmhkrBm
+	EvtI3wdAMrIcTowISE8SkDmmCU/12c6YfZAi6SEHLhAAvrtdhrTOt5Mh6ZKetlnIFoNwval+HW7Hr
+	djKkObGt4tH2slAc5/fxou4lOF1K1GBEXPXEYMw++15t9PmTIDPzY3ge8KjII+14l2F/QhWZpvrAC
+	+Aln/PhvynaL3gaI2AVw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaboN-00000006VmM-2zti;
-	Mon, 07 Dec 2026 16:43:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xabog-00000006VpH-3wtv;
+	Mon, 07 Dec 2026 16:43:54 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaboL-00000006Vm6-2AVT;
-	Mon, 07 Dec 2026 16:43:33 +0000
+	id 1xabof-00000006Vos-10Dv;
+	Mon, 07 Dec 2026 16:43:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ED768622A8;
+	by tor.source.kernel.org (Postfix) with ESMTP id 4F9D6622DE;
+	Mon,  7 Dec 2026 16:43:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3729F1F00936;
 	Mon,  7 Dec 2026 16:43:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CBB41F00A07;
-	Mon,  7 Dec 2026 16:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661812;
-	bh=LofREbna7g6Z2t/v24h2bp1xJZxG3Kt0fS7BpyC9PHc=;
+	s=k20260515; t=1796661832;
+	bh=mX8NmCKCQWUvnC2h6fisg51Mthf/7Ik9HBHEEoeEpmg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J6FpVpsM56NYhAs84mPuuA/X+BVEDArCHQISw0j6tPJ97izmb016SgndLIWS6nnwS
-	 Qh6FrDQ7EGORozwoKWb/H6bUog3pOrFBcxazufYzbyqbLGV8MkopK+zn8rCBIYxm9S
-	 Avf7FqAsT37/+yoWPSk/8PisaW2dkCY4k/VEVq+uHzKClu4nq6CsbSqHSXUN7+kpxt
-	 GaLOX4ZkBXdxRtJu27De71ro2cemkiyULov7S025YYTgy/uq2sj41JrkZpPRkwqBRD
-	 4CEIF4LMrK2urMDw3JpXG5V1n9sVDsMiws83nmD+46GJ924FY0UZUZgmx1gFam7Oz9
-	 LqXqehom3Rbgw==
+	b=mfGuDNejFiKc6GnkHf0hRA6nDLgd7PEMbJGtoFB0WRS8EPoDHHQ8M66LhofLiPTr/
+	 F1FpCGxg19SbP8sUOhKVVeVpqE7KyAyJ34w65B0wgrIFirfaJRZwQu71l05xFABc24
+	 qZBnjGkLibMHpHbRTYpanflr8Hh3D4r7cDoaa+lF09kMWvxtkviWapRoxqSz8GpQSt
+	 axOnfvVvjgV+hQZFYNnMYerXA9EIX5Ffs4xs4eBfgEdfZC9A9YvcEqMCs8bBhhPvfD
+	 7msFf9sExgjk6AgzMAVNwypGAILv4Shapa/p7nPUuQEeBn5zt8V5fejj4vWsG9vA3x
+	 BqyuwkGF+amJg==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:45 +0100
-Subject: [PATCH RFT 08/19] clk: mvebu: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:46 +0100
+Subject: [PATCH RFT 09/19] clk: visconti: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-8-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-9-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7384;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1695;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=MXrcq1BEszhNaoCIePXWLAzBmMtbawk74p9iVOuj4P8=;
- b=72rofzvVCBUbUL/l5V+cOHaGC31sBkNjsjFh2T9/h5TvgCoswADmdENxbC4avVnHbgV4xs6Ch
- zGavu65+XdwBqNTxuIHfmdGBafG8olcvXh7V7ygWHnnR/38VU7ZNqQ4
+ bh=S2bF7yDNCDY5kevJZEVcqjl+IYrRuDDrADN5NyRmbbU=;
+ b=dpXFn7Y8QOS5ZsYrXFSyXLzapEuNzVEx8C4kXEfxmwsjB+THuhDcYFqFAw1NBRz/+fKVdf2s7
+ zciN+VczDjkD0kPSOAeBJm9fIO1zN/bVu8obegHIpyNuZKs8NI9Kw9l
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,171 +132,41 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/mvebu/ap806-system-controller.c |  4 ++--
- drivers/clk/mvebu/armada-37xx-tbg.c         |  2 +-
- drivers/clk/mvebu/armada-37xx-xtal.c        | 10 ++--------
- drivers/clk/mvebu/cp110-system-controller.c | 21 +++++++++++----------
- 4 files changed, 16 insertions(+), 21 deletions(-)
+ drivers/clk/visconti/clkc-tmpv770x.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/clk/mvebu/ap806-system-controller.c b/drivers/clk/mvebu/ap806-system-controller.c
-index 948bd1e71aea..0c8b1902c084 100644
---- a/drivers/clk/mvebu/ap806-system-controller.c
-+++ b/drivers/clk/mvebu/ap806-system-controller.c
-@@ -199,7 +199,7 @@ static int ap806_syscon_common_probe(struct platform_device *pdev,
+diff --git a/drivers/clk/visconti/clkc-tmpv770x.c b/drivers/clk/visconti/clkc-tmpv770x.c
+index 1e2e8d6437fe..a8a3e4e4b127 100644
+--- a/drivers/clk/visconti/clkc-tmpv770x.c
++++ b/drivers/clk/visconti/clkc-tmpv770x.c
+@@ -316,12 +316,12 @@ static int visconti_clk_probe(struct platform_device *pdev)
  
- 	/* MSS Clock is fixed clock divided by 6 */
- 	name = ap_cp_unique_name(dev, syscon_node, "mss");
--	ap806_clks[3] = clk_register_fixed_factor(NULL, name, fixedclk_name,
-+	ap806_clks[3] = clk_register_fixed_factor(dev, name, fixedclk_name,
- 						  0, 1, 6);
- 	if (IS_ERR(ap806_clks[3])) {
- 		ret = PTR_ERR(ap806_clks[3]);
-@@ -208,7 +208,7 @@ static int ap806_syscon_common_probe(struct platform_device *pdev,
+ 	for (i = 0; i < (ARRAY_SIZE(fixed_clk_tables)); i++)
+ 		ctx->clk_data.hws[fixed_clk_tables[i].id] =
+-			clk_hw_register_fixed_factor(NULL,
+-						     fixed_clk_tables[i].name,
+-						     fixed_clk_tables[i].parent,
+-						     fixed_clk_tables[i].flag,
+-						     fixed_clk_tables[i].mult,
+-						     fixed_clk_tables[i].div);
++			devm_clk_hw_register_fixed_factor(dev,
++							  fixed_clk_tables[i].name,
++							  fixed_clk_tables[i].parent,
++							  fixed_clk_tables[i].flag,
++							  fixed_clk_tables[i].mult,
++							  fixed_clk_tables[i].div);
  
- 	/* SDIO(/eMMC) Clock is fixed clock divided by 3 */
- 	name = ap_cp_unique_name(dev, syscon_node, "sdio");
--	ap806_clks[4] = clk_register_fixed_factor(NULL, name,
-+	ap806_clks[4] = clk_register_fixed_factor(dev, name,
- 						  fixedclk_name,
- 						  0, 1, 3);
- 	if (IS_ERR(ap806_clks[4])) {
-diff --git a/drivers/clk/mvebu/armada-37xx-tbg.c b/drivers/clk/mvebu/armada-37xx-tbg.c
-index efc98d009486..59a76ee1f50b 100644
---- a/drivers/clk/mvebu/armada-37xx-tbg.c
-+++ b/drivers/clk/mvebu/armada-37xx-tbg.c
-@@ -113,7 +113,7 @@ static int armada_3700_tbg_clock_probe(struct platform_device *pdev)
- 		name = tbg[i].name;
- 		mult = tbg_get_mult(reg, &tbg[i]);
- 		div = tbg_get_div(reg, &tbg[i]);
--		hw_tbg_data->hws[i] = clk_hw_register_fixed_factor(NULL, name,
-+		hw_tbg_data->hws[i] = clk_hw_register_fixed_factor(dev, name,
- 						parent_name, 0, mult, div);
- 		if (IS_ERR(hw_tbg_data->hws[i]))
- 			dev_err(dev, "Can't register TBG clock %s\n", name);
-diff --git a/drivers/clk/mvebu/armada-37xx-xtal.c b/drivers/clk/mvebu/armada-37xx-xtal.c
-index 43ec90b391ab..ca49501c4825 100644
---- a/drivers/clk/mvebu/armada-37xx-xtal.c
-+++ b/drivers/clk/mvebu/armada-37xx-xtal.c
-@@ -57,19 +57,14 @@ static int armada_3700_xtal_clock_probe(struct platform_device *pdev)
- 		rate = 25000000;
+ 	ret = visconti_clk_register_gates(ctx, clk_gate_tables,
+ 				    ARRAY_SIZE(clk_gate_tables), clk_reset_data,
+@@ -347,7 +347,7 @@ static int visconti_clk_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
- 	of_property_read_string_index(np, "clock-output-names", 0, &xtal_name);
--	xtal_hw = clk_hw_register_fixed_rate(NULL, xtal_name, NULL, 0, rate);
-+	xtal_hw = devm_clk_hw_register_fixed_rate(&pdev->dev, xtal_name, NULL, 0, rate);
- 	if (IS_ERR(xtal_hw))
- 		return PTR_ERR(xtal_hw);
--	ret = of_clk_add_hw_provider(np, of_clk_hw_simple_get, xtal_hw);
-+	ret = devm_of_clk_add_hw_provider(&pdev->dev, of_clk_hw_simple_get, xtal_hw);
- 
- 	return ret;
+-	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, &ctx->clk_data);
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, &ctx->clk_data);
  }
  
--static void armada_3700_xtal_clock_remove(struct platform_device *pdev)
--{
--	of_clk_del_provider(pdev->dev.of_node);
--}
--
- static const struct of_device_id armada_3700_xtal_clock_of_match[] = {
- 	{ .compatible = "marvell,armada-3700-xtal-clock", },
- 	{ }
-@@ -77,7 +72,6 @@ static const struct of_device_id armada_3700_xtal_clock_of_match[] = {
- 
- static struct platform_driver armada_3700_xtal_clock_driver = {
- 	.probe = armada_3700_xtal_clock_probe,
--	.remove = armada_3700_xtal_clock_remove,
- 	.driver		= {
- 		.name	= "marvell-armada-3700-xtal-clock",
- 		.of_match_table = armada_3700_xtal_clock_of_match,
-diff --git a/drivers/clk/mvebu/cp110-system-controller.c b/drivers/clk/mvebu/cp110-system-controller.c
-index 02e2b82c60a1..a3cc7cda07ce 100644
---- a/drivers/clk/mvebu/cp110-system-controller.c
-+++ b/drivers/clk/mvebu/cp110-system-controller.c
-@@ -171,7 +171,8 @@ static const struct clk_ops cp110_gate_ops = {
- 	.is_enabled = cp110_gate_is_enabled,
- };
- 
--static struct clk_hw *cp110_register_gate(const char *name,
-+static struct clk_hw *cp110_register_gate(struct device *dev,
-+					  const char *name,
- 					  const char *parent_name,
- 					  struct regmap *regmap, u8 bit_idx)
- {
-@@ -197,7 +198,7 @@ static struct clk_hw *cp110_register_gate(const char *name,
- 	gate->hw.init = &init;
- 
- 	hw = &gate->hw;
--	ret = clk_hw_register(NULL, hw);
-+	ret = clk_hw_register(dev, hw);
- 	if (ret) {
- 		kfree(gate);
- 		hw = ERR_PTR(ret);
-@@ -265,7 +266,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 
- 	/* Register the PLL0 which is the root of the hw tree */
- 	pll0_name = ap_cp_unique_name(dev, syscon_node, "pll0");
--	hw = clk_hw_register_fixed_rate(NULL, pll0_name, NULL, 0,
-+	hw = clk_hw_register_fixed_rate(dev, pll0_name, NULL, 0,
- 					1000 * 1000 * 1000);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
-@@ -276,7 +277,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 
- 	/* PPv2 is PLL0/3 */
- 	ppv2_name = ap_cp_unique_name(dev, syscon_node, "ppv2-core");
--	hw = clk_hw_register_fixed_factor(NULL, ppv2_name, pll0_name, 0, 1, 3);
-+	hw = clk_hw_register_fixed_factor(dev, ppv2_name, pll0_name, 0, 1, 3);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
- 		goto fail_ppv2;
-@@ -286,7 +287,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 
- 	/* X2CORE clock is PLL0/2 */
- 	x2core_name = ap_cp_unique_name(dev, syscon_node, "x2core");
--	hw = clk_hw_register_fixed_factor(NULL, x2core_name, pll0_name,
-+	hw = clk_hw_register_fixed_factor(dev, x2core_name, pll0_name,
- 					  0, 1, 2);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
-@@ -297,7 +298,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 
- 	/* Core clock is X2CORE/2 */
- 	core_name = ap_cp_unique_name(dev, syscon_node, "core");
--	hw = clk_hw_register_fixed_factor(NULL, core_name, x2core_name,
-+	hw = clk_hw_register_fixed_factor(dev, core_name, x2core_name,
- 					  0, 1, 2);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
-@@ -308,10 +309,10 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 	/* NAND can be either PLL0/2.5 or core clock */
- 	nand_name = ap_cp_unique_name(dev, syscon_node, "nand-core");
- 	if (nand_clk_ctrl & NF_CLOCK_SEL_400_MASK)
--		hw = clk_hw_register_fixed_factor(NULL, nand_name,
-+		hw = clk_hw_register_fixed_factor(dev, nand_name,
- 						   pll0_name, 0, 2, 5);
- 	else
--		hw = clk_hw_register_fixed_factor(NULL, nand_name,
-+		hw = clk_hw_register_fixed_factor(dev, nand_name,
- 						   core_name, 0, 1, 1);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
-@@ -322,7 +323,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 
- 	/* SDIO clock is PLL0/2.5 */
- 	sdio_name = ap_cp_unique_name(dev, syscon_node, "sdio-core");
--	hw = clk_hw_register_fixed_factor(NULL, sdio_name,
-+	hw = clk_hw_register_fixed_factor(dev, sdio_name,
- 					  pll0_name, 0, 2, 5);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
-@@ -365,7 +366,7 @@ static int cp110_syscon_common_probe(struct platform_device *pdev,
- 			parent = core_name;
- 			break;
- 		}
--		hw = cp110_register_gate(gate_name[i], parent, regmap, i);
-+		hw = cp110_register_gate(dev, gate_name[i], parent, regmap, i);
- 
- 		if (IS_ERR(hw)) {
- 			ret = PTR_ERR(hw);
+ static const struct of_device_id visconti_clk_ids[] = {
 
 -- 
 2.56.1
