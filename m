@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1E4606A336
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0042606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ir+2x0Dy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISDInU/P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yY92dYzr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fq3Ql0z2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=; b=ir+2x0DyPWIpG1
-	rDQt03kiRwanFYA8YhZiPAxDR5NJfElbFbVQFqplHBON3wOyZ8RY7WPkuME55Rm4ZxrSETID6rT/o
-	LKIC4BdzoOnDj96mawj76Rc/NUrps+mka/mBZC105xpOLeS8iqqPPTbRIDd4BwxgJEh0OX6CMnB2J
-	gtm8vBxWh2Tc4HTYZcGjGD7LYu0yTrzbwswdwupjEY9jekZi+CaHo1M4WcPOmJJ6U+Oa4kLC3vWmH
-	AK/upA7A7mBwSaI6isULFEM3mt6hQ28uqQZ+FmoHnquLz4qGtPO9kGTeXphoirzxE2+qcEVSSuxK6
-	wI1LpQDsje7Vq9UM1c5A==;
+	List-Owner; bh=jqcI/C3m/pT53483HKbWDXBDH9pDKUu5UMzM6Yzhiwo=; b=yY92dYzrrUMnR1
+	Cb+vf1OLmJwJ+fmmLd2iBFY36UUzejEnSNqE4mxMQyTLLXCqTCLnHX8YEcNPrVLEP87Mx8HBR5M1T
+	pH7WlNBc8rm2yqXTnZybG0fbH9aflvVbFuIAkx+kY5D0GVZwsCvMrF5iMlxVb6UItGmZx+vC1mUyV
+	jkS1XL7QEHAxNA4MPnipo13ZBcbOw+7PkT//xse1aOwKKTb8yRULKv7zT7I2wOdj2Yc+UDdKjJYng
+	fDXOzhJX1+5Zx1GilOaMVPTRfW6+VYHfzoS3DSpd4lW2yjBU77neSH44c4978vVKzQvumnOcn1kY7
+	mRXZGU9OaRMDz+SNlZhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabmd-00000006VNl-0YAC;
-	Mon, 07 Dec 2026 16:41:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xabmw-00000006VRg-1Kbk;
+	Mon, 07 Dec 2026 16:42:06 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabmb-00000006VNJ-1PwU;
-	Mon, 07 Dec 2026 16:41:45 +0000
+	id 1xabmt-00000006VRC-2VL0;
+	Mon, 07 Dec 2026 16:42:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D2DA843C3C;
-	Mon,  7 Dec 2026 16:41:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69C71F0093B;
-	Mon,  7 Dec 2026 16:41:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3123A40D67;
+	Mon,  7 Dec 2026 16:42:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624181F00A14;
+	Mon,  7 Dec 2026 16:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661704;
-	bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=;
+	s=k20260515; t=1796661723;
+	bh=jqcI/C3m/pT53483HKbWDXBDH9pDKUu5UMzM6Yzhiwo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ISDInU/PymnDqHqvNfrtdBBMymZurFJ+jBtYsjFTd/wlUbvYPnVgCLOnHBu80DAsj
-	 zd7s34snbfNHnR90i8Bw0YvXNKDH8h8YnaSPrtJZgdlWcHWQfKWR77lAlqqLrU2S6i
-	 MjnP/39zNll30iQ9/NEA4zauwKecA+QzE41/GbAHm6NIkELHnbAV7rvVdy7p5cyVIi
-	 oeAe0JJsDquhciiFOY9TR6BH9izxF/i4kMOOZVzokOi26E9//t9ECffp9+lY/ycXcZ
-	 lY/6rh+MBgNmTdUjqjUV0F0RdQ13dYGRwPYkz2I2zRKRugs/G1ytyjb6gyM8DVIcK6
-	 JbCFvZumgBEaQ==
+	b=fq3Ql0z2vr+BBBD1D4GJhFhXDXkNVj0pe3D2K5svuPA8hVmJamLrooE9TyZWlbprY
+	 lJNxNvN1ww+DEGMYdupSlFHSq7F8xfWv7i5Ia6Vf8z4uax9SoLtLzdcASql9TZvixk
+	 +ygcBvDjyotFs5it8Lkcnf2v/s066JvmRlogdUZUBAn2sUfe7pJaoUIPkiNcPWeEG1
+	 1cwWyXLDV34WfsTj/o81fzTUbbKHEdgtCWPQNakrFrM7VH4FFKTbxCQ+SbEYfC9drv
+	 fbxL+hRwATFnRZQIXr3plodDZy60KKDaUjmkrJU8shdzDi8h2pFgZwZrWBCfAIy57p
+	 OyHqD4IKUSghw==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:39 +0100
-Subject: [PATCH RFT 02/19] clk: aspeed: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:40 +0100
+Subject: [PATCH RFT 03/19] clk: bm1880: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-2-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-3-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=4090;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7939;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=lEFI9nG0D+54+wfK3tadVRosY4is0mugUImC/jD+zTM=;
- b=OMAdMA7uQWZsHdeu5vlY4DTvZ2xlYtsLPeI3wNhVrkY1hiJ/6yQJkP+Rkovh9Gk0GJXkYly8f
- zbpCbIj7IEgCTHVhOcZRmuZhpM+roevpEcdMCsGknIScJ4NaBQHlbLj
+ bh=vbAUtR6iXvYfSyIPzbf6a+s0cEqfM9g6JdvGEDlYcDo=;
+ b=PmbLRlYJZGOmj6mTQ2gRSnsg2opbSjz7Py6FP6ZqPZr4vuzTy4mSU7xXI46tq1lllH7Rk2Ojw
+ q2K3SEg8ubYAqUONoZQgmx4qBiNH1hDFpVH+5EjDsLwnB050kweTWQE
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,100 +132,214 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/aspeed/clk-aspeed.c | 16 ++++++++--------
- drivers/clk/aspeed/clk-aspeed.h |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ drivers/clk/clk-bm1880.c | 72 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 40 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/clk/aspeed/clk-aspeed.c b/drivers/clk/aspeed/clk-aspeed.c
-index fe9058edd9e8..a0901da955ca 100644
---- a/drivers/clk/aspeed/clk-aspeed.c
-+++ b/drivers/clk/aspeed/clk-aspeed.c
-@@ -126,7 +126,7 @@ static const struct clk_div_table ast2500_div_table[] = {
- 	{ 0 }
+diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
+index da8ff672ee0f..128bb2673183 100644
+--- a/drivers/clk/clk-bm1880.c
++++ b/drivers/clk/clk-bm1880.c
+@@ -505,7 +505,8 @@ static const struct clk_ops bm1880_pll_ops = {
+ 	.recalc_rate	= bm1880_pll_recalc_rate,
  };
  
--static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
-+static struct clk_hw *aspeed_ast2400_calc_pll(struct device *dev, const char *name, u32 val)
+-static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_clk,
++static struct clk_hw *bm1880_clk_register_pll(struct device *dev,
++					      struct bm1880_pll_hw_clock *pll_clk,
+ 					      void __iomem *sys_base)
  {
- 	unsigned int mult, div;
+ 	struct clk_hw *hw;
+@@ -514,14 +515,15 @@ static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_cl
+ 	pll_clk->base = sys_base;
+ 	hw = &pll_clk->hw;
  
-@@ -142,11 +142,11 @@ static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
- 		mult = (2 - od) * (n + 2);
- 		div = d + 1;
- 	}
--	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
-+	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
- 			mult, div);
- };
+-	err = clk_hw_register(NULL, hw);
++	err = devm_clk_hw_register(dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
  
--static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
-+static struct clk_hw *aspeed_ast2500_calc_pll(struct device *dev, const char *name, u32 val)
- {
- 	unsigned int mult, div;
- 
-@@ -163,7 +163,7 @@ static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
- 		div = p + 1;
- 	}
- 
--	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
-+	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
- 			mult, div);
+ 	return hw;
  }
  
-@@ -437,7 +437,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
- 	 * bootloader, and is exposed to Linux as a read-only clock rate.
- 	 */
- 	regmap_read(map, ASPEED_MPLL_PARAM, &val);
--	hw = soc_data->calc_pll("mpll", val);
-+	hw = soc_data->calc_pll(dev, "mpll", val);
- 	if (IS_ERR(hw))
- 		return PTR_ERR(hw);
- 	aspeed_clk_data->hws[ASPEED_CLK_MPLL] =	hw;
-@@ -508,7 +508,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
- 	aspeed_clk_data->hws[ASPEED_CLK_BCLK] = hw;
+-static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
++static int bm1880_clk_register_plls(struct device *dev,
++				    struct bm1880_pll_hw_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
+ {
+@@ -532,7 +534,7 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_pll_hw_clock *bm1880_clk = &clks[i];
  
- 	/* Fixed 24MHz clock */
--	hw = clk_hw_register_fixed_rate(NULL, "fixed-24m", "clkin",
-+	hw = clk_hw_register_fixed_rate(dev, "fixed-24m", "clkin",
- 					0, 24000000);
- 	if (IS_ERR(hw))
- 		return PTR_ERR(hw);
-@@ -618,7 +618,7 @@ static void __init aspeed_ast2400_cc(struct regmap *map)
- 	 */
- 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
- 	if (val & AST2400_HPLL_PROGRAMMED)
--		hw = aspeed_ast2400_calc_pll("hpll", val);
-+		hw = aspeed_ast2400_calc_pll(NULL, "hpll", val);
- 	else
- 		hw = clk_hw_register_fixed_rate(NULL, "hpll", "clkin", 0,
- 				hpll * 1000000);
-@@ -669,7 +669,7 @@ static void __init aspeed_ast2500_cc(struct regmap *map)
- 	 * and we assume that it is enabled
- 	 */
- 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
--	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll("hpll", val);
-+	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll(NULL, "hpll", val);
+-		hw = bm1880_clk_register_pll(bm1880_clk, pll_base);
++		hw = bm1880_clk_register_pll(dev, bm1880_clk, pll_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->pll.name);
+@@ -551,7 +553,8 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
+ 	return PTR_ERR(hw);
+ }
  
- 	/* Strap bits 11:9 define the AXI/AHB clock frequency ratio (aka HCLK)*/
- 	regmap_read(map, ASPEED_STRAP, &val);
-diff --git a/drivers/clk/aspeed/clk-aspeed.h b/drivers/clk/aspeed/clk-aspeed.h
-index 5296b15b1c88..2bc17ff607da 100644
---- a/drivers/clk/aspeed/clk-aspeed.h
-+++ b/drivers/clk/aspeed/clk-aspeed.h
-@@ -72,11 +72,11 @@ struct aspeed_reset {
-  * @div_table: Common divider lookup table
-  * @eclk_div_table: Divider lookup table for ECLK
-  * @mac_div_table: Divider lookup table for MAC (Ethernet) clocks
-- * @calc_pll: Callback to maculate common PLL settings
-+ * @calc_pll: Callback to calculate common PLL settings; dev is NULL on early init
-  */
- struct aspeed_clk_soc_data {
- 	const struct clk_div_table *div_table;
- 	const struct clk_div_table *eclk_div_table;
- 	const struct clk_div_table *mac_div_table;
--	struct clk_hw *(*calc_pll)(const char *name, u32 val);
-+	struct clk_hw *(*calc_pll)(struct device *dev, const char *name, u32 val);
+-static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
++static int bm1880_clk_register_mux(struct device *dev,
++				   const struct bm1880_mux_clock *clks,
+ 				   int num_clks,
+ 				   struct bm1880_clock_data *data)
+ {
+@@ -560,13 +563,13 @@ static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_mux(NULL, clks[i].name,
+-					 clks[i].parents,
+-					 clks[i].num_parents,
+-					 clks[i].flags,
+-					 sys_base + clks[i].reg,
+-					 clks[i].shift, 1, 0,
+-					 &bm1880_clk_lock);
++		hw = devm_clk_hw_register_mux(dev, clks[i].name,
++					      clks[i].parents,
++					      clks[i].num_parents,
++					      clks[i].flags,
++					      sys_base + clks[i].reg,
++					      clks[i].shift, 1, 0,
++					      &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+@@ -666,7 +669,8 @@ static const struct clk_ops bm1880_clk_div_ops = {
+ 	.set_rate = bm1880_clk_div_set_rate,
  };
+ 
+-static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_clk,
++static struct clk_hw *bm1880_clk_register_div(struct device *dev,
++					      struct bm1880_div_hw_clock *div_clk,
+ 					      void __iomem *sys_base)
+ {
+ 	struct clk_hw *hw;
+@@ -677,14 +681,15 @@ static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_cl
+ 	div_clk->lock = &bm1880_clk_lock;
+ 
+ 	hw = &div_clk->hw;
+-	err = clk_hw_register(NULL, hw);
++	err = devm_clk_hw_register(dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+ 	return hw;
+ }
+ 
+-static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
++static int bm1880_clk_register_divs(struct device *dev,
++				    struct bm1880_div_hw_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
+ {
+@@ -695,7 +700,7 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_div_hw_clock *bm1880_clk = &clks[i];
+ 
+-		hw = bm1880_clk_register_div(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_div(dev, bm1880_clk, sys_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->div.name);
+@@ -715,7 +720,8 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 	return PTR_ERR(hw);
+ }
+ 
+-static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
++static int bm1880_clk_register_gate(struct device *dev,
++				    const struct bm1880_gate_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
+ {
+@@ -724,12 +730,12 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_gate(NULL, clks[i].name,
+-					  clks[i].parent,
+-					  clks[i].flags,
+-					  sys_base + clks[i].gate_reg,
+-					  clks[i].gate_shift, 0,
+-					  &bm1880_clk_lock);
++		hw = devm_clk_hw_register_gate(dev, clks[i].name,
++					       clks[i].parent,
++					       clks[i].flags,
++					       sys_base + clks[i].gate_reg,
++					       clks[i].gate_shift, 0,
++					       &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+@@ -748,7 +754,8 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+ 	return PTR_ERR(hw);
+ }
+ 
+-static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_clock *clks,
++static struct clk_hw *bm1880_clk_register_composite(struct device *dev,
++						    struct bm1880_composite_clock *clks,
+ 						    void __iomem *sys_base)
+ {
+ 	struct clk_hw *hw;
+@@ -818,7 +825,7 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 		div_ops = &bm1880_clk_div_ops;
+ 	}
+ 
+-	hw = clk_hw_register_composite(NULL, clks->name, parent_names,
++	hw = clk_hw_register_composite(dev, clks->name, parent_names,
+ 				       num_parents, mux_hw, mux_ops, div_hw,
+ 				       div_ops, gate_hw, gate_ops,
+ 				       clks->flags);
+@@ -838,7 +845,8 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 	return ERR_PTR(ret);
+ }
+ 
+-static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
++static int bm1880_clk_register_composites(struct device *dev,
++					  struct bm1880_composite_clock *clks,
+ 					  int num_clks,
+ 					  struct bm1880_clock_data *data)
+ {
+@@ -849,7 +857,7 @@ static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_composite_clock *bm1880_clk = &clks[i];
+ 
+-		hw = bm1880_clk_register_composite(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_composite(dev, bm1880_clk, sys_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->name);
+@@ -901,23 +909,23 @@ static int bm1880_clk_probe(struct platform_device *pdev)
+ 
+ 	clk_data->hw_data.num = num_clks;
+ 
+-	bm1880_clk_register_plls(bm1880_pll_clks,
++	bm1880_clk_register_plls(dev, bm1880_pll_clks,
+ 				 ARRAY_SIZE(bm1880_pll_clks),
+ 				 clk_data);
+ 
+-	bm1880_clk_register_divs(bm1880_div_clks,
++	bm1880_clk_register_divs(dev, bm1880_div_clks,
+ 				 ARRAY_SIZE(bm1880_div_clks),
+ 				 clk_data);
+ 
+-	bm1880_clk_register_mux(bm1880_mux_clks,
++	bm1880_clk_register_mux(dev, bm1880_mux_clks,
+ 				ARRAY_SIZE(bm1880_mux_clks),
+ 				clk_data);
+ 
+-	bm1880_clk_register_composites(bm1880_composite_clks,
++	bm1880_clk_register_composites(dev, bm1880_composite_clks,
+ 				       ARRAY_SIZE(bm1880_composite_clks),
+ 				       clk_data);
+ 
+-	bm1880_clk_register_gate(bm1880_gate_clks,
++	bm1880_clk_register_gate(dev, bm1880_gate_clks,
+ 				 ARRAY_SIZE(bm1880_gate_clks),
+ 				 clk_data);
+ 
 
 -- 
 2.56.1
