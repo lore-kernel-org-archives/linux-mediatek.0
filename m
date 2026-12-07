@@ -2,101 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C774606A689
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADDF606A6B1
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ztyoZgJD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=c/aszb43;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3//kTML
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lMtzGqPB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VhixcFqK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ShUza7rq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FEIXieNt5xZhZ20n3FuZhf7hr46gvM9OHVUuGrOwJao=; b=ztyoZgJD3/Ou69
-	cRdUC0DKn6ssvQuTRIzbvIB49TP1toixkdnn29uz6oSDRxtRdk7csSjzz3nugIHXuTaCJRDzL27VI
-	oB7sM0r2ewGn1k3IVocytOj99dLwzhNBMOjVk8KpHzfpheMSL4X146qkftP2LuqH5wF+yfTL9PIih
-	yz5lEHxT88q/+hHoMgI6Rn27d5yx2sjmZlFScRdQ0UbrL8qDvrQH59URbMoFHunv/jKnudv1zQSAa
-	0HVXeLqeOXVUc/Ha/YoN/ArC3iMmKibN74Q0hU6GVn6lHrGzZfv516yO3ZoKONQrUdsq+L21oZjRH
-	iylavTJuvFXy4rYMMA8g==;
+	List-Owner; bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=; b=lMtzGqPBVcyuRI
+	YRk5RPq8nt5dHn2FLq1gnrH8KEbL8cvucL0c+rmap2mpWyMqWuYfYXNBQmLBVp5kOw/+9CEoYOHQF
+	XpVvz1qM5M5wcmSCfDlhhOlBxxKsyPYo40vCobpqK4aIewiaxUPGyz+IFY6Q2D2Gwm0O82C+43u+L
+	2yeT3Fne7xULiwo/0pygLPST1HPs/TEWFuFYQ6yHuGue7fvZqy8TuAGww/cfyA8e7UfVjOXHREIh7
+	14PVkLlXHs6LUpwpxQn/d1tzP3XOfPbtydxg8kFdj1rgIZLBq4vYcTin7XlzJwMsPL/Ga565x8bF6
+	wukbzr0QoFQyeXR+HDoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac1P-00000006Zkx-1vUu;
-	Mon, 07 Dec 2026 16:57:03 +0000
+	id 1xac1X-00000006Zug-3gPL;
+	Mon, 07 Dec 2026 16:57:12 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac1J-00000006Zcn-1zlq
+	id 1xac1N-00000006ZgC-1Nh8
 	for linux-mediatek@bombadil.infradead.org;
-	Mon, 07 Dec 2026 16:56:57 +0000
+	Mon, 07 Dec 2026 16:57:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=FEIXieNt5xZhZ20n3FuZhf7hr46gvM9OHVUuGrOwJao=; b=c/aszb43SwfDpo6RgA06JBh8MU
-	nLfqCYrGAyh6nYhwqGpzfKE1keF5TmsDOA+e79RAXXGTfL7ILDTB/5NfJOc9UcRt1NLPZ8ad8SDV6
-	MGDyxXzX24PMsFsRd98gboDGwbJlRWThhlaTPReKxbnPJJwv0gpiXazq6CdiSKTdlQL9Oxrq7bsR3
-	XBTC7Kh/hXcc2b9cz2BJ9Jh1JJrUr0fWm5Zdm4/222Jbmmyoxueyrnqgjv2cQeZe7gPLPZshW6P4u
-	48FEb+Qgc14RgyMK8ahGk1n2eczO21KGk36WGZaECGfLsyI36fzwFsQIX1CKcT0SwpiuqTnxQa8nt
-	z3xsJgIw==;
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=; b=VhixcFqKT5s2eezdkboyD75FFu
+	8PvVZOBNimlTusfgIoVjEhsh+1YU5xWE0TXTlbb7NNYjb+HgHdARVJk9tatk4slc3yZAqKu3MsmJo
+	/lUPJZQivrC7o8512k5evmPXZ3P4psFoiE94Dytu/LKUH44sRs3iK9dSErxTG9Mazf+n1FUz20hY+
+	bxPERIkvETyuvQvEeb9g+ULkqggjC0zuGYKxUWEqeoLlm+WV1TRGE2JLCZlCLTb9BRTcywP7bHUuz
+	EwcvIObx1iOfAHcMLEnU5qYb/OiQNkpUsEpUQU47+1XOtCYuoCKTUyAhCoDz/mH3D3btLq4hL0o2K
+	YWVn9s0g==;
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac1C-0000000GdfN-1Xn2
+	id 1xac1K-0000000Gdi8-24Rx
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 16:56:54 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-491846221ffso3137126f8f.3
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 08:56:46 -0800 (PST)
+	Mon, 07 Dec 2026 16:57:00 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-48e09aa5264so2251370f8f.2
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 08:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662605; x=1797267405; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796662616; x=1797267416; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FEIXieNt5xZhZ20n3FuZhf7hr46gvM9OHVUuGrOwJao=;
-        b=L3//kTMLd6a7mfDsHOYLml48cEyy4XOxZLhZVqRepJTA7vTR7AR9tTXloyfqc5yY7o
-         YnWx60f8WxtAERZIzhfJwILZd6JMkN+W0s5ybDi7JA7bhBHm78hPfozxMoLWS9dkCa9M
-         b63xbzG8da5r/UbEgxngrQPy9LFGsL6S6ReimDWLeaVhqbaS2OFlWO8ffrJbdD3JdUb+
-         KWd3OTWLp3VQEgcLcxB73XXTxV0FD+fCfk/pFI1dkX81CgYvDT8PnvEXsC5mJwCyDm/e
-         oMraYFvZT+2amFFujQclc1NjwZI3rhxSFJSj3p5vErfnVFqtHIErZFLbMfT/DAxtkxv4
-         H8UA==
+        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
+        b=ShUza7rqioZXuy9Go68B+XgfiY1dKG15obGEJPRmlTQ4ZcC0VDpEAWf35Lunn9NaE9
+         X9joWAAcvhw55L/0dUz4id0n4laAX3Jg3wKoTZ16MBnIx20wt7+updP41Gxsu4YY29+r
+         fWshylb1sCN9dpM2AvPHtVBTwylxapp5SNDSWjggOVtU2+XAIKJSos9vlZ2B9TZZUOCg
+         7/pYm5QncLJImcm4UGotx43LMEPJuiUhO5joCKwVDYD2ssGfpV1KDirYyUdmqdZtABcD
+         +b6kXEuV15r59bSU5XiPzXhMtvzrptPTgLyOE+5X6nnObDlb98A5OZ5/abzR6lgIU+MU
+         GqCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662605; x=1797267405;
+        d=1e100.net; s=20260707; t=1796662616; x=1797267416;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FEIXieNt5xZhZ20n3FuZhf7hr46gvM9OHVUuGrOwJao=;
-        b=XMopswgiVf8l2W2LkNn2BOeVyeyiBxcBvQe1pAgUYjlhhbKoBisllsFdIMTEgTXMAG
-         v0qNsN/BwfKEmfcpG/vsocp3cj10unwFRh6et3OmllWfgYdMvS3gXQcGVj8aGTUUJC9N
-         csu1T9i92XRSR8LYvyfBd7xAnvfICJe5g5KhfxF3rE1NNGYQDOeDOHWtJyev6QTt1QsL
-         3UWmoimV6LH2qQZDkIMOgXEdmpKuNOMVjiJaTLZzaSQgX06qkM9hFgCx50A0gEk3CHVq
-         Lq+Q5Qp4ZU8p26RHhsi6zT12dtiY35yL8OUKqrRjwTM0CQIsbGlPvhh2O3Yvft1xvPb1
-         ZxdA==
-X-Forwarded-Encrypted: i=1; AL+hErGEkykL//MjDqepTiZB9izVkTevGURhzaMAxIqtg9DWXpNHQN7h3H57yYirlwUr1uSe6cfKqINCNW0zKQ8hOw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH0gJqs5bMSkMNlsdc1PCqrFCcxezRRvJ8T1wCbpv6FQ4qupY9S
-	ZCBb2ATAqU+ZiTu2Yy4iOzm4jMLn4gnZQhUG0/k0t1Tks79zruB2grnm
-X-Gm-Gg: AZFdTZcd8gIpZ6MXBPsPJHgih0pSaFnUtM4Pzp1P819vapUOD+h0RIOS1Xyerx6SABp
-	/24AMCv98uVsGyQ7VMf7g8cK7Pf6FQ16rT1ueKv+rdnbx45XBJGO7O7Mf8UrX6QifxM+oMeCn/R
-	/CBcwBPPb8fpLt0KcFzGxDWsYHmiEK0734Yw6JpB8vfv6+tIr8KSQU9YS6OasItATHP+0gSjAfV
-	JPLrArGeTmXO+kxczPasMwmMl2AsY67XfhhKnXNn6a25w3XZ2P9Qm650Q4bfV2tb3Xm5e3L/yHJ
-	E0Taop4OXei9Z8lyJgcDap88o0uJs+HFKEjfZMHs8vZOsuvKSgswUQzmACcSWojb44jOzjmIlgQ
-	I6N3QfBBQgu11AlKR6qa4StKcn3i1v0Ei8xly2+MMO78yqYZ71Gbb1Caw/3Y8gpWcTGsG01Jzw9
-	nlZ72aeVmICC9u0PgAdYqLx3ac3ZRQHWWdMrVHqZWfVBFUPO50IA5eaa7iAvzMm6BIiCojaz3NB
-	NpamkTkhd9EiwCu8ImmtpWSJHqW4LDkVMWvQtXoDzwq5QryxlX4eh6vc6hvD8X71rorVREsI2go
-	uZv8QxjUd33agK/sCNhnDO0Si1VVcEcv0m4wV1iQQLrILXZJpQ0lEI25kqzro18gJD2oNiXB
-X-Received: by 2002:adf:f9c3:0:b0:4ab:f5b0:a7fa with SMTP id ffacd0b85a97d-4d1ea97daefmr16240009f8f.33.1796662604744;
-        Mon, 07 Dec 2026 08:56:44 -0800 (PST)
+        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
+        b=AxKkbNGcXpEPFnVPV/CVnWq2pTOp6VZd30K8jfe0rDxnax9gZuvjzXGG6i2P6jHT1/
+         Y8s1OcXfn9qp1UiWKUkpG5s8ZWQlJTYl74ejvYLTjkEJPFXi9KB9bC4pkvx/ILt+bZW3
+         YDs2rNj0z4nkp3ogqZwHLrusrKSDefboyPh5phjZbB3YoXLikhUdLsWERI6su1q/jFNG
+         QYVnOBt9zGGSkdMWZIDGXB0Dt8s3n33435wPnhNqReqXGVfMUrFXS3S6Ahj4RKduxFL9
+         WshfhDI0kMLYaDhd9jOZ+ccQyYLtnxmLkBMq4dRyJVIYcFs8R8cGN/pzDrJeVbKTOq9O
+         N00A==
+X-Forwarded-Encrypted: i=1; AL+hErHqv2R4cfePeL0r0Ra68GIp4sruZBHgWutZey9Mmd5KLdn/lh0P2BnZkA/qiPxwPdMQJPyrnzW5ltZjIGBoSg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uF8KqWw7AEzLNGi1uCNUUl4Eu17cqOjjxTxE7vjkumoBWCs1MnC
+	hmWUcAa2C45N93ZXvOY7p5MnBZsKwKRcTlcZ5twEVQy6Im3jUe8Kigt9
+X-Gm-Gg: AZFdTZeaeA2gsZxNaMooZnFzxfNwGh0Cz1J4EJD0fLNpUaVvY7eeMw7N+LJFqEvcWQD
+	phVU1BF/dWIqNANn7GgthNbk0SvUU0qnds3BsRGX9OQe38q0Ugr0LpHNlzCbIQ9HJcj1HGZBLSd
+	ef4G9cCsbZb+/U4Y17bnPTo5Rz/kTCGcPAnDGvnKhwSWK0dNTJ3cbJ0VrjPBXofDluxjnHR0X+2
+	/cx/UEPK6cYk2e0FmZJpKI5i/2e+QfPO8Yq7S/U2/TWZbRXI0t+5qhj2X31CBv2NcIpiLicuo4M
+	rrww44Ly08sRLGfI1OdddiYvQzVauc3khzWAnh8uBSNP+/FBozKfth2aJlly1fF8x3kCW7/woVR
+	IySEKX8qcYLirELZZcdnVjmKu+OQkyQfHUUMIyq/2atxkQu0FHeLoOcxnp8/b6LRFjPqV1O74Cc
+	wKAS0D7Tp1Fni7oIkLqjqIj5aXQAuqg/WWnrvKRLOttVKnoDyn7IIE5uiFb8uw6hBonaVlEe2Uq
+	jDbm+08L3k24dQr4Qe4/E+Q13x2vc50DvWDnOH5uL6cs6bvQCvc4RaY7Q0AHDGE8LWNIGdcKHno
+	0oU52pWqTNHAxXm/cOD0VJYkZxaEzZc3fQXHyvVVjwbAJCHuwsS7OGBlp9EQ6qmxN2JK7H4R
+X-Received: by 2002:a05:6000:2c13:b0:4a6:4687:233e with SMTP id ffacd0b85a97d-4d1e2b0796emr22647952f8f.7.1796662616479;
+        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:43 -0800 (PST)
+        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:56:00 +0300
-Subject: [PATCH 12/19] clk: mediatek: Add MT6895 UFS clock support
+Date: Mon, 07 Dec 2026 19:56:03 +0300
+Subject: [PATCH 15/19] clk: mediatek: Add MT6895 imgsys clock support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-12-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-15-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -110,9 +110,9 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_165650_639588_56501BCC 
-X-CRM114-Status: GOOD (  21.24  )
-X-Spam-Score: 1.1 (+)
+X-CRM114-CacheID: sfid-20261207_165658_728007_1B6CFEA6 
+X-CRM114-Status: GOOD (  18.88  )
+X-Spam-Score: 0.1 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,82 +123,73 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the driver for the clock gates of the MT6895 UFS AO and PDN
-configuration blocks, which also hold the reset lines of the UFS
-controller: UniPro in the AO block, and crypto and UFSHCI in the PDN
-block.
+Add support for the clock gates of the MT6895 image processing blocks:
+imgsys_main, dip_top_dip1, dip_nr_dip1, wpe1_dip1, wpe2_dip1, wpe3_dip1
+and ipesys.
 
-The gates are set at offset 0x4 and cleared at 0x8, and their state
-reads back from both. The vendor driver reads the state at offset 0x0,
-which always reads as zero, so every gate looked enabled. With the
-vendor kernel, the gate bits are 0 while the UFS controller transfers
-data and 1 while it idles with its clocks gated, at 0x4 and 0x8 alike.
+The gate registers can only be accessed while the ISP power domain of
+the block is on. For dip, wpe and ipe, use runtime PM. Powering
+ISP_MAIN off times out unless the larb gates of imgsys_main are open,
+and the dip, wpe and ipe blocks are only clocked through its other
+gates: like the SMI gates of mmsys and mdpsys, SCPSYS needs them as
+subsys clocks, so imgsys_main can not depend on that domain and does
+not use runtime PM. Mark the gates CLK_OPS_PARENT_ENABLE, as on MT8196,
+so that their state is not read while the block mux is off.
 
-The PDN block is in the UFS0 power domain: while the domain is off, it
-reads as zero and writes to it are lost, and its gates come up open
-each time the domain is powered on. Its gate registers can only be
-accessed while the domain is on, so use runtime PM.
-
-The vendor driver parents the UniPro sys and UFSHCI gates to
-ufs_haxi_sel, the UFS AXI bus mux. Parent them to ufs_sel instead, as
-on MT8189 and MT8196: with ufs_sel or the UFSHCI gate closed, the first
-access to the UFSHCI registers hangs the bus, while closing any other
-UFS gate or aes_ufsfde_sel does not, so ufs_sel reaches the controller
-through that gate. The UniPro sys gate cannot be checked this way, as
-the controller cannot be accessed without ufs_sel; it follows the other
-MediaTek SoCs.
+The vendor driver also registers a second clock for some of the gate
+bits, only to check the power domain state; leave them out.
 
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- drivers/clk/mediatek/Kconfig          |   7 +++
+ drivers/clk/mediatek/Kconfig          |   7 ++
  drivers/clk/mediatek/Makefile         |   1 +
- drivers/clk/mediatek/clk-mt6895-ufs.c | 104 ++++++++++++++++++++++++++++++++++
- 3 files changed, 112 insertions(+)
+ drivers/clk/mediatek/clk-mt6895-img.c | 147 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 155 insertions(+)
 
 diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index e16542cdef75..b0b850ca28f1 100644
+index 5b299dacd7d1..8821fe6a3e8b 100644
 --- a/drivers/clk/mediatek/Kconfig
 +++ b/drivers/clk/mediatek/Kconfig
-@@ -397,6 +397,13 @@ config COMMON_CLK_MT6895_MFGCFG
+@@ -390,6 +390,13 @@ config COMMON_CLK_MT6895_IMP_IIC_WRAP
  	help
- 	  This driver supports MediaTek MT6895 mfgcfg clocks.
+ 	  This driver supports MediaTek MT6895 I2C clocks.
  
-+config COMMON_CLK_MT6895_UFSSYS
-+	tristate "Clock driver for MediaTek MT6895 ufssys"
++config COMMON_CLK_MT6895_IMGSYS
++	tristate "Clock driver for MediaTek MT6895 imgsys"
 +	depends on COMMON_CLK_MT6895
 +	default COMMON_CLK_MT6895
 +	help
-+	  This driver supports MediaTek MT6895 UFS clocks.
++	  This driver supports MediaTek MT6895 imgsys clocks.
 +
- config COMMON_CLK_MT7622
- 	tristate "Clock driver for MediaTek MT7622"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
+ config COMMON_CLK_MT6895_MDPSYS
+ 	tristate "Clock driver for MediaTek MT6895 mdpsys"
+ 	depends on COMMON_CLK_MT6895
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index c437368c7b30..a79950db9afc 100644
+index 3446246c874c..27a1834dcb4e 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -39,6 +39,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+@@ -38,6 +38,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+ 				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o \
  				   clk-mt6895-vlpckgen.o
  obj-$(CONFIG_COMMON_CLK_MT6895_IMP_IIC_WRAP) += clk-mt6895-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6895_IMGSYS) += clk-mt6895-img.o
+ obj-$(CONFIG_COMMON_CLK_MT6895_MDPSYS) += clk-mt6895-mdpsys.o
  obj-$(CONFIG_COMMON_CLK_MT6895_MFGCFG) += clk-mt6895-mfg.o
-+obj-$(CONFIG_COMMON_CLK_MT6895_UFSSYS) += clk-mt6895-ufs.o
- obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
- obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
- obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-ufs.c b/drivers/clk/mediatek/clk-mt6895-ufs.c
+ obj-$(CONFIG_COMMON_CLK_MT6895_MMSYS) += clk-mt6895-mminfra.o clk-mt6895-mmsys.o
+diff --git a/drivers/clk/mediatek/clk-mt6895-img.c b/drivers/clk/mediatek/clk-mt6895-img.c
 new file mode 100644
-index 000000000000..3b279234b169
+index 000000000000..02593dfb4456
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-ufs.c
-@@ -0,0 +1,104 @@
++++ b/drivers/clk/mediatek/clk-mt6895-img.c
+@@ -0,0 +1,147 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2021 MediaTek Inc.
@@ -206,7 +197,6 @@ index 000000000000..3b279234b169
 + * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
 + */
 +#include <dt-bindings/clock/mediatek,mt6895-clock.h>
-+#include <dt-bindings/reset/mediatek,mt6895-resets.h>
 +
 +#include <linux/clk-provider.h>
 +#include <linux/module.h>
@@ -215,93 +205,137 @@ index 000000000000..3b279234b169
 +#include "clk-gate.h"
 +#include "clk-mtk.h"
 +
-+#define MT6895_UFS_RST0_SET_OFFSET	0x44
-+
-+static const struct mtk_gate_regs ufs_cg_regs = {
++static const struct mtk_gate_regs img_cg_regs = {
 +	.set_ofs = 0x4,
 +	.clr_ofs = 0x8,
-+	.sta_ofs = 0x4,
++	.sta_ofs = 0x0,
 +};
 +
-+#define GATE_UFS(_id, _name, _parent, _shift)				\
-+	GATE_MTK(_id, _name, _parent, &ufs_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
++#define GATE_IMG(_id, _name, _parent, _shift)				\
++	GATE_MTK_FLAGS(_id, _name, _parent, &img_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 +
-+static const struct mtk_gate ufsao_clks[] = {
-+	GATE_UFS(CLK_UFSAO_UNIPRO_TX_SYM, "ufsao_unipro_tx_sym", "clk26m", 0),
-+	GATE_UFS(CLK_UFSAO_UNIPRO_RX_SYM0, "ufsao_unipro_rx_sym0", "clk26m", 1),
-+	GATE_UFS(CLK_UFSAO_UNIPRO_RX_SYM1, "ufsao_unipro_rx_sym1", "clk26m", 2),
-+	GATE_UFS(CLK_UFSAO_UNIPRO_SYS, "ufsao_unipro_sys", "ufs_sel", 3),
-+	GATE_UFS(CLK_UFSAO_UNIPRO_SAP, "ufsao_unipro_sap", "clk26m", 4),
-+	GATE_UFS(CLK_UFSAO_PHY_SAP, "ufsao_phy_sap", "clk26m", 8),
++static const struct mtk_gate imgsys_main_clks[] = {
++	GATE_IMG(CLK_IMG_LARB9, "img_larb9", "img1_sel", 0),
++	GATE_IMG(CLK_IMG_TRAW0, "img_traw0", "img1_sel", 1),
++	GATE_IMG(CLK_IMG_TRAW1, "img_traw1", "img1_sel", 2),
++	GATE_IMG(CLK_IMG_VCORE_GALS, "img_vcore_gals", "img1_sel", 3),
++	GATE_IMG(CLK_IMG_DIP0, "img_dip0", "img1_sel", 8),
++	GATE_IMG(CLK_IMG_WPE0, "img_wpe0", "img1_sel", 9),
++	GATE_IMG(CLK_IMG_IPE, "img_ipe", "img1_sel", 10),
++	GATE_IMG(CLK_IMG_WPE1, "img_wpe1", "img1_sel", 12),
++	GATE_IMG(CLK_IMG_WPE2, "img_wpe2", "img1_sel", 13),
++	GATE_IMG(CLK_IMG_ADL_LARB, "img_adl_larb", "img1_sel", 14),
++	GATE_IMG(CLK_IMG_ADL_TOP0, "img_adl_top0", "img1_sel", 15),
++	GATE_IMG(CLK_IMG_ADL_TOP1, "img_adl_top1", "img1_sel", 16),
++	GATE_IMG(CLK_IMG_GALS, "img_gals", "img1_sel", 31),
 +};
 +
-+static const struct mtk_gate ufspdn_clks[] = {
-+	GATE_UFS(CLK_UFSPDN_UFSHCI_UFS, "ufspdn_ufshci_ufs", "ufs_sel", 0),
-+	GATE_UFS(CLK_UFSPDN_UFSHCI_AES, "ufspdn_ufshci_aes",
-+		 "aes_ufsfde_sel", 1),
++static const struct mtk_gate dip_top_dip1_clks[] = {
++	GATE_IMG(CLK_DIP_TOP_DIP1_LARB10, "dip_dip1_larb10", "img1_sel", 0),
++	GATE_IMG(CLK_DIP_TOP_DIP1_DIP_TOP, "dip_dip1_dip_top", "img1_sel", 1),
 +};
 +
-+static u16 ufs_rst_ofs[] = {
-+	MT6895_UFS_RST0_SET_OFFSET,
++static const struct mtk_gate dip_nr_dip1_clks[] = {
++	GATE_IMG(CLK_DIP_NR_DIP1_LARB15, "dip_nr_dip1_larb15", "img1_sel", 0),
++	GATE_IMG(CLK_DIP_NR_DIP1_DIP_NR, "dip_nr_dip1_dip_nr", "img1_sel", 1),
 +};
 +
-+static u16 ufsao_rst_idx_map[] = {
-+	[MT6895_UFSAO_RST0_UFS_UNIPRO] = 1,
++static const struct mtk_gate wpe1_dip1_clks[] = {
++	GATE_IMG(CLK_WPE1_DIP1_LARB11, "wpe1_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE1_DIP1_WPE, "wpe1_dip1_wpe", "img1_sel", 1),
 +};
 +
-+static u16 ufspdn_rst_idx_map[] = {
-+	[MT6895_UFSPDN_RST0_UFS_CRYPTO] = 0,
-+	[MT6895_UFSPDN_RST0_UFSHCI] = 1,
++static const struct mtk_gate wpe2_dip1_clks[] = {
++	GATE_IMG(CLK_WPE2_DIP1_LARB11, "wpe2_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE2_DIP1_WPE, "wpe2_dip1_wpe", "img1_sel", 1),
 +};
 +
-+static const struct mtk_clk_rst_desc ufsao_rst_desc = {
-+	.version = MTK_RST_SET_CLR,
-+	.rst_bank_ofs = ufs_rst_ofs,
-+	.rst_bank_nr = ARRAY_SIZE(ufs_rst_ofs),
-+	.rst_idx_map = ufsao_rst_idx_map,
-+	.rst_idx_map_nr = ARRAY_SIZE(ufsao_rst_idx_map),
++static const struct mtk_gate wpe3_dip1_clks[] = {
++	GATE_IMG(CLK_WPE3_DIP1_LARB11, "wpe3_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE3_DIP1_WPE, "wpe3_dip1_wpe", "img1_sel", 1),
 +};
 +
-+static const struct mtk_clk_rst_desc ufspdn_rst_desc = {
-+	.version = MTK_RST_SET_CLR,
-+	.rst_bank_ofs = ufs_rst_ofs,
-+	.rst_bank_nr = ARRAY_SIZE(ufs_rst_ofs),
-+	.rst_idx_map = ufspdn_rst_idx_map,
-+	.rst_idx_map_nr = ARRAY_SIZE(ufspdn_rst_idx_map),
++static const struct mtk_gate ipesys_clks[] = {
++	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "ipe_sel", 0),
++	GATE_IMG(CLK_IPE_FDVT, "ipe_fdvt", "ipe_sel", 1),
++	GATE_IMG(CLK_IPE_ME, "ipe_me", "ipe_sel", 2),
++	GATE_IMG(CLK_IPESYS_TOP, "ipesys_top", "ipe_sel", 3),
++	GATE_IMG(CLK_IPE_SMI_LARB12, "ipe_smi_larb12", "ipe_sel", 4),
 +};
 +
-+static const struct mtk_clk_desc ufsao_desc = {
-+	.clks = ufsao_clks,
-+	.num_clks = ARRAY_SIZE(ufsao_clks),
-+	.rst_desc = &ufsao_rst_desc,
++/*
++ * SCPSYS needs the imgsys_main larb gates to power ISP_MAIN off, and its
++ * dip, wpe and ipe gates to switch ISP_DIP1 and ISP_IPE, so this
++ * controller must not depend on the ISP_MAIN domain.
++ */
++static const struct mtk_clk_desc imgsys_main_desc = {
++	.clks = imgsys_main_clks,
++	.num_clks = ARRAY_SIZE(imgsys_main_clks),
 +};
 +
-+static const struct mtk_clk_desc ufspdn_desc = {
-+	.clks = ufspdn_clks,
-+	.num_clks = ARRAY_SIZE(ufspdn_clks),
-+	.rst_desc = &ufspdn_rst_desc,
++static const struct mtk_clk_desc dip_top_dip1_desc = {
++	.clks = dip_top_dip1_clks,
++	.num_clks = ARRAY_SIZE(dip_top_dip1_clks),
 +	.need_runtime_pm = true,
 +};
 +
-+static const struct of_device_id of_match_clk_mt6895_ufs[] = {
-+	{ .compatible = "mediatek,mt6895-ufscfg-ao", .data = &ufsao_desc },
-+	{ .compatible = "mediatek,mt6895-ufscfg-pdn", .data = &ufspdn_desc },
++static const struct mtk_clk_desc dip_nr_dip1_desc = {
++	.clks = dip_nr_dip1_clks,
++	.num_clks = ARRAY_SIZE(dip_nr_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe1_dip1_desc = {
++	.clks = wpe1_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe1_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe2_dip1_desc = {
++	.clks = wpe2_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe2_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe3_dip1_desc = {
++	.clks = wpe3_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe3_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc ipesys_desc = {
++	.clks = ipesys_clks,
++	.num_clks = ARRAY_SIZE(ipesys_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct of_device_id of_match_clk_mt6895_img[] = {
++	{ .compatible = "mediatek,mt6895-imgsys-main",
++	  .data = &imgsys_main_desc },
++	{ .compatible = "mediatek,mt6895-dip-top-dip1",
++	  .data = &dip_top_dip1_desc },
++	{ .compatible = "mediatek,mt6895-dip-nr-dip1",
++	  .data = &dip_nr_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe1-dip1", .data = &wpe1_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe2-dip1", .data = &wpe2_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe3-dip1", .data = &wpe3_dip1_desc },
++	{ .compatible = "mediatek,mt6895-ipesys", .data = &ipesys_desc },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_ufs);
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_img);
 +
-+static struct platform_driver clk_mt6895_ufs_drv = {
++static struct platform_driver clk_mt6895_img_drv = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6895-ufs",
-+		.of_match_table = of_match_clk_mt6895_ufs,
++		.name = "clk-mt6895-img",
++		.of_match_table = of_match_clk_mt6895_img,
 +	},
 +};
-+module_platform_driver(clk_mt6895_ufs_drv);
++module_platform_driver(clk_mt6895_img_drv);
 +
-+MODULE_DESCRIPTION("MediaTek MT6895 UFS clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6895 imgsys clocks driver");
 +MODULE_LICENSE("GPL");
 
 -- 
