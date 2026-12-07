@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73391606A324
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A674E606A324
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m0VAVWSm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBea6ib+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V5E7ggCZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYYxbeVz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,51 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=; b=m0VAVWSmOGNZMWyQzNyHQiPlSM
-	KHy+aUSzcDAtJhIuZyhbXA7J0CTteAYI6ditIgwkb7hM+K80tATxaTBe7xpewD1VMG6PEmAhbpGKj
-	FHwTgw7TKwYW9qhZ5p+Bdep+KJ+fSTRpMGw6/4tiTB8wguIS/dlBvBQsBWUoBn6Izh422PV3Afeln
-	zl1OZBiqQ777NBbAwzLIog6DKmpID1xbsEexlRIvC5ktaXBfPtlBDqX8GKFQ/yjES/PzW5uaM8845
-	pzv05Vx09bpt4gZUEmeYH2YyXQOf1vMEC/Jzi51Mh3LlkyeeaWp0o0TVrtAlx5GNLBDeY9qk5JHwz
-	jP7eSRFQ==;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=V5E7ggCZ/Nd2Dy0U7VgCtdlvBQ
+	bkfFO+hqeDP76hTjVgS/S/ehtBPwi2ruJ48hM4QqG8I35UY51MCzYMqGfw0tXcvOKfTLR7ZRoeCfm
+	TN0Uol+h4V/VO4Tu13AujQsF3aO0n8E3myHHG0SKcPYXZR8auwE+u6fPtuYzodZnswPqVV/CHpm39
+	F/WKRdL7nR5Dl+PMv20IA+mny3+5hwB0pcAV7m0GPOu8vk6cU0aSGnwYxsnkD895pmcayFrDqBQcG
+	tsb2gs1ieTaeDYrKcB6/Au40NVhSndxSqO9M8vIcYr7HxavIyfGOE+M/u6X+UVZQqRq4FRA++ruHn
+	GdKTA+GQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaalj-00000006EWD-0lEE;
-	Mon, 07 Dec 2026 15:36:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaarV-00000006GRK-1CsQ;
+	Mon, 07 Dec 2026 15:42:45 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaalh-00000006EVF-3ff5;
-	Mon, 07 Dec 2026 15:36:45 +0000
+	id 1xaarT-00000006GQO-0Uiv;
+	Mon, 07 Dec 2026 15:42:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 52D6B44360;
-	Mon,  7 Dec 2026 15:36:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4D91F0093B;
-	Mon,  7 Dec 2026 15:36:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 64BC961D7E;
+	Mon,  7 Dec 2026 15:42:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770FA1F00A14;
+	Mon,  7 Dec 2026 15:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657805;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	s=k20260515; t=1796658162;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oBea6ib+M6gPAYPI8KQXzda/pAHx66yEpOYjd8KX+0nO2uXYdEAC9a5PPpRifVMCa
-	 WAbqBLnE/3CGwv2I19N+CaQBGefZ/D01mmQIaE/H9Hfl34qspJF3RWkGUehXso7ahx
-	 Tpwe9/dJ1pqrOmNwWH2TYVUIJDrwmflgcV4AK+3WiU/KX4tHCnrq6hhFYBEe8VjxY5
-	 ngd7GhyZ2Bn2lYVB2ba0OugWb9zhfkjGgQkPuDGubX2cuFmaCWrLLbZHYMARfhVq3Y
-	 v4IvR89Hi2Rur6olVLecF6HijPPwpBQkouaZ7yBbHaaQZwoXBIKEU7ViXQ++ga5HMe
-	 P7fsGIphiV0NA==
+	b=BYYxbeVz5z5WSgCGfZrmR/mFAlQ9hkQ5PxdTU/plC+YYYTWUdNArI4g6X/Mt3JrnX
+	 PveOUzxucNxcH4OItevtwEHc6QNDzltpUwgDMu8UJbVDvikLD07QbsWaGNqkDt5dU0
+	 WpLlDajS6ccddsQH4zgv6lYAgZHoh6rEJuVw+BkX0v3y5p82dlWVGUFeycCfxKvMK2
+	 FT6PT8rEkIaAk1TVGpHJMaOEAx+orwKKLl/tBwjq0nW+Yv1TD8ykAMuEbBDgIipd4I
+	 8ZMnnyIkQAd89HVQmEBNyBKPPw0mEmxYc/Kn/NAqr+3kk9hwYM2uhSgpeo4JJ/xtxU
+	 NhG2W2UXhjq4g==
 From: netdev-bot+sinfo@kernel.org
 To: Alex Guo <alexguo1023@gmail.com>
-Cc: "Chester A. Unal" <chester.a.unal@arinc9.com>,
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
-Date: Mon, 07 Dec 2026 15:36:43 +0000
-Message-ID: <179665780395.3307.17913588641013912058@kernel.org>
-In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
-References: <179665763555.1182088.8020433850367911296@gmail.com>
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
+ mtk_add_mac() fails
+Date: Mon, 07 Dec 2026 15:42:41 +0000
+Message-ID: <179665816101.3307.1413806507894542677@kernel.org>
+In-Reply-To: <179665778498.1183099.8246812044237467973@gmail.com>
+References: <179665778498.1183099.8246812044237467973@gmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -93,6 +92,10 @@ commit messages seem to be missing some information:
  - Whether the issue was actually triggered, or is only theoretical
    (e.g. found by LLM and not proven at runtime). If it was triggered
    please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
