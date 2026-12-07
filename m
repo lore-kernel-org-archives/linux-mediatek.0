@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1690606A31F
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 12:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2091E606A31F
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 12:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PkCpnZxf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcjICpc5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZbwAsWIK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twWjBkui
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=; b=PkCpnZxf8us6I5LKC8RXm8Gmd1
-	NH4fzXNNHewA2FZrIxV6xFS5WSULzImXbcW4Ngjf/H6tijpnk3RynnLDwgXpEZRn7ZmyGJh5Mekhe
-	KK8++D4XKNpT3GOGJQCJzB2Yff2lybfYod6nz2BnZbhX8gHbsmOzEIXKZlGt275ggZZ0IZr1Zv3mQ
-	O6I08g0qRm6XH1ptLsMtOIckTgZmzvbz6mAsDpgpx63qce7e7DFnIYUvMyMgfD1OLkZEMyKl1hpUF
-	ABuoEWM4PCvnRlprFMK32+3uodTFu2dYZzlvfY5ygFVkVRoHTGOViXif1zUdbv7pO9ncmPMaqMrGe
-	y3sTjALA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=; b=ZbwAsWIKuokgQI
+	gsw9j5VGlIJBoYqoTFJlkWF2si61DFlzYu/1iD0Gfqv4ezabhEWC4AjiwmSGT/YEmBKZgUiPrwRvr
+	x3o/6IdrsJ1RFkJXq9e2Gm6CetkCe1TZl8Pw0VdAbxCvRbHM4XBhttVg+sbM2N+iwepx66egsfDK5
+	oJQDYrK1Xrd4M72KAsyyg+D0+hM0XsK6L5EKOJfOP8+elx0jSCcxw+Puzn5fGnjdrlNW3Cc2BNlAn
+	j4EWw/ZqshvWt9FaD4H/jvDqHvHLvHUq10yxaGbEfdOWAhmb2cN7VHAsu2CGCiUVoTjPNmdLwScWO
+	9R3ku/nwJ20rUv0AmkRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXXw-00000005Xon-29lx;
-	Mon, 07 Dec 2026 12:10:20 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xaXY4-00000005XsT-3UZj;
+	Mon, 07 Dec 2026 12:10:28 +0000
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXXu-00000005Xnp-0gKx
+	id 1xaXY1-00000005Xqa-2EHE
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 12:10:19 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-3866a784546so4558900eec.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 04:10:17 -0800 (PST)
+	Mon, 07 Dec 2026 12:10:27 +0000
+Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-3874cf36e63so4953672eec.0
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 04:10:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645417; x=1797250217; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=;
-        b=qcjICpc5XPWS9gudtKRYiCh8qwbdTh5SEtc5HthLu7Bbjxcg2EnEJ5YTDX54qzWD5p
-         Tiawu3VtXfBum3KjXg45Sz/I4K9rPGGEESIcijYvbswi+wTM3aJyJVh5ThOxZmoCeY6J
-         /Yqh5ADTQXiLsl+bGQEpeqduj8DF+WgRCtjJfCd+bJF4HZsLKKmQ60JatOTDxdz+n+0q
-         mBLlB0ZVN0T+c5Mh6GiFntb4sAoFoQVFaJpzLai5WilkSLMOBo82TrK6Xcq2aD89nnt0
-         jpnYW2QwQGh9oG4TiMkFv6ta9T1K1G9+HaiCYg+okE92H4FjXglAzp/xlyNen8BXIQLz
-         u+6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645417; x=1797250217;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796645424; x=1797250224; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=;
-        b=CUr7ELdm0HUcp0FCgHoyygk1Q60mXOjqiW/MqqrNZVwbiOAbsXgcRBmDBu5+ezFiIe
-         64gMNQK3RRv6s4XvbWMyC7BrzWVBLoa9EHDMMM7aZskVDG9nFqfKp0eVo3FNq3fLEc6N
-         7eIlZnajXknz3s/FSgUtwltp/ztH2g+/xBXwLPjzUomf9ePzJdTj0d2QTZpVMWW+fYy+
-         M9YMfq9OR0PMzmxzZxOlsSNnjNrDOiwKg4B3eyQ6LaIfeYhgG59ImHDXdyr1zmIgtIXw
-         8fUm35yUWGinplWTgXs5kbU6Ltlb7Rm5/yI8QiAll7Z+4DXyjGjNsf9PkZGSPSOMn+XD
-         0frQ==
-X-Forwarded-Encrypted: i=1; AL+hErGK6Eptjt77VHz9qlEjEBGE87AK78OBLyC54Su7Pqz9GOANna7j6ZDKqkfp3ZvDA5hFjHg5jhHsatkTSUefcA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEaC5byqP2rDNbcB9+SWg57R2TRs054jv/vUAgJEU4PNtXBcriw
-	mGj3Pvkf87GG0fNVq8lIzW6CrzM6aSOXxWZxW6d5JOpqpkbkrKGBCkDO
-X-Gm-Gg: AZFdTZfgsWjab7s+QcIskQ9oTKiJb4FUZzjxeTUqJfEoSa8W6fjDpA5O/G7Slk2PRGO
-	d5gGXt2AkF/um26HjP2wW9V7cio9I4hV6i9RHSz+2pOk25RXv288qgHkNVe4E5vp/jXHMz2DJHu
-	Kl6tUZTdl9v1YDa5CBRz1s8hGy7Mv96mbbCjvElY4hOggi3W+VTMwQASe75Eegio7qW77MsK4Yo
-	jF0Eqaky2ciJOmPjsj/lYjk+i6yR0p7uHi6Pp3Fm3kUR2/JYVGDSZCqZPb+wK1LhGiiMF/bYhjN
-	6jVZu20k4wt63irBnsRJqSPGMZtK4WfoeioUYwgbH9b5Vrg4w2qImYTPaKvqK/VrpHXPex6ScD6
-	pjCkNoTWi3cILXK7qjeeFpX8B/UEkL/uuZRhgoQFNsoH49Le/jgbNJ2GuZaPd/815aLPAQqLS0O
-	1gkCdc4Y347DN7zEBZlJGf53j8cnlr1zmIXy+JD2sc6E0k+Y2hyWGxrSAGDx+kPVtwUJMIk5h52
-	X5XdIBXKdZBfh8nl9FqMFuxHrYNPpDIU4orjUdoTVmMkadSJT3tCdvlsQYwBlLNDkAo7ctApsJ4
-	FaAqY/QPYxY=
-X-Received: by 2002:a05:7301:92d:b0:386:b827:de97 with SMTP id 5a478bee46e88-3875215c56cmr11200672eec.34.1796645416401;
-        Mon, 07 Dec 2026 04:10:16 -0800 (PST)
+        bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=;
+        b=twWjBkuiKGSF8gI92l5aroFZFuh9GCk3wAXxlsogJOQbw+nohEw9HSnwUBlBAEXna0
+         v/iRM1vp5ktHW7k8fQUIep7/o6iRC0zr5JBfVGiNIq0Gps+iQ37CkspqTSddyURVubz0
+         Ohnul+tPNzCSAMfwPLhMGay5kVphynmNfO+VpfHyIi5lYN+iQB8uhQlwXTkBohJZ7xjk
+         eY+w0ETHLSC1nLOAZaF4KqbeQTp2cfjA5j5PaFN3pNk5pICCXfEuQKdPLdmmNn7TQtXx
+         EgQGGj62U068DA3pkXROHhdek5dCG/5oHQjIeUj0tYI1YG41QW1Ev3sAowwVeSKB25AZ
+         jTug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796645424; x=1797250224;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=;
+        b=ggityKNcSAiLolBLJ0z+8RrEzwcmbZXI8Rb5bqUYzKb35PPNvZq7Gn3O9hpRcACpqx
+         bdv3EYH/bMpJ1vQEN0nviXpeWPABYcyFFISfcko1ThZkXL0s7IIYNS13kLDJ2NjFx9p5
+         wmJCIcFFvxkF3jJGybjdtU1W2Ul1Kknch4WNzm7Qg/BmS/KjLdIwy00EPzKNsTjqz+Rw
+         uZg3GFRSNdQbF1jZxHF6gfmpn1imIeHhlRV4N9pwnqEzb/FuD3qCyQFi7xpQeNRhdOy+
+         IFqbsb+FeXdwBwHFJV0nEglfXZMkR7Kbd4zUuzZKvACk3igZCyQoeK5hQ/zk0l/gjXri
+         V6Fg==
+X-Forwarded-Encrypted: i=1; AL+hErEiNuDwPRZFsTW36m+7dW+Arxa91drDDh+T+CPURmWQ1zRLmU4WaqGQLUfvKUWMRJ3MmbzTLNn0Wv8JVHm4Nw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFn+dIA+1Sp45JLepA9jUhv5dXS9fyxO8dXBtuL3DAp1TqiXVM7
+	OXDxn0lH7A/wpf2v3QDiqsEiDA6hKqhEqRr3J9vvBhgUBbXa+4ixrNqm
+X-Gm-Gg: AZFdTZePIFsSNrDu4a2W8HD8oKVdXlOGAH3IWlLmi/tMfoCN8+qvO9D8VWYVAb6IyvK
+	KwajiaS7/zp3xLiT5fdfO7wmv4XjiM4NJ17HPsRczRwGMs5AqWkj3ntwrUNOvsD/Arc6tzz9N+C
+	hXH9TOiAmJvtYGp3UXEnNOvzm17mm4eF1eoMYzMGkdeUTDwksW45/4QCyzmateyCYLpDTwbvgwM
+	4XUmAl/jkhcu+Z62Cxw+jRLBbm8lNqnqgxAEyaZS/VEHC/LGayOHMs8OTMHmmjz6ifJU9El0+IL
+	F18rkF10pr96R/cFSfOLYP4Q/sl1anV7CAq8hMb0N25udRMp8UblgM3ZfyUM8un8gEtZXdsV6D8
+	pzTkBR9FUmn3J4NqtYOs8CDzemXja6cPauuTKXIDQx/q55w/omrGv1n2mzFSahkeqLS6NMnuYoF
+	GmA+ou+iringERijvKddCl+6/eAAO3EY6pLJ0/wRxDKRLSTwwDDbat1SGtgCW4+VM3jqCBZgqhf
+	+EueiXvdKUf+JMtgc+pMKS2j6t5OWxrsNOlU/IcjmOAag76UreurItggHxFDsnVcJDxLUEtkzjQ
+	AWQisYV4Lx0=
+X-Received: by 2002:a05:693c:8959:20b0:386:a193:7eeb with SMTP id 5a478bee46e88-3875217eccamr8834685eec.30.1796645423531;
+        Mon, 07 Dec 2026 04:10:23 -0800 (PST)
 Received: from plex ([2406:6d00:a27c:4200::7be])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:10:16 -0800 (PST)
+        Mon, 07 Dec 2026 04:10:23 -0800 (PST)
 From: Chris Scott <gilroyscott1970@gmail.com>
 To: netdev@vger.kernel.org
 Cc: lorenzo@kernel.org,
@@ -92,16 +92,19 @@ Cc: lorenzo@kernel.org,
 	pawlik.dan@gmail.com,
 	zhengping.zhang@airoha.com,
 	Chris Scott <gilroyscott1970@gmail.com>
-Subject: [PATCH net-next 0/3] net: airoha: npu: keep NPU-shared DMA buffers in the NPU window
-Date: Mon,  7 Dec 2026 22:09:52 +1000
-Message-ID: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+Subject: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA pool memory region
+Date: Mon,  7 Dec 2026 22:09:53 +1000
+Message-ID: <20261207120955.88611-2-gilroyscott1970@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_041018_199008_CB3F5BEE 
-X-CRM114-Status: GOOD (  15.15  )
+X-CRM114-CacheID: sfid-20261207_041025_565469_DCA5BF0F 
+X-CRM114-Status: UNSURE (   9.69  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,91 +116,89 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Daniel Pawlik <pawlik.dan@gmail.com>
+
 The EN7581 NPU can only address host DRAM at 0x80000000-0xbfffffff;
-higher addresses alias the lower 1 GiB, as confirmed by Airoha [1].
-On boards with 2 GiB of RAM nothing keeps the buffers the NPU reads
-and writes inside that window:
+higher addresses alias the lower 1 GiB. Allow an optional shared DMA
+pool, after the firmware region or after the WLAN regions, so coherent
+buffers shared with the NPU can be kept inside that window. The
+firmware region stays first for existing users.
 
-- the mailbox buffers are streaming-mapped kzalloc() memory, which on
-  arm64 bounces through swiotlb; on W1700K the swiotlb pool is at
-  0xff6cf000, so the NPU version query reads back 0.0 and mt76 does not
-  bind NPU offload (this is the issue behind the earlier "use coherent
-  DMA for mailbox messages" / cacheline-buffer postings [2]);
+The original version of this patch was written with Codex; it was
+rebased onto net-next and its commit message rewritten with Claude
+(Anthropic).
 
-- the coherent buffers mt76 allocates on the NPU device (NPU TX/RX
-  rings, HW-RRO and TXD buffers) currently land in the window only
-  because of early-boot allocation order; reserving low DRAM away makes
-  the SoC hang right after mt7996 firmware load.
+Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+[chris: allow the dma region without the optional ba region in the
+ WLAN layout]
+Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
+---
+ .../bindings/net/airoha,en7581-npu.yaml       | 41 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-Patch 1 adds an optional "dma" shared-dma-pool region to the NPU
-binding. Patch 2 attaches it as the NPU device coherent pool, so every
-coherent allocation on the NPU device comes from the window. Patch 3
-moves the mailbox to per-core coherent buffers, which then come from
-that pool.
-
-Streaming mappings are deliberately left alone. Packet buffers are only
-passed through to the WiFi DMA engine; restricting them with a
-restricted-dma-pool or a bus DMA limit forces swiotlb bouncing and cost
-~22% of host-path WiFi TX in testing, and the default swiotlb pool is
-itself outside the window on these boards.
-
-Testing: the driver changes of this version were tested, backported to
-OpenWrt kernel 6.18.60, on a Gemtek W1700K (EN7581 + MT7996, 2 GiB)
-with a 16 MiB pool: the pool is assigned at 0xbf000000-0xbfffffff, the
-NPU version query is correct, all three bands come up and PPE flows
-are bound under offloaded WiFi traffic, with no warnings. Daniel tested
-the RFC version on the same board with 6.18.57, including MLO. With
-the RFC version on 6.18.55 and 7.3-rc6 all mt76 NPU rings/RRO/TXD
-buffers come from the pool (~10.7 MiB used), host-path and offloaded
-WiFi throughput are unchanged versus no pool, and boot still succeeds
-with low DRAM reserved away. On net-next the series was build-tested
-with W=1 (airoha and mt76 incl. MT7996_NPU, at each patch), checkpatch
---strict and dt_binding_check.
-
-mainline en7581.dtsi does not have an NPU node yet, so there is no DTS
-change here; boards using the WLAN offload need a 16 MiB pool, others
-only need the mailbox (1 MiB is plenty).
-
-Tools: patch 1 was originally written with Codex and patch 3 with
-Cursor; patch 2 was written with Claude (Anthropic), which was also
-used to rebase patches 1 and 3 onto net-next, rewrite their commit
-messages and prepare the changes since the RFC.
-
-Changes since RFC [3]:
-- dt-bindings: allow the dma region without the optional ba region in
-  the WLAN layout (Sashiko review)
-- npu: move the dma pool setup into airoha_npu_reserve_mem_region()
-  together with the firmware region lookup (Lorenzo)
-- npu: airoha_npu_send_msg() no longer copies the reply back; the only
-  SET caller that reads it, airoha_npu_ppe_stats_setup(), asks for it
-  explicitly (Lorenzo)
-
-[1] https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
-[2] https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.com
-[3] https://lore.kernel.org/r/20261024154150.45733-1-gilroyscott1970@gmail.com
-
-Chris Scott (1):
-  net: airoha: npu: attach a coherent pool in the NPU window
-
-Daniel Pawlik (2):
-  dt-bindings: net: airoha: npu: add DMA pool memory region
-  net: airoha: npu: use coherent memory for mailbox messages
-
- .../bindings/net/airoha,en7581-npu.yaml       | 41 +++++---
- drivers/net/ethernet/airoha/airoha_npu.c      | 97 +++++++++++++++----
- include/linux/soc/airoha/airoha_offload.h     |  3 +
- 3 files changed, 107 insertions(+), 34 deletions(-)
-
-
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+index aefa19c5b4..85d1b2b58d 100644
+--- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
++++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+@@ -42,22 +42,35 @@ properties:
+       - description: wlan irq line5
+ 
+   memory-region:
+-    items:
+-      - description: NPU firmware binary region
+-      - description: NPU wlan offload RX buffers region
+-      - description: NPU wlan offload TX buffers region
+-      - description: NPU wlan offload TX packet identifiers region
+-      - description: NPU wlan Block Ack buffers region
+-    minItems: 1
++    oneOf:
++      - items:
++          - description: NPU firmware binary region
++          - description: Coherent DMA pool for buffers shared with the NPU
++        minItems: 1
++      - items:
++          - description: NPU firmware binary region
++          - description: NPU wlan offload RX buffers region
++          - description: NPU wlan offload TX buffers region
++          - description: NPU wlan offload TX packet identifiers region
++          - description: NPU wlan Block Ack buffers region or coherent DMA
++              pool for buffers shared with the NPU
++          - description: Coherent DMA pool for buffers shared with the NPU
++        minItems: 4
+ 
+   memory-region-names:
+-    items:
+-      - const: firmware
+-      - const: pkt
+-      - const: tx-pkt
+-      - const: tx-bufid
+-      - const: ba
+-    minItems: 1
++    oneOf:
++      - items:
++          - const: firmware
++          - const: dma
++        minItems: 1
++      - items:
++          - const: firmware
++          - const: pkt
++          - const: tx-pkt
++          - const: tx-bufid
++          - enum: [ ba, dma ]
++          - const: dma
++        minItems: 4
+ 
+   firmware-name:
+     items:
 -- 
 2.53.0
 
