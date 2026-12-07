@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39071606A330
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:46:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A2B606A31F
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kts2kezF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLBXekNN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2OjCCY4X;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfVXtoEX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tK5IEu5oW3St65zqV7bm9WURAy16hYE173anH1Cu5+c=; b=kts2kezFNWwmOF
-	qjT2PlIwN9nJ0ZLdkYHHxSTSe6DnPfUBrGyLwAs/IP8StF7Kj/SoLjdX6L4rks695wev5xCPMQ+ez
-	bzVkGfI/oOAJC3AComW1EQrJawGvxSK0lLn1yNoJOU7x/tQR+4NnnopG8mcI7V3O939EkGnh4TBGD
-	ARh6Eeem+f+lB9Y1tAK1mv85CJaKmrhC4LvTR1flIvKmq+YHZZoRMOTeoK+0rJ+pN94+Cokxm+Liy
-	9Osoc/r50GVuBsQYKCvdI1Ryb1YRWpUaiCLIQ+zMzVcfuf0wGkR1vN9s4JX/PaeC8ONINiBBQay6Y
-	E2kwBlhWbqQI62/T4qcQ==;
+	List-Owner; bh=2MiiA8Lz2LF000upZg18q5sjns/XJ/fAm+44RAr5p/w=; b=2OjCCY4XLVEkJ/
+	kA6PZcE5utyRK/IaVwyQjkC2lhrTAyy8h5QQDjDALfesram5HpqwXU6WDO5uOE+DzUHMjoriErzSi
+	PYXgYryqonL1SRm91YKbD4bFx8phlsRP/UPnvn8D4gkS1/PxV94PI5Zf3QmwBVE86+/ODIRniqZj5
+	gxcDwvSuBQKtUqI3iUgmxGR129lwkU2rP7Qmvv1gO8FV0q5yCc7rm/51Gm08T9W85dMQSxshwEAnB
+	DJvCR7iFOcfn0lk2OmrooHAoiUZWu4VLPY3uH6z46S08HibQFTubg5imLME5Cu2WAASX/bq0P5J88
+	tZ4u2f+19svXd6beEXzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabr0-00000006WII-3iml;
-	Mon, 07 Dec 2026 16:46:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xabrG-00000006WLY-0HvY;
+	Mon, 07 Dec 2026 16:46:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabqy-00000006WI6-3WcG;
-	Mon, 07 Dec 2026 16:46:16 +0000
+	id 1xabrE-00000006WLK-3cxD;
+	Mon, 07 Dec 2026 16:46:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4863762309;
+	by tor.source.kernel.org (Postfix) with ESMTP id 291F060FA0;
+	Mon,  7 Dec 2026 16:46:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7432B1F0093B;
 	Mon,  7 Dec 2026 16:46:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501321F00936;
-	Mon,  7 Dec 2026 16:45:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661976;
-	bh=tK5IEu5oW3St65zqV7bm9WURAy16hYE173anH1Cu5+c=;
+	s=k20260515; t=1796661991;
+	bh=2MiiA8Lz2LF000upZg18q5sjns/XJ/fAm+44RAr5p/w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dLBXekNNXldw4o5R7yFUnPUgUFObQ46t2CEQbpz7gGC0p0/GHhOTv9PiTnPLi3Y6N
-	 vcUfM2TTDLZbQvkO8/uXPF8BhdnHWQjFCXY7ztqK89dkN+1NHjjlPkW1qHs5guzxbs
-	 Ndo7gfHVwWOOlCNE57LmVpAFPGd879y2F8O35qUqCMqISmXvgZ+lMzdKq1MWLvQKX1
-	 P8Vx/S919NUyOUkUkyqDI42gsDInUapBPj1g2Taveh6W+7/IKeKurq6EhcVQ1z98tk
-	 fjVZZ6b7NF3G/pojaP+p7hy3kATA5CAvRLDMl1GVRqK6QD0uRBuf6wix4oXEyxy0DV
-	 Uo3+iRpNM7JeA==
+	b=gfVXtoEXFn8WtaZbMfG/Y0QIM2Y2bViuTntTSAGEIZ0rIXlHhDkEggzeFB7gMA9xN
+	 15muEf5Y1N6/4OVv4DqaNcUy+AdWyWovqfMR5LdcjJyNk/mdy1R2sYpnEZJyPnI8yH
+	 xxoY+AIIf5NjjCIv6mV9qsiLLBK5UWJ/qYsyZIzM/5YQPgTzQBjeKwWuDeC7RmYGa1
+	 Ys75A0l6aAwkkqnIFfZRYSy6QyJOybHvglYZca3OdNCw468rIR3ATiGlcmUKSSwneY
+	 Lg3mB1zWeaYCNb9hjzcwPkodmAcoypsyMMeyp6STigJYyppw2VcsHjpQ5dSBYzmgr8
+	 nyje4C/n4ainQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:54 +0100
-Subject: [PATCH RFT 17/19] clk: samsung: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:55 +0100
+Subject: [PATCH RFT 18/19] soc: tegra: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-17-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-18-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7244;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1135;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=KwPiaT2tCOaZj58OTIbYmi76nfc0/roFy0ZOF7O33zA=;
- b=MBDwOStrXzlKTy42n4u2zjfk/ZyJftpTR2+Hhlz54NK7q/o3azz1jBDbeCCdAdxxwvuRQ7+AP
- SP8DwTTEsPHCpnPCxWPfttbUT5ti4aZEZHvqwdWfkta98XbMqAF5Ybp
+ bh=ckkjpnWlE37ANFgbW++FT7Q67iS0cUm6zQo8kg2EN4o=;
+ b=95oCWBqc6f7RXERdFrZTcV4VkVWLOGP3MV+TbvAFg19htnviiv9dfUpETPL+LoezJetOV/6cQ
+ SRI7YAqC2dYDZ2sYwLj5ZiAAhF9qzkaZxHdyitdCGLfbp8uN5slGQ5M
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,169 +132,31 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/samsung/clk-cpu.c           |  2 +-
- drivers/clk/samsung/clk-exynos-clkout.c |  2 +-
- drivers/clk/samsung/clk-s5pv210-audss.c | 45 +++++++++++++++++----------------
- 3 files changed, 25 insertions(+), 24 deletions(-)
+ drivers/soc/tegra/pmc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/samsung/clk-cpu.c b/drivers/clk/samsung/clk-cpu.c
-index a17ce26494f3..b197356145a3 100644
---- a/drivers/clk/samsung/clk-cpu.c
-+++ b/drivers/clk/samsung/clk-cpu.c
-@@ -694,7 +694,7 @@ static int __init exynos_register_cpu_clock(struct samsung_clk_provider *ctx,
- 		goto free_cpuclk;
- 	}
+diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
+index 01b2a400c2be..d157bb14ac11 100644
+--- a/drivers/soc/tegra/pmc.c
++++ b/drivers/soc/tegra/pmc.c
+@@ -2734,7 +2734,7 @@ tegra_pmc_clk_out_register(struct tegra_pmc *pmc,
+ 	pmc_clk->mux_shift = data->mux_shift;
+ 	pmc_clk->force_en_shift = data->force_en_shift;
  
--	ret = clk_hw_register(NULL, &cpuclk->hw);
-+	ret = clk_hw_register(ctx->dev, &cpuclk->hw);
- 	if (ret) {
- 		pr_err("%s: could not register cpuclk %s\n", __func__,
- 		       clk_data->name);
-diff --git a/drivers/clk/samsung/clk-exynos-clkout.c b/drivers/clk/samsung/clk-exynos-clkout.c
-index 2d65f86e5d48..85e52479c3e0 100644
---- a/drivers/clk/samsung/clk-exynos-clkout.c
-+++ b/drivers/clk/samsung/clk-exynos-clkout.c
-@@ -174,7 +174,7 @@ static int exynos_clkout_probe(struct platform_device *pdev)
- 	clkout->mux.lock = &clkout->slock;
+-	return clk_register(NULL, &pmc_clk->hw);
++	return clk_register(pmc->dev, &pmc_clk->hw);
+ }
  
- 	clkout->data.num = EXYNOS_CLKOUT_NR_CLKS;
--	clkout->data.hws[0] = clk_hw_register_composite(NULL, "clkout",
-+	clkout->data.hws[0] = clk_hw_register_composite(&pdev->dev, "clkout",
- 				parent_names, parent_count, &clkout->mux.hw,
- 				&clk_mux_ops, NULL, NULL, &clkout->gate.hw,
- 				&clk_gate_ops, CLK_SET_RATE_PARENT
-diff --git a/drivers/clk/samsung/clk-s5pv210-audss.c b/drivers/clk/samsung/clk-s5pv210-audss.c
-index b1f2744b93c8..781c345ee06e 100644
---- a/drivers/clk/samsung/clk-s5pv210-audss.c
-+++ b/drivers/clk/samsung/clk-s5pv210-audss.c
-@@ -66,6 +66,7 @@ static struct syscore s5pv210_audss_clk_syscore = {
- /* register s5pv210_audss clocks */
- static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- {
-+	struct device *dev = &pdev->dev;
- 	int i, ret = 0;
- 	const char *mout_audss_p[2];
- 	const char *mout_i2s_p[3];
-@@ -77,7 +78,7 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	if (IS_ERR(reg_base))
- 		return PTR_ERR(reg_base);
+ static int pmc_clk_gate_is_enabled(struct clk_hw *hw)
+@@ -2790,7 +2790,7 @@ tegra_pmc_clk_gate_register(struct tegra_pmc *pmc, const char *name,
+ 	gate->offs = offset;
+ 	gate->shift = shift;
  
--	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, hws, AUDSS_MAX_CLKS);
-+	clk_data = devm_kzalloc_flex(dev, *clk_data, hws, AUDSS_MAX_CLKS);
+-	return clk_register(NULL, &gate->hw);
++	return clk_register(pmc->dev, &gate->hw);
+ }
  
- 	if (!clk_data)
- 		return -ENOMEM;
-@@ -85,34 +86,34 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	clk_data->num = AUDSS_MAX_CLKS;
- 	clk_table = clk_data->hws;
- 
--	hclk = devm_clk_get(&pdev->dev, "hclk");
-+	hclk = devm_clk_get(dev, "hclk");
- 	if (IS_ERR(hclk)) {
--		dev_err(&pdev->dev, "failed to get hclk clock\n");
-+		dev_err(dev, "failed to get hclk clock\n");
- 		return PTR_ERR(hclk);
- 	}
- 
--	pll_in = devm_clk_get(&pdev->dev, "fout_epll");
-+	pll_in = devm_clk_get(dev, "fout_epll");
- 	if (IS_ERR(pll_in)) {
--		dev_err(&pdev->dev, "failed to get fout_epll clock\n");
-+		dev_err(dev, "failed to get fout_epll clock\n");
- 		return PTR_ERR(pll_in);
- 	}
- 
--	sclk_audio = devm_clk_get(&pdev->dev, "sclk_audio0");
-+	sclk_audio = devm_clk_get(dev, "sclk_audio0");
- 	if (IS_ERR(sclk_audio)) {
--		dev_err(&pdev->dev, "failed to get sclk_audio0 clock\n");
-+		dev_err(dev, "failed to get sclk_audio0 clock\n");
- 		return PTR_ERR(sclk_audio);
- 	}
- 
- 	/* iiscdclk0 is an optional external I2S codec clock */
--	cdclk = devm_clk_get(&pdev->dev, "iiscdclk0");
--	pll_ref = devm_clk_get(&pdev->dev, "xxti");
-+	cdclk = devm_clk_get(dev, "iiscdclk0");
-+	pll_ref = devm_clk_get(dev, "xxti");
- 
- 	if (!IS_ERR(pll_ref))
- 		mout_audss_p[0] = __clk_get_name(pll_ref);
- 	else
- 		mout_audss_p[0] = "xxti";
- 	mout_audss_p[1] = __clk_get_name(pll_in);
--	clk_table[CLK_MOUT_AUDSS] = clk_hw_register_mux(NULL, "mout_audss",
-+	clk_table[CLK_MOUT_AUDSS] = clk_hw_register_mux(dev, "mout_audss",
- 				mout_audss_p, ARRAY_SIZE(mout_audss_p),
- 				CLK_SET_RATE_NO_REPARENT,
- 				reg_base + ASS_CLK_SRC, 0, 1, 0, &lock);
-@@ -123,46 +124,46 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	else
- 		mout_i2s_p[1] = "iiscdclk0";
- 	mout_i2s_p[2] = __clk_get_name(sclk_audio);
--	clk_table[CLK_MOUT_I2S_A] = clk_hw_register_mux(NULL, "mout_i2s_audss",
-+	clk_table[CLK_MOUT_I2S_A] = clk_hw_register_mux(dev, "mout_i2s_audss",
- 				mout_i2s_p, ARRAY_SIZE(mout_i2s_p),
- 				CLK_SET_RATE_NO_REPARENT,
- 				reg_base + ASS_CLK_SRC, 2, 2, 0, &lock);
- 
--	clk_table[CLK_DOUT_AUD_BUS] = clk_hw_register_divider(NULL,
-+	clk_table[CLK_DOUT_AUD_BUS] = clk_hw_register_divider(dev,
- 				"dout_aud_bus", "mout_audss", 0,
- 				reg_base + ASS_CLK_DIV, 0, 4, 0, &lock);
--	clk_table[CLK_DOUT_I2S_A] = clk_hw_register_divider(NULL,
-+	clk_table[CLK_DOUT_I2S_A] = clk_hw_register_divider(dev,
- 				"dout_i2s_audss", "mout_i2s_audss", 0,
- 				reg_base + ASS_CLK_DIV, 4, 4, 0, &lock);
- 
--	clk_table[CLK_I2S] = clk_hw_register_gate(NULL, "i2s_audss",
-+	clk_table[CLK_I2S] = clk_hw_register_gate(dev, "i2s_audss",
- 				"dout_i2s_audss", CLK_SET_RATE_PARENT,
- 				reg_base + ASS_CLK_GATE, 6, 0, &lock);
- 
- 	hclk_p = __clk_get_name(hclk);
- 
--	clk_table[CLK_HCLK_I2S] = clk_hw_register_gate(NULL, "hclk_i2s_audss",
-+	clk_table[CLK_HCLK_I2S] = clk_hw_register_gate(dev, "hclk_i2s_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 5, 0, &lock);
--	clk_table[CLK_HCLK_UART] = clk_hw_register_gate(NULL, "hclk_uart_audss",
-+	clk_table[CLK_HCLK_UART] = clk_hw_register_gate(dev, "hclk_uart_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 4, 0, &lock);
--	clk_table[CLK_HCLK_HWA] = clk_hw_register_gate(NULL, "hclk_hwa_audss",
-+	clk_table[CLK_HCLK_HWA] = clk_hw_register_gate(dev, "hclk_hwa_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 3, 0, &lock);
--	clk_table[CLK_HCLK_DMA] = clk_hw_register_gate(NULL, "hclk_dma_audss",
-+	clk_table[CLK_HCLK_DMA] = clk_hw_register_gate(dev, "hclk_dma_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 2, 0, &lock);
--	clk_table[CLK_HCLK_BUF] = clk_hw_register_gate(NULL, "hclk_buf_audss",
-+	clk_table[CLK_HCLK_BUF] = clk_hw_register_gate(dev, "hclk_buf_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 1, 0, &lock);
--	clk_table[CLK_HCLK_RP] = clk_hw_register_gate(NULL, "hclk_rp_audss",
-+	clk_table[CLK_HCLK_RP] = clk_hw_register_gate(dev, "hclk_rp_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 0, 0, &lock);
- 
- 	for (i = 0; i < clk_data->num; i++) {
- 		if (IS_ERR(clk_table[i])) {
--			dev_err(&pdev->dev, "failed to register clock %d\n", i);
-+			dev_err(dev, "failed to register clock %d\n", i);
- 			ret = PTR_ERR(clk_table[i]);
- 			goto unregister;
- 		}
-@@ -171,7 +172,7 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	ret = of_clk_add_hw_provider(pdev->dev.of_node, of_clk_hw_onecell_get,
- 				     clk_data);
- 	if (ret) {
--		dev_err(&pdev->dev, "failed to add clock provider\n");
-+		dev_err(dev, "failed to add clock provider\n");
- 		goto unregister;
- 	}
- 
+ static void tegra_pmc_clock_register(struct tegra_pmc *pmc,
 
 -- 
 2.56.1
