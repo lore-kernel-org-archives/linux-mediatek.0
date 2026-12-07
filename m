@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101B1606A322
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60744606A33C
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GllFrnDv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdN/D1CX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rKuq/5xX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BX/xcS8V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4RuIrlaVHjMRijeGg/3YX5gJeF3/6EOPgcS1pz/00+A=; b=GllFrnDvfdriT6
-	gdLdnIpEhGe6bHjt5zaCHok61F+NM4STEsKvWAm5UYUY13w7nT2MupKZKB1VJbq7OV8+GU+ZyjbCf
-	O967OwifS9MhyByMdFcxuXtDzN9Lgm00LOC/qib9HmKWGXrTSOKtRGwV9sYfpohw5wAYI5MrYzpub
-	iqptv+YLmiYT7pBmnwqd3bVWDMFB0OpP9q3renR8OiPikuIltZ8fId4vAwJxHo5mlUnIaCrOtUAXb
-	hbWKna2mlOKdy0JV+lQHKMcqDXLBhpUnXMP0Q6uFbuC5MBBqOxj/F41sDeMdRs8pZb7APbFvH7cQB
-	K1iYoN+sRdyI2kLNBs6Q==;
+	List-Owner; bh=W3cGyOJ/sIg35dx7CtDKXyD/wJYzPwC0I449buKYT70=; b=rKuq/5xXTXmkOc
+	j4H8Ctpw6rtMfeeCokie6aFqmJ6/RaTr3WRYfRddcQu+6aUJlQ+YZGJRZesiRccmMzn8drHZEJYy/
+	yNG7sZqp2Wn9WW7n49RfPKQV+3A2FT33CQJnbOG0EqdnDwwMLosH6acKnyKPoG2KwmHTIINczvwqL
+	MyB1fQ4R8m4sNMaGKvJp1znQZwUgwIseFm6rIYq/PbIQOF+5WUXg7GKNbD/+qbuKq/SD0y8KVcjGR
+	Q9YWdFhmdb4KwYclpZEctggATpmGk21kU60XfrrkEOb6/XtHtwCQonJV46g2viXA4CKBsAwasJ66y
+	HQZfWkwX3uzxYwdJXCjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabpW-00000006W0O-2qyU;
-	Mon, 07 Dec 2026 16:44:46 +0000
+	id 1xabpr-00000006W4I-0OLo;
+	Mon, 07 Dec 2026 16:45:07 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabpU-00000006W05-1jbS;
-	Mon, 07 Dec 2026 16:44:44 +0000
+	id 1xabpo-00000006W3y-1gGK;
+	Mon, 07 Dec 2026 16:45:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0D8BB409CE;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2345A43B34;
+	Mon,  7 Dec 2026 16:45:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927601F00A13;
 	Mon,  7 Dec 2026 16:44:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19E231F0093B;
-	Mon,  7 Dec 2026 16:44:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661883;
-	bh=4RuIrlaVHjMRijeGg/3YX5gJeF3/6EOPgcS1pz/00+A=;
+	s=k20260515; t=1796661904;
+	bh=W3cGyOJ/sIg35dx7CtDKXyD/wJYzPwC0I449buKYT70=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KdN/D1CXcX8uEMkKb4l+HNRKpPaHAg+AmNbG8jchZYjJgOE9o6SkM2SCjlAxITBI7
-	 tIMwUQrG0ewcnloTqDe2UpvBKGTPUuK6sJXLfs4k6pmR8ca43YUXkpjN/rX4qaZJvX
-	 vF7MnWUn9KiJb8yXhMnl1zjOBe/TGmfS8wIJl1SypwUhMyc9cG3DCgO5FBy0X8+7u6
-	 oc0Hb88hb82XLNzcSG5oLa6R0+KlbqKPIxF9thdkZcGwEyZlZDxp1i44MPIzjDO/vA
-	 bG0yRJDRJdauo/H9WyrB9tuFdrSJXpAH9MbXD7bkgbOx9IetDhZ0sVizHLMsAuiXxW
-	 iEaB6HDS5slkg==
+	b=BX/xcS8V4Zn878cClJWXxpX6d39vyOIihWf4Dsc+vfZ4mcCTd+C5SlLB7KaCZE+9b
+	 9Gee/ul9CNnMEoQFrkRULEcbilHArrMOfVZ0U6Cq79uXyiKDw9fxJDioeijFRG8wlV
+	 i+4c4tb1WlGhxlZFbmhgDOV48NVLP88TC80nLoBVT+IdeDikETzK52gBxoiRwkP2+L
+	 Ten8i10XkMtoicb1+VRa+68a+p5KSG90jef8fSkbLCAS82K26xi7+P4n91huXRpl1t
+	 JqmNuNgzsB4/P+Z6GX6cmEJY0gLOQgsrn7+GgE+j7Ug5qS7H/erYLzqO/+Kqu1xeA/
+	 2x3efgfahfDZg==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:49 +0100
-Subject: [PATCH RFT 12/19] media: mgb4: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:50 +0100
+Subject: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-12-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1011;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=2011;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=QcG+3dGX/sCcRREnWLTrRJP1C2y1w9WQuMDf+TGNc0Y=;
- b=UtFArUBWOuuN31TbGT3MIICKoFcZN7rEgfEp6Qu/+uT2zsOykeI2JlF3zPDo4a9RXKo6aHOGX
- DxQO9fN29epCdeIODErGO5HnqCfHarLOL8JM61247m87Te4Db2m93XT
+ bh=7MCziM9hTG8WiezvRg45TOjQSwE3b5UEuSpUivuBY1E=;
+ b=EwSigsvyBcZvxEDbUjp1HtVwjR841CAXHfrpWtzdMZIkVa25Ep9rEkm0Mah7WCasqauRXoRiH
+ y5KXDXhJnwVBriMsMYtBGBDGmrUklbKKB90RT8Bc9g0kEsEapgUUKtJ
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,22 +132,50 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/media/pci/mgb4/mgb4_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mfd/intel-lpss.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/pci/mgb4/mgb4_core.c b/drivers/media/pci/mgb4/mgb4_core.c
-index d33d1e047301..5496da489397 100644
---- a/drivers/media/pci/mgb4/mgb4_core.c
-+++ b/drivers/media/pci/mgb4/mgb4_core.c
-@@ -303,7 +303,7 @@ static int init_i2c(struct mgb4_dev *mgbdev)
+diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
+index 4e5fd6302c39..29dca4a4c26a 100644
+--- a/drivers/mfd/intel-lpss.c
++++ b/drivers/mfd/intel-lpss.c
+@@ -296,14 +296,15 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+ 	int ret;
  
- 	/* create dummy clock required by the xiic-i2c adapter */
- 	snprintf(clk_name, sizeof(clk_name), "xiic-i2c.%d", id);
--	mgbdev->i2c_clk = clk_hw_register_fixed_rate(NULL, clk_name, NULL,
-+	mgbdev->i2c_clk = clk_hw_register_fixed_rate(dev, clk_name, NULL,
- 						     0, MGB4_HW_FREQ);
- 	if (IS_ERR(mgbdev->i2c_clk)) {
- 		dev_err(dev, "failed to register I2C clock\n");
+ 	snprintf(name, sizeof(name), "%s-enable", devname);
+-	tmp = clk_register_gate(NULL, name, __clk_get_name(tmp), 0,
++	tmp = clk_register_gate(lpss->dev, name, __clk_get_name(tmp), 0,
+ 				lpss->priv, 0, 0, NULL);
+ 	if (IS_ERR(tmp))
+ 		return PTR_ERR(tmp);
+ 
+ 	snprintf(name, sizeof(name), "%s-div", devname);
+-	tmp = clk_register_fractional_divider(NULL, name, __clk_get_name(tmp),
+-					      0, lpss->priv, 1, 15, 16, 15,
++	tmp = clk_register_fractional_divider(lpss->dev, name,
++					      __clk_get_name(tmp), 0,
++					      lpss->priv, 1, 15, 16, 15,
+ 					      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
+ 					      NULL);
+ 	if (IS_ERR(tmp))
+@@ -317,7 +318,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+ 	}
+ 
+ 	snprintf(name, sizeof(name), "%s-update", devname);
+-	tmp = clk_register_gate(NULL, name, __clk_get_name(tmp),
++	tmp = clk_register_gate(lpss->dev, name, __clk_get_name(tmp),
+ 				CLK_SET_RATE_PARENT, lpss->priv, 31, 0, NULL);
+ 	if (IS_ERR(tmp))
+ 		return PTR_ERR(tmp);
+@@ -337,7 +338,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
+ 		return 0;
+ 
+ 	/* Root clock */
+-	clk = clk_register_fixed_rate(NULL, dev_name(lpss->dev), NULL, 0,
++	clk = clk_register_fixed_rate(lpss->dev, dev_name(lpss->dev), NULL, 0,
+ 				      lpss->info->clk_rate);
+ 	if (IS_ERR(clk))
+ 		return PTR_ERR(clk);
 
 -- 
 2.56.1
