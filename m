@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38825606A322
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E96606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uoJhmFXM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfGuDNej
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o9IR79JP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6ExnqM+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mX8NmCKCQWUvnC2h6fisg51Mthf/7Ik9HBHEEoeEpmg=; b=uoJhmFXMtsb4h4
-	YAJ15Q9XI0CxR9CCiClskmSW2o/xowmkJWYApRFJjzlnIIOPbG0imZxFFMnR77thnCeZL6M/lbrpK
-	JfNDQaJJci+SnsYpJPUsoTIjn4vOXy8HoM8/Be/F3v+yisI6lI8oAr1AYk6UwM7zY4hOJ4cmhkrBm
-	EvtI3wdAMrIcTowISE8SkDmmCU/12c6YfZAi6SEHLhAAvrtdhrTOt5Mh6ZKetlnIFoNwval+HW7Hr
-	djKkObGt4tH2slAc5/fxou4lOF1K1GBEXPXEYMw++15t9PmTIDPzY3ge8KjII+14l2F/QhWZpvrAC
-	+Aln/PhvynaL3gaI2AVw==;
+	List-Owner; bh=C2JgmuypmTtLEg/KP622lpTseaJdlo/8Vj6LaF/sVFM=; b=o9IR79JPI948VF
+	/QoOnzXgccvfNd/g7VFj0UconYIGe0cihusF25rSzJ1N5j+Aq370+MaPGVGjd0LCX2ukCCQbcdYOC
+	sgUXHalHy9agMcZwu5fOLIECQWuprqI21gfx+4wf+HiPJeyHBGsbstOHITOa09TDz3UHdYdfe2nXF
+	FbgwKXDTdofk3CZRa0Ro6rXmsRCwjJSoEX8voFAKgymCSqCInh8Br67O/ucR/ObyJnPsOD8UAsTMn
+	1AOR1mxiJ6gfJ82xMKcmQxOwbYvb3g2ydVStROKfYDC78XOsKoQVYV7WhGDvZ7tqfIfztbtpvW1jG
+	/37OSna1EiUCJm70zweg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabog-00000006VpH-3wtv;
-	Mon, 07 Dec 2026 16:43:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xabox-00000006Vt2-0FaG;
+	Mon, 07 Dec 2026 16:44:11 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabof-00000006Vos-10Dv;
-	Mon, 07 Dec 2026 16:43:53 +0000
+	id 1xabov-00000006Vsa-1TFA;
+	Mon, 07 Dec 2026 16:44:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4F9D6622DE;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0FEB4402AD;
+	Mon,  7 Dec 2026 16:44:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9CA1F00A07;
 	Mon,  7 Dec 2026 16:43:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3729F1F00936;
-	Mon,  7 Dec 2026 16:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661832;
-	bh=mX8NmCKCQWUvnC2h6fisg51Mthf/7Ik9HBHEEoeEpmg=;
+	s=k20260515; t=1796661848;
+	bh=C2JgmuypmTtLEg/KP622lpTseaJdlo/8Vj6LaF/sVFM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mfGuDNejFiKc6GnkHf0hRA6nDLgd7PEMbJGtoFB0WRS8EPoDHHQ8M66LhofLiPTr/
-	 F1FpCGxg19SbP8sUOhKVVeVpqE7KyAyJ34w65B0wgrIFirfaJRZwQu71l05xFABc24
-	 qZBnjGkLibMHpHbRTYpanflr8Hh3D4r7cDoaa+lF09kMWvxtkviWapRoxqSz8GpQSt
-	 axOnfvVvjgV+hQZFYNnMYerXA9EIX5Ffs4xs4eBfgEdfZC9A9YvcEqMCs8bBhhPvfD
-	 7msFf9sExgjk6AgzMAVNwypGAILv4Shapa/p7nPUuQEeBn5zt8V5fejj4vWsG9vA3x
-	 BqyuwkGF+amJg==
+	b=L6ExnqM+ET7/8VbaHTbBPH6+a2Ej1Pa6c8LlaBl+73C3nKH31mLS3dvFYL0lWyL8F
+	 ndCbRazZASsIMvI98KOSPNSrprfphSdeoe63SKJkPIzUFUjRIXKwbKaKhHkBRQoVci
+	 7Mtm2cyPgmxUDi6sWrbfLH+xqr+Q7Gvsnf/3SXn2omYdlYFrqNx0ZLwrrr3rbLvZwh
+	 ZZMZW6ILzSvx1vNW3pMnTGcMFt3nPD4mbD2/BOzfuNGtXhDI+zQdph2KugTdQLVRcT
+	 QHQn7JH1gv7BqCYqCNsEfYxswIMRrGoBaAeexoJVo0wIGK5xoXf/fkWc2zO0gTegiz
+	 75Gy80237AeGQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:46 +0100
-Subject: [PATCH RFT 09/19] clk: visconti: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:47 +0100
+Subject: [PATCH RFT 10/19] clk: x86: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-9-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-10-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1695;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=3899;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=S2bF7yDNCDY5kevJZEVcqjl+IYrRuDDrADN5NyRmbbU=;
- b=dpXFn7Y8QOS5ZsYrXFSyXLzapEuNzVEx8C4kXEfxmwsjB+THuhDcYFqFAw1NBRz/+fKVdf2s7
- zciN+VczDjkD0kPSOAeBJm9fIO1zN/bVu8obegHIpyNuZKs8NI9Kw9l
+ bh=fpFFsUJ4nuK4cARu6n7kFVTT28X+vhfjgc2eg8kugqc=;
+ b=oqalUuz11EjkSzYTyAqtToDe8mmxz/qe8tWXWdiIaIUc7zlDU1U4CSUCzq9u6i7kyiyNxO4lp
+ 4uX2c7WRXMjCkk0B9VZOvqpnadWWtNCnELKtbFX2U7GebUfHvuYPeAJ
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,41 +132,101 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/visconti/clkc-tmpv770x.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/clk/x86/clk-cgu.c | 12 ++++++------
+ drivers/clk/x86/clk-fch.c | 21 +++++++++++----------
+ 2 files changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/clk/visconti/clkc-tmpv770x.c b/drivers/clk/visconti/clkc-tmpv770x.c
-index 1e2e8d6437fe..a8a3e4e4b127 100644
---- a/drivers/clk/visconti/clkc-tmpv770x.c
-+++ b/drivers/clk/visconti/clkc-tmpv770x.c
-@@ -316,12 +316,12 @@ static int visconti_clk_probe(struct platform_device *pdev)
+diff --git a/drivers/clk/x86/clk-cgu.c b/drivers/clk/x86/clk-cgu.c
+index e0c48c0f6d43..093d68993c52 100644
+--- a/drivers/clk/x86/clk-cgu.c
++++ b/drivers/clk/x86/clk-cgu.c
+@@ -30,9 +30,9 @@ static struct clk_hw *lgm_clk_register_fixed(struct lgm_clk_provider *ctx,
+ 		lgm_set_clk_val(ctx->membase, list->div_off, list->div_shift,
+ 				list->div_width, list->div_val);
  
- 	for (i = 0; i < (ARRAY_SIZE(fixed_clk_tables)); i++)
- 		ctx->clk_data.hws[fixed_clk_tables[i].id] =
--			clk_hw_register_fixed_factor(NULL,
--						     fixed_clk_tables[i].name,
--						     fixed_clk_tables[i].parent,
--						     fixed_clk_tables[i].flag,
--						     fixed_clk_tables[i].mult,
--						     fixed_clk_tables[i].div);
-+			devm_clk_hw_register_fixed_factor(dev,
-+							  fixed_clk_tables[i].name,
-+							  fixed_clk_tables[i].parent,
-+							  fixed_clk_tables[i].flag,
-+							  fixed_clk_tables[i].mult,
-+							  fixed_clk_tables[i].div);
- 
- 	ret = visconti_clk_register_gates(ctx, clk_gate_tables,
- 				    ARRAY_SIZE(clk_gate_tables), clk_reset_data,
-@@ -347,7 +347,7 @@ static int visconti_clk_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
--	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, &ctx->clk_data);
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, &ctx->clk_data);
+-	return clk_hw_register_fixed_rate(NULL, list->name,
+-					  list->parent_data[0].name,
+-					  list->flags, list->mux_flags);
++	return devm_clk_hw_register_fixed_rate(ctx->dev, list->name,
++					       list->parent_data[0].name,
++					       list->flags, list->mux_flags);
  }
  
- static const struct of_device_id visconti_clk_ids[] = {
+ static u8 lgm_clk_mux_get_parent(struct clk_hw *hw)
+@@ -240,9 +240,9 @@ lgm_clk_register_fixed_factor(struct lgm_clk_provider *ctx,
+ {
+ 	struct clk_hw *hw;
+ 
+-	hw = clk_hw_register_fixed_factor(ctx->dev, list->name,
+-					  list->parent_data[0].name, list->flags,
+-					  list->mult, list->div);
++	hw = devm_clk_hw_register_fixed_factor(ctx->dev, list->name,
++					       list->parent_data[0].name, list->flags,
++					       list->mult, list->div);
+ 	if (IS_ERR(hw))
+ 		return ERR_CAST(hw);
+ 
+diff --git a/drivers/clk/x86/clk-fch.c b/drivers/clk/x86/clk-fch.c
+index cf5cd3ad4647..6b49511100ac 100644
+--- a/drivers/clk/x86/clk-fch.c
++++ b/drivers/clk/x86/clk-fch.c
+@@ -46,45 +46,46 @@ static int fch_clk_probe(struct platform_device *pdev)
+ {
+ 	struct fch_clk_data *fch_data;
+ 	struct pci_dev *rdev;
++	struct device *dev = &pdev->dev;
+ 
+-	fch_data = dev_get_platdata(&pdev->dev);
++	fch_data = dev_get_platdata(dev);
+ 	if (!fch_data || !fch_data->base)
+ 		return -EINVAL;
+ 
+ 	rdev = pci_get_domain_bus_and_slot(0, 0, PCI_DEVFN(0, 0));
+ 	if (!rdev) {
+-		dev_err(&pdev->dev, "FCH device not found\n");
++		dev_err(dev, "FCH device not found\n");
+ 		return -ENODEV;
+ 	}
+ 
+ 	if (pci_match_id(fch_pci_ids, rdev)) {
+-		hws[ST_CLK_48M] = clk_hw_register_fixed_rate(NULL, "clk48MHz",
++		hws[ST_CLK_48M] = clk_hw_register_fixed_rate(dev, "clk48MHz",
+ 			NULL, 0, 48000000);
+-		hws[ST_CLK_25M] = clk_hw_register_fixed_rate(NULL, "clk25MHz",
++		hws[ST_CLK_25M] = clk_hw_register_fixed_rate(dev, "clk25MHz",
+ 			NULL, 0, 25000000);
+ 
+-		hws[ST_CLK_MUX] = clk_hw_register_mux(NULL, "oscout1_mux",
++		hws[ST_CLK_MUX] = clk_hw_register_mux(dev, "oscout1_mux",
+ 			clk_oscout1_parents, ARRAY_SIZE(clk_oscout1_parents),
+ 			0, fch_data->base + CLKDRVSTR2, OSCOUT1CLK25MHZ, 3, 0,
+ 			NULL);
+ 
+ 		clk_set_parent(hws[ST_CLK_MUX]->clk, hws[ST_CLK_48M]->clk);
+ 
+-		hws[ST_CLK_GATE] = clk_hw_register_gate(NULL, "oscout1",
++		hws[ST_CLK_GATE] = clk_hw_register_gate(dev, "oscout1",
+ 			"oscout1_mux", 0, fch_data->base + MISCCLKCNTL1,
+ 			OSCCLKENB, CLK_GATE_SET_TO_DISABLE, NULL);
+ 
+-		devm_clk_hw_register_clkdev(&pdev->dev, hws[ST_CLK_GATE],
++		devm_clk_hw_register_clkdev(dev, hws[ST_CLK_GATE],
+ 					    fch_data->name, NULL);
+ 	} else {
+-		hws[CLK_48M_FIXED] = clk_hw_register_fixed_rate(NULL, "clk48MHz",
++		hws[CLK_48M_FIXED] = clk_hw_register_fixed_rate(dev, "clk48MHz",
+ 			NULL, 0, 48000000);
+ 
+-		hws[CLK_GATE_FIXED] = clk_hw_register_gate(NULL, "oscout1",
++		hws[CLK_GATE_FIXED] = clk_hw_register_gate(dev, "oscout1",
+ 			"clk48MHz", 0, fch_data->base + MISCCLKCNTL1,
+ 			OSCCLKENB, 0, NULL);
+ 
+-		devm_clk_hw_register_clkdev(&pdev->dev, hws[CLK_GATE_FIXED],
++		devm_clk_hw_register_clkdev(dev, hws[CLK_GATE_FIXED],
+ 					    fch_data->name, NULL);
+ 	}
+ 
 
 -- 
 2.56.1
