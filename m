@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E81606A33A
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD87E606A687
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mgiPK3ft;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGgqGgVd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OcpGE04l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vf34SqU9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hek1smEyb3P8vPjl29hbc+fSkGb9gxg+pUx6sKp5I4U=; b=mgiPK3ftYzJjWS
-	QkiHLMfhqtIkZOUZl77nuDreQcq7xWYTKrFVLAIndcRXZpfJ5Rc15MhAUxsciG3t9RsVg76L4ZOvT
-	pwzgGc9bjSpb03xlQoxHae7w4j7WAxFAyQuHoH7SJjFNBIlT4v8LGz9Id5Wz8dAzsY+OalWFj4R0H
-	kGjMZrzEHknC5J0/voUzqP0bbyCH07UEFxXFHpuseR5Pt8h5u32MjAkTy7oANDR2KW2cyGNpEQzum
-	c3RDhh51V2JZiqzBFI/fQIA/WHHd1EHPxpDPW6ywfxSL0snQ4fDxDWQBNpOUo8BfNOM3+B/+6UmNL
-	4zNqBuHiRVVP8LI+p+0w==;
+	List-Owner; bh=UuMlz8PO1qWejayLHN1zuUis+sXcOughY/XIajZ+dbw=; b=OcpGE04lWcSm5c
+	TUJ6vjfVZ+/aVDyw9f+v3yaJ90lL9C20TLCs87d/HIbybxn0A2qol9cua/E+XxERqeHiBxLXq/2aj
+	nTGS2UhUp3WohFLpbf2GB+YFhfv5Gm0rB3Ohxm6hari4q4VJLYqS5ErboO+stvXHW2YpO4SkAlFkw
+	luz9zmlwjxdgp8SjEXgYrjYoo5JdoSKwpsKnRQk7Ibv2dvE8IBP4iMsBDZQkkgISa8+Jrooq1gTQA
+	lLi5ey+XDzfOcAdCEpiIsMBIVOaTPKPyGZfjdgqtU8mf0biV8kwO+1OrWcyizQSMVyxZ/sIE74OWh
+	vcMy5ivoKdL06DNJ8KcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabqR-00000006WAj-1ft9;
-	Mon, 07 Dec 2026 16:45:43 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xabqh-00000006WDv-29Ga;
+	Mon, 07 Dec 2026 16:45:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabqP-00000006WAG-0PRq;
-	Mon, 07 Dec 2026 16:45:41 +0000
+	id 1xabqg-00000006WDg-0KMG;
+	Mon, 07 Dec 2026 16:45:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 70D796230F;
+	by sea.source.kernel.org (Postfix) with ESMTP id C2B8844817;
+	Mon,  7 Dec 2026 16:45:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD5A1F0093B;
 	Mon,  7 Dec 2026 16:45:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB3D1F00A12;
-	Mon,  7 Dec 2026 16:45:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661940;
-	bh=hek1smEyb3P8vPjl29hbc+fSkGb9gxg+pUx6sKp5I4U=;
+	s=k20260515; t=1796661957;
+	bh=UuMlz8PO1qWejayLHN1zuUis+sXcOughY/XIajZ+dbw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KGgqGgVdNqpXoRheOU2HGgyouCGb1laHFRDqxRW4Y9G8Yra6rIJ+WingSHKv6nQ0P
-	 vPo1YymD0OLxLHsZ4YZQkN59nnuoaciQSci76ha1ODSrmpG/5sXez32xBlMQzDjujc
-	 2YmYhL9kpxV8asrOOUIow1zE5x3PY5V56EXuCX8tnUrkCT3VTo8vEOVskijJSTlOIu
-	 GQm6QEK+wkh7YhAUdusBqUpeXDQWXtmHhObgf/3Yja4jVzSP00DQ8ybog8XbRi6IsQ
-	 QxvJKDIZ99r3B8afV+TDj9+pTK+86eelRNWZyyMXQissYSxvpTN+Xuk0m/zM7B7aXP
-	 lzfKBGrh3Ercg==
+	b=Vf34SqU9K8nc6YFRdniD4Lg4ycOTf3qI7lfkwwtHYAwewcvn1eqGNFLT7iCmLnrCh
+	 4UQ/ZEG/af74AvSIJOJ2LFM0AdrHP1Q5nbflvBx3V+jR54uAf+ccR6sABhTkO9eK59
+	 je1nRlf+f5LuKR+o9Ki9P9Xrz86xdkIgHJz4mFczAKTC5bjBnIC7UoDIXZWkZ9cqap
+	 UeTxdjHeU38CGtiSMpEPt5sCMIOUfvzplL0tsINBaO95cM/h5KlssT/dj7JA9Gtend
+	 AFMmf+8vgq9dWnZUiMmuXGDrwSHs5zFr1hxaSKRet+6KGOxXHeGp1fDM33FH3LlskF
+	 PYLE24+g1eOYA==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:52 +0100
-Subject: [PATCH RFT 15/19] pinctrl: tegra: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:53 +0100
+Subject: [PATCH RFT 16/19] clk: renesas: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-15-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-16-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1659;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7360;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=/he73KjKYd5rJspRebQgxus8iQISCbOZUVulVy20yMU=;
- b=j6nbLYE4eNBGm8uBdM3Mlt1k3shqbfJC0sGGhuGiG9Szv9i/fc5JdevROTaUEc4hAUbdWKf8Y
- f+0+r64tODVCGAeuAzjKfgS0Mlwviomq1TxteJNkNK7OzE+6MjEiWFn
+ bh=5gCu2novwUEmbGAHi9cb5V0zQRxvIn1W9Pmyi+boMbk=;
+ b=3AFNPI6hPaEhGE1kJiclmHmQhwKiMTOF+W8FfW8s0dDB71TtmsKvjwZVetpvJzcCqeAen0p9/
+ VwB6BPr9NkUAFDCqNX62eNu0WleOlVerBU/wmmHf2II6fJmi/0WFhl5
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,36 +132,197 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/pinctrl/tegra/pinctrl-tegra20.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/clk/renesas/r7s9210-cpg-mssr.c  |  2 +-
+ drivers/clk/renesas/r8a77970-cpg-mssr.c |  2 +-
+ drivers/clk/renesas/r9a06g032-clocks.c  | 12 +++++++-----
+ drivers/clk/renesas/rcar-gen2-cpg.c     |  4 ++--
+ drivers/clk/renesas/rcar-gen3-cpg.c     |  4 ++--
+ drivers/clk/renesas/rcar-gen4-cpg.c     |  4 ++--
+ drivers/clk/renesas/renesas-cpg-mssr.c  |  6 +++---
+ 7 files changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/pinctrl/tegra/pinctrl-tegra20.c b/drivers/pinctrl/tegra/pinctrl-tegra20.c
-index 1a1758fd7def..da66c0de8c82 100644
---- a/drivers/pinctrl/tegra/pinctrl-tegra20.c
-+++ b/drivers/pinctrl/tegra/pinctrl-tegra20.c
-@@ -2237,15 +2237,16 @@ static const char * const csus_parents[] = {
- static void tegra20_pinctrl_register_clock_muxes(struct platform_device *pdev)
- {
- 	struct tegra_pmx *pmx = platform_get_drvdata(pdev);
-+	struct device *dev = &pdev->dev;
+diff --git a/drivers/clk/renesas/r7s9210-cpg-mssr.c b/drivers/clk/renesas/r7s9210-cpg-mssr.c
+index a8ed87c11ba1..3595e89555a6 100644
+--- a/drivers/clk/renesas/r7s9210-cpg-mssr.c
++++ b/drivers/clk/renesas/r7s9210-cpg-mssr.c
+@@ -187,7 +187,7 @@ static struct clk * __init rza2_cpg_clk_register(struct device *dev,
+ 		return ERR_PTR(-EINVAL);
+ 	}
  
--	clk_register_mux(NULL, "cdev1_mux", cdev1_parents, 4, 0,
--			 pmx->regs[1] + 0x8, 2, 2, CLK_MUX_READ_ONLY, NULL);
-+	devm_clk_hw_register_mux(dev, "cdev1_mux", cdev1_parents, 4, 0,
-+				 pmx->regs[1] + 0x8, 2, 2, CLK_MUX_READ_ONLY, NULL);
- 
--	clk_register_mux(NULL, "cdev2_mux", cdev2_parents, 4, 0,
--			 pmx->regs[1] + 0x8, 4, 2, CLK_MUX_READ_ONLY, NULL);
-+	devm_clk_hw_register_mux(dev, "cdev2_mux", cdev2_parents, 4, 0,
-+				 pmx->regs[1] + 0x8, 4, 2, CLK_MUX_READ_ONLY, NULL);
- 
--	clk_register_mux(NULL, "csus_mux", csus_parents, 4, 0,
--			 pmx->regs[1] + 0x8, 6, 2, CLK_MUX_READ_ONLY, NULL);
-+	devm_clk_hw_register_mux(dev, "csus_mux", csus_parents, 4, 0,
-+				 pmx->regs[1] + 0x8, 6, 2, CLK_MUX_READ_ONLY, NULL);
+-	return clk_register_fixed_factor(NULL, core->name,
++	return clk_register_fixed_factor(dev, core->name,
+ 					 __clk_get_name(parent), 0, mult, div);
  }
  
- static int tegra20_pinctrl_probe(struct platform_device *pdev)
+diff --git a/drivers/clk/renesas/r8a77970-cpg-mssr.c b/drivers/clk/renesas/r8a77970-cpg-mssr.c
+index e2bda2c10730..62628ca1c897 100644
+--- a/drivers/clk/renesas/r8a77970-cpg-mssr.c
++++ b/drivers/clk/renesas/r8a77970-cpg-mssr.c
+@@ -244,7 +244,7 @@ static struct clk * __init r8a77970_cpg_clk_register(struct device *dev,
+ 	if (IS_ERR(parent))
+ 		return ERR_CAST(parent);
+ 
+-	return clk_register_divider_table(NULL, core->name,
++	return clk_register_divider_table(dev, core->name,
+ 					  __clk_get_name(parent), 0,
+ 					  base + CPG_SD0CKCR,
+ 					  shift, 4, 0, table, &cpg_lock);
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 77c6ac903bbf..03bb46b43958 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -677,6 +677,7 @@ static const struct r9a06g032_clkdesc r9a06g032_clocks[] = {
+ 
+ struct r9a06g032_priv {
+ 	struct clk_onecell_data data;
++	struct device *dev;
+ 	spinlock_t lock; /* protects concurrent access to gates */
+ 	void __iomem *reg;
+ };
+@@ -916,7 +917,7 @@ r9a06g032_register_gate(struct r9a06g032_priv *clocks,
+ 		pr_debug("%s was enabled, making read-only\n", desc->name);
+ 	}
+ 
+-	clk = clk_register(NULL, &g->hw);
++	clk = clk_register(clocks->dev, &g->hw);
+ 	if (IS_ERR(clk)) {
+ 		kfree(g);
+ 		return NULL;
+@@ -1085,7 +1086,7 @@ r9a06g032_register_div(struct r9a06g032_priv *clocks,
+ 		div->table[div->table_size++] = desc->div.table[i];
+ 	}
+ 
+-	clk = clk_register(NULL, &div->hw);
++	clk = clk_register(clocks->dev, &div->hw);
+ 	if (IS_ERR(clk)) {
+ 		kfree(div);
+ 		return NULL;
+@@ -1167,7 +1168,7 @@ r9a06g032_register_bitsel(struct r9a06g032_priv *clocks,
+ 	g->selector = desc->dual.sel;
+ 	g->hw.init = &init;
+ 
+-	clk = clk_register(NULL, &g->hw);
++	clk = clk_register(clocks->dev, &g->hw);
+ 	if (IS_ERR(clk)) {
+ 		kfree(g);
+ 		return NULL;
+@@ -1266,7 +1267,7 @@ r9a06g032_register_dualgate(struct r9a06g032_priv *clocks,
+ 		pr_debug("%s was enabled, making read-only\n", desc->name);
+ 	}
+ 
+-	clk = clk_register(NULL, &g->hw);
++	clk = clk_register(clocks->dev, &g->hw);
+ 	if (IS_ERR(clk)) {
+ 		kfree(g);
+ 		return NULL;
+@@ -1325,6 +1326,7 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
+ 
+ 	spin_lock_init(&clocks->lock);
+ 
++	clocks->dev = dev;
+ 	clocks->data.clks = clks;
+ 	clocks->data.clk_num = R9A06G032_CLOCK_COUNT;
+ 
+@@ -1360,7 +1362,7 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
+ 
+ 		switch (d->type) {
+ 		case K_FFC:
+-			clk = clk_register_fixed_factor(NULL, d->name,
++			clk = clk_register_fixed_factor(dev, d->name,
+ 							parent_name, 0,
+ 							d->ffc.mul,
+ 							d->ffc.div);
+diff --git a/drivers/clk/renesas/rcar-gen2-cpg.c b/drivers/clk/renesas/rcar-gen2-cpg.c
+index 484b27edf863..f5e6fb2a2705 100644
+--- a/drivers/clk/renesas/rcar-gen2-cpg.c
++++ b/drivers/clk/renesas/rcar-gen2-cpg.c
+@@ -366,10 +366,10 @@ struct clk * __init rcar_gen2_cpg_clk_register(struct device *dev,
+ 	}
+ 
+ 	if (!table)
+-		return clk_register_fixed_factor(NULL, core->name, parent_name,
++		return clk_register_fixed_factor(dev, core->name, parent_name,
+ 						 0, mult, div);
+ 	else
+-		return clk_register_divider_table(NULL, core->name,
++		return clk_register_divider_table(dev, core->name,
+ 						  parent_name, 0,
+ 						  base + CPG_SDCKCR, shift, 4,
+ 						  0, table, &cpg_lock);
+diff --git a/drivers/clk/renesas/rcar-gen3-cpg.c b/drivers/clk/renesas/rcar-gen3-cpg.c
+index bbb76e4fa333..e8978b05665c 100644
+--- a/drivers/clk/renesas/rcar-gen3-cpg.c
++++ b/drivers/clk/renesas/rcar-gen3-cpg.c
+@@ -488,7 +488,7 @@ struct clk * __init rcar_gen3_cpg_clk_register(struct device *dev,
+ 		break;
+ 
+ 	case CLK_TYPE_GEN3_RPCSRC:
+-		return clk_register_divider_table(NULL, core->name,
++		return clk_register_divider_table(dev, core->name,
+ 						  __clk_get_name(parent), 0,
+ 						  base + CPG_RPCCKCR, 3, 2, 0,
+ 						  cpg_rpcsrc_div_table,
+@@ -533,7 +533,7 @@ struct clk * __init rcar_gen3_cpg_clk_register(struct device *dev,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	return clk_register_fixed_factor(NULL, core->name,
++	return clk_register_fixed_factor(dev, core->name,
+ 					 __clk_get_name(parent), 0, mult, div);
+ }
+ 
+diff --git a/drivers/clk/renesas/rcar-gen4-cpg.c b/drivers/clk/renesas/rcar-gen4-cpg.c
+index dd973e4feb1b..3d0327557c65 100644
+--- a/drivers/clk/renesas/rcar-gen4-cpg.c
++++ b/drivers/clk/renesas/rcar-gen4-cpg.c
+@@ -510,7 +510,7 @@ struct clk * __init rcar_gen4_cpg_clk_register(struct device *dev,
+ 		break;
+ 
+ 	case CLK_TYPE_GEN4_RPCSRC:
+-		return clk_register_divider_table(NULL, core->name,
++		return clk_register_divider_table(dev, core->name,
+ 						  __clk_get_name(parent), 0,
+ 						  base + CPG_RPCCKCR, 3, 2, 0,
+ 						  cpg_rpcsrc_div_table,
+@@ -528,7 +528,7 @@ struct clk * __init rcar_gen4_cpg_clk_register(struct device *dev,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	return clk_register_fixed_factor(NULL, core->name,
++	return clk_register_fixed_factor(dev, core->name,
+ 					 __clk_get_name(parent), 0, mult, div);
+ }
+ 
+diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
+index 42236917a830..7fbe570456dd 100644
+--- a/drivers/clk/renesas/renesas-cpg-mssr.c
++++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+@@ -469,14 +469,14 @@ static void __init cpg_mssr_register_core_clk(const struct cpg_core_clk *core,
+ 						priv->pub.base0 + core->offset,
+ 						&priv->pub.notifiers);
+ 		} else {
+-			clk = clk_register_fixed_factor(NULL, core->name,
++			clk = clk_register_fixed_factor(dev, core->name,
+ 							parent_name, 0,
+ 							core->mult, div);
+ 		}
+ 		break;
+ 
+ 	case CLK_TYPE_FR:
+-		clk = clk_register_fixed_rate(NULL, core->name, NULL, 0,
++		clk = clk_register_fixed_rate(dev, core->name, NULL, 0,
+ 					      core->mult);
+ 		break;
+ 
+@@ -569,7 +569,7 @@ static void __init cpg_mssr_register_mod_clk(const struct mssr_mod_clk *mod,
+ 		}
+ 	}
+ 
+-	clk = clk_register(NULL, &clock->hw);
++	clk = clk_register(dev, &clock->hw);
+ 	if (IS_ERR(clk))
+ 		goto fail;
+ 
 
 -- 
 2.56.1
