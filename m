@@ -2,67 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A674E606A324
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC320606A6B0
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V5E7ggCZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYYxbeVz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YWGOODS0;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ieOYR+15
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=V5E7ggCZ/Nd2Dy0U7VgCtdlvBQ
-	bkfFO+hqeDP76hTjVgS/S/ehtBPwi2ruJ48hM4QqG8I35UY51MCzYMqGfw0tXcvOKfTLR7ZRoeCfm
-	TN0Uol+h4V/VO4Tu13AujQsF3aO0n8E3myHHG0SKcPYXZR8auwE+u6fPtuYzodZnswPqVV/CHpm39
-	F/WKRdL7nR5Dl+PMv20IA+mny3+5hwB0pcAV7m0GPOu8vk6cU0aSGnwYxsnkD895pmcayFrDqBQcG
-	tsb2gs1ieTaeDYrKcB6/Au40NVhSndxSqO9M8vIcYr7HxavIyfGOE+M/u6X+UVZQqRq4FRA++ruHn
-	GdKTA+GQ==;
+	bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=; b=YWGOODS02MnqvQDaite5DjIo/y
+	2Dp7WLLAMSTExuqiIg337K4XSBnL8c/Gs/3mWjafz9wY0Mb125ZxJkJYu0wm9GnHxZdyTi8NQSYg2
+	1pLwg5cWX5p2xp4GBbiv39jiOgmp++uCd6ET2ltkxpdK6kOTUV/viddYfiLsvJqjKliWkbcq3Y24m
+	q0PAlvva+VaEc0/K4umP0U3BuG9KFfOaPxWln9qMzVvy+ZXWiDSPi9OxZrq/JOGi+V8DQD1Vp2b4E
+	6ijljljijHmWaln0qn2/mEBUXY1XSDotZgbqVQko+bexIVG4k7kIsJgCxZGibO/rFVashq+f7socG
+	KuH1J/aA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaarV-00000006GRK-1CsQ;
-	Mon, 07 Dec 2026 15:42:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaavD-00000006Hnj-1vr6;
+	Mon, 07 Dec 2026 15:46:35 +0000
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaarT-00000006GQO-0Uiv;
-	Mon, 07 Dec 2026 15:42:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 64BC961D7E;
-	Mon,  7 Dec 2026 15:42:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770FA1F00A14;
-	Mon,  7 Dec 2026 15:42:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658162;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BYYxbeVz5z5WSgCGfZrmR/mFAlQ9hkQ5PxdTU/plC+YYYTWUdNArI4g6X/Mt3JrnX
-	 PveOUzxucNxcH4OItevtwEHc6QNDzltpUwgDMu8UJbVDvikLD07QbsWaGNqkDt5dU0
-	 WpLlDajS6ccddsQH4zgv6lYAgZHoh6rEJuVw+BkX0v3y5p82dlWVGUFeycCfxKvMK2
-	 FT6PT8rEkIaAk1TVGpHJMaOEAx+orwKKLl/tBwjq0nW+Yv1TD8ykAMuEbBDgIipd4I
-	 8ZMnnyIkQAd89HVQmEBNyBKPPw0mEmxYc/Kn/NAqr+3kk9hwYM2uhSgpeo4JJ/xtxU
-	 NhG2W2UXhjq4g==
-From: netdev-bot+sinfo@kernel.org
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-Date: Mon, 07 Dec 2026 15:42:41 +0000
-Message-ID: <179665816101.3307.1413806507894542677@kernel.org>
-In-Reply-To: <179665778498.1183099.8246812044237467973@gmail.com>
-References: <179665778498.1183099.8246812044237467973@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	id 1xaavA-00000006Hlc-21fU
+	for linux-mediatek@lists.infradead.org;
+	Mon, 07 Dec 2026 15:46:34 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-49d05d51553so23727475e9.2
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 07:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796658390; x=1797263190; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
+        b=ieOYR+15rO5taGdAOE17KhjVf0n2+IaymmFiSJ4CQhm1JDQo1SAqompvMIl1zDuXYL
+         1BouHRRI9ZAwSPx5Gi/yRw0u9/EIiG6jKS+uCAoc2RDly/9+2/s6xfaO4NbdXsJlk06k
+         52jircMwYiXkRPnOlocvjvorbuP7HeWS1zHnRbevoXfceje6ageCDrqalK0+6ZBbHxnG
+         MrcHtM2klBU61dJlSODnA4gs9INp/S/VX3c/83dv6RmORhtukfdG8P+5gSCpffC4uOHF
+         rx5CEnY0N1yCapCzIAcMFzQAZz8WGQM8kTGXCnXGjFPRETbJ6GcCHb8VxytSe94rjXYO
+         TA2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658390; x=1797263190;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
+        b=TC4Q1X6e1rJWGsFNjDpcVgJO5EfIT7h9gD3FFWaSUq5T/njl+PPZfyc26r4d3OMIDT
+         Y/Vo6QLc7Wyvt8Oi2gsXHH958Kr5Nmerq35FlBEtyrZFqcsvGSehFrLakgyOk9ATFGta
+         OiJI/GwtaqWBwl/ymjB7H6R/NavepzJGogMH39t5/T4jM8UkJkBM+flMiJ+hcch/zV/8
+         nrD8PMWiQipxYPO96Lh43XioNIPItR1k5dWiMATvLgDhf0hU25ojhS2j1r0WrOEV7IlQ
+         gfQvd9ONaeaTg0U9cKOIxZo3lQorvTPRyrL2qq45eerLbWHmZvRFh+zXTvsUxbmag1VL
+         Z2kw==
+X-Forwarded-Encrypted: i=1; AL+hErGTwYtpjduVCp2GFzUjHy95ujFF398UiMipDUkFW8MZPcKioHcfdvYPxy5tmxK92p/axwFsbqJRhaZFGgCWYg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z85wR/sT5XM0mQk9kaNPZc9SmXPco14Vrw9AIZaM8BLLHULN7rM
+	oqSgyN1Q5uI3uqKNCyCG3aujzFQ2K7UVdJ1BcX254KSHp4jXHkzpFgvRF5eqcawFPDU=
+X-Gm-Gg: AZFdTZdGRoUrxPjpkLXmnGO7PP4aa1T+tgHQi7w2inze5pnGp1psN9nYuBuF9o7m45q
+	NcSVmWdefJPZ1SJ9YkroYkKvFVEQ3bKA6iV7dAxHDpG7/1nDG7gTFlRJFagk6y/nf4zduErdZOk
+	chZRHRHPrwhrRpaK4Iy5qVDpCuzZ305xvMN6FF2fNbkJF0DCl/XPSGsbZ2Nq5ghqHgzB2Tx/JAn
+	O7mXZDxbcXL0f/21mjsKtfWcd86BfmbHEhduD1au4bJBboeHm+RE4U57iR7au+7N4VIdJ0mrDoJ
+	lbYlhZIzut4XBcSXLQJnAo7sTxsD+aK3T9GceTpMQd9Hsv2jUQ4JNgKJ3CPID3zcmiopwxdLJKH
+	lQYpa0uazvw3dcbRbCOe5L62LQNZWjdUYkEl2WlBxh6n5yEVKXeQ1SMwPKQNsBYVFgrw4D0KzTg
+	HddD2EtB0ImagABW9U0IuXOy7n7UEq9HD8sWkj7lVF/bCVkWmRQLBuVAoDYl5xP/bnPkV0OnR0q
+	bflZnVFiWMeOWasYkfUQ6VzQ8C/5PYzcJ59fsgdEGjqlTru5S68g4anunp4HSZR24/PhuBfzqhJ
+	Sdr95loxZJzb4rhEcoo1jI7x4SpAC/9u9XWAZeOSYhDbrSJWWnk5LvS2
+X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr196841445e9.25.1796658390080;
+        Mon, 07 Dec 2026 07:46:30 -0800 (PST)
+Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm306915845e9.11.2026.12.07.07.46.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:46:29 -0800 (PST)
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Subject: [PATCH v2 0/3] Add the MT8196 GPU temperature sensor
+Date: Mon, 07 Dec 2026 15:46:19 +0000
+Message-Id: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMvUFmsC/2WOy27DIBREf8W661IBsS8lq/5HlAWPS0wb4hSIl
+ Sjyv5fY3XU50syZ84RCOVKBffeETHMscbq0IN86cKO5nIhF3zJILlEIMbBUv1kKJ1ZHysmcmQ6
+ 9Uc6pDzQEbXXNFOJ9JR6OWy43+0WuvjB/jUw/t3ZVtxpYU4i5KaVY911A7FF7rflgd9pLJ5EbM
+ Xjl0dt+4KH3FpUT8KKPsdQpP1b9WaywzXTH/5nOgnFGHIUiiUFz+WnN4xxtpvf2DcdlWX4BDOF
+ yXw8BAAA=
+X-Change-ID: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>, 
+ Moudy Ho <moudy.ho@mediatek.com>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_074632_837192_55C3F9E8 
+X-CRM114-Status: GOOD (  12.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,37 +114,58 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+No mainline driver reports the temperature of the MT8196 GPU, so a
+thermal zone cannot throttle the GPU when it heats up. This series
+takes the temperature that the GPUEB, the microcontroller managing
+the GPU power and frequency, reports to the kernel, and makes it a
+thermal sensor that a device tree thermal zone can use.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The usual way to get this temperature would be to extend the driver of
+the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+the value that the GPU firmware reports instead, because the firmware
+already reads these sensors. Any read clears the flag that marks a new
+measurement, so this flag cannot be shared by two readers: a read by
+one makes the other miss that a new measurement is there. A prototype
+Linux reader of these sensors often found the flag already cleared
+without having read it. On the test board, the value that the firmware
+reported stayed within one degree of the average of these sensors.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+---
+Changes in v2:
+- Drop the <linux/mod_devicetable.h> include from gpueb_thermal.c (Uwe)
+- Link to v1: https://patch.msgid.link/20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+---
+Alexandre Mergnat (2):
+      pmdomain: mediatek: mfg: Expose GPU temperature
+      thermal/drivers/mediatek: Add GPUEB thermal driver
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Moudy Ho (1):
+      dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+ drivers/pmdomain/mediatek/Kconfig                  |  1 +
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+ drivers/thermal/mediatek/Kconfig                   |  9 ++++
+ drivers/thermal/mediatek/Makefile                  |  1 +
+ drivers/thermal/mediatek/gpueb_thermal.c           | 51 ++++++++++++++++++++++
+ include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+ 7 files changed, 108 insertions(+)
+---
+base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Best regards,
+--  
+Alexandre Mergnat <amergnat@baylibre.com>
+
 
