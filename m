@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983CA606A333
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 23:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55122606A338
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 23:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P4/Cd0A7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kMuJpeox
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GbYHTvdN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mSV3HKEb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
@@ -14,93 +14,92 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=; b=P4/Cd0A7qljffBze/fzgDusAgV
-	L9Kn12V+KNqlzRqIWv40qyXQpEMkhsJXfhg5ZHcxS/BEmXj/L59N+vWZ3jU6Z6/rkPEecg81+XkYi
-	ANOXZQYtNBV1ZY3xTZ6w+NNbneu1D3zRao6LGTEyiP8gbYahr7lukPWJdt32RTISl8Fac/vsA9ecd
-	DjGJPiYKX5Q0Zxw2SGIivXMVAExJr2tiUpA5acuGQvOCi0kZW6Glz9R06RBHtNK0M2DQJHCPsJXbm
-	oVLJvuXFMBmRNbEhjspwbL5LvIEwFoHyEHdSJRLGnhV2cuXO0eSmxxsqrxM53jiDc/p5kuY2n+aOg
-	VKOPChCQ==;
+	bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=; b=GbYHTvdNs9lSYM8XkqupO1lHgN
+	/4f17oRRInFIFcNkh6whzeH1bKUVetqAAwkBAd2Ba5BfFj10MAeyYT8v7/vpr4XSyF7d4jFp3GgoA
+	V59OG87o6vWKhC9gtKxR159RVfUUnFGjdPuhMh6QJEY5F4UUW2+DCbD66Pr3jot2mTcRsYVUibnWr
+	G9DveN6E5x2jJqZC7tgmnw2oNPDen6STY4yZQWTXoO3im0dccYXGgu6QKm7MnPOnd4Gopgvr6ciKT
+	TvukjW/bd0XEX6OMkTALwl20OdqaGVgOuShAXve/VUAhTtNUNfVsPXPp5l7M3INfAcOy3uC9K5cqI
+	TbUjneow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiSu-00000007lzg-3lRo;
-	Mon, 07 Dec 2026 23:49:52 +0000
-Received: from mail-oo1-xc34.google.com ([2607:f8b0:4864:20::c34])
+	id 1xaiTD-00000007m3r-0KjT;
+	Mon, 07 Dec 2026 23:50:11 +0000
+Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiSs-00000007lyy-1FTc
+	id 1xaiTA-00000007m2m-2tSL
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 23:49:51 +0000
-Received: by mail-oo1-xc34.google.com with SMTP id 006d021491bc7-71ae5389c00so2425633eaf.2
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 15:49:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796687389; cv=none;
+	Mon, 07 Dec 2026 23:50:09 +0000
+Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-71b30ed75a1so2197186eaf.0
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 15:50:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796687408; cv=none;
         d=google.com; s=arc-20260327;
-        b=ClGdbe4YIUFdhASV9IKbWww114RkNBxxyotLA14KMH5kG70iBwg4ZV9pdQgo1KgiFB
-         ysa9XJjfLQGB5BwqpQnXN98Dx1L510DNdxC1NXfworIo2qNQo52m8ZHLfuLBkRWrZosr
-         U98qo+xO0vjJNdOfUkoQsXH7I+w+aFoPNEwScZJqJV1TYbMo+wm+m1mSg+mtiDKlZwRc
-         65bFI7AgH+PY0tb+6Jay+h9IQ/072IPKPv/1uSKr0VJHx6j5Kc86IFc3Xcs6CQoirYxh
-         m2U5DhAx3YkFmMTjOY8jcXyS+0lo+eNqGWt3b5owVSsZPFGln/RiPpg+mKljGn229AgX
-         mr5Q==
+        b=HMDYorRyw0dKoM8KpxknFZH9yjEvl8fkJXbk5CJm/aQM7ptCTbaEPE7u8GRbB8DiVJ
+         SmuaG4fFIpcr5k+CXtTwoUehM0G/s0N98iHkbbHaIbdMzIfgJAHdd8bir31UxxVPwIkG
+         8syvu1Y6C2SU2wJPswNh75ej10RWi8yxtMbSel9LIn7SDlVwl8rTyeZw77AhvPrzJPfO
+         0fXv7N+zz6vw735+MeS6KqCTOR+j6pbAI0oAFQWJA4y7VJMHWm9h+xM+xCIpQeiUYEPs
+         KlXhqsgpABjc+iDZoSqSqhrjSPgwdL+0eppZHj5oHGQpk1X3jrXuzbW078FKBFxPamcn
+         F46w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
         fh=rnMViXgZGEgWrDvc+ePCk/SdEQDBZLbDqBy1HchATdw=;
-        b=WNHEC/Juj//k5kb1KdIKh9BvSr60qDrWM8Ez1p2j0zV6igBUknHF6m7PJOkr5nkQmV
-         JiE2xdWU9rwvjf4cqKFoxT1GTlrLTAJnG0gzuyDvw4PGANeqrQ1yzW+Fk5oucX3tAScQ
-         4M55F9n5D2ZdCK3QDiMFvSEE3JxZYfvm0hyxN/1hEiLox8n7WzOY19N59CtcSyZ6dvos
-         D988Px5UR5MPFAiqAM+ZUSsPRb8PooJnoUXdxtdkotNHgHnIlzKKWrSeppWfC4hEBL4V
-         owWaTw47iJLOBRTTIn7vqAj15dZk0xKngyAx9VF+zHZxS6gTWCNdmc6jvsYNR4z1UrX+
-         FSUQ==;
+        b=a1ic+w/g75YyTAzj+vgQAQj7wwjmJqjbBXDSo8//eh8UMzD2veCtaHrZvqcm43l+18
+         A79UWCq2ZZpyN7tmpVB5G/tvpaWpraR/d7kM+lvWQwfdrhV4H/2eX0iO7k/IgC/sZQn8
+         EHeuca/DOvy+BySBOZtfMrjTlSZFC/PYBb1mAqqEcioTOMHR/jyuzKq5CBbEjxWfEa7z
+         hIBYsuRS55aMYpenOZUcH3RlNNQzofHhxif2nsYMbsRI4IMwZSDhc8TQo5tPsItgOgZd
+         Y4HCjMJ9h04BLdTuAkfKGPMpNJGmkw6jgB/0iZwka6suuH9OshJiOdno5dJtT4nkLlfV
+         q9GQ==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687389; x=1797292189; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796687408; x=1797292208; darn=lists.infradead.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-        b=kMuJpeoxFLVA6kwTO+6Bf84nBzQe/PbloFkpRflCqETOPKLg5om7H4Jr1FnL5dnt3t
-         lyaXRAfhYoj5bnTMI4CBCQlLXmLRH1vR7CuVEDx5ntcmCbwMWbtNXwr2CKrkqEqHpY30
-         /dCgAKJJYoiVfEBXQ/V8kIW7vmUdz5LjdcOleanaudRewz4k/aKmugBliR9yUxySFP5e
-         DNd5vtR/SvO75nzo85/iVV7YOOJk0XpJiHRlrwLMgS99iHgeM2bscuyrA184w8+LSULr
-         CFgsQkjVGLFzKlvHtK0FSa+721DLfFw+LpN1dbfT25aORqefB9lLEKSjchwPyUfUEJB9
-         dhkQ==
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+        b=mSV3HKEbLq14LM4ZYkRwuXS1+KMIS1X843ibqUWIMPgxoJqsgF/hmUOqPqg4cF6Q8l
+         HCKEGoV5z3qatqZVDfzU5DtXizoVxNj479+p4pueki7E/AyLVckSmQBRBGu2SAU2f6Ew
+         18b56k8u3eA3oJnPZOAoMxUYCSDITHiJunWI/V7TVyiFz2KNmh8IpnT4X+UDX1WZ3t1V
+         NzIQKBRGPVPWjU3IbdDXuCqBGm4d+Y4v/ETM79cD3ZOkY8XSSr2LGX9cuvvI715QqP6I
+         YjYcGwSOO1FvbNWwau1h+/0pDcHiKeDEYQMdRta4oBo+qx9CW5W4L2zxGTShDNQp83S9
+         ZBRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687389; x=1797292189;
+        d=1e100.net; s=20260707; t=1796687408; x=1797292208;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-        b=iQ80o/YvSxVW+HXjQxS/ISs5iONCV1jSBReYUOGIoBMlkS6K/oIb9kDfn2gijQaEZU
-         X83SAd5Ga/2MQ8gB08tpkHAIxWXsIGEpOOTubuStSULlHqJS0DOoihjx87xjcdLqHurS
-         rGVLpz97jAf/6SVlsqDzga+r6vFOjyhSjQQP30wGGU4C/A/vNrgROf7PNx6zfxDNNFep
-         FLXJ6SzDZSco5SK6OX7PwVrHH0csZwmQZhLFgUiqOgUcHBwLdGGX37BYpJhbVgC88Isj
-         Qx2myDQBSa+bygf+d5RMhDTp/hRpPN6WOaifsuow8R8Pz4s8KpbaRqFqGm5bO8Spa2mH
-         5MiQ==
-X-Gm-Message-State: APuU4Z+YU2RKHrsEY2jBAyAaWa/zxcpxFWpZFPiQJCMCeObBHOOUyZ0i
-	SomFKC6in+aXhxKLQZqatP2GO4aho9RvYEzTvvFtsgFHZYPck1pkCP0taX8RyZdRelN+QJmJfYe
-	9VUB8PzoBKRLB42mo4gt0YunCNqv5iQWOjGFIz8bK
-X-Gm-Gg: AZFdTZfZCgk4TYmI4M8DVE2H2TNPmeC3IbbfIX6PGBktZwP31DmNpxJWC6/i47onaNC
-	yWoRGerMYqPJQQWfohgs6sWaXF0hSQnDhAX63XM7nhp+8vDaqgFQh/l1ekFcXPETPNkgK7xETII
-	sOvSbTwyTOJI7D5Kpfw6hwIlqX/qXCw3CUFhrGP9Cc/xrTTfo7kuUTNxAb4O/JjV6j1pPXt8PnW
-	KD1J01/jtC4Mqmo0Vp9MbiEyMKRXz6FIHjHssqA8PjgjhmcerH59P+c9kpNFWf2krtfQiLYwglR
-	hcWXj5GDs/JAno789Tvf/FwC966VTHpKmOET2RKvXG7fo1Yj7O53bWkrO/tL1mbaeD6REDWGsRG
-	foz+fYOKpYPhgj9yIR4+RIIosOLtK5LqFkFA=
-X-Received: by 2002:a05:6820:1344:b0:716:b9a3:e7ae with SMTP id
- 006d021491bc7-71bf2071dd9mr9535099eaf.15.1796687388624; Mon, 07 Dec 2026
- 15:49:48 -0800 (PST)
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+        b=YZb/q/Wqrqt4hIQzVTNRNx+hWIfO6gYPVWeHxnDMXByuXYhjl4czBXa5aquAOBWHmO
+         qj+IDcwDZ1iGMhel3vhnl4LKyNYk3o2O3hwePKCrE9QW+s22ND2fo90cNI/pjUed05x7
+         fB8j9tuw54g5fz0U02zUK5YmJRbfyCc00zCDCR21AwqPxY5sGdHQpiypAFJQHrxEdAiS
+         xDlY4rrHL0ajWduUPfIxpefaGgKqHJiZAlzZzoLH1DrbSU8LitpOKEmZ6ZxmeER3eDEd
+         zMo+hEyY4qhHWnd31JRpovNj3njSGl/4lt+79rqOF/4twsLcCVQCPbxlpn5SF5PBdTi4
+         oGgg==
+X-Gm-Message-State: APuU4Z+rfzKr/oR0kNvM9Vup/IZxgzU87iXKg46V8LqarqltohR99T28
+	WDNapXiIY8YM7AkyXPhEJPpIAWKVJq5x1YcuarASWLeVMKB5Tjumdek1CQBRvRiswyGdaXDDcJk
+	230Ok47nCpYAJf4CTPYmcMlw2iWIHnHG/yk+X7ryL5DY=
+X-Gm-Gg: AZFdTZebEOcrqemTsy4luvFnHWwOFbzmvggjHkAsntyHl747lRhmoIe4IFDudMIgeYF
+	14ToK7vR0ulxpvfSspa6aJokNtZzh+YPdAi8Bhj2UqJ36Ak7+6tnUs/HNpLCWOxlSTapGllwSo/
+	CTs2MjaP3vGerZn+UXAzInOV1+X3jRSwSCIiLETzx1oNiwA2RxqeIX9MAJShb+y8eoFw8Or2poL
+	Vs3z307MPGYMeCjbFugU5NdptoElDj1GIQ7aQ0HYG/FD0QHA6S1PCyOURgX5/UCECcPVPb5vu5C
+	M4DhQakrp6swX2o5HrQhBs4SOFfAuq+YaZJUuyxuzaPwILKt98GGegfpzRWR2e/N6PB4yliGo3U
+	3mSfSoroW/P6I5NL0P1evRqy2jA5P99JXCko=
+X-Received: by 2002:a05:6820:3416:20b0:71b:8345:c243 with SMTP id
+ 006d021491bc7-71bf2087e8bmr6425853eaf.41.1796687407591; Mon, 07 Dec 2026
+ 15:50:07 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: David Stringfellow <macg4dave@gmail.com>
-Date: Mon, 7 Dec 2026 23:49:48 +0000
-X-Gm-Features: Aa3M54qvCkLO5ICIE9SjWQPvYyGdk8UBQbrRnu0_iBvm9SlDHjdyoR7iCDKIgIE
-Message-ID: <CAHgqfrWJvhApTHzckpRNXHzJ=6wJjWDK3aGrFRydrfbh8YSXbQ@mail.gmail.com>
-Subject: [BUG] soc: mediatek: MT8186 SVS GPU INIT02 results clamp all OPPs to
- 600 mV
+Date: Mon, 7 Dec 2026 23:50:08 +0000
+X-Gm-Features: Aa3M54qm1xdYMkA1LIeRxyeiIMRfjm04lGwKUIzEDozKWfXTXJZb2k02H3eAShs
+Message-ID: <CAHgqfrUmoWBOMgo_V4mcDp7regeq=C7CWej-oDBcmzvpjN_pEA@mail.gmail.com>
+Subject: [BUG] soc: mediatek: MT8186 SVS probe fails due to thermal-zone name mismatch
 To: linux-mediatek@lists.infradead.org
 Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154950_371569_11522CF8 
-X-CRM114-Status: UNSURE (   6.56  )
+X-CRM114-CacheID: sfid-20261207_155008_733527_7855B5CB 
+X-CRM114-Status: UNSURE (   6.55  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -123,31 +122,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-We observed a GPU SVS calibration problem on a Lenovo Magneton
-Chromebook (MediaTek MT8186) running TillyOS with Linux 7.3.4.
+While testing TillyOS (Debian-based) on a Lenovo Magneton Chromebook
+with an MT8186 SoC and Linux 7.3.4, we found that the stock mtk-svs
+driver fails to probe with -ENODEV during thermal-zone lookup.
 
-After correcting a separate thermal-zone naming mismatch in the SVS
-driver, the GPU bank's INIT02 results were all 0x20 (600 mV), including
-the 850 MHz OPP whose device-tree voltage is 800 mV.
+The driver constructs thermal-zone names by appending "-thermal" to
+cpu-big, cpu-little and cci. The MT8186 device tree uses numbered CPU
+thermal zones (cpu-big0-thermal, cpu-big1-thermal, etc.) and does not
+define a CCI thermal zone.
 
-As a downstream workaround, we disable the GPU SVS bank so the GPU
-continues to use its original device-tree voltages. All 16 GPU OPP
-voltages were unchanged after a clean boot with this workaround.
+Our downstream workaround maps the big bank to cpu-big0 and the
+little and CCI banks to cpu-little0, following the equivalent mapping
+in the ChromeOS 5.15 driver. With this change, the CPU and CCI banks
+initialise on Magneton.
 
-This is an observation from one device using a locally modified
-driver. We have not established the cause of the GPU calibration
-behaviour or whether other MT8186 devices are affected.
+The downstream build also disables the GPU SVS bank due to a separate
+calibration problem, which is not proposed as part of this fix. After
+a clean boot with both downstream changes, 13 of 16 big-core OPPs
+were reduced by a mean of 19.1 mV (as recorded in our test notes),
+the GPU OPP voltages were unchanged, and a 10-minute all-core stress
+test completed.
 
-Tracking issue and supporting notes:
+The source mismatch was also identified by inspection of upstream
+commit 292ac9b693fa0ccb541abb54c60a8507507ce364. We have not
+independently confirmed reproduction on a clean build of that commit.
+
+Tracking issue:
 https://github.com/macg4dave/TillyOS/issues/31
-https://github.com/macg4dave/TillyOS/issues/31#issuecomment-7469618276
+
+Driver:
+https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/drivers/soc/mediatek/mtk-svs.c
+
+Device tree:
+https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/arch/arm64/boot/dts/mediatek/mt8186.dtsi
+
+Downstream test notes:
+https://github.com/macg4dave/TillyOS/blob/0e29cf15362bee536fdcbe3d5310f75f66d33014/docs/MAGNETON-FIRST-BOOT.md#prioritised-findings
 
 Downstream patches:
 https://github.com/macg4dave/TillyOS/tree/960f59fa/systems/chromebook_corsola/installer/overlay/usr/share/tillyos/dkms/tillyos-mtk-svs-7.3.4%2Bcpu1/patches
 
-Is this a known limitation of the MT8186 GPU SVS implementation, or
-are there specific calibration registers or diagnostics that would
-help investigate it?
+Would this thermal-zone mapping be appropriate for an upstream fix?
+We can provide further hardware testing if needed.
 
 Thanks,
 Dave
