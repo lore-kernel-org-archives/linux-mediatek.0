@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3726B606A322
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 14:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1D5606A68C
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 14:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CbLwSHpj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9edK227
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cPlsgptD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+7gO8eM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,59 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=; b=CbLwSHpjRinJHLu+htvNbo47j7
-	L2WTqyed5m1Gp+QUWD9BD1XlGlgQqwdBclEK2BIVUODal3ckgXaFn8sDzNIbh9gSaCpmXsAYuM2tk
-	Yy/QWbHF+H7o2IXi3D76LTHPWfjvcJ/4LiGrCnb5QBCPMsi9kcdn011BOUlQwXshxPsV1iY2RQm0h
-	eU9mI1PgL6JKOQNhWZ/zYBfWp/5K02pRMyvDShtRAGBGhbJw9DvNPngzERG6i/cxnQELUX/blvUmy
-	Z8j1ena+Ox7ekjZMujTjuIpdnSQUs+WHQ0M3LHxsJyKyTx23RNhKpV+XMnbe3wjOPJAMuW7gW46PE
-	mwnm7g1g==;
+	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=; b=cPlsgptDy+hwiNxF/WKRo/TN8k
+	oVfsSGbdiRZh2K0WNMIkOTZ4GtuJy624VOs8J3abSwMySKQ+tcGP0gESdW+DXqJwknE/8KW+PsmVz
+	aHvRlvE+7Gguz/7p3GhOIr6uhusdFpTZAU7Zm2qf/91U/Co+ZgoS8HK8D5ME9SryjxwGIBD5KFSn9
+	Z+/jZEbRt5sIpefFcl8bvEsHMC8DPT+ZUG8geJSTA5mLvI7bia+1RdFnFGRDl9r14CwWkQm5jy79V
+	Xh6+cC0aV5/ryV8bb6+fHmLcVpTBlRHXJEVMUcS2HYRjHlMraq+P5Wvq/P5/M0mV5iljods1S/iyp
+	xaQv0Xxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZhu-00000005yqM-3uPN;
-	Mon, 07 Dec 2026 14:28:46 +0000
+	id 1xaa9w-0000000663Y-0haN;
+	Mon, 07 Dec 2026 14:57:44 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZhs-00000005yoh-06Qs;
-	Mon, 07 Dec 2026 14:28:45 +0000
+	id 1xaa9u-00000006633-0QGI
+	for linux-mediatek@lists.infradead.org;
+	Mon, 07 Dec 2026 14:57:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 211B061FA7;
-	Mon,  7 Dec 2026 14:28:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689401F00A1A;
-	Mon,  7 Dec 2026 14:28:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 73D3D6220C;
+	Mon,  7 Dec 2026 14:57:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB76D1F00A15;
+	Mon,  7 Dec 2026 14:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653722;
-	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=;
+	s=k20260515; t=1796655461;
+	bh=ld1v0f94SGQjUUxW2YzRej/OgE/6JgjQrxFT6erXz6s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b9edK227NSiySHz2i2lbnHw8ogB3LtK+YWeqo4Kclh+vdZHab4CjcVaj20JNFj3ev
-	 vrC3BnEV/NC4x7oVB/hYr3sjSZbfTyxEZTz8zDXWQdCi5lVLL/Yuppy3qyABzdPTgM
-	 JepaY0ZINJRdIVvUCcBbAOKsclQ7GwFINxzOKDVAPyLUiMOAkJa+o6zUcluqna8AUZ
-	 Mmr8LXMXEgUDFA0cNZOB7Omkji2qi5POgLaLEh6gthgLpEnLEmiwzYZ05RCltaFwbB
-	 JhBaz90DcK9IbFAVVjcAsVzwQnZWRQmxfP93Dl9Lz4sSCCyQsGrHks2rQ6wQfjvn4U
-	 Spjk4ksJkxvvg==
-Date: Mon, 7 Dec 2026 15:28:40 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Chris Scott <gilroyscott1970@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
- mailbox messages
-Message-ID: <axbCmHNww0OnHbaB@lore-desk>
-References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
- <20261207120955.88611-4-gilroyscott1970@gmail.com>
- <axazK1i6rGKqvSIs@lore-desk>
- <20261207141843.99971-1-gilroyscott1970@gmail.com>
+	b=T+7gO8eMhmQOc6+MUr43zvF85P3GVuur2ppN53LPJsf6I3IDpAw1Py4KicYfaXzR4
+	 d9NtbkRrvAeCGj24QaN5/pBIcB5WoI41IvaSkynR4qbTj3+36jocThKHmW4ckTgV6k
+	 KVHXhmWLh6G3X6tpKXdTXpZZ8YnxfNza6yUlpR0IU2065/Huq/QWu9w2C9oM5sI+yZ
+	 i8042OwP4tLjnUWEmLWtiOoCCw6HE/rI6Yzvhw1OnUz34LMvle5pE/KLTVRsZU0GeZ
+	 LAaEk8TbZHP5l1lpIVbSShiMBZxBuELq3ufSLUirgpJ2I69uUFBhFIVZcinVLrVCwb
+	 l3vTqOOMvYEVw==
+Date: Mon, 7 Dec 2026 08:57:39 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+	Linqi.zhang@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
+	Conor Dooley <conor+dt@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com,
+	devicetree@vger.kernel.org, zhengping.zhang@airoha.com,
+	Rajeev.kumar@airoha.com, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH] dt-bindings: pinctrl: airoha: limit the conf pins to the
+ largest pin group
+Message-ID: <179665545861.4059333.10840026354012781294.robh@kernel.org>
+References: <20261124100746.3887616-1-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7uA0XEgDT94IB/gL"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207141843.99971-1-gilroyscott1970@gmail.com>
+In-Reply-To: <20261124100746.3887616-1-john@phrozen.org>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,68 +75,40 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---7uA0XEgDT94IB/gL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-> Hi Lorenzo,
->=20
-> Thanks for the review.
->=20
-> > why do you need to use __airoha_npu_send_msg() here? I do not think you=
- are
-> > waiting for a reply. I think you can just use airoha_npu_send_msg(). Am=
- I
-> > missiing something?
->=20
-> airoha_npu_ppe_stats_setup() does use the reply: right after the send it
-> does devm_ioremap() of ppe_data->stats_info.npu_stats_addr, and that
-> address is filled in by the NPU in its response. With
-> airoha_npu_send_msg() the reply is not copied back, so npu_stats_addr
-> would stay 0 and we would ioremap address 0. It is the only SET caller
-> that reads the response, so I kept it on __airoha_npu_send_msg() and
-> left airoha_npu_send_msg() without a copy-back for all the others.
+On Tue, 24 Nov 2026 11:07:46 +0100, John Crispin wrote:
+> A conf node holds the pins of one peripheral. The bindings allow as
+> many pins as the SoC has, so a node can name pins that do not belong
+> to its peripheral.
+> 
+> Use the size of the largest pin group of each SoC as the limit: the 17
+> pins of pnand on the AN7563, AN7583 and EN7581, and the 8 pins of
+> pcm_spi on the EN7523.
+> 
+> Suggested-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+> Follow up to the review of the AN7589 binding [1], as offered in [2].
+> The numbers are counted from the pin group tables of the drivers.
+> 
+> [1] https://lore.kernel.org/r/20261116-resolved-riot-c6a310bb2d8c@spud
+> [2] https://lore.kernel.org/r/e20f708f-ebfe-4dc0-a64c-1590fdf608f3@phrozen.org
+> 
+>  .../devicetree/bindings/pinctrl/airoha,an7563-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,an7583-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,en7523-pinctrl.yaml      | 2 +-
+>  .../devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml      | 2 +-
+>  4 files changed, 4 insertions(+), 4 deletions(-)
+> 
 
-ack, right. Thx for pointing this out.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
->=20
-> > can you just move it in the for loop above? Maybe you need to move even
-> > dma_set_mask_and_coherent() but I guess that's fine.
->=20
-> Sure, will do in v2: dma_set_mask_and_coherent() moves before the first
-> cores loop and the mailbox buffer is allocated there. The DMA pool is
-> already attached at that point (airoha_npu_reserve_mem_region() runs
-> before it), so the buffers still come from the pool.
->=20
-> I will wait for the other reviews before sending v2.
-
-ack.
-
-Regards,
-Lorenzo
-
->=20
-> Regards,
-> Chris
-
---7uA0XEgDT94IB/gL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxbCmAAKCRA6cBh0uS2t
-rL/AAQCmIMonSTDqRMuTxUohMLuBYHTWsCw3aNVb8bJYNTXIbwD+JLBB15z/8sY/
-feOeJbKH7mJvWUJ7jXG45NAK+qLGVgo=
-=a/Wm
------END PGP SIGNATURE-----
-
---7uA0XEgDT94IB/gL--
 
