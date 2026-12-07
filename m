@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA45606A33B
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA50606A33A
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kCuOYio0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvagyJqV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uv3gLzgl;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzFnF7Jx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Cc:To:From:
@@ -14,79 +14,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=; b=kCuOYio0BmvLI9JTdmbceg96z1
-	0vLSQfHyWdnxSkT+5yDceDEaZ0eDqRdtR9uKoZE9r7huX1bojpYuSKXDyBs2R/yp8uZ+2opzphKsk
-	EJMVHmFdniGSOqnq8shFvfJYD8KGOVfo5prkbtfjeBs/6zeuEuzlwMkgdgcrd23UXVVmviKTGoPRc
-	/nYZ6J4npKuMP2IdVJhw/9bh0FwbhCBLx8qbURnPK3T0VxPk9C4ZxQKgwh2dzwD8J0Znt/nMK7PCB
-	WreLIZcwHVLF2lzFOuWTRSHakjqPQREDovdnzjiUk2W7OVQBJIU7fkDNgNUPf5UUXkrg+M+CZPfJT
-	+EaHSVAA==;
+	bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=; b=uv3gLzglUX7n/fpdVfpNT+rDNP
+	fDiX/ZQCeQ0/wK6yjNNuzSQixM/eWs6jJCdL2MRWOT5fwF2+Fa5VSGkryJ36RItgobTqsPhvZL9Yd
+	MQ4+hYKBdxS1U3agbl5S7vBwuTL1kKM/OvU2MJoY2RU8sxE8a5KcDV/aM60Qs6ib711gOhfFQs9WV
+	HOyZ9PjOAD9WbS6461s1PdMoKvmgumq03MKS1x5RFEc2rBBRDwjQwPb5gbxlM9QIGjEGKqP8EIQc2
+	+C2V/Sb3kxZgPi9ucg/9imBCr+aE9DPgcJLTdqYsHgRDTKlme/Qkh7xkETOhaaAHRhLUJkLDQqYf1
+	F5bifQQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaj7-00000006Dpb-3Ph8;
-	Mon, 07 Dec 2026 15:34:05 +0000
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+	id 1xaalY-00000006ERH-1dlX;
+	Mon, 07 Dec 2026 15:36:36 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaj4-00000006Dnz-41Pt
+	id 1xaalU-00000006EPP-42aN
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 15:34:04 +0000
-Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1230441b3a.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 07:34:02 -0800 (PST)
+	Mon, 07 Dec 2026 15:36:34 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so2231318a91.1
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 07:36:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657642; x=1797262442; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796657792; x=1797262592; darn=lists.infradead.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=vvagyJqV5F3SC3VhP226+xemSk0ufhlxW5t55EYEVHa91o2bDn5b9PjDHPAA9PvB4l
-         7Zrimq9RzDvefgZok8odFg0CK5f4PDQl7lUkUNycqiTOqKO5pHlQ/Fls2euahXdsWodq
-         hhZntDBXM1+GktvsiFnxMatlMoXOCyPdeX79izeCWfPFGMBTW/FipNIG0XiNyQlePYjl
-         pcpli4fw4J5o9FZVkTYORLBXpv3W1IxcO2bV6kvraWn1CDbOwoZQ4GIwHzREVhbSWM83
-         4iXDDWovSwAqcVuRSMQCij0KBe1WcZSRNcdhAOtS12OY/glV9GfYd04A+d6b5tk7xzLm
-         hXtA==
+        bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=;
+        b=zzFnF7JxahNjzgM02pxI2XZeSCSbYPCCb0SknNeLOZeImNWlUCnvDImWA/Ubu5U9eb
+         1PnD4nX0T1C8ot1vFv/qlro9tpvCEu7ZDDY0Rc7+K3t59Jv6WMuegOeqvIb8VQmZH4un
+         sgODPjZTgQ02krtcPIJd8xwXdVXQ0YSp1gzgvyOf0d9Xjd7tFRHyNzFa7nasEEjXmJ63
+         qsDiW6aAziCVjmrjl50SsBhkMjtYJMl8ZJaJbIpGpXxz22z52L/5+V3kA9S68mjYwOki
+         olT8GbYejAprs5X+Wc5Q995qLTm/Jb2JNaxgimOknPX/ax8kSbRirl35JqYZvOvlEyTS
+         q08w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657642; x=1797262442;
+        d=1e100.net; s=20260707; t=1796657792; x=1797262592;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=cKs5Qv7FRQQgYlfjPLiDN1eZ/hZPW4Mu2oh7YHnHGZEfPhfFUCimrpozEIY2zHlOrc
-         Nq6qUDhw4ZIbyfbGTlbvW66FIc9oTqHS/6hclyn+5Rn7Qd2AX3pwkEbjXBM7Qm2ywKEB
-         7WuqUStMAD0Up+Kqx/4x4rtxV96uTels/bVxSEGen5nDHEjjmCL2VQOgMb9uPuxvM9LF
-         PJCCnDkxTrYfgyFd0SCzxHvjEyVal8X/DmBWTDg+amcX5qnapo7a6v79v+dUphz23GC/
-         7cA+VBtWOVwyGf9vkdezu3NVed0baKdnS2P2z3I7A+/F5O+Qz2EVbh2Mhie64WpXAEZF
-         rDLA==
-X-Forwarded-Encrypted: i=1; AL+hErFKu7GqcI3ZusO1waRsgs+H5sOL+oX7NraaLwarPqVMMb1rk53HWaxAfyTp26L5vtUcujB89cV8+QtkDVFa4w==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8HuwIRcSzRUHL4lmWWXz/Md88cHkKzOryN0eGC0elgOZUg9ymp
-	uSXM2Hy1f207Qjrao4QzX+AV1l7Dc1/ULu/Bm83OczCTqNJ8lWaLRJjL
-X-Gm-Gg: AZFdTZcy6m+Ykj7sbCtFMbTdPDp2bGaDNpoBxipZn0ZeR3m0hcAroYy40iiqBZewN1W
-	Q8jcUEsd0ij4d4cNGOdAHqV42yo8YopxVromBvoGi870vVbxQe9fbp7LrxyAYfRkecnZlx98gre
-	nsC3ZJGJQNyvldGzb7ENnsyaZwPLARuFC9cvf8UuDlB4Pc8FPIt1bqaTvXd9lQBKsB/iVakS5Cf
-	UMXYJPiH+nMy/n63d27k9h+AAnFYhs2pr0Yvf9op6SNaq+mfMk+KVOxQ32zaKTyNc4YXHDqdeXi
-	WejmGTp2RqZ/zmZRxSE9CbjmYUYvL6kLK6zzm4UOlwAwiaFty9kS3C4wM0oRHNfRCRUhbsz91Ue
-	lXvA330jn4DVZ33TRWrogQwGok8YFraqPxX3j83kz3bQE6WBkLm8MtJYcfiOd7HsefM687ovKvX
-	Kv+p3fmvMXwmmDKix6lBlkywiBZyoG8XS7SZ4otQbp7DcIdbv3UL+mtI+fjug5yZOE8DQl9aIY6
-	cX2L20tGDy1aywps6BujiU9Rr/J7gKe1IsLUvPMgD1awN8mcyWBsq2hMsHbUGMCmMqsTqUf0tNx
-	uP0RwcrCBzmMtAxOgGJVNc/SlYQqUqzX6u9mUHnz
-X-Received: by 2002:a05:6a00:4fd4:b0:8e2:1e8e:26de with SMTP id d2e1a72fcca58-8e21e8e273dmr2723722b3a.6.1796657641710;
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
+        bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=;
+        b=eCDd2yOpER+b0oxSZ2ydern0skHOUu1l4iwNKpAYXQIBrtCCT5FDahMKGRl2j20yea
+         Am/mUgL0NLPDWrMut6b56esL0AEHXpkL+RbQQw7CF9RkiBqPWOh4PmzQ49r5bbxliKdj
+         td9Aq0ONfDacagAuzMzFSWBgAZxvRHBv05dCZEGQNZ2kFwsAMt2o2Wb/MTnb8g9jd7yk
+         DrOCHsbshz7JfwFHGqgAk0JFx1M6zHXuqceqGR0+gXvhYzKP0u+LNVdBAP02PlDVgofe
+         hHRjt2l8kWMcN8LJQpQV2Qg3U6MsDZcB3JfVgM/TJ/LqARzOfK2YQFJoFKleinE83JKK
+         0K6g==
+X-Forwarded-Encrypted: i=1; AL+hErGFRY6vI6SMBMl2vorlK7Apl3C4ZeO8jXFYQkCkBTQDu1EOTOzGwJohZyyQAtEcmJVzq9CGifemf+Cco4eQWg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHgbE7QRU2iBQTxFupQTyVCYl4WQzFymLZU5l/A96qZK7na2Tn1
+	Ll98dMWO8g8JxczYHhW3QXrCxm2iJugcZJ7P1p4GblsYhFm5xT3pcZOcrQvKnqJG
+X-Gm-Gg: AZFdTZfSZbHrw9TILjNUlEtyR4jC5bMyc4NtHt6v7IltwTq4R1pvMwYsa1pt3c+/3Lv
+	fQEZnCTniLXccdd/P+EGvDLx5vrKFURYOMcKQC1T7aPedtT/SUXmcodYC0xoEblYN4E71T2pkSo
+	4Nz0AGjxn1ZTpFSoV/48wA6PKISuVOxbW4chuojblNFHy/dqO5BjhqMAy+uIzhcbQxKc/sdd3HA
+	cVGZ7CONN843BmUmhi8BzYwet9Axw8jXs2dYQ0rTyoZVTmsZTp5cbMLpYml+Nl2+HVPhEOvktnI
+	QJSpiHLLagwv2lzDyCSgAWoiB3eZUezMZvIOPImC0cMYivvY1obWa/GLbWRzwGyNljQEkldLXk2
+	4tP4LZdogwxS/PPOmNgMzzbBg4aFXWUDskPijMYzE0gXCB6dbEJciiUFNKc/xiWgicHKCVReTna
+	b7S5AmOmE0n1kMduPapIdgSB7e4D97KZnQMW0NVGqZs/TW6NY6mEW4A83O+5t5bgnOd2ZHEFEPn
+	sedaJM1WB/s7uwaueo1xOLB9r3tuCUk2Woj746DeAIG9QWrFgjRk9Lyfq0STQZZ04s850xv/BOt
+	JnIBOAZbskNUt+a+ImB4nJ/NXlcDYiExTW6yT1oT
+X-Received: by 2002:a17:90b:5690:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b5e061a0dfmr6227391a91.14.1796657791989;
+        Mon, 07 Dec 2026 07:36:31 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm6209542b3a.22.2026.12.07.07.33.58
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm18050281a91.0.2026.12.07.07.36.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
-Subject: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
+        Mon, 07 Dec 2026 07:36:31 -0800 (PST)
+Subject: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
+ mtk_add_mac() fails
 From: Alex Guo <alexguo1023@gmail.com>
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>,
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Mon, 07 Dec 2026 15:33:55 +0000
-Message-ID: <179665763555.1182088.8020433850367911296@gmail.com>
+Date: Mon, 07 Dec 2026 15:36:24 +0000
+Message-ID: <179665778498.1183099.8246812044237467973@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_073402_993623_6A4625DC 
-X-CRM114-Status: GOOD (  11.20  )
+X-CRM114-CacheID: sfid-20261207_073633_005862_9CFB4993 
+X-CRM114-Status: GOOD (  14.56  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,54 +106,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-mt7530_port_fdb_dump() walks the whole ARL table and reports every
-entry whose port map contains the port. Since MDB support was added,
-mt7530_port_mdb_add() installs multicast groups as static entries in
-the same ARL table, so these groups are also reported through the
-unicast FDB dump.
+mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
+of_get_ethdev_address() without freeing it, unlike its other error exits,
+which go through the free_netdev label. In addition, mtk_probe() jumps to
+err_deinit_hw when mtk_add_mac() fails, which is below err_free_dev, so
+the net_devices of MACs added by earlier loop iterations are never freed,
+and their netdevice notifiers are never unregistered. The notifier is
+embedded in the freed private area.
 
-This happens whenever a multicast group is offloaded to a port, e.g.
-with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
-snooping: the group address then shows up in "bridge fdb show" as a
-static FDB entry of that port.
+This happens on every probe deferral, for example when the nvmem cell with
+the MAC address is not ready yet, and also on an allocation failure for a
+later MAC.
 
-Skip multicast addresses in the dump, as done for b53 in commit
-d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+Make the -EPROBE_DEFER exit use the free_netdev label, and clear
+eth->netdev[id] and eth->mac[id] there so that mtk_free_dev() does not
+free the device a second time. In mtk_probe(), jump to err_unreg_netdev on
+failure, which unregisters the notifiers of the MACs added so far and then
+frees them through err_free_dev. The later cleanup steps on that path are
+no-ops here because the ppe, mdio and dummy_dev are not set up yet.
 
-Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
+Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
 Similar fixes:
-- d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()"): same
-  subsystem, ARL table shared by FDB and MDB, fixed with
-  is_multicast_ether_addr() in the dump.
-- 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
-  "bridge fdb show""): same bug and same fix shape (the seed of this report).
+  603ea5e7ffa7 net: ethernet: mtk_eth_soc: fix memory leak in error path  (mtk_probe() error labels fixed for a resource not released on failure)
+  8110437e5961 net: ethernet: mtk_eth_soc: fix resource leak in error path  (same driver, same class of leak)
+  The free_netdev label in mtk_add_mac() and err_unreg_netdev in mtk_probe() already exist for the other failures.
 
-Other DSA drivers have the same pattern (qca8k, ocelot/felix, netc, dpaa2
-switch are separate reports); this patch only touches mt7530.
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
- drivers/net/dsa/mt7530.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index d5a199293f78..c89c8e7334ba 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -1776,7 +1776,11 @@ mt7530_port_fdb_dump(struct dsa_switch *ds, int port,
- 	do {
- 		if (rsp & ATC_SRCH_HIT) {
- 			mt7530_fdb_read(priv, &_fdb);
--			if (_fdb.port_mask & BIT(port)) {
-+			/* The ARL table is shared by fdb and mdb entries,
-+			 * only report unicast addresses here.
-+			 */
-+			if (_fdb.port_mask & BIT(port) &&
-+			    !is_multicast_ether_addr(_fdb.mac)) {
- 				ret = cb(_fdb.mac, _fdb.vid, _fdb.noarp,
- 					 data);
- 				if (ret < 0)
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 21abeccfe094..970fa4105a9c 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -4867,7 +4867,7 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
+ 
+ 	err = of_get_ethdev_address(mac->of_node, eth->netdev[id]);
+ 	if (err == -EPROBE_DEFER)
+-		return err;
++		goto free_netdev;
+ 
+ 	if (err) {
+ 		/* If the mac address is invalid, use random mac address */
+@@ -5026,6 +5026,8 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
+ 
+ free_netdev:
+ 	free_netdev(eth->netdev[id]);
++	eth->netdev[id] = NULL;
++	eth->mac[id] = NULL;
+ 	return err;
+ }
+ 
+@@ -5288,7 +5290,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 		err = mtk_add_mac(eth, mac_np);
+ 		if (err) {
+ 			of_node_put(mac_np);
+-			goto err_deinit_hw;
++			goto err_unreg_netdev;
+ 		}
+ 	}
+ 
+@@ -5391,7 +5393,6 @@ static int mtk_probe(struct platform_device *pdev)
+ 	mtk_mdio_cleanup(eth);
+ err_free_dev:
+ 	mtk_free_dev(eth);
+-err_deinit_hw:
+ 	mtk_hw_deinit(eth);
+ err_wed_exit:
+ 	mtk_wed_exit();
 -- 
 2.43.0
 
