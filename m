@@ -2,99 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53AA606A33E
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA45606A33B
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 15:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GkKkcJFu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8CJqEhF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kCuOYio0;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvagyJqV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Cc:To:From:
+	Subject:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=csx2KwAZdScCD86cflbfXcEhpZHmWXuUQjVGc3bVjms=; b=GkKkcJFuxJP/VE0vMVBEwm97ia
-	L3FYTLPHexZqVUzUUGDp9ZSRYXE5o0H9fdGq/WYKgaGNsFI3xbhGI2lSztl/fSDkO9YvBf5vglalw
-	NNt7hqOp3cefSu1f11d9Qyu1pJ8r5NvZVfeEUlQAs6/Aix1pWCFZ0AY/qRVzt3sf3BRiqHn6ogleZ
-	NPpQkmDkFuHbWEHLcbIjA676U6OHhJ1Spab5BI1CUcfGE+iVgIoazOP1t1HqBZT1PFGRzKe2avOIK
-	YtszlBYk520ImDMuCjKIbJ6lKuCoRoeVTBixAfvTmQng7ytqsadSGqpvc9Sqcu0e1sNcWPMMQVRGj
-	NnJfMk5A==;
+	bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=; b=kCuOYio0BmvLI9JTdmbceg96z1
+	0vLSQfHyWdnxSkT+5yDceDEaZ0eDqRdtR9uKoZE9r7huX1bojpYuSKXDyBs2R/yp8uZ+2opzphKsk
+	EJMVHmFdniGSOqnq8shFvfJYD8KGOVfo5prkbtfjeBs/6zeuEuzlwMkgdgcrd23UXVVmviKTGoPRc
+	/nYZ6J4npKuMP2IdVJhw/9bh0FwbhCBLx8qbURnPK3T0VxPk9C4ZxQKgwh2dzwD8J0Znt/nMK7PCB
+	WreLIZcwHVLF2lzFOuWTRSHakjqPQREDovdnzjiUk2W7OVQBJIU7fkDNgNUPf5UUXkrg+M+CZPfJT
+	+EaHSVAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaY6-0000000694V-1c5v;
-	Mon, 07 Dec 2026 15:22:42 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xaaj7-00000006Dpb-3Ph8;
+	Mon, 07 Dec 2026 15:34:05 +0000
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaY3-00000006938-02Pt
+	id 1xaaj4-00000006Dnz-41Pt
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 15:22:41 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so23978005e9.2
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 07:22:38 -0800 (PST)
+	Mon, 07 Dec 2026 15:34:04 +0000
+Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1230441b3a.0
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 07:34:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796656957; x=1797261757; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=csx2KwAZdScCD86cflbfXcEhpZHmWXuUQjVGc3bVjms=;
-        b=u8CJqEhFTMGzJGCTfQO5GHrwkeptxxj9hFwuvuY4DWGUEbriKNatvOfr/6oFLy+uCV
-         bQoU4rmusE2Vs3rXwuL+oJnbejfLwy2npzcMzyfEjiGhophvdFJbpWScEl0LM7Z8QpG6
-         fpWj0OaesoqAF9I5N5OxbLVQ+LtsRESD3NQONfJ7iq57/U2fx9dLhItfMAvhqGwHU2+Q
-         NHX1y9D/p69FmRZUw1DGSiAuIK0OlJM7IqeV27/bKtMFE7br9w9wVtgOl++nq0RgG4Q1
-         +33PfuABJ/YSiqujH1ejmXGBMoq+B4wsFctrWYQsQ8jUPpTMwXw1MAw7lxoGYAvuCPRF
-         LM/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796656957; x=1797261757;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796657642; x=1797262442; darn=lists.infradead.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=csx2KwAZdScCD86cflbfXcEhpZHmWXuUQjVGc3bVjms=;
-        b=WyLWVS9xxOKkINa5LCHw3+vZyRusW6jD4R3s/sc15vU8SP6lMaCHTdoIR/CiNG9j4z
-         ma56Z/HbhjvfiwnhRqWexkqQqrWBu90xRVb0DaqTNI/pwCgoRoRaHAqPXlDaLiibns+n
-         T/UeocGptQwdiDfR5Izf3IXBeUR2f+j1FbPbqYmOpPvp092YN+wT3RFubVFLYKyt1BTL
-         pl+P+/nk9b1cofBkhjwT0G7L71JXMCzuqjxesYC05ZvJeGOMqSaPZw34sXzVKM/MYwAD
-         v1M79plqiyfxEnylrGByuUw5kCWYt6joq27Xs+six+/vh1gEgcuVE00LlpUoXgRq1Xmk
-         wIoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgp9rvPJ+lmA2d4ILXJoRK1Yxmu8uH9zJLhjBddcurlgLEZ0Lo22MqANd3upFgsvaPSCceeom4VK6jG6frQg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8JVme13CVYgRHLOUfonELe9/O3YGYHBLQ8iinr5HMFuEpxFyOp
-	c/dH9yPRocnS/B4W4ogj6AFpC+7lVM0JuTAfdg0XPEEg9yNDcilMDCpY
-X-Gm-Gg: AZFdTZdPgZxHnGY0KnVZPfLXwFwZUaYM2HGlBKoh4v6T99YibOumvs76mT+fN/nd8Qy
-	89AO4akNo3D4QTYGB4o5wtvdQL3bK+NewrH8yCwa5tAzuFHn/iGtxwvzqjHBr4SFXL5sakxLgo6
-	l1uYUMMSKCElgLjZ17iyUsZYVucltFY44ZDo8zG77D5FlgTr/brXCsePK15w+CJObeg3vxsERD6
-	xGpfH8q6aNfKd1dFCp0e9tO0sL72k/EjBdBCCKK1xdaY/MbOGX9omiQdI3TeLVVvMfoLtLhbCvz
-	9phRUb6Jos7Htco1pC5r0R+ZCf5v5ik7jFtCiOi3H1AcRefnwD9TFk7jNEJ07dJ0a/UGbXtEI/p
-	SodqtL1BZDeI66eMqshTV985il9jJ4jq9JLxbCf8teLgoCS6NlLw/uBf7Yt0fDgfZSOmoXN8J+K
-	lkGaK3aO7seZ9lBcbV7Yo9hgkXZyv7BD+X2fs8MNVpAaped8dHIvmvTYR3rPmDAkGTsWpxZmck5
-	z730rSKETDm1tC6fj9OFCkY/RhrudRG+zoT2zPLKmH9ihua0y/vkEk8X5JPP9NNYf+vHQufLQi2
-	j1rBy0IHWNMrPLiAEO2oSSpPBswtx2uy/6SZevNYk0OTnyUSp8Cjqi0Lktkuwo4c1jx7jmGi5mu
-	mLuLn5UV9OwVF+gCH8JzHv4d2I03jXqI=
-X-Received: by 2002:a05:600c:4505:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bbeb8e0e7dmr228915595e9.25.1796656956468;
-        Mon, 07 Dec 2026 07:22:36 -0800 (PST)
-Received: from fedora.homenet.telecomitalia.it (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm27287543f8f.41.2026.12.07.07.22.35
+        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
+        b=vvagyJqV5F3SC3VhP226+xemSk0ufhlxW5t55EYEVHa91o2bDn5b9PjDHPAA9PvB4l
+         7Zrimq9RzDvefgZok8odFg0CK5f4PDQl7lUkUNycqiTOqKO5pHlQ/Fls2euahXdsWodq
+         hhZntDBXM1+GktvsiFnxMatlMoXOCyPdeX79izeCWfPFGMBTW/FipNIG0XiNyQlePYjl
+         pcpli4fw4J5o9FZVkTYORLBXpv3W1IxcO2bV6kvraWn1CDbOwoZQ4GIwHzREVhbSWM83
+         4iXDDWovSwAqcVuRSMQCij0KBe1WcZSRNcdhAOtS12OY/glV9GfYd04A+d6b5tk7xzLm
+         hXtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657642; x=1797262442;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
+        b=cKs5Qv7FRQQgYlfjPLiDN1eZ/hZPW4Mu2oh7YHnHGZEfPhfFUCimrpozEIY2zHlOrc
+         Nq6qUDhw4ZIbyfbGTlbvW66FIc9oTqHS/6hclyn+5Rn7Qd2AX3pwkEbjXBM7Qm2ywKEB
+         7WuqUStMAD0Up+Kqx/4x4rtxV96uTels/bVxSEGen5nDHEjjmCL2VQOgMb9uPuxvM9LF
+         PJCCnDkxTrYfgyFd0SCzxHvjEyVal8X/DmBWTDg+amcX5qnapo7a6v79v+dUphz23GC/
+         7cA+VBtWOVwyGf9vkdezu3NVed0baKdnS2P2z3I7A+/F5O+Qz2EVbh2Mhie64WpXAEZF
+         rDLA==
+X-Forwarded-Encrypted: i=1; AL+hErFKu7GqcI3ZusO1waRsgs+H5sOL+oX7NraaLwarPqVMMb1rk53HWaxAfyTp26L5vtUcujB89cV8+QtkDVFa4w==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8HuwIRcSzRUHL4lmWWXz/Md88cHkKzOryN0eGC0elgOZUg9ymp
+	uSXM2Hy1f207Qjrao4QzX+AV1l7Dc1/ULu/Bm83OczCTqNJ8lWaLRJjL
+X-Gm-Gg: AZFdTZcy6m+Ykj7sbCtFMbTdPDp2bGaDNpoBxipZn0ZeR3m0hcAroYy40iiqBZewN1W
+	Q8jcUEsd0ij4d4cNGOdAHqV42yo8YopxVromBvoGi870vVbxQe9fbp7LrxyAYfRkecnZlx98gre
+	nsC3ZJGJQNyvldGzb7ENnsyaZwPLARuFC9cvf8UuDlB4Pc8FPIt1bqaTvXd9lQBKsB/iVakS5Cf
+	UMXYJPiH+nMy/n63d27k9h+AAnFYhs2pr0Yvf9op6SNaq+mfMk+KVOxQ32zaKTyNc4YXHDqdeXi
+	WejmGTp2RqZ/zmZRxSE9CbjmYUYvL6kLK6zzm4UOlwAwiaFty9kS3C4wM0oRHNfRCRUhbsz91Ue
+	lXvA330jn4DVZ33TRWrogQwGok8YFraqPxX3j83kz3bQE6WBkLm8MtJYcfiOd7HsefM687ovKvX
+	Kv+p3fmvMXwmmDKix6lBlkywiBZyoG8XS7SZ4otQbp7DcIdbv3UL+mtI+fjug5yZOE8DQl9aIY6
+	cX2L20tGDy1aywps6BujiU9Rr/J7gKe1IsLUvPMgD1awN8mcyWBsq2hMsHbUGMCmMqsTqUf0tNx
+	uP0RwcrCBzmMtAxOgGJVNc/SlYQqUqzX6u9mUHnz
+X-Received: by 2002:a05:6a00:4fd4:b0:8e2:1e8e:26de with SMTP id d2e1a72fcca58-8e21e8e273dmr2723722b3a.6.1796657641710;
+        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm6209542b3a.22.2026.12.07.07.33.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:22:36 -0800 (PST)
-From: Lorenzo Ferrari <loreferro01@gmail.com>
-To: Bin Liu <b-liu@ti.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Rajan Yadav <rajanyadav0307@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Lorenzo Ferrari <loreferro01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: musb: mediatek: Release the usb_phy before unregistering it
-Date: Mon,  7 Dec 2026 16:22:17 +0100
-Message-ID: <20261207152217.23218-1-loreferro01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
+Subject: [PATCH net] net: dsa: mt7530: skip multicast entries in
+ mt7530_port_fdb_dump()
+From: Alex Guo <alexguo1023@gmail.com>
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>,
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Mon, 07 Dec 2026 15:33:55 +0000
+Message-ID: <179665763555.1182088.8020433850367911296@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_072239_077534_5E638115 
-X-CRM114-Status: GOOD (  17.75  )
+X-CRM114-CacheID: sfid-20261207_073402_993623_6A4625DC 
+X-CRM114-Status: GOOD (  11.20  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,127 +98,64 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-mtk_musb_probe() creates a usb_phy_generic device and takes a reference
-to it with devm_usb_get_phy(). On removal, and on the probe error paths,
-the device is unregistered before the reference is dropped:
+mt7530_port_fdb_dump() walks the whole ARL table and reports every
+entry whose port map contains the port. Since MDB support was added,
+mt7530_port_mdb_add() installs multicast groups as static entries in
+the same ARL table, so these groups are also reported through the
+unicast FDB dump.
 
-1. mtk_musb_remove() unregisters the usb_phy_generic device, which
-   frees its struct usb_phy.
-2. devres then calls devm_usb_phy_release(), and usb_put_phy() reads
-   the freed usb_phy: use-after-free, then a NULL pointer dereference.
+This happens whenever a multicast group is offloaded to a port, e.g.
+with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
+snooping: the group address then shows up in "bridge fdb show" as a
+static FDB entry of that port.
 
-Reproduced in QEMU with KASAN and a test module that registers and
-unbinds a device laid out like mtk_musb_probe()/mtk_musb_remove():
+Skip multicast addresses in the dump, as done for b53 in commit
+d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
 
-  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0xfa/0x110
-  Read of size 8 at addr ffff888009c9c038 by task sh/81
-  Call Trace:
-   devm_usb_phy_release
-   release_nodes
-   devres_release_all
-   device_unbind_cleanup
-   device_release_driver_internal
-   unbind_store
-
-Unregister the device with a devm action registered before
-devm_usb_get_phy(). devres releases in reverse order, so the reference
-is dropped first, and the usb_phy stays valid until then.
-
-Rajan Yadav pointed out this problem while fixing the same one in the
-sunxi glue.
-
-Fixes: 0990366bab3c ("usb: musb: Add support for MediaTek musb controller")
-Cc: stable@vger.kernel.org
-Reported-by: Rajan Yadav <rajanyadav0307@gmail.com>
-Link: https://lore.kernel.org/all/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com/
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
+Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-Found by code inspection, after the same issue in sunxi.c. Not tested
-on MediaTek hardware.
 
-With this patch, the test module above gives no KASAN report on unbind,
-on rmmod, or when probe fails at the clk_bulk_prepare_enable() or
-musb-hdrc registration step. devres drops the reference before the
-device is unregistered, no usb_phy_generic device is left behind, and
-the musb-hdrc child can be unbound and bound again. The same holds over
-ten unbind/bind cycles with lockdep, DEBUG_ATOMIC_SLEEP,
-DETECT_HUNG_TASK and DEBUG_OBJECTS enabled.
+Similar fixes:
+- d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()"): same
+  subsystem, ARL table shared by FDB and MDB, fixed with
+  is_multicast_ether_addr() in the dump.
+- 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
+  "bridge fdb show""): same bug and same fix shape (the seed of this report).
 
-Compile-tested with W=1 for ARM (multi_v7_defconfig, clang) and x86_64
-(COMPILE_TEST).
+Other DSA drivers have the same pattern (qca8k, ocelot/felix, netc, dpaa2
+switch are separate reports); this patch only touches mt7530.
 
- drivers/usb/musb/mediatek.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ drivers/net/dsa/mt7530.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/musb/mediatek.c b/drivers/usb/musb/mediatek.c
-index 45eea9aaa8..a3821505dd 100644
---- a/drivers/usb/musb/mediatek.c
-+++ b/drivers/usb/musb/mediatek.c
-@@ -397,6 +397,11 @@ static const struct platform_device_info mtk_dev_info = {
- 	.dma_mask = DMA_BIT_MASK(32),
- };
- 
-+static void mtk_musb_unregister_usb_phy(void *usb_phy)
-+{
-+	usb_phy_generic_unregister(usb_phy);
-+}
-+
- static int mtk_musb_probe(struct platform_device *pdev)
- {
- 	struct musb_hdrc_platform_data *pdata;
-@@ -461,11 +466,20 @@ static int mtk_musb_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(glue->usb_phy),
- 				"fail to registering usb-phy\n");
- 
-+	/*
-+	 * Registered before devm_usb_get_phy(), so that devres drops the
-+	 * reference to the PHY before the PHY device is unregistered.
-+	 */
-+	ret = devm_add_action_or_reset(dev, mtk_musb_unregister_usb_phy,
-+				       glue->usb_phy);
-+	if (ret)
-+		return ret;
-+
- 	glue->xceiv = devm_usb_get_phy(dev, USB_PHY_TYPE_USB2);
- 	if (IS_ERR(glue->xceiv)) {
- 		ret = PTR_ERR(glue->xceiv);
- 		dev_err(dev, "fail to getting usb-phy %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	platform_set_drvdata(pdev, glue);
-@@ -499,18 +513,14 @@ static int mtk_musb_probe(struct platform_device *pdev)
- err_enable_clk:
- 	pm_runtime_put_sync(dev);
- 	pm_runtime_disable(dev);
--err_unregister_usb_phy:
--	usb_phy_generic_unregister(glue->usb_phy);
- 	return ret;
- }
- 
- static void mtk_musb_remove(struct platform_device *pdev)
- {
- 	struct mtk_glue *glue = platform_get_drvdata(pdev);
--	struct platform_device *usb_phy = glue->usb_phy;
- 
- 	platform_device_unregister(glue->musb_pdev);
--	usb_phy_generic_unregister(usb_phy);
- }
- 
- #ifdef CONFIG_OF
-
-base-commit: 4405c18c95d2d0f99f6c581ef0ee8591a1aa6ccd
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index d5a199293f78..c89c8e7334ba 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -1776,7 +1776,11 @@ mt7530_port_fdb_dump(struct dsa_switch *ds, int port,
+ 	do {
+ 		if (rsp & ATC_SRCH_HIT) {
+ 			mt7530_fdb_read(priv, &_fdb);
+-			if (_fdb.port_mask & BIT(port)) {
++			/* The ARL table is shared by fdb and mdb entries,
++			 * only report unicast addresses here.
++			 */
++			if (_fdb.port_mask & BIT(port) &&
++			    !is_multicast_ether_addr(_fdb.mac)) {
+ 				ret = cb(_fdb.mac, _fdb.vid, _fdb.noarp,
+ 					 data);
+ 				if (ret < 0)
 -- 
-2.56.1
+2.43.0
 
 
