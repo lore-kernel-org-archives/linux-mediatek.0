@@ -2,91 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B26606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2634606A31F
 	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 01:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iHOvypL3;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d0TFDAWO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q9UYQLbo;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LVXx3qOz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:In-Reply-To:References:Message-Id:MIME-Version:Subject:
 	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=XGFTSd83bkKvF0P9aNf8K+bov5Tb/oa3VibBEWaC/Gs=; b=iHOvypL3fZ7EU+
-	A6HznVHJ19JIe2YVy6s2ix2ceZtTqmdpUx55o9CvyswhuP5vT8wGgDBtEGUzy4bA0si4IxxUJ7CVg
-	D3zR6jqLjwW8Z2vgSO2LlFYi8QNagbVLKAZloTxpJIxZ+mbkvJ+maGB2zd4XeVaQvbmV6GJPNiPv3
-	+CeqdD77njzGWQPVJ7rw1x3t+98Fx1h4wxO01QWn+VAlOlQf2aEGpVY3hkzsJMyIa4VzHOZ6mkNxb
-	8L6MkgBUa8p7QY+PZ1DIhuxTL35MjntgTuRk7sstlJ8XxislHcHDV0dZ1/SUnpBjuviruXJ0vsFmU
-	aAC4T5vnNlw/J9jRRF9g==;
+	List-Owner; bh=EE9g35WdkHKDWrClE529saz0tLcYrahLxoXujpS5Ero=; b=Q9UYQLboU4rJ5q
+	i3u7P+L2pS/vwMpf5OdM2p/0nnb8STTEjYBhD5JzIMcxuEoUmDz09nHgTpPd0M5Hue2YmAejeJF4d
+	9fe5+yYMSZTDkExcuUkypatlGPBxlGk8pZF9kl87dG6HpT/vGaW8k1gWAUCFeacdlfPwYqakdx9X2
+	hc1r8FfylWmH5GrW6P/vaWHRgkCYI/RBOw5n2ADEd9rYMFToS00rmLvEbl8NyVXMvbY5w+jCwCNAW
+	J24K2RVdl+03P+tAK5/et7S07m5L3XsYh1A0C0b/VwtcGNh+8I8ut42Q9U7jUY797JSQsBOKG14PS
+	R8PPxtA3ASEyRwAL79sw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNsO-00000004MXZ-10TS;
+	id 1xaNsO-00000004MY2-1jJY;
 	Mon, 07 Dec 2026 01:50:48 +0000
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNsI-00000004MQM-0Q7v
+	id 1xaNsL-00000004MTl-2Q58
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 01:50:43 +0000
+	Mon, 07 Dec 2026 01:50:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796608241;
+	s=mimecast20190719; t=1796608244;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XGFTSd83bkKvF0P9aNf8K+bov5Tb/oa3VibBEWaC/Gs=;
-	b=d0TFDAWOJ8aFshcB3IiBYPptUwW4TKWuNhBFzlfJ2Rb7DibAst0k03vN6a3mYOqigOcyPN
-	0JCZS5mkfweMXd1M1nbjDAJFVn/CxPwSMby39lg2y3aZrGDSR+6Vjp8O8FwNzpeRs0qcrW
-	80Aq8JSzr8+9QIk9rHRmLjgQacTn0Eo=
+	bh=EE9g35WdkHKDWrClE529saz0tLcYrahLxoXujpS5Ero=;
+	b=LVXx3qOzDARACrfn2omyuPKjzNtZxNtTHKzuis2Wa6eUsNiL5d6W3Dh0lG19z/VCi+GU3X
+	FqXIvPqHks+6zM0kg8mDPjmRyQYJRxyDui1inOdQJG+lVZjPcEU5pL/FBPF6YHSulivJS8
+	edzwgLSaLb3ejuhMOgdV/8rOxcpTWsc=
 X-MC-Rep: binary re single
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-592-LS6gkNd-O8K9t-JC8HEF2Q-1; Mon, 7 Dec 2026 01:50:39 +0000
-X-MC-Unique: LS6gkNd-O8K9t-JC8HEF2Q-1
-X-Mimecast-MFC-AGG-ID: LS6gkNd-O8K9t-JC8HEF2Q_1796608239
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f26dd2165so765784385a.3
-        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:50:39 -0800 (PST)
+ us-mta-622-Uf4czm4LNRyfwzl0mom_Uw-1; Mon, 7 Dec 2026 01:50:42 +0000
+X-MC-Unique: Uf4czm4LNRyfwzl0mom_Uw-1
+X-Mimecast-MFC-AGG-ID: Uf4czm4LNRyfwzl0mom_Uw_1796608242
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949dc497896so292975185a.0
+        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:50:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796608239; x=1797213039;
+        d=1e100.net; s=20260707; t=1796608242; x=1797213042;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XGFTSd83bkKvF0P9aNf8K+bov5Tb/oa3VibBEWaC/Gs=;
-        b=BR+TJQkjp79RigiOjTzHHc+CGLj5cg0nOdzVp0BXzIf0PHXng8ECn28oZioyweo9IG
-         XBr5GmwnXuKcjEcMRAns9TIUXsXCm8UZFXrx2X9nak2yU+JKFlvZb78SmRsAE4TMRN8Q
-         TDe/1kPpUCzEebybR/n6+VgtWW+ds1iQmtpF/w4ouxRRI9UUE2tURM1LIEBwH6/LroNW
-         rZiCNPhrc8NVss/3STHf1Wov3BmVCfMKlIAFF2RCNviGo4lSz6XZSsMRpEdd25n2AMQ7
-         ILa1R0lH+z1OJD+3QsT7QpHc/yWmCy92Pm/GmEBJvnSh9WkUiVLTXk7suxgP3yOvoOF5
-         y3yQ==
-X-Forwarded-Encrypted: i=1; AL+hErH51fhRLC1JgX4D+fcZSTfr9hAbzHeMo8HeHf3v4t/ufH46Y7lBwvDVWw2MZSxDbElUUjRdqQveN4YS8vg8cQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z88ydvKKMVhMVb8P+33iq5pZXENi7kxtpb8cNKtg5YHv6mI87Aj
-	LqAhmPF6frCcKlvwpXnVZNiXeiMEFyxI0MKaZjDk2dC0eRAXDR2dvNXV9uUe3aJTglWRTgaHzvB
-	ShvhKADoNBRscfY5AZa4diMrAuT7t/xjIG/wWXzpQ9EVzIeeTRB0jvSAYkEXRzK1S8t8d8+DAgA
+        bh=EE9g35WdkHKDWrClE529saz0tLcYrahLxoXujpS5Ero=;
+        b=XD4GIz1oKtcGHbETs4MnZx+MKRS+PHr96LF8m11fSFlyXY0EwUKBQs8Siwb3TBBRP2
+         SfhrH8jbfBZlzMX3zPJ8sJMJjGnBprPzoMBLj9CYmT4YHLjcRKCkPB0l02zGY3OMb/2h
+         DZtyCWgB1HLDMXQDOZWrcr+6RUIVhkps6BK19grHMXW+TIbdtEawVvdE9dzE4DEhypGi
+         0xUTQqRRVg9dtkytp4LZS4gp/o7VzRbUMJ//3OTYMJFsQ7boGuYeobr+lSiqekhpLBn6
+         tUA5JWlg49K0RWQ2BL5qsMO8n7zhuQ1C01HLC6IKsegZ6qHts5eraCsBY5SQW1oW3rsb
+         zMZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgD2yvjYVIfIRU2E8jXvTSKwpDXS6Jth6HDxPbrOzF1/9D8Hub18C7taYdMxQBmpIcgiFm7OxEbxOzFdElkw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9J5Z4omUgeVeL1AAqR812JPrP1qJ+lyP93BDD5g7amVUpnxBqh
+	ikSh6wYQ7NjRSb4jARSIz9dZ58BRgOXXKFfyJHOUFYMUcyNbjn1TBhWcXIIPTAdV2NZp8E45HPh
+	jz7T8m1hoSorF3A+d7ejfpHTMTqtConwL6ZmmlgA+kaI6BW21tK19w4DPAHLHGU6/Ccs/YsAktg
 	==
-X-Gm-Gg: AZFdTZeSyF4e6KkSIcy8Wei17pOq4Fk7Q4zHIbCqdircg0MxW5b957Tz7KviE4Dtj49
-	kJzgSWUOY69DpsG3ylDVzCDqU+N35UTdlxiOPYsaUtkIzz7r8TsZbsLqZxk4JM2DMw0o3rrIdfc
-	HgW5DSDBP4UuAWwn3Fka7AA9JLduZyCH0L0quBA66vnkq2bkZmMRhwp098Q3Kqwn9BboF1fnqQt
-	S5JpTq2lUTrrBWBHTxJRoVV9GLpXbSlFvNCRRoVvQkhuFX6hAveR0oBM1UlxUcVsB16itplBczg
-	cBHvh8phtWm1AF2GFja2hnH/K3zDbB+F8CJaRVJtJ4csOalrLO23sD82xessMMdngZIvdmDFZQO
-	W1TxdG6WKVNXtp93nm5walBOTv5zTvJSIkAuDwlFgIUllwYycd2UOG/I8VlKGMt4MlDSjYlXTm2
-	tb1gMzVnaCKm24xSwjK1U7K4PoQ2i3k3HGLMW0115xbsF4x9vRi3Sw35Qy
-X-Received: by 2002:a05:620a:1330:b0:93e:c12c:fbba with SMTP id af79cd13be357-94a82f283e8mr1411792785a.71.1796608238590;
-        Sun, 06 Dec 2026 17:50:38 -0800 (PST)
-X-Received: by 2002:a05:620a:1330:b0:93e:c12c:fbba with SMTP id af79cd13be357-94a82f283e8mr1411789785a.71.1796608238046;
-        Sun, 06 Dec 2026 17:50:38 -0800 (PST)
+X-Gm-Gg: AZFdTZcttWQmYHC1K/7gLDD8DFVpmY9vwf+I3lMpx+TAIeLcrospAHx8NrSRX2nAr7T
+	h34OXHRusoDmWX3niVgc+WslLtslrFNjI7cVefmE+2Vf17zEHhXuGf17vAKwyRTdpBz19XdbfRt
+	eoJMFKbfXYP0V526SoPXbn/CW7vlGhcw2a+dftzjZwdD35B0yM4JDjpqfzVPDuQsFf0G+9jmDX9
+	q/cVS+Jp2DMyDnMxyhB03oSQOcNdguVLZsOREGbiEejNODV42eYXLFm7CaRT1S6Ed/AdgQN/jsV
+	dy0SB5r4pvY5DUWzPb8YPeKgSeUOAmg7CL9XIinQBnXUNAdIN2GnUFZt3DfoY9bWgFAcW/Fs1NR
+	8QV77V4RcK1z2gLSoDw09VKJ13VKJx2nxcuALWWj4YlgLU0bW+qOtWNY0Ut2XWVNAG0yLYNa35v
+	T18XokDlCdJr5/qWpIBd/PWAdcThJ+IgxB7eCA7koxLHKZZNkTqSf4IjXA
+X-Received: by 2002:a05:620a:448a:b0:94a:a94:44f7 with SMTP id af79cd13be357-94a827926c2mr1386385485a.20.1796608242020;
+        Sun, 06 Dec 2026 17:50:42 -0800 (PST)
+X-Received: by 2002:a05:620a:448a:b0:94a:a94:44f7 with SMTP id af79cd13be357-94a827926c2mr1386381985a.20.1796608241497;
+        Sun, 06 Dec 2026 17:50:41 -0800 (PST)
 Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.34
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:50:37 -0800 (PST)
+        Sun, 06 Dec 2026 17:50:40 -0800 (PST)
 From: Brian Masney <bmasney@redhat.com>
-Date: Sun, 06 Dec 2026 20:49:36 -0500
-Subject: [PATCH v4 3/9] interconnect: allow sync_state to be called for any
- device
+Date: Sun, 06 Dec 2026 20:49:37 -0500
+Subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-clk-sync-state-v4-3-5990a685ecc6@redhat.com>
+Message-Id: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
 References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 In-Reply-To: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -114,23 +113,23 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-samsung-soc@vger.kernel.org, Brian Masney <bmasney@redhat.com>
 X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1865; i=bmasney@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3428; i=bmasney@redhat.com;
  s=20250903; h=from:subject:message-id;
- bh=ssxml4z9AFw9OW1Xb24UdjP0MBOdP1Zmnnk6jU2+2rE=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBK5OCl1y+Nz+c1tviq8/EB6olMQp+fuL+MJXEmuXz
- +mOXyW1tqOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJpC5gZPhYvHBuLK+tNN8f
- rod/2q5dXnj3/+wWl6YFiVqpfx1WTfBmZOjmKOMVKY1kWSCSdOzE7r2bZqa+kzT1WbgrZH7XhgV
- OJYwA
+ bh=xrWBZXfoyjbD1oK5y04fQonlH6Uh78aUN4QC68b3dhk=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBK5+vZAXJN/51VezWWLvCb+QAzHal+59snQ/wNSvx
+ Phze7loRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNJYWZk2NBcse4sX2mayqoj
+ FRtihQ2k70tIel6w22Wrs3dr8oGaSEaGza/TVu/aycj0guPouwOv9Y3fOnGuFyy4FLgp6TUTl7s
+ cBwA=
 X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: rkqSRNegHuzdsxfFh1Na2W4ekFfMRNEEmYui_UwUZ9c_1796608239
+X-Mimecast-MFC-PROC-ID: qH64ntOv_KUZHojTaJsmSseIviGvmnTsUPcP2nHzog4_1796608242
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_175042_225545_D528E51C 
-X-CRM114-Status: GOOD (  13.66  )
+X-CRM114-CacheID: sfid-20261206_175045_990000_91E06B4F 
+X-CRM114-Status: GOOD (  12.55  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,59 +149,97 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A single device node can be a provider for several kinds of resources
-(clocks, power domains, interconnects, ...) at once, but the driver
-core only allows a single sync_state callback per device. In preparation
-for allowing a shared sync_state callback to be installed, let's update
-icc_sync_state() so that it can be called for devices that are not
-interconnect providers. In that case, icc_sync_state() will return
-early.
+A single device node can be a provider for several kinds of resources at
+once (clocks, interconnects, power domains, ...), but the driver core
+only allows a single sync_state callback per device. At the 2026 Linux
+Plumbers Conference in Prague, the discussion settled on rather than
+having each framework install its own (mutually exclusive) callback,
+the clk, icc and genpd subsystems all install this one shared callback.
+Because they install the same function pointer, there is no collision,
+and every relevant framework gets a chance to run its sync_state
+handling once all consumers of dev have probed.
 
+Link: https://lpc.events/event/20/contributions/2504/
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/interconnect/core.c | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
+ include/linux/device.h |  2 ++
+ 2 files changed, 32 insertions(+)
 
-diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
-index 802f07e806d5..88b9f5552587 100644
---- a/drivers/interconnect/core.c
-+++ b/drivers/interconnect/core.c
-@@ -1253,12 +1253,30 @@ void icc_sync_state(struct device *dev)
- 	struct icc_node *n;
- 	static int count;
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d4a0..3d35becbc076 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -11,12 +11,14 @@
+ #include <linux/acpi.h>
+ #include <linux/blkdev.h>
+ #include <linux/cleanup.h>
++#include <linux/clk.h>
+ #include <linux/cpufreq.h>
+ #include <linux/device.h>
+ #include <linux/dma-map-ops.h> /* for dma_default_coherent */
+ #include <linux/err.h>
+ #include <linux/fwnode.h>
+ #include <linux/init.h>
++#include <linux/interconnect-provider.h>
+ #include <linux/kdev_t.h>
+ #include <linux/kstrtox.h>
+ #include <linux/module.h>
+@@ -25,6 +27,7 @@
+ #include <linux/notifier.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
++#include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/sched/mm.h>
+ #include <linux/sched/signal.h>
+@@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
+ }
+ EXPORT_SYMBOL_GPL(device_initialize);
  
--	count++;
--
--	if (count < providers_count)
--		return;
--
- 	mutex_lock(&icc_lock);
++/**
++ * dev_shared_sync_state - shared sync_state callback for multi-resource devices
++ * @dev: device whose consumers have all probed
++ *
++ * A single device node can be a provider for several kinds of resources at
++ * once (clocks, interconnects, power domains, ...), but the driver core only
++ * allows a single sync_state callback per device.  Rather than have each
++ * framework install its own (mutually exclusive) callback, the clk, icc and
++ * genpd subsystems all install this one shared callback via
++ * dev_set_drv_sync_state().  Because they install the same function pointer,
++ * there is no collision, and every relevant framework gets a chance to run its
++ * sync_state handling once all consumers of @dev have probed.
++ */
++void dev_shared_sync_state(struct device *dev)
++{
++#if IS_ENABLED(CONFIG_COMMON_CLK)
++	clk_sync_state(dev);
++#endif
++#if IS_ENABLED(CONFIG_INTERCONNECT)
++	icc_sync_state(dev);
++#endif
++#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
++	genpd_sync_state(dev);
++#endif
++}
++EXPORT_SYMBOL_GPL(dev_shared_sync_state);
 +
-+	/*
-+	 * icc_sync_state() may be called for any device, including ones that
-+	 * are not interconnect providers. This happens when a device provides
-+	 * several kinds of resources (clocks, power domains, interconnects,
-+	 * ...) and a shared sync_state callback is used for all of them. Only
-+	 * count devices that are actually registered interconnect providers,
-+	 * otherwise unrelated devices would bump the counter and flip the
-+	 * interconnect framework into its synced state too early.
-+	 */
-+	list_for_each_entry(p, &icc_providers, provider_list)
-+		if (p->dev == dev)
-+			goto found;
+ struct kobject *virtual_device_parent(void)
+ {
+ 	static struct kobject *virtual_dir = NULL;
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 429e39f647cf..6303c99763ba 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct device *dev,
+ 	return 0;
+ }
+ 
++void dev_shared_sync_state(struct device *dev);
 +
-+	mutex_unlock(&icc_lock);
-+	return;
-+
-+found:
-+	if (++count < providers_count) {
-+		mutex_unlock(&icc_lock);
-+		return;
-+	}
-+
- 	mutex_lock(&icc_bw_lock);
- 	synced_state = true;
- 	list_for_each_entry(p, &icc_providers, provider_list) {
+ static inline void dev_set_removable(struct device *dev,
+ 				     enum device_removable removable)
+ {
 
 -- 
 2.56.1
