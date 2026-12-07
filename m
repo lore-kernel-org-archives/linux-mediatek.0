@@ -2,111 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A32F606A322
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 01:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B146606A335
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 01:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NaPmrtAy;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRu0uCPl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIjHTDZ5;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=exFLOYmc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
-	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=XkOOVBFOH0xIiUvhet1+vL8QG/qrzLKPifLf36Qra04=; b=NaPmrtAypCtI+L
-	Cnouhosa7KZggKANnfmzq0COT6sRhsw8HrPAPyQ0l+vJcsOFD9dO9pevhBJ7RodH95RLQdHM4vDEE
-	l4hyVV/+7ZJtIOqP65PrDwqAJLsWGvCviE5Ncq9ZsKigD6fkguftgzoROxkpuvTTFkoAX5a92k7sj
-	WFjEe0+QeLoaoZ2Pj8KSMdLxqOyzI/5dTLUwvVT8BlSHJUYgYhvGc+0Fj0h/RP0xnCFmbcobu+Fi1
-	iBFB1vPi4y8KaVDHwC6sBq/DOLselcEorC7QcvMMX1Zowl1FE67qqYwV2lBQzWcT0rPJYHq1FM8Du
-	8crE7d4PSCS/NA1NACbw==;
+	Content-Type:Cc:To:MIME-Version:Message-Id:Date:Subject:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=; b=ZIjHTDZ5d8wTZQlvTPv23vETRt
+	qr192HE5vH8naOheNrLCwOPDYcKfVHtfX2h3tX133alD8GYakhZTyU+qV35hZEjSsV7lYhCHxIanm
+	ouAZGjahdB6fynmskpA6xe3vMO+JiwExCellfGWEOgxaU8ou9okYB/Ycn0cxtVMP5lzoBr1mG345z
+	DtZdsSv+xV4tIyWel4Rzx5/taZW4FqwWvpw0bRNbVpCz23MzIAsqT96TlKxD8mlvqMhmmJJ+gVuB+
+	JGuhY0M1jNyKKyimiU91mBiaLdnajTqt+nYlTtRbH4PwXTH5RwWewdct/lsBhgsVuJANJfS+P+bc9
+	sVsbZgOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNeh-00000004LMv-2pac;
-	Mon, 07 Dec 2026 01:36:39 +0000
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
+	id 1xaNsD-00000004MMS-354A;
+	Mon, 07 Dec 2026 01:50:37 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNeO-00000004L0I-0KJB
+	id 1xaNs9-00000004MKZ-2LVF
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 01:36:30 +0000
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2264663f8f.0
-        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:36:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796607377; x=1797212177; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XkOOVBFOH0xIiUvhet1+vL8QG/qrzLKPifLf36Qra04=;
-        b=zRu0uCPlaSQsVgrcUzBC2FSWf9x1mT5hSsXpznXw8nnDnJKi23AglT4qXapq97Miqw
-         PvQBl7Yfxn3zpEHc0leH7ZIoj3u+ZJiDANBEX4i7YV3F0dprzz1C9mD3VQZR8JQGyhLV
-         ibGD3FrJ5lepMWFs5BWIso8Dfvz2xzaCjtasPRmUjqf27Q7+s7xADaaCoSu1FEuZr0Sj
-         LyrYIMXhN3draFvbbiuJk8KpQCWRPUoYcJjz4HqSbf4wzO5usJBIU5rgRX0bUGOn+Pgw
-         6hKtZqHCtFkwa1PXEo4NxHfgLjLFC3frtlwhH8FeT3JdLGx+FdivL3CHnD4Mu+LmF7O6
-         CPhg==
+	Mon, 07 Dec 2026 01:50:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796608231;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
+	b=exFLOYmc5210GL4e47NcYs88JmsXI+z+3hZqJNZY8awA6C5Xib6XOgTZWjlaX/+gWE5GUJ
+	J0eo8JD7yR1HTy6+dgJlho+YFPInyrsRu/6OtvtACn0Bc9x3BIPEnxO7Y4+AWa5PJBcbBY
+	sKmGMqkBNJUiEQVmFW/Kzw7KmWC/tAg=
+X-MC-Rep: binary re single
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-463-55CkfatWPFaDr4aAxyNzSw-1; Mon, 7 Dec 2026 01:50:29 +0000
+X-MC-Unique: 55CkfatWPFaDr4aAxyNzSw-1
+X-Mimecast-MFC-AGG-ID: 55CkfatWPFaDr4aAxyNzSw_1796608228
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d414ff1e9so49355131cf.3
+        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:50:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796607377; x=1797212177;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=XkOOVBFOH0xIiUvhet1+vL8QG/qrzLKPifLf36Qra04=;
-        b=j0cwqwSVG7jr92xKHPFN5i55H721thWKhd3G/1tK5h5e0eLrlnF12qeK3na153Svuu
-         3MLc9PDWff9mjHD+QclfII9eoPvtcgpKZewlCEMQ3f7nLsA9q0p+tSM6eK9G+TSJczUi
-         SFOBjJtiG5j71mQ1ed6RtnBM5xaW1Z+jIGxDeCERVolJb0OJp3bACdq+8EEXtXWIbJB7
-         XyB58xhfuS5xio8fXWJkUILSnCvuxmiDvh9RARypn7EB+dH+Z8D3r93NGx4xl4Req+6r
-         0k0pEqJimYrYKRaIyfzt9QhZKp/YX8Mq8xEH5Dcnx5cMQNNI1AKDT1QeVzQ61i9m7mXG
-         VBew==
-X-Forwarded-Encrypted: i=1; AL+hErHpJ6Tvh8arrOarlnM04d3FEu4+IBFYzA37tbEaCh1yPALxfgBzH2NYY4wAt/TvTGsY9j6yYfpmeYIm8Qxsig==@lists.infradead.org
-X-Gm-Message-State: AB4q+uF8XjdzI2AyNiW9y3NRd+H4oG4BiL8NdWnnRKtZOtIuCGjGQX8m
-	yvoL+9KMcUFj56kv4tdO4QakkC6ejqICPZOycPr8MB0GCTs20vc5CQ2V
-X-Gm-Gg: AZFdTZcVE381rK9KpnQMBfzGDrUhvtNCdaTAVhx2HmOS/y0Go147nrM94a9pjKP9jhH
-	KavUMZk0QZFBxEFScUJYQoAQQVgQ+n8xGm8K1Eh7SuM2HrPOyVG7VyVYD5VUd2z8OIiTrTJQQ+Z
-	tzN2wy2whZ39JFgVI1u6CHDSLCrm9Q8cykn2wPePlCUPCkWunGHgQFZTZ9gjODZrQj2U7NyNShv
-	Cr52wbh7UBiG/9gRhKSehR/JJuHb1NCp8zVeghzZmZnms5oIh8nJcy8rCcYw279KAozKZIqyfSy
-	I5wYCTSD+0iPsP20Cce89StIyejri3eBTh4BzNiQCXIC5T/AmoqoYVdOYcBT0pYOe0jAAhv2ovv
-	JHrfCH9ITbTn/gj4edR6bR24WWBmi9mc1ZfIlh5RL2F8uUipCPNP2oLxeLhj8n/RbLTGia0M7IV
-	h9/rpVvj7utMkpwNX6pJUjUqw+QyhwINY9LovizX694eesscWFAjKg8FEdyXeFgQyqYJyDj9TMO
-	kx2aH8YlUQevAMNTRQhG9nsTbujypcoLaqnvFiGO7xwYI3xRahhjcYmfl2zIoO+JXZM7e+la50u
-	MKC6PfBl41Jnusz6ae6DplEk73aDjnXcht3fp05+7I8H2ccqI245ly2pNB0DW3SAXJIZzDCAgC6
-	dLbwutBWNPhgWIPH7Ng==
-X-Received: by 2002:a5d:40c1:0:b0:4a5:bb9f:9c3c with SMTP id ffacd0b85a97d-4d1ec91bafamr13882774f8f.53.1796607376726;
-        Sun, 06 Dec 2026 17:36:16 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm20367225f8f.19.2026.12.06.17.36.14
+        d=1e100.net; s=20260707; t=1796608228; x=1797213028;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
+        b=KSCZgMUpR1SVAIARvEeYPIpaTCC8e7i9cwUeXjV70O6Oxlzi0DJe5J37yal87ETW2V
+         IYfrg1NUPjcB4Z0Nqx+KYDJoTqlG5PUeQjQ/79Ys7PhpXEMP9HX5/5ykrvIgzPWTwpjC
+         S0fcpolEjZCcpMEKEXoAZ7H8lQIbDs/bmp84JhbAqHQfT2CNzG+91UwbIqdmKYFo0h3E
+         GN7cRGndIofuqkW6o1KI+ie56nW7FO8Ii65Q6ZsmFZRaFOOh4/CQITQIKoVvW22WjvtQ
+         hHpIat0b0hJjcEed448IsYsdcyOxJrm9bxl0CO3j41G2NLh86C+vmkQCc1h113GNNFFV
+         mP0Q==
+X-Forwarded-Encrypted: i=1; AL+hErH0DHDt+5PcaAOcmCexfqmT47qGsHi8SQRoGPXDgStoeqolWqcCCu0YBfwvqKB5BUg/R8FvgMCK0snafLsv1w==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+tkQfjsda4tr1Ea/Sn91V0binwTCC954KoE1f8guJ4bbHB9GPQ
+	W93gGfJIaHl9lRjIhwGJsJE4L32P3B+e9yfAbIAJHHaiSyUVSOFR/bTapDp+PHNJ8zVAL4nwC9O
+	oOST75cfDqBIukV/JSsEE9pMMH2T5zspSApuFexRpKhfjjm/SkDGtlvUMYL0Sar+TvwkWo2Yenr
+	slTWYb8A==
+X-Gm-Gg: AZFdTZcGHNiM0INVQdxs9uAWeLqx9RwlUNhL/gkhnWQTiso1gEvvi8qzGZ91nKZXo6w
+	1z1bklThBX7Ys/sFSlDnHt7dA34i3CtHGBQeyPe8zCKDUPQ76I6Wifs/gMlBDGNQGHBrwuB/xU3
+	h+Rmke3E9yWUb69ZmfEjZPVnorwRAyCX39H5AutS4yI/dJi/UOTdudHWm/dNeu0irP4nNQp8iJ/
+	7FEJnfhjhOfuxBRlJSq9ab5F72a0nRBBKKIY8uvwPb24+YnnHmh+FVdX6Xq90CAIFNJirTShx9v
+	sInTZQ8F6j08CJhBe8PkAEUFknJI6tA8brhSC5lkXxny6CPd8xarOkum2qr7AVonTPHLxpylQ7d
+	fHyVl3MXYtAObbIhtueN9cntsDEgQslRft4A9HX8EREkZyyBMssO/sN292yPQ+vPRHu+PMXK2kv
+	cls1h3aZEfwPC4aKWhnFWVEUY5jpkelUe1y8zTj7N9UOHX/EkRRVj3ErhV
+X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482467585a.23.1796608228390;
+        Sun, 06 Dec 2026 17:50:28 -0800 (PST)
+X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482463185a.23.1796608227772;
+        Sun, 06 Dec 2026 17:50:27 -0800 (PST)
+Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:36:15 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v7 6/7] net: phy: mediatek: add calibration logic for AN7581
-Date: Mon,  7 Dec 2026 02:35:34 +0100
-Message-ID: <20261207013537.329845-7-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207013537.329845-1-ansuelsmth@gmail.com>
-References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+        Sun, 06 Dec 2026 17:50:26 -0800 (PST)
+From: Brian Masney <bmasney@redhat.com>
+Subject: [PATCH v4 0/9] driver: core: add a shared sync_state helper for
+ clocks, interconnects, power domains
+Date: Sun, 06 Dec 2026 20:49:33 -0500
+Message-Id: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJLQbEqxgWtfzCiKmmU4iGc
+ HcrLr/FeyspokDpXKwUsYjKM2QcDwX50YUBLH022dLWxpaG/WNi/QTPmlwCn1zfVGjRVMZSjl4
+ RN3nvw0v3t87XO3z6XWjbvmlqudtyAAAA
+X-Change-ID: 20261201-clk-sync-state-8ad73e9e7312
+To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Hans de Goede <johannes.goede@oss.qualcomm.com>, 
+ Maxime Ripard <mripard@kernel.org>, Saravana Kannan <saravanak@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, Brian Masney <bmasney@redhat.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>, 
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Xuyang Dong <dongxuyang@eswincomputing.com>
+X-Mailer: b4 0.17-dev-7ca47
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5083; i=bmasney@redhat.com;
+ s=20250903; h=from:subject:message-id;
+ bh=GylXVyfTu0AhZqOGeiRIBnaGGFCwKf4dhk0u5HjSrWk=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBM7LdYorm5uuYnaWXjnJIawiRly3Ura30aN96fKP7
+ Rv7Aio6SlkYxLgYZMUUWZbkGhVEpK6yvXdHkwVmDisTyBAGLk4BmMgKcUaGY9/9ip+qXpl+p8r7
+ rW7K6vrH6U57I6anKWvrP/Rc2JS8jOGfPvOVK8+m/5VLNOidMu15tf881wSNpVOFF37PNt6v4nW
+ dAQA=
+X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: KHe_3pN4j1kwApTFzw4Jjt-jrMcvu3ec1ZJYJkSqSVQ_1796608228
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_173621_196267_4987F9FD 
-X-CRM114-Status: GOOD (  22.27  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261206_175033_682905_C9D701FC 
+X-CRM114-Status: GOOD (  11.83  )
+X-Spam-Score: -3.8 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,1878 +147,118 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Airoha AN7581 require dedicated calibration and specific tuneup to make
-the Ethernet port work on specific HW PCB layout.
+A single device node can be a provider for several kinds of resources at
+once (clocks, interconnects, power domains, ...), but the driver core
+only allows a single sync_state callback per device. At the 2026 Linux
+Plumbers Conference in Prague, the discussion settled on rather than
+having each framework install its own (mutually exclusive) callback,
+the clk, icc and genpd subsystems all install this one shared callback.
+Because they install the same function pointer, there is no collision,
+and every relevant framework gets a chance to run its sync_state
+handling once all consumers of dev have probed.
 
-The calibration process is similar to Mediatek PHY but Airoha PHY use
-Software calibration process instead of making use of EFUSE.
+Merge strategy:
+- My suggestion is for subsystems to leave an Acked-by, and merge all of
+  this through the driver core.
 
-It does also require some complex table for TX Amp compensation and
-multiple register settings for EEE and 10/100M to correctly work.
-Also the PHY apply a different TX Amp compensation table based on the
-SoC PDIDR version. Such version info is stored in the SCU SoC registers.
-Currently we hardcode to the latest HW revision as the previous one is
-deprecated with future version implementing reading of the HW revision.
+Changes since v3:
+- Drop the list in the driver core; move to a shared helper based on the
+  LPC discussions.
+- Export genpd_sync_state()
+- Allow icc_sync_state() to be called for any device
+- Have interconnect framework set icc_sync_state() for all providers
+- Link to v3: https://lore.kernel.org/all/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
 
-Add module version as suggested by Airoha to identify the calibration logic
-with a specific version.
-
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Link: https://lpc.events/event/20/contributions/2504/
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/net/phy/mediatek/airoha-ge-soc.c | 1709 +++++++++++++++++++++-
- drivers/net/phy/mediatek/mtk-ge-soc.h    |   17 +
- drivers/net/phy/mediatek/mtk.h           |    1 +
- 3 files changed, 1724 insertions(+), 3 deletions(-)
+Brian Masney (9):
+      clk: implement sync_state support
+      pmdomain: core: export genpd_sync_state()
+      interconnect: allow sync_state to be called for any device
+      driver: core: add dev_shared_sync_state()
+      clk: set sync_state callback for all clk providers
+      clk: qcom: remove icc_sync_state() callbacks
+      pmdomain: core: use dev_shared_sync_state instead of genpd_sync_state
+      interconnect: configure all providers to use dev_shared_sync_state()
+      interconnect: remove icc_sync_state() callback from all drivers
 
-diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
-index 21bc9de8352a..86d675cf80bd 100644
---- a/drivers/net/phy/mediatek/airoha-ge-soc.c
-+++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
-@@ -1,16 +1,1692 @@
- // SPDX-License-Identifier: GPL-2.0+
-+#include <linux/bitfield.h>
-+#include <linux/delay.h>
- #include <linux/pinctrl/consumer.h>
- #include <linux/phy.h>
- 
-+#include "../phylib.h"
- #include "mtk.h"
- #include "mtk-ge-soc.h"
- 
-+#define AIROHA_DEFAULT_PORT0_ADDR		0x9
- #define AIROHA_PHY_MAX_LEDS			2
- 
--static int an7581_phy_probe(struct phy_device *phydev)
-+enum airoha_mdi_resister_type {
-+	MDI_0R,
-+	MDI_5R,
-+
-+	MDI_TYPE_MAX,
-+};
-+
-+enum airoha_transformer_type {
-+	DISCRETE,
-+	TXMR,
-+
-+	TRANSFORMER_TYPE_MAX,
-+};
-+
-+enum airoha_calib_const_type {
-+	TX_AMP_TEST_A,
-+	TX_AMP_TEST_B,
-+	TX_AMP_TEST_C,
-+	TX_AMP_TEST_D,
-+	TX_AMP_1G_A,
-+	TX_AMP_1G_B,
-+	TX_AMP_1G_C,
-+	TX_AMP_1G_D,
-+	TX_AMP_100M_A,
-+	TX_AMP_100M_B,
-+	TX_AMP_10M_A,
-+	TX_AMP_10M_B,
-+	R50_A,
-+	R50_B,
-+	R50_C,
-+	R50_D,
-+
-+	CALIB_CONST_TYPE_MAX,
-+};
-+
-+struct airoha_socphy_shared {
-+	enum airoha_transformer_type transformer_type[4];
-+	enum airoha_mdi_resister_type mdi_resister_type;
-+	bool rext_sw_calib_done;
-+	int (*tx_amp_compensation_tbl)[TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4];
-+	u8 *r50_cal_tbl;
-+	u32 soc_pdidr;
-+};
-+
-+/*
-+ * 2 chip revision
-+ * TXMR or discrete
-+ * 2 MDI type
-+ * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
-+ * 4 PHY
-+ */
-+static int an7581_tx_amp_compensation_tbl[2][TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
-+	{ /* IC version 1 */
-+		[DISCRETE] = {
-+			{ },
-+			{
-+				[TX_AMP_TEST_A] = { -9, -7, -7, -5 },
-+				[TX_AMP_TEST_B] = { -9, -9, -7, -4 },
-+				[TX_AMP_TEST_C] = { -9, -7, -9, -6 },
-+				[TX_AMP_TEST_D] = { -11, -9, -10, -8 },
-+				[TX_AMP_1G_A] = { -9, -7, -7, -5 },
-+				[TX_AMP_1G_B] = { -9, -8, -7, -4 },
-+				[TX_AMP_1G_C] = { -9, -7, -9, -6 },
-+				[TX_AMP_1G_D] = { -11, -8, -10, -8 },
-+				[TX_AMP_100M_A] = { 4, 3, 4, 4 },
-+				[TX_AMP_100M_B] = { 4, 4, 5, 4 },
-+				[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+				[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+				[R50_A] = { 0, 0, 0, 0 },
-+				[R50_B] = { 0, 0, 0, 0 },
-+				[R50_C] = { 0, 0, 0, 0 },
-+				[R50_D] = { 0, 0, 0, 0 },
-+			},
-+		},
-+		[TXMR] = {
-+			{ },
-+			{
-+				[TX_AMP_TEST_A] = { -12, -11, -9, -6 },
-+				[TX_AMP_TEST_B] = { -9, -13, -9, -5 },
-+				[TX_AMP_TEST_C] = { -5, -4, -3, 1 },
-+				[TX_AMP_TEST_D] = { -9, -8, -7, -5 },
-+				[TX_AMP_1G_A] = { -12, -11, -9, -6 },
-+				[TX_AMP_1G_B] = { -9, -13, -9, -5 },
-+				[TX_AMP_1G_C] = { -5, -4, -3, 1 },
-+				[TX_AMP_1G_D] = { -9, -8, -7, -5 },
-+				[TX_AMP_100M_A] = { -2, -2, 0, 2 },
-+				[TX_AMP_100M_B] = { -2, -2, 1, 1 },
-+				[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+				[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+				[R50_A] = { 15, 15, 15, 15 },
-+				[R50_B] = { 15, 15, 18, 15 },
-+				[R50_C] = { -8, -8, -8, -8 },
-+				[R50_D] = { -8, -8, -8, -8 },
-+			},
-+		},
-+	},
-+	{ /* IC version 2 */
-+		[DISCRETE] = {
-+			{ },
-+			{
-+				[TX_AMP_TEST_A] = { -11, -11, -12, -7 },
-+				[TX_AMP_TEST_B] = { -9, -10, -9, -8 },
-+				[TX_AMP_TEST_C] = { -6, -3, -7, -4 },
-+				[TX_AMP_TEST_D] = { -7, -8, -10, -7 },
-+				[TX_AMP_1G_A] = { -11, -11, -12, -7 },
-+				[TX_AMP_1G_B] = { -9, -10, -9, -8 },
-+				[TX_AMP_1G_C] = { -6, -3, -7, -4 },
-+				[TX_AMP_1G_D] = { -7, -8, -10, -7 },
-+				[TX_AMP_100M_A] = { 2, 2, 1, 2 },
-+				[TX_AMP_100M_B] = { 3, 3, 3, 3 },
-+				[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+				[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+				[R50_A] = { 12, 12, 12, 12 },
-+				[R50_B] = { 7, 7, 7, 7 },
-+				[R50_C] = { 2, 2, 0, 0 },
-+				[R50_D] = { 0, 0, 2, 2 },
-+			},
-+		},
-+		[TXMR] = {
-+			{ },
-+			{
-+				[TX_AMP_TEST_A] = { -10, -12, -12, -11 },
-+				[TX_AMP_TEST_B] = { -10, -11, -11, -10 },
-+				[TX_AMP_TEST_C] = { -5, -7, -9, -3 },
-+				[TX_AMP_TEST_D] = { -8, -10, -7, -8 },
-+				[TX_AMP_1G_A] = { -12, -6, -6, 4 },
-+				[TX_AMP_1G_B] = { -10, -5, -5, 1 },
-+				[TX_AMP_1G_C] = { -5, -3, -4, 11 },
-+				[TX_AMP_1G_D] = { -8, -3, -3, 4 },
-+				[TX_AMP_100M_A] = { 2, 1, 0, 3 },
-+				[TX_AMP_100M_B] = { 0, 0, 0, 3 },
-+				[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+				[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+				[R50_A] = { 15, 15, 15, 15 },
-+				[R50_B] = { 15, 15, 18, 15 },
-+				[R50_C] = { 4, 4, 4, 4 },
-+				[R50_D] = { 4, 4, 4, 4 },
-+			},
-+		},
-+	},
-+};
-+
-+static u8 an7581_zcal_to_r45ohm[64] = {
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
-+	127, 127, 127, 127, 127, 127, 127, 127, 123, 119, 115, 112, 108, 104, 100,  96,
-+	 94,  92,  88,  85,  82,  80,  76,  74,  72,  68,  66,  64,  62,  60,  56,  55,
-+	 52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
-+};
-+
-+/* One calibration cycle consists of:
-+ * 1.Set DA_CALIN_FLAG high to start calibration. Keep it high
-+ *   until AD_CAL_COMP is ready to output calibration result.
-+ * 2.Wait until DA_CAL_CLK is available.
-+ * 3.Fetch AD_CAL_COMP_OUT.
-+ */
-+static int airoha_cal_cycle(struct phy_device *phydev, unsigned int addr_offset,
-+			    int devad, u32 regnum, u16 mask, u16 cal_val)
-+{
-+	int reg_val;
-+	int ret;
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_package_modify_mmd(phydev, addr_offset, devad, regnum, mask, cal_val);
-+
-+	__phy_package_set_bits_mmd(phydev, addr_offset, MDIO_MMD_VEND1,
-+				   MTK_PHY_RG_AD_CALIN, MTK_PHY_DA_CALIN_FLAG);
-+
-+	__phy_package_set_bits_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_AD_CALIN,
-+				   MTK_PHY_DA_CALIN_FLAG);
-+
-+	ret = __phy_package_read_mmd_poll_timeout(phydev, 0, MDIO_MMD_VEND1,
-+						  MTK_PHY_RG_AD_CAL_CLK, reg_val,
-+						  reg_val & MTK_PHY_DA_CAL_CLK, 500,
-+						  ANALOG_INTERNAL_OPERATION_MAX_US,
-+						  false);
-+	if (ret) {
-+		phydev_err(phydev, "Calibration cycle timeout\n");
-+		goto exit;
-+	}
-+
-+	__phy_package_clear_bits_mmd(phydev, addr_offset, MDIO_MMD_VEND1, MTK_PHY_RG_AD_CALIN,
-+				     MTK_PHY_DA_CALIN_FLAG);
-+
-+	__phy_package_clear_bits_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_AD_CALIN,
-+				     MTK_PHY_DA_CALIN_FLAG);
-+
-+	ret = __phy_package_read_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_AD_CAL_COMP);
-+	if (ret < 0)
-+		goto exit;
-+
-+	ret = FIELD_GET(MTK_PHY_AD_CAL_COMP_OUT_MASK, ret);
-+	phydev_dbg(phydev, "cal_val: 0x%x, ret: %d\n", cal_val, ret);
-+
-+exit:
-+	phy_unlock_mdio_bus(phydev);
-+
-+	return ret;
-+}
-+
-+static int airoha_rext_cal_sw(struct phy_device *phydev)
-+{
-+	int calibration_polarity;
-+	u8 zcal_ctrl = 32;
-+	int first_calib;
-+	int ret;
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	/* Prepare the base PHY if a different port started calibration. */
-+	if (phy_package_offset(phydev))
-+		__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, 0x5c, 0x6666);
-+
-+	/* BG voltage output */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0xc000);
-+	/* tst_mode2 */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0xff, 0x2);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+				MTK_PHY_RG_CAL_CKINV | MTK_PHY_RG_ANA_CALEN |
-+				MTK_PHY_RG_REXT_CALEN);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phydev_dbg(phydev, "Start REXT SW cal.\n");
-+	first_calib = airoha_cal_cycle(phydev, 0, MDIO_MMD_VEND1,
-+				       MTK_PHY_RG_ANA_CAL_RG5,
-+				       MTK_PHY_RG_REXT_ZCAL_CTRL_MASK, zcal_ctrl);
-+
-+	if (first_calib < 0) {
-+		phydev_err(phydev, "REXT SW calibration failed.\n");
-+		return -EINVAL;
-+	}
-+
-+	/* If REXT calibration failed:
-+	 * - increase dB until calibration succeed.
-+	 * If REXT calibration succeeded:
-+	 * - decrease dB until calibration fail to fine tune it.
-+	 */
-+	if (first_calib == 1)
-+		calibration_polarity = -1;
-+	else
-+		calibration_polarity = 1;
-+
-+	while (zcal_ctrl > 0 &&
-+	       zcal_ctrl < FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK)) {
-+		zcal_ctrl += calibration_polarity;
-+
-+		ret = airoha_cal_cycle(phydev, 0, MDIO_MMD_VEND1,
-+				       MTK_PHY_RG_ANA_CAL_RG5,
-+				       MTK_PHY_RG_REXT_ZCAL_CTRL_MASK, zcal_ctrl);
-+		/* Exit if we either failed or succeeded compared to the
-+		 * first calibration result. (aka we finished fine tuning or
-+		 * we succeeded with calibration)
-+		 */
-+		if (ret != first_calib)
-+			break;
-+	}
-+
-+	if (ret < 0) {
-+		phydev_err(phydev, "REXT SW calibration failed.\n");
-+		return -EINVAL;
-+	}
-+
-+	if (zcal_ctrl == 0 ||
-+	    zcal_ctrl == FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK)) {
-+		zcal_ctrl = 32;
-+		phydev_err(phydev, "REXT SW calibration saturation. Defaulting to %x.\n",
-+			   zcal_ctrl);
-+	}
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_package_modify_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG5,
-+				 MTK_PHY_RG_REXT_TRIM_MASK,
-+				 FIELD_PREP(MTK_PHY_RG_REXT_TRIM_MASK, zcal_ctrl));
-+	__phy_package_modify_mmd(phydev, 0, MDIO_MMD_VEND2, MTK_PHY_RG_BG_RASEL,
-+				 MTK_PHY_RG_BG_RASEL_MASK,
-+				 FIELD_PREP(MTK_PHY_RG_BG_RASEL_MASK, zcal_ctrl >> 3));
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	return 0;
-+}
-+
-+static int airoha_tx_offset_cal_sw(struct phy_device *phydev, u8 txg_calen_x)
-+{
-+	u16 dev1e_145_tmp, bmcr_tmp;
-+	int calibration_polarity;
-+	u16 reg_dac1, reg_dac2;
-+	int zcal_ctrl = 32;
-+	int first_calib;
-+	u16 reg, mask;
-+	int ret;
-+
-+	phy_package_lock(phydev);
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	/* BG voltage output */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0xc000);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+			MTK_PHY_RG_ANA_CALEN);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1,
-+			MTK_PHY_RG_TXVOS_CALEN);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+				MTK_PHY_RG_ANA_CALEN);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1,
-+				MTK_PHY_RG_TXVOS_CALEN);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	/* Force 1G full duplex for calibration */
-+	bmcr_tmp = phy_read(phydev, MII_BMCR);
-+	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	/* Force MDI */
-+	dev1e_145_tmp = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x0145);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0145, 0x1010);
-+
-+	/* 1e_96[15]:bypass_tx_offset_cal, Hw bypass, Fw cal */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x96,
-+		      0x8000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e,
-+		      0xf808);
-+
-+	switch (txg_calen_x) {
-+	case PAIR_A:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(12));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_A;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_A;
-+		reg = MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B;
-+		mask = MTK_PHY_CR_TX_AMP_OFFSET_A_MASK;
-+		break;
-+	case PAIR_B:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(8));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_B;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_B;
-+		reg = MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B;
-+		mask = AIROHA_PHY_CR_TX_AMP_OFFSET_B_MASK;
-+		break;
-+	case PAIR_C:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(4));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_C;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_C;
-+		reg = MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D;
-+		mask = MTK_PHY_CR_TX_AMP_OFFSET_C_MASK;
-+		break;
-+	case PAIR_D:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(0));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_D;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_D;
-+		reg = MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D;
-+		mask = AIROHA_PHY_CR_TX_AMP_OFFSET_D_MASK;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, reg_dac1,
-+		      0x8000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, reg_dac2,
-+		      0x8000);
-+
-+	phydev_dbg(phydev, "Start TX Offset SW cal.\n");
-+
-+	ret = airoha_cal_cycle(phydev, phy_package_offset(phydev),
-+			       MDIO_MMD_VEND1, reg, mask,
-+			       zcal_ctrl << __ffs(mask));
-+	if (ret < 0)
-+		goto exit_cal;
-+
-+	first_calib = ret;
-+
-+	/* If TX Offset calibration failed:
-+	 * - increase dB until calibration succeed.
-+	 * If TX Offset calibration succeeded:
-+	 * - decrease dB until calibration fail to fine tune it.
-+	 */
-+	if (first_calib == 1)
-+		calibration_polarity = -1;
-+	else
-+		calibration_polarity = 1;
-+
-+	while (zcal_ctrl > 0 && zcal_ctrl < 63) {
-+		zcal_ctrl += calibration_polarity;
-+
-+		ret = airoha_cal_cycle(phydev, phy_package_offset(phydev),
-+				       MDIO_MMD_VEND1, reg, mask,
-+				       zcal_ctrl << __ffs(mask));
-+		/* Exit if we either failed or succeeded compared to the
-+		 * first calibration result. (aka we finished fine tuning or
-+		 * we succeeded with calibration)
-+		 */
-+		if (ret != first_calib)
-+			break;
-+	}
-+
-+exit_cal:
-+	if (ret < 0) {
-+		phydev_err(phydev, "TX Offset calibration failed.\n");
-+		ret = -EINVAL;
-+	}
-+
-+exit:
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0x0);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_A, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_B, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_C, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_D, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_A, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_B, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_C, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_D, 0);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x96, 0x0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, 0);
-+
-+	/* Restore BMCR */
-+	__phy_write(phydev, MII_BMCR, bmcr_tmp);
-+
-+	/* Restore MDI */
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0145, dev1e_145_tmp);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_package_unlock(phydev);
-+
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static int airoha_tx_amp_cal_sw(struct phy_device *phydev, u8 txg_calen_x)
-+{
-+	u16 mask_gbe, mask_tbt, mask_tst, mask_hbt;
-+	u16 reg, reg_100, reg_dac1, reg_dac2;
-+	int calibration_polarity;
-+	u8 zcal_ctrl = 32;
-+	int first_calib;
-+	int mdi;
-+	int ret;
-+
-+	mdi = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x145);
-+	if (mdi < 0)
-+		return mdi;
-+
-+	phy_package_lock(phydev);
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	/* BG voltage output */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0xc000);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1010);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+				MTK_PHY_RG_CAL_CKINV | MTK_PHY_RG_ANA_CALEN);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1,
-+				MTK_PHY_RG_TXVOS_CALEN);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+		      MTK_PHY_RG_CAL_CKINV | MTK_PHY_RG_ANA_CALEN);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1,
-+		      MTK_PHY_RG_TXVOS_CALEN);
-+	/* select 1V */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x10);
-+
-+	/* enable Tx VLD*/
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xf808);
-+
-+	/* Force 1G full duplex for calibration */
-+	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_A,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_A,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_B,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_B,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_C,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_C,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_D,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_D,
-+		      0x8000 | 0xf0);
-+
-+	switch (txg_calen_x) {
-+	case PAIR_A:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(12));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_A;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_A;
-+		reg = MTK_PHY_TXVLD_DA_RG;
-+		mask_gbe = MTK_PHY_DA_TX_I2MPB_A_GBE_MASK;
-+		mask_tbt = MTK_PHY_DA_TX_I2MPB_A_TBT_MASK;
-+		reg_100 = MTK_PHY_TX_I2MPB_TEST_MODE_A2;
-+		mask_hbt = MTK_PHY_DA_TX_I2MPB_A_HBT_MASK;
-+		mask_tst = MTK_PHY_DA_TX_I2MPB_A_TST_MASK;
-+		break;
-+	case PAIR_B:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(8));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_B;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_B;
-+		reg = MTK_PHY_TX_I2MPB_TEST_MODE_B1;
-+		mask_gbe = MTK_PHY_DA_TX_I2MPB_B_GBE_MASK;
-+		mask_tbt = MTK_PHY_DA_TX_I2MPB_B_TBT_MASK;
-+		reg_100 = MTK_PHY_TX_I2MPB_TEST_MODE_B2;
-+		mask_hbt = MTK_PHY_DA_TX_I2MPB_B_HBT_MASK;
-+		mask_tst = MTK_PHY_DA_TX_I2MPB_B_TST_MASK;
-+		break;
-+	case PAIR_C:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(4));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_C;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_C;
-+		reg = MTK_PHY_TX_I2MPB_TEST_MODE_C1;
-+		mask_gbe = MTK_PHY_DA_TX_I2MPB_C_GBE_MASK;
-+		mask_tbt = MTK_PHY_DA_TX_I2MPB_C_TBT_MASK;
-+		reg_100 = MTK_PHY_TX_I2MPB_TEST_MODE_C2;
-+		mask_hbt = MTK_PHY_DA_TX_I2MPB_C_HBT_MASK;
-+		mask_tst = MTK_PHY_DA_TX_I2MPB_C_TST_MASK;
-+		break;
-+	case PAIR_D:
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(0));
-+		reg_dac1 = MTK_PHY_RG_DASN_DAC_IN0_D;
-+		reg_dac2 = MTK_PHY_RG_DASN_DAC_IN1_D;
-+		reg = MTK_PHY_TX_I2MPB_TEST_MODE_D1;
-+		mask_gbe = MTK_PHY_DA_TX_I2MPB_D_GBE_MASK;
-+		mask_tbt = MTK_PHY_DA_TX_I2MPB_D_TBT_MASK;
-+		reg_100 = MTK_PHY_TX_I2MPB_TEST_MODE_D2;
-+		mask_hbt = MTK_PHY_DA_TX_I2MPB_D_HBT_MASK;
-+		mask_tst = MTK_PHY_DA_TX_I2MPB_D_TST_MASK;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, reg_dac1,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, reg_dac2,
-+		      0x8000 | 0xf0);
-+
-+	phydev_dbg(phydev, "Start TX Amp SW cal.\n");
-+
-+	ret = airoha_cal_cycle(phydev, phy_package_offset(phydev),
-+			       MDIO_MMD_VEND1, reg, mask_gbe,
-+			       zcal_ctrl << __ffs(mask_gbe));
-+	if (ret < 0)
-+		goto exit_cal;
-+
-+	first_calib = ret;
-+
-+	/* If TX Amp calibration failed:
-+	 * - increase dB until calibration succeed.
-+	 * If TX Amp calibration succeeded:
-+	 * - decrease dB until calibration fail to fine tune it.
-+	 */
-+	if (first_calib == 1)
-+		calibration_polarity = -1;
-+	else
-+		calibration_polarity = 1;
-+
-+	while (zcal_ctrl > 0 &&
-+	       zcal_ctrl < FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK)) {
-+		zcal_ctrl += calibration_polarity;
-+
-+		ret = airoha_cal_cycle(phydev, phy_package_offset(phydev),
-+				       MDIO_MMD_VEND1, reg, mask_gbe,
-+				       zcal_ctrl << __ffs(mask_gbe));
-+		/* Exit if we either failed or succeeded compared to the
-+		 * first calibration result. (aka we finished fine tuning or
-+		 * we succeeded with calibration)
-+		 */
-+		if (ret != first_calib)
-+			break;
-+	}
-+
-+exit_cal:
-+	if (ret < 0) {
-+		phydev_err(phydev, "TX AMP calibration failed.\n");
-+		zcal_ctrl = 32;
-+		phy_modify_mmd(phydev, MDIO_MMD_VEND1, reg,
-+			       mask_gbe | mask_tbt,
-+			       (zcal_ctrl << __ffs(mask_gbe)) |
-+			       (zcal_ctrl << __ffs(mask_tbt)));
-+
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	if (zcal_ctrl == 0 ||
-+	    zcal_ctrl == FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK))
-+		phydev_warn(phydev, "TX AMP SW calibration saturation.\n");
-+
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND1, reg,
-+		       mask_gbe | mask_tbt,
-+		       (zcal_ctrl << __ffs(mask_gbe)) |
-+		       (zcal_ctrl << __ffs(mask_tbt)));
-+
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND1, reg_100,
-+		       mask_hbt | mask_tst,
-+		       (zcal_ctrl << __ffs(mask_hbt)) |
-+		       (zcal_ctrl << __ffs(mask_tst)));
-+
-+exit:
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0x0);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_A, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_B, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_C, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_D, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_A, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_B, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_C, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_D, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, mdi);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, 0);
-+
-+	/* Restore AN enable */
-+	__phy_write(phydev, MII_BMCR, BMCR_ANENABLE);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_package_unlock(phydev);
-+
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static int airoha_tx_r50_cal_sw(struct phy_device *phydev, u8 txg_calen_x)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	u16 dev1e_145_tmp, bmcr_tmp;
-+	int calibration_polarity;
-+	int p0_ana_cal_rg6;
-+	u8 zcal_ctrl = 32;
-+	int first_calib;
-+	u16 val;
-+	int ret;
-+
-+	phy_package_lock(phydev);
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	/* Preserve the base PHY's RX calibration setting. */
-+	p0_ana_cal_rg6 = __phy_package_read_mmd(phydev, 0, MDIO_MMD_VEND1,
-+						MTK_PHY_RG_ANA_CAL_RG6);
-+	if (p0_ana_cal_rg6 < 0) {
-+		phy_unlock_mdio_bus(phydev);
-+		phy_package_unlock(phydev);
-+		return p0_ana_cal_rg6;
-+	}
-+
-+	/* BG voltage output */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0xc000);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+				MTK_PHY_RG_CAL_CKINV | MTK_PHY_RG_ANA_CALEN);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	/* select 1V */
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x10);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0,
-+		      MTK_PHY_RG_CAL_CKINV | MTK_PHY_RG_ANA_CALEN);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	/* select 1V */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x10);
-+
-+	/* Force 1G full duplex for calibration */
-+	bmcr_tmp = phy_read(phydev, MII_BMCR);
-+	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	/* Force MDI */
-+	dev1e_145_tmp = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x0145);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0145, 0x1010);
-+
-+	/* disable tx slew control */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0185, 0x0000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00fb, 0x0100);
-+
-+	switch (txg_calen_x) {
-+	case PAIR_A:
-+		phy_set_bits_mmd(phydev, MDIO_MMD_VEND1,
-+				 MTK_PHY_RG_ANA_CAL_RG0,
-+				 MTK_PHY_RG_ZCALEN_A);
-+		break;
-+	case PAIR_B:
-+		phy_set_bits_mmd(phydev, MDIO_MMD_VEND1,
-+				 MTK_PHY_RG_ANA_CAL_RG1,
-+				 MTK_PHY_RG_ZCALEN_B);
-+		break;
-+	case PAIR_C:
-+		phy_set_bits_mmd(phydev, MDIO_MMD_VEND1,
-+				 MTK_PHY_RG_ANA_CAL_RG1,
-+				 MTK_PHY_RG_ZCALEN_C);
-+		break;
-+	case PAIR_D:
-+		phy_set_bits_mmd(phydev, MDIO_MMD_VEND1,
-+				 MTK_PHY_RG_ANA_CAL_RG1,
-+				 MTK_PHY_RG_ZCALEN_D);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	phydev_dbg(phydev, "Start TX r50 SW cal.\n");
-+	first_calib = airoha_cal_cycle(phydev, 0, MDIO_MMD_VEND1,
-+				       MTK_PHY_RG_ANA_CAL_RG5,
-+				       MTK_PHY_RG_REXT_ZCAL_CTRL_MASK,
-+				       zcal_ctrl);
-+
-+	if (first_calib < 0) {
-+		phydev_err(phydev, "TX r50 SW calibration failed.\n");
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	/* If TX r50 calibration failed:
-+	 * - increase dB until calibration succeed.
-+	 * If TX r50 calibration succeeded:
-+	 * - decrease dB until calibration fail to fine tune it.
-+	 */
-+	if (first_calib == 1)
-+		calibration_polarity = -1;
-+	else
-+		calibration_polarity = 1;
-+
-+	while (zcal_ctrl > 0 &&
-+	       zcal_ctrl < FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK)) {
-+		zcal_ctrl += calibration_polarity;
-+
-+		ret = airoha_cal_cycle(phydev, 0, MDIO_MMD_VEND1,
-+				       MTK_PHY_RG_ANA_CAL_RG5,
-+				       MTK_PHY_RG_REXT_ZCAL_CTRL_MASK,
-+				       zcal_ctrl);
-+		/* Exit if we either failed or succeeded compared to the
-+		 * first calibration result. (aka we finished fine tuning or
-+		 * we succeeded with calibration)
-+		 */
-+		if (ret != first_calib)
-+			break;
-+	}
-+
-+	if (ret < 0) {
-+		phydev_err(phydev, "TX r50 SW calibration failed.\n");
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+	if (zcal_ctrl == 0 ||
-+	    zcal_ctrl == FIELD_MAX(MTK_PHY_RG_REXT_ZCAL_CTRL_MASK))
-+		phydev_warn(phydev, "TX r50 SW calibration saturation.\n");
-+
-+	zcal_ctrl = shared->r50_cal_tbl[zcal_ctrl];
-+
-+	switch (txg_calen_x) {
-+	case PAIR_A:
-+		val = BIT(15) | FIELD_PREP(AIROHA_PHY_CR_TX_R50_OFFSET_A_MASK, zcal_ctrl);
-+		phy_modify_mmd(phydev, MDIO_MMD_VEND1,
-+			       MTK_PHY_RG_CR_TX_R50_OFFSET_A_B,
-+			       BIT(15) | AIROHA_PHY_CR_TX_R50_OFFSET_A_MASK, val);
-+		break;
-+	case PAIR_B:
-+		val = BIT(7) | FIELD_PREP(MTK_PHY_CR_TX_R50_OFFSET_B_MASK, zcal_ctrl);
-+		phy_modify_mmd(phydev, MDIO_MMD_VEND1,
-+			       MTK_PHY_RG_CR_TX_R50_OFFSET_A_B,
-+			       BIT(7) | MTK_PHY_CR_TX_R50_OFFSET_B_MASK, val);
-+		break;
-+	case PAIR_C:
-+		val = BIT(15) | FIELD_PREP(AIROHA_PHY_CR_TX_R50_OFFSET_C_MASK, zcal_ctrl);
-+		phy_modify_mmd(phydev, MDIO_MMD_VEND1,
-+			       MTK_PHY_RG_CR_TX_R50_OFFSET_C_D,
-+			       BIT(15) | AIROHA_PHY_CR_TX_R50_OFFSET_C_MASK, val);
-+		break;
-+	case PAIR_D:
-+		val = BIT(7) | FIELD_PREP(MTK_PHY_CR_TX_R50_OFFSET_D_MASK, zcal_ctrl);
-+		phy_modify_mmd(phydev, MDIO_MMD_VEND1,
-+			       MTK_PHY_RG_CR_TX_R50_OFFSET_C_D,
-+			       BIT(7) | MTK_PHY_CR_TX_R50_OFFSET_D_MASK, val);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+exit:
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG0, 0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG1, 0);
-+
-+	/* Enable tx slew control */
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0185, 0x0001);
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00fb, 0x0000);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0x0);
-+
-+	if (phy_package_offset(phydev))
-+		__phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x0);
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6,
-+				p0_ana_cal_rg6);
-+
-+	/* Restore BMCR */
-+	__phy_write(phydev, MII_BMCR, bmcr_tmp);
-+
-+	/* Restore MDI */
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0145, dev1e_145_tmp);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_package_unlock(phydev);
-+
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static int airoha_rx_offset_cal_sw(struct phy_device *phydev)
-+{
-+	phy_package_lock(phydev);
-+
-+	/* Hw bypass, Fw cal */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x96, 0x0);
-+	/* tx/rx_cal_criteria_value */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x37, 0x0033);
-+
-+	/* rx offset cal by Hw setup */
-+	phy_clear_bits_mmd(phydev, MDIO_MMD_VEND1, 0x39,
-+			   BIT(14) | BIT(11));
-+
-+	/* disable rtune calibration */
-+	phy_clear_bits_mmd(phydev, MDIO_MMD_VEND2, 0x107,
-+			   BIT(12));
-+
-+	/* bypass tx/rx dc offset cancellation process */
-+	phy_set_bits_mmd(phydev, MDIO_MMD_VEND1, 0x171,
-+			 BIT(8) | BIT(7));
-+
-+	/* rx offset calibration start */
-+	phy_set_bits_mmd(phydev, MDIO_MMD_VEND1, 0x39,
-+			 BIT(13));
-+
-+	/* rx offset calibration stop */
-+	phy_clear_bits_mmd(phydev, MDIO_MMD_VEND1, 0x39,
-+			   BIT(13));
-+
-+	usleep_range(10000, 11000);
-+
-+	phy_clear_bits_mmd(phydev, MDIO_MMD_VEND1, 0x171,
-+			   BIT(8) | BIT(7));
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x100, 0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1000);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x1);
-+
-+	phy_package_unlock(phydev);
-+
-+	return 0;
-+}
-+
-+static int airoha_cal_sw(struct phy_device *phydev, enum CAL_ITEM cal_item,
-+			 u8 start_pair, u8 end_pair)
-+{
-+	u8 pair_n;
-+	int ret;
-+
-+	for (pair_n = start_pair; pair_n <= end_pair; pair_n++) {
-+		switch (cal_item) {
-+		case REXT:
-+			ret = airoha_rext_cal_sw(phydev);
-+			break;
-+		case TX_OFFSET:
-+			ret = airoha_tx_offset_cal_sw(phydev, pair_n);
-+			break;
-+		case TX_AMP:
-+			ret = airoha_tx_amp_cal_sw(phydev, pair_n);
-+			break;
-+		case TX_R50:
-+			ret = airoha_tx_r50_cal_sw(phydev, pair_n);
-+			break;
-+		case RX_OFFSET:
-+			ret = airoha_rx_offset_cal_sw(phydev);
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static int airoha_start_cal(struct phy_device *phydev, enum CAL_ITEM cal_item,
-+			    enum CAL_MODE cal_mode, u8 start_pair,
-+			    u8 end_pair, u32 *buf)
-+{
-+	int ret;
-+
-+	switch (cal_mode) {
-+	case SW_M:
-+		ret = airoha_cal_sw(phydev, cal_item, start_pair, end_pair);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (ret) {
-+		phydev_err(phydev, "cal %d failed\n", cal_item);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int airoha_phy_calib(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	int ret;
-+
-+	/* PreCalibrate Set */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x5c, 0x6666);
-+
-+	phy_package_lock(phydev);
-+
-+	if (!shared->rext_sw_calib_done) {
-+		ret = airoha_start_cal(phydev, REXT, SW_M, NO_PAIR, NO_PAIR, NULL);
-+		if (ret) {
-+			phy_package_unlock(phydev);
-+			return ret;
-+		}
-+
-+		shared->rext_sw_calib_done = true;
-+	}
-+
-+	phy_package_unlock(phydev);
-+
-+	ret = airoha_start_cal(phydev, TX_R50, SW_M, PAIR_A, PAIR_D, NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_start_cal(phydev, TX_OFFSET, SW_M, PAIR_A, PAIR_D, NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_start_cal(phydev, TX_AMP, SW_M, PAIR_A, PAIR_D, NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_start_cal(phydev, RX_OFFSET, SW_M, NO_PAIR, NO_PAIR, NULL);
-+	if (ret)
-+		return ret;
-+
-+	/* Gating, short with other pair */
-+	phy_package_lock(phydev);
-+
-+	phy_lock_mdio_bus(phydev);
-+
-+	__phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x15, 0x0);
-+
-+	__phy_package_write_mmd(phydev, 0, MDIO_MMD_VEND2, 0x100, 0x0);
-+
-+	phy_unlock_mdio_bus(phydev);
-+
-+	phy_package_unlock(phydev);
-+
-+	return 0;
-+}
-+
-+static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	int reg_271, reg_269, reg_26f;
-+	u8 phy_offset;
-+	u16 bmcr_tmp;
-+	int oldpage;
-+	int ret = 0;
-+	int val;
-+	int i;
-+
-+	phy_offset = phy_package_offset(phydev);
-+
-+	/* Serialize transformer detection with the other PHY calibrations */
-+	phy_package_lock(phydev);
-+
-+	reg_271 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x271);
-+	if (reg_271 < 0)
-+		return reg_271;
-+
-+	reg_269 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x269);
-+	if (reg_269 < 0)
-+		return reg_269;
-+
-+	reg_26f = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x26f);
-+	if (reg_26f < 0)
-+		return reg_26f;
-+
-+	/* Force 1G full duplex for calibration */
-+	bmcr_tmp = phy_read(phydev, MII_BMCR);
-+	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x271, GENMASK(4, 0),
-+		       FIELD_PREP(GENMASK(4, 0), 0x3));
-+
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x269, GENMASK(15, 12),
-+		       FIELD_PREP(GENMASK(15, 12), 0x2));
-+
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x26f, GENMASK(14, 12),
-+		       FIELD_PREP(GENMASK(14, 12), 0x0));
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, BIT(12));
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_A,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_A,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_B,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_B,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_C,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_C,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_D,
-+		      0x8000 | 0xf0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_D,
-+		      0x8000 | 0xf0);
-+
-+	/* Force pGA gain */
-+	oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
-+	__mtk_tr_modify(phydev, 0x1, 0xf, 0x10,
-+			GENMASK(20, 15),
-+			FIELD_PREP(GENMASK(20, 15), 0x1f));
-+
-+	__mtk_tr_modify(phydev, 0x1, 0xf, 0x11,
-+			GENMASK(23, 18) | GENMASK(15, 10) | GENMASK(7, 2),
-+			FIELD_PREP(GENMASK(23, 18), 0x1f) |
-+			FIELD_PREP(GENMASK(15, 10), 0x1f) |
-+			FIELD_PREP(GENMASK(7, 2), 0x1f));
-+	phy_restore_page(phydev, oldpage, 0);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xc9, 0xffff);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x151, 0x12);
-+
-+	switch (phy_offset) {
-+	case 0:
-+		val = 0x1;
-+		break;
-+	case 1:
-+		val = 0x3;
-+		break;
-+	case 2:
-+		val = 0x5;
-+		break;
-+	case 3:
-+		val = 0x7;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x15,
-+		      FIELD_PREP(GENMASK(14, 12), val) | 0x161);
-+	msleep(500);
-+
-+	for (i = 0; i < 3; i++) {
-+		val = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x1a);
-+		if (val < 0) {
-+			ret = val;
-+			goto exit;
-+		}
-+	}
-+
-+	/* Check the value and report transformer type for later */
-+	shared->transformer_type[phy_offset] = val < 0xe0;
-+
-+exit:
-+	/* Switch to Default */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x15, 0x1000);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xdd, 0x0);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_A,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_A,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_B,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_B,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_C,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_C,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN0_D,
-+		      0x0);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_DASN_DAC_IN1_D,
-+		      0x0);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xc9, 0xfff);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x151, 0x0);
-+
-+	oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
-+	__mtk_tr_modify(phydev, 0x1, 0xf, 0x10,
-+			GENMASK(20, 15),
-+			FIELD_PREP(GENMASK(20, 15), 0x4));
-+
-+	__mtk_tr_modify(phydev, 0x1, 0xf, 0x11,
-+			GENMASK(23, 18) | GENMASK(15, 10) | GENMASK(7, 2),
-+			FIELD_PREP(GENMASK(23, 18), 0x0) |
-+			FIELD_PREP(GENMASK(15, 10), 0x0) |
-+			FIELD_PREP(GENMASK(7, 2), 0x0));
-+	phy_restore_page(phydev, oldpage, 0);
-+
-+	/* Restore the fields changed for transformer detection. */
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x271, GENMASK(4, 0),
-+		       reg_271 & GENMASK(4, 0));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x269, GENMASK(15, 12),
-+		       reg_269 & GENMASK(15, 12));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x26f, GENMASK(14, 12),
-+		       reg_26f & GENMASK(14, 12));
-+
-+	/* Restore BMCR */
-+	phy_write(phydev, MII_BMCR, bmcr_tmp);
-+
-+	phy_package_unlock(phydev);
-+
-+	return ret;
-+}
-+
-+static int airoha_phy_tx_amp_compensation(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+
-+	u16 reg_1e_12_read;
-+	u16 reg_1e_16_read;
-+	u16 reg_1e_17_read;
-+	u16 reg_1e_18_read;
-+	u16 reg_1e_19_read;
-+	u16 reg_1e_20_read;
-+	u16 reg_1e_21_read;
-+	u16 reg_1e_22_read;
-+	u16 reg_1e_174_read;
-+	u16 reg_1e_175_read;
-+
-+	int reg_1e_12_header;
-+	int reg_1e_16_header;
-+	int reg_1e_17_header;
-+	int reg_1e_18_header;
-+	int reg_1e_19_header;
-+	int reg_1e_21_header;
-+	int reg_1e_174_header;
-+	int reg_1e_175_header;
-+
-+	int reg_1e_12_end;
-+	int reg_1e_16_end;
-+	int reg_1e_17_end;
-+	int reg_1e_18_end;
-+	int reg_1e_20_end;
-+	int reg_1e_22_end;
-+	int reg_1e_174_end;
-+	int reg_1e_175_end;
-+
-+	u8 phy_offset;
-+
-+	int txamp_low_limit = -3;
-+	int txamp_high_limit = 0x42;
-+
-+	int r50_low_limit = -8;
-+	int r50_high_limit = 0x88;
-+
-+	bool overflow;
-+	int (*tx_amp_table)[CALIB_CONST_TYPE_MAX][4];
-+	int transformer_type, mdi_resister_type;
-+
-+	phy_offset = phy_package_offset(phydev);
-+
-+	transformer_type = shared->transformer_type[phy_offset];
-+	mdi_resister_type = shared->mdi_resister_type;
-+	tx_amp_table = &(*shared->tx_amp_compensation_tbl)[transformer_type][mdi_resister_type];
-+
-+	reg_1e_12_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x12);
-+	reg_1e_16_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x16);
-+	reg_1e_17_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x17);
-+	reg_1e_18_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x18);
-+	reg_1e_19_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x19);
-+	reg_1e_20_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x20);
-+	reg_1e_21_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x21);
-+	reg_1e_22_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x22);
-+	reg_1e_174_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x174);
-+	reg_1e_175_read = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x175);
-+
-+	reg_1e_12_header = ((reg_1e_12_read & 0xfc00) / 1024) + (*tx_amp_table)[TX_AMP_1G_A][phy_offset];
-+	reg_1e_17_header = ((reg_1e_17_read & 0x3f00) / 256) + (*tx_amp_table)[TX_AMP_1G_B][phy_offset];
-+	reg_1e_19_header = ((reg_1e_19_read & 0x3f00) / 256) + (*tx_amp_table)[TX_AMP_1G_C][phy_offset];
-+	reg_1e_21_header = ((reg_1e_21_read & 0x3f00) / 256) + (*tx_amp_table)[TX_AMP_1G_D][phy_offset];
-+
-+	overflow = false;
-+	if (reg_1e_12_header < txamp_low_limit ||
-+	    reg_1e_12_header > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_17_header < txamp_low_limit ||
-+	    reg_1e_17_header > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_19_header < txamp_low_limit ||
-+	    reg_1e_19_header > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_21_header < txamp_low_limit ||
-+	    reg_1e_21_header > txamp_high_limit)
-+		overflow = true;
-+
-+	if (overflow) {
-+		reg_1e_12_header = 0x20;
-+		reg_1e_17_header = 0x20;
-+		reg_1e_19_header = 0x20;
-+		reg_1e_21_header = 0x20;
-+	} else {
-+		if (reg_1e_12_header < 0)
-+			reg_1e_12_header = 0;
-+		else if (reg_1e_12_header > 0x3f)
-+			reg_1e_12_header = 0x3f;
-+		if (reg_1e_17_header < 0)
-+			reg_1e_17_header = 0;
-+		else if (reg_1e_17_header > 0x3f)
-+			reg_1e_17_header = 0x3f;
-+		if (reg_1e_19_header < 0)
-+			reg_1e_19_header = 0;
-+		else if (reg_1e_19_header > 0x3f)
-+			reg_1e_19_header = 0x3f;
-+		if (reg_1e_21_header < 0)
-+			reg_1e_21_header = 0;
-+		else if (reg_1e_21_header > 0x3f)
-+			reg_1e_21_header = 0x3f;
-+	}
-+
-+	reg_1e_16_end = (reg_1e_16_read & 0x003f) + (*tx_amp_table)[TX_AMP_TEST_A][phy_offset];
-+	reg_1e_18_end = (reg_1e_18_read & 0x003f) + (*tx_amp_table)[TX_AMP_TEST_B][phy_offset];
-+	reg_1e_20_end = (reg_1e_20_read & 0x003f) + (*tx_amp_table)[TX_AMP_TEST_C][phy_offset];
-+	reg_1e_22_end = (reg_1e_22_read & 0x003f) + (*tx_amp_table)[TX_AMP_TEST_D][phy_offset];
-+
-+	overflow = false;
-+	if (reg_1e_16_end < txamp_low_limit ||
-+	    reg_1e_16_end > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_18_end < txamp_low_limit ||
-+	    reg_1e_18_end > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_20_end < txamp_low_limit ||
-+	    reg_1e_20_end > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_22_end < txamp_low_limit ||
-+	    reg_1e_22_end > txamp_high_limit)
-+		overflow = true;
-+
-+	if (overflow) {
-+		reg_1e_16_end = 0x20;
-+		reg_1e_18_end = 0x20;
-+		reg_1e_20_end = 0x20;
-+		reg_1e_22_end = 0x20;
-+	} else {
-+		if (reg_1e_16_end < 0)
-+			reg_1e_16_end = 0;
-+		else if (reg_1e_16_end > 0x3f)
-+			reg_1e_16_end = 0x3f;
-+		if (reg_1e_18_end < 0)
-+			reg_1e_18_end = 0;
-+		else if (reg_1e_18_end > 0x3f)
-+			reg_1e_18_end = 0x3f;
-+		if (reg_1e_20_end < 0)
-+			reg_1e_20_end = 0;
-+		else if (reg_1e_20_end > 0x3f)
-+			reg_1e_20_end = 0x3f;
-+		if (reg_1e_22_end < 0)
-+			reg_1e_22_end = 0;
-+		else if (reg_1e_22_end > 0x3f)
-+			reg_1e_22_end = 0x3f;
-+	}
-+
-+	reg_1e_16_header = ((reg_1e_16_read & 0xfc00) / 1024) + (*tx_amp_table)[TX_AMP_100M_A][phy_offset];
-+	reg_1e_18_header = ((reg_1e_18_read & 0x3f00) / 256) + (*tx_amp_table)[TX_AMP_100M_B][phy_offset];
-+
-+	overflow = false;
-+	if (reg_1e_16_header < txamp_low_limit ||
-+	    reg_1e_16_header > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_18_header < txamp_low_limit ||
-+	    reg_1e_18_header > txamp_high_limit)
-+		overflow = true;
-+
-+	if (overflow) {
-+		reg_1e_16_header = 0x20;
-+		reg_1e_18_header = 0x20;
-+	} else {
-+		if (reg_1e_16_header < 0)
-+			reg_1e_16_header = 0;
-+		else if (reg_1e_16_header > 0x3f)
-+			reg_1e_16_header = 0x3f;
-+		if (reg_1e_18_header < 0)
-+			reg_1e_18_header = 0;
-+		else if (reg_1e_18_header > 0x3f)
-+			reg_1e_18_header = 0x3f;
-+	}
-+
-+	reg_1e_12_end = (reg_1e_12_read & 0x003f) + (*tx_amp_table)[TX_AMP_10M_A][phy_offset];
-+	reg_1e_17_end = (reg_1e_17_read & 0x003f) + (*tx_amp_table)[TX_AMP_10M_B][phy_offset];
-+
-+	overflow = false;
-+	if (reg_1e_12_end < txamp_low_limit ||
-+	    reg_1e_12_end > txamp_high_limit)
-+		overflow = true;
-+	if (reg_1e_17_end < txamp_low_limit ||
-+	    reg_1e_17_end > txamp_high_limit)
-+		overflow = true;
-+
-+	if (overflow) {
-+		reg_1e_12_end = 0x20;
-+		reg_1e_17_end = 0x20;
-+	} else {
-+		if (reg_1e_12_end < 0)
-+			reg_1e_12_end = 0;
-+		else if (reg_1e_12_end > 0x3f)
-+			reg_1e_12_end = 0x3f;
-+		if (reg_1e_17_end < 0)
-+			reg_1e_17_end = 0;
-+		else if (reg_1e_17_end > 0x3f)
-+			reg_1e_17_end = 0x3f;
-+	}
-+
-+	reg_1e_174_header = ((reg_1e_174_read & 0x7f00) / 256) + (*tx_amp_table)[R50_A][phy_offset];
-+	reg_1e_174_end = (reg_1e_174_read & 0x007f) + (*tx_amp_table)[R50_B][phy_offset];
-+	reg_1e_175_header = ((reg_1e_175_read & 0x7f00) / 256) + (*tx_amp_table)[R50_C][phy_offset];
-+	reg_1e_175_end = (reg_1e_175_read & 0x007f) + (*tx_amp_table)[R50_D][phy_offset];
-+
-+	overflow = false;
-+	if (reg_1e_174_header < r50_low_limit ||
-+	    reg_1e_174_header > r50_high_limit)
-+		overflow = true;
-+	if (reg_1e_174_end < r50_low_limit ||
-+	    reg_1e_174_end > r50_high_limit)
-+		overflow = true;
-+	if (reg_1e_175_header < r50_low_limit ||
-+	    reg_1e_175_header > r50_high_limit)
-+		overflow = true;
-+	if (reg_1e_175_end < r50_low_limit ||
-+	    reg_1e_175_end > r50_high_limit)
-+		overflow = true;
-+
-+	if (overflow) {
-+		reg_1e_174_header = 0x34;
-+		reg_1e_174_end = 0x34;
-+		reg_1e_175_header = 0x34;
-+		reg_1e_175_end = 0x34;
-+	} else {
-+		if (reg_1e_174_header < 0)
-+			reg_1e_174_header = 0;
-+		else if (reg_1e_174_header > 0x7f)
-+			reg_1e_174_header = 0x7f;
-+		if (reg_1e_174_end < 0)
-+			reg_1e_174_end = 0;
-+		else if (reg_1e_174_end > 0x7f)
-+			reg_1e_174_end = 0x7f;
-+		if (reg_1e_175_header < 0)
-+			reg_1e_175_header = 0;
-+		else if (reg_1e_175_header > 0x7f)
-+			reg_1e_175_header = 0x7f;
-+		if (reg_1e_175_end < 0)
-+			reg_1e_175_end = 0;
-+		else if (reg_1e_175_end > 0x7f)
-+			reg_1e_175_end = 0x7f;
-+	}
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x12,
-+		      (reg_1e_12_header * 1024) + reg_1e_12_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x16,
-+		      (reg_1e_16_header * 1024) + reg_1e_16_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x17,
-+		      (reg_1e_17_header * 256) + reg_1e_17_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x18,
-+		      (reg_1e_18_header * 256) + reg_1e_18_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19,
-+		      (reg_1e_19_read & 0x00ff) + (reg_1e_19_header * 256));
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x20,
-+		      (reg_1e_20_read & 0xff00) + reg_1e_20_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x21,
-+		      (reg_1e_21_read & 0x00ff) + (reg_1e_21_header * 256));
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x22,
-+		      (reg_1e_22_read & 0xff00) + reg_1e_22_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x174,
-+		      0x8080 + (reg_1e_174_header * 256) + reg_1e_174_end);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x175,
-+		      0x8080 + (reg_1e_175_header * 256) + reg_1e_175_end);
-+
-+	return 0;
-+}
-+
-+static int an7581_phy_config_init_eee(struct phy_device *phydev)
-+{
-+	struct mtk_socphy_priv *priv = phydev->priv;
-+	int ret;
-+
-+	/* Default to EEE off on the first initialization */
-+	if (!priv->eee_default_set) {
-+		linkmode_zero(phydev->advertising_eee);
-+		phydev->eee_cfg.eee_enabled = false;
-+		priv->eee_default_set = true;
-+	}
-+
-+	if (!phydev->eee_cfg.eee_enabled)
-+		return 0;
-+
-+	/* Restore the configured EEE advertisement after tuning */
-+	ret = genphy_c45_an_config_eee_aneg(phydev);
-+	if (ret <= 0)
-+		return ret;
-+
-+	return genphy_restart_aneg(phydev);
-+}
-+
-+static int an7581_phy_package_config_init_once(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+
-+	/* FIXME: Read SoC PDIDR if available or default to 2 (latest) */
-+	shared->soc_pdidr = 2;
-+
-+	shared->mdi_resister_type = MDI_5R;
-+	if (shared->soc_pdidr == 2)
-+		shared->tx_amp_compensation_tbl = &an7581_tx_amp_compensation_tbl[1];
-+	else
-+		shared->tx_amp_compensation_tbl = &an7581_tx_amp_compensation_tbl[0];
-+	shared->r50_cal_tbl = an7581_zcal_to_r45ohm;
-+
-+	return 0;
-+}
-+
-+static int an7581_phy_config_init(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	u8 phy_offset;
-+	int oldpage;
-+	int ret;
-+
-+	phy_offset = phy_package_offset(phydev);
-+
-+	if (phy_package_init_once(phydev)) {
-+		ret = an7581_phy_package_config_init_once(phydev);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = airoha_phy_calib(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_auto_select_transformer(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_tx_amp_compensation(phydev);
-+	if (ret)
-+		return ret;
-+
-+	/* RX setting for 5R_TXMR before AN setting */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x5555);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0001);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0000);
-+
-+	/* Long Loop Reach setting */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x11, 0xff00);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x202, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x203, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x204, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x205, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x206, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x207, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x208, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x209, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20a, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20b, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20e, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20f, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x210, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x211, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x212, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x213, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x214, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x215, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x216, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x217, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21a, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21b, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21c, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21d, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21e, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21f, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x220, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x221, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x222, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x223, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x226, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x227, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x228, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x229, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22a, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22b, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22c, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22d, 0x0025);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22e, 0x2310);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22f, 0x0025);
-+
-+	/* RX Setting */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-+
-+	/* EEE setting */
-+	phy_write_mmd(phydev, MDIO_MMD_AN, MDIO_AN_EEE_ADV, 0);
-+
-+	/* RX */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x41, 0x3333);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x44, 0x00c0);
-+
-+	/* 10M settings */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-+
-+	oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_1);
-+	__phy_write(phydev, 0x14, 0x3a18);
-+	phy_restore_page(phydev, oldpage, 0);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x2114);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x0000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x2c63);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-+
-+	/* EEE set because power down can't set tokenring */
-+	oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
-+	__mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-+	__mtk_tr_write(phydev, 0x0, 0x7, 0x17, 0x07ff3f);
-+	__mtk_tr_write(phydev, 0x1, 0xf, 0x0, 0x00001e);
-+	__mtk_tr_write(phydev, 0x1, 0xf, 0x1, 0x6fb90a);
-+	__mtk_tr_write(phydev, 0x1, 0xf, 0x18, 0x0e2f00);
-+	__mtk_tr_write(phydev, 0x1, 0xd, 0x26, 0x444444);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x3, 0x000004);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x6, 0x2ebaef);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x8, 0x00000b);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0xc, 0x00504d);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0xd, 0x02314f);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0xf, 0x003028);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x10, 0x00000a);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x11, 0x040001);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x14, 0x00024a);
-+	__mtk_tr_write(phydev, 0x2, 0xd, 0x1c, 0x003210);
-+	phy_restore_page(phydev, oldpage, 0);
-+
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x120, 0x8014);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x122, 0xffff);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x144, 0x0200);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x14a, 0xee20);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19b, 0x0111);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x234, 0x1181);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x238, 0x0120);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x239, 0x0117);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x2d1, 0x0733);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x323, 0x0011);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x324, 0x013f);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x326, 0x0037);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07f4);
-+
-+	if (shared->transformer_type[phy_offset] == TXMR) {
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0187);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cc);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0109);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020b);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0202);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c5);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c2);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0309);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000e);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0002);
-+
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0880);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0880);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0880);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0880);
-+	} else {
-+		if (shared->soc_pdidr == 2) {
-+			phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x1114);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x2000);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x4c88);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-+
-+			/* 100M sharp */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01c8);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0208);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c8);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0008);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-+
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0885);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0885);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0885);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0885);
-+		} else {
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cf);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020f);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03cf);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000f);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-+
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0003);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0003);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0003);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0003);
-+		}
-+	}
-+
-+	return an7581_phy_config_init_eee(phydev);
-+}
-+
-+static int airoha_phy_probe(struct phy_device *phydev)
- {
- 	struct mtk_socphy_priv *priv;
- 	struct pinctrl *pinctrl;
-+	int ret;
- 
- 	/* Toggle pinctrl to enable PHY LED */
- 	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "gbe-led");
-@@ -18,6 +1694,16 @@ static int an7581_phy_probe(struct phy_device *phydev)
- 		dev_err(&phydev->mdio.bus->dev,
- 			"Failed to setup PHY LED pinctrl\n");
- 
-+	/*
-+	 * Hardcode the base address to the default port0 PHY address of the
-+	 * PHY package.
-+	 */
-+	ret = devm_phy_package_join(&phydev->mdio.dev, phydev,
-+				    AIROHA_DEFAULT_PORT0_ADDR,
-+				    sizeof(struct airoha_socphy_shared));
-+	if (ret)
-+		return ret;
-+
- 	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
- 	if (!priv)
- 		return -ENOMEM;
-@@ -27,6 +1713,19 @@ static int an7581_phy_probe(struct phy_device *phydev)
- 	return 0;
- }
- 
-+static int an7581_phy_probe(struct phy_device *phydev)
-+{
-+	int ret;
-+
-+	ret = airoha_phy_probe(phydev);
-+	if (ret)
-+		return ret;
-+
-+	phydev->master_slave_set = MASTER_SLAVE_CFG_MASTER_PREFERRED;
-+
-+	return 0;
-+}
-+
- static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
- 				       unsigned long modes)
- {
-@@ -77,7 +1776,7 @@ static struct phy_driver mtk_socphy_driver[] = {
- 		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_EN7528),
- 		.name		= "EcoNet EN7528 PHY",
- 		.config_init	= en7528_phy_config_init,
--		.probe		= an7581_phy_probe,
-+		.probe		= airoha_phy_probe,
- 		.led_blink_set	= mt798x_phy_led_blink_set,
- 		.led_brightness_set = mt798x_phy_led_brightness_set,
- 		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
-@@ -88,6 +1787,7 @@ static struct phy_driver mtk_socphy_driver[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7581),
- 		.name		= "Airoha AN7581 PHY",
-+		.config_init	= an7581_phy_config_init,
- 		.config_intr	= genphy_no_config_intr,
- 		.handle_interrupt = genphy_handle_interrupt_no_ack,
- 		.probe		= an7581_phy_probe,
-@@ -97,12 +1797,14 @@ static struct phy_driver mtk_socphy_driver[] = {
- 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
- 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
- 		.led_polarity_set = an7581_phy_led_polarity_set,
-+		.read_page	= mtk_phy_read_page,
-+		.write_page	= mtk_phy_write_page,
- 	},
- 	{
- 		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583),
- 		.name		= "Airoha AN7583 PHY",
- 		.config_init	= an7583_phy_config_init,
--		.probe		= an7581_phy_probe,
-+		.probe		= airoha_phy_probe,
- 		.led_blink_set	= mt798x_phy_led_blink_set,
- 		.led_brightness_set = mt798x_phy_led_brightness_set,
- 		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
-@@ -124,5 +1826,6 @@ static const struct mdio_device_id __maybe_unused airoha_socphy_tbl[] = {
- MODULE_DESCRIPTION("Airoha SoC Gigabit Ethernet PHY driver");
- MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
- MODULE_LICENSE("GPL");
-+MODULE_VERSION("01.01.20260306");
- 
- MODULE_DEVICE_TABLE(mdio, airoha_socphy_tbl);
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
-index bcc4d0a435ef..637dffe8a9bd 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.h
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
-@@ -13,6 +13,7 @@
- 
- #define MTK_EXT_PAGE_ACCESS			0x1f
- #define MTK_PHY_PAGE_STANDARD			0x0000
-+#define MTK_PHY_PAGE_EXTENDED_1			0x0001
- #define MTK_PHY_PAGE_EXTENDED_3			0x0003
- 
- #define MTK_PHY_LPI_REG_14			0x14
-@@ -178,6 +179,7 @@
- #define MTK_PHY_RG_ANA_CAL_RG0			0xdb
- #define   MTK_PHY_RG_CAL_CKINV			BIT(12)
- #define   MTK_PHY_RG_ANA_CALEN			BIT(8)
-+#define   MTK_PHY_RG_REXT_CALEN			BIT(4)
- #define   MTK_PHY_RG_ZCALEN_A			BIT(0)
- 
- #define MTK_PHY_RG_ANA_CAL_RG1			0xdc
-@@ -188,6 +190,9 @@
- 
- #define MTK_PHY_RG_ANA_CAL_RG5			0xe0
- #define   MTK_PHY_RG_REXT_TRIM_MASK		GENMASK(13, 8)
-+#define   MTK_PHY_RG_REXT_ZCAL_CTRL_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_RG_ANA_CAL_RG6			0xe1
- 
- #define MTK_PHY_RG_TX_FILTER			0xfe
- 
-@@ -204,10 +209,22 @@
- #define MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B		0x172
- #define   MTK_PHY_CR_TX_AMP_OFFSET_A_MASK	GENMASK(13, 8)
- #define   MTK_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(6, 0)
-+#define   AIROHA_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(5, 0)
- 
- #define MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D		0x173
- #define   MTK_PHY_CR_TX_AMP_OFFSET_C_MASK	GENMASK(13, 8)
- #define   MTK_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(6, 0)
-+#define   AIROHA_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_RG_CR_TX_R50_OFFSET_A_B		0x174
-+#define   MTK_PHY_CR_TX_R50_OFFSET_A_MASK	GENMASK(13, 8)
-+#define   AIROHA_PHY_CR_TX_R50_OFFSET_A_MASK	GENMASK(14, 8)
-+#define   MTK_PHY_CR_TX_R50_OFFSET_B_MASK	GENMASK(6, 0)
-+
-+#define MTK_PHY_RG_CR_TX_R50_OFFSET_C_D		0x175
-+#define   MTK_PHY_CR_TX_R50_OFFSET_C_MASK	GENMASK(13, 8)
-+#define   AIROHA_PHY_CR_TX_R50_OFFSET_C_MASK	GENMASK(14, 8)
-+#define   MTK_PHY_CR_TX_R50_OFFSET_D_MASK	GENMASK(6, 0)
- 
- #define MTK_PHY_RG_AD_CAL_COMP			0x17a
- #define   MTK_PHY_AD_CAL_COMP_OUT_MASK		GENMASK(8, 8)
-diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
-index bc46646a95fd..24fd438b0f67 100644
---- a/drivers/net/phy/mediatek/mtk.h
-+++ b/drivers/net/phy/mediatek/mtk.h
-@@ -70,6 +70,7 @@
- 
- struct mtk_socphy_priv {
- 	unsigned long		led_state;
-+	bool			eee_default_set;
- };
- 
- void __mtk_tr_write(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
--- 
-2.55.0
+ drivers/base/core.c                    |  30 ++++++++
+ drivers/clk/clk.c                      | 132 +++++++++++++++++++++++++++++----
+ drivers/clk/qcom/apss-ipq5424.c        |   1 -
+ drivers/clk/qcom/clk-cbf-8996.c        |   3 -
+ drivers/clk/qcom/gcc-ipq5332.c         |   1 -
+ drivers/clk/qcom/gcc-ipq5424.c         |   1 -
+ drivers/clk/qcom/gcc-ipq9574.c         |   1 -
+ drivers/clk/qcom/gcc-ipq9650.c         |   1 -
+ drivers/clk/qcom/nsscc-ipq5424.c       |   1 -
+ drivers/clk/qcom/nsscc-ipq9574.c       |   1 -
+ drivers/interconnect/core.c            |  32 ++++++--
+ drivers/interconnect/imx/imx8mq.c      |   1 -
+ drivers/interconnect/mediatek/mt8183.c |   1 -
+ drivers/interconnect/mediatek/mt8195.c |   1 -
+ drivers/interconnect/mediatek/mt8196.c |   1 -
+ drivers/interconnect/qcom/eliza.c      |   1 -
+ drivers/interconnect/qcom/glymur.c     |   1 -
+ drivers/interconnect/qcom/hawi.c       |   1 -
+ drivers/interconnect/qcom/kaanapali.c  |   1 -
+ drivers/interconnect/qcom/kuno.c       |   1 -
+ drivers/interconnect/qcom/maili.c      |   1 -
+ drivers/interconnect/qcom/milos.c      |   1 -
+ drivers/interconnect/qcom/msm8909.c    |   1 -
+ drivers/interconnect/qcom/msm8937.c    |   1 -
+ drivers/interconnect/qcom/msm8939.c    |   1 -
+ drivers/interconnect/qcom/msm8974.c    |   1 -
+ drivers/interconnect/qcom/msm8976.c    |   1 -
+ drivers/interconnect/qcom/msm8996.c    |   1 -
+ drivers/interconnect/qcom/nord.c       |   1 -
+ drivers/interconnect/qcom/osm-l3.c     |   1 -
+ drivers/interconnect/qcom/qcm2290.c    |   1 -
+ drivers/interconnect/qcom/qcs615.c     |   1 -
+ drivers/interconnect/qcom/qcs8300.c    |   1 -
+ drivers/interconnect/qcom/sa8775p.c    |   1 -
+ drivers/interconnect/qcom/sar2130p.c   |   1 -
+ drivers/interconnect/qcom/sc7180.c     |   1 -
+ drivers/interconnect/qcom/sc7280.c     |   1 -
+ drivers/interconnect/qcom/sc8180x.c    |   1 -
+ drivers/interconnect/qcom/sc8280xp.c   |   1 -
+ drivers/interconnect/qcom/sdm670.c     |   1 -
+ drivers/interconnect/qcom/sdm845.c     |   1 -
+ drivers/interconnect/qcom/sdx55.c      |   1 -
+ drivers/interconnect/qcom/sdx65.c      |   1 -
+ drivers/interconnect/qcom/sdx75.c      |   1 -
+ drivers/interconnect/qcom/shikra.c     |   1 -
+ drivers/interconnect/qcom/sm6115.c     |   1 -
+ drivers/interconnect/qcom/sm6350.c     |   1 -
+ drivers/interconnect/qcom/sm7150.c     |   1 -
+ drivers/interconnect/qcom/sm8250.c     |   1 -
+ drivers/interconnect/qcom/sm8350.c     |   1 -
+ drivers/interconnect/qcom/sm8450.c     |   1 -
+ drivers/interconnect/qcom/sm8550.c     |   1 -
+ drivers/interconnect/qcom/sm8650.c     |   1 -
+ drivers/interconnect/qcom/sm8750.c     |   1 -
+ drivers/interconnect/qcom/x1e80100.c   |   1 -
+ drivers/interconnect/samsung/exynos.c  |   1 -
+ drivers/pmdomain/core.c                |   7 +-
+ include/linux/clk.h                    |  14 ++++
+ include/linux/device.h                 |   2 +
+ include/linux/pm_domain.h              |   3 +
+ 60 files changed, 199 insertions(+), 76 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git riscv-dt-fixes
+change-id: 20261201-clk-sync-state-8ad73e9e7312
+
+Best regards,
+--  
+Brian Masney <bmasney@redhat.com>
 
 
