@@ -2,94 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B146606A335
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 01:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A9D606A333
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 01:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIjHTDZ5;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=exFLOYmc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uvWQc60f;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L04+wgXj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:MIME-Version:Message-Id:Date:Subject:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=; b=ZIjHTDZ5d8wTZQlvTPv23vETRt
-	qr192HE5vH8naOheNrLCwOPDYcKfVHtfX2h3tX133alD8GYakhZTyU+qV35hZEjSsV7lYhCHxIanm
-	ouAZGjahdB6fynmskpA6xe3vMO+JiwExCellfGWEOgxaU8ou9okYB/Ycn0cxtVMP5lzoBr1mG345z
-	DtZdsSv+xV4tIyWel4Rzx5/taZW4FqwWvpw0bRNbVpCz23MzIAsqT96TlKxD8mlvqMhmmJJ+gVuB+
-	JGuhY0M1jNyKKyimiU91mBiaLdnajTqt+nYlTtRbH4PwXTH5RwWewdct/lsBhgsVuJANJfS+P+bc9
-	sVsbZgOg==;
+	Content-Type:Cc:To:In-Reply-To:References:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7/N1bFW85kQZx1FHr4UsXe+rWwxDEf6fk86Nqsif0Kc=; b=uvWQc60feMr8kZ
+	ONmExTDSl/jcfnSqSH63A+i42rueVhF+dTpO6sDhSRrdDoRxVERQC7Q93BXQLB+iowalp/aI5YEY0
+	D/2bzPBU0axI7ccrvsnhmuZjTggQG40OzbzCWtGzKvIAcCn7iCLQJTmb88zh4HjxIkdAeyLKpWzJN
+	175nXN5iCN20KpzIo0ao4IRP+Xh/YoZ1qlo2AYtb5VRJLpos3hBysi8/PahwaFFRLBUVc1lhd2aZb
+	HVp3ePArzAn1xMWeK7kJ4V9N7HfXo57ICaBmVLPKDVHPrEyHzjHkp6BIPABRHdkk7ZivU+jCWt/N/
+	zGnraun4Dyl1ny9dOnng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNsD-00000004MMS-354A;
-	Mon, 07 Dec 2026 01:50:37 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xaNsG-00000004MOQ-07nO;
+	Mon, 07 Dec 2026 01:50:40 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNs9-00000004MKZ-2LVF
+	id 1xaNsB-00000004ML6-19bm
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 01:50:35 +0000
+	Mon, 07 Dec 2026 01:50:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796608231;
+	s=mimecast20190719; t=1796608235;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
-	b=exFLOYmc5210GL4e47NcYs88JmsXI+z+3hZqJNZY8awA6C5Xib6XOgTZWjlaX/+gWE5GUJ
-	J0eo8JD7yR1HTy6+dgJlho+YFPInyrsRu/6OtvtACn0Bc9x3BIPEnxO7Y4+AWa5PJBcbBY
-	sKmGMqkBNJUiEQVmFW/Kzw7KmWC/tAg=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7/N1bFW85kQZx1FHr4UsXe+rWwxDEf6fk86Nqsif0Kc=;
+	b=L04+wgXjt0uj2vZgxO5hgd97rzEO2o5XbFWJ1843mkvWs2KX0YD6YqbQWEuih5TvmOcBIm
+	H2RSIkFlhMl9vVVNeejh/M3LVonOk61DBeeige4GJrhaoL4xek12VgixuSBRjd376geAZw
+	awHNLO2Wis4HfQqdMjzdBPP90Hodl/Q=
 X-MC-Rep: binary re single
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-463-55CkfatWPFaDr4aAxyNzSw-1; Mon, 7 Dec 2026 01:50:29 +0000
-X-MC-Unique: 55CkfatWPFaDr4aAxyNzSw-1
-X-Mimecast-MFC-AGG-ID: 55CkfatWPFaDr4aAxyNzSw_1796608228
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d414ff1e9so49355131cf.3
-        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:50:28 -0800 (PST)
+ us-mta-530-sayj4_peNnyb-BbZjTYROw-1; Mon, 7 Dec 2026 01:50:32 +0000
+X-MC-Unique: sayj4_peNnyb-BbZjTYROw-1
+X-Mimecast-MFC-AGG-ID: sayj4_peNnyb-BbZjTYROw_1796608232
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94960131b4eso553846685a.3
+        for <linux-mediatek@lists.infradead.org>; Sun, 06 Dec 2026 17:50:32 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796608228; x=1797213028;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=I8hj/R1SoTthjqDaxPA2sdujIvEAc6k3ph/jYhbHRLo=;
-        b=KSCZgMUpR1SVAIARvEeYPIpaTCC8e7i9cwUeXjV70O6Oxlzi0DJe5J37yal87ETW2V
-         IYfrg1NUPjcB4Z0Nqx+KYDJoTqlG5PUeQjQ/79Ys7PhpXEMP9HX5/5ykrvIgzPWTwpjC
-         S0fcpolEjZCcpMEKEXoAZ7H8lQIbDs/bmp84JhbAqHQfT2CNzG+91UwbIqdmKYFo0h3E
-         GN7cRGndIofuqkW6o1KI+ie56nW7FO8Ii65Q6ZsmFZRaFOOh4/CQITQIKoVvW22WjvtQ
-         hHpIat0b0hJjcEed448IsYsdcyOxJrm9bxl0CO3j41G2NLh86C+vmkQCc1h113GNNFFV
-         mP0Q==
-X-Forwarded-Encrypted: i=1; AL+hErH0DHDt+5PcaAOcmCexfqmT47qGsHi8SQRoGPXDgStoeqolWqcCCu0YBfwvqKB5BUg/R8FvgMCK0snafLsv1w==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+tkQfjsda4tr1Ea/Sn91V0binwTCC954KoE1f8guJ4bbHB9GPQ
-	W93gGfJIaHl9lRjIhwGJsJE4L32P3B+e9yfAbIAJHHaiSyUVSOFR/bTapDp+PHNJ8zVAL4nwC9O
-	oOST75cfDqBIukV/JSsEE9pMMH2T5zspSApuFexRpKhfjjm/SkDGtlvUMYL0Sar+TvwkWo2Yenr
-	slTWYb8A==
-X-Gm-Gg: AZFdTZcGHNiM0INVQdxs9uAWeLqx9RwlUNhL/gkhnWQTiso1gEvvi8qzGZ91nKZXo6w
-	1z1bklThBX7Ys/sFSlDnHt7dA34i3CtHGBQeyPe8zCKDUPQ76I6Wifs/gMlBDGNQGHBrwuB/xU3
-	h+Rmke3E9yWUb69ZmfEjZPVnorwRAyCX39H5AutS4yI/dJi/UOTdudHWm/dNeu0irP4nNQp8iJ/
-	7FEJnfhjhOfuxBRlJSq9ab5F72a0nRBBKKIY8uvwPb24+YnnHmh+FVdX6Xq90CAIFNJirTShx9v
-	sInTZQ8F6j08CJhBe8PkAEUFknJI6tA8brhSC5lkXxny6CPd8xarOkum2qr7AVonTPHLxpylQ7d
-	fHyVl3MXYtAObbIhtueN9cntsDEgQslRft4A9HX8EREkZyyBMssO/sN292yPQ+vPRHu+PMXK2kv
-	cls1h3aZEfwPC4aKWhnFWVEUY5jpkelUe1y8zTj7N9UOHX/EkRRVj3ErhV
-X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482467585a.23.1796608228390;
-        Sun, 06 Dec 2026 17:50:28 -0800 (PST)
-X-Received: by 2002:a05:620a:4492:b0:93f:3e39:efa1 with SMTP id af79cd13be357-94a827e2bc4mr1482463185a.23.1796608227772;
-        Sun, 06 Dec 2026 17:50:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796608232; x=1797213032;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7/N1bFW85kQZx1FHr4UsXe+rWwxDEf6fk86Nqsif0Kc=;
+        b=JyvNGVPqh/nRb2fBWM4u6uJ4t036Nj7UYD/ha/DqOIzosS/A1LzuboOBxnADQfs067
+         UHZeOnsJ7mnNFrwZLcJjSjpFEQIt6NLLprZas5mdDLc+AAOVHWsGxRQ0s4JptEbY+b+f
+         ic2BPv2mAuqPtxxqgBQDEc3UV0/geYfGp0gB5C65Uy5SOV5LBF2zJeuKL7xtNvzZI/Ea
+         JBBo0riwGi3ICQ28JmBDsxj1jHSeLjCjnONocbk+2j9v4eKy0bFF5btgLjas1p19iDJw
+         IPf1WOqf9U84F94ubwSYoH01QIDR6NF+P/4eHmNTUjihU8L4/9PUwYwHhL8ODK5UyX4L
+         15OQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdl/56/hn30nJTZS3+c5/qbs+twVBUimg+r0ESzL/AnJerT1SMnyx3V2sODITETrpjIlaBhDbdMaXBqvKWUA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9OFvjJsXQMg2W4wc3UecjMJ2zLx/WmCeGuR7mfjHHZWLTEPhMn
+	Quk3WJL0g/pQ/iajNc+oQry3WOUGCvZBPdL8FNPD0GZ7VqHZxVMtWPVk/7iQxheY9xc2IF3YIKF
+	8myikomn1DTg0BooDOQ1TndJba+Q3woWLjVfi4DTHvP1LZgcIYSmCjtJn9Eq8L52aI6P2pTQSpA
+	==
+X-Gm-Gg: AZFdTZddG+9SI6pBmmtBWUOzj5RQd1sZf+2I1x5NPZQyubuUNLdNrhiD7cQRfDLxBbd
+	A46wUdJW768ojbcQQewtsCxcceutz+2Ix84mdN5TA/56HHQFc0M0DXdcg5hKjv/OzZTSeEcLcNt
+	yGM9JhUSn50pkbfnSxG0xEpg5CyMTJH8XuS1QzAsx57g+yBJ3dLe279J6I2RMbc53H7LWZjR8hB
+	uYywqEvzLebTAczMsyqYUWkVaN+eNCR6Mj5Jq9EjeoDYhcXm5uzwBq/YTcGtEZ+GvxGRqgYzHqj
+	Xj7a0wg7OsOXREwY4+bT4VGR/9N/6aLX9bDjOhpD2VmmclNgoAi/iaaFn3bKqzuyjPTy0RRuDvS
+	n4GGVPdGoINZbrzEz3nQJZTYhubL+EfQKpRgh7aoXSN615Hy+6wVS/jG2jxH8/pZKoi0O5xwCQ9
+	Zx9yxtDe4ehm4w+HgU+ARJbw/NFSBuWyGCQ3k9g6OILEaFegYroaMbTW4w
+X-Received: by 2002:a05:620a:1720:b0:93e:6620:bde7 with SMTP id af79cd13be357-94a8279b6d5mr1590061985a.20.1796608231909;
+        Sun, 06 Dec 2026 17:50:31 -0800 (PST)
+X-Received: by 2002:a05:620a:1720:b0:93e:6620:bde7 with SMTP id af79cd13be357-94a8279b6d5mr1590059285a.20.1796608231333;
+        Sun, 06 Dec 2026 17:50:31 -0800 (PST)
 Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.23
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:50:26 -0800 (PST)
+        Sun, 06 Dec 2026 17:50:30 -0800 (PST)
 From: Brian Masney <bmasney@redhat.com>
-Subject: [PATCH v4 0/9] driver: core: add a shared sync_state helper for
- clocks, interconnects, power domains
-Date: Sun, 06 Dec 2026 20:49:33 -0500
-Message-Id: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
+Date: Sun, 06 Dec 2026 20:49:34 -0500
+Subject: [PATCH v4 1/9] clk: implement sync_state support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJLQbEqxgWtfzCiKmmU4iGc
- HcrLr/FeyspokDpXKwUsYjKM2QcDwX50YUBLH022dLWxpaG/WNi/QTPmlwCn1zfVGjRVMZSjl4
- RN3nvw0v3t87XO3z6XWjbvmlqudtyAAAA
-X-Change-ID: 20261201-clk-sync-state-8ad73e9e7312
+Message-Id: <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
  Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, 
@@ -119,24 +117,24 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Xuyang Dong <dongxuyang@eswincomputing.com>
 X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5083; i=bmasney@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11550; i=bmasney@redhat.com;
  s=20250903; h=from:subject:message-id;
- bh=GylXVyfTu0AhZqOGeiRIBnaGGFCwKf4dhk0u5HjSrWk=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBM7LdYorm5uuYnaWXjnJIawiRly3Ura30aN96fKP7
- Rv7Aio6SlkYxLgYZMUUWZbkGhVEpK6yvXdHkwVmDisTyBAGLk4BmMgKcUaGY9/9ip+qXpl+p8r7
- rW7K6vrH6U57I6anKWvrP/Rc2JS8jOGfPvOVK8+m/5VLNOidMu15tf881wSNpVOFF37PNt6v4nW
- dAQA=
+ bh=f9F22SoJ/paTHlLNe3H1qCfaJzPqwlMPi3JPKg3EFTI=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBC4vZ00/HPtiWerPJd/TRPmP/Um0yltkp8L+eG7tk
+ dkHNNM7OkpZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZjIZAtGhmY9Ka0/2h8KNQNl
+ FgWY90aybl8/Z7LL2aVxqxX9j17NzmX478PEqfJkgUHsRc6nohK8pnPe79TbxBFsKJ+vK6HgOKO
+ EEQA=
 X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: KHe_3pN4j1kwApTFzw4Jjt-jrMcvu3ec1ZJYJkSqSVQ_1796608228
+X-Mimecast-MFC-PROC-ID: o_TFtc-EOEI-_A_Q1cK3-dWCGn_hFg-bXWQ8KFQqDkY_1796608232
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_175033_682905_C9D701FC 
-X-CRM114-Status: GOOD (  11.83  )
-X-Spam-Score: -3.8 (---)
+X-CRM114-CacheID: sfid-20261206_175035_675665_557E4840 
+X-CRM114-Status: GOOD (  24.56  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -147,118 +145,315 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A single device node can be a provider for several kinds of resources at
-once (clocks, interconnects, power domains, ...), but the driver core
-only allows a single sync_state callback per device. At the 2026 Linux
-Plumbers Conference in Prague, the discussion settled on rather than
-having each framework install its own (mutually exclusive) callback,
-the clk, icc and genpd subsystems all install this one shared callback.
-Because they install the same function pointer, there is no collision,
-and every relevant framework gets a chance to run its sync_state
-handling once all consumers of dev have probed.
+The existing support for disabling unused clocks runs in the late
+initcall stage, and it has been known for a long time that this is
+broken since it runs too early in the boot up process. It doesn't work
+for kernel modules, and it also doesn't work if all of the consumers
+haven't fully probed yet. Folks have long recommended to boot certain
+platforms with clk_ignore_unused to work around issues with disabling
+unused clocks.
 
-Merge strategy:
-- My suggestion is for subsystems to leave an Acked-by, and merge all of
-  this through the driver core.
+Let's go ahead and implement a framework-level sync_state callback for
+the clk subsystem. There will be several stages of disabling unused
+clocks:
 
-Changes since v3:
-- Drop the list in the driver core; move to a shared helper based on the
-  LPC discussions.
-- Export genpd_sync_state()
-- Allow icc_sync_state() to be called for any device
-- Have interconnect framework set icc_sync_state() for all providers
-- Link to v3: https://lore.kernel.org/all/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
+- The first phase will be executed at late_initcall and it will only
+  disable unused clocks that do not have a struct dev.
+- The sync_state callback will be invoked for each clk provider once all
+  consumers have probed.
 
-Link: https://lpc.events/event/20/contributions/2504/
+This is based on previous attempts by Saravana Kannan and Abel Vesa
+that are linked below.
+
+This change was tested on a Thinkpad x13s laptop.
+
+    [    0.351407] clk: Disabling unused clocks not associated with a device
+    [    0.353815] qnoc-sc8280xp 210c0000.interconnect: clk: Disabling unused clocks
+    [    0.354524] qnoc-sc8280xp interconnect-clk-virt: clk: Disabling unused clocks
+    [    0.355034] qnoc-sc8280xp 1680000.interconnect: clk: Disabling unused clocks
+    [    0.355631] qnoc-sc8280xp 3c40000.interconnect: clk: Disabling unused clocks
+    [    0.356659] qnoc-sc8280xp 90e0000.interconnect: clk: Disabling unused clocks
+    [    7.438005] osm-l3 18590000.interconnect: clk: Disabling unused clocks
+    [    7.468504] qcom_aoss_qmp c300000.power-management: clk: Disabling unused clocks
+    [    7.787313] qcom-qmp-pcie-phy 1c24000.phy: clk: Disabling unused clocks
+    [    8.550242] qcom-qmp-pcie-phy 1c14000.phy: clk: Disabling unused clocks
+    [    8.583062] qnoc-sc8280xp 1b0c0000.interconnect: clk: Disabling unused clocks
+    [    8.656647] qnoc-sc8280xp 16c0000.interconnect: clk: Disabling unused clocks
+    [    9.138892] qcom-edp-phy aec5a00.phy: clk: Disabling unused clocks
+    [    9.139034] disp_cc-sc8280xp af00000.clock-controller: clk: Disabling unused clocks
+    [    9.247950] qcom-qmp-usb-phy 88f1000.phy: clk: Disabling unused clocks
+    [    9.248115] qcom-qmp-usb-phy 88ef000.phy: clk: Disabling unused clocks
+    [    9.273304] qcom-qmp-combo-phy 88eb000.phy: clk: Disabling unused clocks
+    [    9.299611] qcom-qmp-combo-phy 8903000.phy: clk: Disabling unused clocks
+    [   65.389514] qcom-cpufreq-hw 18591000.cpufreq: clk: Disabling unused clocks
+    [   65.389651] clk-rpmh 18200000.rsc:clock-controller: clk: Disabling unused clocks
+    [   65.625520] qnoc-sc8280xp 1700000.interconnect: clk: Disabling unused clocks
+    [   65.625658] qcom-qmp-pcie-phy 1c06000.phy: clk: Disabling unused clocks
+    [   65.725678] sm8350-videocc abf0000.clock-controller: clk: Disabling unused clocks
+    [   65.739317] qnoc-sc8280xp interconnect-mc-virt: clk: Disabling unused clocks
+    [   65.739472] qnoc-sc8280xp 1740000.interconnect: clk: Disabling unused clocks
+    [   65.739580] qnoc-sc8280xp 1500000.interconnect: clk: Disabling unused clocks
+    [   65.739609] qnoc-sc8280xp 9100000.interconnect: clk: Disabling unused clocks
+    [   65.743521] camcc-sc8280xp ad00000.clock-controller: clk: Disabling unused clocks
+    [   71.220949] q6prm-lpass-clock 3000000.remoteproc:glink-edge:gpr:service@2:clock-controller: clk: Disabling unused clocks
+    [   71.274321] wsa_macro 3240000.codec: clk: Disabling unused clocks
+    [   71.278830] tx_macro 3220000.txmacro: clk: Disabling unused clocks
+    [   71.282067] va_macro 3370000.codec: clk: Disabling unused clocks
+    [   71.286567] rx_macro 3200000.rxmacro: clk: Disabling unused clocks
+
+Note to see the per device messages, you'll need to have
+CONFIG_DYNAMIC_DEBUG=y in your kernel config, and the following on your
+kernel command line: dyndbg="file drivers/clk/clk.c +p"
+
+Tested-by: Alexandre Mergnat <amergnat@baylibre.com>
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Tested-by: Neil Armstrong <neil.armstrong@linaro.org> # on AML-S905X-CC, AML-S805X-CC, BPI-M2S, BPI-M5
+Tested-by: Xuyang Dong <dongxuyang@eswincomputing.com> # hfp550
+Link: https://www.youtube.com/watch?v=tXYzM8yLIQA
+Link: https://lore.kernel.org/all/20210407034456.516204-1-saravanak@google.com/
+Link: https://lore.kernel.org/all/20221227204528.1899863-1-abel.vesa@linaro.org/
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
-Brian Masney (9):
-      clk: implement sync_state support
-      pmdomain: core: export genpd_sync_state()
-      interconnect: allow sync_state to be called for any device
-      driver: core: add dev_shared_sync_state()
-      clk: set sync_state callback for all clk providers
-      clk: qcom: remove icc_sync_state() callbacks
-      pmdomain: core: use dev_shared_sync_state instead of genpd_sync_state
-      interconnect: configure all providers to use dev_shared_sync_state()
-      interconnect: remove icc_sync_state() callback from all drivers
+ drivers/clk/clk.c   | 126 +++++++++++++++++++++++++++++++++++++++++++++++-----
+ include/linux/clk.h |  14 ++++++
+ 2 files changed, 128 insertions(+), 12 deletions(-)
 
- drivers/base/core.c                    |  30 ++++++++
- drivers/clk/clk.c                      | 132 +++++++++++++++++++++++++++++----
- drivers/clk/qcom/apss-ipq5424.c        |   1 -
- drivers/clk/qcom/clk-cbf-8996.c        |   3 -
- drivers/clk/qcom/gcc-ipq5332.c         |   1 -
- drivers/clk/qcom/gcc-ipq5424.c         |   1 -
- drivers/clk/qcom/gcc-ipq9574.c         |   1 -
- drivers/clk/qcom/gcc-ipq9650.c         |   1 -
- drivers/clk/qcom/nsscc-ipq5424.c       |   1 -
- drivers/clk/qcom/nsscc-ipq9574.c       |   1 -
- drivers/interconnect/core.c            |  32 ++++++--
- drivers/interconnect/imx/imx8mq.c      |   1 -
- drivers/interconnect/mediatek/mt8183.c |   1 -
- drivers/interconnect/mediatek/mt8195.c |   1 -
- drivers/interconnect/mediatek/mt8196.c |   1 -
- drivers/interconnect/qcom/eliza.c      |   1 -
- drivers/interconnect/qcom/glymur.c     |   1 -
- drivers/interconnect/qcom/hawi.c       |   1 -
- drivers/interconnect/qcom/kaanapali.c  |   1 -
- drivers/interconnect/qcom/kuno.c       |   1 -
- drivers/interconnect/qcom/maili.c      |   1 -
- drivers/interconnect/qcom/milos.c      |   1 -
- drivers/interconnect/qcom/msm8909.c    |   1 -
- drivers/interconnect/qcom/msm8937.c    |   1 -
- drivers/interconnect/qcom/msm8939.c    |   1 -
- drivers/interconnect/qcom/msm8974.c    |   1 -
- drivers/interconnect/qcom/msm8976.c    |   1 -
- drivers/interconnect/qcom/msm8996.c    |   1 -
- drivers/interconnect/qcom/nord.c       |   1 -
- drivers/interconnect/qcom/osm-l3.c     |   1 -
- drivers/interconnect/qcom/qcm2290.c    |   1 -
- drivers/interconnect/qcom/qcs615.c     |   1 -
- drivers/interconnect/qcom/qcs8300.c    |   1 -
- drivers/interconnect/qcom/sa8775p.c    |   1 -
- drivers/interconnect/qcom/sar2130p.c   |   1 -
- drivers/interconnect/qcom/sc7180.c     |   1 -
- drivers/interconnect/qcom/sc7280.c     |   1 -
- drivers/interconnect/qcom/sc8180x.c    |   1 -
- drivers/interconnect/qcom/sc8280xp.c   |   1 -
- drivers/interconnect/qcom/sdm670.c     |   1 -
- drivers/interconnect/qcom/sdm845.c     |   1 -
- drivers/interconnect/qcom/sdx55.c      |   1 -
- drivers/interconnect/qcom/sdx65.c      |   1 -
- drivers/interconnect/qcom/sdx75.c      |   1 -
- drivers/interconnect/qcom/shikra.c     |   1 -
- drivers/interconnect/qcom/sm6115.c     |   1 -
- drivers/interconnect/qcom/sm6350.c     |   1 -
- drivers/interconnect/qcom/sm7150.c     |   1 -
- drivers/interconnect/qcom/sm8250.c     |   1 -
- drivers/interconnect/qcom/sm8350.c     |   1 -
- drivers/interconnect/qcom/sm8450.c     |   1 -
- drivers/interconnect/qcom/sm8550.c     |   1 -
- drivers/interconnect/qcom/sm8650.c     |   1 -
- drivers/interconnect/qcom/sm8750.c     |   1 -
- drivers/interconnect/qcom/x1e80100.c   |   1 -
- drivers/interconnect/samsung/exynos.c  |   1 -
- drivers/pmdomain/core.c                |   7 +-
- include/linux/clk.h                    |  14 ++++
- include/linux/device.h                 |   2 +
- include/linux/pm_domain.h              |   3 +
- 60 files changed, 199 insertions(+), 76 deletions(-)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git riscv-dt-fixes
-change-id: 20261201-clk-sync-state-8ad73e9e7312
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4d2cc86bfbeb..2b983fcda3d6 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1513,14 +1513,39 @@ static void clk_core_disable_unprepare(struct clk_core *core)
+ 	clk_core_unprepare_lock(core);
+ }
+ 
+-static void __init clk_unprepare_unused_subtree(struct clk_core *core)
++/*
++ * Returns true if @core should be skipped during an unused-clock sweep for
++ * @dev.  When @dev is NULL the sweep is the global late_initcall pass; when
++ * @dev is non-NULL the sweep is a per-device sync_state pass.
++ */
++static bool clk_core_skip_unused(struct clk_core *core, struct device *dev)
++{
++	/*
++	 * At late_initcall, skip clocks that belong to a device — they will be
++	 * handled at sync_state time.
++	 */
++	if (!dev && core->dev)
++		return true;
++
++	/* When called from sync_state, only process clocks for this device. */
++	if (dev && core->dev != dev)
++		return true;
++
++	return false;
++}
++
++static void clk_unprepare_unused_subtree(struct clk_core *core,
++					 struct device *dev)
+ {
+ 	struct clk_core *child;
+ 
+ 	lockdep_assert_held(&prepare_lock);
+ 
+ 	hlist_for_each_entry(child, &core->children, child_node)
+-		clk_unprepare_unused_subtree(child);
++		clk_unprepare_unused_subtree(child, dev);
++
++	if (clk_core_skip_unused(core, dev))
++		return;
+ 
+ 	if (core->prepare_count)
+ 		return;
+@@ -1538,7 +1563,8 @@ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
+ 	}
+ }
+ 
+-static void __init clk_disable_unused_subtree(struct clk_core *core)
++static void clk_disable_unused_subtree(struct clk_core *core,
++				       struct device *dev)
+ {
+ 	struct clk_core *child;
+ 	unsigned long flags;
+@@ -1546,7 +1572,10 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ 	lockdep_assert_held(&prepare_lock);
+ 
+ 	hlist_for_each_entry(child, &core->children, child_node)
+-		clk_disable_unused_subtree(child);
++		clk_disable_unused_subtree(child, dev);
++
++	if (clk_core_skip_unused(core, dev))
++		return;
+ 
+ 	if (core->flags & CLK_OPS_PARENT_ENABLE)
+ 		clk_core_prepare_enable(core->parent);
+@@ -1579,7 +1608,7 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ 		clk_core_disable_unprepare(core->parent);
+ }
+ 
+-static bool clk_ignore_unused __initdata;
++static bool clk_ignore_unused;
+ static int __init clk_ignore_unused_setup(char *__unused)
+ {
+ 	clk_ignore_unused = true;
+@@ -1587,17 +1616,79 @@ static int __init clk_ignore_unused_setup(char *__unused)
+ }
+ __setup("clk_ignore_unused", clk_ignore_unused_setup);
+ 
+-static int __init clk_disable_unused(void)
++static bool clk_subtree_has_dev(struct clk_core *core, struct device *dev)
++{
++	struct clk_core *child;
++
++	if (core->dev == dev)
++		return true;
++
++	hlist_for_each_entry(child, &core->children, child_node)
++		if (clk_subtree_has_dev(child, dev))
++			return true;
++
++	return false;
++}
++
++/*
++ * Returns true if @dev owns at least one registered clock. Used to skip the
++ * (potentially expensive) unused-clock sweep for provider devices that only
++ * provide other kinds of resources (power domains, interconnects, ...) and so
++ * have no clocks of their own to disable.
++ */
++static bool clk_dev_has_clocks(struct device *dev)
++{
++	struct clk_core *core;
++	bool found = false;
++
++	clk_prepare_lock();
++
++	hlist_for_each_entry(core, &clk_root_list, child_node)
++		if (clk_subtree_has_dev(core, dev)) {
++			found = true;
++			goto out;
++		}
++
++	hlist_for_each_entry(core, &clk_orphan_list, child_node)
++		if (clk_subtree_has_dev(core, dev)) {
++			found = true;
++			goto out;
++		}
++out:
++	clk_prepare_unlock();
++
++	return found;
++}
++
++static int __clk_disable_unused(struct device *dev)
+ {
+ 	struct clk_core *core;
+ 	int ret;
+ 
++	/*
++	 * dev_shared_sync_state() calls clk_sync_state() for every provider
++	 * device, including ones that provide no clocks. Avoid the full sweep
++	 * (which runtime resumes every clk provider) for those devices.
++	 */
++	if (dev && !clk_dev_has_clocks(dev))
++		return 0;
++
+ 	if (clk_ignore_unused) {
+-		pr_warn("clk: Not disabling unused clocks\n");
++		/*
++		 * Only show this message once for the providers that are not
++		 * associated with a device, which is the first pass of
++		 * disabling unused clocks. Otherwise it'll show up for each
++		 * clk provider as well.
++		 */
++		if (!dev)
++			pr_warn("clk: Not disabling unused clocks\n");
+ 		return 0;
+ 	}
+ 
+-	pr_info("clk: Disabling unused clocks\n");
++	if (dev)
++		dev_dbg(dev, "clk: Disabling unused clocks\n");
++	else
++		pr_info("clk: Disabling unused clocks not associated with a device\n");
+ 
+ 	ret = clk_pm_runtime_get_all();
+ 	if (ret)
+@@ -1609,16 +1700,16 @@ static int __init clk_disable_unused(void)
+ 	clk_prepare_lock();
+ 
+ 	hlist_for_each_entry(core, &clk_root_list, child_node)
+-		clk_disable_unused_subtree(core);
++		clk_disable_unused_subtree(core, dev);
+ 
+ 	hlist_for_each_entry(core, &clk_orphan_list, child_node)
+-		clk_disable_unused_subtree(core);
++		clk_disable_unused_subtree(core, dev);
+ 
+ 	hlist_for_each_entry(core, &clk_root_list, child_node)
+-		clk_unprepare_unused_subtree(core);
++		clk_unprepare_unused_subtree(core, dev);
+ 
+ 	hlist_for_each_entry(core, &clk_orphan_list, child_node)
+-		clk_unprepare_unused_subtree(core);
++		clk_unprepare_unused_subtree(core, dev);
+ 
+ 	clk_prepare_unlock();
+ 
+@@ -1626,8 +1717,19 @@ static int __init clk_disable_unused(void)
+ 
+ 	return 0;
+ }
++
++static int __init clk_disable_unused(void)
++{
++	return __clk_disable_unused(NULL);
++}
+ late_initcall_sync(clk_disable_unused);
+ 
++void clk_sync_state(struct device *dev)
++{
++	__clk_disable_unused(dev);
++}
++EXPORT_SYMBOL_GPL(clk_sync_state);
++
+ static int clk_core_determine_round_nolock(struct clk_core *core,
+ 					   struct clk_rate_request *req)
+ {
+diff --git a/include/linux/clk.h b/include/linux/clk.h
+index db9cf184fd99..6da587c2462a 100644
+--- a/include/linux/clk.h
++++ b/include/linux/clk.h
+@@ -862,6 +862,20 @@ void devm_clk_put(struct device *dev, struct clk *clk);
+  */
+ 
+ 
++/**
++ * clk_sync_state - sync_state callback to disable unused clocks
++ * @dev: the clock provider device whose unused clocks should be disabled
++ *
++ * It is called by the driver core once all consumers of @dev have probed,
++ * and disables any clocks belonging to @dev that are unused at that point.
++ *
++ * If a clock provider doesn't have a sync_state callback, then the framework
++ * will set up clk_sync_state() on your driver's behalf. If your driver needs
++ * a sync_state callback, then that callback also needs to call
++ * clk_sync_state().
++ */
++void clk_sync_state(struct device *dev);
++
+ /**
+  * clk_round_rate - adjust a rate to the exact rate a clock can provide
+  * @clk: clock source
 
-Best regards,
---  
-Brian Masney <bmasney@redhat.com>
+-- 
+2.56.1
 
 
