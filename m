@@ -2,85 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217CF606A685
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E414606A339
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bj4qmlt4;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZptqEGy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sKvfPRE4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZa+HbEJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8VRXYxg8+05trzgW5tqDzmo5Gop5kxOGgez+OBATbUc=; b=Bj4qmlt40d+tQz
-	tDF+Lp8GN3M2SFGr3MFwMTs7SJiIZWzP8kN4a8KTHrMSOHNIEYLTibWR72aMwBUEabyfQ6lJaVAo7
-	TQm9buqnEsJ5qr85Ep81HkSUp4A3jPkql1pPZbTbir6QHNRRolUL4vqv7uhgmp28f4vqeWPmYe1XT
-	b9PtDztXkqCtAfu+Z00y6VKGeP1EtiILzppYMfCRr+483nJ1/S0LpT6ODeYwOuAYFKeEjG+daG5jF
-	tKSsHWrDiHI1dC9AoHIIbJjLDO63mfOzUDRua5Y3jS2fHYhG7gJpuLh2psg2B8m7m1N6MiveEfus6
-	JTmsFoITdbWIcR3rJX4g==;
+	List-Owner; bh=UzKTqxKwJIYlABgASOKG/deYRRp044TJlANnhJUGrzY=; b=sKvfPRE4SnKH7h
+	NwWsCpKNgrBwpR8N5Ih8IcgHO8dKmVzGXb27G0uAfLs5NKlQc0o4yzikz2wOf7rBzhLdYAh69bN1d
+	JSVnVdI5dy0r5Hy424AlLKPSEbLlKhjlg72O41El1D8B+7TE4CKB2AzO+ImDP8II1Bj+IwLFbKue4
+	z9bXb2DSIcNgHdAfTMKCDp0T0KU92kql3Oc7h41FAPWWj7ifwywLPi2lt/0eHzRPO0/PJDMNkN1GO
+	DrdZli/6Sfw87QWZcHfq5DX3SPCKG0E+O9ZlzL5PXL28YUXN3FPUum+HXvLKY3wjui8HsRlCvHcle
+	3a+tuoBoOOfwWhbQV5ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac0x-00000006ZFi-32R8;
-	Mon, 07 Dec 2026 16:56:36 +0000
+	id 1xac16-00000006ZSu-2w4p;
+	Mon, 07 Dec 2026 16:56:44 +0000
 Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac0o-00000006Z4o-1an0
+	id 1xac0w-00000006ZCs-3NeY
 	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 16:56:28 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so2163240f8f.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 08:56:25 -0800 (PST)
+	Mon, 07 Dec 2026 16:56:40 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2999197f8f.1
+        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 08:56:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662584; x=1797267384; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796662592; x=1797267392; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8VRXYxg8+05trzgW5tqDzmo5Gop5kxOGgez+OBATbUc=;
-        b=sZptqEGyv9Eg5ZuOR/NaGo3vY5w3MG27Fs5vpjeIXVOGZBNcH2IsfbOvtUaaNFqdXJ
-         YGTtN4wQemFER6Wp9KVVt1la7P9PGUpaWQLhZYJbWhHPF0U8IrHEVrRcPHimBlQMstCd
-         c4gadlylIZa06z8PHrfRJgqVkrPbHdtL2dTLd3aCIF9GH6cwKAW3Dmsf3PTKEceUxAXN
-         mlbESR13JTHqGHxUpPEh6CARprYKVoGjlaL4xeWnYUox+vVY0dxvOHflRw4LJp+FXPya
-         IunK0rAKICQcO+XjRANeKTOD7wHhjyuil2zSCf7dyUIWGMbQxyTJac5VrjHaO8F7EejG
-         j11A==
+        bh=UzKTqxKwJIYlABgASOKG/deYRRp044TJlANnhJUGrzY=;
+        b=sZa+HbEJTaptGSVw10oKOJ9ooM5W0IS061msiO2WH9gQCfIPZYJJd2l6gyX+UaeOMo
+         TesMCKLZO4CziepTxcdcGdDZ6ZLk+D2K92AQVmv8CZSPw+Ijd9KM9xeBIj+BPJeFwNQ+
+         d4ZB5AbdxCCdfW3WWuvEfpBKwtYnP+CmwVG84vingmiswfKc+lsjxr4pPDcLQP6JFKIj
+         9P/dj/Y72XCyNh5Zz7AjWCSJvnapy5gfWez+0k144Zst6gs5syULPmEtXlc8En3a3yii
+         /pW7gj86c2AbVbUAyHLKBCVqD5i1AZttEz1N7tZ49gxi8gAUeFXcz9OlriexZyZV8MoC
+         KN6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662584; x=1797267384;
+        d=1e100.net; s=20260707; t=1796662592; x=1797267392;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8VRXYxg8+05trzgW5tqDzmo5Gop5kxOGgez+OBATbUc=;
-        b=BS7RLWL0nADal2LnY+YjT2MVBhaRz0jgglBQSyWGjBxxLOQZzr6SysoH/dt6SqZpyd
-         7VG3ii598ac6IzQI1FBoPWdSgDVZJyMPLd0VTfpQW4ADjEKMz236YGEfs6MdGa7BQxxu
-         zx00a3Lvs0+hK4PV8PdBLPu9mTL0O66R9vPgfeza8qZlH23uKtABlhor8RS4afHuWXEh
-         V8P4EIaK6616X8uV05uGmpRsQcJlote9JVMXmThSJPogaK4yBolHKZeBSPX3qaS2RHIo
-         BSl7Wtvdf/V4CawWSuzmpU0C2NtSmkAy68lkrkoXKtHJFyShSvC7tMcqKHanq/BrzYKl
-         a0Jw==
-X-Forwarded-Encrypted: i=1; AL+hErH1LeAajodR/NNQFYKzBqj3zSWupkbFLfu6IUGLEnRcAXqIdmJ9zjvkuevNOXwpTXBYLeKbXLD0Of22b8rRWg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGVxUTQE84FwmtSgu+nN65PZyyqyXJdI2utAtUnjkF5l3ztTQeW
-	ArlRQnfdbEfkcvJd2hDi94524B8qSCHgpPdCfRoUCJQE0xN5idrEKa4n
-X-Gm-Gg: AZFdTZfN6iTmTVQjfNeAuCVwPPCWh84io2Zuv4Gq+v/lPasZWGvyAIYBIV0giCGQL3D
-	cWrTTvd45w6PQsD8zdWNWmyF80SRgDb32PqoqvRm8Zir/vGjtrKcZOHnaU0zdJsB4WaNlcH3iYZ
-	O5H25IYw0MV7MthwRRkSScLq3rhpyQDoFqEqOqyGkWWIApE5A+YUPO6cr8pAgDFFkYtn+FFCcGm
-	Z5T1Q+aF44FQyWOUlJMVSzUkGA9OT77AEG1RSnEChVP3ip3GPyEfCtdcveXFfynxdWAqz5xQYyf
-	yHm89m7UyIgPnFjEdnVwTlN0YcjXLgm6VGehK/m1VkX27ag+zV5D+uy6e3Moma66lp5TNmMFgjK
-	hi71POxtmyuZSn9hq4bmUlsVM4lx8OaXSo7svhEBbhNV57uWdUyPYRnAvy3nzrvaOGZldKFi44D
-	g8ApvXIrL+BGCnSTDa1yx9tSHS6osqBzRXUxsENPH2QVNA0cCjRUH7Gg86k8q/DVQyjFNlkqbyN
-	7LUUUUY2L8uHstgofkEnn5mhTHZRkfMc174DmJFJX99GYGzj/KQvATPXxKvw+mCGxm2Th7BjXop
-	4dVX2a0QihzTg4BdI2gmQ70n8bqZM946GDEq9LiyPPZwL/+FbWsOK+IfSypg52l/twCDBm2z
-X-Received: by 2002:a05:6000:2281:b0:4d3:292:215e with SMTP id ffacd0b85a97d-4d3029221a4mr21654451f8f.13.1796662584198;
-        Mon, 07 Dec 2026 08:56:24 -0800 (PST)
+        bh=UzKTqxKwJIYlABgASOKG/deYRRp044TJlANnhJUGrzY=;
+        b=dKtPvde2LVYeHKaMsrGh/Qdi6JC7fuKayIvdYpnrMUHJIrd101HvIRg/2mc8cznRKk
+         PhbA8c88iZ4CVjBwQuzzP93Zd3pHG85qCbig8lPSdzwKuQ/qiRr3rgygC41Csv/sScFS
+         iR8eCZ7AeuyxVajEzxeYcHx36BVhG2iXrUyMZeM4J3Mflr5QAuSBI+BeBIkBB60iXr79
+         K3Jnj2V9P5UD2+qe5ee26595ZwQwAsHCZFenoTR7zmOOExSe7bf5DA+iJrql71k+3Win
+         BIw9K6tWGd+pHIO/vIDJCgrj499cR/5seKI34tuNOSkjLGKPujEV0UP12tsrEW+7hTar
+         OmQw==
+X-Forwarded-Encrypted: i=1; AL+hErHui98OhgqzPgSv1zoK2B0fzybtRypSDsh++Gai++KddAlsMlE2w6q2J6qVeqmpTR4UdoP4/qSWT6gqH6JIzg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFGrYc2Kdc1qfbx9DUmmzaVCNF2lHhbQ94NcM1FI87qAVe+/t9K
+	uGmidC4wcpsw8HuHD7NZ4dc+TF92tycQfGt1JsOtKsFS0n4yeWVWhDtA
+X-Gm-Gg: AZFdTZfj/dB9LOUI/FzfnbQFeQNQywAMBV09/pkp4R+NrtO0pruDxAUUr9Sy+waDNu6
+	5KxC6ygY4T8omsgahcRJjxc+Xkq8bRMKIzcU+4KWLCZ4hyBu8usdPkhytKw292mqhq11Juox0fT
+	49ae+ORpg0iTPjiiITxDUQk6SkLaVmTWS9qeopHmH/DPd5+oCGYFvySfjDYGtQ8A4kAQrwbdKRr
+	IFKdcZWiAGLRjJA5Q0GaRtPLLc1tvNu+Jgy2zyx2MQNCvF2eKpUuZmClWdGtLFTaKjyE3v2ba4o
+	6fGELKty8gNQnuNsPpcFPnJM+VUyh/drztCNjvwaegSY3SHaUKDuW/TlHDaUduUJkqkp/w8xXrk
+	neUwLNA9WcMPcKCZVGtJKRtpZO8BomCtvCX8VaN6IVUX5kM23qoOpKWjGzk6zZfFVfsVv4gWGps
+	7DMX8otGp/KKwaf4qjIwOmTaX1wnQm1IhNcf4CzYFn8SjTF+QxC9WjPosRNE7CliPGJBFsI+75O
+	6v2Bjatn/kNUaFkYXJsu1Jd1AsCqrKx8QupDZrVmZd1xqUDc4isBDN7DOOdpnkFtTHXXd1TKPTy
+	yXZBY2A0k+5ympB9cgx7vCqAnSBnkfbWLJSFunaXK9rJhdHxXPqFfnJfsHJ/bNyLtEHAkvZ6XLt
+	/Z/3wuDunE7XjFlR6FA==
+X-Received: by 2002:a05:6000:4513:b0:4aa:f8a3:3cf6 with SMTP id ffacd0b85a97d-4d1ea1d26c8mr15595727f8f.30.1796662592221;
+        Mon, 07 Dec 2026 08:56:32 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:23 -0800 (PST)
+        Mon, 07 Dec 2026 08:56:31 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:55:55 +0300
-Subject: [PATCH 07/19] clk: mediatek: Add MT6895 infracfg_ao clock support
+Date: Mon, 07 Dec 2026 19:55:57 +0300
+Subject: [PATCH 09/19] clk: mediatek: Add MT6895 I2C wrapper clock support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-7-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-9-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -94,8 +95,8 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085626_788037_CF417256 
-X-CRM114-Status: GOOD (  15.75  )
+X-CRM114-CacheID: sfid-20261207_085635_021131_CA777ADB 
+X-CRM114-Status: GOOD (  16.23  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,35 +116,54 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the driver for the MT6895 infracfg_ao clock gates and for its
-resets of the thermal controller.
+Add the driver for the clock gates of the three MT6895 I2C wrappers.
+As on the other SoCs, their registers can only be accessed while the
+I2C clock is running, so the gates enable their parent around every
+operation.
 
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- drivers/clk/mediatek/Makefile              |   3 +-
- drivers/clk/mediatek/clk-mt6895-infra_ao.c | 131 +++++++++++++++++++++++++++++
- 2 files changed, 133 insertions(+), 1 deletion(-)
+ drivers/clk/mediatek/Kconfig                   |  7 +++
+ drivers/clk/mediatek/Makefile                  |  1 +
+ drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c | 80 ++++++++++++++++++++++++++
+ 3 files changed, 88 insertions(+)
 
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index 8ea40f08a24f..84838e1f8c68 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -383,6 +383,13 @@ config COMMON_CLK_MT6895
+ 	help
+ 	  This driver supports MediaTek MT6895 basic clocks.
+ 
++config COMMON_CLK_MT6895_IMP_IIC_WRAP
++	tristate "Clock driver for MediaTek MT6895 imp_iic_wrap"
++	depends on COMMON_CLK_MT6895
++	default COMMON_CLK_MT6895
++	help
++	  This driver supports MediaTek MT6895 I2C clocks.
++
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index 1a7edafe622a..9a280915976f 100644
+index 06db20ffaac2..c902531fae24 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -34,7 +34,8 @@ obj-$(CONFIG_COMMON_CLK_MT6797_IMGSYS) += clk-mt6797-img.o
- obj-$(CONFIG_COMMON_CLK_MT6797_MMSYS) += clk-mt6797-mm.o
- obj-$(CONFIG_COMMON_CLK_MT6797_VDECSYS) += clk-mt6797-vdec.o
+@@ -36,6 +36,7 @@ obj-$(CONFIG_COMMON_CLK_MT6797_VDECSYS) += clk-mt6797-vdec.o
  obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
--obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
-+obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o \
-+				   clk-mt6895-infra_ao.o
+ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o \
+ 				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o
++obj-$(CONFIG_COMMON_CLK_MT6895_IMP_IIC_WRAP) += clk-mt6895-imp_iic_wrap.o
  obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
  obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
  obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-infra_ao.c b/drivers/clk/mediatek/clk-mt6895-infra_ao.c
+diff --git a/drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c b/drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c
 new file mode 100644
-index 000000000000..947eae383201
+index 000000000000..ec9b8f8ff5cf
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-infra_ao.c
-@@ -0,0 +1,131 @@
++++ b/drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c
+@@ -0,0 +1,80 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2021 MediaTek Inc.
@@ -151,7 +171,6 @@ index 000000000000..947eae383201
 + * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
 + */
 +#include <dt-bindings/clock/mediatek,mt6895-clock.h>
-+#include <dt-bindings/reset/mediatek,mt6895-resets.h>
 +
 +#include <linux/clk-provider.h>
 +#include <linux/module.h>
@@ -160,120 +179,70 @@ index 000000000000..947eae383201
 +#include "clk-gate.h"
 +#include "clk-mtk.h"
 +
-+static const struct mtk_gate_regs ifrao0_cg_regs = {
-+	.set_ofs = 0x80,
-+	.clr_ofs = 0x84,
-+	.sta_ofs = 0x90,
++static const struct mtk_gate_regs imp_cg_regs = {
++	.set_ofs = 0xe08,
++	.clr_ofs = 0xe04,
++	.sta_ofs = 0xe00,
 +};
 +
-+static const struct mtk_gate_regs ifrao1_cg_regs = {
-+	.set_ofs = 0x88,
-+	.clr_ofs = 0x8c,
-+	.sta_ofs = 0x94,
++/* The wrapper registers are only accessible while i2c_sel is running. */
++#define GATE_IMP(_id, _name, _shift)					\
++	GATE_MTK_FLAGS(_id, _name, "i2c_sel", &imp_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
++
++static const struct mtk_gate impc_clks[] = {
++	GATE_IMP(CLK_IMPC_I2C5, "impc_i2c5", 0),
++	GATE_IMP(CLK_IMPC_I2C6, "impc_i2c6", 1),
 +};
 +
-+static const struct mtk_gate_regs ifrao2_cg_regs = {
-+	.set_ofs = 0xa4,
-+	.clr_ofs = 0xa8,
-+	.sta_ofs = 0xac,
++static const struct mtk_gate imps_clks[] = {
++	GATE_IMP(CLK_IMPS_I2C1, "imps_i2c1", 0),
++	GATE_IMP(CLK_IMPS_I2C2, "imps_i2c2", 1),
++	GATE_IMP(CLK_IMPS_I2C3, "imps_i2c3", 2),
++	GATE_IMP(CLK_IMPS_I2C4, "imps_i2c4", 3),
++	GATE_IMP(CLK_IMPS_I2C7, "imps_i2c7", 4),
++	GATE_IMP(CLK_IMPS_I2C8, "imps_i2c8", 5),
++	GATE_IMP(CLK_IMPS_I2C9, "imps_i2c9", 6),
 +};
 +
-+static const struct mtk_gate_regs ifrao3_cg_regs = {
-+	.set_ofs = 0xc0,
-+	.clr_ofs = 0xc4,
-+	.sta_ofs = 0xc8,
++static const struct mtk_gate impw_clks[] = {
++	GATE_IMP(CLK_IMPW_I2C0, "impw_i2c0", 0),
 +};
 +
-+static const struct mtk_gate_regs ifrao4_cg_regs = {
-+	.set_ofs = 0xe0,
-+	.clr_ofs = 0xe4,
-+	.sta_ofs = 0xe8,
++static const struct mtk_clk_desc impc_desc = {
++	.clks = impc_clks,
++	.num_clks = ARRAY_SIZE(impc_clks),
 +};
 +
-+#define GATE_IFRAO0(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao0_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO1(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao1_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO2(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao2_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO3(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao3_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+#define GATE_IFRAO4(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao4_cg_regs, _shift,		\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate ifrao_clks[] = {
-+	/* IFRAO0 */
-+	GATE_IFRAO0(CLK_IFRAO_THERM, "ifrao_therm", "axi_sel", 10),
-+	/* IFRAO1 */
-+	GATE_IFRAO1(CLK_IFRAO_CCIF1_AP, "ifrao_ccif1_ap", "axi_sel", 12),
-+	GATE_IFRAO1(CLK_IFRAO_CCIF1_MD, "ifrao_ccif1_md", "axi_sel", 13),
-+	GATE_IFRAO1(CLK_IFRAO_CCIF_AP, "ifrao_ccif_ap", "axi_sel", 23),
-+	GATE_IFRAO1(CLK_IFRAO_CCIF_MD, "ifrao_ccif_md", "axi_sel", 26),
-+	/* IFRAO2 */
-+	GATE_IFRAO2(CLK_IFRAO_CLDMA_BCLK, "ifrao_cldma_bclk", "axi_sel", 3),
-+	GATE_IFRAO2(CLK_IFRAO_CQ_DMA, "ifrao_cq_dma", "axi_sel", 27),
-+	/* IFRAO3 */
-+	GATE_IFRAO3(CLK_IFRAO_CCIF5_MD, "ifrao_ccif5_md", "axi_sel", 10),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF2_AP, "ifrao_ccif2_ap", "axi_sel", 16),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF2_MD, "ifrao_ccif2_md", "axi_sel", 17),
-+	GATE_IFRAO3(CLK_IFRAO_FBIST2FPC, "ifrao_fbist2fpc", "msdc30_1_sel", 24),
-+	GATE_IFRAO3(CLK_IFRAO_DPMAIF_MAIN, "ifrao_dpmaif_main",
-+		    "dpmaif_main_sel", 26),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF4_MD, "ifrao_ccif4_md", "axi_sel", 29),
-+	/* IFRAO4 */
-+	GATE_IFRAO4(CLK_IFRAO_DPMAIF_26M, "ifrao_dpmaif_26m", "clk26m", 17),
++static const struct mtk_clk_desc imps_desc = {
++	.clks = imps_clks,
++	.num_clks = ARRAY_SIZE(imps_clks),
 +};
 +
-+static u16 ifrao_rst_ofs[] = {
-+	INFRA_RST0_SET_OFFSET,
-+	INFRA_RST4_SET_OFFSET,
++static const struct mtk_clk_desc impw_desc = {
++	.clks = impw_clks,
++	.num_clks = ARRAY_SIZE(impw_clks),
 +};
 +
-+static u16 ifrao_rst_idx_map[] = {
-+	[MT6895_INFRA_RST0_THERM_CTRL_SWRST] = 0 * RST_NR_PER_BANK + 0,
-+	[MT6895_INFRA_RST4_THERM_CTRL_MCU_SWRST] = 1 * RST_NR_PER_BANK + 12,
-+};
-+
-+static const struct mtk_clk_rst_desc ifrao_rst_desc = {
-+	.version = MTK_RST_SET_CLR,
-+	.rst_bank_ofs = ifrao_rst_ofs,
-+	.rst_bank_nr = ARRAY_SIZE(ifrao_rst_ofs),
-+	.rst_idx_map = ifrao_rst_idx_map,
-+	.rst_idx_map_nr = ARRAY_SIZE(ifrao_rst_idx_map),
-+};
-+
-+static const struct mtk_clk_desc ifrao_desc = {
-+	.clks = ifrao_clks,
-+	.num_clks = ARRAY_SIZE(ifrao_clks),
-+	.rst_desc = &ifrao_rst_desc,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6895_infra_ao[] = {
-+	{ .compatible = "mediatek,mt6895-infracfg-ao", .data = &ifrao_desc },
++static const struct of_device_id of_match_clk_mt6895_imp_iic_wrap[] = {
++	{ .compatible = "mediatek,mt6895-imp-iic-wrap-c", .data = &impc_desc },
++	{ .compatible = "mediatek,mt6895-imp-iic-wrap-s", .data = &imps_desc },
++	{ .compatible = "mediatek,mt6895-imp-iic-wrap-w", .data = &impw_desc },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_infra_ao);
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_imp_iic_wrap);
 +
-+static struct platform_driver clk_mt6895_infra_ao_drv = {
++static struct platform_driver clk_mt6895_imp_iic_wrap_drv = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6895-infra_ao",
-+		.of_match_table = of_match_clk_mt6895_infra_ao,
++		.name = "clk-mt6895-imp_iic_wrap",
++		.of_match_table = of_match_clk_mt6895_imp_iic_wrap,
 +	},
 +};
-+module_platform_driver(clk_mt6895_infra_ao_drv);
++module_platform_driver(clk_mt6895_imp_iic_wrap_drv);
 +
-+MODULE_DESCRIPTION("MediaTek MT6895 infrastructure clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6895 I2C wrapper clocks driver");
 +MODULE_LICENSE("GPL");
 
 -- 
