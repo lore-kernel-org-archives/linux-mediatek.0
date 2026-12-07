@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010BC606A330
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 17:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7A6606A338
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 17:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rn7JTu8S;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6KZkXqQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VLOM1yXM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdPJl9aM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=91GQQQqW8jr9YYfHvFkMRD5WQ9t5AJu3OSRqPCmUMao=; b=Rn7JTu8StO4FrRK4QEpc8nNdOF
-	pbwaPyr+EcGljPNuJzq/GXEL1TqJTK0syJMPbJM+5zrBuTtJ0ByVNXwmbSNOfObXb3DqHVsk/q57/
-	6p8XRKO9YBiPMuYWRymB890z6g8RbeY0vzxvf3OAsMQi4rMivehskKK1OYCK3PhSg1sa3ZrtAMvd8
-	D1UDVgZXgxZTAH290Bn1cseF7nhREbIOMrTMIok2kv0zUu9Tb0t72m517z6r1yyActOXtHZR54l3u
-	FWLN5MLnQogSIlcQ78UadF0bw1B7YyXDB35AVjaQxJxqBkbowZ5BaRtDltd+qfx/xPf52euSbmO/p
-	ekWD8/1Q==;
+	bh=t0mB+xZn1QovRJITDInLvsy42QVtQvw7BiS/flU+OnU=; b=VLOM1yXMiBg3lrEIVxbAHLeJ/R
+	ZPHOQiWYnsioP5xkoteCTKoZXyhOYjqNPQIwq1RtA/t/PulgW7c9zfFokf3rQaVRKIdEs6xvb6DWY
+	ukhQOa8LCWCTS6+dW4smi+oweMSO7vmrmTMgM6n9PzAVYNCAtC2cFlFKRHoZ1p5f0esC5D1xVLWJq
+	NPVkT2C22lAeW4GweVwFq2oGgDwvcu3kikTZE2mH8dZmb9BahUXQQgt5qMyBsBYroGzc5+ntUSFS+
+	4GtRXnN6Exl9cou2QGYz2j14kABUrnbCbfQlgZNXyXJDJ8w66JaP9FmhyNm0UJjd0SgHMc4MteJAk
+	XbF17i5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xachB-00000006ii4-2lQA;
-	Mon, 07 Dec 2026 17:40:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xachd-00000006iwQ-3WW0;
+	Mon, 07 Dec 2026 17:40:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xach9-00000006ih9-3SYF;
-	Mon, 07 Dec 2026 17:40:11 +0000
+	id 1xachb-00000006ivK-2qQ7;
+	Mon, 07 Dec 2026 17:40:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90358405EF;
-	Mon,  7 Dec 2026 17:40:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8891F00A04;
-	Mon,  7 Dec 2026 17:40:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id ED5B9618E8;
+	Mon,  7 Dec 2026 17:40:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778411F00A04;
+	Mon,  7 Dec 2026 17:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665211;
-	bh=91GQQQqW8jr9YYfHvFkMRD5WQ9t5AJu3OSRqPCmUMao=;
+	s=k20260515; t=1796665238;
+	bh=t0mB+xZn1QovRJITDInLvsy42QVtQvw7BiS/flU+OnU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l6KZkXqQUukmr9ANDmNAIlzkiF4nMZH98TsK2ewpci2q9/Tqm1jdwzQs/lCn4e6l8
-	 px4Cb3X/gFw2pjN1gXcJ/FCYV50eX/hrd6nhcbcb9VoYulQKCVATgtk11IGnhQEbUF
-	 pWxyH/QGuvJpdxK8Vofiegj/wtADcXNXyeFB8QEeeUpPPvWIxbcRdJiT3IPksKH3+H
-	 WN69USdGy1JKDTTnqFKzhCu3OjOBWF1qnC5CNacziJgL45NL6vOye4rJB+rSmqMdub
-	 3AXYA/4iMc+hznUrURPdmLaRwZV72OX++XE2zcbNj8ceXlqQvJL5Ki0hllJEq6nb4k
-	 g6qNtG5BhbQIg==
-Date: Mon, 7 Dec 2026 11:40:09 -0600
+	b=LdPJl9aMszij52di4qVeWpUy9Z9WyX4wdnTqvFYQTdFtajAnrX/2ze93UX7fVZfMp
+	 V0fiAcYqyQSVvu561wJ9QkcQ6yBPyz8ZH9nUXGnxlbNPtdtOQagLIrjQikNJu8Jyzq
+	 3p9nmF6Ar1kT0IYhJ/JY+KsQ5uH3cXcG6c5asQgS3e8yw0ECxs9TmnPFt/Ke0+Q/rd
+	 h7CT3E54heiS95B5bu0O0G1aYJEjRwBmnFXFDFnuT6+zsFqNAMH9hnrTolTMhrwgpQ
+	 aDBV6YrExDYmFrikBqQdZyH8572zpt5OS3fgqGLLgxFrums1vKFcZU9BSXzhfg5ZrE
+	 gPpH8i0Dnn/Lg==
+Date: Mon, 7 Dec 2026 11:40:36 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Jiri Slaby <jirislaby@kernel.org>,
+Cc: linux-kernel@vger.kernel.org,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sean Wang <sean.wang@mediatek.com>, linux-kernel@vger.kernel.org,
+	Sean Wang <sean.wang@mediatek.com>,
 	Guenter Roeck <linux@roeck-us.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH 4/8] dt-bindings: timer: mediatek,timer: add mt6768
-Message-ID: <179666520911.1401385.4472249532053976530.robh@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>, Jiri Slaby <jirislaby@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, linux-serial@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 1/8] dt-bindings: arm: mediatek: add mt6768
+Message-ID: <179666523641.1402227.3317132354234137048.robh@kernel.org>
 References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-4-abc364a2447e@protonmail.com>
+ <20261126-6768-init-v1-1-abc364a2447e@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126-6768-init-v1-4-abc364a2447e@protonmail.com>
+In-Reply-To: <20261126-6768-init-v1-1-abc364a2447e@protonmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,14 +90,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 26 Nov 2026 14:39:57 +0200, Roman Vivchar wrote:
-> Add a compatible string for the mt6768 systimer that is compatible with
-> the mt6765.
+On Thu, 26 Nov 2026 14:39:54 +0200, Roman Vivchar wrote:
+> Add Xiaomi Redmi Note 9 smartphone based on the MediaTek mt6768 SoC.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 > ---
->  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
