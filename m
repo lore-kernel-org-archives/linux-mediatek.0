@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D73606A696
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F47606A338
+	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 16:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wf8709lE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMndvt+h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y119jg+o;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFv+Rhfw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1XDFXbEqzetnfqbcv2NDLXJwKj31CdOaIchs8/BaAjA=; b=wf8709lE63eexM
-	z3ueLjbCCrcmxSJ1xyP08CUEMaRMD09TrbyR1+LP/Y852xeTDTEXQEgydCzRfSRydj+IqtD2MpKpQ
-	foRzIthjK4U2lJ98ZYmBe8uUWfENP9g2/gR/b/RajWvk0tK5YQRy+WYyuPe/GO0kmLxnXa82n4gf8
-	1Bdt0VDvvyYrdxZH+Rs2Fx+zvM8wgRv2uSHSUzLn9MOBJOiC+wNGQ1cn+UCuysqw6TSLIBnexTLSJ
-	Gh9fTmpJVSkVtmeKnxhz5SmLFoSokKvAXHFK8PcydRNhaxPGM+TMDWlydoRTA4isGCEJVvyV6zi0m
-	6ustcUQsVBV9ICFb+GGA==;
+	List-Owner; bh=9a18Zac1ln5V5V/DmA3RXKiesBnK9IFQ9biU2BUbAgE=; b=y119jg+o6RG2+8
+	oULwA9+KOcLJcNQvflwa47oPbcTpGgGG730sBjKb3G4jn8SpZarQft8sYteP6dNTi/+ycSFYsTD0A
+	wEyYK2xpOwMYClc3+olMzI6CeASVsFxh8gPZxZ/hhGkb5PC42KW+sk70AEojIQ7xG6V7QgyjgS/OS
+	TxK3a9bU+KFL57JUbjMj4HFiJjdjaKZPuibFboTLjthnnkHuBnb2Fa+LfYSpCiJd6nU9a8dbRxpXm
+	3p3xc+sG/rIz0oyJ2w4xRpTA2mnynolBkQPSm6yq7U0YryGlpaiiUy2N7aUQgR4kJMBj3jrTEPQ0e
+	O+eknir6t1eTzuR+2tBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabnV-00000006Vaj-2u4v;
-	Mon, 07 Dec 2026 16:42:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xabnm-00000006VeQ-3Sr5;
+	Mon, 07 Dec 2026 16:42:58 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabnT-00000006VaP-2Fss;
-	Mon, 07 Dec 2026 16:42:39 +0000
+	id 1xabnk-00000006Vdz-1MzA;
+	Mon, 07 Dec 2026 16:42:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B18441819;
+	by sea.source.kernel.org (Postfix) with ESMTP id 08862442BC;
+	Mon,  7 Dec 2026 16:42:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE1B1F00936;
 	Mon,  7 Dec 2026 16:42:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697621F00A12;
-	Mon,  7 Dec 2026 16:42:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661759;
-	bh=1XDFXbEqzetnfqbcv2NDLXJwKj31CdOaIchs8/BaAjA=;
+	s=k20260515; t=1796661775;
+	bh=9a18Zac1ln5V5V/DmA3RXKiesBnK9IFQ9biU2BUbAgE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=XMndvt+h0EpQ68oAxY/jVIcq5ZLs00YM5SpdJ6wUqBMbt13WEhulmkv5e/dWVsI9C
-	 4sJK43Gf4MicRrOROXALSWL8BSdnOEctO4TwKHB2lISBpESkDKjUhGyxmdNYws7ARQ
-	 zHo2Mbqh/580QYelnix4rSZecr/rTjiM/zgBNj/s4CfjYcsvzp9egl6mUBT5JQFFvS
-	 ZLxllPvrVahXDvtw/tnrCAksndZ2wXK5rY86UA1NXLfc5AA+LrNoVGv9d5pP4U34+O
-	 VS3bDdxvnQcYYjRPq7YJqhTeXavBKAmXW7TQt5YVDkIXFxIoSNISDycTjiznBrbfI3
-	 kWQsUzmhfd9kQ==
+	b=CFv+RhfwBBybFi579RJldd3XPKMxwz0ZeHJvd9idRjVmkA083xCkGRGg4eLBAYbcq
+	 Ltw+IXUSS86hqzeMupLGArnzXg+vyuhrFFHsJB44INwzc2kdO44sGQDrcGZ19AGJpN
+	 g0cJb/+MNAefxGbtafqd9oY2pNu0ExiA9HGdq/mbDWamv6rir1jEsO61tuJ4vtc5QQ
+	 AtlE4S+fqrzNHhx5j+bhWXOadiWwUp2+SYNfgg4KFzPaZSDKbDKq7PJtE2nHJq8Ogu
+	 8DQflPqApezwewOXGV0CfKsUBi02xp+Gb9SN/xa80svAK6SrhXLsqJMLYMLST0y294
+	 l0yk6yGB55prg==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:42 +0100
-Subject: [PATCH RFT 05/19] clk: mediatek: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:43 +0100
+Subject: [PATCH RFT 06/19] clk: milbeaut: Pass struct device * in clock
  registration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-5-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-6-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=10582;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=3808;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=VIhjnuObO4Vg0jrUj/cu6olwbLbyVOOK9AGAJhVeLuM=;
- b=+FOB0WN2dPJwqFPQsGlRS9D4pi442VjFJgqBp5adgNxNO0ksT8jf79uqPQsTcI9G5b8KOQHM0
- tilxZITZAUQDplfuIvxEvQtWIFoCxn2wNevgXVuquizSQtOm95ePzWA
+ bh=RKJiYD3AF+kVQ6PujLly028dPKITUht+fB7gYvJt9Cc=;
+ b=Vh7b4C1jTjN60qTzx66YkhHAlRXpq0N05pd0kI+jEGHxB6CSx0L355NRM0053TzbyOGUBeh+w
+ IqtTrYtjTukDCseP8PPVTZUei5Bt872AqtW2gB0Hz0ma9MwOKvDQbeO
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,248 +132,97 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/mediatek/clk-apmixed.c           |  7 ++++---
- drivers/clk/mediatek/clk-mt6765.c            |  4 ++--
- drivers/clk/mediatek/clk-mt6795-apmixedsys.c |  2 +-
- drivers/clk/mediatek/clk-mt7629.c            |  4 ++--
- drivers/clk/mediatek/clk-mt8173-apmixedsys.c |  2 +-
- drivers/clk/mediatek/clk-mt8188-topckgen.c   |  4 ++--
- drivers/clk/mediatek/clk-mt8195-topckgen.c   |  4 ++--
- drivers/clk/mediatek/clk-mt8196-vlpckgen.c   |  2 +-
- drivers/clk/mediatek/clk-mtk.c               | 14 ++++++++------
- drivers/clk/mediatek/clk-mtk.h               | 11 +++++++----
- 10 files changed, 30 insertions(+), 24 deletions(-)
+ drivers/clk/clk-milbeaut.c | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/clk/mediatek/clk-apmixed.c b/drivers/clk/mediatek/clk-apmixed.c
-index 16e8a325b5bf..f09b6daedc9f 100644
---- a/drivers/clk/mediatek/clk-apmixed.c
-+++ b/drivers/clk/mediatek/clk-apmixed.c
-@@ -70,8 +70,9 @@ static const struct clk_ops mtk_ref2usb_tx_ops = {
- 	.unprepare	= mtk_ref2usb_tx_unprepare,
- };
- 
--struct clk_hw *mtk_clk_register_ref2usb_tx(const char *name,
--			const char *parent_name, void __iomem *reg)
-+struct clk_hw *mtk_clk_register_ref2usb_tx(struct device *dev,
-+			const char *name, const char *parent_name,
-+			void __iomem *reg)
- {
- 	struct mtk_ref2usb_tx *tx;
- 	struct clk_init_data init = {};
-@@ -89,7 +90,7 @@ struct clk_hw *mtk_clk_register_ref2usb_tx(const char *name,
- 	init.parent_names = &parent_name;
- 	init.num_parents = 1;
- 
--	ret = clk_hw_register(NULL, &tx->hw);
-+	ret = clk_hw_register(dev, &tx->hw);
- 
- 	if (ret) {
- 		kfree(tx);
-diff --git a/drivers/clk/mediatek/clk-mt6765.c b/drivers/clk/mediatek/clk-mt6765.c
-index 71956a528fa4..c2e7961da673 100644
---- a/drivers/clk/mediatek/clk-mt6765.c
-+++ b/drivers/clk/mediatek/clk-mt6765.c
-@@ -773,9 +773,9 @@ static int clk_mt6765_top_probe(struct platform_device *pdev)
- 	if (!clk_data)
- 		return -ENOMEM;
- 
--	mtk_clk_register_fixed_clks(fixed_clks, ARRAY_SIZE(fixed_clks),
-+	mtk_clk_register_fixed_clks(&pdev->dev, fixed_clks, ARRAY_SIZE(fixed_clks),
- 				    clk_data);
--	mtk_clk_register_factors(top_divs, ARRAY_SIZE(top_divs),
-+	mtk_clk_register_factors(&pdev->dev, top_divs, ARRAY_SIZE(top_divs),
- 				 clk_data);
- 	mtk_clk_register_muxes(&pdev->dev, top_muxes,
- 			       ARRAY_SIZE(top_muxes), node,
-diff --git a/drivers/clk/mediatek/clk-mt6795-apmixedsys.c b/drivers/clk/mediatek/clk-mt6795-apmixedsys.c
-index a2b2deb68990..79d1a140f298 100644
---- a/drivers/clk/mediatek/clk-mt6795-apmixedsys.c
-+++ b/drivers/clk/mediatek/clk-mt6795-apmixedsys.c
-@@ -156,7 +156,7 @@ static int clk_mt6795_apmixed_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto free_clk_data;
- 
--	hw = mtk_clk_register_ref2usb_tx("ref2usb_tx", "clk26m", base + REG_REF2USB);
-+	hw = mtk_clk_register_ref2usb_tx(dev, "ref2usb_tx", "clk26m", base + REG_REF2USB);
- 	if (IS_ERR(hw)) {
- 		ret = PTR_ERR(hw);
- 		dev_err(dev, "Failed to register ref2usb_tx: %d\n", ret);
-diff --git a/drivers/clk/mediatek/clk-mt7629.c b/drivers/clk/mediatek/clk-mt7629.c
-index e154771b1b8b..b1ed2dc6dcce 100644
---- a/drivers/clk/mediatek/clk-mt7629.c
-+++ b/drivers/clk/mediatek/clk-mt7629.c
-@@ -558,10 +558,10 @@ static int mtk_topckgen_init(struct platform_device *pdev)
- 	if (!clk_data)
- 		return -ENOMEM;
- 
--	mtk_clk_register_fixed_clks(top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
-+	mtk_clk_register_fixed_clks(&pdev->dev, top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
- 				    clk_data);
- 
--	mtk_clk_register_factors(top_divs, ARRAY_SIZE(top_divs),
-+	mtk_clk_register_factors(&pdev->dev, top_divs, ARRAY_SIZE(top_divs),
- 				 clk_data);
- 
- 	mtk_clk_register_composites(&pdev->dev, top_muxes,
-diff --git a/drivers/clk/mediatek/clk-mt8173-apmixedsys.c b/drivers/clk/mediatek/clk-mt8173-apmixedsys.c
-index 51f51dd6aa18..c44ed0c38e0a 100644
---- a/drivers/clk/mediatek/clk-mt8173-apmixedsys.c
-+++ b/drivers/clk/mediatek/clk-mt8173-apmixedsys.c
-@@ -161,7 +161,7 @@ static int clk_mt8173_apmixed_probe(struct platform_device *pdev)
- 	if (r)
- 		goto free_clk_data;
- 
--	hw = mtk_clk_register_ref2usb_tx("ref2usb_tx", "clk26m", base + REGOFF_REF2USB);
-+	hw = mtk_clk_register_ref2usb_tx(dev, "ref2usb_tx", "clk26m", base + REGOFF_REF2USB);
- 	if (IS_ERR(hw)) {
- 		r = PTR_ERR(hw);
- 		dev_err(dev, "Failed to register ref2usb_tx: %d\n", r);
-diff --git a/drivers/clk/mediatek/clk-mt8188-topckgen.c b/drivers/clk/mediatek/clk-mt8188-topckgen.c
-index 4abc8161cf51..c51d9b6dd1ce 100644
---- a/drivers/clk/mediatek/clk-mt8188-topckgen.c
-+++ b/drivers/clk/mediatek/clk-mt8188-topckgen.c
-@@ -1270,12 +1270,12 @@ static int clk_mt8188_topck_probe(struct platform_device *pdev)
- 		goto free_top_data;
- 	}
- 
--	r = mtk_clk_register_fixed_clks(top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
-+	r = mtk_clk_register_fixed_clks(&pdev->dev, top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
- 					top_clk_data);
- 	if (r)
- 		goto free_top_data;
- 
--	r = mtk_clk_register_factors(top_divs, ARRAY_SIZE(top_divs), top_clk_data);
-+	r = mtk_clk_register_factors(&pdev->dev, top_divs, ARRAY_SIZE(top_divs), top_clk_data);
- 	if (r)
- 		goto unregister_fixed_clks;
- 
-diff --git a/drivers/clk/mediatek/clk-mt8195-topckgen.c b/drivers/clk/mediatek/clk-mt8195-topckgen.c
-index f91d7f1aecd6..51fac853621c 100644
---- a/drivers/clk/mediatek/clk-mt8195-topckgen.c
-+++ b/drivers/clk/mediatek/clk-mt8195-topckgen.c
-@@ -1274,12 +1274,12 @@ static int clk_mt8195_topck_probe(struct platform_device *pdev)
- 		goto free_top_data;
- 	}
- 
--	r = mtk_clk_register_fixed_clks(top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
-+	r = mtk_clk_register_fixed_clks(&pdev->dev, top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
- 					top_clk_data);
- 	if (r)
- 		goto free_top_data;
- 
--	r = mtk_clk_register_factors(top_divs, ARRAY_SIZE(top_divs), top_clk_data);
-+	r = mtk_clk_register_factors(&pdev->dev, top_divs, ARRAY_SIZE(top_divs), top_clk_data);
- 	if (r)
- 		goto unregister_fixed_clks;
- 
-diff --git a/drivers/clk/mediatek/clk-mt8196-vlpckgen.c b/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-index 814709db2924..9f5ecca3c87c 100644
---- a/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-+++ b/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-@@ -654,7 +654,7 @@ static int clk_mt8196_vlp_probe(struct platform_device *pdev)
- 	if (IS_ERR(regmap))
- 		return PTR_ERR(regmap);
- 
--	r = mtk_clk_register_factors(vlp_divs, ARRAY_SIZE(vlp_divs), clk_data);
-+	r = mtk_clk_register_factors(dev, vlp_divs, ARRAY_SIZE(vlp_divs), clk_data);
- 	if (r)
- 		goto free_clk_data;
- 
-diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mtk.c
-index 26e5e177929f..f460a9d2f4f9 100644
---- a/drivers/clk/mediatek/clk-mtk.c
-+++ b/drivers/clk/mediatek/clk-mtk.c
-@@ -85,7 +85,8 @@ void mtk_free_clk_data(struct clk_hw_onecell_data *clk_data)
+diff --git a/drivers/clk/clk-milbeaut.c b/drivers/clk/clk-milbeaut.c
+index 29c1e5f68c7a..d786e2f4f1be 100644
+--- a/drivers/clk/clk-milbeaut.c
++++ b/drivers/clk/clk-milbeaut.c
+@@ -496,7 +496,8 @@ static struct clk_hw *m10v_clk_hw_register_divider(struct device *dev,
+ 	return hw;
  }
- EXPORT_SYMBOL_GPL(mtk_free_clk_data);
  
--int mtk_clk_register_fixed_clks(const struct mtk_fixed_clk *clks, int num,
-+int mtk_clk_register_fixed_clks(struct device *dev,
-+				const struct mtk_fixed_clk *clks, int num,
- 				struct clk_hw_onecell_data *clk_data)
+-static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
++static void m10v_reg_div_pre(struct device *dev,
++			     const struct m10v_clk_div_factors *factors,
+ 			     struct clk_hw_onecell_data *clk_data,
+ 			     void __iomem *base)
  {
- 	int i;
-@@ -102,7 +103,7 @@ int mtk_clk_register_fixed_clks(const struct mtk_fixed_clk *clks, int num,
- 			continue;
- 		}
+@@ -512,7 +513,7 @@ static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
+ 	else
+ 		write_valid_reg = NULL;
  
--		hw = clk_hw_register_fixed_rate(NULL, rc->name, rc->parent, 0,
-+		hw = clk_hw_register_fixed_rate(dev, rc->name, rc->parent, 0,
- 					      rc->rate);
- 
- 		if (IS_ERR(hw)) {
-@@ -151,7 +152,8 @@ void mtk_clk_unregister_fixed_clks(const struct mtk_fixed_clk *clks, int num,
+-	hw = m10v_clk_hw_register_divider(NULL, factors->name,
++	hw = m10v_clk_hw_register_divider(dev, factors->name,
+ 					  factors->parent_name,
+ 					  CLK_SET_RATE_PARENT,
+ 					  base + factors->offset,
+@@ -525,7 +526,8 @@ static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
+ 		clk_data->hws[factors->onecell_idx] = hw;
  }
- EXPORT_SYMBOL_GPL(mtk_clk_unregister_fixed_clks);
  
--int mtk_clk_register_factors(const struct mtk_fixed_factor *clks, int num,
-+int mtk_clk_register_factors(struct device *dev,
-+			     const struct mtk_fixed_factor *clks, int num,
- 			     struct clk_hw_onecell_data *clk_data)
+-static void m10v_reg_fixed_pre(const struct m10v_clk_div_fixed_data *factors,
++static void m10v_reg_fixed_pre(struct device *dev,
++			       const struct m10v_clk_div_fixed_data *factors,
+ 			       struct clk_hw_onecell_data *clk_data,
+ 			       const char *parent_name)
  {
- 	int i;
-@@ -168,7 +170,7 @@ int mtk_clk_register_factors(const struct mtk_fixed_factor *clks, int num,
- 			continue;
- 		}
+@@ -533,20 +535,21 @@ static void m10v_reg_fixed_pre(const struct m10v_clk_div_fixed_data *factors,
+ 	const char *pn = factors->parent_name ?
+ 				factors->parent_name : parent_name;
  
--		hw = clk_hw_register_fixed_factor(NULL, ff->name, ff->parent_name,
-+		hw = clk_hw_register_fixed_factor(dev, ff->name, ff->parent_name,
- 				ff->flags, ff->mult, ff->div);
+-	hw = clk_hw_register_fixed_factor(NULL, factors->name, pn, 0,
++	hw = clk_hw_register_fixed_factor(dev, factors->name, pn, 0,
+ 					  factors->mult, factors->div);
  
- 		if (IS_ERR(hw)) {
-@@ -531,14 +533,14 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
- 	}
+ 	if (factors->onecell_idx >= 0)
+ 		clk_data->hws[factors->onecell_idx] = hw;
+ }
  
- 	if (mcd->fixed_clks) {
--		r = mtk_clk_register_fixed_clks(mcd->fixed_clks,
-+		r = mtk_clk_register_fixed_clks(&pdev->dev, mcd->fixed_clks,
- 						mcd->num_fixed_clks, clk_data);
- 		if (r)
- 			goto unregister_plls;
- 	}
+-static void m10v_reg_mux_pre(const struct m10v_clk_mux_factors *factors,
+-			       struct clk_hw_onecell_data *clk_data,
+-			       void __iomem *base)
++static void m10v_reg_mux_pre(struct device *dev,
++			     const struct m10v_clk_mux_factors *factors,
++			     struct clk_hw_onecell_data *clk_data,
++			     void __iomem *base)
+ {
+ 	struct clk_hw *hw;
  
- 	if (mcd->factor_clks) {
--		r = mtk_clk_register_factors(mcd->factor_clks,
-+		r = mtk_clk_register_factors(&pdev->dev, mcd->factor_clks,
- 					     mcd->num_factor_clks, clk_data);
- 		if (r)
- 			goto unregister_fixed_clks;
-diff --git a/drivers/clk/mediatek/clk-mtk.h b/drivers/clk/mediatek/clk-mtk.h
-index 11939e3e0b38..8d56a9559b1c 100644
---- a/drivers/clk/mediatek/clk-mtk.h
-+++ b/drivers/clk/mediatek/clk-mtk.h
-@@ -58,7 +58,8 @@ struct mtk_fixed_clk {
- 		.rate = _rate,				\
- 	}
+-	hw = m10v_clk_hw_register_mux(NULL, factors->name,
++	hw = m10v_clk_hw_register_mux(dev, factors->name,
+ 				      factors->parent_names,
+ 				      factors->num_parents,
+ 				      CLK_SET_RATE_PARENT,
+@@ -573,15 +576,15 @@ static int m10v_clk_probe(struct platform_device *pdev)
+ 	parent_name = of_clk_get_parent_name(np, 0);
  
--int mtk_clk_register_fixed_clks(const struct mtk_fixed_clk *clks, int num,
-+int mtk_clk_register_fixed_clks(struct device *dev,
-+				const struct mtk_fixed_clk *clks, int num,
- 				struct clk_hw_onecell_data *clk_data);
- void mtk_clk_unregister_fixed_clks(const struct mtk_fixed_clk *clks, int num,
- 				   struct clk_hw_onecell_data *clk_data);
-@@ -84,7 +85,8 @@ struct mtk_fixed_factor {
- #define FACTOR(_id, _name, _parent, _mult, _div)	\
- 	FACTOR_FLAGS(_id, _name, _parent, _mult, _div, CLK_SET_RATE_PARENT)
+ 	for (id = 0; id < ARRAY_SIZE(m10v_div_factor_data); ++id)
+-		m10v_reg_div_pre(&m10v_div_factor_data[id],
++		m10v_reg_div_pre(dev, &m10v_div_factor_data[id],
+ 				 m10v_clk_data, base);
  
--int mtk_clk_register_factors(const struct mtk_fixed_factor *clks, int num,
-+int mtk_clk_register_factors(struct device *dev,
-+			     const struct mtk_fixed_factor *clks, int num,
- 			     struct clk_hw_onecell_data *clk_data);
- void mtk_clk_unregister_factors(const struct mtk_fixed_factor *clks, int num,
- 				struct clk_hw_onecell_data *clk_data);
-@@ -236,8 +238,9 @@ struct clk_hw_onecell_data *mtk_devm_alloc_clk_data(struct device *dev,
- 						    unsigned int clk_num);
- void mtk_free_clk_data(struct clk_hw_onecell_data *clk_data);
+ 	for (id = 0; id < ARRAY_SIZE(m10v_div_fixed_data); ++id)
+-		m10v_reg_fixed_pre(&m10v_div_fixed_data[id],
++		m10v_reg_fixed_pre(dev, &m10v_div_fixed_data[id],
+ 				   m10v_clk_data, parent_name);
  
--struct clk_hw *mtk_clk_register_ref2usb_tx(const char *name,
--			const char *parent_name, void __iomem *reg);
-+struct clk_hw *mtk_clk_register_ref2usb_tx(struct device *dev,
-+			const char *name, const char *parent_name,
-+			void __iomem *reg);
- void mtk_clk_unregister_ref2usb_tx(struct clk_hw *hw);
+ 	for (id = 0; id < ARRAY_SIZE(m10v_mux_factor_data); ++id)
+-		m10v_reg_mux_pre(&m10v_mux_factor_data[id],
++		m10v_reg_mux_pre(dev, &m10v_mux_factor_data[id],
+ 				 m10v_clk_data, base);
  
- struct mtk_clk_desc {
+ 	for (id = 0; id < M10V_NUM_CLKS; id++) {
+@@ -644,7 +647,7 @@ static void __init m10v_cc_init(struct device_node *np)
+ 	 * fixed factor.
+ 	 */
+ 	for (id = 0; id < ARRAY_SIZE(m10v_pll_fixed_data); ++id)
+-		m10v_reg_fixed_pre(&m10v_pll_fixed_data[id],
++		m10v_reg_fixed_pre(NULL, &m10v_pll_fixed_data[id],
+ 				   m10v_clk_data, parent_name);
+ 
+ 	/*
 
 -- 
 2.56.1
