@@ -2,110 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833F5606A68F
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 12:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2675606A31D
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 13:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DOLdGTwq;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ie8fScN/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pdkoffuu;
+	dkim=pass (2048-bit key, unprotected) header.d=sillymoo.dev header.i=@sillymoo.dev header.a=rsa-sha256 header.s=fm1 header.b=gMISRrHq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r/XZ8U5C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qtOpK6lMKmBmffqC1Al2rTOPdSl8ID/DsdjZeuGYO7o=; b=DOLdGTwq4gEjOx
-	4vbbQSVBMPBck6qo6HGswMQpAjLBui9PnrOYfyMCf6rHV0X7va0d0Omgjw66H96ze8hTZWoxpFxTg
-	W9w+RU859oyJi0BJk/By6Xx8h3AF/l7ahF5Axle0fPh4knYoONJkDtHs6TIGRK/zpqDP1q7GdPmk+
-	hJTbTLO0o3LtgcU3LBbKUCGk7lrxLDAO97NoVgLhe0a3dDuFO5o0ra3u9dqR+oPrUbq6vPttPjldF
-	5nNwjJreT58UUHohAFnEKo+FvLG5YbGnzc4OIGEuNj9RAglRIGoH2b5LLFVgHy6CGBc5vbFwKmclO
-	yeuWa7mEDAKDhMwTBTuA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=; b=PdkoffuuB8do0la4LhyAhnWoNp
+	fG/ZA9MDsFGrFXhwEsMcqyaPj30o95DSxue39D9SmLX34nkXf7ha2MMPyzb0vKcmB8TQ8XKz0I2Aw
+	HyhzYBDucKQPDRGi3LhMDtxuQ6ZsTF/Y7ALi/PLXExuhpjcydQZtb+Pqp0g2tJWJiaHnbbK2gVY+Q
+	woY/bFT94BHoxwXur5gKGK4+RhMHzI4CtIgqD83eBQnWgvJMsp01bgdSjXIrDfDO4AjVIGwAP7nDl
+	+WWXeiE54dpuVruxbkwrQGGfIulow6oYjwZHkk5bdwHNHfTZmIAtdhtrlZM2N9hAoWsRWHTLREIJB
+	0S6Se22g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauc1-0000000905g-0wWx;
-	Tue, 08 Dec 2026 12:48:05 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xaupp-000000092Il-1QDy;
+	Tue, 08 Dec 2026 13:02:21 +0000
+Received: from flow-a8-smtp.messagingengine.com ([103.168.172.143])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaubv-0000000903m-2Jor
+	id 1xaupm-000000092I5-0Qkg
 	for linux-mediatek@lists.infradead.org;
-	Tue, 08 Dec 2026 12:48:03 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EE7BFC08C93;
-	Tue,  8 Dec 2026 12:48:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1943C60259;
-	Tue,  8 Dec 2026 12:47:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67AEB11EA161D;
-	Tue, 08 Dec 2026 13:47:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796734068; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qtOpK6lMKmBmffqC1Al2rTOPdSl8ID/DsdjZeuGYO7o=;
-	b=ie8fScN/bGfLgj1AOvGXrJWVkf6+0Mo7753vIzL71HvQeYAXU+KIuXWqizvnrRUit/ACZ6
-	K0oIiVDtEYvnv2vdfOxW2YUcNsnoqhxp+oI2mvNnc05rHY8jvGcYw0KtNmfCaVOC1Lwhw3
-	lzF+9BefmzGQCetLTs4NvPz96M24q4j/B32Q/hNC4mCQkQsx2AyPFkR4txudCd9G+LD3jZ
-	VnspQWJjCSbEPq+AOP/4UvYRMcBMtqMJOqmFKZLEscEVpEbo65Pr/26kzU0Y8xo9aJ9NVg
-	63798CY1cEXLRWGyPEGdbKYrbbwS4lwc4GK33T+w/r/JGr7mKXoVYwbxDgi1tg==
+	Tue, 08 Dec 2026 13:02:19 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id B154E138030E
+	for <linux-mediatek@lists.infradead.org>; Tue,  8 Dec 2026 08:02:13 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 08:02:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sillymoo.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796734933; x=1796742133; bh=70
+	hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=; b=gMISRrHq5nFCnANcHg
+	0m+XDjThp20htXKAZh6zmPyU+aKxDzVWyPcXTjc0+tNUx1YWIkLjHE9VEUvWNmcb
+	Au9MCFd371PUX5r6kEEdu8EEoqv0wUPRzG2WyLII1eDbmZgbO4rDgz5DVjqWZN4p
+	8cRwx3G7FFmeiKeZ1PfCfGZuzfIqLXO3/KPC786bN6p54FTplHeiSD6FvO8rxEDF
+	Jei0IkOtHqYBQm+p4PUTsD8PT7V2se+YAb+w5J+rMYCSxKHRC6OcYASXheUL9Efq
+	qVfZ5ykM4elDgzTkxqhjRgwOKI9uciFE59imOGgVlU27EDPFfu0PPlgS9Uz1vbNR
+	ZFUQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796734933; x=1796742133; bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7
+	NQlof5gPsisOjfY=; b=r/XZ8U5CCGZ4QIkT/wOWqrYg77L4wcezQ/ByFHVEvRZ/
+	QOKHtxbxwncN0z2qbai3ZQYLlUc1Y3YaLA0SHYDR29Z5FgyAcKQHe05Ccf7/fWTP
+	TJQ7bB8YiZXjwI1lbL9RxM3MHRBV4CZllud+iadKmrDVETO1lU6osF9edalIG+4W
+	+OorsZuoaNz/kk5laH0SQAU8hnAnwWUdQsZlXERNmtirp4rEIBnawTD6pfjFYMRb
+	dx9x0bHmWNDYELvgGN6hohzSm3j9+i3e3D5uC2gmuzFtYONjcODJ6N8KkR5tYDTY
+	xqY/8XUnWwhi1/QxGU9FKOqqOWc8HoKvJfTwZCxnFw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sillymoo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796734933; d=sillymoo.dev;
+	mf=PG1vb0BzaWxseW1vby5kZXY+;
+	rt=PGxpbnV4LW1lZGlhdGVrQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm1:rsa-sha256:FgfRV9R43sZoYAuCkvvipKfrSURkz8ydGs45rIQ6tP5m40P
+	yvXFuc/uQl/D6wvKAvmDLrkomFh5i35VKe5Yoh/16MMieX5UL6c8z5MfzvATDV7Z
+	UJGxzRe74kAWmKK/2GX///JRnxjGMa6+c5N76TI5D4FjEaaMJ2o3Z+JWJCy9OZOS
+	p+7HcJFBl/dKEWoX5JxjATcU+a0Zenxs5Op5ZS6k7DgURTEuGc1Y7T2UrHYnal5s
+	yM8FwUTnzbFclYpD6zDXhHXyckDshAbLQztqTLAXZQXJy/A6aDvezxZQp6V6kvTr
+	UylfehqIGdh+ogtulMOy55HEDhMI94KzcozfHiA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:yhzVskoPAS6GQNoWJCBP32ytlxsPQUEFX+D9t33g2eA=:vJqGQ0ylwZ9TXCtKaGZlBxXAHXg/iR3gjekxmR9RYDM=;
+X-ME-Sender: <xms:1P8Xa9F3cI5A-evHva6LafsKKBSmD5DuqF6G48EVhMCspNGQlk5YLA>
+    <xme:1P8Xa3R_wXHDh5cotUxlTxxbAJ-BDr8_FkdYnulQ6fEifeMz5FaYtUPiUaLMPJn2N
+    -g6EN8ayfKB4S-ecjdp7_5549IpLBwYWudDmbiL9VHCw9CH2i739U7e>
+X-ME-Received: <xmr:1P8XazasVeClFkVepZz2NqG8pK6KejVBmlhmVcJ9UZVDswyhmqOEOgJBEIezv8p0oY5Phe95oSRzJuTeYTxMdp44hwK34ZlliFD3KOJ99AJD8QAbCLnTsxbKLA8>
+X-ME-Proxy-Cause: dmFkZTFFCYjWrCnXbHbaFGFYqsvhQVG9CwldWPgLA6HM+dCZznxr45mG86fP5R72wyIpX/
+    6LldR019F0zYdlo0NN9pfi+tetv1NMP3y7c9hszukq3aohA9JRJrV6TRbYLJ6xmIhlpkKN
+    w9Xd55ZFoj+sIxLSWUVxIW5BGH1tF0kAoO5Jw7BRCkWdTWXVBKVP2r6gNY7dvuN9rl4kYm
+    D6/yrr0DQK0KDZITqm7y51M+1PfcZLrQXjMfQJM0TAV2z3EM66O+hABxOJ42HU+PgGUO0O
+    VDkypbaK0G+go1kumMrKbkcFF5fU6DHM9G02N83M3GKtgWq0nk2tKFjLDfxQsntOIaGjEv
+    aP9edr6zyIRHYuugustYgC9TSQOl7QE8DwE57XyfuBWIwW6Um1ueg7j9W3x1hxnQXKYYpB
+    Wl1Vi7zXMlyXeHjS5p2udAjJMyZSoB4m3xpeC0AHyFD2WZST6gimDwoCu3Rcx3Ow3FDemJ
+    pniUOmHRISzNlIiysQn/184rmjh4YCVn074hAF/FcQi9DwXVN2n8v5aGYQHrKezHcyBprq
+    fotMwL1qPieq7lpYvnVTqxwCxNnYWJq6o4Gf4wFMmk2XWCEqHOrvMl3nD4IGsagv894q+w
+    ib+/f+yCF0yCt7mGq+WpY1KnI+0fklPg7ZgR0O9Nji2sPsEAE60HLqMJ4a0Q
+X-ME-Proxy: <xmx:1P8Xay2NnCSbvRBCkzI24rKvKcI377Oiwf1MNHlsuzptxW7bImHSsQ>
+    <xmx:1P8Xa2qGATKLYhqN0AtaFFwFUXRUBPIkaCIyKiWLqgay7px3g8O0NA>
+    <xmx:1P8XaxNe7fa8AtUdYAzOu4sf9tk-B33bOWrK1XJbFtiDimbQStuJqg>
+    <xmx:1P8Xa_pYwAzIiAXNfFoX_CMGn70iLpAYQshs33PuToYA99PJbYRZqg>
+    <xmx:1f8XaykLnUkXxFX_FrNnjz1M-PRNgPR3ecSQ_dUqnCGg4A2UNH_OloCP>
+Feedback-ID: i2f4e4b51:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 08:02:11 -0500 (EST)
+From: James Beesley <moo@sillymoo.dev>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	James Beesley <moo@sillymoo.dev>
+Subject: [PATCH mt76] wifi: mt76: mt7921: redo regd update after cfg80211 applied the regdomain
+Date: Tue, 08 Dec 2026 13:02:10 -0000
+Message-ID: <179673493050.53312.9186737474846655472@sillymoo.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
- Christian Marangi <ansuelsmth@gmail.com>, Josua Mayer <josua@solid-run.com>, 
- Enrico Zanda <e.zanda1@gmail.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, imx@lists.linux.dev, 
- openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Michal Simek <michal.simek@amd.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, 
- Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
- Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
- Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
- Alain Volmat <alain.volmat@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Ard Biesheuvel <ardb@kernel.org>
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-Date: Tue, 08 Dec 2026 13:47:11 +0100
-Message-Id: <179673403185.1250497.15124791351020476700.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-Mailer: python-smtplib
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_044800_069133_8FB90DC3 
-X-CRM114-Status: GOOD (  26.39  )
+X-CRM114-CacheID: sfid-20261208_050218_338182_7E138CEB 
+X-CRM114-Status: GOOD (  25.40  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,933 +128,142 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
-> 
-> While at it, replace the kernel.h with units.h.
-> 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+mt7921_regd_update() sends the CLC, the channel domain and the rate
+power table to the firmware and only then passes the regdomain to
+regulatory_set_wiphy_regd(), which is asynchronous. The rate power
+table is therefore built from the channel state of the previous
+regdomain. On the first update after the wiphy was registered every
+enabled channel still has max_reg_power set to 0, so an all-zero table
+is sent. Re-sending the channel domain and rate table on interface
+start was observed not to change the table read back from the
+firmware; only a later regulatory change did. The low power was
+observed as the txpower_sku debugfs "user" row reading 0 on all bands,
+and as APs with a minimum RSSI ignoring authentication frames.
 
+Set WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER so that cfg80211 calls the
+regulatory notifier with NL80211_REGDOM_SET_BY_DRIVER once it has
+applied a regdomain passed to regulatory_set_wiphy_regd(), and redo the
+firmware update from there with the valid channel state. That
+invocation comes from reg_process_self_managed_hint(), with RTNL and
+the wiphy mutex held. The new branch never sets a regdomain, so there
+is no recursion. It is skipped when the notified country is not the one
+requested last, which covers the world regdomain fallback and a newer
+request still pending, and when the device is in reset. The update is
+replayed on resume if the notification arrives while suspended on PCIe.
 
->
-> diff --git a/drivers/i2c/busses/i2c-altera.c b/drivers/i2c/busses/i2c-altera.c
-> index 0174805ff822..8733a57fe1b9 100644
-> --- a/drivers/i2c/busses/i2c-altera.c
-> +++ b/drivers/i2c/busses/i2c-altera.c
-> @@ -12,8 +12,8 @@
->  #include <linux/interrupt.h>
->  #include <linux/module.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/platform_device.h>
-> +#include <linux/units.h>
->  
->  #define ALTR_I2C_TFR_CMD	0x00	/* Transfer Command register */
->  #define     ALTR_I2C_TFR_CMD_STA	BIT(9)	/* send START before byte */
-> @@ -137,7 +137,7 @@ static inline void altr_i2c_stop(struct altr_i2c_dev *idev)
->  static void altr_i2c_init(struct altr_i2c_dev *idev)
->  {
->  	u32 divisor = clk_get_rate(idev->i2c_clk) / idev->bus_clk_rate;
-> -	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / 1000000;
-> +	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / HZ_PER_MHZ;
->  	u32 tmp = (ALTR_I2C_THRESHOLD << ALTR_I2C_CTRL_RXT_SHFT) |
->  		  (ALTR_I2C_THRESHOLD << ALTR_I2C_CTRL_TCT_SHFT);
->  	u32 t_high, t_low;
-> diff --git a/drivers/i2c/busses/i2c-at91-master.c b/drivers/i2c/busses/i2c-at91-master.c
-> index e0c3de5e8203..c2e5fa21b3f4 100644
-> --- a/drivers/i2c/busses/i2c-at91-master.c
-> +++ b/drivers/i2c/busses/i2c-at91-master.c
-> @@ -27,6 +27,7 @@
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/string_choices.h>
-> +#include <linux/units.h>
->  
->  #include "i2c-at91.h"
->  
-> @@ -93,7 +94,7 @@ static void at91_calc_twi_clock(struct at91_twi_dev *dev)
->  		 * hold.
->  		 */
->  		hold = DIV_ROUND_UP(t->sda_hold_ns
-> -				    * (clk_get_rate(dev->clk) / 1000), 1000000);
-> +				    * (clk_get_rate(dev->clk) / HZ_PER_KHZ), 1000000);
->  		hold -= 3;
->  		if (hold < 0)
->  			hold = 0;
-> @@ -111,7 +112,7 @@ static void at91_calc_twi_clock(struct at91_twi_dev *dev)
->  		 * peripheral clocks
->  		 */
->  		filter_width = DIV_ROUND_UP(t->digital_filter_width_ns
-> -				* (clk_get_rate(dev->clk) / 1000), 1000000);
-> +					    * (clk_get_rate(dev->clk) / HZ_PER_KHZ), 1000000);
->  		if (filter_width > AT91_TWI_FILTR_THRES_MAX) {
->  			dev_warn(dev->dev,
->  				"Filter threshold set to its maximum value (%d instead of %d)\n",
-> diff --git a/drivers/i2c/busses/i2c-axxia.c b/drivers/i2c/busses/i2c-axxia.c
-> index d1744c0ae7bb..d29a8ee0bd4e 100644
-> --- a/drivers/i2c/busses/i2c-axxia.c
-> +++ b/drivers/i2c/busses/i2c-axxia.c
-> @@ -16,8 +16,8 @@
->  #include <linux/interrupt.h>
->  #include <linux/module.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/platform_device.h>
-> +#include <linux/units.h>
->  
->  #define SCL_WAIT_TIMEOUT_NS 25000000
->  #define I2C_XFER_TIMEOUT    (msecs_to_jiffies(250))
-> @@ -178,7 +178,7 @@ static u32 ns_to_clk(u64 ns, u32 clk_mhz)
->  static int axxia_i2c_init(struct axxia_i2c_dev *idev)
->  {
->  	u32 divisor = clk_get_rate(idev->i2c_clk) / idev->bus_clk_rate;
-> -	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / 1000000;
-> +	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / HZ_PER_MHZ;
->  	u32 t_setup;
->  	u32 t_high, t_low;
->  	u32 tmo_clk;
-> diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-> index 0c6887da47d1..401618b02412 100644
-> --- a/drivers/i2c/busses/i2c-cadence.c
-> +++ b/drivers/i2c/busses/i2c-cadence.c
-> @@ -17,6 +17,7 @@
->  #include <linux/pm_runtime.h>
->  #include <linux/pinctrl/consumer.h>
->  #include <linux/reset.h>
-> +#include <linux/units.h>
->  
->  /* Register offsets for the I2C device. */
->  #define CDNS_I2C_CR_OFFSET		0x00 /* Control Register, RW */
-> @@ -1601,8 +1602,8 @@ static int cdns_i2c_probe(struct platform_device *pdev)
->  	if (ret < 0)
->  		goto err_clk_notifier_unregister;
->  
-> -	dev_info(&pdev->dev, "%u kHz mmio %08lx irq %d\n",
-> -		 id->i2c_clk / 1000, (unsigned long)r_mem->start, irq);
-> +	dev_info(&pdev->dev, "%lu kHz %pR irq %d\n",
-> +		 id->i2c_clk / HZ_PER_KHZ, r_mem, irq);
->  
->  	return 0;
->  
-> diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-> index 164be9b99eb3..5f599637275d 100644
-> --- a/drivers/i2c/busses/i2c-cgbc.c
-> +++ b/drivers/i2c/busses/i2c-cgbc.c
-> @@ -11,6 +11,7 @@
->  #include <linux/mfd/cgbc.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> +#include <linux/units.h>
->  
->  #define CGBC_I2C_PRIMARY_BUS_ID	0
->  #define CGBC_I2C_PM_BUS_ID	4
-> @@ -35,8 +36,8 @@
->   * 1kHz is not functional (minimal working freq is 50kHz).
->   * So use these values as limits.
->   */
-> -#define CGBC_I2C_FREQ_MIN_HZ	50000	/* 50 kHz */
-> -#define CGBC_I2C_FREQ_MAX_HZ	1000000 /* 1 MHz */
-> +#define CGBC_I2C_FREQ_MIN_HZ	(50 * HZ_PER_KHZ)	/* 50 kHz */
-> +#define CGBC_I2C_FREQ_MAX_HZ	(1 * HZ_PER_MHZ)	/* 1 MHz */
->  
->  #define CGBC_I2C_FREQ_UNIT_1KHZ		0x40
->  #define CGBC_I2C_FREQ_UNIT_10KHZ	0x80
-> @@ -90,12 +91,12 @@ static u8 cgbc_i2c_freq_to_reg(unsigned int bus_frequency)
->  {
->  	u8 reg;
->  
-> -	if (bus_frequency <= 10000)
-> -		reg = CGBC_I2C_FREQ_UNIT_1KHZ | (bus_frequency / 1000);
-> -	else if (bus_frequency <= 100000)
-> -		reg = CGBC_I2C_FREQ_UNIT_10KHZ | (bus_frequency / 10000);
-> +	if (bus_frequency <= (10 * HZ_PER_KHZ))
-> +		reg = CGBC_I2C_FREQ_UNIT_1KHZ | (bus_frequency / (1 * HZ_PER_KHZ));
-> +	else if (bus_frequency <= (100 * HZ_PER_KHZ))
-> +		reg = CGBC_I2C_FREQ_UNIT_10KHZ | (bus_frequency / (10 * HZ_PER_KHZ));
->  	else
-> -		reg = CGBC_I2C_FREQ_UNIT_100KHZ | (bus_frequency / 100000);
-> +		reg = CGBC_I2C_FREQ_UNIT_100KHZ | (bus_frequency / (100 * HZ_PER_KHZ));
->  
->  	return reg;
->  }
-> @@ -106,11 +107,11 @@ static unsigned int cgbc_i2c_reg_to_freq(u8 reg)
->  	u8 unit = reg & CGBC_I2C_FREQ_UNIT_MASK;
->  
->  	if (unit == CGBC_I2C_FREQ_UNIT_100KHZ)
-> -		return freq * 100000;
-> +		return freq * 100 * HZ_PER_KHZ;
->  	else if (unit == CGBC_I2C_FREQ_UNIT_10KHZ)
-> -		return freq * 10000;
-> +		return freq * 10 * HZ_PER_KHZ;
->  	else
-> -		return freq * 1000;
-> +		return freq * 1 * HZ_PER_KHZ;
->  }
->  
->  static int cgbc_i2c_get_status(struct i2c_adapter *adap)
-> diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
-> index 2cb6a233d313..21037dcc694d 100644
-> --- a/drivers/i2c/busses/i2c-cpm.c
-> +++ b/drivers/i2c/busses/i2c-cpm.c
-> @@ -16,7 +16,6 @@
->   * (C) 2007,2008 Jochen Friedrich <jochen@scram.de>
->   */
->  
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/delay.h>
->  #include <linux/slab.h>
-> @@ -30,6 +29,7 @@
->  #include <linux/of_address.h>
->  #include <linux/of_irq.h>
->  #include <linux/platform_device.h>
-> +#include <linux/units.h>
->  #include <sysdev/fsl_soc.h>
->  #include <asm/cpm.h>
->  
-> @@ -504,7 +504,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
->  	if (data && len == 4)
->  		cpm->freq = *data;
->  	else
-> -		cpm->freq = 60000; /* use 60kHz i2c clock by default */
-> +		cpm->freq = 60 * HZ_PER_KHZ; /* use 60kHz i2c clock by default */
->  
->  	/*
->  	 * Allocate space for CPM_MAXBD transmit and receive buffer
-> diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
-> index 34f5f99dfd62..3eebe5e52f42 100644
-> --- a/drivers/i2c/busses/i2c-davinci.c
-> +++ b/drivers/i2c/busses/i2c-davinci.c
-> @@ -21,13 +21,13 @@
->  #include <linux/i2c.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/property.h>
->  #include <linux/sched.h>
->  #include <linux/slab.h>
-> +#include <linux/units.h>
->  
->  /* ----- global defines ----------------------------------------------- */
->  
-> @@ -199,17 +199,17 @@ static void i2c_davinci_calc_clk_dividers(struct davinci_i2c_dev *dev)
->  	 * bigger is the margin, providing more reliable communication.
->  	 * So we better target for 12MHz.
->  	 */
-> -	psc = (input_clock / 12000000) - 1;
-> -	if ((input_clock / (psc + 1)) > 12000000)
-> +	psc = (input_clock / (12 * HZ_PER_MHZ)) - 1;
-> +	if ((input_clock / (psc + 1)) > (12 * HZ_PER_MHZ))
->  		psc++;	/* better to run under spec than over */
->  	d = (psc >= 2) ? 5 : 7 - psc;
->  
->  	if (device_is_compatible(dev->dev, "ti,keystone-i2c"))
->  		d = 6;
->  
-> -	clk = ((input_clock / (psc + 1)) / (dev->bus_freq * 1000));
-> +	clk = ((input_clock / (psc + 1)) / (dev->bus_freq * HZ_PER_KHZ));
->  	/* Avoid driving the bus too fast because of rounding errors above */
-> -	if (input_clock / (psc + 1) / clk > dev->bus_freq * 1000)
-> +	if (input_clock / (psc + 1) / clk > dev->bus_freq * HZ_PER_KHZ)
->  		clk++;
->  	/*
->  	 * According to I2C-BUS Spec 2.1, in FAST-MODE LOW period should be at
-> @@ -760,7 +760,7 @@ static int davinci_i2c_probe(struct platform_device *pdev)
->  	if (r)
->  		prop = I2C_MAX_STANDARD_MODE_FREQ;
->  
-> -	dev->bus_freq = prop / 1000;
-> +	dev->bus_freq = prop / HZ_PER_KHZ;
->  
->  	dev->has_pfunc = device_property_present(&pdev->dev, "ti,has-pfunc");
->  
-> diff --git a/drivers/i2c/busses/i2c-designware-amdisp.c b/drivers/i2c/busses/i2c-designware-amdisp.c
-> index 04137def8b24..cb4761c5b9aa 100644
-> --- a/drivers/i2c/busses/i2c-designware-amdisp.c
-> +++ b/drivers/i2c/busses/i2c-designware-amdisp.c
-> @@ -9,12 +9,13 @@
->  #include <linux/platform_device.h>
->  #include <linux/pm_domain.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/units.h>
-> +
->  #include <linux/soc/amd/isp4_misc.h>
->  
->  #include "i2c-designware-core.h"
->  
->  #define DRV_NAME		"amd_isp_i2c_designware"
-> -#define AMD_ISP_I2C_INPUT_CLK	100 /* Mhz */
->  
->  static void amd_isp_dw_i2c_plat_pm_cleanup(struct dw_i2c_dev *i2c_dev)
->  {
-> @@ -23,7 +24,7 @@ static void amd_isp_dw_i2c_plat_pm_cleanup(struct dw_i2c_dev *i2c_dev)
->  
->  static inline u32 amd_isp_dw_i2c_get_clk_rate(struct dw_i2c_dev *i2c_dev)
->  {
-> -	return AMD_ISP_I2C_INPUT_CLK * 1000;
-> +	return 100 * KHZ_PER_MHZ;
->  }
->  
->  static int amd_isp_dw_i2c_plat_probe(struct platform_device *pdev)
-> diff --git a/drivers/i2c/busses/i2c-designware-pcidrv.c b/drivers/i2c/busses/i2c-designware-pcidrv.c
-> index ce9b5afad95d..d941c0db7e15 100644
-> --- a/drivers/i2c/busses/i2c-designware-pcidrv.c
-> +++ b/drivers/i2c/busses/i2c-designware-pcidrv.c
-> @@ -15,7 +15,6 @@
->  #include <linux/i2c.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/pci.h>
->  #include <linux/pm.h>
-> @@ -23,6 +22,7 @@
->  #include <linux/power_supply.h>
->  #include <linux/sched.h>
->  #include <linux/slab.h>
-> +#include <linux/units.h>
->  
->  #include "i2c-designware-core.h"
->  #include "i2c-ccgx-ucsi.h"
-> @@ -97,7 +97,7 @@ static struct dw_scl_sda_cfg navi_amd_config = {
->  
->  static u32 mfld_get_clk_rate_khz(struct dw_i2c_dev *dev)
->  {
-> -	return 25000;
-> +	return 25 * KHZ_PER_MHZ;
->  }
->  
->  static int mfld_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
-> @@ -142,12 +142,12 @@ static int mrfld_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
->  
->  static u32 ehl_get_clk_rate_khz(struct dw_i2c_dev *dev)
->  {
-> -	return 100000;
-> +	return 100 * KHZ_PER_MHZ;
->  }
->  
->  static u32 navi_amd_get_clk_rate_khz(struct dw_i2c_dev *dev)
->  {
-> -	return 100000;
-> +	return 100 * KHZ_PER_MHZ;
->  }
->  
->  static int navi_amd_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
-> diff --git a/drivers/i2c/busses/i2c-eg20t.c b/drivers/i2c/busses/i2c-eg20t.c
-> index 8c67ab4f2aad..9e14ee99685f 100644
-> --- a/drivers/i2c/busses/i2c-eg20t.c
-> +++ b/drivers/i2c/busses/i2c-eg20t.c
-> @@ -4,7 +4,6 @@
->   */
->  
->  #include <linux/module.h>
-> -#include <linux/kernel.h>
->  #include <linux/delay.h>
->  #include <linux/errno.h>
->  #include <linux/i2c.h>
-> @@ -17,10 +16,11 @@
->  #include <linux/mutex.h>
->  #include <linux/ktime.h>
->  #include <linux/slab.h>
-> +#include <linux/units.h>
->  
->  #define PCH_EVENT_SET	0	/* I2C Interrupt Event Set Status */
->  #define PCH_EVENT_NONE	1	/* I2C Interrupt Event Clear Status */
-> -#define PCH_MAX_CLK		100000	/* Maximum Clock speed in MHz */
-> +#define PCH_MAX_CLK	(100 * KHZ_PER_MHZ)	/* Maximum Clock speed in kHz */
->  #define PCH_BUFFER_MODE_ENABLE	0x0002	/* flag for Buffer mode enable */
->  #define PCH_EEPROM_SW_RST_MODE_ENABLE	0x0008	/* EEPROM SW RST enable flag */
->  
-> @@ -159,7 +159,7 @@ struct adapter_info {
->  
->  
->  static int pch_i2c_speed = 100; /* I2C bus speed in Kbps */
-> -static int pch_clk = 50000;	/* specifies I2C clock speed in KHz */
-> +static int pch_clk = 50 * KHZ_PER_MHZ;	/* specifies I2C clock speed in KHz */
->  static wait_queue_head_t pch_event;
->  static DEFINE_MUTEX(pch_mutex);
->  
-> diff --git a/drivers/i2c/busses/i2c-img-scb.c b/drivers/i2c/busses/i2c-img-scb.c
-> index 9d2ee449a40b..7b2a8800757f 100644
-> --- a/drivers/i2c/busses/i2c-img-scb.c
-> +++ b/drivers/i2c/busses/i2c-img-scb.c
-> @@ -75,13 +75,13 @@
->  #include <linux/init.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/of_platform.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/slab.h>
->  #include <linux/timer.h>
-> +#include <linux/units.h>
->  
->  /* Register offsets */
->  
-> @@ -1188,8 +1188,8 @@ static int img_i2c_init(struct img_i2c *i2c)
->  		i2c->bitrate = timing.max_bitrate;
->  	}
->  
-> -	bitrate_khz = i2c->bitrate / 1000;
-> -	clk_khz = clk_get_rate(i2c->scb_clk) / 1000;
-> +	bitrate_khz = i2c->bitrate / HZ_PER_KHZ;
-> +	clk_khz = clk_get_rate(i2c->scb_clk) / HZ_PER_KHZ;
->  
->  	/* Find the prescale that would give us that inc (approx delay = 0) */
->  	prescale = SCB_OPT_INC * clk_khz / (256 * 16 * bitrate_khz);
-> @@ -1207,16 +1207,16 @@ static int img_i2c_init(struct img_i2c *i2c)
->  	 * If it's between the 20-40 MHz range, there's no need to divide
->  	 * the clock to get a filter.
->  	 */
-> -	if (clk_khz < 20000) {
-> +	if (clk_khz < (20 * KHZ_PER_MHZ)) {
->  		filt = SCB_FILT_DISABLE;
-> -	} else if (clk_khz < 40000) {
-> +	} else if (clk_khz < (40 * KHZ_PER_MHZ)) {
->  		filt = SCB_FILT_BYPASS;
->  	} else {
->  		/* Calculate filter clock */
-> -		filt = (64000 / ((clk_khz / 1000) * SCB_FILT_GLITCH));
-> +		filt = (64000 / ((clk_khz / KHZ_PER_MHZ) * SCB_FILT_GLITCH));
->  
->  		/* Scale up if needed */
-> -		if (64000 % ((clk_khz / 1000) * SCB_FILT_GLITCH))
-> +		if (64000 % ((clk_khz / KHZ_PER_MHZ) * SCB_FILT_GLITCH))
->  			inc++;
->  
->  		if (filt > SCB_FILT_INC_MASK)
-> diff --git a/drivers/i2c/busses/i2c-jz4780.c b/drivers/i2c/busses/i2c-jz4780.c
-> index f771c6025b4b..ab33487a9cfc 100644
-> --- a/drivers/i2c/busses/i2c-jz4780.c
-> +++ b/drivers/i2c/busses/i2c-jz4780.c
-> @@ -16,13 +16,13 @@
->  #include <linux/init.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/sched.h>
->  #include <linux/slab.h>
->  #include <linux/time.h>
-> +#include <linux/units.h>
->  
->  #define JZ4780_I2C_CTRL		0x00
->  #define JZ4780_I2C_TAR		0x04
-> @@ -806,7 +806,7 @@ static int jz4780_i2c_probe(struct platform_device *pdev)
->  		return ret;
->  	}
->  
-> -	i2c->speed = clk_freq / 1000;
-> +	i2c->speed = clk_freq / HZ_PER_KHZ;
->  	if (i2c->speed == 0) {
->  		ret = -EINVAL;
->  		dev_err(&pdev->dev, "clock-frequency minimum is 1000\n");
+The update that mt7921_regd_update() sends before the regdomain is
+applied is kept, so that the firmware is also updated when the
+notification is skipped (device in reset, SDIO suspend).
 
+The flag is set at registration, where it is not yet known whether the
+firmware provides a CLC regdomain database. It only has an effect for
+wiphys with REGULATORY_WIPHY_SELF_MANAGED, and the notifier branch is
+gated on MT7921_REGD_SUPPORTED().
 
-> diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-> index 826abb9252e3..cbb8a30da838 100644
-> --- a/drivers/i2c/busses/i2c-mt7621.c
-> +++ b/drivers/i2c/busses/i2c-mt7621.c
-> @@ -19,6 +19,7 @@
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/reset.h>
-> +#include <linux/units.h>
->  
->  #define REG_SM0CFG2_REG		0x28
->  #define REG_SM0CTL0_REG		0x40
-> @@ -316,7 +317,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
->  	if (ret < 0)
->  		return ret;
->  
-> -	dev_info(&pdev->dev, "clock %u kHz\n", i2c->bus_freq / 1000);
-> +	dev_info(&pdev->dev, "clock %lu kHz\n", i2c->bus_freq / HZ_PER_KHZ);
->  
->  	return 0;
->  }
-> diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
-> index 0e634c23919b..4307c44b7234 100644
-> --- a/drivers/i2c/busses/i2c-mxs.c
-> +++ b/drivers/i2c/busses/i2c-mxs.c
-> @@ -25,6 +25,7 @@
->  #include <linux/dma-mapping.h>
->  #include <linux/dmaengine.h>
->  #include <linux/dma/mxs-dma.h>
-> +#include <linux/units.h>
->  
->  #define DRIVER_NAME "mxs-i2c"
->  
-> @@ -706,7 +707,7 @@ static const struct i2c_adapter_quirks mxs_i2c_quirks = {
->  static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
->  {
->  	/* The I2C block clock runs at 24MHz */
-> -	const uint32_t clk = 24000000;
-> +	const uint32_t clk = 24 * HZ_PER_MHZ;
->  	uint32_t divider;
->  	uint16_t high_count, low_count, rcv_count, xmit_count;
->  	uint32_t bus_free, leadin;
-> @@ -721,9 +722,9 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
->  		 */
->  		divider = 25;
->  		dev_warn(dev,
-> -			"Speed too high (%u.%03u kHz), using %u.%03u kHz\n",
-> -			speed / 1000, speed % 1000,
-> -			clk / divider / 1000, clk / divider % 1000);
-> +			"Speed too high (%lu.%03lu kHz), using %lu.%03lu kHz\n",
-> +			speed / HZ_PER_KHZ, speed % HZ_PER_KHZ,
-> +			clk / divider / HZ_PER_KHZ, clk / divider % HZ_PER_KHZ);
->  	} else if (divider > 1897) {
->  		/*
->  		 * limit the divider, so that max(low_count, high_count)
-> @@ -731,9 +732,9 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
->  		 */
->  		divider = 1897;
->  		dev_warn(dev,
-> -			"Speed too low (%u.%03u kHz), using %u.%03u kHz\n",
-> -			speed / 1000, speed % 1000,
-> -			clk / divider / 1000, clk / divider % 1000);
-> +			"Speed too low (%lu.%03lu kHz), using %lu.%03lu kHz\n",
-> +			speed / HZ_PER_KHZ, speed % HZ_PER_KHZ,
-> +			clk / divider / HZ_PER_KHZ, clk / divider % HZ_PER_KHZ);
->  	}
->  
->  	/*
-> @@ -754,14 +755,14 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
->  		/* fast mode */
->  		low_count = DIV_ROUND_CLOSEST(divider * 13, (13 + 6));
->  		high_count = DIV_ROUND_CLOSEST(divider * 6, (13 + 6));
-> -		leadin = DIV_ROUND_UP(600 * (clk / 1000000), 1000);
-> -		bus_free = DIV_ROUND_UP(1300 * (clk / 1000000), 1000);
-> +		leadin = DIV_ROUND_UP(600 * (clk / HZ_PER_MHZ), 1000);
-> +		bus_free = DIV_ROUND_UP(1300 * (clk / HZ_PER_MHZ), 1000);
->  	} else {
->  		/* normal mode */
->  		low_count = DIV_ROUND_CLOSEST(divider * 47, (47 + 40));
->  		high_count = DIV_ROUND_CLOSEST(divider * 40, (47 + 40));
-> -		leadin = DIV_ROUND_UP(4700 * (clk / 1000000), 1000);
-> -		bus_free = DIV_ROUND_UP(4700 * (clk / 1000000), 1000);
-> +		leadin = DIV_ROUND_UP(4700 * (clk / HZ_PER_MHZ), 1000);
-> +		bus_free = DIV_ROUND_UP(4700 * (clk / HZ_PER_MHZ), 1000);
->  	}
->  	rcv_count = high_count * 3 / 8;
->  	xmit_count = low_count * 3 / 8;
-> diff --git a/drivers/i2c/busses/i2c-npcm7xx.c b/drivers/i2c/busses/i2c-npcm7xx.c
-> index 8e75795aa3fe..acc4f51792d1 100644
-> --- a/drivers/i2c/busses/i2c-npcm7xx.c
-> +++ b/drivers/i2c/busses/i2c-npcm7xx.c
-> @@ -13,12 +13,12 @@
->  #include <linux/iopoll.h>
->  #include <linux/irq.h>
->  #include <linux/jiffies.h>
-> -#include <linux/kernel.h>
->  #include <linux/mfd/syscon.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/regmap.h>
-> +#include <linux/units.h>
->  
->  enum i2c_mode {
->  	I2C_MASTER,
-> @@ -260,8 +260,8 @@ static const int npcm_i2caddr[I2C_NUM_OWN_ADDR] = {
->  #define SCLFRQ_7_TO_8			GENMASK(8, 7)
->  
->  /* supported clk settings. values in Hz. */
-> -#define I2C_FREQ_MIN_HZ			10000
-> -#define I2C_FREQ_MAX_HZ			I2C_MAX_FAST_MODE_PLUS_FREQ
-> +#define I2C_FREQ_MIN_HZ			(10 * HZ_PER_KHZ)
-> +#define I2C_FREQ_MAX_HZ			(100 * HZ_PER_KHZ)
->  
->  struct smb_timing_t {
->  	u32 core_clk;
+mt7921_regd_channel_update() now runs after cfg80211 applied the
+regdomain, so the DISABLED flags it sets are no longer overwritten. On
+the test device (country GB) the "iw phy" channel list was identical
+before and after.
 
+Affects CLC capable PCIe and SDIO devices. USB is not affected, as CLC
+regdomain support is disabled there.
 
-> diff --git a/drivers/i2c/busses/i2c-ocores.c b/drivers/i2c/busses/i2c-ocores.c
-> index 2c87a77f4d58..860e3fd3b585 100644
-> --- a/drivers/i2c/busses/i2c-ocores.c
-> +++ b/drivers/i2c/busses/i2c-ocores.c
-> @@ -12,12 +12,12 @@
->  #include <linux/clk.h>
->  #include <linux/delay.h>
->  #include <linux/err.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/errno.h>
->  #include <linux/platform_device.h>
->  #include <linux/i2c.h>
->  #include <linux/interrupt.h>
-> +#include <linux/units.h>
->  #include <linux/wait.h>
->  #include <linux/platform_data/i2c-ocores.h>
->  #include <linux/slab.h>
-> @@ -540,9 +540,9 @@ static int ocores_i2c_of_probe(struct platform_device *pdev,
->  		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->clk),
->  				     "devm_clk_get_optional_enabled failed\n");
->  
-> -	i2c->ip_clock_khz = clk_get_rate(i2c->clk) / 1000;
-> +	i2c->ip_clock_khz = clk_get_rate(i2c->clk) / HZ_PER_KHZ;
->  	if (clock_frequency_present)
-> -		i2c->bus_clock_khz = clock_frequency / 1000;
-> +		i2c->bus_clock_khz = clock_frequency / HZ_PER_KHZ;
->  	if (i2c->ip_clock_khz == 0) {
->  		if (of_property_read_u32(np, "opencores,ip-clock-frequency",
->  						&val)) {
-> @@ -551,13 +551,13 @@ static int ocores_i2c_of_probe(struct platform_device *pdev,
->  					"Missing required parameter 'opencores,ip-clock-frequency'\n");
->  				return -ENODEV;
->  			}
-> -			i2c->ip_clock_khz = clock_frequency / 1000;
-> +			i2c->ip_clock_khz = clock_frequency / HZ_PER_KHZ;
->  			dev_warn(&pdev->dev,
->  				 "Deprecated usage of the 'clock-frequency' property, please update to 'opencores,ip-clock-frequency'\n");
->  		} else {
-> -			i2c->ip_clock_khz = val / 1000;
-> +			i2c->ip_clock_khz = val / HZ_PER_KHZ;
->  			if (clock_frequency_present)
-> -				i2c->bus_clock_khz = clock_frequency / 1000;
-> +				i2c->bus_clock_khz = clock_frequency / HZ_PER_KHZ;
->  		}
->  	}
->  
-> @@ -752,7 +752,7 @@ static int ocores_i2c_resume(struct device *dev)
->  	ret = clk_prepare_enable(i2c->clk);
->  	if (ret)
->  		return dev_err_probe(dev, ret, "clk_prepare_enable failed\n");
-> -	rate = clk_get_rate(i2c->clk) / 1000;
-> +	rate = clk_get_rate(i2c->clk) / HZ_PER_KHZ;
->  	if (rate)
->  		i2c->ip_clock_khz = rate;
->  	ret = ocores_init(dev, i2c);
-> diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-> index d3c576ca7681..ab6e4441cc63 100644
-> --- a/drivers/i2c/busses/i2c-omap.c
-> +++ b/drivers/i2c/busses/i2c-omap.c
-> @@ -31,6 +31,7 @@
->  #include <linux/pm_runtime.h>
->  #include <linux/pinctrl/consumer.h>
->  #include <linux/property.h>
-> +#include <linux/units.h>
->  
->  /* I2C controller revisions */
->  #define OMAP_I2C_OMAP1_REV_2		0x20
-> @@ -1371,7 +1372,7 @@ omap_i2c_probe(struct platform_device *pdev)
->  
->  		of_property_read_u32(node, "clock-frequency", &freq);
->  		/* convert DT freq value in Hz into kHz for speed */
-> -		omap->speed = freq / 1000;
-> +		omap->speed = freq / HZ_PER_KHZ;
->  	} else if (pdata != NULL) {
->  		omap->speed = pdata->clkrate;
->  		omap->flags = pdata->flags;
-> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-> index 9ec3beced9f9..a9a6f8617f27 100644
-> --- a/drivers/i2c/busses/i2c-rk3x.c
-> +++ b/drivers/i2c/busses/i2c-rk3x.c
-> @@ -6,7 +6,6 @@
->   * based on the patches by Rockchip Inc.
->   */
->  
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/i2c.h>
->  #include <linux/interrupt.h>
-> @@ -78,7 +77,6 @@ enum {
->  
->  /* Constants */
->  #define WAIT_TIMEOUT      1000 /* ms */
-> -#define DEFAULT_SCL_RATE  (100 * 1000) /* Hz */
->  
->  /**
->   * struct i2c_spec_values - I2C specification values for various modes
-> @@ -587,8 +585,8 @@ static int rk3x_i2c_v0_calc_timings(unsigned long clk_rate,
->  		t->bus_freq_hz = I2C_MAX_FAST_MODE_FREQ;
->  
->  	/* prevent scl_rate_khz from becoming 0 */
-> -	if (WARN_ON(t->bus_freq_hz < 1000))
-> -		t->bus_freq_hz = 1000;
-> +	if (WARN_ON(t->bus_freq_hz < (1 * HZ_PER_KHZ)))
-> +		t->bus_freq_hz = 1 * HZ_PER_KHZ;
->  
->  	/*
->  	 * min_low_ns:  The minimum number of ns we need to hold low to
-> @@ -624,8 +622,8 @@ static int rk3x_i2c_v0_calc_timings(unsigned long clk_rate,
->  	min_total_ns = min_low_ns + min_high_ns;
->  
->  	/* Adjust to avoid overflow */
-> -	clk_rate_khz = DIV_ROUND_UP(clk_rate, 1000);
-> -	scl_rate_khz = t->bus_freq_hz / 1000;
-> +	clk_rate_khz = DIV_ROUND_UP(clk_rate, HZ_PER_KHZ);
-> +	scl_rate_khz = t->bus_freq_hz / HZ_PER_KHZ;
->  
->  	/*
->  	 * We need the total div to be >= this number
-> @@ -766,8 +764,8 @@ static int rk3x_i2c_v1_calc_timings(unsigned long clk_rate,
->  		t->bus_freq_hz = I2C_MAX_FAST_MODE_PLUS_FREQ;
->  
->  	/* prevent scl_rate_khz from becoming 0 */
-> -	if (WARN_ON(t->bus_freq_hz < 1000))
-> -		t->bus_freq_hz = 1000;
-> +	if (WARN_ON(t->bus_freq_hz < (1 * HZ_PER_KHZ)))
-> +		t->bus_freq_hz = 1 * HZ_PER_KHZ;
->  
->  	/*
->  	 * min_low_ns: The minimum number of ns we need to hold low to
-> @@ -778,8 +776,8 @@ static int rk3x_i2c_v1_calc_timings(unsigned long clk_rate,
->  	spec = rk3x_i2c_get_spec(t->bus_freq_hz);
->  
->  	/* calculate min-divh and min-divl */
-> -	clk_rate_khz = DIV_ROUND_UP(clk_rate, 1000);
-> -	scl_rate_khz = t->bus_freq_hz / 1000;
-> +	clk_rate_khz = DIV_ROUND_UP(clk_rate, HZ_PER_KHZ);
-> +	scl_rate_khz = t->bus_freq_hz / HZ_PER_KHZ;
->  	min_total_div = DIV_ROUND_UP(clk_rate_khz, scl_rate_khz * 8);
->  
->  	min_high_ns = t->scl_rise_ns + spec->min_high_ns;
-> diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
-> index 35583d7f34a7..596696c205fb 100644
-> --- a/drivers/i2c/busses/i2c-s3c2410.c
-> +++ b/drivers/i2c/busses/i2c-s3c2410.c
-> @@ -7,7 +7,6 @@
->   * S3C2410 I2C Controller
->  */
->  
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  
->  #include <linux/i2c.h>
-> @@ -28,6 +27,7 @@
->  #include <linux/pinctrl/consumer.h>
->  #include <linux/mfd/syscon.h>
->  #include <linux/regmap.h>
-> +#include <linux/units.h>
->  
->  #include <asm/irq.h>
->  
-> @@ -852,13 +852,13 @@ static int s3c24xx_i2c_clockrate(struct s3c24xx_i2c *i2c, unsigned int *got)
->  	int freq;
->  
->  	i2c->clkrate = clkin;
-> -	clkin /= 1000;	/* clkin now in KHz */
-> +	clkin /= HZ_PER_KHZ;	/* clkin now in KHz */
->  
->  	dev_dbg(i2c->dev, "pdata desired frequency %lu\n", pdata->frequency);
->  
->  	target_frequency = pdata->frequency ?: I2C_MAX_STANDARD_MODE_FREQ;
->  
-> -	target_frequency /= 1000; /* Target frequency now in KHz */
-> +	target_frequency /= HZ_PER_KHZ; /* Target frequency now in KHz */
->  
->  	freq = s3c24xx_i2c_calcdivisor(clkin, target_frequency, &div1, &divs);
->  
-> diff --git a/drivers/i2c/busses/i2c-sh7760.c b/drivers/i2c/busses/i2c-sh7760.c
-> index ba0cbb36ab15..33658ca4f522 100644
-> --- a/drivers/i2c/busses/i2c-sh7760.c
-> +++ b/drivers/i2c/busses/i2c-sh7760.c
-> @@ -17,6 +17,7 @@
->  #include <linux/slab.h>
->  #include <linux/io.h>
->  #include <linux/module.h>
-> +#include <linux/units.h>
->  
->  #include <asm/clock.h>
->  #include <asm/i2c-sh7760.h>
-> @@ -408,7 +409,7 @@ static int calc_CCR(unsigned long scl_hz)
->  	scgdm = cdfm = m1 = 0;
->  	for (cdf = 3; cdf >= 0; cdf--) {
->  		iclk = mck / (1 + cdf);
-> -		if (iclk >= 20000000)
-> +		if (iclk >= (20 * HZ_PER_MHZ))
->  			continue;
->  		scgds = ((iclk / scl_hz) - 20) >> 3;
->  		for (scgd = scgds; (scgd < 63) && scgd <= scgds + 1; scgd++) {
-> @@ -496,7 +497,7 @@ static int sh7760_i2c_probe(struct platform_device *pdev)
->  	OUT32(id, I2CFCR, FCR_RFRST | FCR_TFRST);
->  	OUT32(id, I2CFSR, 0);
->  
-> -	ret = calc_CCR(pd->speed_khz * 1000);
-> +	ret = calc_CCR(pd->speed_khz * HZ_PER_KHZ);
->  	if (ret < 0) {
->  		dev_err(&pdev->dev, "invalid SCL clock: %dkHz\n",
->  			pd->speed_khz);
-> diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-> index 1aefa1bb54ce..1f4287808648 100644
-> --- a/drivers/i2c/busses/i2c-sh_mobile.c
-> +++ b/drivers/i2c/busses/i2c-sh_mobile.c
-> @@ -18,13 +18,13 @@
->  #include <linux/init.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/slab.h>
->  #include <linux/string_choices.h>
-> +#include <linux/units.h>
->  
->  /* Transmit operation:                                                      */
->  /*                                                                          */
-> @@ -267,8 +267,6 @@ static int sh_mobile_i2c_init(struct sh_mobile_i2c_data *pd)
->  	unsigned long i2c_clk_khz;
->  	u32 tHIGH, tLOW, tf;
->  
-> -	i2c_clk_khz = clk_get_rate(pd->clk) / 1000 / pd->clks_per_count;
-> -
->  	if (pd->bus_speed == I2C_MAX_STANDARD_MODE_FREQ) {
->  		tLOW	= 47;	/* tLOW = 4.7 us */
->  		tHIGH	= 40;	/* tHD;STA = tHIGH = 4.0 us */
-> @@ -283,6 +281,8 @@ static int sh_mobile_i2c_init(struct sh_mobile_i2c_data *pd)
->  		return -EINVAL;
->  	}
->  
-> +	i2c_clk_khz = clk_get_rate(pd->clk) / HZ_PER_KHZ / pd->clks_per_count;
-> +
->  	pd->iccl = sh_mobile_i2c_iccl(i2c_clk_khz, tLOW, tf);
->  	pd->icch = sh_mobile_i2c_icch(i2c_clk_khz, tHIGH, tf);
->  
-> diff --git a/drivers/i2c/busses/i2c-stm32f4.c b/drivers/i2c/busses/i2c-stm32f4.c
-> index 48c95e09e86e..898f3dd4ebf9 100644
-> --- a/drivers/i2c/busses/i2c-stm32f4.c
-> +++ b/drivers/i2c/busses/i2c-stm32f4.c
-> @@ -27,6 +27,7 @@
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/reset.h>
-> +#include <linux/units.h>
->  
->  #include "i2c-stm32.h"
->  
-> @@ -91,7 +92,6 @@
->  #define STM32F4_I2C_MIN_STANDARD_FREQ	2U
->  #define STM32F4_I2C_MIN_FAST_FREQ	6U
->  #define STM32F4_I2C_MAX_FREQ		46U
-> -#define HZ_TO_MHZ			1000000
->  
->  /**
->   * struct stm32f4_i2c_msg - client specific data
-> @@ -154,7 +154,7 @@ static int stm32f4_i2c_set_periph_clk_freq(struct stm32f4_i2c_dev *i2c_dev)
->  	u32 cr2 = 0;
->  
->  	i2c_dev->parent_rate = clk_get_rate(i2c_dev->clk);
-> -	freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_TO_MHZ);
-> +	freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_PER_MHZ);
->  
->  	if (i2c_dev->speed == STM32_I2C_SPEED_STANDARD) {
->  		/*
-> @@ -186,7 +186,7 @@ static int stm32f4_i2c_set_periph_clk_freq(struct stm32f4_i2c_dev *i2c_dev)
->  
->  static void stm32f4_i2c_set_rise_time(struct stm32f4_i2c_dev *i2c_dev)
->  {
-> -	u32 freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_TO_MHZ);
-> +	u32 freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_PER_MHZ);
->  	u32 trise;
->  
->  	/*
-> diff --git a/drivers/i2c/busses/i2c-synquacer.c b/drivers/i2c/busses/i2c-synquacer.c
-> index b34dd9b5c793..da4a1e1b7eb0 100644
-> --- a/drivers/i2c/busses/i2c-synquacer.c
-> +++ b/drivers/i2c/busses/i2c-synquacer.c
-> @@ -12,7 +12,6 @@
->  #include <linux/i2c.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  #include <linux/sched.h>
-> @@ -64,7 +63,7 @@
->  #define SYNQUACER_I2C_BC2R_SDAS		BIT(5)	// SDA Status
->  
->  /* PCLK frequency */
-> -#define SYNQUACER_I2C_BUS_CLK_FR(rate)	(((rate) / 20000000) + 1)
-> +#define SYNQUACER_I2C_BUS_CLK_FR(rate)	(((rate) / (20 * HZ_PER_MHZ)) + 1)
->  
->  /* STANDARD MODE frequency */
->  #define SYNQUACER_I2C_CLK_MASTER_STD(rate)			\
-> @@ -73,7 +72,7 @@
->  #define SYNQUACER_I2C_CLK_MASTER_FAST(rate)			\
->  	DIV_ROUND_UP((DIV_ROUND_UP((rate), I2C_MAX_FAST_MODE_FREQ) - 2) * 2, 3)
->  
-> -/* (clkrate <= 18000000) */
-> +/* (clkrate <= 18 MHz) */
->  /* calculate the value of CS bits in CCR register on standard mode */
->  #define SYNQUACER_I2C_CCR_CS_STD_MAX_18M(rate)			\
->  	   ((SYNQUACER_I2C_CLK_MASTER_STD(rate) - 65)		\
-> @@ -90,7 +89,7 @@
->  /* calculate the value of CS bits in CSR register on fast mode */
->  #define SYNQUACER_I2C_CSR_CS_FAST_MAX_18M(rate)		0x00
->  
-> -/* (clkrate > 18000000) */
-> +/* (clkrate > 18 MHz) */
->  /* calculate the value of CS bits in CCR register on standard mode */
->  #define SYNQUACER_I2C_CCR_CS_STD_MIN_18M(rate)			\
->  	   ((SYNQUACER_I2C_CLK_MASTER_STD(rate) - 1)		\
-> @@ -112,11 +111,11 @@
->  					& SYNQUACER_I2C_CSR_CS_MASK)
->  
->  /* min I2C clock frequency 14M */
-> -#define SYNQUACER_I2C_MIN_CLK_RATE	(14 * 1000000)
-> +#define SYNQUACER_I2C_MIN_CLK_RATE	(14 * HZ_PER_MHZ)
->  /* max I2C clock frequency 200M */
-> -#define SYNQUACER_I2C_MAX_CLK_RATE	(200 * 1000000)
-> +#define SYNQUACER_I2C_MAX_CLK_RATE	(200 * HZ_PER_MHZ)
->  /* I2C clock frequency 18M */
-> -#define SYNQUACER_I2C_CLK_RATE_18M	(18 * 1000000)
-> +#define SYNQUACER_I2C_CLK_RATE_18M	(18 * HZ_PER_MHZ)
->  
->  #define SYNQUACER_I2C_SPEED_FM		400	// Fast Mode
->  #define SYNQUACER_I2C_SPEED_SM		100	// Standard Mode
-> diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-> index ab7916745ad3..edc8d4a64270 100644
-> --- a/drivers/i2c/busses/i2c-xiic.c
-> +++ b/drivers/i2c/busses/i2c-xiic.c
-> @@ -15,7 +15,6 @@
->  /* Supports:
->   * Xilinx IIC
->   */
-> -#include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/errno.h>
->  #include <linux/err.h>
-> @@ -31,6 +30,7 @@
->  #include <linux/pm_runtime.h>
->  #include <linux/iopoll.h>
->  #include <linux/spinlock.h>
-> +#include <linux/units.h>
->  
->  #define DRIVER_NAME "xiic-i2c"
->  #define DYNAMIC_MODE_READ_BROKEN_BIT	BIT(0)
-> @@ -421,7 +421,7 @@ static int xiic_setclk(struct xiic_i2c *i2c)
->  	if (!i2c->i2c_clk || !i2c->input_clk)
->  		return 0;
->  
-> -	clk_in_mhz = DIV_ROUND_UP(i2c->input_clk, 1000000);
-> +	clk_in_mhz = DIV_ROUND_UP(i2c->input_clk, HZ_PER_MHZ);
->  
->  	switch (i2c->i2c_clk) {
->  	case I2C_MAX_FAST_MODE_PLUS_FREQ:
+Tested on an MT7922 PCIe (14c3:0616) with a regulatory domain set by
+the user before the module was loaded, with later regulatory changes,
+and with suspend and resume.
 
-Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com> # i2c-cgbc.c
+Fixes: 9b80bd9cab40 ("wifi: mt76: mt7921: add regulatory wiphy self manager support")
+Signed-off-by: James Beesley <moo@sillymoo.dev>
+---
+Found on a Lenovo Legion Go (MT7922, 14c3:0616) running SteamOS 3.10.1,
+kernel 7.3.1 (Valve neptune-73), which carries 9b80bd9cab40. The mt7921
+regd code in current mainline is the same and this patch applies to it
+unchanged, but I have only been able to run it as out-of-tree modules
+built against that 7.3.1 kernel.
 
--- 
-Best Regards,
-Thomas Richard
+How it shows up: after boot or a module reload the device cannot
+authenticate to 6 GHz APs that enforce a minimum RSSI ("send auth ...
+try 1/3" to "3/3" with no reply), and
+/sys/kernel/debug/ieee80211/phyX/mt76/txpower_sku reads 0 in the "user"
+row on every band. "ip link set down/up" and "iw set txpower" do not
+change it; "iw reg set US" followed by "iw reg set GB" does. kprobes at
+module load showed mt76_connac_get_ch_power() returning 0 for all 63
+enabled channels during the regd update, and 44 in later calls from
+__mt7921_start().
+
+Not tested: a cold boot with no regulatory domain set, the scan
+triggered automatic country path, chip reset, SDIO devices, and a
+kernel with lockdep enabled (the kernel I can run has PROVE_LOCKING
+off), so I would appreciate a careful look at the locking.
+
+The update sent before the regdomain is applied is kept on purpose, so
+each change is sent twice. I can send a version that drops the first
+send if that is preferred.
+
+Unrelated to this patch, but seen while reading the code: the CLC does
+not appear to be sent to the firmware again after a chip reset.
+
+Disclosure: this patch was developed with the help of an AI coding
+assistant (Claude). I have reviewed it and tested it on my own
+hardware as described above.
+
+GitHub: https://github.com/beaglemoo
+
+ drivers/net/wireless/mediatek/mt76/mt7921/init.c |  1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/regd.c | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+@@ -229,6 +229,7 @@
+ 		return ret;
+ 
+ 	hw->wiphy->reg_notifier = mt7921_regd_notifier;
++	hw->wiphy->flags |= WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER;
+ 	dev->mphy.sband_2g.sband.ht_cap.cap |=
+ 			IEEE80211_HT_CAP_LDPC_CODING |
+ 			IEEE80211_HT_CAP_MAX_AMSDU;
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
+@@ -138,6 +138,31 @@
+ 	struct mt76_connac_pm *pm = &dev->pm;
+ 	struct mt76_dev *mdev = &dev->mt76;
+ 
++	/* cfg80211 has applied the regdomain passed to
++	 * regulatory_set_wiphy_regd(), so the channel state is valid now.
++	 * Redo the firmware update, unless the regdomain is not the one
++	 * requested last (world fallback, or a newer request is pending).
++	 */
++	if (req->initiator == NL80211_REGDOM_SET_BY_DRIVER &&
++	    MT7921_REGD_SUPPORTED(&dev->phy)) {
++		if (memcmp(req->alpha2, mdev->alpha2, 2) ||
++		    dev->hw_full_reset ||
++		    !test_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state))
++			return;
++
++		/* only the PCIe resume path sends the update */
++		if (pm->suspended) {
++			if (mt76_is_mmio(mdev))
++				dev->regd_change = true;
++			return;
++		}
++
++		dev->regd_change = true;
++		mt7921_mcu_regd_update(dev, mdev->alpha2, ENVIRON_ANY);
++
++		return;
++	}
++
+ 	if (req->initiator == NL80211_REGDOM_SET_BY_USER &&
+ 	    !dev->regd_user)
+ 		dev->regd_user = true;
 
 
