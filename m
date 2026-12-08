@@ -2,108 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF7C606A33E
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 15:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1B0606A33A
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4etyj9jm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8vsDlS8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T+zsvVfY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGFm6XLR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=; b=4etyj9jmd/7bpMnZroOvKmgsSS
-	ABig2VAZh/Y8nDDIFgDKoBmhDPjlIaFqXko/fvWnT1TfB9dSFmgGe+HsGJj7BswfyyOjHJn1SMo0B
-	+kAZFLwHGcorXVzsEIStqcEn6a3GSLtLcEX1kb0Pt5hzm6iORMUSfCD4uKSumh79/1l/R1XUm/hbe
-	PQDb/aTn4CoaqkAlKtcKDA6nDv0tfv+hb+7ix8f/yyKsguwsdJXXoLpc0i1arZ0vLy06LU18/a1lp
-	dI0qttA8KlJjnq0hLLPt7uW+8Vfh3QbAdSxXZVuA3oY7TvxJcUks21NWAtrVPR1xZhMMxSdSKEKFF
-	x/rLiY+A==;
+	bh=4f6BK+w6jT+Xs6MzYnFg2FWLIgPrvNwii7JwZ2Q0pCU=; b=T+zsvVfYIzzqNhFmhEYa+HExM1
+	oZ97lrpW1Dj0cya2lXtbA/Py5IFHDbm99u1Pq/tKNQorVq9COQVGtTBXRl3CzN2Pk4JOCpfeLyhfB
+	pHPO4/4D+Vt5ObGU1kYfDPiDKNZV0fKBZe0Qa2J3LmPh+hHiJ5pbbGcUU28ZG38ie6jxAH+krxgYG
+	JeEkxy/iAVu8IM9E8vjA+9iyUv4bN4Jl25RA0KQX1Ag39XTiVCXZ+wfWmTgZEwOWcgFWTmwgHAh3c
+	7MRqXnfv0wjnD1k4jgFJU41LjNoyQyztpf00iwAwjYrid5aYiGBbzMpF79wsRoenM8SafqNEJsNmc
+	FBY00APg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax9n-00000009PhR-0ZWr;
-	Tue, 08 Dec 2026 15:31:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaxOf-00000009TM4-052I;
+	Tue, 08 Dec 2026 15:46:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax9j-00000009Pfd-1wYG;
-	Tue, 08 Dec 2026 15:31:04 +0000
+	id 1xaxOb-00000009TKW-3L1f;
+	Tue, 08 Dec 2026 15:46:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E634544551;
-	Tue,  8 Dec 2026 15:31:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DD8D76267D;
+	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796743862;
-	b=dG8EzSLsUk6jAAsVLZiHJNsKXKdjqyFN+mDxmS3KkYxClwlUBtiS9xtuF4/tkgVOXW4l
-	 UhUk3/qN5l/zbOnLMneVyKrAHbsiRQyRZNLZnEgZ1Y135MEPnoE+3q77J4afZ6ZZaQHOl
-	 Pay+qRhbYyaL4Rb5PsuWZPbaQak2+LClry3vWKoym3xX4RC/fTlGtlvYoCwz80qP4tKcD
-	 Prjm/oJdirqcTYxLxAfUyzdPumNIeygJcMYa0vQ9hk250VPQ/RdMq5zwJ6JBiJJbMMwB8
-	 kUALphUdV5bAXNCqRdzaST/RSdLtVLsha5uuBcwUD/2vyvfVHBTIOAw9wh4eMNeXhXw==
+	t=1796744784;
+	b=i2Ii8Iln21FVBcwE+T7YuOmyIfuxl2wfu1SVU490mrbpj8N2+wa1DmDlDJwOuU0UDY9+
+	 53S+EnoxQPUIXTT2Q2WuP+KEPC4X46tZhvaOpXcpjekOlz3URK/irNaWrRC9jwYviyIAB
+	 dzAFnZG7HhDy9sTNsJnPgSpo7qINy2hMwDuhS7v6HYGoMPpV8E8SbRUucfXB2yagEMrr+
+	 XZXbUlaSXekppcH8A+yL3A3c5f0gN81uDHkN/xfU7BU1/Rq64WVGP3HBBE00vgLR65bri
+	 Nf7fRXYdUBmZFB7NAGSxnG0St5xziH9L8k4NcM/26X8a3jCRM4Du/Qmi+Xns+wQbMug==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796743862;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=;
-	b=daTE0ZUnAf5ZYubQf+sgEHEUv5N/xzPzCFFPqv7mKeszTe+14CyhAe/4aZ8JvdZs253a
-	 KqYjRoObnHyqniJoWaE0qRcje4rlmCjqn1mwViz2BWya3fHil7gbn54sAMrQXYTLpEZyn
-	 WVAWdMOpTBFVhvIP7REVZR9W/i9OLyBYY9y3bVx/z+EqVF48jHbvWQqs9aiogT9TFLAfC
-	 c9dMkfyP1L9gTkBhwa7sgGZzvzagzpj1BOd4GLjPep1rYPgfEqrgZU0XrlyaclygzpL1B
-	 6bLChEpW6oZAraPRNZ0GjyT6fXwFYgs2Y098bckNbfCMvwFjmyKelLENduwtL9Ju2WA==
+	c=relaxed/relaxed; t=1796744784;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4f6BK+w6jT+Xs6MzYnFg2FWLIgPrvNwii7JwZ2Q0pCU=;
+	b=denA3FYp/azUxQ59+B2G/bN5+K4ri32GvFbM1zLHlS1W/LU9VuKyeuNg2yxCFkOyr/VN
+	 X6YrLj5mn99FzIOCsaSSAaU8RLby0J2l/vQjHvoz6e05xnY5k/uuG6iaae0U8Hhn8GUpZ
+	 6MwRnQUw0YFD9k8JDJVVAgTbLwa9o1Cb+bdMT1emf9/YKt8S13udtv4rnmdUHKnBJPFPD
+	 nSFgAf7qon/gdxca2DMC2enNcRew5WLtKTHHe9NEjAGvJrhSdJu8hYSRxlBr0LFamXtgM
+	 tam9pzX7UzY7JmjEz39rLJSc2tSIqWMISQYseOU60YJXJKRsKs2xF095NmBThuQIyRQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A1761F00A07;
-	Tue,  8 Dec 2026 15:31:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F174A1F0092B;
+	Tue,  8 Dec 2026 15:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743862;
-	bh=kjNDcYxBFj3eRnjTb/rJS+fT9c3G+SlWvsUFX4PZyl8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N8vsDlS8pXLYO+PeeQNz1gyv2EYF6/8LCZVLuTJ0dv9Nuf19AIpAtUHJwneDMGoFw
-	 Coukq91PPE/emwuG9YAh72gCRAgXF7VOucER4fupgMLxMd+VEZys+4PhLCjF9paKgT
-	 ZlPTjTNWDe467Pp5a5oDHwWs4rlo4irqS78kBbahYvtYqSAPKwS1Y4rS+rmIEgEHzL
-	 V8+ZMc1yn9nQHe72NPb+RrZizWm/hSFktRmJK/pcaLB34QIxsTFnnhfaq3OQmhGJqH
-	 xtMvkiWER11xDJ1o0ZLjIfdL5mwwqIr+SwahBNJLXxz65tMoWyjo9WSvMp18k5J7zN
-	 aroJIWplmMTcQ==
+	s=k20260515; t=1796744784;
+	bh=4f6BK+w6jT+Xs6MzYnFg2FWLIgPrvNwii7JwZ2Q0pCU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cGFm6XLR2vTig22LH2VBKOisOvugzfJHyeroep7j9J3gvdQhZYXN3YVgZLUv1kGn/
+	 feosEiSqISfZ35wIzK63bXf0KhYdAtvYh/bOS5lMei+b6Jwqiu94MUrxNvMR59276H
+	 AmZBlsT+G8n+s/Jqp2Q3pDwjwgYKy5Jc71tgvHw13f+ghGkJS/q1iwMaZHHT5QN7Xm
+	 bAHKoYfLVKITQ02Rk0PhkY3FkNXolx+2Ks0Fr/YJWYj5FZIKUD7JwJdcUeYUlW9Zts
+	 0q0KOsKYCdQAQ1+vhtuaNe7i0I4vh07Ayd0/pdvD/xNnKzFXZzw9USw2Iemrv/P2hG
+	 Ripc8FBwKadyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7F9051384;
-	Tue,  8 Dec 2026 15:31:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 71E5C513BF;
+	Tue,  8 Dec 2026 15:46:23 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:30:34 +0000
-Subject: [PATCH net 1/2] net: ethernet: mtk_eth_soc: fix PDMA TX buffer
- ownership
+Subject: [PATCH RFC net-next 0/3] net: ethernet: mtk_eth_soc: add support
+ for the MT7620A/N frame engine
+Date: Tue, 08 Dec 2026 15:46:06 +0000
+Message-Id: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NSwrCMBRFt1Le2IdptB+dCi7AqThI4q2NYNQkS
+ qF07yYWOrzfM1KAtwi0L0by+Npgny6JclWQ6ZW7ge01aZJC1qUULT9iU0vBiD28Q2TfGV7CVrW
+ N2FTbGruK0sXLo7PD//5Mp+Mhe3nkMES6zIXw0XeYmCE51iqAtVfO9NmacesOnKoe77DAaJp+T
+ QOdmb4AAAA=
+X-Change-ID: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796743860; l=4554;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744782; l=2518;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=TsTOq6ya/sH1/Rekb/dIiJIklIkV/kZFMicAZELKx8o=;
- b=mluZQywsIdo7HBei8+ETqGZljdithHjtqDA7YH05iIVKccr4TYbRxpsCBnOVDUqeWYeepKVXc
- MRoIfm5u1bGC9we4Afk+PuXmG9TEHNgsBm1xLNvWpC7iu5cwywinFbt
+ bh=AJeuFupqG6ht/E3OKjDe/KP810IcY30Q+LKFZTOkhKo=;
+ b=qQaRtua4vC17NALG2cptwoI19EuJ5vi2iX5Cm4FNKrf3YLTSE+I+9n/wHO+s4fEstYCHzvFAP
+ Lx6esSv5qBpByxlO1QGxil7x15C9mCwhgMTxUXS0UDAMRSYtC8ODdqy
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,136 +123,67 @@ Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+The MT7620A and MT7620N use legacy PDMA descriptors and a single MAC
+connected to the integrated switch. The switch owns the MDIO bus.
+This series describes the frame engine in DT, adds support to
+mtk_eth_soc and exposes the twelve clear-on-read CPU GDM1 counters
+through ethtool. The driver enables RX checksum offload. TX checksum
+and segmentation offloads depend on the silicon revision and are
+deferred, along with switch tagging and PPE support.
 
-PDMA packs two DMA buffers into each descriptor and completes
-descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
-the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
-as soon as its first descriptor completes, while later descriptors still
-point at its fragments.
+Feedback on the fixed internal MAC link in the binding and the split
+between software interface statistics and the CPU GDM1 counters would
+help shape the next revision.
 
-Keep the skb on the last descriptor of the frame instead. QDMA keeps
-its current placement.
+The series applies to the mt7620/fe-prereqs-20261208 branch at:
 
-The same function has three related problems on the PDMA path:
+  https://github.com/dormancygrace/net-next.git
 
-- The descriptor slot is chosen from the fragment index, so a fragment
-  that is split because it exceeds the maximum buffer length reuses a
-  slot that is already populated. Alternate on the number of mapped
-  segments instead.
+That branch starts at net-next 32f501970f1d. It includes Ho Jie Feng's
+PDMA index reset and clock mask fixes (patches 1 and 7 of the RT3883
+series [1]), the two PDMA TX fixes posted to net [2], and three local
+changes for RX checksum toggling, probe cleanup and MAC removal. Alex
+Guo has posted a fix for the overlapping probe cleanup path [3].
+These prerequisites are available on the branch for testing.
 
-- The error unwind stops at the descriptor that was about to be used.
-  When that descriptor is the ring tail it has not been mapped, and
-  when the failing segment shares the previous descriptor, that
-  descriptor is skipped. Track the last descriptor that was actually
-  mapped and unwind through it.
+The driver object builds on little-endian MIPS and arm64 with W=1 and
+KCFLAGS=-Werror. The MediaTek Ethernet directory also builds with W=1
+under x86 allmodconfig and allyesconfig. The Ethernet binding passes
+dt_binding_check and validates the WE826-T2 DTB from the integration
+tree. Previous traffic and interface lifecycle tests on a WE826-T2
+used the full integration tree. Hardware testing of this standalone
+revision is pending.
 
-- The linear head is mapped with dma_map_single() but unmapped with
-  dma_unmap_page(). Use the matching call; fragments keep the page API.
+OpenAI Codex assisted with the driver changes, series preparation and
+validation.
 
-These were found by code inspection while preparing MT7620 support,
-which uses the same PDMA path with scatter-gather. They have not been
-reproduced on MT7628/MT7688 hardware.
+[1] https://patchwork.kernel.org/series/1233007/
+[2] https://patchwork.kernel.org/series/1235858/
+[3] https://patchwork.kernel.org/series/1234587/
 
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 30 ++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+Gleb Pesin (3):
+      dt-bindings: net: mediatek,net: add the MT7620 frame engine
+      net: ethernet: mtk_eth_soc: add the MT7620A/N frame engine
+      net: ethernet: mtk_eth_soc: expose the MT7620 CPU GDM1 counters
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 6c8b039fad41..afc92e39c5fa 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1422,10 +1422,16 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 		}
- 	} else {
- 		if (dma_unmap_len(tx_buf, dma_len0)) {
--			dma_unmap_page(eth->dma_dev,
--				       dma_unmap_addr(tx_buf, dma_addr0),
--				       dma_unmap_len(tx_buf, dma_len0),
--				       DMA_TO_DEVICE);
-+			if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
-+				dma_unmap_single(eth->dma_dev,
-+						 dma_unmap_addr(tx_buf, dma_addr0),
-+						 dma_unmap_len(tx_buf, dma_len0),
-+						 DMA_TO_DEVICE);
-+			else
-+				dma_unmap_page(eth->dma_dev,
-+					       dma_unmap_addr(tx_buf, dma_addr0),
-+					       dma_unmap_len(tx_buf, dma_len0),
-+					       DMA_TO_DEVICE);
- 		}
- 
- 		if (dma_unmap_len(tx_buf, dma_len1)) {
-@@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	const struct mtk_soc_data *soc = eth->soc;
--	struct mtk_tx_dma *itxd, *txd;
-+	struct mtk_tx_dma *itxd, *txd, *last_mapped;
- 	struct mtk_tx_dma *itxd_pdma, *txd_pdma;
- 	struct mtk_tx_buf *itx_buf, *tx_buf;
- 	int i, n_desc = 1;
-@@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		     k++);
- 
- 	/* TX SG offload */
-+	last_mapped = itxd;
- 	txd = itxd;
- 	txd_pdma = qdma_to_pdma(ring, txd);
- 
-@@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			bool new_desc = true;
- 
- 			if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
--			    (i & 0x1)) {
-+			    !(k & 0x1)) {
- 				txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
- 				txd_pdma = qdma_to_pdma(ring, txd);
- 				if (txd == ring->last_free)
-@@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 
- 			setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
- 				     txd_info.size, k++);
-+			last_mapped = txd;
- 
- 			frag_size -= txd_info.size;
- 			offset += txd_info.size;
- 		}
- 	}
- 
-+	/* PDMA completes descriptors individually. Keep the skb until all
-+	 * of its mapped fragments have been consumed.
-+	 */
-+	if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
-+		itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
-+
- 	/* store skb to cleanup */
- 	itx_buf->type = MTK_TYPE_SKB;
- 	itx_buf->data = skb;
-@@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
- 			itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
- 
-+		if (itxd == last_mapped)
-+			break;
- 		itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
- 		itxd_pdma = qdma_to_pdma(ring, itxd);
--	} while (itxd != txd);
-+	} while (true);
- 
- 	return -ENOMEM;
- }
+ .../devicetree/bindings/net/mediatek,net.yaml      |  49 ++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c        | 346 ++++++++++++++++++++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h        |   8 +
+ 3 files changed, 384 insertions(+), 19 deletions(-)
+---
+base-commit: 16442823c8cff3db0768358c89d0f44bff5f2ea5
+change-id: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
 
--- 
-2.53.0
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
 
