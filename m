@@ -2,124 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7527B606A31D
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 19:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4A1606A33E
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 19:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4A2YTP10;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHgZpdAV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yey/ktyB;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky3mmZuU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=; b=4A2YTP10B5l+ARpOIJUuZLOOus
-	SmQ0yuANNjTLhzse//yyDYN8ReU9+8wGcfpOkBNYYcN/7kGXWs//7R+LlH6Pg1pLbk1lSih/MJyq9
-	OTJiBKhcHOwda2egmicrRTrNVNrwdGt/WKFMTNe3z7lskZURVeJe2LGvmExtERPw2vcD3lmZbmIcY
-	HTTRP6vVB32pRenYvHVeiGfXNY7qb5rs/5hs2O6HOG+UQE52ItJvXIu0CHAIX/Tt8wIXoEfHbRhrW
-	P1XvFdEmcMVSo2ya/HGo4cZNM1ajqhgZ0RCEQieR/fQTUCqjlRZQHQ85wrVbOl7pvhNwN3iOGQoFE
-	LuKS0Jdw==;
+	bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=; b=yey/ktyBO/YJnBSXZ8XVc1L1d4
+	9t2e9Jrsnn+PPGY5jSc4llkT+2b46o9pZUwLmBteWhju0eV5tpVPAGc/XNhtMzKeGkfEZe0RlbeSK
+	p9kL3FCHEcwaQvdRXjr/BphKg9TtudlyK00fkk0g5PHplTkcpTWmIVFlD0v0z7eEaKuIZ49LH6uAj
+	4qbNp1rm+QEIzf2kqq4rMgcU/lGelRjYCSoR9STEN6jUI7rQQpYeMsLJStxg74IO1S77qgaigJaw7
+	rW3sPIUObOMJUk/8rrSgb/6Q0uBs+x4ryl4yuYG/3du8QBnc0lXg7eipcAgY8rdsUvzkauS+Uhkvk
+	LELUjL0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb19T-0000000ABi3-3gAg;
-	Tue, 08 Dec 2026 19:47:04 +0000
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+	id 1xb1Gk-0000000ACP2-03mA;
+	Tue, 08 Dec 2026 19:54:34 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb19P-0000000ABgg-2VTp
-	for linux-mediatek@lists.infradead.org;
-	Tue, 08 Dec 2026 19:47:01 +0000
-Received: by mail-yw1-x112f.google.com with SMTP id 00721157ae682-8b4e18369c8so1789677b3.2
-        for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 11:46:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759218; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R8sU5ssUIhwd0Hs7krx0LFp9Lb269Ku/6KWa0W3D1F/GJtF0+BO5dPQFnRy2DWfbre
-         /89JreYNd76jMEul1VP1MYQMb8Gzng+1hdcWwcPRNBGW/w9hi2eE3/sp7KSe1+Hk0oqX
-         w0IP+6/1JgNvVq6CFwjREhkiiElXiyC0pD69VaZcki0vChthYpK2nQf/TMvd5TCOcuRL
-         kbyudCGpgozwl4we4xjARKwQ4kBZ9BKvmI4JKftSPLSPWdovxU/s64IOZfNlwnju636E
-         Yoyb5gvYfTpDkC9ZO64su4KzV2X/ubNCO59XsSZo+ihoc6YKMjJW6A2eOYJJzlYgSpvz
-         pz0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        fh=o8FvuguflNd6AROoF4+9NwdNjZ9XT2XAydZd7j+KyBo=;
-        b=UXwYSIvue5LcM9UluiEIfCUPPGiA45ug6lZTUCEDGkNDqaXUiZL2jvSU89WfUy6OQ+
-         0omut2Zj6tbb3nsYzrtk0mMAVU9I0wTfEUc9OPiFrUGotwZWHZNk0ZYb/FcgWM0N7PGD
-         M4tMH5Q9zT3eiAjZaAOhVoVKeFiEnZQq3i8uQ2bmrdVV/zxlYOd2xIsJMUIi9SU+CII3
-         XoMWMpUThQcjoapylOSh/aSXGqtr72QPTvqzbYZyTLzLszLpKg4nyRacVz7Wt8OBTts8
-         meZDcVJcaVUeLwuttwweCX+ZrVGhTEjUug3tb8RPgNgY4ZjyEGWswiXevetO5+uV3Y7S
-         Lhsw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759218; x=1797364018; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=yHgZpdAVWEKMu+mNJ64hnyeSNt05eZc2//2Dy48euKtJjJiEjKtNl2SO4tNWjlRhKR
-         spQ2TXJncKhTjZZ07NL3Z/geY/cCyMNSlMW411+7xOFjbtPktIb5OKo00951V3kfuULt
-         gPj+TMLqBK1H+uPv0lkMeR9jnviutNUry7pqlow8AT+ZPP4lPhrW6hYNOx8Gk6JA5mWf
-         G8MgLh0ts3U2OCFNpZH/ctNdbheN5amu4UCYO0jCjPx6hAeZPg7P/xjDk42tjoskW6P8
-         2RfXVsRCWMusJQg0JGo+K2YGCjjaLUW61fHgIn81fGttCxPCPwIZn1NE8hvuy5JweaSd
-         ZhvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759218; x=1797364018;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=UXpjT69nh9sGEnydf26q8Gi1Iw+ONC7kPkJU2bsadtbFra+i+fBC2cjE0SyMtrihWz
-         HgY6EVk5721MnDIVdt/pTODgPR5NMcqkk/HQEclAL2a2PI2+LX3Z7pb+vbQGRIKRWELT
-         fFLakDxkKxE0N2N8T6ksMOeeQoHRSC6WiOdJug151f9Dr98hkRCNQKtWxPPHBnfEy1vd
-         FQzS3MeoLciPNpv8l790tnKONbmv1Rk6S7Sgfl9etQN4e0tHDz8D4GgvcLPB8c4OJsZB
-         DJ4BhgKyqvFYifo3IbqI859dU/VKJoNfJJRGDg9hUxZLBwBasBEyMo9cKtpFq84CbkLM
-         Qd7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHRD4J99C2Tih7RIc0AnyAfdLBbEUNZf2q+q7wDOwh2RgTa4SCTrLLL6XQ2+5DfzIQ2kkXKpktvyv4emwa0Xg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHol0NGK1ANjVQNmYwb86uLVNgMJha3ONF+mTEeJPGCTygSSSk5
-	tZKVeB7WlrKhx4iIJLwkQ55j3ZuTt1TwraD4P+vuiYtbejYqN3qaKK5I2Bb7YB7Mif2E/qk/jAE
-	IXWTcxru4d8vJpyynwfqrXSHN8bpzZak5YCBe
-X-Gm-Gg: AZFdTZcYZBBVUrusI8z9TPD07FSFG9CpYrix/KGpPMx/xq940+BX+xJBkkMy2AiDRVv
-	cz0d+3OejgP0liTyr/5+eEuR71Z2+fdhOAjcbkcooIOncjEKu5iJP/czRCOThXMA2Rxvl8LUafP
-	lxt0lwzSd7YsJcSReLTjmm+7DNoANIOhgUa2wLjAJpdPHMdVvmPEqhaXGmHso3tsRHdQImNVsGb
-	5qT5uWnzJO7Q1NfC7I34LWZs5GkQ5NlNieNiP1Ynt3+B+99vxzZ+/h/XNyZR0YUmPiotTJSIIx1
-	11/z4Y3yPDCe3VSnDWZ/K6Zi6A9midQl9iqe/QYls9MUyQRXgxUkTIC4MeJsu+0r5q4AYvKkxGd
-	NjBCvvQt+erbPsxNrgUaIIE/BV/OT+hJ1en9cW4NPH8EAycr1xp674af57q81Sxy0gpPQ9RJsJH
-	m/y8xzbOZFrjvc/cjlf6nzi0DNwaJYWmDr4ztCsyStE8l7in61Y8NjZZ3lV7uqMSeIW82qQQkle
-	K8SYrtPPuIvx0obRXRAlNbFH/pzsFtbqj0eNubg0w==
-X-Received: by 2002:a05:690e:43c3:b0:67d:f3eb:9e80 with SMTP id
- 956f58d0204a3-6802db2bdc3mr25212d50.61.1796759217631; Tue, 08 Dec 2026
- 11:46:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:46:57 -0800
+	id 1xb1Ge-0000000ACO6-3TtL;
+	Tue, 08 Dec 2026 19:54:31 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MTLZCXH5RC0phW4iwBllISBedmdemeZCGiXy4+SDOtN2yQj5k+Hd9H8mb6pxMHUE+vxhzci9x2IIQSCLoALPqogIdg1q1sbHr4wGtX9t7dAQQW5yeC3+pZSR9mDwrnZomXfFxMPJr9uTDW8/PY71rzrChayDUqqlyiZt0zNBe533RwXTmxgX+a4g1bHOGNKF5CXmEh2t8XUSF6OjU9/5V58cypvThU7QFfLLH22+I6ZfGQDAVITeUOnO9g3TFdm3zfSnu06Xq6u8XMLhCSz6RqyuAsBTKvk5zhgI0AJg7a4PsOk7DaSgW6JHSQb1B22OIU7wOjMNAWGjdfaqA19YOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=;
+ b=KcmguYDUMQqsbVoharWIpKNlhNTvCCuwH6eUIffg7jMOkTOuOg4ppojyelLLF4CoBaKfcM162DsIFdEoWak19Ffdhrv5gNSU0TTCDmgbpOwqXgwcIFdgZIWrKmUeXNFFGej45rP42Z6fT+CZ64pR1gI5Kre3gvJkNpWkWIxlXdIbHkOw61r/VGr6W5mxLr5bivE7nRlplqUI/3puBawwq+wSGqpxHmSnCibhBy+YJXIIZ4l+/xq2T2XwE9hfWe8TRWsyCNg2mC/Pi/FHOwCvcItfcY5ThYMa7t2y6PKtQIBWWHRWhDXBcGkq7hpmgv1vds1NAmwEoAehDOm9zPHIXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=;
+ b=ky3mmZuUx/R7HwgBkAYj3zzztltBNncUU5yBKVXCc6dCmv5XUcgFUTPyJkj2c3m3hLgOXH5yqy83vGT8eLH2T/veSfK8e2n3c1JKIaZUTf2KG1TbWVrmVSuzfMWyPQTeCX4MQpHSOG4W5TRNycE5VTde9iPKMrHe14IlE/KmTncqN8UhPczm/F6z6AQUhUtpgbqNevoqG/7IJZMf/DMv7W5ADNOygieYXcHF/GVUaI6b1Krme4SWpurq6c4alcUwVYYgcpVN6+aRurhXr+v0lj3vuZwb424AG85gCPkb4P254688ppDwb8Db49sqxBSHN/4vkdnqOAWEkQo+jXulnA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB7585.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 19:54:23 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 19:54:23 +0000
+Date: Tue, 8 Dec 2026 13:54:14 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] dmaengine: mediatek: hsdma: Fix channel
+ unregistration on remove
+Message-ID: <axhgZqq4X4_oYNF6@SMW015318>
+References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+ <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
+X-ClientProxiedBy: PH7P222CA0023.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::30) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261208-ankle-evacuate-9c03c9379d2b@spud>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
- <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com> <20261208-ankle-evacuate-9c03c9379d2b@spud>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Tue, 8 Dec 2026 11:46:57 -0800
-X-Gm-Features: Aa3M54rXTZ4x39eZdnc3I-n9RgwerwdRf9O3mGSb1mriM7CFplr8M8jvKeL5yXM
-Message-ID: <CAKb52UTgQhgqJ1zNHT4=oib-rX_rxsT2-pBNfRS4WJ-WLxx5Uw@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
- MT7620 frame engine
-To: Conor Dooley <conor@kernel.org>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
-	devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB7585:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3b663058-28de-4c06-85e4-8562914c4fd9
+request-id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Office365-Filtering-Correlation-Id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|7416014|376014|1800799024|4143699003|11063799006|6133799003|261009223027099003|261021121427099003|261021130227099003|261021133027099003|261021135927099003|261021123027099003|22082099003|18002099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261026130827099003|261026140227099003|261026135527099003|261022113327099003|261022115727099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: BBL9gZ+SACOM+C4LbDkl0oAh8SRpGr5sB8+MtF7grdrSBoGtMXRY50EdWK9/GrbHYeJq4UF3FnxpFDS7RqDie3xZMQbN4Weyl4x9YZFA9niNAHj9LKNh0lFD/yDJ+hMNuNEblsGZY9Tmp1zRxo0oCJOdEkROcZb/Yw6R7NvXH56BCVlsgPfTN2eyi9pfpJU/vPoqSrP7rl26ErheKRHrGywnpF+ZtCsHE67Mj3avocCyABNzOMYFWt4arRS83PVGThyE6+uUtHX0d2u+bXTizN1ub09KOPR8QuYdcUN3tZjU3JSedaBj9M4qLAvKtx65F/h3LthBiJVIC1pohkr9zmXuW/Mo4DetBCqqjKn6hkATlI8sA0iWh/0riMUlXiGsOaFiKWXMKb0MyqwqEftcHg2hgV5LLcV3LRhhy4tiu6kcEYrAed5f9l+sepGHXlu5iTZwjQ78OwLSEddPoSVKROg2UtfKhAFdgxPpvpwai0ndAdTzTU+RCe/TZ5Hg30p19ZKnGBvbq8gUrus2mM/1iAvN/J+vupJZnst1zRW6Q2tWfpwGR0524UG9Yvuv0ksn94MLjuyhwN5Fndpg0IDBe3NibysUYr1wSV0UXDI24G+1rpRk5rb2hJr2BgrWfr8X
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(7416014)(376014)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(261021121427099003)(261021130227099003)(261021133027099003)(261021135927099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261026130827099003)(261026140227099003)(261026135527099003)(261022113327099003)(261022115727099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ViPfoC7k9JPw1K11Hg50ffvnIj2pVuVfEbn7OyeadnFVK7kuOjLKUmyj2xaT?=
+ =?us-ascii?Q?wTOBdUPjZxt0JFYPK1dk0/X746qNh1+NqsVxnKF7kw17SUk2kjKNjwRRc72f?=
+ =?us-ascii?Q?p6qUSkvQ37RuGYKskK+RRQAmEjRd85DP0lWiF9UnALzx3YFFTmF0PsE7FZqx?=
+ =?us-ascii?Q?Ed4F4Tp/lnhwVAk51hPcoZnaLv7ly+pCoy9OaWTS+3eaSXbcHriQ1jI/JaQs?=
+ =?us-ascii?Q?QauTwcMWS12pXqbxPbwQVfF5wCcYqEHzWmuKowSnn84uIDOL+lrblM9mIz7r?=
+ =?us-ascii?Q?ke/4rhYjXa6/CoUDAciY1wtPuBSd7r1wXuBz7ks5Eo5jezTG6p3ZFiN/mByh?=
+ =?us-ascii?Q?tMYHbQJWsgYl7RsM5WwZ1lUxcGdDYsl7gbMuS6yR/a5vFBhSayxmgdTghNcr?=
+ =?us-ascii?Q?Q5nPLeiHr77T3p4aksDQQy8mXxgWmlK+yMzksT6fh8/1wYpZzppDDx3caiUn?=
+ =?us-ascii?Q?C7XivS37Yi3RAbU3oyUAYKWttDQvRY9O3wgwdGia8kW73m3jpYkCdL+0P1rE?=
+ =?us-ascii?Q?/v6X0pVFA21X8exskFhadGVtjK9Wj8o6rXjis4Jfjz/a0dWdD7ZwviJrjVHg?=
+ =?us-ascii?Q?k56gElEQ/JJ0iNDPSg6j99HU65kcEMQsnkYpCTDamYFFnikH0jgXcLnCemfx?=
+ =?us-ascii?Q?0BlZkn1fB7UacCv42HtHv6+Wua2YIIdPjy9YaO41O6EEF8SRYS6at6GKsE2y?=
+ =?us-ascii?Q?mW+W402kgzP93pDPwI7T6t0XiiCun4bOia0cWG4W2HeTiY6sWxiUi/1Jsc/s?=
+ =?us-ascii?Q?mcZi+eUkZP3zHNZWYP1N544iVl/f+N0uJ+0J3g+A+xf03jazPMdUv7VsGJkR?=
+ =?us-ascii?Q?QD5WgyWWneAXeBIKVgjSoFiYt+krIp5kKgtqhTHZj3l8McZXmYKKJyqXuW6x?=
+ =?us-ascii?Q?1+W2B5ITczr2rs9E9M7Dpe9RlXUN5LJ02KJdyGOtcturq4NCYsckc+5PFpih?=
+ =?us-ascii?Q?WgyKfcmPWoTovQ3ow3RLQhq7BqbVpMfZUlNQnhAVgwOFf8Ymy5jdKv352NBZ?=
+ =?us-ascii?Q?un9BXQMdU9MZ/ehFiwxcMAiYCSIQpizDCvRur/fZhuh7DDN3h8zAjQhU4Ag3?=
+ =?us-ascii?Q?nC91uJs/3PpCj8K9azCXuMUhhQLRMOnlMnjH5yLWyHfEGKgtSpzxUu/pC2e2?=
+ =?us-ascii?Q?PokX18PyzKhKLTfQw5xJBlpMtf55r3cuNVAdmF1aWYOulMO6/v1dOPIshR4t?=
+ =?us-ascii?Q?8hCob35InA2oOLMqv/JXPmrxRAUS6dJ3Uc/4VaXTe98ShkVUSTdtSsMCNI+g?=
+ =?us-ascii?Q?OhaFt5Mnnx87uqAQbm8fBo1xlK7MHE1khhRDeT9ZjVLbpyo5F3kQeQLRJSxW?=
+ =?us-ascii?Q?PTEH8gNIzLmd/7GLUi1Z5nDFtBnmWiveoE5wAXzkmQhlJTNiNnSFJlAjI6AN?=
+ =?us-ascii?Q?V9EUuNd9e3CqzHszk5c/f6qVstDR9dR9HrTauADs6OTd6iOC+ro/TpWb0PZ4?=
+ =?us-ascii?Q?x5xPop555GAcKSlGsWOJ1zdL/boUlMKih2I51NPwe58xvxQ/v9y1B67QVbeZ?=
+ =?us-ascii?Q?JLQ3znvv5qmu8v7ScO2cfxW/R3fOJv7ydh5XpzCUGsq+8aQYB1QYX+P28eWD?=
+ =?us-ascii?Q?CajEpUlBIc/ntIBHSt/zEFPo2yimO1ZmhsTQHhsxngnSwwq0ftDqrpTgTOEv?=
+ =?us-ascii?Q?NgKuuke1KN4wy0aeHjfSd6VRxvBKBdjZUeGLNO8PBiFYSazC/npfu69+piXU?=
+ =?us-ascii?Q?ak5mWojkLkLQNYtPB8RH0B5y3hxhUAjJ6SuSIirTTaZZ5LiklLxU9kxRRicJ?=
+ =?us-ascii?Q?kso6zCbniH5c/HrzbYJ80uB11JYwZcNXveUo0fCeFdQCwoQaaD1S?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 19:54:23.7950
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NtoezhgNdRrZHHMD3IQiliElDlCF+BOgnXcilsmEQbisqDosE5+mchGZNdhnd983HaPc89S1Ha3N/++CliSZXzEhw2SQt3ajamS90ePrcWd5v9wPFn5g1XUhWYN5MiWb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7585
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_114659_657019_443C85AC 
-X-CRM114-Status: GOOD (  17.90  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_115428_873662_BCA1379E 
+X-CRM114-Status: GOOD (  23.12  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,148 +141,73 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
+On Wed, Dec 09, 2026 at 01:40:47AM +0800, Yige Jiang wrote:
+> mtk_hsdma_remove() deletes every virtual channel from hsdma->ddev.channels
+> and then calls dma_async_device_unregister(), which finds the channels
+> only by walking that list. The dma<N>chan<M> devices are therefore never
+> unregistered and their chan_dev->chan pointers are never cleared. After
+> root unbinds the driver or removes the module, devres frees the channel
+> array while those devices stay in sysfs, so any local user who reads
+> their in_use, memcpy_count or bytes_transferred attribute reads freed
+> memory. The channel devices and their per-CPU counters also leak, and a
+> later bind that gets the same dma_ida id fails with -EEXIST.
+>
+> Leave the channels on the list, so that dma_async_device_unregister()
+> unregisters them before devres frees the array, and free the OF DMA
+> controller before that, as the probe error path does, so that no DT
+> lookup can reach a channel that is already unregistered.
+>
+> Static refcount analysis identified the problem. An LLM assisted with
+> code review and patch drafting.
+>
+> Fixes: 548c4597e984 ("dmaengine: mediatek: Add MediaTek High-Speed DMA controller for MT7622 and MT7623 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+> ---
+> Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ARCH_MEDIATEK=y, CONFIG_DMA_ENGINE=y, CONFIG_DMA_OF=y, CONFIG_MTK_HSDMA=y (object only, no new warnings).
+> Not runtime-tested.
+> Trigger: on MT7622/MT7623, root unbinds mtk-hsdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
+> Allen's DMA bottom-half conversion also touches this driver. It changes
+> how bottom halves are stopped and leaves channel unregistration order
+> unchanged.
+> https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
+>
+>  drivers/dma/mediatek/mtk-hsdma.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+>
+> diff --git a/drivers/dma/mediatek/mtk-hsdma.c b/drivers/dma/mediatek/mtk-hsdma.c
+> index ad5883cf6165..a75b37db5cb8 100644
+> --- a/drivers/dma/mediatek/mtk-hsdma.c
+> +++ b/drivers/dma/mediatek/mtk-hsdma.c
+> @@ -1030,8 +1030,6 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+>  	/* Kill VC task */
+>  	for (i = 0; i < hsdma->dma_requests; i++) {
+>  		vc = &hsdma->vc[i];
+> -
+> -		list_del(&vc->vc.chan.device_node);
+>  		tasklet_kill(&vc->vc.task);
+>  	}
+>
+> @@ -1044,8 +1042,8 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+>  	/* Disable hardware */
+>  	mtk_hsdma_hw_deinit(hsdma);
+>
+> -	dma_async_device_unregister(&hsdma->ddev);
+>  	of_dma_controller_free(pdev->dev.of_node);
+> +	dma_async_device_unregister(&hsdma->ddev);
 
-Thanks for the review. I'll use maxItems: 1 for the MT7620 reset-names
-constraint in v2. The common list already requires "fe" in that position.
+This two problem.  and use manage API to fix this one
 
-Gleb
+Frank
 
-
-On Tue, 08 Dec 2026 19:00:13 +0000, Conor Dooley <conor@kernel.org> wrote:
-> On Tue, Dec 08, 2026 at 03:46:07PM +0000, Gleb Pesin via B4 Relay wrote:
-> > From: Gleb Pesin <dormancygrace@gmail.com>
-> >
-> > The MT7620A/N frame engine has a single internal MAC in front of the
-> > integrated switch, one FE clock, one FE reset and one interrupt. It has
-> > no ethsys syscon, and its MDIO bus belongs to the switch.
-> >
-> > Add the compatible and describe these resources. The single clock and
-> > the single reset are allowed for MT7620 only. The constraints for the
-> > other compatibles are unchanged, and they still require
-> > mediatek,ethsys.
-> >
-> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> > ---
-> >  .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
-> >  1 file changed, 46 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > index 6bbd83c6aaf7..ef8e98f3e914 100644
-> > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > @@ -19,6 +19,7 @@ properties:
-> >      enum:
-> >        - mediatek,mt2701-eth
-> >        - mediatek,mt7623-eth
-> > +      - mediatek,mt7620-eth
-> >        - mediatek,mt7621-eth
-> >        - mediatek,mt7622-eth
-> >        - mediatek,mt7629-eth
-> > @@ -31,11 +32,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    clocks:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    clock-names:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    interrupts:
-> > @@ -58,9 +59,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    resets:
-> > +    minItems: 1
-> >      maxItems: 3
-> >
-> >    reset-names:
-> > +    minItems: 1
-> >      items:
-> >        - const: fe
-> >        - const: gmac
-> > @@ -137,6 +140,47 @@ properties:
-> >
-> >  allOf:
-> >    - $ref: ethernet-controller.yaml#
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          const: mediatek,mt7620-eth
-> > +    then:
-> > +      properties:
-> > +        clocks:
-> > +          maxItems: 1
-> > +        clock-names:
-> > +          items:
-> > +            - const: fe
-> > +        resets:
-> > +          maxItems: 1
+>  }
 >
->
-> > +        reset-names:
-> > +          items:
-> > +            - const: fe
->
-> Instead just set maxItems: 1 here, since the first entry is "fe".
-> Looks okay otherwise.
->
-> pw-bot: changes-requested
->
-> Thanks,
-> Conor.
->
-> > +        interrupts:
-> > +          maxItems: 1
-> > +        mediatek,ethsys: false
-> > +        mediatek,wed: false
-> > +        mediatek,wed-pcie: false
-> > +        mdio-bus: false
-> > +        sram: false
-> > +        mac@1: false
-> > +        mac@2: false
-> > +      required:
-> > +        - resets
-> > +        - reset-names
-> > +        - mac@0
-> > +    else:
-> > +      properties:
-> > +        clocks:
-> > +          minItems: 2
-> > +        clock-names:
-> > +          minItems: 2
-> > +        resets:
-> > +          minItems: 3
-> > +        reset-names:
-> > +          minItems: 3
-> > +      required:
-> > +        - mediatek,ethsys
-> >    - if:
-> >        properties:
-> >          compatible:
-> > @@ -473,7 +517,6 @@ required:
-> >    - interrupts
-> >    - clocks
-> >    - clock-names
-> > -  - mediatek,ethsys
-> >
-> >  unevaluatedProperties: false
-> >
-> >
-> > --
-> > 2.53.0
-> >
-> >
+>  static struct platform_driver mtk_hsdma_driver = {
 
