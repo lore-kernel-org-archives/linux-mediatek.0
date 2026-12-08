@@ -2,106 +2,180 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55122606A338
-	for <linux-mediatek@archiver.kernel.org>; Mon,  7 Dec 2026 23:50:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A8B606A6AB
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 00:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GbYHTvdN;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mSV3HKEb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j1RWC+FD;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=; b=GbYHTvdNs9lSYM8XkqupO1lHgN
-	/4f17oRRInFIFcNkh6whzeH1bKUVetqAAwkBAd2Ba5BfFj10MAeyYT8v7/vpr4XSyF7d4jFp3GgoA
-	V59OG87o6vWKhC9gtKxR159RVfUUnFGjdPuhMh6QJEY5F4UUW2+DCbD66Pr3jot2mTcRsYVUibnWr
-	G9DveN6E5x2jJqZC7tgmnw2oNPDen6STY4yZQWTXoO3im0dccYXGgu6QKm7MnPOnd4Gopgvr6ciKT
-	TvukjW/bd0XEX6OMkTALwl20OdqaGVgOuShAXve/VUAhTtNUNfVsPXPp5l7M3INfAcOy3uC9K5cqI
-	TbUjneow==;
+	bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=; b=j1RWC+FDfF9lwS+iYZxIwqLJRV
+	i2zPx61P8kfim0/rCDK8WohsU2zk80olvUaO1Dcp/HrjF6RYPbl4KvX7p5rY07Kl4jR/hADgpskPN
+	tppy/iQ+p9nNps1gaIeibkvSAtJF/XYd8i84HRyhTUhxlKyvXztJRyjN60AKp4UpUQ1sVVAQebou9
+	GvzDY+QeZN5MNuZuu102h1WjZivVKsifWNVcCH3lBB0QZpX+Y0jnjnp372r8LA5R/ifa2pB65sJLm
+	Mr1GYdVoFt7/cW3SYyG4dYfeMRm/YX2/sAnB5sOfiVmjDnxLKnBkff7LmuUr2p9JJDnPbaNIlfY55
+	TCHDW2cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiTD-00000007m3r-0KjT;
-	Mon, 07 Dec 2026 23:50:11 +0000
-Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
+	id 1xaj91-00000007prQ-0rKp;
+	Tue, 08 Dec 2026 00:33:23 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiTA-00000007m2m-2tSL
-	for linux-mediatek@lists.infradead.org;
-	Mon, 07 Dec 2026 23:50:09 +0000
-Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-71b30ed75a1so2197186eaf.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 07 Dec 2026 15:50:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796687408; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HMDYorRyw0dKoM8KpxknFZH9yjEvl8fkJXbk5CJm/aQM7ptCTbaEPE7u8GRbB8DiVJ
-         SmuaG4fFIpcr5k+CXtTwoUehM0G/s0N98iHkbbHaIbdMzIfgJAHdd8bir31UxxVPwIkG
-         8syvu1Y6C2SU2wJPswNh75ej10RWi8yxtMbSel9LIn7SDlVwl8rTyeZw77AhvPrzJPfO
-         0fXv7N+zz6vw735+MeS6KqCTOR+j6pbAI0oAFQWJA4y7VJMHWm9h+xM+xCIpQeiUYEPs
-         KlXhqsgpABjc+iDZoSqSqhrjSPgwdL+0eppZHj5oHGQpk1X3jrXuzbW078FKBFxPamcn
-         F46w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
-        fh=rnMViXgZGEgWrDvc+ePCk/SdEQDBZLbDqBy1HchATdw=;
-        b=a1ic+w/g75YyTAzj+vgQAQj7wwjmJqjbBXDSo8//eh8UMzD2veCtaHrZvqcm43l+18
-         A79UWCq2ZZpyN7tmpVB5G/tvpaWpraR/d7kM+lvWQwfdrhV4H/2eX0iO7k/IgC/sZQn8
-         EHeuca/DOvy+BySBOZtfMrjTlSZFC/PYBb1mAqqEcioTOMHR/jyuzKq5CBbEjxWfEa7z
-         hIBYsuRS55aMYpenOZUcH3RlNNQzofHhxif2nsYMbsRI4IMwZSDhc8TQo5tPsItgOgZd
-         Y4HCjMJ9h04BLdTuAkfKGPMpNJGmkw6jgB/0iZwka6suuH9OshJiOdno5dJtT4nkLlfV
-         q9GQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687408; x=1797292208; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
-        b=mSV3HKEbLq14LM4ZYkRwuXS1+KMIS1X843ibqUWIMPgxoJqsgF/hmUOqPqg4cF6Q8l
-         HCKEGoV5z3qatqZVDfzU5DtXizoVxNj479+p4pueki7E/AyLVckSmQBRBGu2SAU2f6Ew
-         18b56k8u3eA3oJnPZOAoMxUYCSDITHiJunWI/V7TVyiFz2KNmh8IpnT4X+UDX1WZ3t1V
-         NzIQKBRGPVPWjU3IbdDXuCqBGm4d+Y4v/ETM79cD3ZOkY8XSSr2LGX9cuvvI715QqP6I
-         YjYcGwSOO1FvbNWwau1h+/0pDcHiKeDEYQMdRta4oBo+qx9CW5W4L2zxGTShDNQp83S9
-         ZBRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687408; x=1797292208;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
-        b=YZb/q/Wqrqt4hIQzVTNRNx+hWIfO6gYPVWeHxnDMXByuXYhjl4czBXa5aquAOBWHmO
-         qj+IDcwDZ1iGMhel3vhnl4LKyNYk3o2O3hwePKCrE9QW+s22ND2fo90cNI/pjUed05x7
-         fB8j9tuw54g5fz0U02zUK5YmJRbfyCc00zCDCR21AwqPxY5sGdHQpiypAFJQHrxEdAiS
-         xDlY4rrHL0ajWduUPfIxpefaGgKqHJiZAlzZzoLH1DrbSU8LitpOKEmZ6ZxmeER3eDEd
-         zMo+hEyY4qhHWnd31JRpovNj3njSGl/4lt+79rqOF/4twsLcCVQCPbxlpn5SF5PBdTi4
-         oGgg==
-X-Gm-Message-State: APuU4Z+rfzKr/oR0kNvM9Vup/IZxgzU87iXKg46V8LqarqltohR99T28
-	WDNapXiIY8YM7AkyXPhEJPpIAWKVJq5x1YcuarASWLeVMKB5Tjumdek1CQBRvRiswyGdaXDDcJk
-	230Ok47nCpYAJf4CTPYmcMlw2iWIHnHG/yk+X7ryL5DY=
-X-Gm-Gg: AZFdTZebEOcrqemTsy4luvFnHWwOFbzmvggjHkAsntyHl747lRhmoIe4IFDudMIgeYF
-	14ToK7vR0ulxpvfSspa6aJokNtZzh+YPdAi8Bhj2UqJ36Ak7+6tnUs/HNpLCWOxlSTapGllwSo/
-	CTs2MjaP3vGerZn+UXAzInOV1+X3jRSwSCIiLETzx1oNiwA2RxqeIX9MAJShb+y8eoFw8Or2poL
-	Vs3z307MPGYMeCjbFugU5NdptoElDj1GIQ7aQ0HYG/FD0QHA6S1PCyOURgX5/UCECcPVPb5vu5C
-	M4DhQakrp6swX2o5HrQhBs4SOFfAuq+YaZJUuyxuzaPwILKt98GGegfpzRWR2e/N6PB4yliGo3U
-	3mSfSoroW/P6I5NL0P1evRqy2jA5P99JXCko=
-X-Received: by 2002:a05:6820:3416:20b0:71b:8345:c243 with SMTP id
- 006d021491bc7-71bf2087e8bmr6425853eaf.41.1796687407591; Mon, 07 Dec 2026
- 15:50:07 -0800 (PST)
+	id 1xaj8x-00000007pqs-12OZ;
+	Tue, 08 Dec 2026 00:33:20 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V8HG2yek5xyz1EolHzzxmgd7OY3Xyd/Jcf34ouiCvXbta3E/CLW9qj8ZXn6UYhKrwFBdzvUvbO6/TO67rerX5PG08BYGgr1dZv/lYWarQ1dRjXWqrxKbFQnaMfO7QuMuUixUNdIGe3DKc1oadtr6M+urQzdw1xoiAkILS+3E2WHnziMNqrH9HZGT8B0wSgNu6fOYXynNfpPnR2jAeCKgSbLKOerxliwV2l21c+zhiyTPedhQn0aXlt3p4fxXZJiKejXYLrWYeZX5Rn8nMKgpFlsI79oNl8Ll3dIsuHetwmBsUvimmLvSrENu7z+1wgi0p1XhPEtkqCUafqItLlyoUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=k6OxskJng5+KkzzPemEUYroP/mYrh7np8TVxF5XJexxKIu0Rq5/xIy2C2gPlqv0jCrO9A/uwTbUZXgWYjplavd5r9Imd3vlt1nARHtnWetfsDc7291NwW6+99fsY7z0chp79B6ZsrCYC/KLfiGfVuJDKLGqHix+ZPMABemZNgxtLAvcC4yAyKcA/9/cdPJyr93KnginoUuVbd0uU3Dvkbi0QWGC77ldsbn/0hcDoKtEdJMPTS+ugFMBVtsOZkUr2dZ3JQjEUzOLv6/tn+Hb1hqlvTvk+KUJSQSC7BOOaKGciEdmD1eFYiWrRifMn7fCaOiz2iaqZ+BCSm77UAR8/4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=GUg8Kl+Lx0i2hF9F6JjyUvutHbws/rtHgxRhB3UA6nNRgXFbPaKuI47WvDqjSKPHz8tnYp6fKw/cnerlfMTTUwh/iD8twDM6oWmODZ88jQfiRfQJdTpievaO/Amwzw4dMWFW0S5cFlgA8KZ6VwDtU6tBZIv4CyQaXRe5andip8BX4nqzZ65ls/CMrix/aWMlZ9GpPL3njGXViBnckS9hpcgbGFInkwZHNKOcrcTc1Wg7KpL2AbZt/8YmWQgPWvhE3g6ZZP0BxzcDBr9b1HVvcjnPfqEJUdajiwL32XVEcaKUIIPMl2++7nba4zCkmkEJ3zZucjjbbHWAgpNX13cfGQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by PA4PR04MB9223.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Date: Tue, 8 Dec 2026 08:38:26 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+ registration
+Message-ID: <axdRgpptABbVUdj9@shlinux89>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: David Stringfellow <macg4dave@gmail.com>
-Date: Mon, 7 Dec 2026 23:50:08 +0000
-X-Gm-Features: Aa3M54qm1xdYMkA1LIeRxyeiIMRfjm04lGwKUIzEDozKWfXTXJZb2k02H3eAShs
-Message-ID: <CAHgqfrUmoWBOMgo_V4mcDp7regeq=C7CWej-oDBcmzvpjN_pEA@mail.gmail.com>
-Subject: [BUG] soc: mediatek: MT8186 SVS probe fails due to thermal-zone name mismatch
-To: linux-mediatek@lists.infradead.org
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA4PR04MB9223:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cc3c2b05-94bf-4ee7-9c68-94cd3d77d7de
+request-id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Office365-Filtering-Correlation-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: tsQKbeAvWSgjwSzu0F/SOCXSn3IzQClFdHOIng4EWgGdzVjuUV+hDNmgZ5YJPAPEQSUfupIwED/bQNxsKNQ3YTNWQX03JUut71MAuRtgWVZhb1fSQeDfOxXVhmrzBp5MwBHqCmgknnwSWAgtS++M3UcBe1ieboyexF7yuDoBniyHjSwocrl5lfrmzqFQBJgPuimvHYi9iMCuG6Bcx/XGnvlJLOU5ztA28MfSA3er9HLi2FVxBzzC+B92zZvSiOymNukiCsVfgAnDYuHeMTBYXEi+DCkmdPJcgZH/KbC8aoMubCS+hyQCbuialT7HQMWqHaPPlrWehCuJ220z37e6RJJec115Z59TrxV4pMHTWu8l60fCA/DMxvKOTJ7v7D31rXVSks3N2F0GoPvkfyHCrpi0EzE1XqqbuHjP0JrHW4b2TYcRZh1LWn0bxzeyMphwT4pQDMPscFcBN6UmzHr/+FfwZElZtBLht/yGoOLmcuuaGD6hb8l96/7M0X2zaE4164vUWocP6HLwbxTMhYDeLWFga+aZRhRMOZlGHnTO/Vr7sCNbCDdsaRucDmyS2pT2R9VaVIvE1yNQT4lT32b2Ld+tbRhOIG3Xj6hCecWNrIHlh7dzfdLB/Q6HRf9NfZKxC7iSfSaPgMr97Hu/wWXKEQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?oGNNH7chYtCjoS4b95lXs3O9elCubD3l/tcmUwbx4JcDTWIM3Lh25QsecI3P?=
+ =?us-ascii?Q?nHr49xBvzizfUIfBEhdUBCxuADj2PQe3A5Cg/B2CC2UI1j4gfhBPF7aaKvkx?=
+ =?us-ascii?Q?hvm+7jU03JhPjDg8G1425VIBtC2tKlSgHr6QB2YHKgrFRcv3NwzB8wy3vkeg?=
+ =?us-ascii?Q?zrvTiCikxkfT+BfYk/G9TPEIyAtIt/HKQx/tHugVuyFeCt/FBQRBNnh0GlYc?=
+ =?us-ascii?Q?8GA0NBYlQKfIK0lBB0dXhxvsGPI224ItgXAfHw2mIUDBrYyMtzBlzTbsgQ8g?=
+ =?us-ascii?Q?MacX42b/uuG0tLH8pqoGgaCEzqE+Z8M5eH7LL2tRyRMtc6+spNk5mCEFYPMp?=
+ =?us-ascii?Q?dFROphrnRpvtF2QcRhBIhFw+iMGLLYvaNFWPkiEhSQbIhE8Rn+kQS8ZVMqAl?=
+ =?us-ascii?Q?WhmJ784XWN7qdjpCEpU12lqdu1PWMq9G6a+d/C5euy06cx++GSTypWlLiOK6?=
+ =?us-ascii?Q?sFMHlOba/5yR1B2LfhaiiID0PLa9sTAxrOObB9/fsqm2qp4Z+2/miQ3bfUZc?=
+ =?us-ascii?Q?1Hjrrpcp7AzWSb5WCqJMGCMCcNLWIm8GCNiaKW31nTKyvT1cWrcTCHx57rZ6?=
+ =?us-ascii?Q?A3+JKV8HwUWUMRhQJaEGaLJPlqMXpazqsDJ7WEORclL8kMGxJWPMbp2eh4zi?=
+ =?us-ascii?Q?zEXvp5W7vWYGjExPjzDVHUEeQVz5fZY6bOqOVD/XQmqTONgkFbEFIRzicUvH?=
+ =?us-ascii?Q?aSXSIkCVeI2EW875up2XA9wX2x94PqtRqpLabQS7Rp+eQK6wyEYpJvLByG16?=
+ =?us-ascii?Q?rcaqCMw116mVRh7b1nR3SN//lo9aYb9aTacwsuM02x0RyE426DNPaZGrEsIL?=
+ =?us-ascii?Q?ULE6K9eSuUp7qtT6R+nktjYgT5pImQL85d7bSugzjxKrb3E+nIhQU4J5F0Lq?=
+ =?us-ascii?Q?eGNaWYbG+5kbVVuniu/tBRw3dl4mBGhRzcZpwmIpi4q7KAKhZUPcClWpRBxk?=
+ =?us-ascii?Q?d9KaSvx39mr2fccjgJnnGQqPbpqweT0ZkhWwL8+mAaLnnFx7+uBxbBXnBgwm?=
+ =?us-ascii?Q?qkuMg3JuJk0z8Lp56UMoBaYfS5JVZGf+z00f4X3AWz6/xgj3czlnjhTRAQgx?=
+ =?us-ascii?Q?UbYf+Po9mbUk5VPlVzz0laAsjW5m6uZlWtrw8BcS2H9hR1qrO+k5t5kB0FSg?=
+ =?us-ascii?Q?CpFPMMNT/n+z2oTTSgcRYH5GVo86lChl93NYhlWnvKjKBQFmYDeapfgd/yJ0?=
+ =?us-ascii?Q?P4JnmQWNb6esVPikwAA8G1Gyl3ufDdx02EhWC8JMoTY6lI2Nec9qgSSsMIFX?=
+ =?us-ascii?Q?/D7DLZXhgGQzf0RbTg86d8xDRyn54DlwPDZm6PAL9NOR94cfUQGKGMxFvdok?=
+ =?us-ascii?Q?goZlTjrGFdm/LLWmm7dB/w4HRDtMfM3VFq+RrOmPk71pmpAom/05+dY77PHm?=
+ =?us-ascii?Q?AocZMffeIui1/x3LPyACjZYJUecwT6/wEkoY77GXwytkePYdTuW4ks2dPxYE?=
+ =?us-ascii?Q?/8S3slMCAF/MuBaFRG6uy9yMo3AhCSev+kPcUWR3GQyICrprnmhv9eCF8yRE?=
+ =?us-ascii?Q?8CwpBVcGNq05ECfRV7HnLKJH9/ZKMnrug573sFIIssZVzEXtgm/YoObeP9rB?=
+ =?us-ascii?Q?WoI5NZWBCs3LLJuFyEBW/IsuzJA5FLoL+OBqGLToOYYz/PznPLAO0PRzj8lS?=
+ =?us-ascii?Q?r8ypPv/npwCo4KjuFKbSPir8qFWWI0tvxyuRdJe7WRDtqaaZ6+RASlbK3/jx?=
+ =?us-ascii?Q?CKML9UFBQ5n9MNx+FduIDXKLxT5vbfgyvEvdWooeehNiJ6BKfmy7QnghHQ9c?=
+ =?us-ascii?Q?ioUxvQ9u0Lp6iurgEBcsMS1FEfGHpL48VaZGrWEgzCm3yBV1vsCV?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:33:12.4281
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CVASnHraYBjfyWIBX0ZV/SzZCRqsQ/YZmOZ38RWPjU82tnW25pdDTwbCU8kd5CVifKI//3pL1uFT2rqb0Qj52GHwsUXJxF+RmjhR8ZZne//D8kLLL3OBscO74ZQF97MB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9223
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_155008_733527_7855B5CB 
-X-CRM114-Status: UNSURE (   6.55  )
+X-CRM114-CacheID: sfid-20261207_163319_309623_B30AD343 
+X-CRM114-Status: UNSURE (   9.30  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,60 +186,38 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
+>From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+>Clock registration functions allow the clocks to be associated with
+>their provider, e.g. to track their runtime PM state. Pass the nearby
 
-While testing TillyOS (Debian-based) on a Lenovo Magneton Chromebook
-with an MT8186 SoC and Linux 7.3.4, we found that the stock mtk-svs
-driver fails to probe with -ENODEV during thermal-zone lookup.
+For the SoCs listed below, there is no runtime for clock generator, they
+are always on when SoC is powered up.
 
-The driver constructs thermal-zone names by appending "-thermal" to
-cpu-big, cpu-little and cci. The MT8186 device tree uses numbered CPU
-thermal zones (cpu-big0-thermal, cpu-big1-thermal, etc.) and does not
-define a CCI thermal zone.
+Not sure whether there are other benifits.
 
-Our downstream workaround maps the big bank to cpu-big0 and the
-little and CCI banks to cpu-little0, following the equivalent mapping
-in the ChromeOS 5.15 driver. With this change, the CPU and CCI banks
-initialise on Magneton.
+>struct device ptr to enable that.
+>
+>Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>---
+> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
+> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
+> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
+> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
+> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
 
-The downstream build also disables the GPU SVS bank due to a separate
-calibration problem, which is not proposed as part of this fix. After
-a clean boot with both downstream changes, 13 of 16 big-core OPPs
-were reduced by a mean of 19.1 mV (as recorded in our test notes),
-the GPU OPP voltages were unchanged, and a 10-minute all-core stress
-test completed.
+For i.MX8M, seems composite clks are not handled in your changes.
 
-The source mismatch was also identified by inspection of upstream
-commit 292ac9b693fa0ccb541abb54c60a8507507ce364. We have not
-independently confirmed reproduction on a clean build of that commit.
-
-Tracking issue:
-https://github.com/macg4dave/TillyOS/issues/31
-
-Driver:
-https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/drivers/soc/mediatek/mtk-svs.c
-
-Device tree:
-https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/arch/arm64/boot/dts/mediatek/mt8186.dtsi
-
-Downstream test notes:
-https://github.com/macg4dave/TillyOS/blob/0e29cf15362bee536fdcbe3d5310f75f66d33014/docs/MAGNETON-FIRST-BOOT.md#prioritised-findings
-
-Downstream patches:
-https://github.com/macg4dave/TillyOS/tree/960f59fa/systems/chromebook_corsola/installer/overlay/usr/share/tillyos/dkms/tillyos-mtk-svs-7.3.4%2Bcpu1/patches
-
-Would this thermal-zone mapping be appropriate for an upstream fix?
-We can provide further hardware testing if needed.
-
-Thanks,
-Dave
-TillyOS
+Thanks
+Peng
 
