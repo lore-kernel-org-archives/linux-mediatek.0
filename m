@@ -2,100 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B43606A696
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 17:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA05F606A32D
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 17:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=og+6c4Ec;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MBE6K6wq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T//JYvG1;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvYbuwYF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=; b=og+6c4Ecx582b7
-	ULJnhpXiY0euGjHXD9AoRbffluzYOK+RSxVdnoh1PX4S9GNTeOdF9rLRMxJILNPLR678I4nLPt9gv
-	dX83VmcDDxj6+NJDftQv1TyBp5vi5tYnGryotkvy1ryV7/yRvF5n28fI8mT0BGMJIEHIqzX9ucrJ3
-	JDUI5r7NG2isoxfNPqeVFh0OTjUm6H2D7j1AHi2eXdy1G7GYATmrdAP+GkbEY6TXNBe9DLVN+FsI7
-	FcEouAmNJqK4hlWsnnlZ5Ad/dhx2QY/OR0h+1s7obNY2fVcmaMsh9Ok02EawHhGGmTD9RKtyPb/kT
-	MzgdrFV+neBxp7uMzSDA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=; b=T//JYvG1DSGTjqVo1fstxVdeYV
+	myrQNejXTjgrT8yP1+/RcvzLLBRYEPHLloyfaQ0GwzL2U/Xr6uQkbKzK1Saj6vOK03k9AkNtlZ0o3
+	a3LSBp5FQT5EwHjSR+Im7Z2o/iJ3QRLS42SeY2y1d7cSSpa+vWiPWLAB5liEbwQ1XixVe9soJN/RP
+	QyTp6XrfZPkCbqgn2M0Dh66dFKuWlsgAyIbrRWUxapcfF3GdPy9cJfhLghvofMWLlrdnGrln+ZBXG
+	bCS6lSOZekY2yAq7d+VK4wm8ZmjAkFkKxtOdmAHOElbv3h+WwMuakSbYw1wBK6vg6FsCfxV29KLi7
+	Sc8qiFkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazBc-00000009r2c-0lEK;
-	Tue, 08 Dec 2026 17:41:08 +0000
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+	id 1xazIO-00000009sri-0FK8;
+	Tue, 08 Dec 2026 17:48:09 +0000
+Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazBU-00000009qxH-0wHe
+	id 1xazIK-00000009spg-481d
 	for linux-mediatek@lists.infradead.org;
-	Tue, 08 Dec 2026 17:41:04 +0000
-Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f07a960666so979415ad.1
-        for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 09:40:59 -0800 (PST)
+	Tue, 08 Dec 2026 17:48:06 +0000
+Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so23535fac.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 09:48:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796752083; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ex/m6tuof5iHDCAqZ9NHIVwdgvSyDN1P2vFkM6qNWG/PsGQS/DdogbbU8tkK1hufNP
+         Jkxx+2POFkxClIivGzZAp6O9mm0EIQwC49xNyXLOehDx3M1p1aXOOSuAe8Pt9i4dIoLC
+         y1ciRiFBmIey4BZ6OQIqVt9Kw0zIXGg1kHOr4NVex4vN4EEjmyLgCH2Bg4WEBZF2okun
+         s96zn8vEFQ3jhgsFGvWQVNOAUEZmXy4mvkleU8Cyp5/8/gUabUYxL0rwDHx72Q188vVm
+         5zJKY+YFbnoWCBsrBRYSEj6NTw8Z2inwFj05JD/nDlu+Kc8kEXA7BCLZJ/OhWTtT3LNK
+         X/yQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        fh=aj41RbabS0RKnunOnEWvu+/oABYrxO3Jz++cgreeJm4=;
+        b=LC2y8WfqE23kKBKHFF0MD78l4HgLBrqH0UH4Hhgy9AhTrYj4p/HLhrzp7R7g6mlNEt
+         KCqoYdPMh6sImVmKEzQ9MjTEoLXFJx9WqX257YM9cWTQQn+7wYJw8ogRvxTkB3CVxD3x
+         +7IvVS0SY8cFGHBaoA3ec98zmdZuln1sW0Glnlrde2Y2JmIV+iqDRlafWQ2x6Y4/5gpi
+         HHj7Gbtn6ZT4ZPyXuOYa/GcNUrJTUILigQr54Gz0qLbY4yGDXwhWFHqZuJ9uCs0ZPj77
+         1djeaS3oWC7wM5RlxEGb75ORNEIVRkyXK8V3zoT5wyraTpEYWUfIzXZpu5rxh5Z0Zlro
+         VpbQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796751659; x=1797356459; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=;
-        b=MBE6K6wqRZw623F+0gC20zgDxE4/BtbXFvqJ1hfIW1q5WfbEy10vxZztC6aqQpCooW
-         hYEeiD73gpecK6YYjOqGAeuL0XAcpaD/52l98vz6jYuC5NHc4cmU1NtvBnPRfuCnyd1Y
-         QT3N3wULJxDmNZMmdOctwiPboWrrI6aQdWMNjc2CwpvO1urwS18WxNNwHnaGnBf8+HQ4
-         2PNPpnxizpA63XTxcJsQ3xdN7692yZA14jWYRvYu9dtHKXOraA8tacvxkzFVjeojrsIr
-         IKzoKRYnbK9HeXqhIX8SptP06aezCw5JVk9EQyqL96VnL0x/lpulrpKdl/47IfLDznPX
-         mSrw==
+        d=gmail.com; s=20260707; t=1796752083; x=1797356883; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        b=pvYbuwYFohiit7yayyVNyXxRc4d99vR0UrRsO7wqg49Uau0l5qEe7MhkhEc6Qiisob
+         ykM8UR7p2/VdD1oPnTEz/n3GLKh6cYNlO58EHxUkQJuGt+ktDjYG3DCkH1TrLJqqnp/L
+         zt31u0VwIaEqlj/SwHvwhyrhf/0BzoJ2fln5F4skFnxwjpB2ASd0yBd3VxHD1zBK+b8I
+         w0ycqhDny8/9WsRWXyJZu+kpR2xI5qfiB9GgGv6zw+7yzBTElJIl6/ZVxtT5iX6y/iYy
+         xZJ1V+9rjk2quypcz8cuRTlHo/ObkzkwPKQmDh96RsF74s4v1LX6jpywFLQlcZk296Qu
+         SOZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751659; x=1797356459;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=;
-        b=Yy9ywvOljClwxPHFmAIcvfgaMNPamgcb4ivJkpqCrBktV5jOJzBEa3FZTJ2k+pnVeY
-         LvqCxYUZ92QNDvxdZXGUJYI4IndZfhD8U/walgLgHb1m5apqoEzGDmM2GtWbPVJVI3bD
-         XjM9xJfFqzY83jdwF1Jpcmn6947U0W+6gzJls7gvGvGo2VXS9ijzJMtiuaiaKazEB1ds
-         t5TdTiy9/PV1HPWahi4M54jbszGZQuNanadWcpU6w5551rDm/4mFwg2+5pe57QAFhg0u
-         moi3f+o3EWKJ6DahHQwbg7t7ARmbgskTU24UE0p21vf1WNE3bAD9jMnb5JsVMf/5tIa8
-         MWEQ==
-X-Forwarded-Encrypted: i=1; AL+hErHUy8CorPMsg1ZmHvqOhxfT55yQ4HnUjYJobW4bzWoVNUV4P8QZZitCaXHABZJzdwl0pLQrtvdWnlRlX5aobQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG4PjIhB3wtyfoWN1Qej48pVAy79i6gnaEGZ5uiQdlh0y02l2hN
-	Asq7yjQGFKflAkD8QSeslBifIqw0QR8wWzuXJcnV2rIXRo/8sbVCbHM=
-X-Gm-Gg: AZFdTZest0oZsidF/7F6qX0O60MlcBFXvuWz57TZrmJ7PdCEUy5WJUqDuAr07KjOWKI
-	4LEFOmUJSmp1YcyhJxqugTvENBr5CnDb7N862jWUiC6ol9OTEOiZU0H7kQOt7xJyCQSz6iamlvN
-	G1Pcu+m0Z4omza/gK1sWgnoZP1BsuKGUZbo091s7O0lc3c9FAThLnPBkW330Zqva53BfQx4HiI2
-	1fwPbSsr1/uqWqTSYx1cFa+VQ9bammZyzIjrLL2O9s6nXWnuRU0eW4b6hntNhOKNQV9CX4QJ62u
-	J649bigHqZQYtMdifHYaLm7Xpua/3D5VzA77BfmPS84nKu9MhzcGmqREgpMtIafhpE35iMWffmm
-	SAtgE1ZWorkLvpBVYXOEMPwDRvPZlQ5ko11mmhPLa0odtbSRTmyG+jcXjQUOnOZNHLpQ1+XbBVP
-	TEJK3AHYn9Og42sEqafUo3JoWpI6hnrqvOIBH8q9zYptPcYRa+/btjt/0INZhYlomE6zhDTBd0f
-	0BlP2fRuGoQPoYo+hVN81FtqNhnIrFd2slylNQ1dxkAg0JaaLnZjUf9KnR6wPjuh5sJlTonr8mL
-	DB2e7NdPMg6MyTBd82ZBIuEX+zYN2W0j9xqtCmMPD7ZQ0ay65nIFsVn1xQCmHK0MoMXF
-X-Received: by 2002:a17:903:2286:b0:2cc:6018:f030 with SMTP id d9443c01a7336-2f1ba139d5fmr180223315ad.14.1796751658979;
-        Tue, 08 Dec 2026 09:40:58 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 09:40:58 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Sean Wang <sean.wang@mediatek.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] dmaengine: mediatek: hsdma: Fix channel unregistration on remove
-Date: Wed,  9 Dec 2026 01:40:47 +0800
-Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
-References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+        d=1e100.net; s=20260707; t=1796752083; x=1797356883;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        b=o0zq/4VrIT62akC+614IG6OAZsAysazGNjt/dTpIMWeSoaoNvgxzyfeEWnml6Rc7AL
+         T4Qk7vtScqaLaEEovkZNjl+NY8NRfSZXlTosxFb+C8UmwCWzNt50p26xJU32LI0y9Y7b
+         eFXsdXpEhDKWeJ9Uj9UcwHQtXJSJ2AzMCPpRPR0YiYjvIkT0n0CJLbFxwTD7XW4/HTe4
+         YcNK8FV+D6/TxoH3vhpBa++vgkPwH/wafzig+kxgAKue/undUkCS/7x2elO2NojAMaEE
+         Lx3ZFPuupgQVX6RYBrrFatmrVCCMQ1MWYcBgNjfscQTXi3H1G7hhS9PAJTmr27cJRt92
+         vd/A==
+X-Forwarded-Encrypted: i=1; AL+hErE0gEIpiGRZFlemFfUkszt3GsRl5wgJDCGkO0nJ2i2UN2uwvqeoV5AnBuZU4KdZkMghuMQcTBzFmOTlDAdlxQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHtU0x/qqz5LWaEFxnMjPse9dxR/ShEtTgmP0t04j6VcIYWD0S0
+	DhMXgG/8lm466zSq4w63JCFfbiGZhutCsD8xeHwEczINyo1ojIJlt+obJ3qVaHmXPCn5rtzH+/8
+	qpc0S3sVxOo1UO+TqmrDvg3iJx80lAdI=
+X-Gm-Gg: AZFdTZdCsOmf8GK7Ze3MsRro+vtznEqwHrzTpVkt3Jv4zZYwk+RVz8d6y1Y922nNwe3
+	VK/ELuHh0+MfXsDGQs5uBL+FZPzFnvzGetk3hNu8IaUs5pp/KzuqIWyffjac0pNKHXjIBXVByI7
+	pafYhNGkMMn2lTGAKVLgEcx4VSCVw3z+xtWjTV/FEmgZiEvTWZaH0uIJeMz9sM0SV8yqTOvif3B
+	EGI8FRJbguP1GbhaBs98hxpXmyViZNGcW48MKJUWCQygLZl8iz+3+4BbvTgt2fCIrgHjFtRol/l
+	98EWKuKVke6ZH+akQVaqG/LzSJKhtEod04BLFVNQydH6nrHnNem6hzULwWd3MwyLK/YeVj+HAGd
+	Qu9My3PMGtG3ukekbpDno0zIcYyfQWCkkux3rVVZLGJ4/Lg4LNzohPAIWRkgxDUaC8k+ujd8t6p
+	QUu9j7ZhmuO2RM4u3nqmXfMZ/qEyF2RkkhCkCKRXQRtMLxjCmvFqkYvk0BZzg5E48=
+X-Received: by 2002:a05:6870:9d0b:b0:475:e066:7714 with SMTP id
+ 586e51a60fabf-4e3d680b49bmr12367818fac.27.1796752082852; Tue, 08 Dec 2026
+ 09:48:02 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com> <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
+In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 8 Dec 2026 09:47:25 -0800
+X-Gm-Features: Aa3M54rR7XHlzgcRzekkVoepJYEjIH42XY-_rqeRugcGNjNiE84KrzRBEUH_3AI
+Message-ID: <CABOQOSWABs1RykARmxByBGkdZHnq-YwS+N8YEyCKLZ7VNxBaXA@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+To: dormancygrace@gmail.com
+Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stefan Roese <sr@denx.de>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_094102_704201_EF6A9CAA 
-X-CRM114-Status: GOOD (  13.55  )
+X-CRM114-CacheID: sfid-20261208_094805_040929_863DB54A 
+X-CRM114-Status: GOOD (  29.17  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,68 +123,141 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_hsdma_remove() deletes every virtual channel from hsdma->ddev.channels
-and then calls dma_async_device_unregister(), which finds the channels
-only by walking that list. The dma<N>chan<M> devices are therefore never
-unregistered and their chan_dev->chan pointers are never cleared. After
-root unbinds the driver or removes the module, devres frees the channel
-array while those devices stay in sysfs, so any local user who reads
-their in_use, memcpy_count or bytes_transferred attribute reads freed
-memory. The channel devices and their per-CPU counters also leak, and a
-later bind that gets the same dma_ida id fails with -EEXIST.
-
-Leave the channels on the list, so that dma_async_device_unregister()
-unregisters them before devres frees the array, and free the OF DMA
-controller before that, as the probe error path does, so that no DT
-lookup can reach a channel that is already unregistered.
-
-Static refcount analysis identified the problem. An LLM assisted with
-code review and patch drafting.
-
-Fixes: 548c4597e984 ("dmaengine: mediatek: Add MediaTek High-Speed DMA controller for MT7622 and MT7623 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ARCH_MEDIATEK=y, CONFIG_DMA_ENGINE=y, CONFIG_DMA_OF=y, CONFIG_MTK_HSDMA=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: on MT7622/MT7623, root unbinds mtk-hsdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
-Allen's DMA bottom-half conversion also touches this driver. It changes
-how bottom halves are stopped and leaves channel unregistration order
-unchanged.
-https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
-
- drivers/dma/mediatek/mtk-hsdma.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/drivers/dma/mediatek/mtk-hsdma.c b/drivers/dma/mediatek/mtk-hsdma.c
-index ad5883cf6165..a75b37db5cb8 100644
---- a/drivers/dma/mediatek/mtk-hsdma.c
-+++ b/drivers/dma/mediatek/mtk-hsdma.c
-@@ -1030,8 +1030,6 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
- 	/* Kill VC task */
- 	for (i = 0; i < hsdma->dma_requests; i++) {
- 		vc = &hsdma->vc[i];
--
--		list_del(&vc->vc.chan.device_node);
- 		tasklet_kill(&vc->vc.task);
- 	}
- 
-@@ -1044,8 +1042,8 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
- 	/* Disable hardware */
- 	mtk_hsdma_hw_deinit(hsdma);
- 
--	dma_async_device_unregister(&hsdma->ddev);
- 	of_dma_controller_free(pdev->dev.of_node);
-+	dma_async_device_unregister(&hsdma->ddev);
- }
- 
- static struct platform_driver mtk_hsdma_driver = {
+On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
+<devnull+dormancygrace.gmail.com@kernel.org> wrote:
+>
+> From: Gleb Pesin <dormancygrace@gmail.com>
+>
+> PDMA packs two DMA buffers into each descriptor and completes
+> descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
+> the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
+> as soon as its first descriptor completes, while later descriptors still
+> point at its fragments.
+>
+> Keep the skb on the last descriptor of the frame instead. QDMA keeps
+> its current placement.
+>
+> The same function has three related problems on the PDMA path:
+>
+> - The descriptor slot is chosen from the fragment index, so a fragment
+>   that is split because it exceeds the maximum buffer length reuses a
+>   slot that is already populated. Alternate on the number of mapped
+>   segments instead.
+>
+> - The error unwind stops at the descriptor that was about to be used.
+>   When that descriptor is the ring tail it has not been mapped, and
+>   when the failing segment shares the previous descriptor, that
+>   descriptor is skipped. Track the last descriptor that was actually
+>   mapped and unwind through it.
+>
+> - The linear head is mapped with dma_map_single() but unmapped with
+>   dma_unmap_page(). Use the matching call; fragments keep the page API.
+>
+> These were found by code inspection while preparing MT7620 support,
+> which uses the same PDMA path with scatter-gather. They have not been
+> reproduced on MT7628/MT7688 hardware.
+>
+> Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> ---
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 30 ++++++++++++++++++++++-------
+>  1 file changed, 23 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 6c8b039fad41..afc92e39c5fa 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -1422,10 +1422,16 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
+>                 }
+>         } else {
+>                 if (dma_unmap_len(tx_buf, dma_len0)) {
+> -                       dma_unmap_page(eth->dma_dev,
+> -                                      dma_unmap_addr(tx_buf, dma_addr0),
+> -                                      dma_unmap_len(tx_buf, dma_len0),
+> -                                      DMA_TO_DEVICE);
+> +                       if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
+> +                               dma_unmap_single(eth->dma_dev,
+> +                                                dma_unmap_addr(tx_buf, dma_addr0),
+> +                                                dma_unmap_len(tx_buf, dma_len0),
+> +                                                DMA_TO_DEVICE);
+> +                       else
+> +                               dma_unmap_page(eth->dma_dev,
+> +                                              dma_unmap_addr(tx_buf, dma_addr0),
+> +                                              dma_unmap_len(tx_buf, dma_len0),
+> +                                              DMA_TO_DEVICE);
+>                 }
+>
+>                 if (dma_unmap_len(tx_buf, dma_len1)) {
+> @@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>         struct mtk_mac *mac = netdev_priv(dev);
+>         struct mtk_eth *eth = mac->hw;
+>         const struct mtk_soc_data *soc = eth->soc;
+> -       struct mtk_tx_dma *itxd, *txd;
+> +       struct mtk_tx_dma *itxd, *txd, *last_mapped;
+>         struct mtk_tx_dma *itxd_pdma, *txd_pdma;
+>         struct mtk_tx_buf *itx_buf, *tx_buf;
+>         int i, n_desc = 1;
+> @@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                      k++);
+>
+>         /* TX SG offload */
+> +       last_mapped = itxd;
+>         txd = itxd;
+>         txd_pdma = qdma_to_pdma(ring, txd);
+>
+> @@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                         bool new_desc = true;
+>
+>                         if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
+> -                           (i & 0x1)) {
+> +                           !(k & 0x1)) {
+>                                 txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
+>                                 txd_pdma = qdma_to_pdma(ring, txd);
+>                                 if (txd == ring->last_free)
+> @@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>
+>                         setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
+>                                      txd_info.size, k++);
+> +                       last_mapped = txd;
+>
+>                         frag_size -= txd_info.size;
+>                         offset += txd_info.size;
+>                 }
+>         }
+>
+> +       /* PDMA completes descriptors individually. Keep the skb until all
+> +        * of its mapped fragments have been consumed.
+> +        */
+> +       if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
+> +               itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
+> +
+>         /* store skb to cleanup */
+>         itx_buf->type = MTK_TYPE_SKB;
+>         itx_buf->data = skb;
+> @@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                 if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
+>                         itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
+>
+> +               if (itxd == last_mapped)
+> +                       break;
+>                 itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
+>                 itxd_pdma = qdma_to_pdma(ring, itxd);
+> -       } while (itxd != txd);
+> +       } while (true);
+>
+>         return -ENOMEM;
+>  }
+Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
+> --
+> 2.53.0
+>
+>
 
