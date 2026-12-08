@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC47606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63759606A33B
 	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 20:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DIF27aH+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsTWiB45
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UD5Id2Jp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIgHpjBW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=; b=DIF27aH+vlr0lwoCLVV/r8y4FM
-	ah82g0/lxuoZFoiNDAyf73p58OBwEgyrhaquEF0lQ0JXWIgz1CRA/eKLrYW3QNq/LZnTpcSD+8o6J
-	2d1OPpQYLXQYEtQwkFCLTb0nIjH9WRmQ5tWIBYFEbufBhPAZTveX+UC+S6Gqu+B2pq6w49nsaoXi7
-	udQWzgFSYMUZpLnMBfl7kvulEjKNryYO8uyNezBsgw2Hwq2kmFyAOAE6y/wTomsPhDGd0Wtwyi8p0
-	YbUHZL75Jh7mqq9MW9FZof2kTvM8Qlq8LrrOWLT48gJj4NJfz+CUWWUtKLVEQggh/7JjGxSSwZh29
-	pkUeBH0A==;
+	bh=WmMCxy3Q9MXssdrmlR87utZ7YD0Okokxr+B2iP8Zb+A=; b=UD5Id2JpI+yNuB9ljkuCywZdug
+	qUt4FsmYREqmaT1y5xNf4Ds+YRLt0tCkoDKz5X9/PKfdJek9WsTdDlXTwDkkPWCj4aClhbwe9MrGP
+	/ik6EkVNJMicgI2PoFKy80eZKaVJ2EB0DW6izWeUq60BGnIVlsx77YBmHqSHCWJZig4kLRgSkM59/
+	M6cKJqBWTYLRUEaXpXpGxdEfzmX5l9xXL7Bg2dVa9AfBgi+quKGnrzMrq+Db9sAWx0QlWVmAk/luO
+	UIQNMvINHIM3AjaYk12Ay+Yc7gjixWMeZBHt5w2j6MqvZOarkaQSlcOy9+53fS0YzzqJKE/qxYGNt
+	JAuIAu2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1yY-0000000AHsH-3uCv;
-	Tue, 08 Dec 2026 20:39:50 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xb1yZ-0000000AHsf-07XE;
+	Tue, 08 Dec 2026 20:39:51 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1yD-0000000AHeo-12rs;
+	id 1xb1yC-0000000AHea-2zQo;
 	Tue, 08 Dec 2026 20:39:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A055F6249A;
+	by sea.source.kernel.org (Postfix) with ESMTP id 321DD4478A;
 	Tue,  8 Dec 2026 20:39:28 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796762368;
-	b=e5N+wa2OwTf6pMng+oQXabZJG4mXKNzgMtYlwvr2wGBb/LLQfWkBEDxrWtkdrTzYBeV+
-	 YwtFnqDvEoC9crrd1M2oVi7MT84vJDu6tB69pZDaLSL2F/yFanPR/P7qQHbYhgcoMxw9S
-	 1QPGJjtg+WYiak3w7Cb5RNDdaceT8gJXamEG7v8jEa9F2+cHrnIlms+zARkbV0qygltmG
-	 7c8AFTs8y/0aL3KkZNPtIO1RXsgj1rOg1BPZbQiyxnFIZI/fjTsq/d/28GZTyHPakaoS/
-	 ec07Ztzr9yC8GutYg84zTaUK5Ojnu7iIAqmQ7BXAb3G3Q6Sws7CWc/M/q4vILNmy4FQ==
+	b=IncDCq1XfEb3h7qvMBBC90GFrZv8HoIPrXpQQC0WCTzXFwS1skogb5quVwCS6PXURuq3
+	 BxLtQDtaBwT2f0oEjtHchYbJX+jV7R4oYaeGBQN3/z77aWJmuGF3EPqQsq+5Lyy3kDeRh
+	 vgq7K9Jo1m+KVmffJs5PsBznVJY48hzBGdhWwe4/wnRG5HVo/21pSud31oSEAotcOGauo
+	 3Yy/SVDi/gQQxRTl4WClU6s7XfJfUX4Uh2AsU4H5FY/iouL7gBn2VXxXlhdt3WOcdGgys
+	 TQyn7AuoX7HNixNK3EmXVq7w6qfb3HtokS/Hu0QH0oR3EfDiQ1IeGFRhiUpk9T9LSuQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796762368;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=;
-	b=Mw7LKDCOrH7y9jVcBWxWHVVhnLiV5++f8sbu36gmOiulxGY5PJRNYSkq2Ee+vPbwNBTO
-	 tjYm7vEkvjT4ZgqlFKCUWwsOfxw1C05aH8ZcUnfa4IEPoZ2cluj4VWXwED9vt7g0KzDRi
-	 JxAR9yC9PTytEJB8GTlFs7T5IZQ6JMrFd7RVPi92ZtzofK77cNSS1vnd0E326JIC91V7K
-	 C0JKCJG3VnUrK4NEL7AIi1NjjDhJRO6xRi4kdYcgWXtRVPDF7h7bnm55mp5YEmVegqIRF
-	 JYE80pZkl8YwvqY6OdvTw+VYb4knb7iySY3MSbeaLzGRSnKsDpVcE8tCAeGwwpxnLcw==
+	bh=WmMCxy3Q9MXssdrmlR87utZ7YD0Okokxr+B2iP8Zb+A=;
+	b=tLLJGIYJhOaWNyebBlq7AVa2BeHAn7gD63CEmjRAxk13ShYxzyk/NH5abBFZ9g/GagDJ
+	 47ni+jX0gQl+ezhwaeOUYZD/m/1pyJ91leylKAKrd8FYh4criV2TQPBP3FRtNxr30frfE
+	 6Daqjg/1l4lJszKkgpgJ97ScjZhwiXofoUHvNyuKEkGEovcFAuMlS6al9394vPq9S4oKl
+	 JytL87XIbSevwk8k2rfE+Mg6tKT0tLJLlPbbA4oOiRJ8f/RRZcQihD9CdXpO2sKAnaPrT
+	 80ycK8nClLSY7QxPA1DzS64x5PpvacM5BDIPcpLcB3GtlNdWF7p5cDkxXoe6yDCCWFw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9150F1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 62F961F00A04;
 	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796762368;
-	bh=lU/MaETwV4WrEHPF4vWnkEkscBEFfZpTpSluTNAZU6g=;
+	bh=WmMCxy3Q9MXssdrmlR87utZ7YD0Okokxr+B2iP8Zb+A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IsTWiB456ITBy7Lb5C2Pn2r3P092O/fgrrkBzd5g1UrzFntU/FjzjKGJVXPFMpdEO
-	 52QDUifw14k8VKY7aNdxAllGg1cZoua1XmjkcuQN+xd7gkIbF7yxaZYPuUdPZhuZbP
-	 XsJQVFeNKSMj+AWePAVyYhdg3EyD+tu/+jrmmyQ31Y5WgoWMB1IJaTWuDXCwUyfmtB
-	 ySJXWklvG0BIXTiBmvkl+TNOAA24rbitOePV7Sc8bsJpW7+j/mIXZM5dHS13MQKE/8
-	 g14dhtXbYcRpmcAcvSeC6UzZUJIekrzCVAJVYyqyKkBlb/lmJS9Xy3xQ7ieaE75Vhj
-	 nSyK9VoXqxbKw==
+	b=CIgHpjBWF3RNr+ZW9u9gh24TObhyQsFvR79GT9vUWYbBmR2pl4ti+HxDt3xRhTSDd
+	 6ZNKj1L3j170TqNMly/p8v6eVwIIVX/FepgeAHErtk+BJtXbWxVV0L8QwFRdf09l1t
+	 362K+4g3j1xrBokazGFMqKfbwxmpOPqwqylOnUd/3tQHElrt9a/KmYIrIBIS2WlqcB
+	 p/FfRRLjrcken87B+2asXaWs/O/DGNUI/QB0AWCexthv9mKBquiggufrTao+fKyYhv
+	 ZYjrgNXv1Fti+V1MkIfful/238N7ChEubmndABnU0Rx4fmpkArVF/xcaDNrCdIkdRV
+	 5GIT6Mc/LaWmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F092515A0;
-	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E492E5159C;
+	Tue,  8 Dec 2026 20:39:25 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:33:28 +0000
-Subject: [PATCH RFC net-next 3/8] net: ethernet: mtk_eth_soc: carry MT7620
- DSA ports in DMA descriptors
+Date: Tue, 08 Dec 2026 20:33:27 +0000
+Subject: [PATCH RFC net-next 2/8] net: dsa: add a tagger for MediaTek DMA
+ descriptor metadata
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-3-e0ae0c27901b@gmail.com>
+Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-2-e0ae0c27901b@gmail.com>
 References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
 In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -103,11 +103,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=7349;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=6281;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=9FPYuV8mvY//MIZkb+lfhI4tlZ3QNKqSs4bzT3Fm3Q8=;
- b=uIAaprMEbr1THlMOfyg/epoRaCmoSpn6y5ua+6C8GoMoVduoW5cF8+2GMjX6bAllvPd13lt/y
- tNU1XA3BtVHClMqaRn0bIGXr/J7csqzeE925RgFESXGAkDg2oF6aNgs
+ bh=WIZQXJ/LeKNcmmXohmLdweQGUpBuKypJFEyU+GSnLek=;
+ b=g2eSXtvMOwmuVYaBMWTJkp2ukdwZkkbToVrX7kJOTQs50s69nEjU+QVetvMldTRzDE8RptIZI
+ /8t9hiD6sSgAFCKmfb+npJGM8b/I4nk8bQPyY0FnSMhEg1gqBUb7s55
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -135,223 +135,199 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-Translate between the mtk-oob tagger's METADATA_HW_PORT_MUX metadata
-and the MT7620 DMA descriptors: write the destination port map to TXD4
-and attach the source port reported in RXD4 on receive.
+The MT7620 frame engine does not carry the switch port in the frame.
+The destination port map is written to the TX DMA descriptor and the
+source port is reported in the RX descriptor.
 
-Move the allocation of the per-port metadata destinations into a
-helper and call it before the PHY is connected and DMA is started, so
-that a failed allocation is unwound like any other open failure. The
-condition for the existing NETSYS v1 hardware untagging path is
-unchanged. MT7620 allocates them at probe time, before the conduit is
-registered.
+Represent this as a tag protocol without an in-band header and without
+frame size overhead. On transmit the tagger attaches a per-port
+METADATA_HW_PORT_MUX destination, which the conduit driver translates
+into the descriptor field. On receive the conduit attaches the same
+kind of metadata and the DSA core dispatches on it before the tagger
+is consulted, so the tagger's receive hook only sees frames that
+arrived without metadata and drops them.
 
-Keep the destination on transmitted skbs so the metadata survives
-until the driver's transmit path.
+The per-port destinations are allocated when the tagger is connected
+to a switch and released when it is disconnected. Each transmitted skb
+holds a reference, because netpoll can keep an skb beyond the RCU
+section it was tagged in.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 95 +++++++++++++++++++++++------
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
- 2 files changed, 77 insertions(+), 19 deletions(-)
+ MAINTAINERS           |  1 +
+ include/net/dsa.h     |  2 ++
+ net/dsa/Kconfig       | 10 ++++++
+ net/dsa/Makefile      |  1 +
+ net/dsa/tag_mtk_oob.c | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 110 insertions(+)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index eb3119efa109..07e1a9400d80 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -33,6 +33,8 @@
- #include "mtk_eth_soc.h"
- #include "mtk_wed.h"
+diff --git a/MAINTAINERS b/MAINTAINERS
+index be89e141c5c8..c25d19dd90b8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17244,6 +17244,7 @@ F:	drivers/net/dsa/mt7530-mdio.c
+ F:	drivers/net/dsa/mt7530-mmio.c
+ F:	drivers/net/dsa/mt7530.*
+ F:	net/dsa/tag_mtk.c
++F:	net/dsa/tag_mtk_oob.c
  
-+static bool mtk_uses_mtk_oob(struct net_device *dev);
+ MEDIATEK T7XX 5G WWAN MODEM DRIVER
+ M:	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 09f3043d57f0..edf44a6b73a6 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -63,6 +63,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_MT7628_VALUE		35
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
++#define DSA_TAG_PROTO_MTK_OOB_VALUE		38
+ 
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -103,6 +104,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
++	DSA_TAG_PROTO_MTK_OOB		= DSA_TAG_PROTO_MTK_OOB_VALUE,
+ };
+ 
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index bdeb60af764b..b89b1a8dbc7c 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -185,6 +185,16 @@ config NET_DSA_TAG_QCA
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  the Qualcomm Atheros QCA8K switches.
+ 
++config NET_DSA_TAG_MTK_OOB
++	tristate "Tag driver for MediaTek descriptor metadata"
++	help
++	  Say Y or M if you want to enable support for MediaTek switches
++	  whose frame engine selects the destination port in the transmit
++	  descriptor and reports the source port in the receive descriptor.
 +
- static int mtk_msg_level = -1;
- module_param_named(msg_level, mtk_msg_level, int, 0);
- MODULE_PARM_DESC(msg_level, "Message level (-1=defaults,0=none,...,16=all)");
-@@ -135,7 +137,10 @@ static const struct mtk_reg_map mt7620_reg_map = {
- #define MT7620_CDMA_CSUM_EN	GENMASK(2, 0)
- #define MT7620_GDMA_CSUM_EN	GENMASK(22, 20)
- #define MT7620_PDMA_BT_16DWORDS	(2 << 4)
-+#define MT7620_TX_DMA_FP_BMAP	GENMASK(27, 20)
-+#define MT7620_TX_DMA_LAST_PORT	5
- #define MT7620_RX_DMA_L4_VALID	BIT(23)
-+#define MT7620_RX_DMA_SP		GENMASK(21, 19)
- 
- static const struct mtk_reg_map mt7986_reg_map = {
- 	.tx_irq_mask		= 0x461c,
-@@ -1617,8 +1622,7 @@ static void mtk_tx_set_dma_desc_v1(struct net_device *dev, void *txd,
- 	WRITE_ONCE(desc->txd3, data);
- 
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
--		/* Let the switch perform normal destination lookup. */
--		data = 0;
-+		data = FIELD_PREP(MT7620_TX_DMA_FP_BMAP, info->port_map);
- 	} else {
- 		data = (mac->id + 1) << TX_DMA_FPORT_SHIFT;
- 	}
-@@ -1726,6 +1730,17 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	int i, n_desc = 1;
- 	int queue = skb_get_queue_mapping(skb);
- 	int k = 0;
-+	u8 port_map = 0;
++	  The Ethernet conduit driver must exchange DSA hardware-port
++	  metadata with the DMA descriptors in both directions.
 +
-+	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) &&
-+	    mtk_uses_mtk_oob(dev)) {
-+		struct metadata_dst *md_dst = skb_metadata_dst(skb);
+ config NET_DSA_TAG_RTL4_A
+ 	tristate "Tag driver for Realtek 4 byte protocol A tags"
+ 	help
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..2ffd41adc937 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_NET_DSA_TAG_LAN9303) += tag_lan9303.o
+ obj-$(CONFIG_NET_DSA_TAG_LAN9645X) += tag_lan9645x.o
+ obj-$(CONFIG_NET_DSA_TAG_MT7628) += tag_mt7628.o
+ obj-$(CONFIG_NET_DSA_TAG_MTK) += tag_mtk.o
++obj-$(CONFIG_NET_DSA_TAG_MTK_OOB) += tag_mtk_oob.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_862XX) += tag_mxl862xx.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_GSW1XX) += tag_mxl-gsw1xx.o
+ obj-$(CONFIG_NET_DSA_TAG_NETC) += tag_netc.o
+diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
+new file mode 100644
+index 000000000000..93d8f3ad3a01
+--- /dev/null
++++ b/net/dsa/tag_mtk_oob.c
+@@ -0,0 +1,96 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* MediaTek DMA descriptor metadata DSA tag support */
 +
-+		if (md_dst && md_dst->type == METADATA_HW_PORT_MUX &&
-+		    md_dst->u.port_info.port_id <= MT7620_TX_DMA_LAST_PORT)
-+			port_map = BIT(md_dst->u.port_info.port_id);
-+	}
-+	txd_info.port_map = port_map;
- 
- 	txq = netdev_get_tx_queue(dev, queue);
- 	itxd = ring->next_free;
-@@ -1779,6 +1794,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			txd_info.size = min_t(unsigned int, frag_size,
- 					      soc->tx.dma_max_len);
- 			txd_info.qid = queue;
-+			txd_info.port_map = port_map;
- 			txd_info.last = i == skb_shinfo(skb)->nr_frags - 1 &&
- 					!(frag_size - txd_info.size);
- 			txd_info.addr = skb_frag_dma_map(eth->dma_dev, frag,
-@@ -2517,6 +2533,17 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 			dev_sw_netstats_rx_add(netdev, skb->len);
- 		skb->protocol = eth_type_trans(skb, netdev);
- 
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-+		    mtk_uses_mtk_oob(netdev)) {
-+			unsigned int port;
++#include <net/dst_metadata.h>
 +
-+			port = FIELD_GET(MT7620_RX_DMA_SP, trxd.rxd4);
-+			if (port < ARRAY_SIZE(eth->dsa_meta) &&
-+			    eth->dsa_meta[port])
-+				skb_dst_set_noref(skb,
-+						  &eth->dsa_meta[port]->dst);
-+		}
++#include "tag.h"
 +
- 		/* When using VLAN untagging in combination with DSA, the
- 		 * hardware treats the MTK special tag as a VLAN and untags it.
- 		 */
-@@ -3734,6 +3761,16 @@ static bool mtk_uses_dsa(struct net_device *dev)
- #endif
- }
- 
-+static bool mtk_uses_mtk_oob(struct net_device *dev)
++#define MTK_OOB_NAME	"mtk-oob"
++
++struct mtk_oob_tagger_data {
++	unsigned int num_ports;
++	struct metadata_dst *meta[];
++};
++
++static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
++				    struct net_device *dev)
 +{
-+#if IS_ENABLED(CONFIG_NET_DSA)
-+	return netdev_uses_dsa(dev) &&
-+	       dev->dsa_ptr->tag_ops->proto == DSA_TAG_PROTO_MTK_OOB;
-+#else
-+	return false;
-+#endif
++	struct dsa_port *dp = dsa_user_to_port(dev);
++	struct mtk_oob_tagger_data *data = dp->ds->tagger_data;
++
++	skb_dst_drop(skb);
++	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
++	dst_hold(&data->meta[dp->index]->dst);
++	skb_dst_set(skb, &data->meta[dp->index]->dst);
++
++	return skb;
 +}
 +
- static int mtk_device_event(struct notifier_block *n, unsigned long event, void *ptr)
- {
- 	struct mtk_mac *mac = container_of(n, struct mtk_mac, device_notifier);
-@@ -3787,15 +3824,44 @@ static int mtk_max_gmac_mtu(struct mtk_eth *eth)
- 	return max_mtu;
- }
- 
-+static int mtk_dsa_metadata_init(struct mtk_eth *eth)
++static struct sk_buff *mtk_oob_rcv(struct sk_buff *skb,
++				   struct net_device *dev)
 +{
-+	int i;
++	dev_err_ratelimited(&dev->dev,
++			    "RX frame arrived without hardware-port metadata\n");
++	kfree_skb(skb);
++	return NULL;
++}
 +
-+	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
-+		struct metadata_dst *md_dst = eth->dsa_meta[i];
++static int mtk_oob_connect(struct dsa_switch *ds)
++{
++	struct mtk_oob_tagger_data *data;
++	struct metadata_dst *md_dst;
++	int port;
 +
-+		if (md_dst)
-+			continue;
++	data = kzalloc(struct_size(data, meta, ds->num_ports), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
 +
++	data->num_ports = ds->num_ports;
++	for (port = 0; port < ds->num_ports; port++) {
 +		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
 +					    GFP_KERNEL);
 +		if (!md_dst)
-+			return -ENOMEM;
++			goto err_free;
 +
-+		md_dst->u.port_info.port_id = i;
-+		eth->dsa_meta[i] = md_dst;
++		md_dst->u.port_info.port_id = port;
++		data->meta[port] = md_dst;
 +	}
++
++	ds->tagger_data = data;
 +
 +	return 0;
++
++err_free:
++	while (port--)
++		dst_release(&data->meta[port]->dst);
++	kfree(data);
++
++	return -ENOMEM;
 +}
 +
- static int mtk_open(struct net_device *dev)
- {
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	struct mtk_mac *target_mac;
--	int i, err, ppe_num, mtu;
-+	int err, ppe_num, mtu;
- 
- 	ppe_num = eth->soc->ppe_num;
- 
-+	if (!mtk_is_netsys_v2_or_greater(eth) &&
-+	    (mtk_uses_dsa(dev) || mtk_uses_mtk_oob(dev)) && !eth->prog) {
-+		err = mtk_dsa_metadata_init(eth);
-+		if (err)
-+			return err;
-+	}
++static void mtk_oob_disconnect(struct dsa_switch *ds)
++{
++	struct mtk_oob_tagger_data *data = ds->tagger_data;
++	int port;
 +
- 	err = phylink_of_phy_connect(mac->phylink, mac->of_node, 0);
- 	if (err) {
- 		netdev_err(dev, "%s: could not attach PHY: %d\n", __func__,
-@@ -3863,22 +3929,7 @@ static int mtk_open(struct net_device *dev)
- 	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
--	if (mtk_uses_dsa(dev) && !eth->prog) {
--		for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
--			struct metadata_dst *md_dst = eth->dsa_meta[i];
--
--			if (md_dst)
--				continue;
--
--			md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
--						    GFP_KERNEL);
--			if (!md_dst)
--				return -ENOMEM;
--
--			md_dst->u.port_info.port_id = i;
--			eth->dsa_meta[i] = md_dst;
--		}
--	} else {
-+	if (!mtk_uses_dsa(dev) || eth->prog) {
- 		/* Hardware DSA untagging and VLAN RX offloading need to be
- 		 * disabled if at least one MAC does not use DSA.
- 		 */
-@@ -5274,6 +5325,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 	eth->netdev[id]->netdev_ops = &mtk_netdev_ops;
- 	eth->netdev[id]->base_addr = (unsigned long)eth->base;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		netif_keep_dst(eth->netdev[id]);
++	for (port = 0; port < data->num_ports; port++)
++		dst_release(&data->meta[port]->dst);
 +
- 	eth->netdev[id]->hw_features = eth->soc->hw_features;
- 	if (eth->hwlro)
- 		eth->netdev[id]->hw_features |= NETIF_F_LRO;
-@@ -5652,6 +5706,9 @@ static int mtk_probe(struct platform_device *pdev)
- 			err = -EINVAL;
- 			goto err_unreg_netdev;
- 		}
-+		err = mtk_dsa_metadata_init(eth);
-+		if (err)
-+			goto err_unreg_netdev;
- 	}
- 
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index d33fd82cb704..70942e1496ef 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1140,6 +1140,7 @@ struct mtk_tx_dma_desc_info {
- 	u32		size;
- 	u16		vlan_tci;
- 	u16		qid;
-+	u8		port_map;
- 	u8		gso:1;
- 	u8		csum:1;
- 	u8		vlan:1;
++	kfree(data);
++	ds->tagger_data = NULL;
++}
++
++static const struct dsa_device_ops mtk_oob_ops = {
++	.name		= MTK_OOB_NAME,
++	.proto		= DSA_TAG_PROTO_MTK_OOB,
++	.connect	= mtk_oob_connect,
++	.disconnect	= mtk_oob_disconnect,
++	.xmit		= mtk_oob_xmit,
++	.rcv		= mtk_oob_rcv,
++};
++
++MODULE_DESCRIPTION("MediaTek DMA descriptor metadata DSA tag driver");
++MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_MTK_OOB, MTK_OOB_NAME);
++
++module_dsa_tag_driver(mtk_oob_ops);
 
 -- 
 2.53.0
