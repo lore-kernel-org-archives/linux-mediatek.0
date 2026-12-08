@@ -2,83 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65632606A33B
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 08:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403D5606A682
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 08:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x4egUqGA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elLg5RtX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BtbFzyLY;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eThLWCuM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=; b=x4egUqGAd0UWFUHg+B3lqggg1T
-	cUxiDJs25p3DZl8u1Lu+A84phInpeW86wmRt7FoKaxm9WDUpBdTMSeJv73qHN/kBvCsor3Iq6YRhC
-	YdnMNf10ynohrmfhnB9Q432sh1MEkksbAHhjDgOhv0j8vzNjatY2j9xXNsl9ms9MMVCnB+1/ITRJk
-	27IjzTyayToEhdSXkCh3eqkTV/Sq2gpDny75xW/vIv5HEkfE0DH+r21ltHUBnK+hfaqX+9LUbGycJ
-	jDYUDJ0S1tzNSUCCGesxw2AulgfYt3zU/2XNvpz3LXBtF30DBZ8UjZspvwJfirX3xJ5sYPUwL/HT4
-	ch4OE31A==;
+	bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=; b=BtbFzyLYy2C3ySteLHx5Y8/YCK
+	HyHioOYMegdvs0/uX8Xh/4JjTHPW/zdBGQISA2YJ8PrfvLPlIB9u5q0GzBrEj2cF+wIJVJFoyIDhI
+	ljXw8BURH+Wls79zbc9iKQypcTU1f4rSdBpItxm6PMWbx+Sv4J5+BRO5d+fKW0W/oROKgPbQwTGyx
+	us0HUi/TNt1+W8bIzQ14azTdC2CSg7iit9iDvteso4hW9Y6zRB1JGt6GbXzbQoKglHR1dVDwKNB5P
+	jDy+ZAlbKijP3+3D+iciuqgSehZPKYAeAivfUouI9cMK3MyhdyU/ZvwRiKeI65QN6zHLrlk/T3DSu
+	U6c/Bl/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaq7J-00000008Rd7-0Z6H;
-	Tue, 08 Dec 2026 08:00:05 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaqwY-00000008Yky-30l3;
+	Tue, 08 Dec 2026 08:53:02 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaq7I-00000008RcY-0gNc;
-	Tue, 08 Dec 2026 08:00:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 06AA861537;
-	Tue,  8 Dec 2026 08:00:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 354591F0092B;
-	Tue,  8 Dec 2026 07:59:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796716802;
-	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=elLg5RtXTKYP1hSjQaiJLMcME686xEzeIAsH60oopPQQpSyWBa1YMlYVq17ZuawaZ
-	 RNvIg58DQg8PldvLsj4YkqG0Un+OH+1taAlqJSQICTwNsJmIEeZLt7AOA8qAjO8yEp
-	 FlK77ytCyNYn9ybyHtjliOD//ABIrbD8HVqzC47KxSQ4nq9tMeCS1Ghhr+AYuaH3If
-	 NnWjLp7yeKsT9GqblLg5T8uiPt2dSo2V+5qUncAZC1wQawOvnfvbHpmuTZqZs+FCeN
-	 eTlx42ccYBODVSY8KXNokpYDlVaS3ksu2cIKpJSU95eOOM5Ng8bv9HpG0amXL6A4MQ
-	 0RkgN8Ach3d+Q==
-Date: Tue, 8 Dec 2026 07:59:55 +0000
-From: Lee Jones <lee@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
-	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Kiran K <kiran.k@intel.com>, linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-Subject: Re: [PATCH 00/10] Bluetooth: Fix 10 critical and high bugs across
- 6lowpan and HCI drivers
-Message-ID: <20261208075955.GG12361@kernel.org>
-References: <20261207154915.2417-1-lee@kernel.org>
- <CABBYNZ+oU7_pDC5d+U67jmZTk3KHp0Rmc=+Mo6dxX62hAZsn5Q@mail.gmail.com>
- <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
+	id 1xaqwT-00000008YjY-26vA;
+	Tue, 08 Dec 2026 08:52:59 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wN4HdcLO0YDUEyOsrv4ii3JHvvcRhMO7wZpTjWL3AmsBTqBCgISH++BsRSBncTQGn1XL9+nTTwyHS1036gNkgsWlD47Lphxa2+XAvy1RP6Jv4d0VSHXW+w0p0OqQQQGrBRohg/4GCSgF80wkv7uXMSdlaChMNFBLgkHomsRPP2649zT3iU6FlBKG75DFjh5ahy6NpyO9w1T7fEVM9KVacYJKhNw+K/nrECPSWPzimc2tYpsMb2/VCxe6PS/yXhjlzHmbGDlg9sNRSKeVmJmEAwrrqLgDA3b5TvLm58G5WiEfk7fYSQoCJgs0mZYA6ubDKQ7TI8QPdKGt0cwt1nWOww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=;
+ b=GTtkjFgnomyEo/SZOU/9InIza+7OEpixlyaZDwPlo5z+QCxYtsyOEWXKhCZTQrhNHyc1i0JYXl+iCiW+Fq5Cr480Vy+gPTOo55YaAwmn+1bKD+JzGaUL44yhZS6nQEbb1BSqMbbxfowh7ihKugIlSgbuVmlFInY5cvbDEnuOwyW15Y5dxNwcnmQEKGOXDhJSnr2/KlTUuOQSK6AkidMxpy94fzSaVFR6AR1lSTUWAyJK75wBaFthYf0c+eMjzv22QUksIo4eo4yzzqN1FBcIz/Lok+0tx7q4VqGcO0CGKj3IVxaBLSPrYPNjLDicm9fOaOULI6+fQ5hDZU68yM9bQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=;
+ b=eThLWCuMnPimV6151IKGTsxo5oAajoj1ZR34yLaKSJBiUmau2o3JhzUIhGOZrvonZYfkSxY8gv/IIhJwgjV9BhNgckc68UuBApOBBo3heoPGnumDw3b3o+80Wc8ybJK7Fb68FlmXZw+PrJsK6kvfH806Vs62ieXB0AOrM+H2STHPEKnKrJxFhgwvj+A84jvICe7rezJ4zThnJ1iJ3h74a9NQVBynjWDC9NRZnSqBotbABVA6lKwW8kn9M6zsfMyGwy/CFBx14/hoO1o4QvR2inDS7MRo5rN5odljfa8Jn4frovFS96vjpXJ0PSBe8wrwxIBIojPA1/+X7rGVkHyQKw==
+Received: from PAYP264CA0033.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:11f::20)
+ by DU6PR10MB275479.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:505::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 08:52:50 +0000
+Received: from MI3PEPF00008557.eurprd05.prod.outlook.com
+ (2603:10a6:102:11f:cafe::72) by PAYP264CA0033.outlook.office365.com
+ (2603:10a6:102:11f::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 08:52:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MI3PEPF00008557.mail.protection.outlook.com (10.167.240.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 08:52:49 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
+ 2026 09:54:11 +0100
+Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
+ STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 09:52:47 +0100
+Date: Tue, 8 Dec 2026 09:52:41 +0100
+From: Alain Volmat <alain.volmat@foss.st.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+CC: Ajay Neeli <ajay.neeli@amd.com>, Uwe
+ =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?=
+	<u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, "Andi
+ Shyti" <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	<linux-i2c@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-mips@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<imx@lists.linux.dev>, <openbmc@lists.ozlabs.org>,
+	<linux-omap@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<linux-samsung-soc@vger.kernel.org>, <linux-renesas-soc@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>, Codrin Ciubotariu
+	<codrin.ciubotariu@microchip.com>, Nicolas Ferre
+	<nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Michal Simek <michal.simek@amd.com>, Thomas Richard
+	<thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, Heikki Krogerus
+	<heikki.krogerus@linux.intel.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
+	Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, Stefan Roese
+	<sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, "AngeloGioacchino
+ Del Regno" <angelogioacchino.delregno@collabora.com>, Frank Li
+	<Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel
+ Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Andrew
+ Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>,
+	"Tomer Maimon" <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
+	"Patrick Venture" <venture@google.com>, Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>, Peter Korsgaard
+	<peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, Aaro Koskinen
+	<aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony
+ Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, Kevin
+ Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R
+	<vigneshr@ti.com>, Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <axfFWf2EXPcgUnB6@gnbcxd0016.gnb.st.com.gnb.st.com>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
+In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+X-Disclaimer: ce message est personnel / this message is private
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008557:EE_|DU6PR10MB275479:EE_
+X-MS-Office365-Filtering-Correlation-Id: d50895af-c9b7-4635-3673-08df5508a30a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|82310400026|36860700016|23010399003|11063799006|261009221227099003|261009223327099003|261009221727099003|261009223027099003|261009220027099003|22082099003|18002099003|56012099006|261022105027099003|261028144727099003|261022075727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: tZhNDxANf+FWFZrY0DISIUXkM/nNZWbDxMb+7Es/gIvtexpl16/nSuWxLTWZQwla6IcR7EAS71nKTpKWR4G8Tr4LNKmfcgUtDgyebTqqGfrS1kfoGHx9ZHBqWgRXBaPmfWFEleYirOdMZzgmKZNTFvjMwdOB6ScVYsSmlqREFUl5jR5aOhVD581AJrVNMeyWXhKlZHLD+oPLDRDaa4nhELw3XD1KZMsBzrc+Oc4TBJ9QpFuzHpCcCNW1+x6GVkBkTeqalfTf9UMVYNoKoKTeaDeU6O85qJNRC8KwUZOKUhSnRGb0WnRR8vxWXh0UIrh/BlWzzCdPWObbxjLCRJsQZMsvkitKapxYRS251qedEuF94eheksadgrjtXY9dFcptbDSQjg7dzZykbTtXo4GCN2qNSiHV1q65FrKzifvJL2RdWVzFhro92HUWA1A8sgYCKth+WCVC2RQ/fbWAhlHWfGASRtpkLrfRWujcv1gQJJA41T4uuyQFGfUdozg/OGqjhwWSO3T9MowuEUZFor6FrazWHMIbt/rU65bEbB9/wvEAjG1/XZDh5DXT5idJUNR4xfGiQr1DcR7BiU3a37NIXCuzXtXUrstvGxZDEkfxGAq8NI7hrvkT24Ek7ON5RMP7M1ro7IltaI1ene55paXmDhfQS73ynMYFeQGuA+/2yEXz4DljaJpviszPt1yqJpeqqUDefWsf/SyX6hYgUfpzzQ==
+X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(11063799006)(261009221227099003)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ALIhSgA2WoBXb/fkorJaMRmsxXGK+qOe4i28FuZPplwe/ZcI8m2e8zTF80iiTG1w5N1TJs7mf9Aljj+LDBPSrLqhwmiCKv2MmvZ6ihHf63VLNMkgU/ZevQX1qdSQOy1PQSqVRALfVbaIH6h3YREcadNDJ6qGTBe7q33JnwA7+IpwGG6nKKyQPmcM+lqthCvrRsPv67Mmq7M7mmrPyR/o/OWMYvuIVlv65HoTOcLmNuHnbQz6R0Nfln3t7v+wAkXVED9skMVIceuC8wrn8hItg3RBw+ngZcuB0ItzEeJrmTmR8j7q1UmDauKTLp8Oq+G7D8DgeIlzvV5sI+QQChee0T9K6cAOzVsX5A8fx++oz1hct6L6BxrC1TlCefwVIhbU+gajDGrkrYdR8sM5OvtS0J++QpCV0aFuiL5wYX6lzucc1YxtVzd0cvcWAeKnwwzP
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:52:49.2781
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d50895af-c9b7-4635-3673-08df5508a30a
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008557.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU6PR10MB275479
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_005257_903418_C335537A 
+X-CRM114-Status: GOOD (  11.42  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,87 +160,50 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026, Luiz Augusto von Dentz wrote:
+Thanks for the fix.
 
-> Hi Lee,
+On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
+> The drivers may use predefined constants where it is appropriate.
+> Some of them are already using these under slightly different names.
+> We will convert them later to use newly introduced defines.
 > 
-> On Mon, Dec 7, 2026 at 3:24 PM Luiz Augusto von Dentz
-> <luiz.dentz@gmail.com> wrote:
-> >
-> > Hi Lee.
-> >
-> > On Mon, Dec 7, 2026 at 10:49 AM Lee Jones <lee@kernel.org> wrote:
-> > >
-> > > These issues were reported by Sashiko.
-> > >
-> > > This series addresses ten critical and high issues across Bluetooth
-> > > 6LoWPAN, btintel_pcie, btmtkuart, hci_bcm, and hci_qca, grouped by
-> > > driver.  The fixes cover skb header linearity checks, 6LoWPAN module
-> > > reference and device teardown serialisation, Intel PCIe ring index and
-> > > NULL hdev validation, MediaTek skb use-after-free, Broadcom device
-> > > lookup safety, and Qualcomm memdump work cancellation.
-> > >
-> > > Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
-> > > Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
-> > > Cc: Alexander Aring <alex.aring@gmail.com>
-> > > Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> > > Cc: Bartosz Golaszewski <brgl@kernel.org>
-> > > Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-> > > Cc: Chris Lu <chris.lu@mediatek.com>
-> > > Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
-> > > Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> > > Cc: Ho-Jeong An <tedd.an@intel.com>
-> > > Cc: Johan Hedberg <johan.hedberg@intel.com>
-> > > Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
-> > > Cc: Kiran K <kiran.k@intel.com>
-> > > Cc: linux-arm-kernel@lists.infradead.org
-> > > Cc: linux-arm-msm@vger.kernel.org
-> > > Cc: linux-bluetooth@vger.kernel.org
-> > > Cc: linux-mediatek@lists.infradead.org
-> > > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-> > > Cc: Marcel Holtmann <marcel@holtmann.org>
-> > > Cc: Matthias Brugger <matthias.bgg@gmail.com>
-> > > Cc: Ohad Ben-Cohen <ohad@bencohen.org>
-> > > Cc: Sean Wang <sean.wang@mediatek.com>
-> > > Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-> > >
-> > > Lee Jones (10):
-> > >   Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-> > >   Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-> > >   Bluetooth: 6lowpan: Acquire module reference before setup_netdev()
-> > >   Bluetooth: 6lowpan: Serialise device teardown with peer insertion
-> > >   Bluetooth: 6lowpan: Unlink devices without allocation in
-> > >     disconnect_devices()
-> > >   Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-> > >   Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-> > >   Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-> > >   Bluetooth: hci_bcm: Avoid dereferencing freed device in
-> > >     bcm_device_exists()
-> > >   Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-> > >
-> > >  drivers/bluetooth/btintel_pcie.c |  39 ++++++---
-> > >  drivers/bluetooth/btmtkuart.c    |   3 +-
-> > >  drivers/bluetooth/hci_bcm.c      |  22 +++--
-> > >  drivers/bluetooth/hci_qca.c      |   2 +
-> > >  net/bluetooth/6lowpan.c          | 140 +++++++++++++++++--------------
-> > >  5 files changed, 120 insertions(+), 86 deletions(-)
-> > >
-> > > --
-> > > 2.56.1.915.g69d5ec7298-goog
-> >
-> > Sashiko flagged 2 problem with this set:
+> While at it, replace the kernel.h with units.h.
 > 
-> https://sashiko.dev/#/patchset/20261207154915.2417-1-lee%40kernel.org
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> ---
+>  drivers/i2c/busses/i2c-altera.c            |  4 ++--
+>  drivers/i2c/busses/i2c-at91-master.c       |  5 +++--
+>  drivers/i2c/busses/i2c-axxia.c             |  4 ++--
+>  drivers/i2c/busses/i2c-cadence.c           |  5 +++--
+>  drivers/i2c/busses/i2c-cgbc.c              | 21 ++++++++++----------
+>  drivers/i2c/busses/i2c-cpm.c               |  4 ++--
+>  drivers/i2c/busses/i2c-davinci.c           | 12 +++++------
+>  drivers/i2c/busses/i2c-designware-amdisp.c |  5 +++--
+>  drivers/i2c/busses/i2c-designware-pcidrv.c |  8 ++++----
+>  drivers/i2c/busses/i2c-eg20t.c             |  6 +++---
+>  drivers/i2c/busses/i2c-img-scb.c           | 14 ++++++-------
+>  drivers/i2c/busses/i2c-jz4780.c            |  4 ++--
+>  drivers/i2c/busses/i2c-mt7621.c            |  3 ++-
+>  drivers/i2c/busses/i2c-mxs.c               | 23 +++++++++++-----------
+>  drivers/i2c/busses/i2c-npcm7xx.c           |  6 +++---
+>  drivers/i2c/busses/i2c-ocores.c            | 14 ++++++-------
+>  drivers/i2c/busses/i2c-omap.c              |  3 ++-
+>  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
+>  drivers/i2c/busses/i2c-s3c2410.c           |  6 +++---
+>  drivers/i2c/busses/i2c-sh7760.c            |  5 +++--
+>  drivers/i2c/busses/i2c-sh_mobile.c         |  6 +++---
+>  drivers/i2c/busses/i2c-stm32f4.c           |  6 +++---
 
-Thanks for the heads-up.  I'll look into those very soon and get v2 out.
+Reviewed-by: Alain Volmat <alain.volmat@foss.st.com> #stm32f4
 
--- 
-Lee Jones
+Regards,
+Alain
 
