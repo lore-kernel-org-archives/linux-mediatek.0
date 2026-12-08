@@ -2,154 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403D5606A682
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 08:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4493606A31D
+	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 10:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BtbFzyLY;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eThLWCuM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ARli8baO;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OeDLodfq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FwnQ/GWM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=; b=BtbFzyLYy2C3ySteLHx5Y8/YCK
-	HyHioOYMegdvs0/uX8Xh/4JjTHPW/zdBGQISA2YJ8PrfvLPlIB9u5q0GzBrEj2cF+wIJVJFoyIDhI
-	ljXw8BURH+Wls79zbc9iKQypcTU1f4rSdBpItxm6PMWbx+Sv4J5+BRO5d+fKW0W/oROKgPbQwTGyx
-	us0HUi/TNt1+W8bIzQ14azTdC2CSg7iit9iDvteso4hW9Y6zRB1JGt6GbXzbQoKglHR1dVDwKNB5P
-	jDy+ZAlbKijP3+3D+iciuqgSehZPKYAeAivfUouI9cMK3MyhdyU/ZvwRiKeI65QN6zHLrlk/T3DSu
-	U6c/Bl/Q==;
+	bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=; b=ARli8baOrjK/J46hV6CJV1KzqY
+	hG1bmhp/o+AOFr5olNvLYTUHi1PjU3JTSalNUPM5z9oxlLV6q1aH9kI4tsOzXSwFhcpxsOpGfVVca
+	AXTeEXygYWA31LlutvHWK9vS0raeOUWlHw1FsK6bIg4RP4pljSzfrYfWzKZssFYMk5rDN8ghLBJ+f
+	KHnb/GnVzDNOlNhlx8l0BW/eB9oTdYTAdAolHdGz72OaFlKzUrF4KsbREiqi6M6Sfam3XHZmkUKVU
+	hjoSji6BWY6nWDkddIU68L1aQNdAPhT8cva9NINXCvda9zdMlNxq14SFfeak4AZSm70jB1aKRU7eo
+	vHM7TCXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqwY-00000008Yky-30l3;
-	Tue, 08 Dec 2026 08:53:02 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+	id 1xas7b-00000008iv8-1RFO;
+	Tue, 08 Dec 2026 10:08:31 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqwT-00000008YjY-26vA;
-	Tue, 08 Dec 2026 08:52:59 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wN4HdcLO0YDUEyOsrv4ii3JHvvcRhMO7wZpTjWL3AmsBTqBCgISH++BsRSBncTQGn1XL9+nTTwyHS1036gNkgsWlD47Lphxa2+XAvy1RP6Jv4d0VSHXW+w0p0OqQQQGrBRohg/4GCSgF80wkv7uXMSdlaChMNFBLgkHomsRPP2649zT3iU6FlBKG75DFjh5ahy6NpyO9w1T7fEVM9KVacYJKhNw+K/nrECPSWPzimc2tYpsMb2/VCxe6PS/yXhjlzHmbGDlg9sNRSKeVmJmEAwrrqLgDA3b5TvLm58G5WiEfk7fYSQoCJgs0mZYA6ubDKQ7TI8QPdKGt0cwt1nWOww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=;
- b=GTtkjFgnomyEo/SZOU/9InIza+7OEpixlyaZDwPlo5z+QCxYtsyOEWXKhCZTQrhNHyc1i0JYXl+iCiW+Fq5Cr480Vy+gPTOo55YaAwmn+1bKD+JzGaUL44yhZS6nQEbb1BSqMbbxfowh7ihKugIlSgbuVmlFInY5cvbDEnuOwyW15Y5dxNwcnmQEKGOXDhJSnr2/KlTUuOQSK6AkidMxpy94fzSaVFR6AR1lSTUWAyJK75wBaFthYf0c+eMjzv22QUksIo4eo4yzzqN1FBcIz/Lok+0tx7q4VqGcO0CGKj3IVxaBLSPrYPNjLDicm9fOaOULI6+fQ5hDZU68yM9bQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CGdiSSk8RfhMq5cBoJdEmM1yTQG/D61yfPgY7h4b7/M=;
- b=eThLWCuMnPimV6151IKGTsxo5oAajoj1ZR34yLaKSJBiUmau2o3JhzUIhGOZrvonZYfkSxY8gv/IIhJwgjV9BhNgckc68UuBApOBBo3heoPGnumDw3b3o+80Wc8ybJK7Fb68FlmXZw+PrJsK6kvfH806Vs62ieXB0AOrM+H2STHPEKnKrJxFhgwvj+A84jvICe7rezJ4zThnJ1iJ3h74a9NQVBynjWDC9NRZnSqBotbABVA6lKwW8kn9M6zsfMyGwy/CFBx14/hoO1o4QvR2inDS7MRo5rN5odljfa8Jn4frovFS96vjpXJ0PSBe8wrwxIBIojPA1/+X7rGVkHyQKw==
-Received: from PAYP264CA0033.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:11f::20)
- by DU6PR10MB275479.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:505::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 08:52:50 +0000
-Received: from MI3PEPF00008557.eurprd05.prod.outlook.com
- (2603:10a6:102:11f:cafe::72) by PAYP264CA0033.outlook.office365.com
- (2603:10a6:102:11f::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 08:52:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MI3PEPF00008557.mail.protection.outlook.com (10.167.240.11) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 08:52:49 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 09:54:11 +0100
-Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
- STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 09:52:47 +0100
-Date: Tue, 8 Dec 2026 09:52:41 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-CC: Ajay Neeli <ajay.neeli@amd.com>, Uwe
- =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?=
-	<u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>,
-	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, "Andi
- Shyti" <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>,
-	<linux-i2c@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-mips@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<imx@lists.linux.dev>, <openbmc@lists.ozlabs.org>,
-	<linux-omap@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
-	<linux-samsung-soc@vger.kernel.org>, <linux-renesas-soc@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, Codrin Ciubotariu
-	<codrin.ciubotariu@microchip.com>, Nicolas Ferre
-	<nicolas.ferre@microchip.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Michal Simek <michal.simek@amd.com>, Thomas Richard
-	<thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, "Bartosz
- Golaszewski" <brgl@kernel.org>, Heikki Krogerus
-	<heikki.krogerus@linux.intel.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
-	Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, Stefan Roese
-	<sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, "AngeloGioacchino
- Del Regno" <angelogioacchino.delregno@collabora.com>, Frank Li
-	<Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel
- Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Andrew
- Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>,
-	"Tomer Maimon" <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>,
-	"Patrick Venture" <venture@google.com>, Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>, Peter Korsgaard
-	<peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, Aaro Koskinen
-	<aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony
- Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R
-	<vigneshr@ti.com>, Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski
-	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Message-ID: <axfFWf2EXPcgUnB6@gnbcxd0016.gnb.st.com.gnb.st.com>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	id 1xas7Z-00000008iuL-26Aa
+	for linux-mediatek@lists.infradead.org;
+	Tue, 08 Dec 2026 10:08:30 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88R0cb2100386
+	for <linux-mediatek@lists.infradead.org>; Tue, 8 Dec 2026 10:08:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=r3JubxeowtTmrUpmmRh5EMKB
+	8NutrLQPzocyYhIx0m8=; b=OeDLodfq9Na1DDZhlDurM0fIVISHZJZJgxgknm1B
+	BhJItAJWmqCLjmJP26AWX0T71ptB0DgbT23GxiHz2khNuXp58bF5fdn5By5yPsXv
+	jmXIJErAxZqd/DqwH5/gVqhGsArSEKnauc2TrX8Sk7b6aLeWBR9ITOSQqzz1rfd1
+	I24okgQ2kB6HYO4qf5ie7GJi51bb0Z4kD4Me38oU1Xh1UgV7aAzNc8LiksyxPIqI
+	cgpsLpZ4XvpRHertuY5bvrHjiNA+FsuPQH/kcWbsUo7VJeF1eID8aDU++LT+cl2X
+	f+yus8XcicNiD77MMFVt/aL6O3NOVg7/R4Vno35KQq3m7Q==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeed4gcbs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 10:08:28 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f20addba1so683657585a.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 02:08:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796724507; x=1797329307; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=FwnQ/GWM2KIvGvnDxlEfe7mik1aCTyO2SYFs68OIY4A/N644ChI8P1bP3CWvfcpCY0
+         JZZ8FZnXLrHeSHMGMG+4QvwYQNJ4WkHzsXo7f8eoVEtEi8AeaYWCSNoWD5u+3mSpO8yW
+         0IOMCgoZdcDuW8ZM5y/qUryarXp/B7ASh81Cs6uEWIlxV/bvxs2HSJPVMvVrrk4Q+yuS
+         LeB+/yJttCNAzqbGLQI2N+Sx09zKG1dF8VM14RSNVCJQ3jyKUzZOpKb7SRSwb/3Kj86l
+         0Q/2MImAvntbrLA4CixJsBkXMw4NMKTTvxCIl6QiuHR4Xj3i0LQQAb/Ex5xpbEQvkau+
+         TbtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724507; x=1797329307;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=wdQolj/IhpX1kJ1y0CbgXWMwUPiFC+1EqaojzNV04D3My7r7lR8oNXwIcmzU56w+Y3
+         lo91VLXc+x7wSqVRyVTH9oig6G1shxZ/meTmPxy7MCdIzY9MmYjj04vozgpu35NdYXpU
+         1Xk+vc1wfXzvE42s97F3Hobv8kZ7Ls17RL5QTtgv6EfLo7ZmDU8hcICQSexetzHJ6ZJK
+         QDKn15irFZJN8Hh0ajIXmJ/gJiXfU6NmByQ+1qpZ0KTOA4gRjIdGcJf9LcNfhzm2pZDk
+         rLQjhz2zxHjavh0ldooCoCz6ukzBodAb1owbU9Cvq3Jzdtx4LPFowUElSpC2zwGeEr01
+         FwYA==
+X-Forwarded-Encrypted: i=1; AL+hErH/7+xgIFBssyhWVB4zCIde4AKQ/R6Wd9raNs89LatTqcvyBtK3MW3IQMQ516xcUn9AMURvQ7n/k33U5zmRBw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/DZr8+z2Xfo8JYFHIXuz9WUGOQsNkdMyCvTBVDuu65bsdJttF7
+	lGxSBIKGgpyvPlDuaKavyF9D98l5EKcnirUltf/z577P5vRlZ3DeRqf97oMjXUmiUGpH0cih/FB
+	AeQ4tZrLc5rxgU5356NQsjN0Q0jWdztAlWvNcLYqQLaBDFyVAoZ7danafig6KBWBIW0UHWlwfBo
+	w=
+X-Gm-Gg: AZFdTZfpPPqbS9O+WQTEnTFnW39ZPdIoOvYdLms1yZ4+IR0EdeSCbLmIls64Zl/lzkF
+	fv/sqekrbk8ROS1jUTPMGc96tKiXu42f/gnzNlr1QT+zhzt9Op/2wKsEQ8I2oeIXdezdUovRV6E
+	8YVEoU5qtj2rjcqUv2hkgGBT+c7jA9caoKkOeJaEs30irovP25YejeBM/FVc8dMnNv7bw+9H1/p
+	zz1Jh7vYFJfl1qqHgV2U9GXuoPOH6reoXfAKrLfKYbnjpc/bJys+vlXJIp1Sb56B5rvakHog1EV
+	2rI8xOUxKgMFNOVYvTaIAC+6C8loL/mSJ2Z5ySdN+ShDZrGZuXPv8Jkzpg8VDltAn+OQ4ZKGa2f
+	xO2d2LSqaBGfTQSt19MgSzZ5WuvIi3NHu9FrYdZrrEOF8HJb4XqsSP0K4MC3z
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994861085a.55.1796724507382;
+        Tue, 08 Dec 2026 02:08:27 -0800 (PST)
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994858685a.55.1796724506799;
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm37057415e9.0.2026.12.08.02.08.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Date: Tue, 8 Dec 2026 12:08:24 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        =?utf-8?B?TsOtY29sYXMgRi4gUi4gQS4=?= Prado <nfraprado@collabora.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] spmi: mtk-pmif: Fix SID bank calculation in RCS
+ interrupt handler
+Message-ID: <o3ta237lvm5vcvid655qjmgbwod3w5yqyd53xrb4qhtjv4beei@hnk6hmd6z7px>
+References: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
-X-Disclaimer: ce message est personnel / this message is private
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008557:EE_|DU6PR10MB275479:EE_
-X-MS-Office365-Filtering-Correlation-Id: d50895af-c9b7-4635-3673-08df5508a30a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|82310400026|36860700016|23010399003|11063799006|261009221227099003|261009223327099003|261009221727099003|261009223027099003|261009220027099003|22082099003|18002099003|56012099006|261022105027099003|261028144727099003|261022075727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tZhNDxANf+FWFZrY0DISIUXkM/nNZWbDxMb+7Es/gIvtexpl16/nSuWxLTWZQwla6IcR7EAS71nKTpKWR4G8Tr4LNKmfcgUtDgyebTqqGfrS1kfoGHx9ZHBqWgRXBaPmfWFEleYirOdMZzgmKZNTFvjMwdOB6ScVYsSmlqREFUl5jR5aOhVD581AJrVNMeyWXhKlZHLD+oPLDRDaa4nhELw3XD1KZMsBzrc+Oc4TBJ9QpFuzHpCcCNW1+x6GVkBkTeqalfTf9UMVYNoKoKTeaDeU6O85qJNRC8KwUZOKUhSnRGb0WnRR8vxWXh0UIrh/BlWzzCdPWObbxjLCRJsQZMsvkitKapxYRS251qedEuF94eheksadgrjtXY9dFcptbDSQjg7dzZykbTtXo4GCN2qNSiHV1q65FrKzifvJL2RdWVzFhro92HUWA1A8sgYCKth+WCVC2RQ/fbWAhlHWfGASRtpkLrfRWujcv1gQJJA41T4uuyQFGfUdozg/OGqjhwWSO3T9MowuEUZFor6FrazWHMIbt/rU65bEbB9/wvEAjG1/XZDh5DXT5idJUNR4xfGiQr1DcR7BiU3a37NIXCuzXtXUrstvGxZDEkfxGAq8NI7hrvkT24Ek7ON5RMP7M1ro7IltaI1ene55paXmDhfQS73ynMYFeQGuA+/2yEXz4DljaJpviszPt1yqJpeqqUDefWsf/SyX6hYgUfpzzQ==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(11063799006)(261009221227099003)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: ALIhSgA2WoBXb/fkorJaMRmsxXGK+qOe4i28FuZPplwe/ZcI8m2e8zTF80iiTG1w5N1TJs7mf9Aljj+LDBPSrLqhwmiCKv2MmvZ6ihHf63VLNMkgU/ZevQX1qdSQOy1PQSqVRALfVbaIH6h3YREcadNDJ6qGTBe7q33JnwA7+IpwGG6nKKyQPmcM+lqthCvrRsPv67Mmq7M7mmrPyR/o/OWMYvuIVlv65HoTOcLmNuHnbQz6R0Nfln3t7v+wAkXVED9skMVIceuC8wrn8hItg3RBw+ngZcuB0ItzEeJrmTmR8j7q1UmDauKTLp8Oq+G7D8DgeIlzvV5sI+QQChee0T9K6cAOzVsX5A8fx++oz1hct6L6BxrC1TlCefwVIhbU+gajDGrkrYdR8sM5OvtS0J++QpCV0aFuiL5wYX6lzucc1YxtVzd0cvcWAeKnwwzP
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:52:49.2781
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d50895af-c9b7-4635-3673-08df5508a30a
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008557.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU6PR10MB275479
+In-Reply-To: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX0EOQLrIkuGHn
+ weXNkGax+ogDDgHmiDj1tpBA6tOfp+d9EEhrpkY7971Ni606nEtKFkJTYz+qIIR9b7iUAaLZisd
+ cd98SChBT3l/1LOnOWUQhMTjZ1YnTII=
+X-Proofpoint-ORIG-GUID: GKXOtPpdDY3fyfEYtILGwRc4pO6H6ebK
+X-Authority-Analysis: v=2.4 cv=e7yT2qp/ c=1 sm=1 tr=0 ts=6b17d71c cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=N0kxO0_B7cy9Ro93dEsA:9 a=CjuIK1q_8ugA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: GKXOtPpdDY3fyfEYtILGwRc4pO6H6ebK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfXyP4fd7+nAfWt
+ GFm+HfqEEQrUI7s6ziw2/bZkPBpu0VEx/Wev8AbuJBH8iFH3J7gFliXafHaoW6wZdqWQrk0QWCl
+ 6tqbFom3WBcNjw7h1tPqkrpJNq9ZtxXri0Rw3Rj4Z43XesKva0ELaNSxe8JYxZHoPh7kqpyETLM
+ qweUVUIbCtIhyINtiMYEXb6TdzuAnAobX0WXTv+JmKPDwJKc32Sf/KxbkAJYAwdHNYGOK4ntT3T
+ A9ijGE0+jfvNih51tuc6ZSDH44HyPe7ELGMAkED1j/LKOgOH0lMQ9pqd1K2zc8SKa/uY41Ryaxt
+ tDxozr8Cc8t2Le29vyk9NnveMgQ+/ofPsD7iRQ+SOFZfXoRy62xqeZbpH6qBTssZhbkRVvzfPVe
+ S2bd8AzMbHzmW2C5x31+FweqNq3xqFhCg9PlXIqXJxjq0tjnkBHTkd5qsh0L78uirpb9RNgRcs2
+ 8Thf2lAtBnk8EHyA8Rw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 malwarescore=0 phishscore=0 impostorscore=0
+ suspectscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_005257_903418_C335537A 
-X-CRM114-Status: GOOD (  11.42  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_020829_546343_332587C5 
+X-CRM114-Status: GOOD (  12.29  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,50 +152,26 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks for the fix.
-
-On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
+On 26-12-08 01:16:18, Haipeng Lin wrote:
+> Each SPMI_SLV_x_y_EINT register holds four 8-bit slave status fields.
+> The clearing mask and mtk_spmi_rcs_irq_eoi() use an 8-bit stride but
+> mtk_spmi_handle_chained_irq() divides the first set bit's position by 7
+> instead of 8.
 > 
-> While at it, replace the kernel.h with units.h.
+> Divide by 8 so the calculated SID matches the status field and each
+> iteration clears the selected bit.
 > 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> ---
->  drivers/i2c/busses/i2c-altera.c            |  4 ++--
->  drivers/i2c/busses/i2c-at91-master.c       |  5 +++--
->  drivers/i2c/busses/i2c-axxia.c             |  4 ++--
->  drivers/i2c/busses/i2c-cadence.c           |  5 +++--
->  drivers/i2c/busses/i2c-cgbc.c              | 21 ++++++++++----------
->  drivers/i2c/busses/i2c-cpm.c               |  4 ++--
->  drivers/i2c/busses/i2c-davinci.c           | 12 +++++------
->  drivers/i2c/busses/i2c-designware-amdisp.c |  5 +++--
->  drivers/i2c/busses/i2c-designware-pcidrv.c |  8 ++++----
->  drivers/i2c/busses/i2c-eg20t.c             |  6 +++---
->  drivers/i2c/busses/i2c-img-scb.c           | 14 ++++++-------
->  drivers/i2c/busses/i2c-jz4780.c            |  4 ++--
->  drivers/i2c/busses/i2c-mt7621.c            |  3 ++-
->  drivers/i2c/busses/i2c-mxs.c               | 23 +++++++++++-----------
->  drivers/i2c/busses/i2c-npcm7xx.c           |  6 +++---
->  drivers/i2c/busses/i2c-ocores.c            | 14 ++++++-------
->  drivers/i2c/busses/i2c-omap.c              |  3 ++-
->  drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
->  drivers/i2c/busses/i2c-s3c2410.c           |  6 +++---
->  drivers/i2c/busses/i2c-sh7760.c            |  5 +++--
->  drivers/i2c/busses/i2c-sh_mobile.c         |  6 +++---
->  drivers/i2c/busses/i2c-stm32f4.c           |  6 +++---
+> Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 
-Reviewed-by: Alain Volmat <alain.volmat@foss.st.com> #stm32f4
+Looks simple enough to me, so:
 
-Regards,
-Alain
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
