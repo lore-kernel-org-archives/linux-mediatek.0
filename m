@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73CC606A31D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 06:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E937C606A31D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 06:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fCF3xGH0;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lVzf4y+R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a0lvz6Gx;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OMKaFtwD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,50 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Dqwsc5pEHZTywcUL2+wYsLH/xyOghtCKNsb73hw4bTs=; b=fCF3xGH04Y5+1mwLoZCCnhPI2T
-	AokriOY8Gpdwdl+j8oV0Q0Vusitj22Nv1gGNrON/4zJmZncylfBhCROz8mkBe5aCXmWbU5bBKslcB
-	Rz1L+Hst82oqWiUkOj8J8AsvabGK5AMuZo1+0DM5eSFdXHuqRK8+QKCCdEaU7o+mcVSMHUR3Ij2aw
-	52rhijPwXYTk5R+oBhL9FXdMn8ASShQWNOXQ0eTulUPOvzLxUp/OkGaQ/vdnDNWlv8doDj/Z3NCnR
-	b9hOXyM4m49bkxt5Gbfsu8k3bv+ETqIMGiXsZrWgNOuMzFx0xZwYnwes0oKoq/67g6xhSNp8HtobC
-	QtDyOH1A==;
+	bh=oXH1eVS4rYTZmJ7BmVLMCezNjQeN8AeXrHmCun0Fjfo=; b=a0lvz6Gxln4Iycm5CdyY1Tgp4f
+	AeOj8fL5VR2KDhFOl9unztfF+ztJ0+FSOWchZ7jhABd0tMx+J9yEez4GHfcVQNcjrx0Kth4AS8Dz4
+	aJaoUQ2V4GBmidklfpoTgzgx0CRNqOryPyzJi6M5qz2pNkcri3dPGiVwfIqpQydNyGmZyYwePy1l2
+	i1Jm6yQ+D+1rAT1Z+RWQrkNJNR5ZknPl5O3a81SbVwo9YjyUKuzoBhuYDmzd3f6gEYgYnrk0xIehW
+	QA5Yt9MyhMtPDdW5/PrcRlmDQ62FrvCsuqEPWlOchNVgvTeSXFa6w6kzFYJYnDzA/H4DEnPp5TE2X
+	Ai7Gem5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbB1k-0000000Ax7L-0Wbg;
-	Wed, 09 Dec 2026 06:19:44 +0000
-Received: from mgamail.intel.com ([192.198.163.11])
+	id 1xbB40-0000000AxHz-2qeZ;
+	Wed, 09 Dec 2026 06:22:04 +0000
+Received: from mgamail.intel.com ([192.198.163.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbB1I-0000000Ax5n-3KKA;
-	Wed, 09 Dec 2026 06:19:18 +0000
+	id 1xbB3t-0000000AxHM-3mXS;
+	Wed, 09 Dec 2026 06:22:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796797157; x=1828333157;
+  t=1796797317; x=1828333317;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=Dqwsc5pEHZTywcUL2+wYsLH/xyOghtCKNsb73hw4bTs=;
-  b=lVzf4y+RC5Dx0GG5ZPSm3In8y+QkLi5gDgn/xNbzJJwviRTHZg/IZQ44
-   2KlCCKIeF6LklF+o9PsKhxLvtRkzGE4dJ0IIq0KNsnNDE8nnkbNGdqRlK
-   gTEwVmisy8epkiM5MWYNAiRg3jL8cTnGh3r4QfzB+wEM/nkQcHJZfqV4G
-   e7ZozaqCfECD2M85Pj97+s+eRkZvPKxSiwDX/lxuBcHXDf2qh8gK+UCKp
-   KFxgR3c3Pd1h767b8TQ3Fg/vfMrDSoyl/bgSwOiKWS96jftRlkOKcdjOy
-   +vCFeM0vEc2fjY/3jkx9SZU4jyAyQScTCJkppMpRB4QPi9ADxN5EFunOp
-   g==;
-X-CSE-ConnectionGUID: osSLooZOSIGQmdaKguqT1A==
-X-CSE-MsgGUID: VBXv2FmiRUuE8Z0DOHRtNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5662666"
+  bh=oXH1eVS4rYTZmJ7BmVLMCezNjQeN8AeXrHmCun0Fjfo=;
+  b=OMKaFtwDD1AJXrro1y3GVLQjDQ5bBlwbsTBHGDIdOnHKHaz/T3IjM13E
+   LrvYzn1Dz6v/knW+4mZTPEAHYLD4q++sT3A1um9Lop5KXh3RL8m+6/Qlt
+   cbI5KU55UfAeE30L0MR1+ce4JI9s8mKjViLBdP5Xf6N0wAETo6+gjh7Vt
+   LbJWQVKCNVVabmrRQxC950lTTztMgtT+dThT1wCWFyTazy5qL3g1PTRkh
+   8EAWjXtvQ8Vdcf4434bXKZqadkLEW9NTQV5XSZH0bWtq/+FT4Jw2zAda4
+   rKGu1LImmNEIPd5OZAe99645VBkzTq1r51O6Yl81sIkivipL0oXbO2Rr4
+   Q==;
+X-CSE-ConnectionGUID: mdkPqEoLQiOda7tWjI02jA==
+X-CSE-MsgGUID: fqdMzf9PSwuXBUPknmdO4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5758473"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5662666"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:19:16 -0800
-X-CSE-ConnectionGUID: O8oCynj0SKO8mv2pdrlyTg==
-X-CSE-MsgGUID: e5w7uu7nTRS0EeFWSJN/tA==
+   d="scan'208";a="5758473"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:21:57 -0800
+X-CSE-ConnectionGUID: aVlw1Ym5TgWxTCO+moiblA==
+X-CSE-MsgGUID: I3DLhxXAQ1mBNLNrgjCjiQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15142417"
+   d="scan'208";a="15285003"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 22:19:12 -0800
+  by fmviesa003.fm.intel.com with ESMTP; 08 Dec 2026 22:21:55 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id F1FB699; Wed, 09 Dec 2026 07:19:10 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:19:10 +0100
+	id F0BD599; Wed, 09 Dec 2026 07:21:53 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:21:53 +0100
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
 To: Chunfeng Yun <chunfeng.yun@mediatek.com>
 Cc: Mika Westerberg <westeri@kernel.org>,
@@ -71,18 +71,19 @@ Cc: Mika Westerberg <westeri@kernel.org>,
 	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 11/14] thunderbolt: Add platform NHI driver
-Message-ID: <20261209061910.GD210128@black.igk.intel.com>
+Subject: Re: [PATCH v4 14/14] thunderbolt: Drop WARN_ON() in
+ tb_disconnect_pci()
+Message-ID: <20261209062153.GE210128@black.igk.intel.com>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
+In-Reply-To: <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_221917_220130_0DE025BD 
-X-CRM114-Status: GOOD (  37.80  )
+X-CRM114-CacheID: sfid-20261208_222159_611231_337D4D7A 
+X-CRM114-Status: GOOD (  23.66  )
 X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,230 +102,70 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Sat, Dec 05, 2026 at 04:33:39PM +0800, Chunfeng Yun wrote:
+> tb_disconnect_pci() uses WARN_ON() if the upstream PCIe adapter port
+> or the associated PCIe tunnel cannot be found. This triggers a full
+> kernel stack trace in dmesg.
+> 
+> However, tb_disconnect_pci() is invoked when userspace deauthorizes
+> a router via sysfs (writing 0 to 'authorized'). Under dynamic runtime
+> conditions, an upstream port or active tunnel may not exist.
+> For example:
+> - If a USB4 router fails to resume or is unplugged during system/link
+>   sleep, the disconnect flow may tear down and free the PCIe tunnel
+>   before userspace deauthorization runs.
+> - If PCIe tunnel activation previously failed (e.g., due to link
+>   training or Type-C handshake hiccups), the tunnel was never
+>   established in the first place.
+> 
+> it seems unnecessary due to it does not indicate a kernel bug.
+> Furthermore, it causes unnecessary kernel panics on systems
+> booted with panic_on_warn.
+> 
+> Since -ENODEV is already returned to notify callers, simply drop the
+> WARN_ON() checks while keeping the -ENODEV return.
+> 
+> Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
+> 
 
-On Sat, Dec 05, 2026 at 04:33:36PM +0800, Chunfeng Yun wrote:
-> Historically, the Thunderbolt/USB4 Native Host Interface (NHI)
-> controller has been exposed as a PCI device handled by pci.c.
-> However, some SoCs (such as MediaTek mt8901/mt8992) integrate
-> the NHI as a memory-mapped platform device described via ACPI.
-> 
-> To support platform-attached NHI controllers:
-> 
-> Introduce platform.c to register a platform driver matching
-> "ACPI0015" (ACPI). Because the primary interrupt is handled
-> generically by the NHI core, no custom struct tb_nhi_ops
-> hooks are required.
-> 
-> Support an optional dedicated wake interrupt: on integrated SoCs,
-> the MAC/PHY reside in a power domain whose clocks and power can be
-> gated during sleep, preventing the primary NHI interrupt from
-> acting as a wakeup source; so add an optional dedicated wakeup
-> interrupt which comes from the always-on power domain; it is
-> implementation specific.
-> 
+I saw this in some other patch but Fixes: should not be separated with an
+empty line. So:
+
+Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
+Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+
 > Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 > ---
-> v4: changes:
-> * Drop nhi_platform_default_ops
-> * Add struct tb_nhi_platform
-> * Drop primary irq register and handle wake irq
-> * Teardown via tb_nhi_remove
-> * Drop pm_runtime_resume in nhi_suspend
+> v4: Add Fixes in commit message
 > 
-> v3 changes:
-> * Added 'depends on ACPI' to CONFIG_USB4_PLATFORM.
-> * Drop OF matching.
-> * Runtime PM Fix in Suspend.
-> * Cleaner Wake IRQ Handling.
-> * Kernel Coding Cleanups.
+> v3:
+> * Modify commit message.
+> * Reworked sw->is_unplugged checks to directly drop the WARN_ON(!up)
+>   and WARN_ON(!tunnel) checks in tb_disconnect_pci()
 > 
-> v2 changes:
-> * Added CONFIG_USB4_PLATFORM to build the platform driver as a separate
->   module (thunderbolt_platform.ko), instead of statically embedding it
->   into thunderbolt.o.
-> * Renamed plat.c to platform.c, renamed internal functions from nhi_plat_*
->   to nhi_platform_*, and updated the Device Tree compatible string from
->   "thunderbolt-platform" to "usb4-nhi-platform".
-> * Removed domain lifecycle changes (domain.c) and PCI driver cleanups
->   (pci.c) from this patch, handled by previous patches.
-> * Squashed the optional dedicated wake IRQ support (previously a separate
->   patch in v1) directly into this patch.
-> * Replaced the custom local ISR with the shared tb_nhi_isr(), adopted
->   the renamed tb_nhi_probe() / tb_nhi_shutdown() / tb_nhi_pm_ops
->   interfaces, and added -EPROBE_DEFER handling for the wake IRQ.
+> v2: no changes
 > ---
->  drivers/thunderbolt/Kconfig    |  10 +++
->  drivers/thunderbolt/Makefile   |   3 +
->  drivers/thunderbolt/platform.c | 155 +++++++++++++++++++++++++++++++++
->  3 files changed, 168 insertions(+)
->  create mode 100644 drivers/thunderbolt/platform.c
+>  drivers/thunderbolt/tb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/thunderbolt/Kconfig b/drivers/thunderbolt/Kconfig
-> index 80960555a364..2cf1997d4508 100644
-> --- a/drivers/thunderbolt/Kconfig
-> +++ b/drivers/thunderbolt/Kconfig
-> @@ -28,6 +28,16 @@ config USB4_PCI
->  	  To compile this driver a module, choose M here. The module will be
->  	  called thunderbolt_pci.
+> diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
+> index 57c11ba13459..5f674c305d43 100644
+> --- a/drivers/thunderbolt/tb.c
+> +++ b/drivers/thunderbolt/tb.c
+> @@ -2267,11 +2267,11 @@ static int tb_disconnect_pci(struct tb *tb, struct tb_switch *sw)
+>  	struct tb_port *up;
 >  
-> +config USB4_PLATFORM
-> +	tristate "Support for platform USB4 and Thunderbolt controllers"
-> +	depends on ACPI
-> +	help
-> +	  Say Y here to add support for the USB4 and Thunderbolt host routers
-> +	  enumerated via ACPI (such as devices matching ACPI0015).
-> +
-> +	  To compile this driver as a module, choose M here. The module will be
-> +	  called thunderbolt_platform.
-> +
->  config USB4_CONFIGFS
->  	def_tristate USB4
->  	depends on CONFIGFS_FS && !(USB4=y && CONFIGFS_FS=m)
-> diff --git a/drivers/thunderbolt/Makefile b/drivers/thunderbolt/Makefile
-> index a563bf2b0345..334fa4ebdfc8 100644
-> --- a/drivers/thunderbolt/Makefile
-> +++ b/drivers/thunderbolt/Makefile
-> @@ -8,6 +8,9 @@ thunderbolt-objs += usb4_port.o nvm.o retimer.o quirks.o clx.o
->  obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
->  thunderbolt_pci-y := pci.o icm.o
+>  	up = tb_switch_find_port(sw, TB_TYPE_PCIE_UP);
+> -	if (WARN_ON(!up))
+> +	if (!up)
+>  		return -ENODEV;
 >  
-> +obj-${CONFIG_USB4_PLATFORM} += thunderbolt_platform.o
-> +thunderbolt_platform-y := platform.o
-> +
->  thunderbolt-${CONFIG_ACPI} += acpi.o
->  thunderbolt-$(CONFIG_DEBUG_FS) += debugfs.o
->  thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
-> diff --git a/drivers/thunderbolt/platform.c b/drivers/thunderbolt/platform.c
-> new file mode 100644
-> index 000000000000..ce3bb65543c1
-> --- /dev/null
-> +++ b/drivers/thunderbolt/platform.c
-> @@ -0,0 +1,155 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Thunderbolt driver - NHI driver (Platform bus specific implementation)
-
-Just:
-
-Platform bus specific NHI implementation
-
-
-> + *
-> + * Author: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> + */
-> +
-> +#include <linux/acpi.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/errno.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/pm_wakeirq.h>
-> +#include <linux/slab.h>
-> +
-> +#include "nhi.h"
-> +#include "tb.h"
-> +
-> +/**
-> + * struct tb_nhi_platform - NHI device connected over platform bus
-> + * @nhi: Thunderbolt native host interface.
-> + * @wake_irq: Optional dedicated wakeup interrupt.
-> + */
-> +struct tb_nhi_platform {
-> +	struct tb_nhi nhi;
-> +	int wake_irq;
-> +};
-> +
-> +static inline struct tb_nhi_platform *nhi_to_platform(struct tb_nhi *nhi)
-> +{
-> +	return container_of(nhi, struct tb_nhi_platform, nhi);
-> +}
-> +
-> +static int nhi_platform_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct tb_nhi_platform *nhi_plat;
-> +	struct tb_nhi *nhi;
-> +	int ret;
-> +
-> +	nhi_plat = devm_kzalloc_obj(dev, *nhi_plat);
-> +	if (!nhi_plat)
-> +		return -ENOMEM;
-> +
-> +	nhi = &nhi_plat->nhi;
-> +	nhi->dev = dev;
-> +
-> +	nhi->iobase = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(nhi->iobase))
-> +		return PTR_ERR(nhi->iobase);
-> +
-> +	ret = platform_get_irq(pdev, 0);
-> +	if (ret < 0)
-> +		return ret;
-
-Drop the empty line.
-
-> +
-> +	nhi->irq = ret;
-> +
-> +	/*
-> +	 * Since the wake interrupt is implementation specific, make it
-> +	 * optional.
-> +	 */
-> +	ret = platform_get_irq_optional(pdev, 1);
-> +	if (ret < 0 && ret != -ENXIO)
-> +		return dev_err_probe(dev, ret, "failed to get wake IRQ\n");
-
-This one says "IRQ" the other says "interrupt" I suggest use "interrupt" in
-both.
-
-> +	if (ret > 0)
-> +		nhi_plat->wake_irq = ret;
-> +
-> +	pm_runtime_set_active(dev);
-> +	pm_runtime_get_noresume(dev);
-> +	pm_runtime_enable(dev);
-> +
-> +	/* Enable system wakeup capability */
-
-This one is completely useless comment.
-
-> +	device_set_wakeup_capable(dev, true);
-> +
-> +	if (nhi_plat->wake_irq) {
-> +		ret = dev_pm_set_dedicated_wake_irq(dev, nhi_plat->wake_irq);
-> +		if (ret) {
-> +			dev_err_probe(dev, ret,
-> +				      "failed to set wake interrupt %d\n",
-> +				      nhi_plat->wake_irq);
-> +			goto wake_irq_err;
-> +		}
-> +	}
-> +
-> +	ret = tb_nhi_probe(nhi);
-> +	if (ret)
-> +		goto probe_err;
-> +
-> +	device_enable_async_suspend(dev);
-> +
-
-Drop the empty line.
-
-> +	return 0;
-> +
-> +probe_err:
-> +	if (nhi_plat->wake_irq)
-> +		dev_pm_clear_wake_irq(dev);
-> +
-> +wake_irq_err:
-> +	device_set_wakeup_capable(dev, false);
-> +	pm_runtime_put_noidle(dev);
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_set_suspended(dev);
-
-Add empty line ;-)
-
-> +	return ret;
-> +}
-> +
+>  	tunnel = tb_find_tunnel(tb, TB_TUNNEL_PCI, NULL, up);
+> -	if (WARN_ON(!tunnel))
+> +	if (!tunnel)
+>  		return -ENODEV;
+>  
+>  	tb_switch_xhci_disconnect(sw);
+> -- 
+> 2.45.2
 
