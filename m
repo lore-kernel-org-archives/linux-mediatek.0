@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C48F60A262B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F478606A6A5
 	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y0Ew3lMv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbxGYKTw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jLCfG2NY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=; b=y0Ew3lMvfwvkcLUjs/gl0e+Hv5
-	HmjBQFzOE4ABeQwyQdsWdPuDdjucVwWfxqwOXa/4xeHcsb2+i1trrbBn7B8yn+GhlmMhCJNGLQUDs
-	J9V6xYPDi0LUVmdD82arBLd7lFELSMfkYVPS+ViYXpSPq2P5EAaCgq4llS3vWuUkpfNWcUbmkNpQ3
-	1TFuzMBo/IhW0jqOBjBJQ+OD10Z1cSwhtttW9OuZfIH+UuDwTXvTN9WBDHfwWPefdpiLfKa+vpnUQ
-	j0nekrPFlf+bIrAE5pjFfP62LJrF2aKo/RbiLovWF11FCsGKhZhzIdswJT6laMN9Wv1aHZiM3zruQ
-	VpI+rJEg==;
+	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=; b=jLCfG2NY+Lu2yKOWRfEaDF18BG
+	gQI7OGkOhBAMSqABPdyOEYO6mE5VqftIm5tHL8lClrqsQ92OfyhPOzvmGA6bNrY12wIIuqbbYQHVo
+	TyQETl5MedM71s2efHPbViUTTNG2fQCdScP89cNEpqBhKKfF+isORYvWkTFYQMptpE+Y07e0O/YNZ
+	v4P83VGkrN9W7xJs/d5RYXyCCjyr8ddbh7st6obL6HLZDFZBpOpKbSAooGXzdr70wDDGbgFcJSCYD
+	f2EXzmdl+7do3jKXhDYCNcRfxweK1jhlfNZ6VuQm7JJ9Ll8WykoetW//iL2yUL0KYs2+Nkf9nHaWl
+	owjA9Ivg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeQ-0000000Czua-3Gwb;
-	Wed, 09 Dec 2026 18:44:26 +0000
+	id 1xbMeR-0000000CzvP-06su;
+	Wed, 09 Dec 2026 18:44:27 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeK-0000000CzqU-3rMX;
-	Wed, 09 Dec 2026 18:44:21 +0000
+	id 1xbMeM-0000000CzrP-2m9h;
+	Wed, 09 Dec 2026 18:44:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5EC4A61808;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2215A61863;
+	Wed,  9 Dec 2026 18:44:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B591F1F00A1F;
 	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F075A1F00A14;
-	Wed,  9 Dec 2026 18:44:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841860;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=;
+	s=k20260515; t=1796841861;
+	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LbxGYKTwJgBAN58bjFI8z2hu2v5LQf81ybJv0T1+HdZyRzayVIqBz8o/rn5QtgWeF
-	 ACrJkRIy3YD+3LIk3tYQ5bMTiUEGtc7DOM/Qs1VgEp6zxIDXmqoQK1HyWPmBUqOnSk
-	 4NiTGC0nHv3JnWLwQ0GVatm/hymVCODwUCUjhIwdqj7ysgS79IAlFjVSEnCpajZqiD
-	 tXXIvy4tco3MuDLUKixfkX66nmmXy4fkVuUvSvwSbjpGpZRKp2C26COAMEnQ1q8HCY
-	 Kojub4ZEfeCXPqJr/qLc4hHQBXoWQJ304RsEM6QELglvKKQyLFCRG+uQx8uyjhGe/7
-	 hb/E0U/tW65wA==
-Subject: Re: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add
- ralink,rt3883-eth
+	b=B3+ggZhPuTERFYh/hbkX2hNLAcnW+gaiRtbPohHRQLwX55xdSlcqSm5fzkEhJEBSx
+	 sFyl5y1oRix70CORsVcL5g+wDnDiRwrGtysIMx8Yrhfzpr2EKrjvrdte0xTqJNbiHs
+	 20B5hMw51L8Rc5q1QGL2pW266KsVFVfWqZ9JJFohcML+RwjBsdgeTXa7z0KQnKiCs8
+	 T+hvz9ROr58J/6V9IRhaNpS2+or4x2lredT4yliwFhnHuqTcZWuO0jJmffBgj2lJmW
+	 si5nRXjyKjJTamTPSLaM6DBTQXfOoqi0DZs1LBfI5YhQoNT+uQOhjqZLkxIOoV0ZPt
+	 otjYUqDNCpAWQ==
+Subject: Re: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use BIT_ULL()
+ for the required clocks
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:18 +0000
-Message-ID: <179684185851.3148.5451884359914007059@kernel.org>
-In-Reply-To: <20261205172152.3142989-7-hjf3108@gmail.com>
-References: <20261205172152.3142989-7-hjf3108@gmail.com>
-X-sashiko-severity: Low
+Date: Wed, 09 Dec 2026 18:44:20 +0000
+Message-ID: <179684186027.3148.6636535408463402133@kernel.org>
+In-Reply-To: <20261205172152.3142989-8-hjf3108@gmail.com>
+References: <20261205172152.3142989-8-hjf3108@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -80,127 +80,89 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The new `ralink,rt3883-eth` branch in
-  Documentation/devicetree/bindings/net/mediatek,net.yaml only limits…
-- [Low] The concern is that this patch documents `ralink,rt3883-eth` in
-  the compatible enum of…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says this change only prepares for RT3883.
 
 --
 
-dt-bindings: net: mediatek,net: add ralink,rt3883-eth
+net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
 
-This patch adds the ralink,rt3883-eth compatible to the mediatek,net
-binding. It adds an rt3883-specific allOf branch that limits interrupts,
-clocks and resets to one entry each. It also adds rt3883 to the shared
-Ralink branch that forbids mediatek,ethsys and mediatek,wed.
+This commit changes the required_clks test in mtk_probe() from BIT(i) to
+BIT_ULL(i) to match the u64 type of required_clks. The commit message
+describes it as preparation for RT3883, which requires the fe clock.
 
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> index a7291852bf65b..5c3ec3b3a4833 100644
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -25,6 +25,7 @@ properties:
->        - mediatek,mt7981-eth
->        - mediatek,mt7986-eth
->        - mediatek,mt7988-eth
-> +      - ralink,rt3883-eth
->        - ralink,rt5350-eth
+> net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+>
+> Prepare for RT3883, which requires the fe clock.
+>
+> required_clks is a u64, but mtk_probe() tests it with BIT().
+> With fe (11) required, along with top_netsys_warp_sel (43),
+> the probe fails.
 
-[Severity: Low]
-At this commit, of_mtk_match[] in drivers/net/ethernet/mediatek/mtk_eth_soc.c
-has no entry for ralink,rt3883-eth. The enum also takes only one string, so
-ralink,rt5350-eth can't be used as a fallback. Is that intended?
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 4099d7c426eb8..83a829bfa0ac6 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -5266,7 +5266,7 @@ static int mtk_probe(struct platform_device *pdev)
+>  				err = -EPROBE_DEFER;
+>  				goto err_wed_exit;
+>  			}
+> -			if (eth->soc->required_clks & BIT(i)) {
+> +			if (eth->soc->required_clks & BIT_ULL(i)) {
 
-A later patch in the series, "net: ethernet: mtk_eth_soc: add RT3883
-support", seems to resolve this by adding:
+[Severity: Medium]
+The code change looks right. Does the commit message undersell what it
+fixes, though?
 
-	{ .compatible = "ralink,rt3883-eth", .data = &rt3883_data },
+The clock loop in mtk_probe() runs i up to MTK_CLK_MAX - 1, which is 43.
+BIT(i) expands to 1UL << i, so on 32-bit kernels any i >= 32 is an
+out-of-range shift.
 
-That entry has its own RT2880-family register map and caps, so no fallback
-compatible is needed. No in-tree DTS uses the string before the driver
-entry is added, and adding the binding first is the usual order, so this is
-probably fine as is.
+This already happens on mainline 32-bit ARM SoCs. MT7623 and MT7629 have a
+non-zero required_clks (MT7623_CLKS_BITMAP and MT7629_CLKS_BITMAP). Their
+device trees provide none of the MTK_CLK_TOP_* clocks at indices 32-43. For
+example, mt7623.dtsi only has:
 
-[ ... ]
+    clock-names = "ethif", "esw", "gp1", "gp2", "trgpll";
 
-> @@ -440,11 +441,41 @@ allOf:
->          mediatek,wed:
->            minItems: 2
->  
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ralink,rt3883-eth
-> +    then:
-> +      properties:
-> +        interrupts:
-> +          maxItems: 1
-> +
-> +        interrupt-names:
-> +          maxItems: 1
-> +
-> +        clocks:
-> +          maxItems: 1
-> +
-> +        clock-names:
-> +          items:
-> +            - const: fe
-> +
-> +        resets:
-> +          maxItems: 1
-> +
-> +        reset-names:
-> +          maxItems: 1
-> +
-> +      required:
-> +        - resets
+On every probe of those boards, devm_clk_get() fails for the missing
+optional clocks. The test is then evaluated with BIT(32) through BIT(43).
+With CONFIG_UBSAN_SHIFT this should produce shift-out-of-bounds reports.
 
-[Severity: Low]
-Should this branch also forbid the properties that only the newer MediaTek
-SoCs have?
+The explanation in the commit message also looks a bit misleading:
 
-For rt3883, neither this branch nor the shared Ralink branch below rules
-out sram, mediatek,infracfg, mediatek,sgmiisys, mediatek,wed-pcie,
-mediatek,hifsys or power-domains. The shared branch only has:
+    With fe (11) required, along with top_netsys_warp_sel (43),
+    the probe fails.
 
-    then:
-      properties:
-        mediatek,ethsys: false
+top_netsys_warp_sel is not required on RT3883. The failure seems to come
+from clock 43 being absent: MIPS32 masks the shift count to 5 bits, so
+BIT(43) aliases to BIT(11), which is MTK_CLK_FE. Could the message say that
+instead?
 
-        mediatek,wed: false
+The oversized shift became reachable when MT7988 support raised
+MTK_CLK_MAX above 32. Before that, commit c75e416ccfd2 ("net: ethernet:
+mtk_eth_soc: convert clock bitmap to u64") had converted required_clks and
+the *_CLKS_BITMAP definitions to u64 and BIT_ULL(), but left this BIT(i)
+test as it was.
 
-(The else branches of the mt2701/mt7623 and mt7622 blocks already rule out
-mediatek,pctl and mediatek,pcie-mirror.)
+Since existing 32-bit platforms are affected, could this get a Fixes: tag
+and go to net as a standalone fix? Something like:
 
-The mediatek,mt7621-eth branch is the closest single-interrupt variant, and
-it does forbid them:
+    Fixes: 445eb6448ed3 ("net: ethernet: mtk_eth_soc: add basic support for MT7988 SoC")
 
-        sram: false
-
-        mediatek,infracfg: false
-
-        mediatek,wed: false
-
-        mediatek,wed-pcie: false
-
-As written, an rt3883 node containing something like
-mediatek,sgmiisys = <&x>; or sram = <&y>; would pass dt_binding_check. The
-driver would ignore it, because RT3883_CAPS is (MTK_RGMII | MTK_SHARED_INT |
-MTK_SOC_RT2880) and has no MTK_SGMII, MTK_INFRA or MTK_SRAM.
-
-The gap is still there at the end of the series. It also affects
-ralink,rt2880-eth and ralink,rt3050-eth, which "dt-bindings: net:
-mediatek,net: add ralink,rt2880-eth" and "dt-bindings: net: mediatek,net:
-add ralink,rt3050-eth" add to the same two branches. ralink,rt5350-eth
-already had the same gap before this patch.
-
-[ ... ]
+>  				dev_err(&pdev->dev, "clock %s not found\n",
+>  					mtk_clks_source_name[i]);
+>  				err = -EINVAL;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
