@@ -2,66 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD177606A31D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5C460A2611
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 19:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NN6MrW9P;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ1aMv8m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IxGNXLmT;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Q6Pscrcb;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFSdvb07
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CTdmJSmV3zhRnTp+y8BAupzdkgzA0cZDBrubBbj9E7s=; b=NN6MrW9P6uaSnjeKkKLgHy6UDX
-	oSOIaHqJ57SOe6lWEqQHvkF8qhsDFhytNIXmjcW2UTrLhduqPTkfT9w+k3tqj4IDrh1g0urCvfVlu
-	4uqNHIOY/71eeeKuXLN4YbQjMA1cXj0f7p+v0qoyV9pXKnuk2D1ao/Ju59DvcusC0l5lewIR8VtDw
-	RYkD+jED1QpBHh8N8qJHalAvFyT8zIC6OuPimu5bYSe3ac8FHeUFJmAuVzyQnqNHXrJQm57AeQz/t
-	v1+lqgw6uU30TTB+83NV/NyGBIDZ33InWb3fP6uoVMLuCw7B0nGVB6CEv4tWYTDLGn/3x4+70q4/c
-	k5+zsHBQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=wI6JPkEdp1y1uRMg8Dr5l2+IFLNyHrpPphD1tkuJHAI=; b=IxGNXLmTjMehQB
+	Mj+VdAmSsdKddrieF/2ccJNER0fLSpX/uoywkXhrKmRjZFmeY6g28t5v0MHM+bxG8bA6zq2IihF+d
+	114Md+b4fZMJCgPs1YNH7Mp7qTemruk+xoQJG6exl1juQUMClSGRV/Pz0eiAyOraoWxqpPouR0Shb
+	f1yIvTqZXD6oFmSfAHjouUZ/+/W2H3Wwd5apjR/JrtyIFNxBoRu3kVLyIRpCzrZPJKFUQriLBld2i
+	BnqQA1q7/aUWQDqDPTFmu4irKC713wNPRFjBnr9ZDBhY4zhtx2rO6OtxS5HqG5jqLGpx6biaq3yyp
+	s2f845aFZLkWvzo3Jw3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMet-0000000D0WR-1VKJ;
-	Wed, 09 Dec 2026 18:44:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbNJg-0000000D6rn-3eNi;
+	Wed, 09 Dec 2026 19:27:04 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeV-0000000D03Z-03KF;
-	Wed, 09 Dec 2026 18:44:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF49043BBF;
-	Wed,  9 Dec 2026 18:44:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC8F1F00A04;
-	Wed,  9 Dec 2026 18:44:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841870;
-	bh=CTdmJSmV3zhRnTp+y8BAupzdkgzA0cZDBrubBbj9E7s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cQ1aMv8mBQrJIJldG0/uLHE6983FANskQiVTtaw+PEolX7ZTf9XC/WqC7i0/CgQGL
-	 T+pW0nrXVzTMQNtg13ZDxUd6UGbt7W4bDgTSg9oq2I3G8zmA21bMD01SC6VXijqWTI
-	 NPSSX7YseTIcXrIQZwm3zVjrnkc2SBa37jgSbowGePggVoGP8doLlOqEi5oSFXp1UW
-	 15BFhCXHipxYZuMZ1aN9sgVgf2VJ+HXd+L6apc+0qx5bpmBnYdl5pfnIqxq5dG6WrC
-	 xvyyetG2/8H1U309/SznlzureY6TO2TT6jf05zU/FqiOP5Llvrn0MEvIM4XfNcWBSB
-	 xqZ0utfbYOk7g==
-Subject: Re: [PATCH net-next 13/13] net: ethernet: mtk_eth_soc: add RT305x support
-From: netdev-bot+sashiko@kernel.org
-To: hjf3108@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, nbd@nbd.name, lorenzo@kernel.org, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:29 +0000
-Message-ID: <179684186902.3148.1520422388255951753@kernel.org>
-In-Reply-To: <20261205172152.3142989-14-hjf3108@gmail.com>
-References: <20261205172152.3142989-14-hjf3108@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xbNJf-0000000D6pp-1JZd
+	for linux-mediatek@bombadil.infradead.org;
+	Wed, 09 Dec 2026 19:27:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:
+	Content-Type:Content-ID:Content-Description;
+	bh=wI6JPkEdp1y1uRMg8Dr5l2+IFLNyHrpPphD1tkuJHAI=; b=Q6PscrcbLnlfliF2uFh5BL9uAT
+	u+oO0ndERcYJNFdrL0sXJ0GKl+4tX2zDZk7LzoHo5b80EyYlUS1ShWqwOaPPDwUwdu/RcOccHkFjn
+	wR3DCrArhvg6bBifY4VoSJnlbbnplortUJTJCnpoLb5ao6gD2B/nJnkylzq14GXkOKJiRu9o6C5Cw
+	HKzXy5+yseHJFKhmoyvAt4sN86p8PzCSB9iAyCwFCR1VAzbZv/5oHydIbO4c3EAkMTsm4oglFiGWK
+	hiCpLwctK+YXwccJCCZ3nM3Gz7n402Tq8BcspXjAWBl6Az9oIf3FjgnqKPkP5f7w20IhKmtvQpkfC
+	ZD1y1V7A==;
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbNJb-0000000125a-1nkl
+	for linux-mediatek@lists.infradead.org;
+	Wed, 09 Dec 2026 19:27:01 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-48dee593f18so1114537f8f.3
+        for <linux-mediatek@lists.infradead.org>; Wed, 09 Dec 2026 11:26:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796844417; x=1797449217; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wI6JPkEdp1y1uRMg8Dr5l2+IFLNyHrpPphD1tkuJHAI=;
+        b=gFSdvb07aV0yyCqBWzwHppl55KydBRUvirupCQC7iFJnjMPLm7/1DnXq2mw1FsqT6z
+         4g/qho2JB+lJ7Oi8IN+vThek1acFFQlzHsWHb2yCYkllCspDKBSnago0W54Jnhnntezu
+         /stW0onxMuEvl22SpRA7mhz8XCt/7WLuauqqKMkhr59p1VyFLlA78cbe0XuUwyk2H+Yt
+         5HSvwCjyzVr/M4sdtvmrhMO408LjjNFJh51MJJqgQq1RXhhAfI8Mp1On7F45GQdbtH6r
+         Y+35vC58DF62t+rJQZgBhmmJuBbmyz3F4ok56V8BLZUpY5mpdE2QvJx6/yVMMmxAZP86
+         T3wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844417; x=1797449217;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=wI6JPkEdp1y1uRMg8Dr5l2+IFLNyHrpPphD1tkuJHAI=;
+        b=ON8dP0buckAjgs2/hUv93Lt7GiTXDBM1YQsnzKOHd1lYlEAt25o7a4AFhr5c+JhUIL
+         j6oXm9awB0xtNqv4UlhGSDcfHM4mEtqOMSce1itZYetFTC/HuW4VyXfp3gYWjLMiW1kq
+         RJR46seMUalAlN+K3lN6OzqtqQew9FhD0V4buBrT97CHWhn4jNlA3ePfXnpuIeJcRVRk
+         b4CsDKqRlL5zb2eB90Y8aSRqLpNWfHkNz+9Kfrs7HBuri/2Wdfixpx/x1FO2b+8Z/tFW
+         RO2wzWD5PcsP8O3oQ2afvcFInWNyYYSR7HnJvpSRhgOTEsflFCDJE6cR6juTzkfeOufQ
+         2guw==
+X-Forwarded-Encrypted: i=1; AL+hErENlXMPvxG3qSy44XDaYUWNjEcud2BXbAfB/7tPsfgU1vvKp4hmx1UQtC5IhwyiOkgJctgsDqWBoqy6dLmbDQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHvvMZOAbHPKLWec1VxhHQQFWVW1t+9qIx0vlNTG1gv/SAtIsht
+	2i10w/VQCnB+4es4bRlXWdW4abVzwQwhZ7o1WJYh9dwzwzRvJcQsQgh8
+X-Gm-Gg: AZFdTZfn4ZmYC44QYg0YDNMD/scVcio8thM6pg90in0sNRZ4XygUoe2ysVP5lIe5y8K
+	WMao00gFQhi3BtJrRTx9GH3Syz/nLnaGKbq00/5e9JOHSVY4Q6WkdGc5uX9TcOsUucb4sRotkda
+	e37h7dWbIRLz0x5cu3uOmg+yP/vFQDO6L26BcQWiIwwbKwDHs58mbF6aO5UOgl2BuXslBDyQILG
+	7Pymyul48u/+pkuRe3QEldmG6BYu6FN9qrHsI6rM3nZobVPUORRyodrY/HK+v4P2XKYdKTlAhhy
+	jjX0di9S1w7yKnNhoNqzp7bIvtKCptH/VPmHbjfC2Uz9ex1f+cIoXgU2cyxb45TqRDbFA/8YGFo
+	9LwNIzRpy4kQRMEr2JACTUvhtDrzVYzpMfDGeSh9kck6kVY6ElkPGKdyHy5kNbaeCIRWPP2e17+
+	j6jzFz8usXTm/WqFxs1nLqmMPRl/bP4YbcKcldHhPca8mqJpbzPkOzYkavHl+6o1nolilyy0XRK
+	+3yNd/mZz2CNLkcobz6kXStans9/7Fde47jYkmDHRcVYafcmHYvWkPFMRbzHd3QcsxWtMpCeQPq
+	7J3/UyXc4N8r7ViwcWdfbC4sUXSL9iBmdCHla9HLDDPHlwkHELPcjde4NZkqxRGkGS7Y8XHiop+
+	gLtJwGc2fHoagBphJWFQUeRLXmzALAjQ5o9w=
+X-Received: by 2002:a05:6000:3101:b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4e03fc97ad4mr7661883f8f.4.1796844417469;
+        Wed, 09 Dec 2026 11:26:57 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.26.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:26:57 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v25 01/15] net: phylink: make PCS phylink instance access RCU protected
+Date: Wed,  9 Dec 2026 20:26:25 +0100
+Message-ID: <20261209192644.816952-2-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
+References: <20261209192644.816952-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_192659_480642_3E00B930 
+X-CRM114-Status: GOOD (  20.76  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,213 +144,148 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+In the context of phylink_pcs_change(), phylink instance is dereferenced
+from the pcs pointer present in the phylink_pcs struct.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+There is currently a fragility where this pcs pointer is never set NULL in
+phylink_destroy() and would reference invalid memory after phylink instance
+is freed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+In this scenario, if a PCS driver calls phylink_pcs_change(), invalid
+memory can be dereferenced and phylink_link_changed() is called on freed
+memory.
 
-- [Medium] The commit message does not match the code.
-- [Medium] rt3050_data leaves .pse_fq_cfg at 0, and the new 'if
-  (eth->soc->pse_fq_cfg)' check in rt2880_hw_init() means RT_PSE_FQ_CFG…
-- [Low] One compatible string, "ralink,rt3050-eth", and one mtk_soc_data
-  entry (rt3050_data) in of_mtk_match cover RT3050, RT3052, RT3350 and…
-- [Low] The in-tree descriptions of the RT305x register map now disagree.
-- [Low] The kernel-doc for the new struct mtk_soc_data field reads
-  '@rt_jumbo Bool indicating that the RT2880 family GDMA has a jumbo…
+To address this, make the phylink pointer saved in phylink_pcs struct RCU
+protected and access it under an RCU read lock. Use rcu_assign_pointer()
+to update the pointer in phylink_major_config().
 
---
+Also correctly reset the phylink instance pointer on phylink_destroy() and
+synchronize RCU to wait for any in-flight phylink_pcs_change() calls,
+even if phylink_major_config() already cleared the association.
 
-net: ethernet: mtk_eth_soc: add RT305x support
+Conditional RCU synchronize logic is used to handle case where a PCS is
+not used by tracking the RCU state for the phylink instance.
 
-This commit adds a "ralink,rt3050-eth" compatible and rt3050_data for
-RT3050, RT3052, RT3350 and RT3352. RT305x is routed to the no-op
-rt5350_phylink_ops. A new rt_jumbo flag and an optional pse_fq_cfg make
-RT305x skip the GDMA jumbo setup and the PSE free queue write.
+Fixes: 24699cc1ff3e ("net: phylink: add support for PCS link change notifications")
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ drivers/net/phy/phylink.c | 32 +++++++++++++++++++++++++++++---
+ include/linux/phylink.h   |  2 +-
+ 2 files changed, 30 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index d442c33ee8d14..e71607feed920 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -997,7 +997,7 @@ static void rt5350_mac_link_up(struct phylink_config *config,
->  {
->  }
->  
-> -/* MT76x8 (rt5350-eth) does not expose any MAC control registers */
-> +/* RT305x and MT76x8 (rt5350-eth) do not expose any MAC control registers */
->  static const struct phylink_mac_ops rt5350_phylink_ops = {
-
-[Severity: Low]
-Does this comment conflict with the register block in mtk_eth_soc.h? That
-header still says RT305x shares MDIO_CFG:
-
-/* RT2880 family (RT2880, RT305x, RT3883) specific stuff */
-#define RT_MDIO_CFG(x)		((x) ? 0x18 : 0x04)
-#define RT_MDIO_FRC_EN		BIT(15)
-
-The earlier commit in this series, "net: ethernet: mtk_eth_soc: add RT3883
-support", also says the frame engine is shared with RT2880 and RT305x. It
-says the GMAC link is forced through MDIO_CFG.
-
-With this patch, mtk_add_mac() sends RT305x (MTK_SOC_RT2880 without
-MTK_RGMII) to the no-op rt5350_phylink_ops. RT_MDIO_CFG is never written on
-these chips.
-
-If the header is right, RT305x never gets its link forced, and
-RT_MDIO_LNK_DWN is never toggled.
-
-If the new comment is right, should the header comment be updated too?
-rt2880_hw_init() still programs other registers from that block on RT305x,
-based on the same family claim.
-
-[ ... ]
-
-> @@ -4293,7 +4293,8 @@ static void rt2880_hw_init(struct mtk_eth *eth)
->  		FIELD_PREP(RT_US_CYC_CNT, clk_get_rate(clk) / HZ_PER_MHZ),
->  		RT_FE_GLO_CFG);
->  
-> -	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
-> +	if (eth->soc->pse_fq_cfg)
-> +		mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
-
-[Severity: Medium]
-Is it intended that RT_PSE_FQ_CFG is never written on any RT305x part?
-rt3050_data does not set .pse_fq_cfg, so this check skips the write. The
-PSE free queue size and flow control thresholds then stay at the silicon
-reset value.
-
-The other members of the family get per-SoC values here:
-
-#define RT3883_PSE_FQ_256Q	0xff908000
-#define RT2880_PSE_FQ_128Q	0x80504000
-
->From memory, and not verified here, the OpenWrt ramips driver writes
-0x80504000 on RT3050, RT3052 and RT3350. It skips the write only on RT3352.
-With one soc_data for all four chips, wouldn't the RT3352 behaviour now
-apply to the other three as well?
-
-If their reset value is not 0x80504000, could the PSE assert back-pressure
-or drop frames under load at different thresholds than the vendor init?
-
-Is there a datasheet reference or a test showing that the reset value is
-correct?
-
-[ ... ]
-
-> @@ -5869,6 +5874,30 @@ static const struct mtk_soc_data rt2880_data = {
->  	},
->  };
->  
-> +static const struct mtk_soc_data rt3050_data = {
-> +	.reg_map = &rt2880_reg_map,
-> +	.caps = RT305X_CAPS,
-> +	.hw_features = MTK_HW_FEATURES_RT3883,
-> +	.required_clks = RT3883_CLKS_BITMAP,
-> +	.required_pctl = false,
-> +	.version = 1,
-
-[Severity: Medium]
-Does the commit message match this entry? It says:
-
-  RT3050, RT3052, RT3350 and RT3352 have the RT3883 frame engine with a
-  single GMAC, which is wired to port 6 of the embedded switch. It has no
-  MDIO_CFG to force the link with, so use the MAC operations of MT7628.
-
-The only difference it explains is the missing MDIO_CFG. rt3050_data also
-differs from rt3883_data in two other ways.
-
-First, .rt_jumbo is left false. mtk_gdm_config() no longer sets
-RT_GDMA_JMB_EN and RT_GDMA_JMB_LEN, and a new branch in mtk_add_mac() caps
-the MTU:
-
-	else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880) &&
-		 !eth->soc->rt_jumbo)
-		eth->netdev[id]->max_mtu = ETH_DATA_LEN;
-
-RT2880 and RT3883 get MTK_MAX_RX_LENGTH_2K - MTK_RX_ETH_HLEN instead, so
-users will see a 1500 byte limit on RT305x.
-
-Second, .pse_fq_cfg is left 0. rt2880_hw_init() therefore skips the
-RT_PSE_FQ_CFG write, where RT3883 writes RT3883_PSE_FQ_256Q.
-
-The patch is build tested only. Could the commit message explain where
-these per-SoC choices come from?
-
-[ ... ]
-
-> @@ -5928,6 +5958,7 @@ const struct of_device_id of_mtk_match[] = {
->  	{ .compatible = "mediatek,mt7986-eth", .data = &mt7986_data },
->  	{ .compatible = "mediatek,mt7988-eth", .data = &mt7988_data },
->  	{ .compatible = "ralink,rt2880-eth", .data = &rt2880_data },
-> +	{ .compatible = "ralink,rt3050-eth", .data = &rt3050_data },
-
-[Severity: Low]
-This isn't a bug, but should RT3352 have its own compatible?
-
-This one entry becomes the DT ABI for RT3050, RT3052, RT3350 and RT3352.
-The companion binding patch, "dt-bindings: net: mediatek,net: add
-ralink,rt3050-eth", adds only this one value.
-
-The tree already treats RT3352 as a separate SoC.
-drivers/clk/ralink/clk-mtmips.c matches "ralink,rt3352-sysc" to
-rt3352_clk_data. That data uses rt3352_clks_base, rt3352_fixed_clocks and
-the RT5350 peripheral clock table, not the tables used for
-rt3050/rt3052-sysc.
-
-If the RT3352 frame engine later needs different init, a new compatible
-and fallback handling would have to be added after DTs are already
-deployed. One possible example is the RT_US_CYC_CNT write that
-rt2880_hw_init() always does. From memory of the OpenWrt driver, RT3352
-may need that handled differently, but this was not checked.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-> index fbcdcbd849c50..716dac1536c8f 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-
-[ ... ]
-
-> @@ -1257,7 +1259,10 @@ struct mtk_reg_map {
->   * @foe_entry_size		Foe table entry size.
->   * @has_accounting		Bool indicating support for accounting of
->   *				offloaded flows.
-> - * @pse_fq_cfg			PSE free queue config of the RT2880 family.
-> + * @pse_fq_cfg			PSE free queue config of the RT2880 family,
-> + *				0 keeps the reset value.
-> + * @rt_jumbo			Bool indicating that the RT2880 family GDMA
-> + *				has a jumbo frame limit.
-
-[Severity: Low]
-This isn't a bug, but this description reads the opposite way from how the
-flag is used. Setting rt_jumbo to true is what turns on jumbo frames in
-mtk_gdm_config():
-
-	if (eth->soc->rt_jumbo) {
-		val &= ~RT_GDMA_JMB_LEN;
-		val |= RT_GDMA_JMB_EN | FIELD_PREP(RT_GDMA_JMB_LEN, 2);
-	}
-
-The flag also selects max_mtu in mtk_add_mac(). When rt_jumbo is false,
-max_mtu is capped at ETH_DATA_LEN.
-
-"has a jumbo frame limit" can be read as "is limited to non-jumbo frames",
-which is the !rt_jumbo case. Could the doc say that the flag enables 2 KB
-jumbo frames in the GDMA, and mention the max_mtu effect?
-
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 030330a5c373..479ae87d2daa 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -17,6 +17,7 @@
+ #include <linux/phy_link_topology.h>
+ #include <linux/phy_port.h>
+ #include <linux/phylink.h>
++#include <linux/rcupdate.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/spinlock.h>
+ #include <linux/timer.h>
+@@ -45,7 +46,10 @@ struct phylink {
+ 	struct net_device *netdev;
+ 	const struct phylink_mac_ops *mac_ops;
+ 	struct phylink_config *config;
++
+ 	struct phylink_pcs *pcs;
++	unsigned long pcs_rcu_state;
++
+ 	struct device *dev;
+ 	unsigned int old_link_state:1;
+ 
+@@ -1240,6 +1244,13 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
+ 	pl->act_link_an_mode = mode;
+ }
+ 
++static void phylink_pcs_clear_phylink(struct phylink *pl,
++				      struct phylink_pcs *pcs)
++{
++	rcu_assign_pointer(pcs->phylink, NULL);
++	pl->pcs_rcu_state = start_poll_synchronize_rcu();
++}
++
+ static void phylink_major_config(struct phylink *pl, bool restart,
+ 				  const struct phylink_link_state *state)
+ {
+@@ -1295,10 +1306,10 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+ 		phylink_pcs_disable(pl->pcs);
+ 
+ 		if (pl->pcs)
+-			pl->pcs->phylink = NULL;
++			phylink_pcs_clear_phylink(pl, pl->pcs);
+ 
+ 		if (pcs)
+-			pcs->phylink = pl;
++			rcu_assign_pointer(pcs->phylink, pl);
+ 
+ 		pl->pcs = pcs;
+ 	}
+@@ -2070,6 +2081,7 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	if (!pl)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	pl->pcs_rcu_state = get_completed_synchronize_rcu();
+ 	mutex_init(&pl->phydev_mutex);
+ 	mutex_init(&pl->state_mutex);
+ 	INIT_WORK(&pl->resolve, phylink_resolve);
+@@ -2157,6 +2169,15 @@ void phylink_destroy(struct phylink *pl)
+ 	if (pl->link_gpio)
+ 		gpiod_put(pl->link_gpio);
+ 
++	if (pl->pcs)
++		phylink_pcs_clear_phylink(pl, pl->pcs);
++
++	/*
++	 * UWait for readers that may have obtained this phylink throug
++	 *  a PCS while phylink_major_config() was clearing the association.
++	 */
++	cond_synchronize_rcu(pl->pcs_rcu_state);
++
+ 	cancel_work_sync(&pl->resolve);
+ 	kfree(pl);
+ }
+@@ -2621,10 +2642,15 @@ EXPORT_SYMBOL_GPL(phylink_mac_change);
+  */
+ void phylink_pcs_change(struct phylink_pcs *pcs, bool up)
+ {
+-	struct phylink *pl = pcs->phylink;
++	struct phylink *pl;
++
++	rcu_read_lock();
+ 
++	pl = rcu_dereference(pcs->phylink);
+ 	if (pl)
+ 		phylink_link_changed(pl, up, "pcs");
++
++	rcu_read_unlock();
+ }
+ EXPORT_SYMBOL_GPL(phylink_pcs_change);
+ 
+diff --git a/include/linux/phylink.h b/include/linux/phylink.h
+index a7b6294cc4a0..27515d0bc57e 100644
+--- a/include/linux/phylink.h
++++ b/include/linux/phylink.h
+@@ -494,7 +494,7 @@ struct phylink_pcs_ops;
+ struct phylink_pcs {
+ 	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
+ 	const struct phylink_pcs_ops *ops;
+-	struct phylink *phylink;
++	struct phylink __rcu *phylink;
+ 	bool poll;
+ 	bool rxc_always_on;
+ };
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
+2.55.0
+
 
