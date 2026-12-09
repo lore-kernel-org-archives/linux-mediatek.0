@@ -2,125 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A534606A32D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 11:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA4C606A31D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i+RmZvRk;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyIb1Kg7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dW7CHOOA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga4DD1b4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=; b=i+RmZvRk5NPpu2
-	nTPv0QeVPI/o83KBsS/ZHXVa/6LKp5KDAqPnG8tM4UDSdSKLdxDXntkVtHmtO29riS99FJbFkeRs+
-	n+HtoD3X7C/tmniUpOHB+rYlKjQ/YkZQFQA7aKogY0I7DbzM42JgdrVfs4/3IzYFVQKlt8Mq4ig58
-	0fYf7/EHFE+bSBZvpP+5K8ZoNHYurz9jBhfGpxkotp1+tCsNX52e6XbROXD33I2U4D08MLVlbYmf2
-	sfs+4CH+3ZtwiOpOrVlpz5xu1OgkybjxYfPTy0VxaxFI5mvAiCyVunTL/wb72i4vyjJ0ABn6S3afR
-	VdXDmE7zwlWYirsmJVMA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=; b=dW7CHOOA1cI4v25Ya3Yd2oL7we
+	Ed0PG7JcONEywKJc2cjXsxBoAtL6q0QMsF2WL+z7nmXIxOQQaf13u1jiClpn7xeFNrWeHllNp9O0Y
+	KuNXg326j4sc20W8pGWCnEYQvxdEUq6IeQYODBRE8+IV0b61LxEbZbFVddrcQYYCUW9oNZhcpHEfP
+	vM4/Kc1E05aWYkFthVFPrb0M1ifeOPOD8LkKiT9qM1LqMtnoQGZJXVsSV0zg1lw0qjwecB9zlk4Ix
+	Uh3glk/WlZ6OfhkOm3wQY2NQd4MP4wZHZbLbK1U/Qmmb6e8NKLfs60WNXhvG2HB+drN+ZaZPJFrrL
+	DCNXcObQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG0f-0000000Bsz3-1ddi;
-	Wed, 09 Dec 2026 11:38:57 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xbG2p-0000000BtFX-3rBR;
+	Wed, 09 Dec 2026 11:41:11 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFzy-0000000Bspn-1QFF
-	for linux-mediatek@lists.infradead.org;
-	Wed, 09 Dec 2026 11:38:22 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4b467581b98so4391015e9.0
-        for <linux-mediatek@lists.infradead.org>; Wed, 09 Dec 2026 03:38:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
-        b=tyIb1Kg7GVCNGTLf/0Q41Vujbe8SiCBOhI/OhRYr4/sNnPripEl7D0L8gImwDfnxN5
-         XA6JShfyO+EQy99pwvnQ7dx+AULwF5PLRrOULvZi/RtkSg/J43X1eS+TfS35Va+bkyXz
-         47Okg3v31ds//h8JrfG5hTt0nDe1K8+IR+hMk4WHDXKTaAYq8//uXI1kA37LNFh5Qk1l
-         SS4dujyGEzX38u/5n8pgD7CNSDX1q4Cl7lWbdAGHZSv8Fs94S4JLd3+MXsGSi4qIeoYQ
-         WcWilxWmNPK9Vc/PFZpFNRR5VcBsdUNY2+ef4IlEQKxiNqctfs4Rp+DG2dl0aa8xiyjY
-         7hSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816290; x=1797421090;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
-        b=neVqJUsqqdUa8nOcAp0k0vhSpMl07EDMJ4aoGZA7t0WEFFp9fB/2OuDgtYPn7Kuxi3
-         cRuQYUiLfoht+d/6DJAoyord/ZNF4hR+Z28UJ6/Lsi7dWAcpiIrO1aa8WLS2vEK4KbXS
-         zjWD4qNG3KBd7Xmjxw03/snZJvd7vhMfyYtPZXBKM9X9iFTjVyFvJIZPTfoOpQTqfEiB
-         nUhA9I0VmD0ia5rCPQ/wurtQjQHWiIMj8//V2IuA+L5eFXHfcV8Y1RTy/fPNIaoMD0RA
-         reA1AvDPk5XNqaPbGTHJ1HeKYx2jNrTNO7Prz/mvF7BUeKoxhUIOss6q5N1Wr4Xjsrrk
-         xkGA==
-X-Forwarded-Encrypted: i=1; AL+hErFUk58RJPEubV4/pZ1uEVdc0a/XMPu1djbP76qswRUKEs8SF7+ujG7UgI8+ljvNxIrXDUniWbdJnJ4E07yAaw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9Wsutj1ieZso6KfYHco+fdLOQG7Rf+owFZqf3yVtyuswOggfjF
-	t9MJdtH4xp324XJ3Gk3ap7skXso7SqObtPmLSNRNPcpcRG/GqspbouTj
-X-Gm-Gg: AZFdTZeY33k4jUP5CID+Q3RbXy0oGb3k2UeGawRzX/CRaIyUe7X+4seQGntvgApxHun
-	/NGQTF+E6C0Ar5p6NCQd13hlzUYia98bU4Bi2teM0RMpn+GlPvZnV/9y61LuIEbiIHFLGRtZszm
-	RIoy2bVDzZ5SWG/dACX20Llpaw7+WIo3l8LxKHytG4TxJrW4+N/tVvaFJt87p51K/U+cqZXIVBv
-	bXgz5F3q37RZtVMmmamF8/qd71owrpVQTJTZCu0fJeQY/2U6H3xjLiSMfsML8DwzIEWyB/kjaYj
-	VTrVYNU8q3C+nNIgaU1jC2KsO/V5Pgi81xp0iLjJQ7vgsRpJvBi7szh6kLVnYVyDDF/dfHsxbKg
-	MGygXrGszjC1EoeIa8wI2737fwOKhOSGPKoUfHGSe/wlKbhDXl2h8z2S1tgAJ4vsjYPejWAQQ3l
-	+i4zLUmeD/pB9RFEe2e938qFmELBl8n538h3vF6oiACdFFKVOKA0yB4HBoNxlxuXul89tXIyZCi
-	mqEpvUw7+T7RGv8zGT8XQj7gHm6/MoS7V7TVFTqwep84t3Hz8ntty+U1natCBPgwLieKk1IItCq
-	wOBI0FRhTwVNX6RwUNEHahAGSMs=
-X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087;
-        Wed, 09 Dec 2026 03:38:10 -0800 (PST)
-Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:38:09 -0800 (PST)
-From: Yuri <urad3010@gmail.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>
-Cc: Arun R Murthy <arun.r.murthy@intel.com>,
-	amd-gfx@lists.freedesktop.org,
-	andrealmeid@igalia.com,
-	aot.lerwin@gmail.com,
-	bbrezillon@kernel.org,
-	chenhuacai@kernel.org,
-	chris@kode54.net,
-	contact@emersion.fr,
-	dave.stevenson@raspberrypi.com,
-	dharma.b@microchip.com,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	gustavo.padovan@collabora.com,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	jeffbai@aosc.io,
-	kernel-list@raspberrypi.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-tegra@vger.kernel.org,
-	liviu.dudau@arm.com,
-	lumag@kernel.org,
-	lvjianmin@loongson.cn,
-	manikandan.m@microchip.com,
-	mcanal@igalia.com,
-	mripard@kernel.org,
-	nouveau@lists.freedesktop.org,
-	wayland-devel@lists.freedesktop.org,
-	wuqianhai@loongson.cn,
-	xaver.hugl@kde.org,
-	xry111@xry111.site,
-	zhengxingda@iscas.ac.cn
-Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable, and clear up the "async update" helper confusion
-Date: Wed,  9 Dec 2026 16:36:51 +0500
-Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
-References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+	id 1xbG2n-0000000BtFI-2ml0;
+	Wed, 09 Dec 2026 11:41:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0448562266;
+	Wed,  9 Dec 2026 11:41:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796816468;
+	b=GFq4k0LIIL0f8qQF+2fVFthEUg4eLcDyIp8SXNhgkgu/jgCjRcOQ+NnQiyfjDRH31OPJ
+	 /aPrwqUIBp9eDhW5oIsb+Ir+igmw+FDE3aO+vPZ/53tXya7m3RThO/mrcQbKo8OgAsBhE
+	 z9Bz/SFYBOXEWTj2PQ51yg5GqRzwcw3NrWyNweYte23Hk7Ao33SVaAZhT1Ui7Kikp77GE
+	 YolCk3ZhE9WsKl1Aum5REr4UsOEb7LngbTlv8XiYwJybitu5BKdiHLEqFE99B7jDcJRsP
+	 tLSI2jw9/tzy1xLa/E5nnmZaQtZiC/QGKIKcZlpSPMSvqFbfU5WiLPWpxsZor3m6oSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796816468;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	b=yU3f+RQngGynvIN5WpNtF1yVLEG9Tq1ZCBYfM1HTz2uOsXaME01999za+VorxoTwKxFF
+	 JYBwbh1tXs8zt/WhnUYbAV7CIdp1Wm/MXxBczj7zU2HFX3g/aGjEOvb7eugJD/3ml+GrP
+	 5wa9w5ahM8UPz1IymFiHYoWuG3ey9IyDGm5Cf+x/zgCkkKqZySkFcJbZsjaNbECICYkhX
+	 kI2CWcrl3gIVpdqKtrBlpKhtg0qLE6/cKpnHz/dKqmNrqfLrdmu0eoqbhgNYTM0fwRoNs
+	 np9AZtNCYFK1hGpXBYOLbBqzpnMxLaqya8k0Mm7AwlrGBevCnobNJY9pOgoHp7YcKJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 41E6F1F0092B;
+	Wed,  9 Dec 2026 11:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816468;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ga4DD1b4fLWisWz4YJ5ptpw6iTPX/+7PH386dBFu/c3Wy2irHHij7CSTHTZ9/FH9A
+	 f/ymKj1K3GOP4FPIlPSdq26GKxuI651CFEr7zVsMYC6hQgrmiStRb4n+XjvcdlB+0y
+	 I5NuOKX42cPJJL7TOWixbt5UhhY6SbiPG8fqFgw8JFscdSjKxVocQeuTv8t89DfLNV
+	 c0qnILSRQaH/JCkr7YjD9V9y/Rb2uTJJ043Zy0ebxbmE24Nib98ePhqUanGPq83Pec
+	 mp9BA36L7U4aaPTawP6xAgCltdfPXKUn4ryrnSTpMGv5pqmYUjUYrxeYj7UYgGYJpd
+	 ohBgXUE367Z7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 97979518AF;
+	Wed,  9 Dec 2026 11:41:07 +0000 (UTC)
+From: Congcong Yao via B4 Relay <devnull+congcong.yao.mediatek.com@kernel.org>
+Date: Wed, 09 Dec 2026 19:41:05 +0800
+Subject: [PATCH] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_033817_944775_1391179A 
-X-CRM114-Status: UNSURE (   8.34  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIAFA+GWsC/yWMSwqEQAwFryJZT6C78TtXGVw43VEjqENHZUC8u
+ 1GX9R5VOwhFJoF3skOkjYXnScG+EvB9M3WEHJTBGZdbZwosbVmhjIyzLEFPbPmPoaG0MK1PTZ6
+ Bqr9IOt/ZT/2wrN+B/HK14DhOSvt+rngAAAA=
+X-Change-ID: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Congcong Yao <congcong.yao@mediatek.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816466; l=3084;
+ i=congcong.yao@mediatek.com; s=20260722; h=from:subject:message-id;
+ bh=H5/wmrXfvv0aK/N6qBeZZ8xpLR8lodQPeOjG8ni8EPs=;
+ b=rRkykhKlLlpHsMhQ3IkOu8+G+DsJcMPjkZcst2yXVkHsXsjvkECBhK5RdWTREg9TpHiponU4v
+ 3p4Pb9FSn4CCQ/dnImD6bNsvMy+b37Lq0i7DS1ut9Xy/hr8wjFKmCok
+X-Developer-Key: i=congcong.yao@mediatek.com; a=ed25519;
+ pk=tIrmGxKQQxnfyb48iCCd19063tppPj89U3nupGYAIxg=
+X-Endpoint-Received: by B4 Relay for congcong.yao@mediatek.com/20260722
+ with auth_id=889
+X-Original-From: Congcong Yao <congcong.yao@mediatek.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,46 +110,85 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: congcong.yao@mediatek.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
-> The weird uapi semantics of the atomic async flip support make it
-> really hard for drivers to implement. Try to fix that by filtering
-> out the no-op junk from the commit that userspace likes to put there.
+From: Congcong Yao <congcong.yao@mediatek.com>
 
-Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
-BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
-add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
-with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
-the KWin case from
-https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
-already disabled overlay/cursor planes into the async commit, i915 rejected
-it, KWin fell back to vsync). Arun pointed me to this series there.
+The MT8189 memory port binding assigns IDs 0 through 12 to its
+13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+Index the OSTD table by the binding IDs so that each LARB gets
+its own settings.
 
-Result: tearing works. Async flips from KWin are accepted (1809 async flips
-in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
-every frame fell back to vsync). No problems in normal desktop use.
+Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
+---
+The MT8189 OSTD table uses physical LARB numbers as indices, while the
+memory port binding assigns contiguous IDs 0 through 12 to the 13 SMI
+LARBs. Reindex the table so each LARB selects its intended OSTD values.
+The per-port values remain unchanged.
 
-Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
-- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
-  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
-  and has no KUnit test. Did the same rename by hand (no AMD hw here).
-- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
-  drm_atomic.c failed on context only, inserted it unchanged after
-  drm_atomic_get_plane_state().
-The rest applied cleanly, full build without warnings.
+Based on commit 29beb21c21ad ("Add linux-next specific files for 20261204")
 
-Not caused by this series, but noticed while testing: with VRR enabled
-(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
-flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
-at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
+Changes in v1:
+- Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
+---
+ drivers/memory/mtk-smi.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Tested-by: Yuri <urad3010@gmail.com>
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 5ec277fea04f..b66292fe2f7f 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -426,24 +426,24 @@ static const u8 mtk_smi_larb_mt8189_ostd[][SMI_LARB_PORT_NR_MAX] = {
+ 	[0] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[1] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[2] = {0x7, 0x7, 0x4, 0x4, 0x1, 0x1, 0x2, 0x2, 0x7, 0x7,},
+-	[4] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
+-	[7] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
++	[3] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
++	[4] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
+ 	       0xa, 0xf, 0x4, 0x6, 0x5, 0x1,},
+-	[9] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
++	[5] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
+ 	       0x4, 0x2, 0x3, 0xb, 0x1, 0x4, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 	       0x1, 0x1,},
+-	[11] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
++	[6] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 		0x1, 0x1, 0x1, 0xb, 0x1, 0x4, 0x6, 0x5, 0x6, 0x1, 0x5, 0x2,
+ 		0x9, 0x5,},
+-	[13] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
++	[7] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
+ 		0x6, 0x6, 0x2,},
+-	[14] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
+-	[16] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[8] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
++	[9] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[17] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[10] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[19] = {0x2, 0x1, 0x3, 0x1,},
+-	[20] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
++	[11] = {0x2, 0x1, 0x3, 0x1,},
++	[12] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
+ };
+ 
+ static const u8 mtk_smi_larb_mt8192_ostd[][SMI_LARB_PORT_NR_MAX] = {
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+
+Best regards,
+--  
+Congcong Yao <congcong.yao@mediatek.com>
+
+
 
