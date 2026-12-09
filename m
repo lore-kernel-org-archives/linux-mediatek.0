@@ -2,78 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B78606A330
-	for <linux-mediatek@archiver.kernel.org>; Tue,  8 Dec 2026 23:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822E7606A32D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 00:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lUmP2mE8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D5KoQywK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLz2CwVv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=9X2ILfMobda+m6BYEe+5FhzakSDbXm5Q/ntKQBhrh1Y=; b=lUmP2mE8C/NLX8GHJ5WC3LIxzv
-	qZAhcQWRV4UKOmO1hO3E8gJrl0q9Bbw6AaeqOsArW10ywyWeqakVvH1Rqd0A29nxKoe1NDi/Jdjlb
-	PEau+O8tgs1FIGmILWcUWSEBB52waSTJNON3Ls1b0wcuQgWHbLMn9jFbrIVkHl3w54eK6ZbQof+q+
-	ITgyzWrLcocMobI1LymAdBdQCQgpO/Rl74VVrX3flbsVkaLxeAe+9HwCPHRyJ/6kyRbQHrjgmMc8T
-	gQTKIrtOUxTX6KPrU1SFZ/99MQcl3pw8HNrLiv0I3xZT7TK6QC0QGqHRFN5qG70vlxRlaUYNkMesJ
-	4XHMdSVg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vS/m9M647Is7luwGhnwlw7zQ6npPV7t4lD9jA3cyqPw=; b=D5KoQywKzRgl6d
+	QUlugDSqepP99TfJDFIBCihKoSkR6fLwWcgSjbx3/BSLVTEWT54ofIDb1dNZjZXs4jEKXsd5PA9i3
+	klZ+1b8wGm7CXma+cbfc6guF49bjG6yKAfjnnmd1D+145i51RBGHqBLnUe5up9zDvEdhXB9AaBokh
+	uXX62QYy5V3rz4tdBjZ6pNBOP1OvI5sTILA4GMIOV7/sEyDVt8BRg/2P5uLb9YYMlrBEeNXQr5kDn
+	cXWmpvPIoAcmtG/ANAMMpOFxtB/Hn0vRmXBg9skGrA6tpHr9ozmN4C1k1XCxe5SjIQ+DgwLURLwiT
+	Ft9kex1QEziHUoIhfkFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb541-0000000AbHb-362O;
-	Tue, 08 Dec 2026 23:57:43 +0000
-Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
+	id 1xb5BT-0000000AbZw-40sK;
+	Wed, 09 Dec 2026 00:05:23 +0000
+Received: from mail-qk1-x736.google.com ([2607:f8b0:4864:20::736])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb53x-0000000AbGn-1r4A;
-	Tue, 08 Dec 2026 23:57:38 +0000
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xb3Si-000000004S1-2HTI;
-	Tue, 08 Dec 2026 23:57:20 +0000
-Date: Tue, 8 Dec 2026 23:57:16 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: dormancygrace@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
-Message-ID: <axiZXDT3muhpVkrU@makrotopia.org>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+	id 1xb5BR-0000000AbYv-0BWB
+	for linux-mediatek@lists.infradead.org;
+	Wed, 09 Dec 2026 00:05:22 +0000
+Received: by mail-qk1-x736.google.com with SMTP id af79cd13be357-94958650b09so36736285a.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 08 Dec 2026 16:05:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796774719; x=1797379519; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vS/m9M647Is7luwGhnwlw7zQ6npPV7t4lD9jA3cyqPw=;
+        b=DLz2CwVvEUtTBw2at5HeH6MvVpMOFBw6zzmFd/xBDwIetp0eepw6wh2bu/VaAJajwM
+         YWfhf9rwVFur1p+txUbnvKkp9lIARzvb/SUfMWJzFtqQGk0maLHZ37NX47jMd8VMhvDw
+         d12qxyn7BGTaF8KtGT7DKp5LddSbLqVgI5VGsNDOazguXfZf7oSy6VOGq6HcVEEEjS/T
+         nz9/4dXJBrkGZ9a+MmrI6BROiH4NLTa9dk/EZ0vjkmQGqjxGLjIr6kjyQBK0HtIaWPIL
+         DfQkzIWCy2pTE1hDDR/KlqyTG6zCYCpIqG9LpPEHs7/0RBdYsfDQw/rusmfg6YZDzoKq
+         XHQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796774719; x=1797379519;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vS/m9M647Is7luwGhnwlw7zQ6npPV7t4lD9jA3cyqPw=;
+        b=sA3qdpGwNxqkE0hifc7E5LeoOgwL/23UqZQI3oRYN7Fme/cJsoDMMPXz3JqZTuMu+D
+         MR3knK4FnfRSz9eh2YfzVdXx920ghSFJKWv5O5LeMyJdc/Ysd/tmPkxEl5/YfuiY9+qK
+         XNU2dadF69EPVqKgowvoGG5rfDECqgrz+XMFficsb8BBR1bgp45L9LMkW42vnmUq1gc9
+         +v2nEG8hvYweJBpTMPwiUqU+9QyOqGz9YF7bIzFb/wVg35TfvUj1XhtRJyYnliBAn0UH
+         zyI5FBSsc+zSk+t+kg5LgpLhy/5+oBA7yZhkfT4Dd+dMzMhfriWEL3vKWugOR8edXNth
+         AFoA==
+X-Forwarded-Encrypted: i=1; AL+hErGDcy2Rxy8hgcPeTnHefF04iZUsvWedBKtW5UOZivjdLcmwq5dX6njWj6WUoaqokYs9GdPZBJ4TSXUQ7mGSgA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+ZtX8JZKhLnXdlhbQqLlI5TKytMYTvZMxvnoSZeaUwfh3ixJ4j
+	T3aYviN0ByIKQo5xZc8PuyDIYUiRdmeruw5Gk+9/h7wQ3dLe+2D1I/X1+xjHsCSHqn4=
+X-Gm-Gg: AZFdTZdkL8twJgYPThWy2ALyRbZC7WX1odol8Cl6pdGomXNFdBHed+XEfEbGDuG8mY/
+	oqyh4pWJPeuoVDfel0uvJ/pZGNiy5M0nJ7PFY7EjrSyB+jgYAsdRNX63htR81ZIzEjrbEXi8WFQ
+	G06JtPApJuEwleWLK27syy5fRcBHqhwzlcHzVMNPux3XuccOumLzL1VbxTVvqblXYGw3R2FTzik
+	5LZ/1TrEiTtyCHFkxvd3I/KDNqnCUhqjwx+8pGQzJtDScIhYsQwmTYwrBPnxqRAvkfXHQyGY+F3
+	ZyiY2j9fBzkEWtq7o2VKs0qqyJbDKgbZ4Fu6httsnHnwN29n74k4VtMi7CSIeOilhoNFl9jcz54
+	jxsrPVBY/BuqK7K1UwJeNOYLE3DH/WzoojS+5TiofLk+e9NGeUR7t45XhQjhuk7+Dhp78ykUJjB
+	Hd2DFE+yhTCcw1f/sVsxVggSHlk3sPCwjz8AhiTYn2qDdwnEkfBkxdUM2fFOVWObBMX/dbCEyzG
+	3cVK9i5hZO6CSxD/OPQTa20jhBzlTFygtjOKgpDEi+k/9h/jODwy5zZHOaorIg1hllocdOW1eMV
+	r2lXECZK6OYXJl6B3ts1al1mbOT/Yq9UD2WRzA3S3J/e68VGoAYl2p6/9vhWUlFvb+QvhxaOAJR
+	bOLZsD+V5ullW0Uvq8O4kuSnt6cVLha7jeSGJkSOhCVbvU9QBj9Y=
+X-Received: by 2002:a05:620a:2b96:b0:949:7b15:95c9 with SMTP id af79cd13be357-94ac2f4276emr190193985a.39.1796774718982;
+        Tue, 08 Dec 2026 16:05:18 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f90cbsm45521085a.15.2026.12.08.16.05.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 16:05:18 -0800 (PST)
+Message-ID: <1890c707-ff83-417f-ae56-a94f5dfdb321@gmail.com>
+Date: Tue, 8 Dec 2026 19:05:17 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/13] drm/mediatek: Implement Display Stream
+ Compression support
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ chunkuang.hu@kernel.org
+Cc: p.zabel@pengutronix.de, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ matthias.bgg@gmail.com, jitao.shi@mediatek.com,
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, kernel@collabora.com,
+ justin.yeh@mediatek.com, jason-jh.lin@mediatek.com
+References: <20260916110825.102631-1-angelogioacchino.delregno@collabora.com>
+ <20260916110825.102631-3-angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20260916110825.102631-3-angelogioacchino.delregno@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_155737_507617_83256BE4 
-X-CRM114-Status: GOOD (  30.66  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261208_160521_117328_8E3A61EE 
+X-CRM114-Status: GOOD (  14.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,140 +113,79 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-see my comments inline below:
-
-On Tue, Dec 08, 2026 at 08:33:26PM +0000, Gleb Pesin via B4 Relay wrote:
-> From: Gleb Pesin <dormancygrace@gmail.com>
+On 9/16/26 7:08 AM, AngeloGioacchino Del Regno wrote:
+[...]
+> For the time being, even though the latest MediaTek SoCs do
+> support DSC v1.2, only DSC v1.1 pre-scr support is implemented
+> as an initial contribution (which is rather big, and 1.2 would
+> make it even bigger - but that can anyway be implemented later).
 > 
-> The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
-> tuning values that depends on the SoC package, written partly to global
-> registers behind PHY address 1 and partly to each PHY.
-> 
-> Add a PHY driver for them. PHY package state makes sure the global
-> registers are written once; the sequence holds the MDIO bus lock across
-> page selection, restores the page on errors, and is only marked done
-> when every write succeeded so that a failed attempt can be retried. The
-> per-port part uses the phylib paged accessors. The package is taken
-> from the SoC information.
-> 
-> The tuning values come from the Ralink initialisation sequence used by
-> OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-> 
-> The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
-> have not been verified.
-> 
-> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> ---
->  MAINTAINERS                   |   1 +
->  drivers/net/phy/Kconfig       |  10 +++
->  drivers/net/phy/Makefile      |   1 +
->  drivers/net/phy/mt7620-ephy.c | 175 ++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 187 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index b6331b007ae7..be89e141c5c8 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17057,6 +17057,7 @@ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
->  F:	drivers/net/phy/mediatek/mtk-phy-lib.c
->  F:	drivers/net/phy/mediatek/mtk-ge.c
->  F:	drivers/net/phy/mediatek/mtk.h
-> +F:	drivers/net/phy/mt7620-ephy.c
 
-The driver should be in drivers/net/phy/mediatek/
+[...]
 
-> diff --git a/drivers/net/phy/mt7620-ephy.c b/drivers/net/phy/mt7620-ephy.c
-> new file mode 100644
-> index 000000000000..a07d1b47bfda
-> --- /dev/null
-> +++ b/drivers/net/phy/mt7620-ephy.c
-> @@ -0,0 +1,175 @@
-> [...]
-> +struct mt7620_ephy_shared {
-> +	bool bga;
-> +	bool initialized;
-
-Drop `initialized` and use `phy_package_init_once()` instead.
-
-> +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> +static int mtk_dsi_set_dsc_params(struct mtk_dsi *dsi)
 > +{
-> +	static const u16 local[] = { 0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313 };
-> +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-> +	int ret = 0;
-> +
-> +	/* Retry failed initialization; do not retune the other active PHYs
-> +	 * when one port is reattached or resumes from power down.
-> +	 */
-> +	phy_package_lock(phydev);
-> +	if (!shared->initialized) {
-> +		ret = mt7620_ephy_init_shared(phydev);
-> +		if (!ret)
-> +			shared->initialized = true;
-> +	}
-> +	phy_package_unlock(phydev);
-
-Should be done with phy_package_init_once(phydev). Did you actually see
-the shared init failing, ie. are you sure the retry is actually needed?
-
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return phy_write_paged(phydev, 0xa000, 16, local[phydev->mdio.addr]);
-> +}
-> +
-> +static const bool mt7620_ephy_bga = true;
-> +static const bool mt7620_ephy_qfn;
-
-Remove those two.
-
-> +
-> +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-> +	{ .family = "Ralink", .soc_id = "mt7620a", .data = &mt7620_ephy_bga },
-> +	{ .family = "Ralink", .soc_id = "mt7620n", .data = &mt7620_ephy_qfn },
-
-Keep it Simple:
-	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-	{ .family = "Ralink", .soc_id = "mt7620n" },
-
-> +{ }
-> +};
-> +
-> +static int mt7620_ephy_probe(struct phy_device *phydev)
-> +{
-> +	const struct soc_device_attribute *soc;
-> +	struct mt7620_ephy_shared *shared;
+> +	struct drm_dsc_config *dsc = dsi->dsc;
+> +	struct device *dev = dsi->host.dev;
 > +	int ret;
 > +
-> +	/* The integrated MDIO bus uses the hardware's base address zero. */
-> +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
+> +	if (dsc->bits_per_pixel & GENMASK(3, 0)) {
+> +		dev_err(dev, "Fractional bits_per_pixel not supported\n");
 > +		return -EINVAL;
+> +	}
 > +
-> +	soc = soc_device_match(mt7620_ephy_soc_match);
-> +	if (!soc)
-> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-> +				     "MT7620 SoC identification unavailable\n");
+> +	if (dsc->bits_per_component != 8) {
+> +		dev_err(dev, "%u bits per component is not supported\n",
+> +			dsc->bits_per_component);
+> +		return -EINVAL;
+> +	}
 > +
-> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-> +				    sizeof(*shared));
-> +	if (ret)
+> +	dsc->simple_422 = false;
+> +	dsc->convert_rgb = true;
+> +	dsc->vbr_enable = false;
+> +
+> +	drm_dsc_set_const_params(dsc);
+> +	drm_dsc_set_rc_buf_thresh(dsc);
+> +
+> +	ret = drm_dsc_setup_rc_params(dsc, DRM_DSC_1_2_444);
+> +	if (ret) {
+> +		dev_err(dev, "Cannot find DSC RC params\n");
 > +		return ret;
+> +	}
 > +
-> +	shared = phy_package_get_priv(phydev);
-> +	phy_package_lock(phydev);
-> +	shared->bga = *(const bool *)soc->data;
+> +	dsc->initial_scale_value = drm_dsc_initial_scale_value(dsc);
+> +	dsc->line_buf_depth = dsc->bits_per_component + 1;
+> +
+> +	return drm_dsc_compute_rc_parameters(dsc);
+> +}[...]
 
+Hi Angelo,
+
+I ran into a related issue on my MT6835 tablet with BOE/HX83102J panel.
+mtk_dsi_set_dsc_params() right now always overwrites dsi->dsc even
+when the panel driver already populated its own RC parameters.
+
+The panel on this tablet hardcodes its own PPS/RC table instead of
+taking a standard PPS packet from the host. Its expected table matches
+DRM_DSC_1_1_PRE_SCR (except range 14 max_qp = 13) so neither the 1_1 or
+1_2 helper tables match the hardware.
+
+Would it be possible to skip the drm_dsc_set_const_params() / 
+drm_dsc_setup_rc_params() / drm_dsc_compute_rc_parameters() block when
+the panel already supplied them, e.g. if (dsc->rc_model_size) return 0?
+
+Perhaps that could keep the current behavior intact for panels that
+only fill in basic geometry while allowing panels with fixed/custom RC
+tables to use their own without clobbering the SoC encoder side.
+
+Thanks,
+Haipeng
 
