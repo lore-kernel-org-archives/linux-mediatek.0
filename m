@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9014606A6AD
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1215606A693
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O7fT3ofH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/yxDotG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fiw4NvIM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EE2w8NbI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3ldOkplWlhgxMt1OwCM7pL+fZKHKjWrJixmCyWCW3SU=; b=O7fT3ofH9fRoHGuUs2ZZW7OTOG
-	gFRBKQ2LWwiWItbbEuoeKSAWDN4k8WgYLpq4nUPKT2nRIeFCScwlH4Oa1l8++nKOmbWrS15udxzbi
-	x8bT/9gVbReNJWP6zsMiLApf0gY3GAuFnRcXLG+TONksRtfMGeKVg01lZNsXRNDjfX4XencsRL4tx
-	DfVLsMmAE5sgbX723pCExdpufpIKzv6dAtbQPXHv0ArUY0GhjBguVmIAa4L0zj5TmJjMhbJ1m+eOw
-	d0C5gHrej6JiEjnfSemQcxBXTLZ3khzT/uXuCQmFrt4hMWiZsIePR4DluEDz08A3SZgNMN3tLa2sd
-	BnilzpNA==;
+	bh=J+9msiryF86LLLHbaSJGDgvWig9q05/H/ItShivPCkw=; b=Fiw4NvIMJqnWD9ZbZ2dNJ80sVo
+	p/UzCprKfJpbi6eRHc9Of4IZ2Q4+/dQij0T19f4adkWEKKB9CdjJRzjH9ZZSHJ6YDtyrvMirNMW2B
+	00C+OqeW4u51PQHwnj+xdtVuC8Vr4Pnd6zeeq/r9Vlfv/EQYFfQHbchIu5xfM7o5at63B6FrT0qQo
+	sRiJhltQ4wN0yHzmFXQbR/Soxsg/JK2BPw23bR014oK0l00ie0/DJTt18wJDRkmVPjADGU3wt6ms+
+	0E1Uaz63XJW5v2eeUsiEM3qFNJb4FK9M7G+Kw+WG3vF/PZE/l6PJetgS+bxampkD0c8qO5tPYOfZQ
+	WiyYvoOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeS-0000000Czyk-1b2i;
-	Wed, 09 Dec 2026 18:44:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbMea-0000000D0Bq-2uyt;
+	Wed, 09 Dec 2026 18:44:36 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeQ-0000000Czsy-10eW;
-	Wed, 09 Dec 2026 18:44:26 +0000
+	id 1xbMeR-0000000Czvy-2Egl;
+	Wed, 09 Dec 2026 18:44:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AD95660624;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2A79045736;
+	Wed,  9 Dec 2026 18:44:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AA51F00A11;
 	Wed,  9 Dec 2026 18:44:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4674C1F00A2D;
-	Wed,  9 Dec 2026 18:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841865;
-	bh=3ldOkplWlhgxMt1OwCM7pL+fZKHKjWrJixmCyWCW3SU=;
+	s=k20260515; t=1796841867;
+	bh=J+9msiryF86LLLHbaSJGDgvWig9q05/H/ItShivPCkw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e/yxDotGn5zVXaNbGlIp3wMqqmEF7I4MJ40SqndX3KyDWZ8s5W6z2fhhraBoY2XeM
-	 39vjr2vTO40N+bfmm1zam9NpGb5AXb7HPFAhDSlSs+EeLD5mKCxA/CFhxTzq2Zp0AH
-	 Lwo4w6MXYuSDQ5oLTjZFsGXXkv6hgxuo3C4V9YPfsgYOtMd5TLtffkgh0v9MWHYLHM
-	 pVRXJb8obDrvW0x7r1X+WDna5J7XnP1hqlw198KGDBBNK2jhzWu6I24vovo9WArtMj
-	 474+9A8Z6FAZggwgsJLsOeRJMU8Mhs92SSxFAjUurdi8rDg9FgWmowZwKPes2QrDaN
-	 UUJoMzeEzfpPg==
-Subject: Re: [PATCH net-next 10/13] dt-bindings: net: mediatek,net: add
- ralink,rt2880-eth
+	b=EE2w8NbI3stQQHBEetUh5vrPrKGbAUUPJ7NCmcM0aHzXEcTbJc0Akbkw1XByT9WRb
+	 z5suBfxq7I005vXzuikucvsZudbH7BWnBO853NCmbTNrrLJToJVHcDdjAIxK6Pj9yT
+	 aaNSRIrcuqqHY35uIPlkt/6VQdIcWhlRLBYXYL4KOcVptCzVqSGGQlkEdiLcMQajPv
+	 5nR9ubWrX8LysINNquJp4iNkVEerOjuZolGa7Z1adbsQMOZTo3iwVPKcXaydwuKH4S
+	 qpZ1imjt8QDpWl6VVINICrA8RVBadiLUb4fscJVmF3tPBxk7lJ80DresEYVUyRQvGP
+	 /uanc7hiD1kYQ==
+Subject: Re: [PATCH net-next 11/13] net: ethernet: mtk_eth_soc: add RT2880 support
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,10 +53,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:23 +0000
-Message-ID: <179684186380.3148.16168775703565241183@kernel.org>
-In-Reply-To: <20261205172152.3142989-11-hjf3108@gmail.com>
-References: <20261205172152.3142989-11-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:25 +0000
+Message-ID: <179684186559.3148.1866419497044735335@kernel.org>
+In-Reply-To: <20261205172152.3142989-12-hjf3108@gmail.com>
+References: <20261205172152.3142989-12-hjf3108@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -86,52 +85,74 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] dt-bindings: net: mediatek,net: omit wed-pcie/sram/infracfg bans
-  on rt2880
+- [Low] On RT2880, rt2880_hw_init() in
+  drivers/net/ethernet/mediatek/mtk_eth_soc.c only writes…
 
 --
 
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -445,7 +446,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: ralink,rt3883-eth
-> +            enum:
-> +              - ralink,rt2880-eth
-> +              - ralink,rt3883-eth
->      then:
->        properties:
->          interrupts:
+net: ethernet: mtk_eth_soc: add RT2880 support
+
+This adds RT2880 support to mtk_eth_soc. It reuses the RT3883 frame
+engine setup with a single RGMII GMAC. Checksum offload is left off on
+RT2880, so the GDMA RX checksum checks and the CDMA TX checksum
+generator setup now depend on the advertised hw_features.
+
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 33750f6b5456b..d442c33ee8d14 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+[ ... ]
+
+> @@ -4292,8 +4295,9 @@ static void rt2880_hw_init(struct mtk_eth *eth)
+>  
+>  	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
+>  
+> -	mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
+> -		RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
+> +	if (eth->soc->hw_features & NETIF_F_IP_CSUM)
+> +		mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
+> +			RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
 
 [Severity: Low]
-The commit message says RT2880 has no ethsys syscon and no WED. This
-block, which now also covers ralink,rt2880-eth, only disallows
-mediatek,ethsys and mediatek,wed. It still allows mediatek,wed-pcie,
-sram and mediatek,infracfg.
+Should there be an else branch here that clears these bits?
 
-The MediaTek blocks in the same file reject these properties where
-they don't apply. The mt2701/mt7623, mt7621, mt7622 and mt7629 blocks
-all set sram: false and mediatek,wed-pcie: false. The SoCs without
-MTK_INFRA set mediatek,infracfg: false.
+MTK_HW_FEATURES_RT2880 is only NETIF_F_SG, so rt2880_hw_init() never
+writes RT_CDMA_CSG_CFG on RT2880. That leaves RT_CSG_ICS_GEN_EN,
+RT_CSG_UCS_GEN_EN and RT_CSG_TCS_GEN_EN at whatever value the FE reset
+sets.
 
-The driver points the same way. In mtk_eth_soc.c, rt2880_data uses
-RT3883_CAPS, which has neither MTK_SRAM nor MTK_INFRA, and it sets no
-offload_version. So none of these three properties means anything on
-RT2880. Leaving mediatek,wed-pcie allowed also contradicts the "no
-WED" statement in the commit message.
+This patch handles the RX side in mtk_gdm_config() differently. There
+the bits are cleared on purpose because they are on by default:
 
-None of this breaks valid RT2880 nodes. The problem is that
-dtbs_check will accept an RT2880 node carrying any of these
-MediaTek-only properties without complaint. The later rt3050 patch in
-the series doesn't close the gap either.
+	if (eth->soc->hw_features & NETIF_F_RXCSUM)
+		val |= MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN;
+	else
+		val &= ~(MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN);
 
-The gap already exists for ralink,rt3883-eth and ralink,rt5350-eth.
-Would you add the three false constraints to this block, either in
-this patch or as a separate fix earlier in the series? Or is there a
-reason they were left out for the Ralink parts?
+The OpenWrt ralink driver is where the "checksum offload doesn't work"
+result comes from. Its fe_csum_config() also writes CSG_CFG both ways.
+It sets the bits when IP_CSUM is enabled and clears them otherwise.
+
+If these enables reset to 1, the checksum generator that the commit
+message says does not work stays enabled for the whole engine.
+
+The per-descriptor TX_DMA_CHKSUM bits in txd4 probably still keep it
+idle in practice. Those bits are only set when txd_info.csum is true,
+and that can't happen without NETIF_F_IP_CSUM.
+
+Would something like this make the register match the advertised
+features?
+
+	else
+		mtk_m32(eth, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
+			RT_CSG_TCS_GEN_EN, 0, RT_CDMA_CSG_CFG);
+
+>  
+>  	mtk_w32(eth, RT_PSE_RESET, RT_FE_RST_GL);
+>  	mtk_w32(eth, 0, RT_FE_RST_GL);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
