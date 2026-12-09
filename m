@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F478606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA3260A263E
 	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jLCfG2NY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y6EgpQ+b;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS92thfF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=; b=jLCfG2NY+Lu2yKOWRfEaDF18BG
-	gQI7OGkOhBAMSqABPdyOEYO6mE5VqftIm5tHL8lClrqsQ92OfyhPOzvmGA6bNrY12wIIuqbbYQHVo
-	TyQETl5MedM71s2efHPbViUTTNG2fQCdScP89cNEpqBhKKfF+isORYvWkTFYQMptpE+Y07e0O/YNZ
-	v4P83VGkrN9W7xJs/d5RYXyCCjyr8ddbh7st6obL6HLZDFZBpOpKbSAooGXzdr70wDDGbgFcJSCYD
-	f2EXzmdl+7do3jKXhDYCNcRfxweK1jhlfNZ6VuQm7JJ9Ll8WykoetW//iL2yUL0KYs2+Nkf9nHaWl
-	owjA9Ivg==;
+	bh=FjsFJvBNgBIKmHVNdBRZPhSKH2UG9kwRQQ50ujX1Ypo=; b=y6EgpQ+bKsev8eE75vY7dvi9vd
+	tWPFVQy2qZQIOVR1Z63d2iGvDD3qcsaEQ1cqzihqgxtexnjCvO/g/aJIL6TCp+drd1VFhjSNfQBML
+	wn9+f9SnfeGTgckxjPIpIYGN0UvUQxxrIFUjRmUumVte4EBOGFl1/JMeJnUdfxsTLoosq4/Ahf4jS
+	5blvyJmrhqBSJT7b9iztnH9atuldgfq0ac68/7K0l4IEVVJQEXuudGZQBJEyw29wWfha3XoBNamcw
+	6/h9FJvIpwQLWRLXRsCk1VvUg94rEn9ATJQSet/oCwUEp+zxkxBusPLvfotQezYprp5NhAxuASJyX
+	Jj7bbApA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeR-0000000CzvP-06su;
+	id 1xbMeR-0000000CzwJ-1ai9;
 	Wed, 09 Dec 2026 18:44:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeM-0000000CzrP-2m9h;
-	Wed, 09 Dec 2026 18:44:22 +0000
+	id 1xbMeO-0000000Czs9-1RFZ;
+	Wed, 09 Dec 2026 18:44:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2215A61863;
+	by sea.source.kernel.org (Postfix) with ESMTP id B763C41916;
+	Wed,  9 Dec 2026 18:44:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6BB1F00A13;
 	Wed,  9 Dec 2026 18:44:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B591F1F00A1F;
-	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841861;
-	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
+	s=k20260515; t=1796841863;
+	bh=FjsFJvBNgBIKmHVNdBRZPhSKH2UG9kwRQQ50ujX1Ypo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B3+ggZhPuTERFYh/hbkX2hNLAcnW+gaiRtbPohHRQLwX55xdSlcqSm5fzkEhJEBSx
-	 sFyl5y1oRix70CORsVcL5g+wDnDiRwrGtysIMx8Yrhfzpr2EKrjvrdte0xTqJNbiHs
-	 20B5hMw51L8Rc5q1QGL2pW266KsVFVfWqZ9JJFohcML+RwjBsdgeTXa7z0KQnKiCs8
-	 T+hvz9ROr58J/6V9IRhaNpS2+or4x2lredT4yliwFhnHuqTcZWuO0jJmffBgj2lJmW
-	 si5nRXjyKjJTamTPSLaM6DBTQXfOoqi0DZs1LBfI5YhQoNT+uQOhjqZLkxIOoV0ZPt
-	 otjYUqDNCpAWQ==
-Subject: Re: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use BIT_ULL()
- for the required clocks
+	b=LS92thfFggNVIyt4yUWK7GCqhI/mPXoObdTHo4MGylisKzZ8NDBF8oD5FeBRzc5cD
+	 VRXWTns5GNG6iwEV3xKsrPIQouG6m1JGUjZ97P2X2Z+FRbx0UwQkzbzpJo0aOqPuz9
+	 d6iKZ+ucfnPKHilQrBA5VuHRMVI8K5vUIQamWoaGf0pBXvptn+INqXo7nGFVCFDZSO
+	 FOrtkDtimUE5dw3BhBGJ9JZTIuCx61B3vj5EwgCGlVpK9tOAJOgVKxQBDJpn592lQt
+	 MwyaMl+FbITYZtRE7/XQHWipdIQ5/SgaYc8eVjRcQnmz0EACqHJI+8wSQq2EwZYCHU
+	 tQ48Y5NFn5bnw==
+Subject: Re: [PATCH net-next 08/13] net: ethernet: mtk_eth_soc: add RT3883 support
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,10 +53,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:20 +0000
-Message-ID: <179684186027.3148.6636535408463402133@kernel.org>
-In-Reply-To: <20261205172152.3142989-8-hjf3108@gmail.com>
-References: <20261205172152.3142989-8-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:22 +0000
+Message-ID: <179684186201.3148.1096611838253731639@kernel.org>
+In-Reply-To: <20261205172152.3142989-9-hjf3108@gmail.com>
+References: <20261205172152.3142989-9-hjf3108@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,10 +79,10 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -91,78 +90,176 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says this change only prepares for RT3883.
+- [Medium] net: mtk_eth_soc: mtk_napi_rx() aliases MTK_INT_STATUS2 with
+  RT_FE_GLO_CFG
+- [Low] The RT2880-family phylink ops do not program the GMAC interface
+  mode, and the RGMII clock skew is hard-coded regardless of phy-mode.
+- [Low] RT3883 RX descriptors go through the netsys-v1 branch of
+  `mtk_poll_rx()`, which decodes rxd4 using the MT7621 PPE layout.
 
 --
 
-net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+net: ethernet: mtk_eth_soc: add RT3883 support
 
-This commit changes the required_clks test in mtk_probe() from BIT(i) to
-BIT_ULL(i) to match the u64 type of required_clks. The commit message
-describes it as preparation for RT3883, which requires the fe clock.
-
-> net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
->
-> Prepare for RT3883, which requires the fe clock.
->
-> required_clks is a u64, but mtk_probe() tests it with BIT().
-> With fe (11) required, along with top_netsys_warp_sel (43),
-> the probe fails.
+This adds RT3883 frame engine support to mtk_eth_soc as a new RT2880
+family, PDMA only variant, handled the same way as MT7628. It adds an
+RT2880 register map, phylink ops that force the link through MDIO_CFG,
+GDMA port handling in txd4/rxd4, and RT2880 specific hardware init.
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 4099d7c426eb8..83a829bfa0ac6 100644
+> index 83a829bfa0ac6..33750f6b5456b 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -5266,7 +5266,7 @@ static int mtk_probe(struct platform_device *pdev)
->  				err = -EPROBE_DEFER;
->  				goto err_wed_exit;
+
+[ ... ]
+
+> @@ -983,6 +1004,59 @@ static const struct phylink_mac_ops rt5350_phylink_ops = {
+>  	.mac_link_up = rt5350_mac_link_up,
+>  };
+>  
+
+[ ... ]
+
+> +static void rt2880_mac_link_up(struct phylink_config *config,
+> +			       struct phy_device *phy,
+> +			       unsigned int mode, phy_interface_t interface,
+> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
+> +{
+> +	struct mtk_mac *mac = container_of(config, struct mtk_mac,
+> +					   phylink_config);
+> +	u32 val;
+> +
+> +	/* 200 ps RGMII clock skew, as set by the OpenWrt driver */
+> +	val = RT_MDIO_FRC_EN | FIELD_PREP(RT_MDIO_RX_SKEW, 1) |
+> +	      FIELD_PREP(RT_MDIO_TX_SKEW, 1);
+
+[ ... ]
+
+> +/* RT2880 family GMACs force the link through MDIO_CFG */
+> +static const struct phylink_mac_ops rt2880_phylink_ops = {
+> +	.mac_config = rt5350_mac_config,
+> +	.mac_link_down = rt2880_mac_link_down,
+> +	.mac_link_up = rt2880_mac_link_up,
+> +};
+
+[Severity: Low]
+Should the MAC side skew depend on the interface argument here?
+
+On every link up, rt2880_mac_link_up() writes a fixed RX/TX skew of 1
+into RT_MDIO_CFG(mac->id), whatever phy-mode is in use.
+
+For rgmii-id, rgmii-rxid or rgmii-txid this adds MAC skew on top of the
+PHY or switch internal delay. For MII or RvMII links the RGMII skew bits
+are written as well.
+
+rt2880_phylink_ops also reuses the empty rt5350_mac_config(). Nothing
+sets the GMAC interface mode from phy-mode, so the hardware keeps
+whatever mode the bootloader set.
+
+mtk_add_mac() still advertises MII, GMII and all RGMII variants for
+RT3883, through the !disable_pll_modes path and MTK_RGMII in
+RT3883_CAPS:
+
+    if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_RGMII))
+        phy_interface_set_rgmii(mac->phylink_config.supported_interfaces);
+
+That means phylink accepts modes that the MAC never configures.
+
+The skew value is only justified by "as set by the OpenWrt driver", and
+it was tested on one board. The DT cannot change it, because
+rx-internal-delay-ps and tx-internal-delay-ps are not parsed.
+
+Could the skew follow the interface (and the *-internal-delay-ps
+properties)? Alternatively, could supported_interfaces be limited to
+the modes that are actually set up? This code is unchanged at the end
+of the series.
+
+[ ... ]
+
+> @@ -2249,6 +2354,8 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+>  			default:
+>  				break;
 >  			}
-> -			if (eth->soc->required_clks & BIT(i)) {
-> +			if (eth->soc->required_clks & BIT_ULL(i)) {
+> +		} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880)) {
+> +			mac = (int)FIELD_GET(RT_RX_DMA_SPORT, trxd.rxd4) - 1;
+>  		} else if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
+>  			   !(trxd.rxd4 & RX_DMA_SPECIAL_TAG)) {
+>  			mac = RX_DMA_GET_SPORT(trxd.rxd4) - 1;
+
+[Severity: Low]
+This moves the RT2880 family source port to rxd4 bits 26:24, which
+suggests the rxd4 layout is different from MT7621. Later in
+mtk_poll_rx(), RT3883 (version 1) still uses the MT7621 decode of the
+same word:
+
+    reason = FIELD_GET(MTK_RXD4_PPE_CPU_REASON, trxd.rxd4);
+    hash = trxd.rxd4 & MTK_RXD4_FOE_ENTRY;
+    if (hash != MTK_RXD4_FOE_ENTRY)
+        skb_set_hash(skb, jhash_1word(hash, 0),
+                     PKT_HASH_TYPE_L4);
+
+Do bits 13:0 of rxd4 always read 0x3fff on RT3883 when no PPE is in
+use? Here offload_version is 0 and eth->ppe[] is all NULL.
+
+If the hardware puts some other constant there, every received packet
+would get the same L4 hash. Flow hashing qdiscs such as fq_codel would
+then put all forwarded flows into one bucket.
+
+The CPU reason also comes from bits 18:14. If it ever matches
+MTK_PPE_CPU_REASON_HIT_UNBIND_RATE_REACHED, the result is only harmless
+because mtk_ppe_check_skb() returns early when ppe is NULL.
+
+Should the hash and reason decode be skipped for MTK_SOC_RT2880? This
+is unchanged at the end of the series, and it would also affect the
+rt2880 and rt3050 data added later in the series.
+
+[ ... ]
+
+> @@ -3349,7 +3472,13 @@ static void mtk_dma_free(struct mtk_eth *eth)
+>  
+>  static bool mtk_hw_reset_check(struct mtk_eth *eth)
+>  {
+> -	u32 val = mtk_r32(eth, MTK_INT_STATUS2);
+> +	u32 val;
+> +
+> +	/* no INT_STATUS2 and no reset recovery on the RT2880 family */
+> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880))
+> +		return false;
+> +
+> +	val = mtk_r32(eth, MTK_INT_STATUS2);
+>  
+>  	return (val & MTK_FE_INT_FQ_EMPTY) || (val & MTK_FE_INT_RFIFO_UF) ||
+>  	       (val & MTK_FE_INT_RFIFO_OV) || (val & MTK_FE_INT_TSO_FAIL) ||
 
 [Severity: Medium]
-The code change looks right. Does the commit message undersell what it
-fixes, though?
+mtk_hw_reset_check() now knows that the RT2880 family has no
+INT_STATUS2. mtk_napi_rx(), however, still calls
+mtk_handle_status_irq() unconditionally on every poll. That reads
+MTK_INT_STATUS2 at offset 0x08, and this patch puts RT_FE_GLO_CFG at
+the same offset.
 
-The clock loop in mtk_probe() runs i up to MTK_CLK_MAX - 1, which is 43.
-BIT(i) expands to 1UL << i, so on 32-bit kernels any i >= 32 is an
-out-of-range shift.
+mtk_napi_tx() only calls mtk_handle_status_irq() when MTK_QDMA is
+set. On RT3883, though, every RX NAPI poll does an uncached MMIO read
+of the frame engine global config register for nothing.
 
-This already happens on mainline 32-bit ARM SoCs. MT7623 and MT7629 have a
-non-zero required_clks (MT7623_CLKS_BITMAP and MT7629_CLKS_BITMAP). Their
-device trees provide none of the MTK_CLK_TOP_* clocks at indices 32-43. For
-example, mt7623.dtsi only has:
+If bit 28 or 29 of RT_FE_GLO_CFG reads as set, mtk_handle_status_irq()
+takes it for MTK_GDM1_AF or MTK_GDM2_AF and calls mtk_stats_update().
+It then does a plain mtk_w32() of MTK_GDM1_AF | MTK_GDM2_AF to
+offset 0x08.
 
-    clock-names = "ethif", "esw", "gp1", "gp2", "trgpll";
+That is not a read-modify-write, so it clears RT_US_CYC_CNT and
+every other bit in that register. rt2880_hw_init() programmed
+RT_US_CYC_CNT from the FE clock rate. The write also leaves bits 28
+and 29 set, so the next poll sees them again and repeats the stats
+read and the overwrite.
 
-On every probe of those boards, devm_clk_get() fails for the missing
-optional clocks. The test is then evaluated with BIT(32) through BIT(43).
-With CONFIG_UBSAN_SHIFT this should produce shift-out-of-bounds reports.
+rt2880_hw_init() only touches bits 15:8 through mtk_m32(), so the
+upper bits keep whatever the reset value or the bootloader left
+there. What do bits 31:16 of FE_GLO_CFG hold on RT3883?
 
-The explanation in the commit message also looks a bit misleading:
-
-    With fe (11) required, along with top_netsys_warp_sel (43),
-    the probe fails.
-
-top_netsys_warp_sel is not required on RT3883. The failure seems to come
-from clock 43 being absent: MIPS32 masks the shift count to 5 bits, so
-BIT(43) aliases to BIT(11), which is MTK_CLK_FE. Could the message say that
-instead?
-
-The oversized shift became reachable when MT7988 support raised
-MTK_CLK_MAX above 32. Before that, commit c75e416ccfd2 ("net: ethernet:
-mtk_eth_soc: convert clock bitmap to u64") had converted required_clks and
-the *_CLKS_BITMAP definitions to u64 and BIT_ULL(), but left this BIT(i)
-test as it was.
-
-Since existing 32-bit platforms are affected, could this get a Fixes: tag
-and go to net as a standalone fix? Something like:
-
-    Fixes: 445eb6448ed3 ("net: ethernet: mtk_eth_soc: add basic support for MT7988 SoC")
-
->  				dev_err(&pdev->dev, "clock %s not found\n",
->  					mtk_clks_source_name[i]);
->  				err = -EINVAL;
+Should mtk_napi_rx() use the same MTK_QDMA guard as mtk_napi_tx()?
+Alternatively, should mtk_handle_status_irq() return early for
+MTK_SOC_RT2880, the way mtk_hw_reset_check() now does?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
