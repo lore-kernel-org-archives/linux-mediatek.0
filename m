@@ -2,111 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0138606A699
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE3E606A31D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 16:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P3kLL9Je;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfk5CYoT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W0nOs2a5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVq5TMbo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+tPOWTExjTeCYTM+x8C32xRk9R5g1eVHqPhhVn0SolM=; b=P3kLL9JeBqhvdUfVTqeXFVHm36
-	QtQNdKVdgY+gVp4ozCWnuUe9df6xg7hBnqI8xU+al/2Md4yXpUpUWQ9rQ854Lu0Eej5s4eWNar6LG
-	Slrw1IcmuOVR6nQMDlFExu4YxsqD2TtJBZHQCuaQp4GSZ52hYKbWpRAUwiB/AZgOYSOBD+tkkMe2N
-	4xiEs+nDZqq7j9qlxqQ7iHaiFwLcr9FUl9G/+/qGoVIagrszt/FfyahEyWhtXl08qTQPQq1VxHhgm
-	hUiiSbyOrUIl151VmFg7FF3sskwX5jrBojIspEKsY/1vf27ufaCoBpPwfXxal3Q9kIczucozZfTwM
-	YA6Tn5Kw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=; b=W0nOs2a5XfIyic
+	wUJQs1hTZUe6m2Nws6a3d41a5A5hGrioz5hCKfny/tuolHmpcDtO6oEX7BWXIJStSsfPhy3lU2BWZ
+	eOMib3Fy2QaYK1DRF5NWuQo0mq6SRy/Ee8vvKoISkFdPCxSjf42mLyZUtejFimzmVAfq58+VikLwR
+	oISBnUq3DVjIFBGUUMJRw3Hs3T28f1ypedRXlP2qXcGWI9/Jdra+fVxALY2Y+/k2y0Dmllngmk7Bj
+	Nnjcy+EiWMIATstv1lMdtGfqzT6zJSoIOZwAQqFejmoRGYT+UGv/mfF7WVXxbxgzXprDVvWmmIaGw
+	9AzXYbnMeBcXUkDg+JGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbK08-0000000CX83-1NPv;
-	Wed, 09 Dec 2026 15:54:40 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbK70-0000000CZGT-1w85;
+	Wed, 09 Dec 2026 16:01:46 +0000
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbK02-0000000CWyP-1bPO;
-	Wed, 09 Dec 2026 15:54:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B9FEC62627;
-	Wed,  9 Dec 2026 15:54:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796831673;
-	b=Ji/JrwzHvveFTk48Xb4z6ZPdywI/NTzaKBNvniL5R1T4x9ukY7Z41QGznfD9pU90gPXm
-	 lnJmuYaAJ/KS2WI5IZP1P66/6W5XzfDGRVtLuW00JJTJlSgxc0WYC+9ROnk82Hxk6heK9
-	 tEv+tN6RQWwxnZkreKgGsGb1ofRAz+hr/0Hn8eQBBBMdr3ee07dXC+4PrtkKwYY+JzKLJ
-	 KD5jUE7lhbaKsoRAwSAngKm4vRlkapbylQKEuziBjm6SqSZQB9WmFz0pcR6kWakRshTN/
-	 2MrpGmYq8VaGTyLIpdmrw9VndIaiaSiibdCxu4Tdxb+ni0GRIUcLQMD+l5GNFDMaBew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796831673;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+tPOWTExjTeCYTM+x8C32xRk9R5g1eVHqPhhVn0SolM=;
-	b=q400YoWjv3EDZ6VRhcuOEFX7OnovB205mffl+w5ducMUX05sBIwUkaYT18U3vgixLTD9
-	 m4JSCdC/zJkUqHG8ysQwCXCmCudQAHo2TQWVOJg3VjdY2CSc2t3dZ9cnbryGQ+90mSinu
-	 rZXqs9JLDzhPskUgJFXpP8u6wd3gtXHC3DBQAf1pwvtwvkc+EuTYLGsorfodnofC7+ykq
-	 W00PYNbBO+xUP/CmZKpNe7C3yX2Np1Ee97IwXVE7ufd5HNJ7VBLUa3WruxLP8p7BrXHAw
-	 Ya4DYadawRQOH//RjEV2LHOc7mHrz0YniEXNZv3NeaImbqKnUAbVkDPYK7hTZGh3ZQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 24BDF1F00A07;
-	Wed,  9 Dec 2026 15:54:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831673;
-	bh=+tPOWTExjTeCYTM+x8C32xRk9R5g1eVHqPhhVn0SolM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Wfk5CYoTH6eCL0Jd6uPbcKJSTJ7YSQCMv4jgrCLYjv0/6OetX2avKGRjmhRnfiPPz
-	 u5tp4twSAhVmN7muXsZJuMw1bU+bIga4DWMVMy+VfubyxxfrSubohTj1xaKjFN9Vhp
-	 lCyP8+kZ8Ah4w6rrlBYOBS+Q4JjpPHM2mTi+6skYKa8Edc9ysqt5SqrK0cVgZnVlDC
-	 B2DbTj3Cat9skf/cvVFbqQGJucumrUNjzcMe1umIPnNKYoos5ivfCnyBufuCaN3O/D
-	 k84lgSwXJi1RbSciRhDXkPWph5lJ2A/8ka4xqxDC/vMc2LXxF42Em4yAw6/+eYnaQj
-	 ekKe7f46NOGkQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3EBE51A17;
-	Wed,  9 Dec 2026 15:54:29 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:54:26 +0000
-Subject: [PATCH RFC net-next v2 2/3] net: ethernet: mtk_eth_soc: add the
- MT7620A/N frame engine
+	id 1xbK6u-0000000CZCo-3rpk
+	for linux-mediatek@lists.infradead.org;
+	Wed, 09 Dec 2026 16:01:45 +0000
+Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-3874cf36e63so1660990eec.0
+        for <linux-mediatek@lists.infradead.org>; Wed, 09 Dec 2026 08:01:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796832100; x=1797436900; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
+        b=qVq5TMboYBjWBhXkA0nuK78tjHsWyetjF3YlhQOgFivTpuO50dEg/FFQ1ZUUcYZdIq
+         U3fiqDaCHYUUPENu6PEV2g34OZJat3LSoPOHFh4l6OJitFfOc3j+NOx/gH73LyAe/4AJ
+         txNbDN+Dp9LN+etcdenSeFV3x7vj7zlbMoB0t1MzRpHRSw7Y3i60cSiqeMizSXXBgBle
+         Bq2z3cl1zb2/RZ0xm3bsmYfFoKzA+w64/Fi7K2lQ21mLSmmKtyo5rIwBhs7zog5U6kYd
+         NOJDLlcQTD19k7lziJ331n9YLAhvLt8l6D8FLvjZqLyl5nbSmV4TjZtwrhKMpeItAEfA
+         pZ5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832100; x=1797436900;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
+        b=HojarZeG59cHr3wQ+Y2q5DN5wiSuyyJpaiRtT5rdQ6xaDW4/DU8ydTtTTIZSajRtSt
+         YH/Y6Xx0pCUDDT7kOk5lA3eD1NUP8Wyju1HD76V32fyzYejLzLlxkC1HKTvyd5dgqmGB
+         9kcRACcJhozkSpQzTfvT6qDpjRJncvsHS/P/u0c8l/g8McVrK1YcTYy9hwlUVEy8K+xC
+         cwbVuv3xe+82Pfb+HsXnL9Ibt+FTLRgrLL9jzcVnIr60ZGR1ErxeBNV3BFF2z2RVeYxb
+         CxAXZuNbj64PdUQTQgcQoaH7s7Q2LKFTcjLyZY13DJ5NQfdsUbXoVv2lv3yL2r5hGSqz
+         9VYQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhBF1Xy0OxJXN+9O5KEG+zWBSpt8gq0zopFiKQZoO1hgKbMdvoD+Ir6Mex3XwjfL6XuXs1f8DxBDJ8tXXq1w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGzv6zv1KHaBO5YpLxMofpHGUwhkp4LAxO34y6+V7ErwMTJ3MGi
+	B6GZH9aMmdz9l4o5cDMEvh3VPGvmMbs/hEjzWsywF8c7pXeqmfkHNglB
+X-Gm-Gg: AZFdTZfb35PwVmnlR/EKj2bOFUiXeevvAmKLDjFFsRRs3hPlXgJf/PylpL9e4Pb3LsO
+	EL6+bGCQxXfs02e2OgA3+WBbWNjhyUt707VCmiOnYPeIaKRXasaemwsPQZeJ8TrDUWzQM373x2f
+	BMKgGqaoL337e+vwFwnaPV8j7AkePPG5QTRlx/5w1qkpE22CmiNRDD9E2GInOPLEQZGIXpcSsb1
+	McvlpH9HFGF9P6JIbpv7ShpKkZDt4eEGnsSHuMvOEnwVngT6HxQyVrgdUmMZXOPDu8Vy4vrgk/5
+	F2gehcAtzS6ag71/a5j6nMEpEdhWFc3B0wKZwAWRtI6ND5O8TqjGrZJU/jcLCSP+EmcogwXnLv+
+	LYCNTOuZlPwQwQAQNQwbr/X/zOjFo1VDLz5dHPysrHKQOFA3X4lTdnL8HorM3kzGTWquLoTdVLZ
+	2q/mii+kXyQwOSVaKlrmhqrsqa0V1qQE0Ncf1ayAYbcwiD/hGzb755yKWq5U6/jtkvDaCifu6WP
+	P/s7BVZKmSajPk/zcwiW/RNL2sMoS8l87QuEzjNNbfg9Ur+ljtXAX5rCYoe9051m8/34K5fzdJ1
+	DfeeChGSWhCo44do9mhXQPEGtlO+mvnkPFP7QPqXnq8q22F1iUR5oQ==
+X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id 5a478bee46e88-389bc3af106mr4091136eec.27.1796832099366;
+        Wed, 09 Dec 2026 08:01:39 -0800 (PST)
+Received: from plex ([2406:6d00:a27c:4200::7be])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm8797867eec.19.2026.12.09.08.01.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:01:38 -0800 (PST)
+From: Chris Scott <gilroyscott1970@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	lorenzo@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA pool memory region
+Date: Thu, 10 Dec 2026 01:55:43 +1000
+Message-ID: <20261209160128.2491709-1-gilroyscott1970@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-256412@kernel.org>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com> <20261207120955.88611-2-gilroyscott1970@gmail.com> <sashiko-outbox-256412@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-ethernet-rfc-20261208-v2-2-e714c1853dd7@gmail.com>
-References: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
-In-Reply-To: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
-To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831668; l=25117;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=ZeCdSVw0MX1osPQnpGpLg0JMZF9FuVEp2DdDDQEqtI8=;
- b=bqcK32Xp/MgKjKwr789qjPN6itGhYyrxXtUTAUO1Loll8c1BU4wobU+In1exAwO6DSQ835kyG
- FAi+pyc5DBnB3vGeZVkUTiWG8jf6QKp67e18GZpDFIxM92WaDeRl7Zb
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_080140_967620_C5738E88 
+X-CRM114-Status: UNSURE (   5.48  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,711 +114,36 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+> [Severity: Low]
+> Should this schema require memory-region-names when memory-region has
+> more than one entry?
 
-The MT7620 frame engine uses the legacy PDMA descriptors also found on
-MT7628, with a normal GDMA/CDMA path in front of the integrated gigabit
-switch. It has no standalone GMAC block, no ethsys syscon and no NETSYS
-error status, and its MDIO bus belongs to the switch.
+Agreed. The driver only takes the firmware region by index; the WLAN
+regions and the DMA pool are looked up by name, so a multi-region node
+without names would validate but the pool would be silently skipped.
 
-Add the register map and SoC data, and keep the driver away from the
-blocks that do not exist:
+v2 adds:
 
-- The single MAC is an internal fixed link; the phylink MAC operations
-  do not touch MTK_MAC_MCR() and EEE is not offered.
-- The MAC address lives in the switch, so nothing is programmed here.
-- The frame engine is reset through its own "fe" reset line. If DMA
-  does not stop within the usual timeout, it is reset before the rings
-  are released, and the state lost by that reset (interrupt moderation,
-  receive length limit, checksum generation) is restored before DMA is
-  started again.
-- The TX watchdog queues recovery without consulting
-  mtk_hw_reset_check(), because MT7620 assigns different meanings to
-  that status register. The periodic NETSYS DMA monitor is not started.
-- Receive uses aligned buffers with the hardware two-byte offset. RXD4
-  carries no PPE reason or flow hash, and the VLAN fields in the receive
-  descriptor are not an in-band DSA tag.
-- The receive length limit is 2 KiB, programmed through the GDMA1
-  forward configuration. The VLAN allowance of the non-jumbo mode does
-  not cover S-tags, so room for two VLAN headers is reserved when the
-  mode is selected.
-- XDP is rejected.
+  if:
+    properties:
+      memory-region:
+        minItems: 2
+        maxItems: 6
+  then:
+    required:
+      - memory-region-names
 
-Interface statistics are kept in software. The CPU port counters are
-exposed through ethtool by the next patch; until then no ethtool
-statistics are reported, as the NETSYS MIB block does not exist.
-
-RX checksum offload is enabled. TX checksum offload and segmentation
-depend on the silicon revision and are left disabled here. Frames are
-sent with an empty destination port map, so the switch performs a normal
-address lookup. The PPE, the external port 5 and hardware VLAN insertion
-are not supported.
-
-The register layout follows the MT7620 Programming Guide, section 2.19.
-The code is derived from the author's OpenWrt work for this SoC.
-
-Link: https://github.com/openwrt/openwrt/pull/24557
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 275 ++++++++++++++++++++++++++--
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |   7 +
- 2 files changed, 266 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 6594d9ffbef7..742a63101b58 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -110,6 +110,33 @@ static const struct mtk_reg_map mt7628_reg_map = {
- 	},
- };
- 
-+/* MT7620 shares the legacy PDMA layout with MT7628, but has a normal
-+ * GDMA/CDMA path in front of its integrated gigabit switch.
-+ */
-+static const struct mtk_reg_map mt7620_reg_map = {
-+	.tx_irq_mask		= 0x0a28,
-+	.tx_irq_status		= 0x0a20,
-+	.pdma = {
-+		.rx_ptr		= 0x0900,
-+		.rx_cnt_cfg	= 0x0904,
-+		.pcrx_ptr	= 0x0908,
-+		.glo_cfg	= 0x0a04,
-+		.rst_idx	= 0x0a08,
-+		.delay_irq	= 0x0a0c,
-+		.irq_status	= 0x0a20,
-+		.irq_mask	= 0x0a28,
-+		.int_grp	= 0x0a50,
-+	},
-+	.gdm1_cnt		= 0x1300,
-+};
-+
-+#define MT7620_CDMA_CSG_CFG	0x0400
-+#define MT7620_GDMA1_FWD_CFG	0x0600
-+#define MT7620_CDMA_CSUM_EN	GENMASK(2, 0)
-+#define MT7620_GDMA_CSUM_EN	GENMASK(22, 20)
-+#define MT7620_PDMA_BT_16DWORDS	(2 << 4)
-+#define MT7620_RX_DMA_L4_VALID	BIT(23)
-+
- static const struct mtk_reg_map mt7986_reg_map = {
- 	.tx_irq_mask		= 0x461c,
- 	.tx_irq_status		= 0x4618,
-@@ -563,6 +590,14 @@ static void mtk_mac_config(struct phylink_config *config, unsigned int mode,
- 	int val, ge_mode, err = 0;
- 	u32 i;
- 
-+	/* MT7620 terminates GDMA directly at its integrated switch and has no
-+	 * standalone GMAC control block at MTK_MAC_MCR().
-+	 */
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		mac->interface = state->interface;
-+		return;
-+	}
-+
- 	if (mac->interface != state->interface) {
- 		/* Setup soc pin functions */
- 		switch (state->interface) {
-@@ -698,6 +733,9 @@ static int mtk_mac_finish(struct phylink_config *config, unsigned int mode,
- 	struct mtk_eth *eth = mac->hw;
- 	u32 mcr_cur, mcr_new;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return 0;
-+
- 	/* Enable SGMII */
- 	if (interface == PHY_INTERFACE_MODE_SGMII ||
- 	    phy_interface_mode_is_8023z(interface))
-@@ -723,6 +761,9 @@ static void mtk_mac_link_down(struct phylink_config *config, unsigned int mode,
- 	struct mtk_mac *mac = container_of(config, struct mtk_mac,
- 					   phylink_config);
- 
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	if (!mtk_interface_mode_is_xgmii(mac->hw, interface)) {
- 		/* GMAC modes */
- 		mtk_m32(mac->hw,
-@@ -887,6 +928,11 @@ static void mtk_mac_link_up(struct phylink_config *config,
- 	struct mtk_mac *mac = container_of(config, struct mtk_mac,
- 					   phylink_config);
- 
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		mac->speed = speed;
-+		return;
-+	}
-+
- 	if (mtk_interface_mode_is_xgmii(mac->hw, interface))
- 		mtk_xgdm_mac_link_up(mac, phy, mode, interface, speed, duplex,
- 				     tx_pause, rx_pause);
-@@ -901,6 +947,9 @@ static void mtk_mac_disable_tx_lpi(struct phylink_config *config)
- 					   phylink_config);
- 	struct mtk_eth *eth = mac->hw;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	mtk_m32(eth, MAC_MCR_EEE100M | MAC_MCR_EEE1G, 0, MTK_MAC_MCR(mac->id));
- }
- 
-@@ -912,6 +961,9 @@ static int mtk_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
- 	struct mtk_eth *eth = mac->hw;
- 	u32 val;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return -EOPNOTSUPP;
-+
- 	if (mtk_interface_mode_is_xgmii(eth, mac->interface))
- 		return -EOPNOTSUPP;
- 
-@@ -1107,6 +1159,10 @@ static int mtk_set_mac_address(struct net_device *dev, void *p)
- 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
- 		return -EBUSY;
- 
-+	/* MT7620 keeps the conduit MAC in the integrated switch. */
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return 0;
-+
- 	spin_lock_bh(&mac->hw->page_lock);
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		mtk_w32(mac->hw, (macaddr[0] << 8) | macaddr[1],
-@@ -1131,6 +1187,12 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
- 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
- 	struct mtk_eth *eth = mac->hw;
- 
-+	/* MT7620 uses a different MIB layout. The conduit keeps software
-+	 * netdev counters.
-+	 */
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	u64_stats_update_begin(&hw_stats->syncp);
- 
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-@@ -1215,6 +1277,11 @@ static void mtk_get_stats64(struct net_device *dev,
- 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
- 	unsigned int start;
- 
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		dev_get_tstats64(dev, storage);
-+		return;
-+	}
-+
- 	if (netif_running(dev) && netif_device_present(dev)) {
- 		if (spin_trylock_bh(&hw_stats->stats_lock)) {
- 			mtk_stats_update_mac(mac);
-@@ -1506,7 +1573,12 @@ static void mtk_tx_set_dma_desc_v1(struct net_device *dev, void *txd,
- 		data |= TX_DMA_LS0;
- 	WRITE_ONCE(desc->txd3, data);
- 
--	data = (mac->id + 1) << TX_DMA_FPORT_SHIFT; /* forward port */
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		/* Let the switch perform normal destination lookup. */
-+		data = 0;
-+	} else {
-+		data = (mac->id + 1) << TX_DMA_FPORT_SHIFT;
-+	}
- 	if (info->first) {
- 		if (info->gso)
- 			data |= TX_DMA_TSO;
-@@ -1627,6 +1699,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		return -ENOMEM;
- 
- 	mtk_tx_set_dma_desc(dev, itxd, &txd_info);
-+	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620))
-+		WRITE_ONCE(itxd_pdma->txd4, READ_ONCE(itxd->txd4));
- 
- 	itx_buf->flags |= MTK_TX_FLAGS_SINGLE0;
- 	itx_buf->mac_id = mac->id;
-@@ -1671,6 +1745,9 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 				goto err_dma;
- 
- 			mtk_tx_set_dma_desc(dev, txd, &txd_info);
-+			if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) && new_desc)
-+				WRITE_ONCE(txd_pdma->txd4,
-+					   READ_ONCE(txd->txd4));
- 
- 			tx_buf = mtk_desc_to_tx_buf(ring, txd,
- 						    soc->tx.desc_size);
-@@ -2263,6 +2340,8 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 			default:
- 				break;
- 			}
-+		} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+			mac = 0;
- 		} else if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
- 			   !(trxd.rxd4 & RX_DMA_SPECIAL_TAG)) {
- 			mac = RX_DMA_GET_SPORT(trxd.rxd4) - 1;
-@@ -2365,7 +2444,12 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 		skb->dev = netdev;
- 		bytes += skb->len;
- 
--		if (mtk_is_netsys_v3_or_greater(eth)) {
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+			/* RXD4 has no usable flow hash with PPE disabled. */
-+			reason = 0;
-+			hash = 0;
-+			rxdcsum = &trxd.rxd4;
-+		} else if (mtk_is_netsys_v3_or_greater(eth)) {
- 			reason = FIELD_GET(MTK_RXD5_PPE_CPU_REASON, trxd.rxd5);
- 			hash = trxd.rxd5 & MTK_RXD5_FOE_ENTRY;
- 			if (hash != MTK_RXD5_FOE_ENTRY)
-@@ -2386,12 +2470,15 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 			skb->ip_summed = CHECKSUM_UNNECESSARY;
- 		else
- 			skb_checksum_none_assert(skb);
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+			dev_sw_netstats_rx_add(netdev, skb->len);
- 		skb->protocol = eth_type_trans(skb, netdev);
- 
- 		/* When using VLAN untagging in combination with DSA, the
- 		 * hardware treats the MTK special tag as a VLAN and untags it.
- 		 */
--		if (mtk_is_netsys_v1(eth) && (trxd.rxd2 & RX_DMA_VTAG) &&
-+		if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-+		    mtk_is_netsys_v1(eth) && (trxd.rxd2 & RX_DMA_VTAG) &&
- 		    netdev_uses_dsa(netdev)) {
- 			unsigned int port = RX_DMA_VPID(trxd.rxd3) & GENMASK(2, 0);
- 
-@@ -2471,6 +2558,9 @@ mtk_poll_tx_done(struct mtk_eth *eth, struct mtk_poll_state *state, u8 mac,
- 	if (!dev)
- 		return;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		dev_sw_netstats_tx_add(dev, 1, bytes);
-+
- 	txq = netdev_get_tx_queue(dev, skb_get_queue_mapping(skb));
- 	if (state->txq == txq) {
- 		state->done++;
-@@ -3378,7 +3468,9 @@ static void mtk_tx_timeout(struct net_device *dev, unsigned int txqueue)
- 	if (test_bit(MTK_RESETTING, &eth->state))
- 		return;
- 
--	if (!mtk_hw_reset_check(eth))
-+	/* MT7620 FE interrupt status does not contain the NETSYS error bits. */
-+	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-+	    !mtk_hw_reset_check(eth))
- 		return;
- 
- 	eth->netdev[mac->id]->stats.tx_errors++;
-@@ -3493,6 +3585,20 @@ static void mtk_poll_controller(struct net_device *dev)
- }
- #endif
- 
-+static void mtk_set_mcr_max_rx(struct mtk_mac *mac, u32 val);
-+static void mtk_dim_rx(struct work_struct *work);
-+static void mtk_dim_tx(struct work_struct *work);
-+
-+/* Let the CDMA generate TX checksums only where the offload is offered. */
-+static void mtk_mt7620_csum_gen(struct mtk_eth *eth)
-+{
-+	bool on = eth->netdev[0] &&
-+		  (eth->netdev[0]->hw_features & NETIF_F_IP_CSUM);
-+
-+	mtk_m32(eth, MT7620_CDMA_CSUM_EN, on ? MT7620_CDMA_CSUM_EN : 0,
-+		MT7620_CDMA_CSG_CFG);
-+}
-+
- static int mtk_start_dma(struct mtk_eth *eth)
- {
- 	u32 val, rx_2b_offset = (NET_IP_ALIGN == 2) ? MTK_RX_2B_OFFSET : 0;
-@@ -3523,6 +3629,16 @@ static int mtk_start_dma(struct mtk_eth *eth)
- 			MTK_RX_DMA_EN | rx_2b_offset |
- 			MTK_RX_BT_32DWORDS | MTK_MULTI_EN,
- 			reg_map->pdma.glo_cfg);
-+	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		/* Restore state cleared by a forced FE reset during close. */
-+		mtk_dim_rx(&eth->rx_dim.work);
-+		mtk_dim_tx(&eth->tx_dim.work);
-+		mtk_set_mcr_max_rx(eth->mac[0],
-+				   eth->netdev[0]->mtu + MTK_RX_ETH_HLEN);
-+		mtk_mt7620_csum_gen(eth);
-+		mtk_w32(eth, MTK_TX_WB_DDONE | MTK_TX_DMA_EN |
-+			MTK_RX_DMA_EN | rx_2b_offset | MT7620_PDMA_BT_16DWORDS,
-+			reg_map->pdma.glo_cfg);
- 	} else {
- 		mtk_w32(eth, MTK_TX_WB_DDONE | MTK_TX_DMA_EN | MTK_RX_DMA_EN |
- 			MTK_MULTI_EN | MTK_PDMA_SIZE_8DWORDS,
-@@ -3539,6 +3655,15 @@ static void mtk_gdm_config(struct mtk_eth *eth, u32 id, u32 config)
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
- 		return;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		/* All traffic classes go to PDMA; the switch supplies RXD4. */
-+		val = MT7620_GDMA_CSUM_EN | BIT(16);
-+		if (config == MTK_GDMA_DROP_ALL)
-+			val |= 0x7777;
-+		mtk_m32(eth, 0xffff, val, MT7620_GDMA1_FWD_CFG);
-+		return;
-+	}
-+
- 	val = mtk_r32(eth, MTK_GDMA_FWD_CFG(id));
- 
- 	/* default setup the forward port to send frame to PDMA */
-@@ -3687,7 +3812,8 @@ static int mtk_open(struct net_device *dev)
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
--	if (mtk_is_netsys_v2_or_greater(eth))
-+	if (mtk_is_netsys_v2_or_greater(eth) ||
-+	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
- 		return 0;
- 
- 	if (mtk_uses_dsa(dev) && !eth->prog) {
-@@ -3741,6 +3867,13 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
- 		}
- 		break;
- 	}
-+	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		reset_control_assert(eth->rst_fe);
-+		usleep_range(60, 120);
-+		reset_control_deassert(eth->rst_fe);
-+		usleep_range(1000, 1200);
-+	}
-+
- }
- 
- static int mtk_stop(struct net_device *dev)
-@@ -3790,6 +3923,11 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
- 	struct bpf_prog *old_prog;
- 	bool need_update;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		NL_SET_ERR_MSG_MOD(extack, "MT7620 PDMA does not support XDP");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	if (eth->hwlro) {
- 		NL_SET_ERR_MSG_MOD(extack, "XDP not supported with HWLRO");
- 		return -EOPNOTSUPP;
-@@ -3943,6 +4081,18 @@ static void mtk_set_mcr_max_rx(struct mtk_mac *mac, u32 val)
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
- 		return;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		u32 jumbo = 0;
-+
-+		/* The non-jumbo length allowance does not recognize S-tags. */
-+		val += 2 * VLAN_HLEN;
-+		if (val > ETH_FRAME_LEN + ETH_FCS_LEN)
-+			jumbo = BIT(19) | FIELD_PREP(GENMASK(31, 28), 2);
-+		mtk_m32(eth, BIT(19) | GENMASK(31, 28), jumbo,
-+			MT7620_GDMA1_FWD_CFG);
-+		return;
-+	}
-+
- 	mcr_cur = mtk_r32(mac->hw, MTK_MAC_MCR(mac->id));
- 	mcr_new = mcr_cur & ~MAC_MCR_MAX_RX_MASK;
- 
-@@ -4060,7 +4210,8 @@ static bool mtk_hw_check_dma_hang(struct mtk_eth *eth)
- 	bool qfsm_hang, qfwd_hang;
- 	bool ret = false;
- 
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) ||
-+	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
- 		return false;
- 
- 	/* WDMA sanity checks */
-@@ -4169,6 +4320,27 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
- 		regmap_update_bits(eth->ethsys, ETHSYS_DMA_AG_MAP, dma_mask,
- 				   of_dma_is_coherent(eth->dma_dev->of_node) * dma_mask);
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		ret = reset_control_assert(eth->rst_fe);
-+		if (ret)
-+			goto err_disable_pm;
-+		usleep_range(60, 120);
-+		ret = reset_control_deassert(eth->rst_fe);
-+		if (ret)
-+			goto err_disable_pm;
-+		usleep_range(1000, 1200);
-+
-+		mtk_mt7620_csum_gen(eth);
-+		mtk_dim_rx(&eth->rx_dim.work);
-+		mtk_dim_tx(&eth->tx_dim.work);
-+		mtk_tx_irq_disable(eth, ~0);
-+		mtk_rx_irq_disable(eth, ~0);
-+		if (eth->mac[0])
-+			mtk_set_mcr_max_rx(eth->mac[0], eth->netdev[0]->mtu +
-+					   MTK_RX_ETH_HLEN);
-+		return 0;
-+	}
-+
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		ret = device_reset(eth->dev);
- 		if (ret) {
-@@ -4407,6 +4579,9 @@ static void mtk_prepare_for_reset(struct mtk_eth *eth)
- 	u32 val;
- 	int i;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	/* set FE PPE ports link down */
- 	for (i = MTK_GMAC1_ID;
- 	     i <= (mtk_is_netsys_v3_or_greater(eth) ? MTK_GMAC3_ID : MTK_GMAC2_ID);
-@@ -4478,6 +4653,9 @@ static void mtk_pending_work(struct work_struct *work)
- 		}
- 	}
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		goto out_reset;
-+
- 	/* set FE PPE ports link up */
- 	for (i = MTK_GMAC1_ID;
- 	     i <= (mtk_is_netsys_v3_or_greater(eth) ? MTK_GMAC3_ID : MTK_GMAC2_ID);
-@@ -4491,6 +4669,7 @@ static void mtk_pending_work(struct work_struct *work)
- 		mtk_w32(eth, val, MTK_FE_GLO_CFG(i));
- 	}
- 
-+out_reset:
- 	clear_bit(MTK_RESETTING, &eth->state);
- 
- 	mtk_wed_fe_reset_complete();
-@@ -4574,7 +4753,8 @@ static void mtk_get_drvinfo(struct net_device *dev,
- 
- 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
- 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
--	info->n_stats = ARRAY_SIZE(mtk_ethtool_stats);
-+	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
-+			0 : ARRAY_SIZE(mtk_ethtool_stats);
- }
- 
- static u32 mtk_get_msglevel(struct net_device *dev)
-@@ -4606,12 +4786,14 @@ static int mtk_nway_reset(struct net_device *dev)
- 
- static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- {
-+	struct mtk_mac *mac = netdev_priv(dev);
- 	int i;
- 
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	switch (stringset) {
- 	case ETH_SS_STATS: {
--		struct mtk_mac *mac = netdev_priv(dev);
--
- 		for (i = 0; i < ARRAY_SIZE(mtk_ethtool_stats); i++)
- 			ethtool_puts(&data, mtk_ethtool_stats[i].str);
- 		if (mtk_page_pool_enabled(mac->hw))
-@@ -4625,10 +4807,14 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- 
- static int mtk_get_sset_count(struct net_device *dev, int sset)
- {
-+	struct mtk_mac *mac = netdev_priv(dev);
-+
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
-+
- 	switch (sset) {
- 	case ETH_SS_STATS: {
- 		int count = ARRAY_SIZE(mtk_ethtool_stats);
--		struct mtk_mac *mac = netdev_priv(dev);
- 
- 		if (mtk_page_pool_enabled(mac->hw))
- 			count += page_pool_ethtool_stats_get_count();
-@@ -4664,6 +4850,10 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
- 	unsigned int start;
- 	int i;
- 
-+	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+		return;
-+
- 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
- 		return;
- 
-@@ -4849,7 +5039,8 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 	}
- 
- 	id = be32_to_cpup(_id);
--	if (id >= MTK_MAX_DEVS) {
-+	if (id >= MTK_MAX_DEVS ||
-+	    (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) && id)) {
- 		dev_err(eth->dev, "%d is not a valid mac id\n", id);
- 		return -EINVAL;
- 	}
-@@ -4975,6 +5166,15 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
- 			  mac->phylink_config.supported_interfaces);
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		phy_interface_zero(mac->phylink_config.supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-+			  mac->phylink_config.supported_interfaces);
-+		mac->phylink_config.mac_capabilities = MAC_1000FD |
-+			MAC_SYM_PAUSE | MAC_ASYM_PAUSE;
-+		mac->phylink_config.lpi_capabilities = 0;
-+	}
-+
- 	/* LPI wake-up timing is only verified on MTK_GMAC_EEE SoCs */
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_GMAC_EEE)) {
- 		phy_interface_copy(mac->phylink_config.lpi_interfaces,
-@@ -4998,6 +5198,8 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 	mac->phylink = phylink;
- 
- 	SET_NETDEV_DEV(eth->netdev[id], eth->dev);
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		eth->netdev[id]->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
- 	eth->netdev[id]->watchdog_timeo = 5 * HZ;
- 	eth->netdev[id]->netdev_ops = &mtk_netdev_ops;
- 	eth->netdev[id]->base_addr = (unsigned long)eth->base;
-@@ -5139,9 +5341,17 @@ static int mtk_probe(struct platform_device *pdev)
- 	if (IS_ERR(eth->base))
- 		return PTR_ERR(eth->base);
- 
-+	/* MT7620 uses PDMA's RX_2B_OFFSET with an aligned DMA address. */
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
- 		eth->ip_align = NET_IP_ALIGN;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		eth->rst_fe = devm_reset_control_get_exclusive(eth->dev, "fe");
-+		if (IS_ERR(eth->rst_fe))
-+			return dev_err_probe(eth->dev, PTR_ERR(eth->rst_fe),
-+					     "failed to get FE reset\n");
-+	}
-+
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_36BIT_DMA)) {
- 		err = dma_set_mask(&pdev->dev, DMA_BIT_MASK(36));
- 		if (!err)
-@@ -5165,7 +5375,8 @@ static int mtk_probe(struct platform_device *pdev)
- 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
- 
--	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-+	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
-+	    !MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
- 		eth->ethsys = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
- 							      "mediatek,ethsys");
- 		if (IS_ERR(eth->ethsys)) {
-@@ -5320,8 +5531,9 @@ static int mtk_probe(struct platform_device *pdev)
- 	if (err)
- 		goto err_free_dev;
- 
--	/* No MT7628/88 support yet */
--	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-+	/* MT7620 MDIO belongs to the integrated switch. */
-+	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
-+	    !MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
- 		err = mtk_mdio_init(eth);
- 		if (err)
- 			goto err_free_dev;
-@@ -5364,6 +5576,13 @@ static int mtk_probe(struct platform_device *pdev)
- 	netif_napi_add(eth->dummy_dev, &eth->tx_napi, mtk_napi_tx);
- 	netif_napi_add(eth->dummy_dev, &eth->rx_napi, mtk_napi_rx);
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		if (!eth->netdev[0]) {
-+			err = -EINVAL;
-+			goto err_unreg_netdev;
-+		}
-+	}
-+
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
- 		if (!eth->netdev[i])
- 			continue;
-@@ -5379,8 +5598,9 @@ static int mtk_probe(struct platform_device *pdev)
- 	}
- 
- 	platform_set_drvdata(pdev, eth);
--	schedule_delayed_work(&eth->reset.monitor_work,
--			      MTK_DMA_MONITOR_TIMEOUT);
-+	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		schedule_delayed_work(&eth->reset.monitor_work,
-+				      MTK_DMA_MONITOR_TIMEOUT);
- 
- 	return 0;
- 
-@@ -5686,7 +5906,30 @@ static const struct mtk_soc_data rt5350_data = {
- 	},
- };
- 
-+static const struct mtk_soc_data mt7620_data = {
-+	.reg_map = &mt7620_reg_map,
-+	.caps = MT7620_CAPS,
-+	.required_clks = BIT_ULL(MTK_CLK_FE),
-+	.hw_features = NETIF_F_RXCSUM,
-+	.version = 1,
-+	.tx = {
-+		.desc_size = sizeof(struct mtk_tx_dma),
-+		.dma_max_len = MTK_TX_DMA_BUF_LEN,
-+		.dma_len_offset = 16,
-+		.dma_size = MTK_DMA_SIZE(256),
-+	},
-+	.rx = {
-+		.desc_size = sizeof(struct mtk_rx_dma),
-+		.irq_done_mask = MTK_RX_DONE_INT,
-+		.dma_l4_valid = MT7620_RX_DMA_L4_VALID,
-+		.dma_max_len = MTK_TX_DMA_BUF_LEN,
-+		.dma_len_offset = 16,
-+		.dma_size = MTK_DMA_SIZE(256),
-+	},
-+};
-+
- const struct of_device_id of_mtk_match[] = {
-+	{ .compatible = "mediatek,mt7620-eth", .data = &mt7620_data },
- 	{ .compatible = "mediatek,mt2701-eth", .data = &mt2701_data },
- 	{ .compatible = "mediatek,mt7621-eth", .data = &mt7621_data },
- 	{ .compatible = "mediatek,mt7622-eth", .data = &mt7622_data },
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 88a9b3b23bea..45f4b4ed877e 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -22,6 +22,8 @@
- #include <linux/bpf_trace.h>
- #include "mtk_ppe.h"
- 
-+struct reset_control;
-+
- #define MTK_MAX_DSA_PORTS	7
- #define MTK_DSA_PORT_MASK	GENMASK(2, 0)
- 
-@@ -988,6 +990,7 @@ enum mkt_eth_capabilities {
- 	MTK_SHARED_INT_BIT,
- 	MTK_TRGMII_MT7621_CLK_BIT,
- 	MTK_QDMA_BIT,
-+	MTK_SOC_MT7620_BIT,
- 	MTK_SOC_MT7628_BIT,
- 	MTK_RSTCTRL_PPE1_BIT,
- 	MTK_RSTCTRL_PPE2_BIT,
-@@ -1029,6 +1032,7 @@ enum mkt_eth_capabilities {
- #define MTK_SHARED_INT		BIT_ULL(MTK_SHARED_INT_BIT)
- #define MTK_TRGMII_MT7621_CLK	BIT_ULL(MTK_TRGMII_MT7621_CLK_BIT)
- #define MTK_QDMA		BIT_ULL(MTK_QDMA_BIT)
-+#define MTK_SOC_MT7620		BIT_ULL(MTK_SOC_MT7620_BIT)
- #define MTK_SOC_MT7628		BIT_ULL(MTK_SOC_MT7628_BIT)
- #define MTK_RSTCTRL_PPE1	BIT_ULL(MTK_RSTCTRL_PPE1_BIT)
- #define MTK_RSTCTRL_PPE2	BIT_ULL(MTK_RSTCTRL_PPE2_BIT)
-@@ -1108,6 +1112,8 @@ enum mkt_eth_capabilities {
- #define MT7623_CAPS  (MTK_GMAC1_RGMII | MTK_GMAC1_TRGMII | MTK_GMAC2_RGMII | \
- 		      MTK_QDMA)
- 
-+#define MT7620_CAPS  (MTK_SHARED_INT | MTK_SOC_MT7620)
-+
- #define MT7628_CAPS  (MTK_SHARED_INT | MTK_SOC_MT7628)
- 
- #define MT7629_CAPS  (MTK_GMAC1_SGMII | MTK_GMAC2_SGMII | MTK_GMAC2_GEPHY | \
-@@ -1320,6 +1326,7 @@ struct mtk_eth {
- 	dma_addr_t			phy_scratch_ring;
- 	void				*scratch_head[MTK_FQ_DMA_HEAD];
- 	struct clk			*clks[MTK_CLK_MAX];
-+	struct reset_control		*rst_fe;
- 
- 	struct mii_bus			*mii_bus;
- 	unsigned int			mdc_divider;
-
--- 
-2.53.0
-
-
+maxItems is spelled out because dtschema otherwise fills in
+maxItems = minItems and the condition only matches exactly two entries.
+A firmware-only node without names stays valid. No in-tree DTS uses the
+NPU node yet, and the example already carries the names.
 
