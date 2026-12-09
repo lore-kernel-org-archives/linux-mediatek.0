@@ -2,73 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49276606A32F
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 11:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2044D606A334
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 12:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vTWO5rfS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wtLE/tfu;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=h1+Ko/gV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=; b=vTWO5rfSTWNtqE
-	Jkiqzzk5Rnm5If7TYwU+uIb64W93Lq6fiiWteRmyPd6/K95DMUHM7rQdmKei+nn7RGg7rkAtB9REQ
-	TnBw7e6t9dDWc2Fh6GeWyfuIeOs4fmOxlvpj7wmMcFumLdsUPtMqQA3m8HmLH1v98gFvoGPVNtzkr
-	TxL7Selb4ohqZ9q+H0fDqhjbVuKQt+8mlBSntCJLhAYdxFFakt2L1wVeiZYsXt1dRRrizNHDsbL+F
-	fNyI0oPoYed2dJyxAFawPNtX6xONTSc3NuK7QNbLQX0nD+xBGWUg/+IM3HCH26bbTY9N3LUvaWdhz
-	9pLhdiFq3h2HZ5hntE6w==;
+	List-Owner; bh=w02h1ROQrIMvEI3+oTyHFLzpRqZwh4Lm3ZBGGbWVaXA=; b=wtLE/tfuIOB0fE
+	Hi49TM7ks3ZA9NpLqTyBiGqjX/y2JTSdhU6BIgf/o99Yj17PYidVlNXruV3xlIlBbahT0BEa/yT8Y
+	5weCNDdRrvInaJv1pKaWjVSs/cs8I+qGEoejDWX5VZi5MKATlPo0RGfoWs94zj0tm+2ZicgKQIDs3
+	ImSKL+NEokeWMUJ9Xcv4MYiV6zS+mWvAdUpPCsTVNtfcVtKJltZGZyW16dRyQLt3o1Hp6y7DsNzOr
+	W4FE5/5U9/NmZlWoPcMJNZnAOFlo4mDEmTxrw/zmuW0VkVN+D0gwOaUy1RVLghLsyNNQ45/BY4vFr
+	Xm9p079lICt122NYOMPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGCu-0000000Busu-414V;
-	Wed, 09 Dec 2026 11:51:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbGcF-0000000Bxqu-3dkO;
+	Wed, 09 Dec 2026 12:17:47 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGCs-0000000Bus3-3s9i;
-	Wed, 09 Dec 2026 11:51:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 067E161231;
-	Wed,  9 Dec 2026 11:51:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
-	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817093;
-	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
-	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
-	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
-	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
-	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
-	 X/z06wk0Fi6wQ==
-From: Mark Brown <broonie@kernel.org>
-To: Yuwei Chen <2522445001@qq.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
- in probe
-Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:56:53 +0000
+	id 1xbGcC-0000000BxqO-2SCR;
+	Wed, 09 Dec 2026 12:17:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796818661;
+	bh=j0CebIXl8JW+DWKXr4lbUPHyAwBIiXSi1OxC9uX5TxA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=h1+Ko/gVx8Q3/A4zFLrs6xA1s3pJPD2pf1e3nmRofOK1DDw5qIDzy7uBjd0pnZVuY
+	 BPK1C7pTZVfa5JxR/9qbZvFky7IqchiNXi1STKoG/N0KcjxpZQRZqqAvuW98pvRc5C
+	 lSUNUx/tjQJUZIQ4w8vRkkY/HbivhYgunSmnt1cRFKa5wtyRnA3c8wcCEHGcS2xo8d
+	 yTn8mpatnGQ2lYZsy+nKXKsVGA57eWDa8bhCDCVtqLnBJuwWJCBb+bXAFMgjyeaXuz
+	 M0pElY8oyJXt9D51K5saMdvlHyqLr8iHIZ0WX++lINAxajkcRA8+2znPlGNLExqOmc
+	 d3DfnIpsBgb5A==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1E75617E0183;
+	Wed, 09 Dec 2026 13:17:41 +0100 (CET)
+Message-ID: <218ea0d6-e59d-4d32-ba08-24d4ec9c2ef1@collabora.com>
+Date: Wed, 9 Dec 2026 13:17:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
+To: congcong.yao@mediatek.com, Yong Wu <yong.wu@mediatek.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
- Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
- j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
- w8AMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_041744_825734_C32A3231 
+X-CRM114-Status: UNSURE (   5.99  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,43 +76,24 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
-> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+On 12/9/26 12:41, Congcong Yao via B4 Relay wrote:
+> From: Congcong Yao <congcong.yao@mediatek.com>
+> 
+> The MT8189 memory port binding assigns IDs 0 through 12 to its
+> 13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+> Index the OSTD table by the binding IDs so that each LARB gets
+> its own settings.
+> 
+> Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
 
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
-      https://git.kernel.org/broonie/sound/c/2595e92913b0
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
 
