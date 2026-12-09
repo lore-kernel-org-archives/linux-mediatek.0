@@ -2,108 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA51606A697
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 15:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3D4606A338
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 15:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BntbFYPD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnpJqdWW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y7ISajxr;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=E82JWqP5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=; b=BntbFYPD+4enZbQVkYqQERnlz0
-	Wk4wVhEEmX3Cec7WbrRUUcqvhT4Gf6iqERBpkFWscKnFedZsy1M0Js3JlAp7zPJJKjLHjCzxCiRTe
-	+MomkMq0hw0qpdW/MbIzOJRCxj/XMq3RI7E265ehUufZ35EvkAOVW+mwKUZvFgdRzeRMN3uA5Ukrs
-	pI4XX+8Aly63igeNmitF7vOEpFuemmiC7E9g+bpKVtq2vH32XDX8gm9J2LFQSZcosfCEEPZzg/VWn
-	BzIiR3XH9O8Hi84uA4HdEm7OGb686wQHZ29wxHnUSqOOjATkDT3tlmPiBzYDt6TytnKO0BKQ13M3W
-	PRocqV/Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=eaNR6WakchoOxdq6Jtg8jsvFDHgutkzeBAgkPgbHXvI=; b=Y7ISajxrlFhYNw
+	GFcWV8LW+IDKi94mZnL6H77iBQnjzM5Dj9qIu8XQSsmI/IQU3odlNPwtf4f3gK9Jx4rpM2Fr3ijaB
+	7QMHNtfVxaXBxUbhdtjS1981UvGGMSLhjKSMNPFPl7KTljjQGt1xDKSoo0NF1lCEhjHKyXqsUwiu1
+	ly/POmtM1RqkmgOalDdoWAdDguOYLEjNDUOvsSJVWMa1MWdPM+OW4sk03rWaJi4jBauDkUgB8VGFU
+	MiKntQCXOTHaR44WtaH6IrOuvC9+EI3VYFPl5UUMCX2SGqKGm33x0q51g6KD4XVovV/ft0+zUUFTq
+	ZmsnP6J2QjYihMb9Dn5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJe0-0000000CS3w-1rvL;
-	Wed, 09 Dec 2026 15:31:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbJqu-0000000CUPm-1RNy;
+	Wed, 09 Dec 2026 15:45:08 +0000
+Received: from relay.yourmailgateway.de ([188.68.63.162])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJdn-0000000CRs3-37iO;
-	Wed, 09 Dec 2026 15:31:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8B6A060F1A;
-	Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796830294;
-	b=pfvS5qqYiUtP2PogFWGYwustb0gwAUMu50t6xS7DvlAtOBArONkX7ooUqkjp9ZamVC4E
-	 Ki+gDMR6mYm0dEzdKCp0/sm3xxcQM8aSozEqtwD43ZOk/oODolQy5CfJSQG64lW9tPEWo
-	 iKyyBI2DrEF35cBELwH1cdWtYq5bCa9KKI42LP/2U9rR9zPxomzjLpoEXPfbHCr+Ln9TD
-	 WK93ONPLTZSw7SrsEhpmY421Q8ZC3cvRsF68+JgU+SkIx+RRHDPLtVQNNaKIuwhAfesly
-	 C1NSjwVXgtk1tHIK7Kd8zCAu83+PTS40LkbmeP24AENIXtZtFmuGYEIk5CoiNTOYXrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796830294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=;
-	b=XZikt1f3YV7S/IcVGDR9ak5gPpmAFsvW/9T+S6dCTtuhX0OqsQ5/90IWtChsIk9U2jNs
-	 iwJSExFtSNa97eJ4+6hES7nsaCaZmqAq+snwSih8VhbkH4xGoJZ3NIOcun0aUtSPEAKQN
-	 lL7LyORhBIC9iIm8GQJXQJqkCnWLCrZPaOy4pIuuMu7kFrrAGzJigLxQ4bwgjZHV8hBPH
-	 UaRW1Ry04Cu1gV/6cODTMJ2UeV8KPFiO+aVdn4bvotHioJ3xoYNEFkp4J+E8cQYXuXbeQ
-	 /SyFy71XNFBP4TS/vZyoEOdsFMUJ35WvJNO6birJLX1hfWXHwAIeWmCJ2lUeWFl77yA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xbJqq-0000000CUOy-2oCV
+	for linux-mediatek@lists.infradead.org;
+	Wed, 09 Dec 2026 15:45:07 +0000
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jl0XC11mVz3nYZ;
+	Wed,  9 Dec 2026 16:44:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796831099;
+	bh=3NmslTHwFEJ1wvz5cvVMflVSfe4WwbWw+D4xuKJw1sQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=E82JWqP5mLpm79kLMrbXD2jsdTCwl6RefiuWSw1i/yVKR7Dyzi6mESu3K4ke7Z3W2
+	 gJTpytjPTjqdlov1UxuOQ6HtRFgQZ6Q/vOu+tAz1zd/iceOql0+qyK7mFJFobksQGF
+	 bnI/S2S41GycZxgzW+Jza83XUgVphkd41kblcMLz2/YC06GZn96yNGL1oHlpy/l0fj
+	 xC5wzi6/4S2/p9yb16qz8zwsNWa9ddKqu4lvdWqrjRwHOfXgR1l43Qq/mOMf8jCtzm
+	 IkO7gaarJbO/3dgbO1VCafVv8F4RG53uQZk/VEtgRVUUF7R+9wMqRRdSljqYJBF1Xq
+	 +OoPALea570NA==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jl0XC0J0kz4S8Y;
+	Wed,  9 Dec 2026 16:44:59 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 784581F0092B;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830294;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SnpJqdWWmz4JRpL2+CR7oYQeYezw8losHMFDof79QOQbkwhh3w/x45QIBiJzxgokL
-	 4nsebg4UsOVerf1Ny5rsLFqYb4DrvMFEtJWACEXp1AaitfY3gBT+snDxauArcdsIC7
-	 GVAqbxHmjg5S7OikfYBeXyLdid1N2xchr/BaULmVQGucd+nOzI3uDoJ0SrgGXJrP8h
-	 mJPLJ11gSF5AqheW/h/eoOFwoF2CHBkdnNEKHDZE9U5ZVC5hx9MZGG4wf6yK7hF3Ce
-	 b+jc46qpz4r3IH9wdjHjQwTnzml8rSRnj4Yu4qQZLMbuDd3bJI3kYqn/jLQ3lLVlZj
-	 V+Jprie/fXTkQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06906519FD;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:31:30 +0000
-Subject: [PATCH net v2 1/3] net: ethernet: mtk_eth_soc: fix PDMA TX buffer
- ownership
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jl0XB0L4nz8scM;
+	Wed,  9 Dec 2026 16:44:57 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id B10495FC36;
+	Wed,  9 Dec 2026 16:44:23 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <d7773519-f253-4566-a630-16ce4866a60a@leemhuis.info>
+Date: Wed, 9 Dec 2026 16:44:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-pdma-net-20261208-v2-1-be0ed4f7627d@gmail.com>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=4604;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=igv2oTBXnmNZvhiPo6tgKUvJ1Gsungp33V31TVuUVx8=;
- b=hKID3mXkLQz+gX0eGQRmPs/qETe7AKPGbKDP6XLfOtJoq7uXvCVgGSjLmsOotMkjDutMsqikj
- sFCocJw1NvIBW/DkDjAikV19aMga0iFKtTUVOPSGpUrJRLlsagK5vB/
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB
+ and cannot re-enumerate (-71) with BT fw 20260224111243
+To: Presiyan Kostov <pkostov@omnilinx.com>, linux-bluetooth@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org, linux-firmware@kernel.org,
+ regressions@lists.linux.dev
+References: <2f27a3df-d4c0-4f8e-ab88-9e180ed3f01e@omnilinx.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <2f27a3df-d4c0-4f8e-ab88-9e180ed3f01e@omnilinx.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179683106406.4140402.14709598266229348981@mxe9fb.netcup.net>
+X-NC-CID: RWotJGNKTWOe6GApatjnQWuXq3GV5s/zMVTD8GM+fiE9MntgkTI=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_074505_441072_EED6DDE4 
+X-CRM114-Status: GOOD (  20.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,143 +87,109 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On 12/6/26 12:16, Presiyan Kostov wrote:
+> 
+> Since the MT7921 Bluetooth firmware was updated to build
+> 20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
+> Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
+> on my laptop regularly disconnects from the bus and never comes back.
+> hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
+> (mt7921e) keeps working.
+> 
+> With the previous firmware (build 20240219111427) on the same kernel,
+> the device occasionally disconnected but always re-enumerated within
+> about a second.
+> 
+> Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
+>   Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
+>   Wi-Fi:     PCIe 14c3:7961 (mt7921e)
+> Kernel:    Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
 
-PDMA packs two DMA buffers into each descriptor and completes
-descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
-the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
-as soon as its first descriptor completes, while later descriptors still
-point at its fragments.
+This is a heavily patched vendor kernel, you have to report problems
+with it to said vendor. If you want to report the problem upstream,
+please do so with the latest upstream mainline kernel -- 7.4-rc6 or
+later atm.
 
-Keep the skb on the last descriptor of the frame instead. QDMA keeps
-its current placement.
+Ciao, Thorsten
 
-The same function has three related problems on the PDMA path:
-
-- The descriptor slot is chosen from the fragment index, so a fragment
-  that is split because it exceeds the maximum buffer length reuses a
-  slot that is already populated. Alternate on the number of mapped
-  segments instead.
-
-- The error unwind stops at the descriptor that was about to be used.
-  When that descriptor is the ring tail it has not been mapped, and
-  when the failing segment shares the previous descriptor, that
-  descriptor is skipped. Track the last descriptor that was actually
-  mapped and unwind through it.
-
-- The linear head is mapped with dma_map_single() but unmapped with
-  dma_unmap_page(). Use the matching call; fragments keep the page API.
-
-These were found by code inspection while preparing MT7620 support,
-which uses the same PDMA path with scatter-gather. They have not been
-reproduced on MT7628/MT7688 hardware.
-
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 +++++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 6c8b039fad41..b857bc437a06 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1421,11 +1421,17 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 				       DMA_TO_DEVICE);
- 		}
- 	} else {
--		if (dma_unmap_len(tx_buf, dma_len0)) {
--			dma_unmap_page(eth->dma_dev,
--				       dma_unmap_addr(tx_buf, dma_addr0),
--				       dma_unmap_len(tx_buf, dma_len0),
--				       DMA_TO_DEVICE);
-+		unsigned int len = dma_unmap_len(tx_buf, dma_len0);
-+
-+		if (len) {
-+			dma_addr_t addr = dma_unmap_addr(tx_buf, dma_addr0);
-+
-+			if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
-+				dma_unmap_single(eth->dma_dev, addr, len,
-+						 DMA_TO_DEVICE);
-+			else
-+				dma_unmap_page(eth->dma_dev, addr, len,
-+					       DMA_TO_DEVICE);
- 		}
- 
- 		if (dma_unmap_len(tx_buf, dma_len1)) {
-@@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	const struct mtk_soc_data *soc = eth->soc;
--	struct mtk_tx_dma *itxd, *txd;
-+	struct mtk_tx_dma *itxd, *txd, *last_mapped;
- 	struct mtk_tx_dma *itxd_pdma, *txd_pdma;
- 	struct mtk_tx_buf *itx_buf, *tx_buf;
- 	int i, n_desc = 1;
-@@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		     k++);
- 
- 	/* TX SG offload */
-+	last_mapped = itxd;
- 	txd = itxd;
- 	txd_pdma = qdma_to_pdma(ring, txd);
- 
-@@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			bool new_desc = true;
- 
- 			if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
--			    (i & 0x1)) {
-+			    !(k & 0x1)) {
- 				txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
- 				txd_pdma = qdma_to_pdma(ring, txd);
- 				if (txd == ring->last_free)
-@@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 
- 			setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
- 				     txd_info.size, k++);
-+			last_mapped = txd;
- 
- 			frag_size -= txd_info.size;
- 			offset += txd_info.size;
- 		}
- 	}
- 
-+	/* PDMA completes descriptors individually. Keep the skb until all
-+	 * of its mapped fragments have been consumed.
-+	 */
-+	if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
-+		itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
-+
- 	/* store skb to cleanup */
- 	itx_buf->type = MTK_TYPE_SKB;
- 	itx_buf->data = skb;
-@@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
- 			itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
- 
-+		if (itxd == last_mapped)
-+			break;
- 		itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
- 		itxd_pdma = qdma_to_pdma(ring, itxd);
--	} while (itxd != txd);
-+	} while (true);
- 
- 	return -ENOMEM;
- }
-
--- 
-2.53.0
-
+> BlueZ:     5.85
+> Cmdline:   quiet splash pcie_aspm=off rfkill.default_state=1
+>            asus_wmi.fnlock_default=0
+> 
+> It happens both with and without Bluetooth traffic. Two recent
+> examples:
+> 
+> 1) 2026-12-05, A2DP headset streaming, no SCO errors in this boot.
+>    A single disconnect, then the port cannot be enabled:
+> 
+>   08:38:26.599 usb 3-14: USB disconnect, device number 5
+>   08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+>   08:38:28.652 usb usb3-port14: attempt power cycle
+>   08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+>   08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
+>   08:38:30.399 usb 3-14: Device not responding to setup address.
+>   08:38:30.812 usb 3-14: device not accepting address 11, error -71
+>   08:38:30.812 usb 3-14: WARN: invalid context state for evaluate
+> context command.
+>   08:38:30.812 usb usb3-port14: unable to enumerate USB device
+> 
+> 2) 2026-12-06, no Bluetooth device connected at all, 26 minutes after
+>    boot. A disconnect at 06:11:35 recovered within 0.5 s. At 06:28 the
+>    device went through several connect/disconnect cycles before it was
+>    lost:
+> 
+>   06:28:25.852 usb 3-14: USB disconnect, device number 8
+>   06:28:26.578 usb 3-14: new high-speed USB device number 9 using xhci_hcd
+>   06:28:26.709 Bluetooth: hci0: HW/SW Version: 0x008a008a, Build Time:
+> 20260224111243
+>   06:28:26.724 usb 3-14: USB disconnect, device number 9
+>   06:28:26.831 Bluetooth: hci0: Failed to write uhw reg(-19)
+>   06:28:27.947 usb 3-14: new high-speed USB device number 10 using xhci_hcd
+>   06:28:28.206 Bluetooth: hci0: Device setup in 126685 usecs
+>   06:28:28.446 usb 3-14: USB disconnect, device number 10
+>   06:28:29.535 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+>   06:28:30.330 usb 3-14: new full-speed USB device number 12 using xhci_hcd
+>   06:28:30.442 usb usb3-port14: attempt power cycle
+>   06:28:30.820 usb 3-14: new high-speed USB device number 13 using xhci_hcd
+>   06:28:30.965 Bluetooth: hci0: Device setup in 126536 usecs
+>   06:28:31.695 usb 3-14: USB disconnect, device number 13
+>   06:28:32.783 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+>   06:28:33.735 usb usb3-port14: attempt power cycle
+>   06:28:35.703 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+>   06:28:35.703 usb usb3-port14: unable to enumerate USB device
+> 
+> In both cases the firmware loads and setup completes, but the device
+> drops off the bus again. Each time it comes back it falls to
+> full-speed, until the port cannot be enabled at all.
+> 
+> Per-boot history from the journal (same machine):
+> 
+>   Period          Kernel     BT fw build     Boots  Disconnects
+> Unrecoverable
+>   23 Sep - 1 Oct  7.0.0-34   20240219111427  14     1            0
+>   1 Oct - 4 Oct   7.0.0-38   20240219111427  6      5            0
+>   4 Oct - 11 Oct  7.0.0-38   20260224111243  11     29           5
+> 
+> With 7.0.0-44 there were further unrecoverable losses on 3, 5 and 6
+> Dec. The kernel was the same before and after the firmware switch on
+> 4 Oct, so I suspect the firmware, possibly combined with how btmtk/xhci
+> handle the reset.
+> 
+> I can test patches, an older/newer firmware blob or a mainline kernel.
+> Full logs are available on request.
+> 
+> Downstream report: https://bugs.launchpad.net/bugs/2170483
+> 
+> Thanks,
+> Presiyan Kostov
 
 
