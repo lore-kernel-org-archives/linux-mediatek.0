@@ -2,114 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF07E606A31D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 10:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E556606A32F
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 10:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SojsSSIv;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uOk2AZkI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O8bqfA4K;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZSy/P0YKzepfwVOjC8y+N1u+0JwMC+Yj2ct56RHyeMo=; b=SojsSSIv0xTuvr
-	fpHKNYcYhAfnpM8j4DCS55mlB/n3UdIT8Bw2pZvwTXg9kBZOIBhnIyJgloMQ8KmPg6qZy/13QLQc7
-	QA3B2Ma5wtJNCzCMXlsru43E0lQ3GtDqDyDtk4MJw9jEfMOLjDbyoDgUDGmoLlY/RcJNdOUsdueXg
-	DQGKeq8+yZbp2N+LWohf88oLw7OixXRrKmBhNq7GgsxsPOPGvYLz7USns4FVuJgrvVxxryuv4UFmF
-	Klu6H63qkqq1d2M0fEdd0wvIpSW/j+/CJmOmt955PL2kN5Hdb7GjpqUOk4Vfsa9yyVCZesdTLNZhM
-	0Ft0xEnUnH9MR2OE4dCQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=; b=O8bqfA4KZI+VIWpQ00dmiFr0Rs
+	oKVtHOWRSlsvC0LY5hsYj2XL+TuMXl6ZgKRDU07tMnH4cqZpjlyJunWW5t10MlHk1WZWUSJ7W+Z21
+	xeGu6WwJjo5SqcanxulzgBf4y8Ob5IGRXxsNbNYxyJ4Vq0gGcv92TKibgeJH5Va3bYJay1D0WbyqG
+	oMp7nlm9so3TUUQHiLKCzUIlX4rj6DjeywOSghMf3HO6kXVU9n+H9Bt91VurYp/puHrRL2LzMXfyj
+	o2ypOCOE7JAx6ksN8QsTwxr7AfjXGdtm0HrG05a0nS9MWvVdCOHaz7ljolYEgAq12HP9z89IZNsMf
+	LbnrkTZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEo9-0000000BXab-1zIw;
-	Wed, 09 Dec 2026 10:21:57 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbEox-0000000BXly-3oH6;
+	Wed, 09 Dec 2026 10:22:47 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEnh-0000000BXVg-2vVI
-	for linux-mediatek@lists.infradead.org;
-	Wed, 09 Dec 2026 10:21:48 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3E9874E41925;
-	Wed,  9 Dec 2026 10:21:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 09CC1601DE;
-	Wed,  9 Dec 2026 10:21:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0419911ED0890;
-	Wed, 09 Dec 2026 11:21:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796811683; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ZSy/P0YKzepfwVOjC8y+N1u+0JwMC+Yj2ct56RHyeMo=;
-	b=uOk2AZkIiuhFizqFgg4Kb4tLzPOzoGtjdOW16kdttqU+qNild4ldEAlywlKZemCZQ5XpmZ
-	ZlFuemJzursQVgFvBJX1UXpljPV+1q2UScnzbn6oE3W3lWH/oP07gWczEWgkBGKTl80uCP
-	BGJNfxSRhoLam9hgFPfr84ZiABK4pZc9r4bLUb1afvKwFrn0bftq+dtrOROfayO+gyO5Jt
-	IUz5uY65qYSAg+M68ti0SbhnkD8gybsHNKgVxN+XiWmQFpsEUzhgbQKfXafRXeEyJs6aCY
-	FejARa8DlSdcQ0rp4IYVDqnV841kvAefi+8UxXyBqWSsSJIY9OIF1WmF7210/Q==
-Message-ID: <747cf809-3b0e-4718-a223-3f57cd2d48f5@bootlin.com>
-Date: Wed, 9 Dec 2026 11:20:58 +0100
+	id 1xbEou-0000000BXjZ-3A3K;
+	Wed, 09 Dec 2026 10:22:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id D07CC60D24;
+	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
+	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796811763;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
+	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
+	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
+	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
+	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
+	 gl7edB0vRWNzA==
+Date: Wed, 9 Dec 2026 11:22:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
+	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
+	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
+	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Christian Marangi <ansuelsmth@gmail.com>,
- Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, imx@lists.linux.dev,
- openbmc@lists.ozlabs.org, linux-omap@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Michal Simek <michal.simek@amd.com>, Jochen Friedrich <jochen@scram.de>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>,
- Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>,
- Aaro Koskinen <aaro.koskinen@iki.fi>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>,
- Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
- Alain Volmat <alain.volmat@foss.st.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Ard Biesheuvel <ardb@kernel.org>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
- <179673403185.1250497.15124791351020476700.b4-review@b4>
- <axkmC28zw2eCITcj@monoceros>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axkmC28zw2eCITcj@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_022135_076951_7E1E2888 
-X-CRM114-Status: GOOD (  15.58  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,48 +93,35 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Uwe,
+On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
+> DMAengine drivers commonly use a per-channel tasklet to invoke client
+> callbacks. Add helpers that initialize, schedule, and kill a channel
+> bottom half, with an initial tasklet-backed implementation that preserves
+> the existing execution context.
+> 
+> Convert virt-dma to the new API and remove its private tasklet. Update all
+> drivers that directly kill or override that tasklet in the same change so
+> no stale users remain. While touching the completion handler, avoid forming
+> a result pointer from a NULL cyclic descriptor.
+> 
+> This establishes a backend-independent API before changing how channel
+> bottom halves are dispatched.
+> 
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> ---
 
-On 12/9/26 11:07 AM, Uwe Kleine-König (The Capable Hub) wrote:
-> Hello Thomas,
-> 
-> On Tue, Dec 08, 2026 at 01:47:11PM +0100, Thomas Richard (congatec GmbH) wrote:
->>> [stripped 6 lines of commit log]
->>>
->>> [stripped 99 lines of patch content that is irrelevant to this mail]
->>> diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
->>> index 164be9b99eb3..5f599637275d 100644
->>> --- a/drivers/i2c/busses/i2c-cgbc.c
->>> +++ b/drivers/i2c/busses/i2c-cgbc.c
->>> [stripped 52 lines of changes to i2c-cgbc.c]
->>> [stripped another 749 lines of irrelevant patch content
->>
->> Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com> # i2c-cgbc.c
-> 
-> It's not helpful to keep the complete patch (touching 24 files) just to
-> add a R-b line for a single file not even near the reviewed file. Please
-> strip your replies in the future, that saves precious internet bits and
-> (more importantly) allows all the readers of your reply to quick get
-> your intention without scrolling through over 800 lines to find your new
-> content.
-> 
-> If you want keep the diff for i2c-cgbc.c that's fine for me, but the parts
-> that you don't refer to should definitively get dropped on reply.
-> 
-> Thanks
-> Uwe
+...
 
-Yes I know, I just did use b4 review and it did not strip for an unknown
-reason, because usually it does. Sorry for these useless 800 lines.
+>  drivers/dma/qcom/bam_dma.c                    |  4 +-
 
-Best Regards,
-Thomas
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
 
