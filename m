@@ -2,88 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950E1606A31D
-	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 06:26:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD3606A31D
+	for <linux-mediatek@archiver.kernel.org>; Wed,  9 Dec 2026 07:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DmP4invZ;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ed3/KiiZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EVV9O1iI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HdjmmdtG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=afRe1OPklEk5FqeFbwhtFTTNd4zDPHAerKsn5EXFtm8=; b=DmP4invZkLfxUMpJ5CK0FXVCnU
-	V0NjhcGFM2mP2xqM7D4EUwIYXj/BhaBqncaMQtnKi2TE5T0Pk0opYhNfmMPNh2GN8z2d0XDXMF6GR
-	OhO02+IhhQ1IdIjLPt1vLh9Qkq9OpFs8yje+ztDM6jwBKPoEBHjWje/nNWPQYKDKnjN2J7zII29sN
-	yeELoxUnpghAnmuJGa8SI+E5GBvfow8+MNWeyKj3rROh+WH6JInvvkSquErIN61yA6xUYGW6y2jF/
-	2lY4JXwqjuTcPR1eDp55NVAdIIHqo2Kn4pXk0ISuF8eFG16zwY+MyoRjle+9rkShRg2JyDkk3VtFH
-	8I6lVQwA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=; b=EVV9O1iIOdQqEM
+	Arsna/D4io0fPhQEAN1NB/EFbe2PhYL4nEG04mggvtq1gYxfxrImZCa+53itD7+aI+MV3iyCzUI0k
+	GCym3DOlD5t/xr8Dom5g7vps19xSsE9gXCDZ/FiJF0W/0KqF5PDDIlA0Z6bySXURtj2Os3ZKHWrFy
+	WfctjOCytgYQ5OKLc2O7NhkNsKREDEXeQ5QoAqI6uUFbPM2bEilbkE089XQLAcpD2JYj9LYiX7ojj
+	Y5CfIGzFqWH5B1Q8rk2B4wCrLTbsiFMK6df7tlXSlKK4oQQJWrKNnUKolLQrnBkEowemFQCpZFnxo
+	DftgHvBeAsT6lqXZSgGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbB7p-0000000Axdi-17L1;
-	Wed, 09 Dec 2026 06:26:01 +0000
-Received: from mgamail.intel.com ([192.198.163.10])
+	id 1xbBhC-0000000B1QY-1qaf;
+	Wed, 09 Dec 2026 07:02:34 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbB7e-0000000AxdD-26Nv;
-	Wed, 09 Dec 2026 06:25:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796797551; x=1828333551;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=afRe1OPklEk5FqeFbwhtFTTNd4zDPHAerKsn5EXFtm8=;
-  b=Ed3/KiiZQkz2afZ9zWvXwbgO31QRQ2NoTTecCmgbe+j9OgpgvN9lX9f3
-   +lHNhbsEhifEV9wU8DPmgHpsIVXZPw7xaBPbKdlBan9eRLIR9mPxz8Yr5
-   SPN5n0pn2AIMYpbgKhUTjBSzdEl6fSKC3H8T9yh7DLQCmyzkDLwuQ8Hud
-   7KBv5s41Rmdnz6tNTPoxgHhtAPdEnFCimo4f75aw0GoW5CJgJTNXSdvlF
-   l8QAjRgoX+0DBCMEE1I+0xeBYldQNXJjvnrsAJvCdccng5yMz8iX6BzqS
-   0r4fILkxUxRypBRv1ksQBcB79GviJ9ymal8nLfJ23LaXn64jFq1RTj5Nd
-   g==;
-X-CSE-ConnectionGUID: p1MVADQMSimLpHeiSGbb8A==
-X-CSE-MsgGUID: Z4gikvn8QYKqQ6weO1cQwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5646311"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5646311"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:25:50 -0800
-X-CSE-ConnectionGUID: R5gEjwapRAWy/aZVQ93b3g==
-X-CSE-MsgGUID: AhwUAK3OTqyCH96c3QlEcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15097490"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa004.fm.intel.com with ESMTP; 08 Dec 2026 22:25:47 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id A982A99; Wed, 09 Dec 2026 07:25:45 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:25:45 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sven Peter <sven@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
- modularize PCIe NHI
-Message-ID: <20261209062545.GF210128@black.igk.intel.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	id 1xbBgk-0000000B1PN-3GnF;
+	Wed, 09 Dec 2026 07:02:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=; b=HdjmmdtGb7UQ0dtW/OzJ4gtMyE
+	DSARF82KWpFRwKtMiMPUutg1Pd9CFK8plwOGc227o6AOZMWKJOOGze6Sr0F0xdFjivFWtuiV6mgUx
+	qD+WFWSQfNDK8gg5ycZg6HSW6YjwzpSi3lc7E7M9d/c+KwyGv41zDFlQINyMgKrcusj8uEl3w/Dxm
+	I0A458CopllYXGQgGf1092Tn6QjBus7ejhIspIOC8TnVmxj+wcjunLz7DeDnibNtThT+C0fSnqPUQ
+	sOSFZpJ04BMLrHirLDSCfXGfXNayVm+UKK2uHfXkSvfMR3LkUoGiL3B/1b8DI38j2OjoWkyjImHQa
+	BBxNZiRA==;
+Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbBge-00000000S2g-0w4g;
+	Wed, 09 Dec 2026 07:02:04 +0000
+Received: from [192.168.0.103] (unknown [123.116.51.226])
+	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
+	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
+Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
+Date: Wed, 9 Dec 2026 15:01:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Claudiu Beznea <claudiu.beznea@microchip.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
+ NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
+ Christophe Roullier <christophe.roullier@foss.st.com>,
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
+ Michal Gorlas <michal.gorlas@9elements.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Language: en-US
+From: Vivian Wang <wangruikang@iscas.ac.cn>
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: rQCowACnt5i2_BhrZd+tAg--.19238S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
+	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
+	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjxUyPr4UUUUU
+X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_222554_103743_E2BFAEAC 
-X-CRM114-Status: GOOD (  31.11  )
-X-Spam-Score: -5.0 (-----)
+X-CRM114-CacheID: sfid-20261209_070200_833176_7AB9FBA9 
+X-CRM114-Status: GOOD (  22.33  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,160 +138,91 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+>
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+>
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+>
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+>
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+> binding needs a second nvmem cell for the factory calibration of its
+> RGMII delay lines. That series will be based on this patch.
+>
+> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+> and riscv, and dt_binding_check, report nothing new on net-next or on
+> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+> whose name fails ethernet-controller.yaml, no longer also reports its
+> nvmem cells as unevaluated.
+>
+> Two of the bindings have users only in linux-next so far:
+> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+>
+> Two series in review also use these properties. Alexey Charkov's [2]
+> adds a "unique-id" name to the common definition; with this patch, the
+> bindings of the controllers that use it would list that name instead.
+> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+> example, so it would list the properties itself. Whichever lands second
+> needs the change, and I can rebase on either.
+>
+> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+> ---
+>  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+>  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+>  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+>  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+>  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+>  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+>  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+>  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+>  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+>  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+>  22 files changed, 118 insertions(+), 16 deletions(-)
 
-On Sat, Dec 05, 2026 at 04:33:25PM +0800, Chunfeng Yun wrote:
-> Historically, the USB4 / Thunderbolt subsystem has had a hard dependency
-> on PCI, bundling the core framework, the PCIe-attached Native Host
-> Interface (NHI) driver (pci.c), and the Intel Connection Manager (icm.c)
-> into a single module (thunderbolt.ko).
-> 
-> Modern ARM64 SoCs (such as MediaTek MT8901 / MT8992) integrate the USB4
-> host router and NHI directly as a memory-mapped platform device described
-> via ACPI ("ACPI0015"). Furthermore, embedded and SoC-based platforms
-> often lack PCIe-attached host routers and do not require Intel ICM
-> support, making a mandatory PCI dependency and bundled PCIe code
-> undesirable.
-> 
-> This series:
-> 1. Fixes an initialization race and error unwind issue in nhi_probe().
-> 2. Refactors and encapsulates internal subsystem interfaces (interrupt
->    handling, router device type checks, bus walks, and teardown).
-> 3. Decouples PCIe NHI and Intel ICM support from the core framework into
->    an opt-in module (thunderbolt_pci.ko).
-> 4. Makes struct tb_nhi_ops optional for simple drivers.
-> 5. Introduces a standalone platform NHI driver (thunderbolt_platform.ko).
-> 6. Improves link training timeouts and disconnect handling under dynamic
->    runtime conditions.
-> 
-> Overview of Changes
-> ===================
-> 
-> 1. Standalone Core Bugfix (Patch 1)
->    - Fixes initialization order and error unwind paths in nhi_probe().
->      Initializes &nhi->lock and configures the DMA mask before enabling
->      interrupts to prevent race conditions with early interrupts, and
->      consolidates post-interrupt failure paths to invoke nhi_shutdown().
-> 
-> 2. Subsystem Interface Encapsulation (Patches 2-8)
->    In preparation for modularizing PCIe NHI support, several internal
->    abstractions are cleaned up to avoid leaking core internals across
->    module boundaries:
->    - Patch 2 renames core ring and NHI symbols to use standard tb_/tb_ring_
->      prefixes.
->    - Patch 3 internalizes non-MSI-X interrupt request and work handling
->      into nhi.c, allowing nhi_isr(), nhi_interrupt_work(), and
->      nhi_disable_interrupts() to become static, and drops the
->      .init_interrupts callback from struct tb_nhi_ops.
->    - Patch 4 encapsulates router type checking within switch.c by moving
->      tb_to_switch() out-of-line and introducing tb_switch_has_children(),
->      keeping struct device_type tb_switch_type private to switch.c.
->    - Patch 5 encapsulates the bus iteration for runtime resume completion
->      into domain.c as tb_domain_complete_rpm(), keeping tb_bus_type
->      private to domain.c.
->    - Patch 6 consolidates domain and NHI teardown into tb_nhi_remove(),
->      making nhi_shutdown() static and eliminating the need to export
->      tb_domain_remove() and nhi_shutdown().
->    - Patch 7 moves Intel ICM mailbox helpers (nhi_mailbox_cmd/mode) into
->      icm.c as static functions.
->    - Patch 8 decouples ICM probing from the NHI core by introducing an
->      optional .select_cm() hook in struct tb_nhi_ops.
-> 
-> 3. Modularizing PCIe NHI & Making Ops Optional (Patches 9-10)
->    - Patch 9 drops the hard "depends on PCI" from CONFIG_USB4, adds
->      CONFIG_USB4_PCI (defaulting to USB4) to build PCIe NHI and ICM as
->      thunderbolt_pci.ko, and exports the minimal set of remaining APIs.
->      Thanks to patches 2-8, internal structures like tb_bus_type and
->      tb_switch_type do not need to be exported.
->    - Patch 10 makes struct tb_nhi_ops completely optional by introducing
->      the TB_NHI_HAS_OP() helper macro and dropping the mandatory
->      "if (!nhi->ops)" check in tb_nhi_probe(), allowing platform drivers
->      to operate without any ops table.
-> 
-> 4. Platform NHI Driver (Patch 11)
->    - Introduces CONFIG_USB4_PLATFORM (thunderbolt_platform.ko), adding
->      support for memory-mapped USB4 NHIs via ACPI ("ACPI0015").
->    - Supports an optional dedicated wakeup interrupt from an always-on
->      power domain (registered via dev_pm_set_dedicated_wake_irq()),
->      necessary for SoCs where the primary NHI power domain is gated
->      during system sleep.
-> 
-> 5. Link Training and Disconnect Improvements (Patches 12-14)
->    - Patch 12 increases the port link training timeout in
->      tb_wait_for_port() from 1s to 2s to accommodate Phase 5 equalization
->      and retimer propagation delays across multi-retimer topologies
->      during wakeups.
->    - Patch 13 decouples TB_PORT_UNPLUGGED wait time from the overall 2s
->      link-up timeout, capping it to 400ms so genuine disconnects are
->      handled promptly.
->    - Patch 14 drops an unnecessary WARN_ON() in tb_disconnect_pci() when
->      userspace deauthorizes a router after a tunnel was already torn down.
-> 
-> Differences since v3
-> ====================
-> - Re-ordered the nhi_probe() error handling and race condition fix to
->   Patch 1 as a standalone bugfix with a Fixes: tag.
-> - Decomposed the previous monolithic modularization patch into discrete
->   preparatory encapsulation patches (Patches 2-8):
->   * Internalized primary interrupt request and work into nhi.c.
->   * Encapsulated router type checks (tb_to_switch / tb_switch_has_children)
->     in switch.c.
->   * Encapsulated rpm_complete bus walk in domain.c.
->   * Consolidated teardown into tb_nhi_remove().
->   * Decoupled ICM mailbox helpers and probe logic.
-> - Avoided exporting tb_bus_type, tb_switch_type, tb_domain_remove, and
->   nhi_shutdown in the PCIe modularization patch.
-> - Added TB_NHI_HAS_OP() and made struct tb_nhi_ops optional (Patch 10).
-> - In the platform driver (Patch 11):
->   * Wrapped wake_irq in a local driver structure (struct tb_nhi_platform)
->     instead of modifying include/linux/thunderbolt.h.
->   * Corrected wake IRQ registration order by setting wakeup capability
->     before dev_pm_set_dedicated_wake_irq().
->   * Added cleanup for sysfs wakeup nodes on error and device removal.
-> 
-> Testing
-> =======
-> This series has been tested on MediaTek ARM64 SoC platforms with an
-> integrated platform USB4 NHI, verifying:
-> - Cold boot, device discovery, and tunnel allocation (PCIe, USB3).
-> - System/runtime suspend and wake-on-connect/disconnect/remote wakeup.
-> - Link training across wakeups with dual-retimer topologies.
-> - Concurrent sysfs deauthorization during disconnect events (verifying
->   absence of WARN_ON splats).
-> - Modular builds with CONFIG_USB4=m, CONFIG_USB4_PCI=m, and
->   CONFIG_USB4_PLATFORM=m, as well as built-in configurations.
-> 
-> Chunfeng Yun (13):
->   thunderbolt: Fix error handling and unwind paths in nhi_probe()
->   thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
->   thunderbolt: Internalize non-MSI-X interrupt request and work in NHI
->     core
->   thunderbolt: Encapsulate router device type checks in switch.c
->   thunderbolt: Move rpm_complete bus walk to domain.c
->   thunderbolt: Consolidate domain and NHI teardown into tb_nhi_remove()
->   thunderbolt: Move ICM mailbox functions to icm.c
->   thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
->   thunderbolt: Make nhi->ops optional
->   thunderbolt: Add platform NHI driver
->   thunderbolt: Increase the lane adapter link-up timeout value
->   thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
->     TB_PORT_UP
->   thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
-> 
-> Konrad Dybcio (1):
->   thunderbolt: Make PCIe NHI support opt-in
+Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
 
-This is great material in general. There were points, I sent reply for them
-separately.
-
-I think the patch 1 and then the last 3 can be taken already through my
-next tree as they should be independent on the rest of the series and
-should be useful for others. Let me know what you think.
 
