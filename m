@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D1960A6F63
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F2A606C2A0
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lvWOmfYF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MMiXGQvo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e7wAD+W5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYEbNUHd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VogvSXHF/XAn9VTJaiBRZYkMttd2cFqElN3JT4WjvWk=; b=lvWOmfYFlkCY1t
-	qTwKVchAhsh9BVIm5AaNqxfxbSsZj9RO8zg1OkFtfAUHSCZccnRDA4Ufb8KjuU/BJpRu5kEXm46gA
-	eH90wKpGcIKCSXm3eTN3q8anSEOBk0uaEpnJg0nWVf0HiTnEKRpT87bpVwVY+gj/OvF/XiMn89bwT
-	neOpwrNjfzwxgE78NyA0HBH+LSJ9/QpfE+Iw5HL2DJazrmclLzxPe2/uGxducAOQOXkzzXeb+JBHd
-	nGFJxQrUxsFxDqZ6OL2krHm3EL/ZBiLnGLps+9wdecDxzV8K3WIWsHfKvLL+m7io2plzYSpKLnnzL
-	fs43i4cgnTKK+X0S5xTg==;
+	List-Owner; bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=; b=e7wAD+W5CRch+G
+	rFnyTSpGRmdv5nucCb19us2oNvn/Gb50Ua0OvDhLdy+NUhcGYA5LTky28qJ/N2aV5avNzjgExqPBo
+	uZdTye1qPMsR/c1otomSIhS9+JQwKLlDvv+xHsPU/ndRMmoxuieeDpoBVZ0LmzeihUe+xiN1f7Ss2
+	yVzc9ZV/whcXGQDhXNGEMS0dSNup0n7NzEsIRUySTm+oaaMTY2qA6EUd1R3F0t02+wkoEa5onzjIL
+	m/FiymO/VNVRwOufsdlKK5+id60UCYKI0gmvgVtKgya9hk8FKoZ4RC5SonCgrZKkcYsCI1GQONTCE
+	x1FsKOMh+Do4fTkfl5Gg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbelY-0000000FODE-3bT4;
-	Thu, 10 Dec 2026 14:05:00 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xbelb-0000000FOJP-1weS;
+	Thu, 10 Dec 2026 14:05:03 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbelS-0000000FNvp-0YZr
+	id 1xbelW-0000000FO4m-0hni
 	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 14:04:58 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so6845195e9.3
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 06:04:53 -0800 (PST)
+	Thu, 10 Dec 2026 14:05:02 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so4914615e9.0
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 06:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796911492; x=1797516292; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796911496; x=1797516296; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VogvSXHF/XAn9VTJaiBRZYkMttd2cFqElN3JT4WjvWk=;
-        b=MMiXGQvoLPyt/RxaS2QtaCfY4UquFZOKcCCln+1vHRimt9eK4EtvyjsLCS5EV3fwIq
-         eAxoifxTaS4t6hjPU9qk/S2Ok2G7l/Rti/wrNTYRt6WsxSl3zc0Zb+MLNqIoBNxUpQ73
-         5nHwyBFQH58mv2w6OqseXbJI6H1FyPiM8+6nfSD0dh03Cu8OOHPEgVzU9oZcI4Fw8nkM
-         ZxWxPC9FjUbAFe59LOy6O9QAQcYHXb5h6YfI65KdRMjBwcnsUhr5TWDOn+0ZRQJLTdlJ
-         aJJsuUrLDA8QpuBX8nbnpDZsk2L9aDS334lR4di4d8IuuOLveYGt4l4Qp7vWE3wvNPjv
-         Wc8A==
+        bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=;
+        b=mYEbNUHdKQ/6CFXmgXC1sFyXv6kfJGYLNm9xUxQNokpdGpeBNvyjtaR45eXnrqaTG8
+         Sy1uq1GczVrO57IYfaxxUpMwUEIRM3237p9SGcow/OkjDC/k5ikZ0iC+wTlD4dWmwRnI
+         6e9zx+5KKf8jJEt/miNUGN+467NHpsnb3CIEOvA2veDYUO9hkuYNoIvwqE5vL7dad44P
+         1V5TIs0F/Ch+WBJUzx3AYVXMw0bf9LKuxHBslsEhB1Bi8aO21YmZdJGA220076h0vwkS
+         FnvHd7mdXntYrH+Pt7uD3iFlsBBIReTwxOZCg65LfrdMhSbXofMQFexpRyCY1N0OQyK2
+         hbyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911492; x=1797516292;
+        d=1e100.net; s=20260707; t=1796911496; x=1797516296;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VogvSXHF/XAn9VTJaiBRZYkMttd2cFqElN3JT4WjvWk=;
-        b=PyUHvHMlYDNOoHRlI73yGfsUsI9vhXZ9kQS0k19OD03/cTVWOGrjXTAm3ecnJhhDQ5
-         1YxX+gVxZ+L0NRsLLfxofDJC9DdG23rC3lmhA+GPqKXmjGNw+Qd5gwzO3mqLZBwAvB7E
-         cv/vOg6kkou3Vocfx6OvdMyO7hy3HaVnWuHa+Ryw6QVnmFI0wL4W+oga0azujaAo4Hdc
-         IzkUhQWY0eoecHyZj6U1/OFlnmoYHGrhKRjl4I9C3Oh00Iz5QTCSiLiaK7IFbO0uh998
-         oMDWpfXbWO2IczOVS/nRmSwG92IleeEMTKAyeB/E0P4VGOr9+oTYgiQ/WCmeM5DBzxYf
-         /mlA==
-X-Forwarded-Encrypted: i=1; AL+hErFSe64DBaPBoKRnBUVYSymgJHFnPQlyORAyuLwWONHlgEaDe/ehTH425OCluSEFDb6aPxubl1QLoD9BEs29pQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z93+ZtNI4e31JSKszt9U4lv3CH8uxnYnRdt1YcJt3dlUqKkKOZU
-	36UsniM7L3KayVgQcDfKe7quF8J8c+4AubF03w9d0RT8U0/ZmNSCNWfz
-X-Gm-Gg: AZFdTZfWn0XI0YkuKgrutj9RXuu58a3eRZ6Oc32U3hl+9trkFiJducHK89jthiF3Hxb
-	vzDfrg11oKSEH1WtVuCn790yBeDmlDopcnO7eRg3OGfuM/VE+7p8jPsdA+/pp23E2olUyVfnTjn
-	eHWv3XKgcJkux4h1HoKnxkb1D6aBktRMfXjPpDy3YwTIRGEIIjfBKu4EKlL41Q0hH1m641kvdgp
-	HLqwxsj5SGqejHkj0ysfCKKqZIPuwNr52oebQsqoJ8aJ+2c9qNB0qkrEeoZkuilOix10ECbri5X
-	/1MCFLFdWMvKgMMgb+yj4HLtdX5DuVO3Enlf/+xF3wzcLIAwXa8NSUH0F8nhCfhfUk7j7ffOj+A
-	MuNnTDF7gqsAa0N4X3XnuF1UZjEeiggy3zbgrzDsIS8+7sCGQur1giNo//d00NhBCVj+p4cf/66
-	Kde+klepSIsz7FYKREmedL7EsX6hmBm0vJu6ibk8Trv6Utzh3bekQt9fSBTs5JvanKUD57WoYn0
-	L5LR6hNc4GOn0nF7d1/E5VFFBIdo4K+xaQ33jOKFZ/E2OW0kAuqKcv3QVu3l0wPWK8uwyE2dmAP
-	nYJVQXj/BtmpNdcvosrMETmjg2Wzjzv5fab4nPC3eTbLObs8lOwbKbu1O7n61ycS8glmq3n42Cj
-	JXUDsyM310vxrJtozuk7pq2QUXS85nao7ig==
-X-Received: by 2002:a05:600c:4f0e:b0:4bb:d8fc:22f7 with SMTP id 5b1f17b1804b1-4bc0eccb793mr147575505e9.4.1796911491752;
-        Thu, 10 Dec 2026 06:04:51 -0800 (PST)
+        bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=;
+        b=2yabkY8+8Zz8In3+x3oFAl81YajwBELepb6pOky4MgJHlq4I2K6Iic/fI9n+0UwSBS
+         lOpO4SclDI3nVqr/8Fp9Pte++LcktZeNyJlXH8xYNP2Mmavc7ExdttNVE3rYdUlo2DmO
+         R5AAq93ZzyC7GhJKAdFLOzp7i+/5XbmNbmcq6fsUTQ6IdzYJIlUaxQ64bybRXAFX7lVR
+         0U1PbaAZdAtNKzzkRCfosAh2m0I8NLJQSyL6pTM83CKHj4K6EdU4mQ91+vAx+GsbSFXX
+         eQSII/np2IyvPgkcLq01ZUR9HaFK5Zo9Ken/Rq6rOKOFo7zYB2lJlqvd6HShmQpYCqZO
+         fJuw==
+X-Forwarded-Encrypted: i=1; AL+hErGGy6+Bmzpej7lNxgr38pgDWhn4CNw+1+a/xCUZZoO2jYEg4GjeJnBUh59Z5T3Qc2sfp2IOeHcERDklgtNn7Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+JyFqupQWNc/3fYncIoX4eTZ2A+PU+Pf1WRnyygi/zRaL5kz+R
+	0ugTu6zDt180ioGwtyD71vtj1x+socx13stQpr2Ltv561hNtrO9kap2H
+X-Gm-Gg: AZFdTZfNzu+MzwX4XbJems3FuJfnMeDRR6wA7Eix8VafGnKKnlxpNefcYZ3iDKfliZH
+	L17HPAP49KCgViHpe3QEZgIS6bEGtAnQHXQ9jynl2WLh9LHRGotr3NFKupT7DX23KtLKNJLoSlD
+	DaipJEV4XosjjtiNly3KO9Eoi/sVLcpH1X5qLC74SHj47MPTb3z0VFpyFlU0GNDD4z3NZz5DWZm
+	PFCx1VPNR0ASbEgOyOTiDuIRiH3+tSp3QEFvjuKZZwW+5IMoNCnwa0mlul3HzV3gxcQkwjv35/D
+	Q2bJ+0Ow08PFpjlMgHuS2CsFqPw7SIJo1zRilQIUBMIxOLnLsv6pMpQ8GQNlVCHi6cjseUckA91
+	qZUuHIfCLxrNDmF1nzy1oDiJMFieeXUNCBrn6Brh5usfyf0qKpGIOYVya1GOml3vHTdOllJC7zp
+	sJTMBERechpTGv01w2yB0hyey453AczZ5tjXN3zPpFcf2k3Yq5fscBx7HAVQq6g0bJV9/2lpv0u
+	TSziApdOsqyijCOaJ8UFy6N4Z38+HSmwN3bJPj7w91MJElYxAPRJP+i21zwfGkZC2i0QKX6PrB+
+	wEPtweKVo8gL++njIKUVEo3Y8Hj63vgkusGNsvbED2RDIgMW81HoJ4pMO75umU3BcSPl21htdbU
+	NAcAH3h8FjDCPBfGO3/HkMgo+DtuTWIcV2g==
+X-Received: by 2002:a05:600c:c096:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bc0ed36f93mr89309545e9.29.1796911495953;
+        Thu, 10 Dec 2026 06:04:55 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c75sm54045965e9.3.2026.12.10.06.04.50
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c75sm54045965e9.3.2026.12.10.06.04.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:04:51 -0800 (PST)
+        Thu, 10 Dec 2026 06:04:55 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Thu, 10 Dec 2026 15:04:24 +0100
-Subject: [PATCH net-next v26 07/15] net: sfp: support deferred module
- insertion
+Date: Thu, 10 Dec 2026 15:04:26 +0100
+Subject: [PATCH net-next v26 09/15] net: phylink: support late PCS provider
+ attach
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phylink-generic-pcs-v26-7-5d6de3c16e33@gmail.com>
+Message-Id: <20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com>
 References: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
 In-Reply-To: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
 To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
@@ -102,20 +102,20 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Christian Marangi <ansuelsmth@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6105; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=P8Dsks4jwstkF3QlpSmTsfvnoZkvCmRdLksZE3iaIb8=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrFwCwrkwwsbg15MUkAXEUERF0zCSWs8aCgo6
- PmNeHbN0s6JATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxqxcAAKCRCsAB0Jrb/q
- 13rjB/4kwfKAR1zC9jMNTwk8+o7mg+6xvvcd3aK+uszT4Mz49KGn2Is/Eq65iyMpx3A01GwtfYr
- gMwQznjV/UZpE86ftLmGqpFtOBKtgr6LL9jgQ6unGiV5CxyY3R2RMrep1EI81OKKtgf8agvMfW7
- FzZ3TU3cgcE+r7HF3krsxol9k1K2CFHohBQbRy7BsAVvnyBtWjLNWke4aje/2Q4e+i6kty7zbZm
- Fq6nxEQqR7cJMU776+pphC7ljwdQIoHDAL3FOqeV76KAWzYgU9qAfggt/NIrKP+tjH9Y+5Wo496
- xiVm3e7qtxcAk8DH3QQkjVaOrQtNDq81tFSp6STd/Df2a60O
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8188; i=ansuelsmth@gmail.com;
+ h=from:subject:message-id; bh=pqhzLHbQBB29NeamBfWs1FUetmZ0IV5cF8LXANjE480=;
+ b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrFx1jpF/IAjX/nERFAvxOZ68JdMOVEVzIbME
+ U7rEG6Za1aJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxqxcQAKCRCsAB0Jrb/q
+ 1/3VCACa9R0ycMoQJl+f0xnDlWwQWnN+Xk0lMbzYVPfXI0TJSb5dlS1/I2nkV6sDXeFwsIxPKIk
+ rMRkcuhqvj75MS9D0cMmwTmHTB4MXHJXQa/K0vKxLlqiqyrLEorSPEVu7+BggW1xIFxaD+YbDGX
+ AzpdsfSZW5Fsl8BPvgTPm9iLT5nXwWoI/X8dkN1dNGAOJpVYk60EyQwTT6rizlcJzZ4mI5+UqpA
+ iDh8LAV32Qyz1d+qeSRtgLEij4i4ZREiiBuCCOFDufNzZ06NqCmRHHsBUNifUKY7OcOBLFQa0sx
+ nOSzZoqYVFx7vIk/QWCUcUnxUYzNc8OI1A1jU+rwPKjX/f9T
 X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
  fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_060454_272700_C4DF3865 
-X-CRM114-Status: GOOD (  22.30  )
+X-CRM114-CacheID: sfid-20261210_060458_301504_95C1AF8C 
+X-CRM114-Status: GOOD (  24.33  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -135,163 +135,245 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for deferring SFP module insertion when the upstream
-device needs a dependency that is not yet available. If module_insert()
-returns -EAGAIN, keep the module in SFP_MOD_WAITDEV with its transmitter
-disabled. Other insertion errors still move the module to SFP_MOD_ERROR.
+Add support for late PCS provider attachment to a phylink instance. Add
+FWNODE_PCS_PROVIDER_ADD to handle the case where a PCS provider becomes
+available after a phylink instance has been created.
 
-Add sfp_upstream_retry_module() to let the upstream retry insertion
-once the dependency becomes available. A successful retry continues
-through the normal module power and link startup sequence.
+The PCS notifier emits FWNODE_PCS_PROVIDER_ADD after registering a provider
+and releasing the provider mutex. Call fwnode_pcs_add_provider() and its
+devm variant with RTNL unlocked since the notifier can take RTNL.
 
-This is needed by phylink when an optical SFP is inserted before the
-PCS provider for its host interface registers.
+On the add event, refresh the phylink PCS list through
+fill_available_pcs(). Attach newly available PCS to the phylink instance
+and refresh supported_interfaces and link capabilities when the list
+changes. If the PCS list changes during creation, finish any pending
+capability updates and SFP retries at the end of phylink_create().
+
+Defer optical SFP insertion with -EAGAIN when none of the module's
+interfaces is currently usable and at least one requires a PCS. Retry
+deferred insertion when a PCS is added to the phylink instance.
+
+If major_config_failed is set on a running instance, the next phylink
+resolve retries interface configuration and reevaluates the autonegotiation
+mode for the selected PCS. A follow-up resolve checks the link state with
+the new configuration, allowing a link torn down by PCS removal to come
+back up.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/sfp-bus.c | 16 ++++++++++++++++
- drivers/net/phy/sfp.c     | 17 +++++++++++++++++
- drivers/net/phy/sfp.h     |  1 +
- include/linux/sfp.h       | 10 ++++++++--
- 4 files changed, 42 insertions(+), 2 deletions(-)
+ drivers/net/pcs/pcs.c            |  4 +++
+ drivers/net/phy/phylink.c        | 64 +++++++++++++++++++++++++++++++++++-----
+ include/linux/pcs/pcs-provider.h |  4 +++
+ include/linux/pcs/pcs.h          |  1 +
+ 4 files changed, 65 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/phy/sfp-bus.c b/drivers/net/phy/sfp-bus.c
-index 8679d27bf1ba..66ac02f91bc0 100644
---- a/drivers/net/phy/sfp-bus.c
-+++ b/drivers/net/phy/sfp-bus.c
-@@ -563,6 +563,22 @@ void sfp_upstream_stop(struct sfp_bus *bus)
- }
- EXPORT_SYMBOL_GPL(sfp_upstream_stop);
+diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+index bddb08adcbac..b18ced144c22 100644
+--- a/drivers/net/pcs/pcs.c
++++ b/drivers/net/pcs/pcs.c
+@@ -71,6 +71,10 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
  
-+/**
-+ * sfp_upstream_retry_module() - Retry deferred module insertion
-+ * @bus: a pointer to the &struct sfp_bus for the module
-+ *
-+ * Ask the socket to retry insertion of a module whose upstream
-+ * module_insert() callback returned -EAGAIN. Call with RTNL held.
-+ */
-+void sfp_upstream_retry_module(struct sfp_bus *bus)
+ 	mutex_unlock(&fwnode_pcs_mutex);
+ 
++	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
++				     FWNODE_PCS_PROVIDER_ADD,
++				     pp);
++
+ 	pr_debug("Added pcs provider from %pfwf\n", fwnode);
+ 
+ 	return pp;
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 10484b865499..0991f0f718c7 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -2720,6 +2720,21 @@ static bool phylink_pcs_changed(struct phylink *pl)
+ 	return true;
+ }
+ 
++static void phylink_sfp_retry_module(struct phylink *pl)
 +{
++	struct sfp_bus *bus;
++
 +	ASSERT_RTNL();
 +
-+	if (bus->registered && bus->socket_ops->retry_module)
-+		bus->socket_ops->retry_module(bus->sfp);
++	if (!pl->netdev)
++		return;
++
++	/* The SFP callbacks publish the attached bus under RTNL */
++	bus = pl->netdev->sfp_bus;
++	if (bus && bus == pl->sfp_bus)
++		sfp_upstream_retry_module(bus);
 +}
-+EXPORT_SYMBOL_GPL(sfp_upstream_retry_module);
 +
- static void sfp_upstream_clear(struct sfp_bus *bus)
+ static int phylink_update_pcs(struct phylink *pl, bool rescan)
  {
- 	bus->upstream_ops = NULL;
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 915156743701..e5ddd62318bf 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -43,6 +43,7 @@ enum {
- 	SFP_E_DEV_DETACH,
- 	SFP_E_DEV_DOWN,
- 	SFP_E_DEV_UP,
-+	SFP_E_UPSTREAM_RETRY,
- 	SFP_E_TX_FAULT,
- 	SFP_E_TX_CLEAR,
- 	SFP_E_LOS_HIGH,
-@@ -111,6 +112,7 @@ static const char * const event_strings[] = {
- 	[SFP_E_DEV_DETACH] = "dev_detach",
- 	[SFP_E_DEV_DOWN] = "dev_down",
- 	[SFP_E_DEV_UP] = "dev_up",
-+	[SFP_E_UPSTREAM_RETRY] = "upstream_retry",
- 	[SFP_E_TX_FAULT] = "tx_fault",
- 	[SFP_E_TX_CLEAR] = "tx_clear",
- 	[SFP_E_LOS_HIGH] = "los_high",
-@@ -2823,6 +2825,10 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
- 		sfp_sm_mod_next(sfp, SFP_MOD_WAITDEV, 0);
- 		fallthrough;
- 	case SFP_MOD_WAITDEV:
-+		if (event != SFP_E_TIMEOUT && event != SFP_E_DEV_ATTACH &&
-+		    event != SFP_E_UPSTREAM_RETRY)
-+			break;
-+
- 		/* Ensure that the device is attached before proceeding */
- 		if (sfp->sm_dev_state < SFP_DEV_DOWN)
- 			break;
-@@ -2830,6 +2836,8 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
- 		/* Report the module insertion to the upstream device */
- 		err = sfp_module_insert(sfp->sfp_bus, &sfp->id,
- 					sfp->quirk);
-+		if (err == -EAGAIN)
-+			break;
- 		if (err < 0) {
- 			sfp_sm_mod_next(sfp, SFP_MOD_ERROR, 0);
- 			break;
-@@ -3091,6 +3099,14 @@ static void sfp_stop(struct sfp *sfp)
- 	sfp_sm_event(sfp, SFP_E_DEV_DOWN);
+ 	struct phylink_config *config = pl->config;
+@@ -2729,6 +2744,7 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 	unsigned int num_pcs, i;
+ 	bool removed = false;
+ 	bool added = false;
++	bool resolve;
+ 	int ret;
+ 
+ 	lockdep_assert_held(&pl->pcs_list_mutex);
+@@ -2744,7 +2760,9 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 		return ret;
+ 	}
+ 
+-	if (rescan) {
++	/* An add notification can fill the PCS list before the initial update */
++	resolve = rescan || !list_empty(&pl->pcs_list);
++	if (resolve) {
+ 		rtnl_lock();
+ 		mutex_lock(&pl->phydev_mutex);
+ 		phydev = pl->phydev;
+@@ -2788,10 +2806,12 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 	}
+ 
+ 	mutex_unlock(&pl->state_mutex);
+-	if (rescan) {
++	if (resolve) {
+ 		if (phydev)
+ 			mutex_unlock(&phydev->lock);
+ 		mutex_unlock(&pl->phydev_mutex);
++		if (rescan && added && ret > 0)
++			phylink_sfp_retry_module(pl);
+ 		rtnl_unlock();
+ 	}
+ 
+@@ -2861,13 +2881,15 @@ static int pcs_provider_notify(struct notifier_block *self,
+ 	bool skip;
+ 	int ret;
+ 
+-	if (val != FWNODE_PCS_PROVIDER_DEL)
++	if (val != FWNODE_PCS_PROVIDER_ADD &&
++	    val != FWNODE_PCS_PROVIDER_DEL)
+ 		return NOTIFY_DONE;
+ 
+ 	mutex_lock(&pl->pcs_list_mutex);
+ 	mutex_lock(&pl->state_mutex);
+ 	skip = pl->pcs_state == PCS_STATE_DETACHING ||
+-		 !phylink_has_provider_pcs(pl, provider);
++	       (val == FWNODE_PCS_PROVIDER_DEL &&
++		!phylink_has_provider_pcs(pl, provider));
+ 	mutex_unlock(&pl->state_mutex);
+ 
+ 	if (skip) {
+@@ -2885,7 +2907,8 @@ static int pcs_provider_notify(struct notifier_block *self,
+ 		 * sure to remove any PCS provided by the provider that is getting
+ 		 * removed. Signal to user and forcefully remove them.
+ 		 */
+-		resolve = phylink_remove_provider_pcs(pl, provider);
++		if (val == FWNODE_PCS_PROVIDER_DEL)
++			resolve = phylink_remove_provider_pcs(pl, provider);
+ 	}
+ 	mutex_unlock(&pl->pcs_list_mutex);
+ 
+@@ -2898,6 +2921,7 @@ static int pcs_provider_notify(struct notifier_block *self,
+ static void phylink_pcs_finish_init(struct phylink *pl)
+ {
+ 	struct phy_device *phy;
++	bool pending;
+ 
+ 	/* SFP module callbacks can run once the upstream is registered */
+ 	if (pl->sfp_bus)
+@@ -2908,7 +2932,8 @@ static void phylink_pcs_finish_init(struct phylink *pl)
+ 		mutex_lock(&phy->lock);
+ 	mutex_lock(&pl->state_mutex);
+ 
+-	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
++	pending = pl->pcs_state == PCS_STATE_INIT_PENDING;
++	if (pending)
+ 		phylink_update_capabilities(pl, &pl->link_config);
+ 	pl->pcs_state = PCS_STATE_DOWN;
+ 
+@@ -2916,8 +2941,11 @@ static void phylink_pcs_finish_init(struct phylink *pl)
+ 	if (phy)
+ 		mutex_unlock(&phy->lock);
+ 	mutex_unlock(&pl->phydev_mutex);
+-	if (pl->sfp_bus)
++	if (pl->sfp_bus) {
++		if (pending)
++			phylink_sfp_retry_module(pl);
+ 		rtnl_unlock();
++	}
  }
  
-+static void sfp_retry_module(struct sfp *sfp)
-+{
-+	mutex_lock(&sfp->sm_mutex);
-+	if (sfp->sm_mod_state == SFP_MOD_WAITDEV)
-+		__sfp_sm_event(sfp, SFP_E_UPSTREAM_RETRY);
-+	mutex_unlock(&sfp->sm_mutex);
-+}
-+
- static void sfp_set_signal_rate(struct sfp *sfp, unsigned int rate_kbd)
+ static void phylink_detach_pcss(struct phylink *pl)
+@@ -4964,6 +4992,7 @@ static int phylink_sfp_module_insert(void *upstream,
  {
- 	unsigned int set;
-@@ -3189,6 +3205,7 @@ static const struct sfp_socket_ops sfp_module_ops = {
- 	.detach = sfp_detach,
- 	.start = sfp_start,
- 	.stop = sfp_stop,
-+	.retry_module = sfp_retry_module,
- 	.set_signal_rate = sfp_set_signal_rate,
- 	.module_info = sfp_module_info,
- 	.module_eeprom = sfp_module_eeprom,
-diff --git a/drivers/net/phy/sfp.h b/drivers/net/phy/sfp.h
-index 19fe29d844a1..de0b89f6fbca 100644
---- a/drivers/net/phy/sfp.h
-+++ b/drivers/net/phy/sfp.h
-@@ -20,6 +20,7 @@ struct sfp_socket_ops {
- 	void (*detach)(struct sfp *sfp);
- 	void (*start)(struct sfp *sfp);
- 	void (*stop)(struct sfp *sfp);
-+	void (*retry_module)(struct sfp *sfp);
- 	void (*set_signal_rate)(struct sfp *sfp, unsigned int rate_kbd);
- 	int (*module_info)(struct sfp *sfp, struct ethtool_modinfo *modinfo);
- 	int (*module_eeprom)(struct sfp *sfp, struct ethtool_eeprom *ee,
-diff --git a/include/linux/sfp.h b/include/linux/sfp.h
-index 5c71945a5e4d..7fd4ebf1c74f 100644
---- a/include/linux/sfp.h
-+++ b/include/linux/sfp.h
-@@ -550,8 +550,9 @@ struct sfp_module_caps {
-  * @detach: called when the sfp socket driver is unbound from the upstream
-  *   (mandatory).
-  * @module_insert: called after a module has been detected to determine
-- *   whether the module is supported for the upstream device.
-- * @module_remove: called after the module has been removed.
-+ *   whether the module is supported for the upstream device. Return
-+ *   -EAGAIN to defer insertion until sfp_upstream_retry_module() is called.
-+ * @module_remove: called after a successfully inserted module is removed.
-  * @module_start: called after the PHY probe step
-  * @module_stop: called before the PHY is removed
-  * @link_down: called when the link is non-operational for whatever
-@@ -588,6 +589,7 @@ int sfp_get_module_eeprom_by_page(struct sfp_bus *bus,
- 				  struct netlink_ext_ack *extack);
- void sfp_upstream_start(struct sfp_bus *bus);
- void sfp_upstream_stop(struct sfp_bus *bus);
-+void sfp_upstream_retry_module(struct sfp_bus *bus);
- void sfp_upstream_set_signal_rate(struct sfp_bus *bus, unsigned int rate_kbd);
- void sfp_bus_put(struct sfp_bus *bus);
- struct sfp_bus *sfp_bus_find_fwnode(const struct fwnode_handle *fwnode);
-@@ -635,6 +637,10 @@ static inline void sfp_upstream_stop(struct sfp_bus *bus)
- {
- }
+ 	const struct sfp_module_caps *caps;
+ 	struct phylink *pl = upstream;
++	bool defer = false;
  
-+static inline void sfp_upstream_retry_module(struct sfp_bus *bus)
-+{
-+}
+ 	ASSERT_RTNL();
+ 
+@@ -4973,11 +5002,30 @@ static int phylink_sfp_module_insert(void *upstream,
+ 	phylink_sfp_clear_capabilities(pl);
+ 	/* Start each module with a fresh advertisement. */
+ 	linkmode_zero(pl->user_disabled_advertising);
 +
- static inline void sfp_upstream_set_signal_rate(struct sfp_bus *bus,
- 						unsigned int rate_kbd)
- {
++	if (!bitmap_intersects(caps->interfaces, pl->supported_interfaces,
++			       PHY_INTERFACE_MODE_MAX)) {
++		bool needs_pcs;
++
++		needs_pcs = bitmap_intersects(caps->interfaces,
++					      pl->config->pcs_interfaces,
++					      PHY_INTERFACE_MODE_MAX);
++
++		/* A late PCS may provide the module's only usable interface. */
++		if (needs_pcs)
++			defer = list_count_nodes(&pl->pcs_list) <
++				pl->config->num_possible_pcs;
++	}
++
+ 	/* Keep interface selection available while waiting for PHY probing. */
+-	if (caps->may_have_phy)
++	if (!defer && caps->may_have_phy)
+ 		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
++
+ 	mutex_unlock(&pl->state_mutex);
+ 
++	if (defer)
++		return -EAGAIN;
++
+ 	pl->sfp_may_have_phy = caps->may_have_phy;
+ 	pl->sfp_port = caps->port;
+ 
+diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+index 368c8bb1fd1a..78849209b1d1 100644
+--- a/include/linux/pcs/pcs-provider.h
++++ b/include/linux/pcs/pcs-provider.h
+@@ -35,6 +35,8 @@ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspe
+  * A PCS object belongs to one provider and must remain valid until that
+  * provider is removed.
+  *
++ * Call without holding RTNL.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+@@ -76,6 +78,8 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+  * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
+  * fwnode_pcs_del_provider() before shutting down the hardware.
+  *
++ * Call without holding RTNL.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+index 67664b747842..ab327fbece07 100644
+--- a/include/linux/pcs/pcs.h
++++ b/include/linux/pcs/pcs.h
+@@ -6,6 +6,7 @@
+ #include <linux/phylink.h>
+ 
+ enum fwnode_pcs_notify_event {
++	FWNODE_PCS_PROVIDER_ADD,
+ 	FWNODE_PCS_PROVIDER_DEL,
+ };
+ 
 
 -- 
 2.55.0
