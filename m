@@ -2,83 +2,183 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF5E606A323
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 05:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F83606A323
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 07:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3scTLaY4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GFfxS1Y9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=onotZG8A;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YtR0xI0o;
+	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=fxa55n56
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:
-	From:Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=; b=3scTLaY4kWnYraghhUKDPndtbG
-	YaeBH4rHZKs9DlcwHGDV+wNXfirvILR27CuKzfCUFmkr6+oo2PUPjBYDABPrLqQBAEUfQdPNBPe9Q
-	tVdAuoBqb7XIoXuNckgtU9OnvDI3yQSSr4aHkiN3aCA8ccTKC/fUeLwVrNaxdGRETgVx0xbLMnZ12
-	J3tefvba6FtrtQR/zOhV9gT7vgCOaVFJo9OR4Rb0thv/c3k208Iff0mWZc67aml2tZsXB/l4f8P0/
-	Tw7xKAjdELXaykRTKwJmWK+CId5HgsWTw6UNiOZ9dbBpfifglSIBV9LI6qkI2VwVD9wKHco7GyzO3
-	a6YdfZWg==;
+	bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=; b=onotZG8AeNv8nEK3iyMe2tK/8J
+	OJ7zja59Debc3KRXiEb5Z+mqWCyNkyqu40LE8VRP//wxAGZb5rrM3u8U/NE8sctvSDfcDuoUqIAyN
+	La3OxQuvYpmhJ/9KWAc3BYe5th8BNtTJ8r15axRk1X4iQP+vgyotXKTygB0XzAbsHP6ddLaBUaPjy
+	SEuFKBob7Y1rdDIgQvGFrrgGhrOlaXMMBtaTzVu09Wf1eqrL9sbuDRnlz3H2kU2jYxK+0BdXKF/LD
+	5QmrVZu7Mfw2F7jCuCsGNVeJCOPsvd0KJFoccQOwoy9FdZE1aO+O4LAOilde214o9i2+sEfRzNrRR
+	G8/XndkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX1f-0000000Dv8Q-1wbV;
-	Thu, 10 Dec 2026 05:49:07 +0000
-Received: from mail-oa1-x45.google.com ([2001:4860:4864:20::45])
+	id 1xbYFm-0000000E14H-0BDZ;
+	Thu, 10 Dec 2026 07:07:46 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX1c-0000000Dv5d-3a1m
-	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 05:49:06 +0000
-Received: by mail-oa1-x45.google.com with SMTP id 586e51a60fabf-464fb819ac5so1432722fac.1
-        for <linux-mediatek@lists.infradead.org>; Wed, 09 Dec 2026 21:49:03 -0800 (PST)
+	id 1xbYFj-0000000E13q-2nfK;
+	Thu, 10 Dec 2026 07:07:44 +0000
+X-UUID: 62e2a542f46811f1a36277631523a8d6-20261210
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+	b=YtR0xI0okjVDpw2ur/R+XBTgvILZof82Nw+zYn2hucHNznsU7A9kXc8MHmN4cotUmvCyw9wjn4muv6cf06HFrfL9a/iYuoqxCGksWxRVpSJHCF+0wZs/XY1cr9FFmRvKFGAW1zA+GAeDis8gIYn1A95YrB3/VOFhA6dwjyVw1Sw=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:e855cf45-b11e-44ff-a008-8103895444ce,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:a8c4df8f-63ee-4aa9-ba42-3c3441d9899d,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
+	:-5,Content:0|15|51|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 62e2a542f46811f1a36277631523a8d6-20261210
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 4648261; Thu, 10 Dec 2026 00:07:39 -0700
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 15:07:37 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 10 Dec 2026 15:07:37 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FNkXg+yibAW0Rblb6H97SBRZhRi/TFb3/HPGjNo6fOAN6W4Yi61NUNuAufTDQbHIq3DMelX9wyJXQwJyK3gygsptcz673SXvR8CoYfswkuNnTHPBm0GgA2qAbGAgCgw8Da1yw50Wv30RrvFjHW3du45ffDoRNTbKDvOHYgEiIl2rM0KmU5BzjbDG3jhsK1nOESEAHmTgG9iE0otpK3EOe6Sb/7FjfPtINtvDxOQff+U38HOKYmrIqiYU6yulO26j16Ep8gEILN88Gko7N44/sO0pN7aSo5Kahw2fCtUiVXUrXPABnvUoBHx8jutaYVs4D560wYz0B9w5vLBhg8DgIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+ b=XeVJY+VdYZGasvig0GYFU1Zw+Ck8ig/lJlqccHCA5GVLCXRkuSWZvToYcMcKI2U5SbbEC+3PJPXQsYtJqOyOyfCQRtK9DayPY4E1TEHVGkqlK0IDOK5iNyRXBkDPMNzBya4KF2ApIQzur4OhgYnJ0pEe2ndDkYQMJB0AYvR6Br/OtnR9TxAs5TzZKB+wowSA1TebHeRyHKs8OJjWmDAJcG6/b/eI3N8Kom5VkXcJSE7AzCpBCEM+YpQiINWDAqC0WB2CIrY2V40scMRQqoUNqszm8aVX81xmzk9eBaASrcCUo96kj2FUtP526JtepKWwEjXNX9ZhzyloZy8l3iM0zA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796881743; x=1797486543; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=;
-        b=GFfxS1Y9U4vNZok2RZ3ANZl8huNggrxCz4jZLwgpcIrg4L4Z+2zVyGNcP0fvFaRjEq
-         EZm3r/dg5VXSwCNpLt8EyXfDGPsTxK1EL8IQ8oQVJdq1iVfn3q5fK5ay2uK+xDHoThp5
-         kkwtvYzFl6L7gkYjHtka2yRpw5W4xssgUQf6fQn0Nol17tcIthzcq/RPQ6K/K/1K+Urn
-         W0VOp5+aQ10qzMedJy6JsVBIewKLLQFybizjIvH8BdB3NVUCzMWlSVv7gXUeXBILfkDh
-         u25W7xnpIq4licRH97quGoO4gHMvDoI1xX5pqTxKYBlVgOU4X2TimfQjWnIQwX0q/KLP
-         Do7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881743; x=1797486543;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=;
-        b=mG4q0U4TM6ohXz2CQ/xQQL2q8XyagcW0FH735KHthehhzzo8Cw/bdZ/Bpq5Z8mOaw1
-         87KJQFuan6r/aIBQqohOFeQIcovJplnX+7ofpYHTAF1Ps4yjCKfGYVDAxCD2Aoz4JF4j
-         PQQEyD6ydzGYesBYqgUuJk44MijBzBdaKHd2Jgmp7IRl/lx3+lLIOEINl3hW8lJ5QLPb
-         SM5hR43g1dcxdwY8ondSnlVnQ4PsTVd4+qh4FlJKxVuU4NjATVXaXE+FWWT5UkdraeUk
-         iNUN4nZtin12HLcxdCXNpnOrevACv96I4hnpWHX+IdT8I/RRQNvEFXVAuuNJ5PhSUKRV
-         Hu3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGrLbfY8nAihHYqZ37NovPBxsmE9Di2z+HUFjRd0FdPN14VEuIPm4TzFNoSkAiY51WwMFw7tAtpiVZxn1+1qg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFQo8NlV24qrKHrWIBEy/eIyAfZQ9jM5DymflqKkny9ZJTk3ioC
-	ZJ5Ab+5x0HWVJr1ZNZmuZRmpwhAdq/ndn7cQFyJX+YW7C5ssFFEv8hqA5udOADbiVkSkzHD18wL
-	YKJlg0FrU9Q==
-X-Received: from oaqu2-n1.prod.google.com ([2002:a05:6870:b042:10b0:49e:2cc3:427])
- (user=yidilin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:384e:b0:4b6:6128:a387
- with SMTP id 586e51a60fabf-4f50ca83863mr3917231fac.2.1796881742549; Wed, 09
- Dec 2026 21:49:02 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:48:45 +0800
-In-Reply-To: <20261112061736.4014993-1-yidilin@google.com>
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+ b=fxa55n56JJ61Oe0JbQl20CJNfjk9DJmqg2vsJLFMezYY6L1D5G3FVabqPwRt+KsNaohuf2kTyZinyWPrBauHp4VLgEwn2yAUYyZ548eVgIWHHOFyC/Js/w0liRNF13ixOQLRnweDJbvqNOErx5BaytbQmSrp01NmeMUS8HK6TxM=
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
+ by SE3PR03MB9356.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 07:07:24 +0000
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 07:07:24 +0000
+From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
+To: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
+CC: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "westeri@kernel.org"
+	<westeri@kernel.org>, "gregkh@linuxfoundation.org"
+	<gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
+	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
+	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
+Thread-Topic: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
+Thread-Index: AQHdhJNnrS9lFEkYhECghNVXb+FR67dUP4UAgAGgPAA=
+Date: Thu, 10 Dec 2026 07:07:24 +0000
+Message-ID: <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	 <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+	 <20261209061258.GC210128@black.igk.intel.com>
+In-Reply-To: <20261209061258.GC210128@black.igk.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|SE3PR03MB9356:EE_
+x-ms-publictraffictype: Email
+client-request-id: 7f7cc42e-5c90-4dda-99a1-27a562654b39
+request-id: 0f9dd9a1-a522-4186-4a39-08df568c3dc9
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|366016|1800799024|56012099006|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|261102123227099003|261102130727099003|10067099003|261021121427099003|261026121527099003;
+x-microsoft-antispam-message-info: Tm/hd7bRDAuF1JL6ugfE5SLEeU+Rf7c8QptqJiGGN0pf82+EwJw+8X/4yZciqwDor8pmRgzGYb00NvWyf8lzgz7o7K2X4d3YKLmTq8wazjAr5BPfli5+6FFDGRHKSv4D7RO0Ty8hX5NdX+IVpA/fZBT5th5WtFYCVUTSEjqCxhJkro6xWD2YGHdTZI2m6Xl8uUwu59ZKwER4o8eLPj1Sj+UjXaY1S72G+cnuJGmCRytOZSqh2ij8ejvpcGx3lmMLi+FLVPDjtZaYxT8mQEfZFVCgTy85Pxq3IFvjeHOTGG6kaIkX7cjrq0a8aySnv58PRz2nCM7nK0QeH+zZeykB+Y/jQmVpwJ7AnbfWaZsAbFPgIkQXH33w4/Oum+UxO9A6i3WHRxv1sxmHneOHCbsCSVC7FiPXZVvbxUw3FOukmh4Q7ZOXbG0ltl7P0C+I/exGibFY7lJSNzzVAbJ0F5lElweKRmHf8tK98l1tnjyz/Oaj9ey66VkUv/Bhjhuo96ywwor3LfBSdGgI8vMYyFV1+AMMYfl7KMBuSdTSIQhlfSysJ9jqCelsPzMWzJXtu32KzWNT1aCm0ml6ZwGCEQeSlZvG26R3OGKnuoOGsNLY3AXgA+Q3RtWrSDkO9JlGVlaMZKucG1xF06VTM2kz2ahYnCPEKQ61j55Wvc5rVCmtl7c=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261102130727099003)(10067099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eWRkUVFQOFVnQUcxT3RHd2lHTEk0QmVwZWpyOW1KWllmbWJIQ0cwd2I3UitP?=
+ =?utf-8?B?QkFLZzk0SGd3SW9WaXZhUWtKWG1UVExwQlhjbGNkOEo3YXpSRFJaQTFQcElZ?=
+ =?utf-8?B?bnZvTWFnRnQ0WktKSUVzeEhWMUErU21PRDRZLzkrbm1Td0pId1pVMmhWUCtL?=
+ =?utf-8?B?cjFNZEJzNkJUUkQ0R2dQYklmcEtic3lGbW44M0dBYmRwNXoxT1I3Yng3YzVF?=
+ =?utf-8?B?eXRHYWs4emIzUTQvZmpyeG9Wc3AvU0FPdjNEN2JEbkgxcW93U2N1Y1g5eGNE?=
+ =?utf-8?B?VVBHOHVoeEVibjVWRjlBQ1Z0ZW1QSEdGb1I0ZzNmSUpLb2d4b2xLSlZIWjlO?=
+ =?utf-8?B?NU1kR1FicTNMV1AwRVZOVENsaUJPbGZCazgzWU9lWlgvUEY5VWVjZDVCZXlC?=
+ =?utf-8?B?VEhaYzZ5ZmlzaDYzQmNNRkxUNDY5KzFWWXR2VyszNE1zTlpKZVpBcGRDblps?=
+ =?utf-8?B?U1pxclg2eVVNaitTMDlUMG80MVh5NTJLK2VFK2JLVXkyeXY4dHVTYytpVjhx?=
+ =?utf-8?B?SjBscCtqMklNOUkyMk5RZVpvLzhOVkgwZzl6NkQ5T01CWXpGQzNZM0NiOHFo?=
+ =?utf-8?B?YjVaZDZYUElqcDBiRklFNTgvc0tjTys1cGVVMmNiYUNRZi93MVRJVURmbTh1?=
+ =?utf-8?B?aE9pRzMvdHEwQmVISW8vMTMzaDJRbkUxY0RxWGFMZG1oOWkxYzlqNGtWcVA0?=
+ =?utf-8?B?OVJvd2RHbmliWWJMeTdXU3QwazdDTXN6NjJ3QVZEdzI1M25GVHI3MldnSHpR?=
+ =?utf-8?B?OEJaa2R6SjAzb2dGSHA2Mng2ZGxUL0MycDluejJWZkFQRjI1RGJ5QTVEWlpt?=
+ =?utf-8?B?Ri9vT1JUTStNOXVqbmVSQUhpTlRxSUVCNitDMlpIRWpoM3IwdWIyNkFjLzZ5?=
+ =?utf-8?B?enpodzI5NHAyNEVDTG9xc3hJUmM0Ym1hWUYvVHEyaXpndlhoRlozOWduOG9l?=
+ =?utf-8?B?RUN4enhMQ3dQWWdDTkM1Q01SdG9wS3FTZkZWYmRDcUx3NG1YeFdUS0U3Qm13?=
+ =?utf-8?B?OWZ1TkJacFBHVGQ4cytjWENnd3BNeHBjWTBGR1d1OS8wT2syUFE0bXlvT0p6?=
+ =?utf-8?B?Q1ppeDd5dis3NHpNSGZjTi9LNTRHbVdCYmQwUUZUTUNvQWVFWEpWd3o1VzFm?=
+ =?utf-8?B?SHJiR0w0b2NMc0RxRXJvWEw0dzJHZnRKN2hLbmJIWUJvU1VCbTBpdnJIbjR2?=
+ =?utf-8?B?eXpseWlzdVliTTRnWDU5Ui93MnBSSUNUNEYyVnF2WXEwTGNqSDdMMUUyMnhq?=
+ =?utf-8?B?ajIwUGxRL0V4cDkxK3ZQbU9YdlpMaUdPM3JFSCtucHcwci9NaWVMR3RnYWNj?=
+ =?utf-8?B?OUlML1VGS0lKT25MM2VvY1JuYlBpbkZFdWdWTDY2YW83cFE4NnFwMi83N2pL?=
+ =?utf-8?B?WFNYVjZrZnVROG8reTZ2c25lVSthU0huRGtyK3dZOWZucEdIRnpWMmdkT1h3?=
+ =?utf-8?B?dHRPMlV2cGJpcHlaL0dDbitpZ0E2cVZmVzhOUndtaWxJQjdMM050SlJRQ2hU?=
+ =?utf-8?B?M3lwNGlpaktaZFR2eEhWSGhZMnd6dmc5VE5qRXAzTURRTzZNZ3prNTZSWUF3?=
+ =?utf-8?B?MDRCSEQ0dCtiUmp0ZTFIc2cxOGF5SEpwa2lCdStjM1B4bDNXdW44U2ZiZFBE?=
+ =?utf-8?B?SUxmVXR1UTVsWEdZUHliaURqZ3dBRk00Skd3ZjNDTkNSNFVZaU1CNk9jRnVz?=
+ =?utf-8?B?MzNhMzZvYlI4b21RbXA2Mk1xZzFOTWVDbUhocXlVK1lTb29kRkg5WDVjZVBh?=
+ =?utf-8?B?M2E3Ykg2T1duN1k4RmZGU05jTVVlTTMrdFY5eVBWYk5OcDNFc0ovWVdUSlFE?=
+ =?utf-8?B?UHRjSXdEUXNsR2dqbWFkaVpFd1FVbkpSUGZnWjc4NTl2VlRPYjQyWTN1MzRF?=
+ =?utf-8?B?QVlsVEZBVTJxK3g3VnMvWU9FeCtBdFpBMTYwd3NtcXBzWG9KUTNJRkFoeWJG?=
+ =?utf-8?B?c0NGNVloQlhJaVNGWExmWjBlQjdrbGNQU0hza3RJcG9IMERCaTgzais4TGQw?=
+ =?utf-8?B?TzA5NFVxcGlWdmppUnZEVTF0d3J4QUJ2WVZZM3BvMHFHcTdwMXlRcEhyMjRC?=
+ =?utf-8?B?Y1BwQTNjUzN5ZGdxUnh2eGVtK0tON2lRZ1VXYmxDOHROR3RlL0dGcUlGMlh5?=
+ =?utf-8?B?ak1kUk1SdnJHQkxIWXVJL010bmhpdEJrQkFib3Z1c2kwQ01kTERXOXJGZUZZ?=
+ =?utf-8?B?NHF1NnRqYVlJdDUzMkZiUlV2LzZSbHZrODJJMkluTzlHRTZPZVVpSTJObG54?=
+ =?utf-8?B?SlFPU0pWRjZORmFYNHZlWVlrLytDMDVLRCsyMFFkRDg5NjhRenFDMjQ3K2Y4?=
+ =?utf-8?B?ZG1OandvVXNjNkkyY3VWODNsSUhEV3JWUlZvWFBWamd5Y3FxMmpGU1paZkdN?=
+ =?utf-8?Q?Qx4G/iHMTceASfM4=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <739EB636EAEF714EB64A03F27B7DEDA8@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261112061736.4014993-1-yidilin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210054845.1646409-3-yidilin@google.com>
-Subject: [PATCH v2 2/2] drm/mediatek: dp: Wait for the complete AUX reply
- before reading it
-From: Yidi Lin <yidilin@google.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: Ev0PmKx1lHfxZjG2rBLYD+igCXGgFcG7oNDOiDu6AIA4WLDrJCh9y9nBaV8k3pl6yjo6sM5c+d1eDRp512E3IG8yGbDCy76MXh/ow+xNetZzgRex40FeVAA+1TNVIrhGcfE8EwjPz+UyU6GBGFopenKH3aBmWcTyXFWyQQzWsRr3CkPkYiFp74R3Ex1Wx+PL01s+zmLCcQhG2nbS7hm1n9dq7LRM0DIzkQoNdO0XNA2sQE0Quy9h03xJjzrgrmMhOKtXXTPUGnhosjjo0PeR3eHRVottQKOD92jqgDVqeg84nJLS5wWDEn9A8bkfWnw711WmmPzol82L5EdNLiEjbg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f9dd9a1-a522-4186-4a39-08df568c3dc9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 07:07:24.1755
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 3WfDjtRuzMpvVMqN4kt8zZIQdJAfSTYiloSLeyqWDC3lvcuDCto57m4F9Z5yHJ/35xLNyeH0k2A7quHjtYyZfA5blet6IBwissPSh3aqF6w=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR03MB9356
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_214904_922264_9D8E1BB0 
-X-CRM114-Status: GOOD (  20.95  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261209_230743_756684_4DE69B4C 
+X-CRM114-Status: GOOD (  18.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,215 +188,38 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Cc: Simona Vetter <simona@ffwll.ch>, Yidi Lin <yidilin@google.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Matthias Brugger <matthias.bgg@gmail.com>, linux-mediatek@lists.infradead.org, CK Hu <ck.hu@mediatek.com>, David Airlie <airlied@gmail.com>, linux-arm-kernel@lists.infradead.org, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_dp_aux_wait_for_completion() returns for a read as soon as the RX
-FIFO write pointer is non-zero, i.e. when the first byte of the reply
-has arrived. The rest of the reply is still on the AUX line, so
-mtk_dp_aux_read_rx_fifo() sleeps 500-1000 us before reading each byte
-of an I2C-over-AUX reply and 100-200 us before each byte of a native
-reply. The FIFO is drained this way even for DEFER replies, which carry
-no data.
-
-A 16-byte EDID read therefore takes about 16 ms, although the reply is
-complete within about 300 us of the request.
-
-Wait for the AUX receive-complete interrupt status instead, which the
-write path already relies on, and drain the RX FIFO without delays.
-Poll every 20 us instead of every 100-500 us.
-
-The 400 us timeout status does not mean that no reply came. The
-controller's timeout counter starts when the request has been sent and
-is only stopped by receive-complete, whereas the DP AUX Reply Timeout
-is reset when the reply starts (DP v1.4a, section 2.8.2). A CSOT
-MNB601LS1-6 eDP panel starts replying about 275 us after the request,
-within the 300 us the DP spec allows the sink. A 16-byte reply then ends
-about 440 us after the request, past the ~429 us the default threshold
-allows, so the timeout status is raised while the reply is still being
-received and receive-complete follows. Only treat the timeout as a
-failure if neither the reply command nor any reply data has been
-received.
-
-Reading the 256-byte EDID through the DP AUX DDC adapter drops from 266
-to 6.5 ms on an MT8189 Chromebook, and from 547 to 23 ms on an MT8196
-Chromebook whose panel defers every 16-byte read once. A 16-byte DPCD
-read drops from about 4.7 to 0.5 ms.
-
-Signed-off-by: Yidi Lin <yidilin@google.com>
----
-Changes in v2:
-- Only treat the 400 us timeout status as a failure if neither the reply
-  command nor any reply data has been received. v1 failed all 15/16-byte
-  reads on an eDP panel that starts its reply late, but within the DP
-  spec.
-- Complete on the AUX, EDID or MCCS receive-complete status (from
-  patch 1).
-- Dropped the Reviewed-by tags from v1, since the timeout handling
-  changed.
-- Link to v1: https://lore.kernel.org/r/20261112061736.4014993-1-yidilin@google.com
-
- drivers/gpu/drm/mediatek/mtk_dp.c | 94 +++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index bb1c323a6ad3c..5b24a2de7c3ae 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -45,7 +45,8 @@
- #define MTK_DP_4P1T 4
- #define MTK_DP_HDE 2
- #define MTK_DP_PIX_PER_ADDR 2
--#define MTK_DP_AUX_WAIT_REPLY_COUNT 20
-+#define MTK_DP_AUX_POLL_US 20
-+#define MTK_DP_AUX_TIMEOUT_US 10000
- #define MTK_DP_AUX_RECV_DONE (AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0 | \
- 			      AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0 | \
- 			      AUX_RX_MCCS_RECV_COMPLETE_IRQ_AUX_TX_P0)
-@@ -828,20 +829,18 @@ static void mtk_dp_aux_fill_write_fifo(struct mtk_dp *mtk_dp, u8 *buf,
- }
- 
- static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
--				    size_t length, int read_delay)
-+				    size_t length)
- {
- 	int read_pos;
- 
- 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
- 			   0, AUX_RD_MODE_AUX_TX_P0_MASK);
- 
-+	/* The complete reply is in the RX FIFO, so read it without delays. */
- 	for (read_pos = 0; read_pos < length; read_pos++) {
- 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
- 				   AUX_RX_FIFO_READ_PULSE_TX_P0,
- 				   AUX_RX_FIFO_READ_PULSE_TX_P0);
--
--		/* Hardware needs time to update the data */
--		usleep_range(read_delay, read_delay * 2);
- 		buf[read_pos] = (u8)(mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3620) &
- 				     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_MASK);
- 	}
-@@ -867,39 +866,60 @@ static void mtk_dp_aux_set_length(struct mtk_dp *mtk_dp, size_t length)
- 	}
- }
- 
--static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
-+static bool mtk_dp_aux_reply_done(struct mtk_dp *mtk_dp, u32 aux_irq_status)
- {
--	int wait_reply = MTK_DP_AUX_WAIT_REPLY_COUNT;
-+	u32 fifo_status;
- 
--	while (--wait_reply) {
--		u32 aux_irq_status;
-+	/*
-+	 * Which receive-complete status is raised depends on the reply code:
-+	 * AUX_NACK and AUX_DEFER replies only raise the AUX one, I2C_NACK and
-+	 * I2C_DEFER replies do not raise it, and ACK replies raise all of them.
-+	 * Accept any of them.
-+	 */
-+	if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
-+		return true;
- 
--		if (is_read) {
--			u32 fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
-+	if (!(aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0))
-+		return false;
- 
--			if (fifo_status &
--			    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
--			     AUX_RX_FIFO_FULL_AUX_TX_P0_MASK)) {
--				return 0;
--			}
--		}
-+	/*
-+	 * The 400 us timeout counter starts when the request has been sent
-+	 * and is only stopped by receive-complete, not when the reply starts.
-+	 * A sink that starts its reply late, but within the DP reply timeout,
-+	 * can still be sending data when it expires, and receive-complete
-+	 * follows at the end of the reply. Only treat the timeout as a failure
-+	 * if no reply has started, i.e. neither the reply command nor any
-+	 * reply data has been received.
-+	 */
-+	if (aux_irq_status & AUX_RX_CMD_RECV_IRQ_AUX_TX_P0)
-+		return false;
- 
--		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
--		/*
--		 * Which receive-complete status is raised depends on the reply code:
--		 * AUX_NACK and AUX_DEFER replies only raise the AUX one, I2C_NACK and
--		 * I2C_DEFER replies do not raise it, and ACK replies raise all of them.
--		 * Accept any of them.
--		 */
--		if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
--			return 0;
-+	fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
- 
--		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0)
--			return -ETIMEDOUT;
-+	return !(fifo_status & (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
-+				AUX_RX_FIFO_FULL_AUX_TX_P0_MASK));
-+}
- 
--		/* Give the hardware a chance to reach completion before retrying */
--		usleep_range(100, 500);
--	}
-+static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp)
-+{
-+	u32 aux_irq_status;
-+	int ret;
-+
-+	/*
-+	 * Wait until the whole reply has been received. The RX FIFO write
-+	 * pointer becomes non-zero as soon as the first byte of the reply
-+	 * arrives, while the rest of the reply is still on the AUX line, so
-+	 * it cannot be used to tell that the reply is complete.
-+	 */
-+	ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_AUX_P0_3640,
-+				       aux_irq_status,
-+				       mtk_dp_aux_reply_done(mtk_dp, aux_irq_status),
-+				       MTK_DP_AUX_POLL_US, MTK_DP_AUX_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
-+		return 0;
- 
- 	return -ETIMEDOUT;
- }
-@@ -937,7 +957,7 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
- 	mtk_dp_aux_request_ready(mtk_dp);
- 
- 	/* Wait for feedback from sink device. */
--	ret = mtk_dp_aux_wait_for_completion(mtk_dp, is_read);
-+	ret = mtk_dp_aux_wait_for_completion(mtk_dp);
- 
- 	*reply_cmd = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3624) &
- 		     AUX_RX_REPLY_COMMAND_AUX_TX_P0_MASK;
-@@ -961,15 +981,7 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
- 				   AUX_TX_AUXTX_OV_EN_AUX_TX_P0_MASK |
- 				   AUX_RESERVED_RW_0_AUX_TX_P0_MASK);
- 	} else if (is_read) {
--		int read_delay;
--
--		if (cmd == (DP_AUX_I2C_READ | DP_AUX_I2C_MOT) ||
--		    cmd == DP_AUX_I2C_READ)
--			read_delay = 500;
--		else
--			read_delay = 100;
--
--		mtk_dp_aux_read_rx_fifo(mtk_dp, buf, length, read_delay);
-+		mtk_dp_aux_read_rx_fifo(mtk_dp, buf, length);
- 	}
- 
- 	return 0;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+SGksDQoNCk9uIOS4iSwgMjAyNi0xMi0wOSBhdCAwNzoxMiArMDEwMCwgTWlrYSBXZXN0ZXJiZXJn
+IHdyb3RlOg0KPiBIaSwNCj4gDQo+IE9uIFNhdCwgRGVjIDA1LCAyMDI2IGF0IDA0OjMzOjM0UE0g
+KzA4MDAsIENodW5mZW5nIFl1biB3cm90ZToNCj4gPiBGcm9tOiBLb25yYWQgRHliY2lvIDxrb25y
+YWQuZHliY2lvQG9zcy5xdWFsY29tbS5jb20+DQo+ID4gDQo+ID4gwqANCj4gPiArb2JqLSR7Q09O
+RklHX1VTQjRfUENJfSArPSB0aHVuZGVyYm9sdF9wY2kubw0KPiA+ICt0aHVuZGVyYm9sdF9wY2kt
+eSA6PSBwY2kubyBpY20ubw0KPiA+ICsNCj4gPiDCoHRodW5kZXJib2x0LSR7Q09ORklHX0FDUEl9
+ICs9IGFjcGkubw0KPiA+IMKgdGh1bmRlcmJvbHQtJChDT05GSUdfREVCVUdfRlMpICs9IGRlYnVn
+ZnMubw0KPiA+IMKgdGh1bmRlcmJvbHQtJChDT05GSUdfVVNCNF9DT05GSUdGUykgKz0gY29uZmln
+ZnMubw0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3RodW5kZXJib2x0L2N0bC5jIGIvZHJpdmVy
+cy90aHVuZGVyYm9sdC9jdGwuYw0KPiA+IGluZGV4IDk2NTk4OGIxODYwOC4uOTY3MTdhMGE5NGIx
+IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvdGh1bmRlcmJvbHQvY3RsLmMNCj4gPiArKysgYi9k
+cml2ZXJzL3RodW5kZXJib2x0L2N0bC5jDQo+ID4gQEAgLTksNyArOSw2IEBADQo+ID4gwqAjaW5j
+bHVkZSA8bGludXgvY3JjMzIuaD4NCj4gPiDCoCNpbmNsdWRlIDxsaW51eC9kZWxheS5oPg0KPiA+
+IMKgI2luY2x1ZGUgPGxpbnV4L3NsYWIuaD4NCj4gPiAtI2luY2x1ZGUgPGxpbnV4L3BjaS5oPg0K
+PiA+IMKgI2luY2x1ZGUgPGxpbnV4L2RtYXBvb2wuaD4NCj4gPiDCoCNpbmNsdWRlIDxsaW51eC93
+b3JrcXVldWUuaD4NCj4gPiDCoA0KPiA+IEBAIC05Niw2ICs5NSw3IEBAIHN0cnVjdCB0Yl9jZmdf
+cmVxdWVzdCAqdGJfY2ZnX3JlcXVlc3RfYWxsb2Modm9pZCkNCj4gPiDCoA0KPiA+IMKgCXJldHVy
+biByZXE7DQo+ID4gwqB9DQo+ID4gK0VYUE9SVF9TWU1CT0xfR1BMKHRiX2NmZ19yZXF1ZXN0X2Fs
+bG9jKTsNCj4gDQo+IEkgdGhpbmsgSSBjb21tZW50ZWQgdGhpcyBsYXN0IHRpbWUgYnV0IHdlIHNo
+b3VsZCBub3QgbmVlZCB0byBleHBvc2UNCj4gdGhlc2UNCj4gdG8gdGhlIGdsdWUgY29kZSBhdCBh
+bGwuDQpJIGZpbmQgaXQgaXMgY2FsbGVkIGJ5IGljbV9yZXF1ZXN0KCkuDQoNCj4gDQo+IFBsZWFz
+ZSBhc2sgeW91ciBsb2NhbCBMTE0gdG8gZHJvcCBhbGwgdW5uZWNlc3NhcnkgZXhwb3J0cyAtIGl0
+IHNob3VsZA0KPiBiZQ0KPiBtaW5pbWFsIHNldCB0aGF0IGlzIGFic29sdXRlbHkgbmVlZGVkLiBF
+dmVyeXRoaW5nIGVsc2UgaXMga2VwdA0KPiBvdXRzaWRlIG9mDQo+IGdsdWUgY29kZSB0byBhY2Nl
+c3MuDQpJIGRvdWJsZSBjaGVjayBhbGwgdGhlIGV4cG9ydHMsIGRvIG5vdCBmaW5kIHVubmVjZXNz
+YXJ5IGV4cG9ydHMuDQoNClRoYW5rcw0KDQoNCg==
 
