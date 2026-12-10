@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E36A60A6F77
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 16:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19A8606B557
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 16:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U9P1BOWv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfRbZMfD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iSRrJkWl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnBpQdm4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=; b=U9P1BOWv3EZtAcbNCHXov60KTr
-	OQnPB08B4UEh69yXZloAlUI6UgX2k8hIUDcsbbtNMLJD53D5dz/n4y3SR7KTuZZ9dP1gtbJC1Oap/
-	ppUZgHD3/ixe8Gj8s91fWATpzZdYub5MMe/WujRm8VlGGfEIVLvVucOJVwvvRo61efjQsA9TzM6EW
-	Nr68ucX5gr4juUA9nZ51bOB107fZTs7XnU222eqKH5vk3CB4Z03nlLeqXcp5esJ3QtVgMJdy6o4iu
-	wlAyR+Hf2cSXdeNXE3Xvmyhuy7YgYf1GIcH4VsL+DRsfqztTHZjCbOKV1O+zQXAPB7Gz+oIEIL7iv
-	bGeZMk2A==;
+	bh=o48LWsaOR5MpCORhaHl9c3T40fSXrJ8zyoqg/hnRd3E=; b=iSRrJkWlAjsjP2hRQsUt75imN+
+	SNmyscHYf1ELty4H+Bgwi3mjPLF1kDStu/yvQPvdmJziiarkRfB8XhcoxQk5fKaZR+XGeE2O569wO
+	xycAomcbihaVVZprie/hBT/7w4TUNyWxJEk+K73WPOErdjau7/OhCjiZAAdkUmgYZs5ih5P9UTcYc
+	rnwVJrp8VuvqdRQnBl2TTEoBnYBOdO5Nayw2Y6fl7v1O2XBHBmrTPevWnnkjcpOLFKoIa15U1nXWY
+	x841FAmHWC4IQO97D93ghZOgokXFzCzOZci3tGwOo8uAWMSk69obRX2aQiEjvtQ6Rie6Ily4hlEVq
+	csgaayZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgzG-0000000FxQ1-1JFc;
-	Thu, 10 Dec 2026 16:27:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbgzK-0000000FxTe-22Kg;
+	Thu, 10 Dec 2026 16:27:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgz9-0000000FxJX-3rZ3;
+	id 1xbgzA-0000000FxJy-13A8;
 	Thu, 10 Dec 2026 16:27:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2896C61B7D;
-	Thu, 10 Dec 2026 16:27:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0475045C63;
+	Thu, 10 Dec 2026 16:27:12 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796920030;
-	b=0g3kz//ODDGgBaZ4rOcN3+5QYeWSj4lhLdx4JkNWfgQPsQwITTSFn+Fn3KtkA2VozS9n
-	 SdzByGbUq+h8vQ2CbMMEo8kfmlclUePj51pmtoGEGHJkqSrDynuc+FOdfcVGoo8osnwbl
-	 rILLWurWAJQowCPn9g4o9aleVv//zFFuSkEFO/Fr/BKz5pwVCOoNIxehdUBw0LDmOD1Jf
-	 oeEXqmyzWlWH8jZkjbDGdnGkzGDhaVJubI5CLz+ZaANhngISPDnu4BV3zAJbAAOGz8elL
-	 O/Ny05MkCuy3SuaWrPrW9eoaUcbKK3EzrmFRZQzrD6jYROFV55TYwooGtyIdGLy+RZw==
+	t=1796920031;
+	b=sa9dPMirmwg9e4uqXoRVajMnmxM2bvFTzy92kSFUlf+l7TalSy1nIxOv9ek6AaoXDvKo
+	 ITXdETZAlwhCjF9S0zhbX43bToTPzfedQhKpCzDrR+f/xhxaGCHtiBcT0Bi+hLeHP2o0k
+	 ulGACGH8GEqrbCUijKF4MeTrSHn6T1lkSiXNsr3qWA8MnhX7Mk56+U9TvctTcvT9DzBkB
+	 CaG205EDC8T6fvlF6pbPIhucTFaQI+5woFETVPao7A9wTamti7EIT5/jS5MekuiG5bq2Z
+	 1EBZCWdosvWR443hAMCZawyg5WV+i07mrhnnmlajED44c3yRjeOc2K26uiyG8sQ1Otg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796920030;
+	c=relaxed/relaxed; t=1796920031;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=;
-	b=Mdn/UShG6cwsTuTlVoeSFv7p7kS/0dNU9wWDTARaZR9874VXLMIi3KZcR3hqCwUBzgtp
-	 rWUFWtWUvUd0T/fSnN2JGZjmOsZvl4TPJQhEqZPhi0nYuPb8oO8z+86N7aqe2w5NB8Acr
-	 BuAuET2ouprXt8htxVjcjM0tmhWhLqVYLdtz26iAx0IRQmnu0qX2h3NGqsaGgzbifEAfb
-	 7vziOx6UxjGbi/6ffb3+qw69ElRZcsA+UOGCywJkJHubGYMlcFVkIy5T9o1Ja1Vj498EM
-	 a4PWhyjALrwF47iF/wcK/jlMVvlE15QUhR0H5RHlETNs+dUnpxywzbyCOolJxB/CkfQ==
+	bh=o48LWsaOR5MpCORhaHl9c3T40fSXrJ8zyoqg/hnRd3E=;
+	b=FrbohT8tEij4iwyzKbWXiigDs7VFW0JYsUVY2w62DY8JFnf6bCPEAhPTzHf6vPRaA+/D
+	 Bogaeu6IVW1YcPGaNL9aVOTdXMaR9zzvoEw6S1K1pP1RBmz6pNrBNDhVi6yn/IFCZHiok
+	 ezIuiR2LjC652/ZJo8Esi8TXfSnku1gJm0yEeeL33JCoRvmgwK0Nb1ZnYIgAPsHh23cJz
+	 4O9YSqKTi1rDO3DTIX7GcJjMRB44nNhKmkoo+bonEccRs8c5P5+qImgW2z5PUjZpTkYRc
+	 Rszr8akpNop1uRnG7Pa45hz2zw5pyr3Sp+Mbb77B1ehlnRLN6H4taWp+7yvpKFDBB0Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1ADF11F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 41D291F00A1E;
 	Thu, 10 Dec 2026 16:27:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920030;
-	bh=8qOmLFZobr5xAGEyb469LccOXoToGHcPU4fxhv1P4io=;
+	s=k20260515; t=1796920031;
+	bh=o48LWsaOR5MpCORhaHl9c3T40fSXrJ8zyoqg/hnRd3E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jfRbZMfDDJAEejpIraiDOE2fMDy3lpdPZfyoQQ8R4b1wo3TljUekIM3KMUIvwxPag
-	 dc9CHU+w9OoY8TMtT49Eq+/f0EX690B4areOr+NVLk8T2UL0T5aLMEbWMWxu8TVMz2
-	 yW552tc4mSGnRO1VHpbbtf1+ZfpfQzmLmHJmYwwpqrMAW3ZoZ/24UBcAuR6Fa069Qi
-	 vHQk4pJnrB2E2LrwCo0coWqXo4y3qtyvsT2dLG0PLKtkAGZzR5vmXPcnClmFYuRoDy
-	 vNUEacWkQr2+/nVFvTE1Fc0RgvojLPWxZvH8t02M2KJ2WX6HSqHMB+n2gDiVte6XeU
-	 mfUGw5ArvTz6Q==
+	b=MnBpQdm4QRU+WQECbnJdvQt8LTzF7/4rw5zk94xpc/0SPmR7IujDSds/ov8/b2V2b
+	 VNBMjCdZWGzYnzAHN3qbSmHP1K7A8uiksmyBaUNDLz3xUdamogdYK0VchcCgDrDJi4
+	 P6bzSayatGZVLPLO7PxYKXSgIO8eDNcYW81hAaFCkPiMIX4Nr8wRUVynG4VkPPhg5D
+	 eJbfeMbyYqPc/QKHV8KPna4eE0jqVjOIGxfHCNPf6ZOrRyrcXdA0K5Rlf9MrxT1E7R
+	 45PBtMPuJ7QQpsbho6aNflqMwBPfZnJLPSfz2ksGMOk4dZYmixItTba6gs0yUW+q7t
+	 wlsn709bhso0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 92F315219F;
+	by lkml.kernel.org (Postfix) with ESMTP id C4BE1521A4;
 	Thu, 10 Dec 2026 16:27:09 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 16:27:07 +0000
-Subject: [PATCH RFC net-next v2 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
+Date: Thu, 10 Dec 2026 16:27:08 +0000
+Subject: [PATCH RFC net-next v2 2/8] net: dsa: add a tagger for MediaTek
+ DMA descriptor metadata
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-mt7620-dsa-rfc-draft-20261208-v2-1-18fc0c79bd05@gmail.com>
+Message-Id: <20261210-mt7620-dsa-rfc-draft-20261208-v2-2-18fc0c79bd05@gmail.com>
 References: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
 In-Reply-To: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -103,11 +103,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920027; l=7878;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920027; l=6618;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=1Ohy2jJNYehl5tLO+hQ0H1GJ/fITuIENOysfJxFiG8U=;
- b=l1hl/oxLX7yvXUHahVPLgcwK8NPpFbpqCbz4ksaKNBl4g0YKcEjk6G+wrqB5+1V2rY6DoAtjZ
- CMAdG9mW3gICCbFRo8nolNlPusSCMR04LE29l6/hyRtGrp+pBvLQadj
+ bh=HBjYvVUtWvkXOlvjW5bTma5iDFzzIqX44TzEam01SO0=;
+ b=4anlLBe7LR8AyiFJxYI+V+CFxZ5rHKXNU/Q3MGQ5x7p9sPgzIyWjHqAypvTqhlDY3PQITuIoC
+ 2jYpqq66E+xDvP/rJFuKsDTdCrH/L97aPesA8HTvH8+Q3McPIrcAKaC
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -135,250 +135,205 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
-tuning values that depends on the SoC package, written partly to global
-registers behind PHY address 1 and partly to each PHY.
+The MT7620 frame engine does not carry the switch port in the frame.
+The destination port map is written to the TX DMA descriptor and the
+source port is reported in the RX descriptor.
 
-Use phy_package_init_once() to program the global registers once per
-package. Hold the MDIO bus lock across page selection and restoration.
-Serialize the sequence with the package lock so every port sees the
-result, including an MDIO error. Use phylib paged accessors for the
-per-port tuning and identify the package from the SoC information.
+Represent this as a tag protocol without an in-band header and without
+frame size overhead. On transmit the tagger attaches a per-port
+METADATA_HW_PORT_MUX destination, which the conduit driver translates
+into the descriptor field. On receive the conduit attaches the same
+kind of metadata and the DSA core dispatches on it before the tagger
+is consulted, so the tagger's receive hook only sees frames that
+arrived without metadata and drops them.
 
-The tuning values come from the Ralink initialisation sequence used by
-OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
+Only the user port number crosses this interface. The DSA receive path
+resolves it on switch 0. Another conduit can translate different DMA
+descriptors to the same metadata if it uses the same port numbering and
+needs no additional tag information.
 
-The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
-have not been verified.
+The per-port destinations are allocated when the tagger is connected
+to a switch and released when it is disconnected. Each transmitted skb
+holds a reference, because netpoll can keep an skb beyond the RCU
+section it was tagged in.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- MAINTAINERS                            |   1 +
- drivers/net/phy/mediatek/Kconfig       |  10 ++
- drivers/net/phy/mediatek/Makefile      |   1 +
- drivers/net/phy/mediatek/mt7620-ephy.c | 171 +++++++++++++++++++++++++++++++++
- 4 files changed, 183 insertions(+)
+ MAINTAINERS           |  1 +
+ include/net/dsa.h     |  2 ++
+ net/dsa/Kconfig       | 11 ++++++
+ net/dsa/Makefile      |  1 +
+ net/dsa/tag_mtk_oob.c | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 111 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b6331b007ae7..c139a1100dee 100644
+index c139a1100dee..7f5e1033f336 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17052,6 +17052,7 @@ M:	Qingfang Deng <dqfext@gmail.com>
- M:	SkyLake Huang <SkyLake.Huang@mediatek.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	drivers/net/phy/mediatek/mt7620-ephy.c
- F:	drivers/net/phy/mediatek/mtk-2p5ge.c
- F:	drivers/net/phy/mediatek/mtk-ge-soc.c
- F:	drivers/net/phy/mediatek/mtk-phy-lib.c
-diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
-index 3b9cf82c0cb2..5bec73ec6491 100644
---- a/drivers/net/phy/mediatek/Kconfig
-+++ b/drivers/net/phy/mediatek/Kconfig
-@@ -21,6 +21,16 @@ config MEDIATEK_GE_PHY
- 	  common operations with MediaTek SoC built-in Gigabit
- 	  Ethernet PHYs.
+@@ -17244,6 +17244,7 @@ F:	drivers/net/dsa/mt7530-mdio.c
+ F:	drivers/net/dsa/mt7530-mmio.c
+ F:	drivers/net/dsa/mt7530.*
+ F:	net/dsa/tag_mtk.c
++F:	net/dsa/tag_mtk_oob.c
  
-+config MT7620_EPHY
-+	tristate "MediaTek MT7620 Fast Ethernet PHYs"
-+	depends on SOC_MT7620 || COMPILE_TEST
-+	select PHY_PACKAGE
+ MEDIATEK T7XX 5G WWAN MODEM DRIVER
+ M:	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 09f3043d57f0..edf44a6b73a6 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -63,6 +63,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_MT7628_VALUE		35
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
++#define DSA_TAG_PROTO_MTK_OOB_VALUE		38
+ 
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -103,6 +104,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
++	DSA_TAG_PROTO_MTK_OOB		= DSA_TAG_PROTO_MTK_OOB_VALUE,
+ };
+ 
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index bdeb60af764b..fd5108dddf23 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -185,6 +185,17 @@ config NET_DSA_TAG_QCA
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  the Qualcomm Atheros QCA8K switches.
+ 
++config NET_DSA_TAG_MTK_OOB
++	tristate "Tag driver for MediaTek descriptor metadata"
 +	help
-+	  Support for the five integrated Fast Ethernet PHYs in MT7620.
-+	  The driver configures shared analog registers and per-port tuning,
-+	  selected by the SoC package reported by the MT7620 SoC information
-+	  driver.
++	  Say Y or M if you want to enable support for MediaTek switches
++	  whose frame engine selects the destination port in the transmit
++	  descriptor and reports the source port in the receive descriptor.
 +
- config MEDIATEK_FE_SOC_PHY
- 	tristate "MediaTek SoC Fast Ethernet PHYs"
- 	depends on SOC_MT7620 || COMPILE_TEST
-diff --git a/drivers/net/phy/mediatek/Makefile b/drivers/net/phy/mediatek/Makefile
-index 6f9cacf7f906..4980f085ab9c 100644
---- a/drivers/net/phy/mediatek/Makefile
-+++ b/drivers/net/phy/mediatek/Makefile
-@@ -3,4 +3,5 @@ obj-$(CONFIG_MEDIATEK_2P5GE_PHY)	+= mtk-2p5ge.o
- obj-$(CONFIG_MEDIATEK_FE_SOC_PHY)	+= mtk-fe-soc.o
- obj-$(CONFIG_MEDIATEK_GE_PHY)		+= mtk-ge.o
- obj-$(CONFIG_MEDIATEK_GE_SOC_PHY)	+= mtk-ge-soc.o
-+obj-$(CONFIG_MT7620_EPHY)		+= mt7620-ephy.o
- obj-$(CONFIG_MTK_NET_PHYLIB)		+= mtk-phy-lib.o
-diff --git a/drivers/net/phy/mediatek/mt7620-ephy.c b/drivers/net/phy/mediatek/mt7620-ephy.c
++	  The Ethernet conduit driver must exchange DSA hardware-port
++	  metadata with the DMA descriptors in both directions. The metadata
++	  identifies a user port on switch 0 and carries no switch index.
++
+ config NET_DSA_TAG_RTL4_A
+ 	tristate "Tag driver for Realtek 4 byte protocol A tags"
+ 	help
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..2ffd41adc937 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_NET_DSA_TAG_LAN9303) += tag_lan9303.o
+ obj-$(CONFIG_NET_DSA_TAG_LAN9645X) += tag_lan9645x.o
+ obj-$(CONFIG_NET_DSA_TAG_MT7628) += tag_mt7628.o
+ obj-$(CONFIG_NET_DSA_TAG_MTK) += tag_mtk.o
++obj-$(CONFIG_NET_DSA_TAG_MTK_OOB) += tag_mtk_oob.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_862XX) += tag_mxl862xx.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_GSW1XX) += tag_mxl-gsw1xx.o
+ obj-$(CONFIG_NET_DSA_TAG_NETC) += tag_netc.o
+diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
 new file mode 100644
-index 000000000000..c7f6aea86640
+index 000000000000..93d8f3ad3a01
 --- /dev/null
-+++ b/drivers/net/phy/mediatek/mt7620-ephy.c
-@@ -0,0 +1,171 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT7620 integrated Fast Ethernet PHYs.
-+ * Tuning values from the Ralink initialization sequence used by OpenWrt
-+ * gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-+ */
-+#include <linux/module.h>
-+#include <linux/phy.h>
-+#include <linux/sys_soc.h>
++++ b/net/dsa/tag_mtk_oob.c
+@@ -0,0 +1,96 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* MediaTek DMA descriptor metadata DSA tag support */
 +
-+#include "../phylib.h"
++#include <net/dst_metadata.h>
 +
-+#define MT7620_PHY_ID		0x03a29400
-+#define MT7620_PHY_PAGE		0x1f
++#include "tag.h"
 +
-+struct mt7620_ephy_shared {
-+	bool bga;
-+	int init_err;
++#define MTK_OOB_NAME	"mtk-oob"
++
++struct mtk_oob_tagger_data {
++	unsigned int num_ports;
++	struct metadata_dst *meta[];
 +};
 +
-+static const struct {
-+	u16 page;
-+	u8 reg;
-+	u16 bga;
-+	u16 qfn;
-+} mt7620_ephy_tuning[] = {
-+	{ 0x4000, 17, 0x7444, 0x7444 },
-+	{ 0x4000, 19, 0x0114, 0x0117 },
-+	{ 0x4000, 22, 0x10cf, 0x10cf },
-+	{ 0x4000, 25, 0x6212, 0x6212 },
-+	{ 0x4000, 26, 0x0777, 0x0777 },
-+	{ 0x4000, 29, 0x4000, 0x4000 },
-+	{ 0x4000, 28, 0xc077, 0xc077 },
-+	{ 0x4000, 24, 0x0000, 0x0000 },
-+	{ 0x3000, 17, 0x4838, 0x4838 },
-+	{ 0x2000, 21, 0x0515, 0x0517 },
-+	{ 0x2000, 22, 0x0053, 0x0fd2 },
-+	{ 0x2000, 23, 0x00bf, 0x00bf },
-+	{ 0x2000, 24, 0x0aaf, 0x0aab },
-+	{ 0x2000, 25, 0x0fad, 0x00ae },
-+	{ 0x2000, 26, 0x0fc1, 0x0fff },
-+	{ 0x1000, 17, 0xe7f8, 0xe7f8 },
-+};
-+
-+static const u16 mt7620_ephy_local[] = {
-+	0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313,
-+};
-+
-+static int mt7620_ephy_read_page(struct phy_device *phydev)
++static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
++				    struct net_device *dev)
 +{
-+	return __phy_read(phydev, MT7620_PHY_PAGE);
++	struct dsa_port *dp = dsa_user_to_port(dev);
++	struct mtk_oob_tagger_data *data = dp->ds->tagger_data;
++
++	skb_dst_drop(skb);
++	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
++	dst_hold(&data->meta[dp->index]->dst);
++	skb_dst_set(skb, &data->meta[dp->index]->dst);
++
++	return skb;
 +}
 +
-+static int mt7620_ephy_write_page(struct phy_device *phydev, int page)
++static struct sk_buff *mtk_oob_rcv(struct sk_buff *skb,
++				   struct net_device *dev)
 +{
-+	return __phy_write(phydev, MT7620_PHY_PAGE, page);
++	dev_err_ratelimited(&dev->dev,
++			    "RX frame arrived without hardware-port metadata\n");
++	kfree_skb(skb);
++	return NULL;
 +}
 +
-+static int mt7620_ephy_init_shared(struct phy_device *phydev)
++static int mtk_oob_connect(struct dsa_switch *ds)
 +{
-+	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-+	int i, oldpage, ret, restore;
++	struct mtk_oob_tagger_data *data;
++	struct metadata_dst *md_dst;
++	int port;
 +
-+	/* Global analog registers are accessed through PHY address 1. Keep
-+	 * the bus locked across page selection, tuning and page restoration.
-+	 */
-+	phy_lock_mdio_bus(phydev);
-+	oldpage = __phy_package_read(phydev, 1, MT7620_PHY_PAGE);
-+	if (oldpage < 0) {
-+		ret = oldpage;
-+		goto unlock;
++	data = kzalloc(struct_size(data, meta, ds->num_ports), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->num_ports = ds->num_ports;
++	for (port = 0; port < ds->num_ports; port++) {
++		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
++					    GFP_KERNEL);
++		if (!md_dst)
++			goto err_free;
++
++		md_dst->u.port_info.port_id = port;
++		data->meta[port] = md_dst;
 +	}
 +
-+	for (i = 0; i < ARRAY_SIZE(mt7620_ephy_tuning); i++) {
-+		ret = __phy_package_write(phydev, 1, MT7620_PHY_PAGE,
-+					  mt7620_ephy_tuning[i].page);
-+		if (ret)
-+			break;
-+		ret = __phy_package_write(phydev, 1, mt7620_ephy_tuning[i].reg,
-+					  shared->bga ? mt7620_ephy_tuning[i].bga :
-+					  mt7620_ephy_tuning[i].qfn);
-+		if (ret)
-+			break;
-+	}
-+
-+	restore = __phy_package_write(phydev, 1, MT7620_PHY_PAGE, oldpage);
-+	if (!ret)
-+		ret = restore;
-+unlock:
-+	phy_unlock_mdio_bus(phydev);
-+	return ret;
-+}
-+
-+static int mt7620_ephy_config_init(struct phy_device *phydev)
-+{
-+	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-+	int addr = phydev->mdio.addr;
-+	int ret;
-+
-+	if (addr >= ARRAY_SIZE(mt7620_ephy_local))
-+		return -EINVAL;
-+
-+	/* All ports must see the result of the one shared tuning sequence. */
-+	phy_package_lock(phydev);
-+	if (phy_package_init_once(phydev))
-+		shared->init_err = mt7620_ephy_init_shared(phydev);
-+	ret = shared->init_err;
-+	phy_package_unlock(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-+	if (ret)
-+		return ret;
-+
-+	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
-+}
-+
-+static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-+	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-+	{ .family = "Ralink", .soc_id = "mt7620n" },
-+	{ }
-+};
-+
-+static int mt7620_ephy_probe(struct phy_device *phydev)
-+{
-+	const struct soc_device_attribute *soc;
-+	struct mt7620_ephy_shared *shared;
-+	int ret;
-+
-+	soc = soc_device_match(mt7620_ephy_soc_match);
-+	if (!soc)
-+		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-+				     "MT7620 SoC identification unavailable\n");
-+
-+	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-+				    sizeof(*shared));
-+	if (ret)
-+		return ret;
-+
-+	shared = phy_package_get_priv(phydev);
-+	phy_package_lock(phydev);
-+	shared->bga = !!soc->data;
-+	phy_package_unlock(phydev);
++	ds->tagger_data = data;
 +
 +	return 0;
++
++err_free:
++	while (port--)
++		dst_release(&data->meta[port]->dst);
++	kfree(data);
++
++	return -ENOMEM;
 +}
 +
-+static struct phy_driver mt7620_ephy_drivers[] = {
-+	{
-+		PHY_ID_MATCH_MODEL(MT7620_PHY_ID),
-+		.name		= "MediaTek MT7620 PHY",
-+		.flags		= PHY_IS_INTERNAL,
-+		.probe		= mt7620_ephy_probe,
-+		.config_init	= mt7620_ephy_config_init,
-+		.read_page	= mt7620_ephy_read_page,
-+		.write_page	= mt7620_ephy_write_page,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+	},
-+};
-+module_phy_driver(mt7620_ephy_drivers);
++static void mtk_oob_disconnect(struct dsa_switch *ds)
++{
++	struct mtk_oob_tagger_data *data = ds->tagger_data;
++	int port;
 +
-+static const struct mdio_device_id mt7620_ephy_tbl[] = {
-+	{ PHY_ID_MATCH_MODEL(MT7620_PHY_ID) },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(mdio, mt7620_ephy_tbl);
++	for (port = 0; port < data->num_ports; port++)
++		dst_release(&data->meta[port]->dst);
 +
-+MODULE_DESCRIPTION("MediaTek MT7620 Fast Ethernet PHY driver");
++	kfree(data);
++	ds->tagger_data = NULL;
++}
++
++static const struct dsa_device_ops mtk_oob_ops = {
++	.name		= MTK_OOB_NAME,
++	.proto		= DSA_TAG_PROTO_MTK_OOB,
++	.connect	= mtk_oob_connect,
++	.disconnect	= mtk_oob_disconnect,
++	.xmit		= mtk_oob_xmit,
++	.rcv		= mtk_oob_rcv,
++};
++
++MODULE_DESCRIPTION("MediaTek DMA descriptor metadata DSA tag driver");
 +MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_MTK_OOB, MTK_OOB_NAME);
++
++module_dsa_tag_driver(mtk_oob_ops);
 
 -- 
 2.53.0
