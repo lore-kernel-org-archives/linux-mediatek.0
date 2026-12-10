@@ -2,104 +2,188 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C04606A686
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 00:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BF2606A31A
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 05:35:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z9MdxNqG;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cHXEOMr7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HPYZ7Ozg;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=UsElNIeV;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=e7GQeJYg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=; b=z9MdxNqG8/JNeb
-	U+wx8HCJAXCuDmYTugEhzAO37RMYAp+g9sXvQdh1LAUMFMRwJ3cXjBYHt+faF+Wi4w/wr+Q69dGoX
-	pc4CEFw51xN5/JweYddmK63hZBOzvMKv7PBM+pcVAY9+n5VVTg0+Tm/zNvdBKOpqunbzAMaQZmffx
-	bHLoTVZsap+eF3VQtYw9qbGwVnklkaBxKpefKusAQTHrWjTD5Du35YaywBaIyr5ofyaUeE3SHj/wd
-	C0J9k5i4bHHvwsSEdmtAlC/uflelb4YXLx5VGxBckn6rRPikaQD6OCpnW2KNKBM3p65NXaQKHkPGX
-	9yeL8hxfoUqXq6G7FHTA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wvkXeWRubI3QCG176QfEzcHsgNfFpuCovNKknaVq6bg=; b=HPYZ7Ozg8ptuSWoSy7udIESGg1
+	hywOGe3fSQJmZyMKBYefR1Q5EEexTVcd0OJYplw6NW9+gAe/YygGtTjNy0BcbYgPsmqdxH98vVSm5
+	33TNxAc7sOt5yF/OXNNYzrs7kSIE5cUQlhKycZ+Q4zsn5ECoF+6IbrxpD6oq+o9ZA4QOn3X56JX1u
+	pHU3d0+cv837dcRn/l5QWVozDrbgSsrYd9h0DvD42bmYmtU28+oaae9yY5cCXxp9v7qaLWM7RYp+E
+	qqy3uyslVIwiq9FW73ClHFOcxXtqSBIaX8de0POqBee70mLr3Wrxas7Vj/c+mZZjFcRR6CwykGvb7
+	AxJqfPhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRqT-0000000DVCV-1MOV;
-	Thu, 10 Dec 2026 00:17:13 +0000
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+	id 1xbWo8-0000000DuAE-1pCD;
+	Thu, 10 Dec 2026 05:35:08 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRq9-0000000DUo8-0jgx
-	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 00:16:54 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-386c336eab8so487082eec.0
-        for <linux-mediatek@lists.infradead.org>; Wed, 09 Dec 2026 16:16:52 -0800 (PST)
+	id 1xbWo6-0000000Du9X-0NSm;
+	Thu, 10 Dec 2026 05:35:07 +0000
+X-UUID: 6fb0a6aaf45b11f1a170bf5142e12a73-20261209
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=wvkXeWRubI3QCG176QfEzcHsgNfFpuCovNKknaVq6bg=;
+	b=UsElNIeVzTKZJNdDWzKS3nldWKZ7bPRpHT7JM/qgApB/JDTs6n7MvZ6bDZrNGR60av2sc6bzhkYuiizjIEcOtj9Ie5nscC33z9XelxFrOM0ztE7Xbt8bqBOtZIT2SKhLY04+t/6bv5DaiWlcZwkUNdIPffgToYqd2Ax+g8Buecg=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:1b6d30ef-2709-48e1-9b6c-d6d52870f9dd,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:f94524d4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6fb0a6aaf45b11f1a170bf5142e12a73-20261209
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+	(envelope-from <ck.hu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 25252673; Wed, 09 Dec 2026 22:34:57 -0700
+Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 13:34:55 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 10 Dec 2026 13:34:55 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=j63CjqfrjO7yJq9UPvn7tM/zZFGNkWeg5a1Kb8wzHvZAPLPv+r0k4M2DjI0uupTsoQn9fgFAGw1MOyItxdPEHs2xPh/q9drzvGSgZs3bstCLlx9X6Hxx8zs36fhqRwsqwtCKyD5LetZFeQU7Z+TmtuGuXWriAH1YbWuoMAAnn7uBwWdFrq7i++boj1s9S2n67IIGia3sctzalc/FJf9LA9tkgHKUjVGvQvfx7VOrOx7qJakSVdrWxq5ZVwbBTGxT4BoXz912yn2FOM/WebrmMwbO/Bo16uKVZEukYWkmHNd00k23UCfCFmsYkmwiRCW1nG7REK1thGHP+sxjNTeSmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wvkXeWRubI3QCG176QfEzcHsgNfFpuCovNKknaVq6bg=;
+ b=kHXjzCrK4lGzhCKap+s/UKGPf9r7COSSmfO8WmI4iToXukSNgPplWwhSLv3+o4sclRhGnLdbuOXwYQ+b+FQURsJp9N1IHYKqIrB1S0KEh6o/isTP1C++LFEMw9RFVmIfLu26guWfgj0lpOLc37p/blCkcN2UkBF/8rXVSb9+zaU3vZH4YN6cSIMye3CuZZkhvuJq0+UUS5zr/KGbcChM7ojq1wxcVhyZsNKgA1CkmaXFEo7jnPEU4WNj5GJlB1SXFridFwEKhlpj/0VpOcDnR0aKE30lVyCsBhUlEN3wuV4O5CyNEdmQF2ii4bc+qLYUyk7kT91kBVgkbUVG5jCYnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861812; x=1797466612; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=cHXEOMr7hMHbQ/GzF+kIUVjCteU3hM/JwIaMpuPuFT1l+8ovmdCyAQmjHtMu8363Sv
-         Hp2sOzqu0ZhOkk2x/BO35Nqu0E86VrjuSPUjUy+byYB4VCy8JCaKtimAyDmvQb6wMeBT
-         1zzWycThb4G1Ar+Fw8KsLVgjxFnnoc5pXWvtfR70ciBZ2SKkowzHVkhtmeEKI2AP19Tu
-         8mmNLqGImCCReDdllRSf5QG6v8ozz5tGQy7XJP8cm7N+BuxNjgmRhcuYWrUb9anM5XbV
-         JCAa3R8KgcDASvLK0JTmznxHafNSY7Unwly1iLElO0W0k1oGfYEpvb4DKpVvp9pbJlHT
-         y2tA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861812; x=1797466612;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
-        b=SM4zQ0uhsgk5Wy5f0YUBsFV3Pil0rYZwu0hLl6oAZ0X5N9X4qz6TyEHIYaQRYrV1sV
-         eL/5S470MXFgOjWMvmS60uNLsHWFjHJef4mJVbWVBbrJuVaf/9YxOUh4Gi2YadCuJjUo
-         o0vLGfVfziePjjBltW9gQIyQxVpGBtqPZq3LK+XFiLsZRsXjwcsAZ7LQmEH97lMLkKhI
-         aKAmoz+JtgPcgz/PyZs7LW3/54dVcakZ6LQbnEFcURnloWyz0dspoW0FEpeK4D6iF9VK
-         Dhxi4KkwO3KP7QUApmrDe5dRJc+9jKYUzsxd5chZcPayQ2XNjZTtYjzq9XT3Cb7UBiTp
-         b8/A==
-X-Forwarded-Encrypted: i=1; AL+hErFW9llsfWbWs5BUSDThw1bUQU5DoqBkj2AnePYSAjfepk/g6qHC3UDXR+VEIp8dmG9ZVfmVyIiKNtYOSYxZUQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH8MidFq6z1LeLj+lXhYB5iBSkMsuMuAbe7fT7Z7v0K70EdTONj
-	mCM6+gJQeq9wuLv9S9jaccgFjZQJLHn67s8bvcMCM+JyAVozZ/mo6W7g
-X-Gm-Gg: AZFdTZcPQwjRTzpafFufL9NtxPLOQpX2mPFaq6hKeHuJeYFTDmMc0H8uUSDjwP6OjAb
-	YrqYMU7io5QSQbJVC8jpDGBv9MkJCk8AW3TwNcqAz/sGIIV5s9sIyqqDfoS0JLFveMdt11TDIHn
-	aNCDqXSrjkKD4ZhYaMmUYR7eobmkdWdZHMXcDrhvg9tvfVFH9UbeayBiUYoltGYpgx7zi1srDZz
-	l4qaOmSZ0plVHTZI7FnwDzdPO9mQB1z2GshjcCELoW4PaoK1Xls+jLzviVaNJ9H6vvGMXldf3tP
-	ZuMYc96+LN30DsUIhiYi3uwlPsRM808P3Xod7nLJPRXM/CGD4vtN1i+km1ADk/ffULQbPWPfABx
-	8rsSwKzJ5P5D21Rra0Sm6EME71c8rOF0jnHl4WZOrJUKH4SPPS5bNT20AxBSyqxtxoXE8s8dwVK
-	5SkGXcukAsH1HYwKdiXE1trk4xaOw2JeeWcc2rJvi5qOj34hvX4bciLliS3HsQKh72e3GBQJxWJ
-	QHQulpLggYEgyr5IK0scgpyzLmsuxPYVSXWYG3mwBUVhk/+a8ZBC/qybBlzyknz+apv7mixSUKN
-	+2d/mpuhpBOXYauwA8Y7kPpGVDTRY5hou59c+umdbjCG+Ae1/62G3PYVlkxwCE2LicU8qVnSWGn
-	gcv6abNWPd/1ssZjd8Ybovde/h6qPvR03unrC6pp5RmbwkbQvOAttk+Bnc7+6gi9PLVkjmV48fj
-	U3qQ==
-X-Received: by 2002:a05:7300:8cac:b0:386:b8a7:a195 with SMTP id 5a478bee46e88-389ccaae50dmr1528217eec.2.1796861811986;
-        Wed, 09 Dec 2026 16:16:51 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b262sm11117161eec.14.2026.12.09.16.16.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:16:51 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v1 9/9] wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
-Date: Wed,  9 Dec 2026 16:16:19 -0800
-Message-ID: <20261210001619.110708-10-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210001619.110708-1-rosenp@gmail.com>
-References: <20261210001619.110708-1-rosenp@gmail.com>
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wvkXeWRubI3QCG176QfEzcHsgNfFpuCovNKknaVq6bg=;
+ b=e7GQeJYgvUYhcMPN9FtjDV4AnbywuuG579UTY4P7YoOul4l0K0Oz48DASy0oHt/dwlfEeBMRCVLtbqGi1aoFEWgjzLIgGyrSkILj6KwRZ6kmMrjIc5eWcA6bB7qIz3xYbCCF6/e3grZZalIUa05OPiAqDG70MX01CQ1SkjcVfJw=
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
+ by OSNPR03MB10565.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 05:34:52 +0000
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 05:34:51 +0000
+From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
+CC: "conor+dt@kernel.org" <conor+dt@kernel.org>, "robh@kernel.org"
+	<robh@kernel.org>, "tzimmermann@suse.de" <tzimmermann@suse.de>,
+	"simona@ffwll.ch" <simona@ffwll.ch>, "mripard@kernel.org"
+	<mripard@kernel.org>, "kernel@collabora.com" <kernel@collabora.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
+	<p.zabel@pengutronix.de>, "maarten.lankhorst@linux.intel.com"
+	<maarten.lankhorst@linux.intel.com>, "airlied@gmail.com" <airlied@gmail.com>,
+	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH v2 38/46] drm/mediatek: Enable bring-up of
+ multi-controller CRTC paths
+Thread-Topic: [PATCH v2 38/46] drm/mediatek: Enable bring-up of
+ multi-controller CRTC paths
+Thread-Index: AQHdE4ZvwMEzlKT2qUyMMP5noL5f/LdVVi6AgAAyIoCAASD9gA==
+Date: Thu, 10 Dec 2026 05:34:51 +0000
+Message-ID: <182aeb651723767c44da14e5f79a350ac2abe08e.camel@mediatek.com>
+References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
+	 <20260714114414.184512-39-angelogioacchino.delregno@collabora.com>
+	 <17aec3bcd6ace7f32b4196cd7d4beac7893f4057.camel@mediatek.com>
+	 <23a116cd-f489-4099-b787-0aa0678c81a9@collabora.com>
+In-Reply-To: <23a116cd-f489-4099-b787-0aa0678c81a9@collabora.com>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|OSNPR03MB10565:EE_
+x-ms-publictraffictype: Email
+client-request-id: 1812529b-7678-4af5-b316-2254d542f6ba
+request-id: d4020ef7-e5f3-41ac-8d0f-08df567f505b
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|42112799006|366016|376014|7416014|1800799024|56012099006|4143699003|11063799006|18002099003|22082099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003;
+x-microsoft-antispam-message-info: we5MjreHMvKMfZ74eCmN/kKy2Z2ZylMuqwHrz3YBUjO7YnDQ9hilEf6Pmb1qt7RCaobqSYAun8hYGA9/E7oiPEybTpmPDcPneqhp5WAZ4d+nvd4GlJGM3eFzV+fB7Am9q0dRA+/W3UXOObsYN+izFip3EClydUfp6qUXyuH7iLJKOvlFQ72MnFqDEhMnuTNnMQZokXmkuCmDe4Xkl2CcMIRLY0uZDpg1ezBS0KTjKwLxzdI8gjyJ/X7LvPcqQ/z7QaZiOL5FsfqAlGdTVbMdUphuRXXn2CR6dGuu2PpI/C9cturcdZs+b/5+4tZ7P7ORzACvEoQiI0154AlEMgnyL/uWwi0qVuezjwMFqjG/a55aIjDpFb5Picek6ACnDBBaNlWl0hlS9XCIeh7yZIVjdioUjRSQhA5qltAsowyDEjbhDyb0oF+n9j8kwRPnKZk1E7C7k8ZW9mgvQuBTDRoyxVE+bh33ZKAWUGNWCvI/5YB3qPQrapq44Z0noOAnlUvcjvrItbbJKpA8ifxreK9fAPN7RVDql36rlConITvoBO2expto50hr30Y/RTSBXsNWLc6SdfshFaVXboIzgcw6I19MseLMBhJiE3uZIjgvutLPVKEpkckCiMQQhfT/y2Topsy1Bh3s6api5MkL4Cw9zhEXP2qPvg5p5u9nCR38Ay8=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eCtiWmtEcklSWmdwN3Znbmp6b0NsckgvMGY2eTFmQ2lVV1VkZ1FlRFRNUGhS?=
+ =?utf-8?B?Snl2c3hvdU1UL0JOaWpTVWcwWkw1NHFWL0orNUZuQnVwcUxsTElhcnV0NEs0?=
+ =?utf-8?B?S0tIVmtQMEc4dVhRR1hFcXkzTWFzNm8wYk04enVET1R0M3ZlYVY3aGxoQlZD?=
+ =?utf-8?B?eDlVaVh1dE9nS3VTQVd2Tk5LNFJnNW8zbDZrdkUxbFZqVzR1UC9mRkhyVU0z?=
+ =?utf-8?B?cDZITDZtQ0tZZXJ1dnI4UjRzYkkwYXdNK0xQNzQwVE9mMUVlMW5yYjRidExu?=
+ =?utf-8?B?Z0k0a0haaGpXSTF4TUc2eWJTVWxkeXMrMjRiWkpsZ1p2ZEVlaDZrenIvczRx?=
+ =?utf-8?B?aVhPaGlYN1Q1Z0xOcndVK1ZxV1RoZHVDK05UVndaaGp6LzJnSlNRYnJrZmla?=
+ =?utf-8?B?SkRKazJMN2thaWlzK2hUUGZyUWd5eXZ5ZUxNZ3BoQ1dsZ1o0S29kSFpRSHJp?=
+ =?utf-8?B?NHg3MFpCUWo5dWQ5czBJOFBTa2o4dHNlM0hnbVlNRkxORWpwRkVMZm52Qlpp?=
+ =?utf-8?B?azNwWGsyZXIyL1pIUEZiY0xPUi9ZelFFWUp3WVJLQnZnYkpYQzdWelQwZHl0?=
+ =?utf-8?B?MGxaWDhSdC9nU2RYaVRXbGkwV2RrbzNOZjlHNUNtT3V6QzFXQUswV1I5WjVj?=
+ =?utf-8?B?NHN0aXdEdUtoMHZQbVdiUVFOcm81a2xqYWc2VndQcGE0V0t0VlVVa3B2TlNO?=
+ =?utf-8?B?NXVJKzRmTDZJbEFFbWNsMFQ1ajN3VUIrRzZSemNpZ1BPTksxWXRuZUNlU1Y0?=
+ =?utf-8?B?TmFnZXhnR2JhV3Z3WGZFc3FEU2lOQ3ZhRHVJdjB0RFh0Y1dtRGFBM0NWZmh4?=
+ =?utf-8?B?bGpoQzR3YVFtd2c4MzhLY2M2VVZKRmF0ZS9hZnUrZGlCbXFWcm9kUkE3SnV3?=
+ =?utf-8?B?STl4RW1ZdEpRdkQ5UUE5bi9ZeDVOa0RJd0VXY0lydWpvL1A1TDUyMDdZcXRI?=
+ =?utf-8?B?N1RaMThMelpqM3dTVU1nTUNucllNVHdPSEFFM0tCOTEzblFrNk15Z2Vya3FQ?=
+ =?utf-8?B?MFVLRld6cWY5eW9lcXBTYVB6MUNaTFNFUXFOTjBrV2QzMHJseDgvamthZzdE?=
+ =?utf-8?B?MTROd2wvTFVaTHl3cXZOZmdOU3ZPb01Ka0FhWENHY3VzZHJNaGJQRHhiZnlQ?=
+ =?utf-8?B?ZExWbTJWUXNoYnRiby8xekh3MkR1b3I1TWRXSEk4eGN5R0VYUkl4aDBKRURw?=
+ =?utf-8?B?d2V5Y0VtelZRNWhtMUZLZGFFUytkUG9DNm96c3hBZzZvSDI0Um50cDJJM2w0?=
+ =?utf-8?B?d2RIWW45SUtsaU44dE5aa0RpVWVHRjAxaDd3Nkw5Nk04UzhCeUJqQksweFN0?=
+ =?utf-8?B?OGttbVl0TzJxL0FubUtUa0lRcHZhSHhvN2ZQdi8xMU9LRWE5OTZhQUZBYUpl?=
+ =?utf-8?B?MmtUY2F3MlMvRjhkZzJJa0pGSURIdmdsb3h0QllkM0ovTmEyNHREcWlYR0Zz?=
+ =?utf-8?B?bFpPRVF4Rk8rTUdEbDZtcTIrRFVBYWhDODBMazlWZVZOQVAvd0ZSdDJ1WlFM?=
+ =?utf-8?B?UHVYUWlscUFUeE50V0R5Tm54UVU5WXlHV0xoSStZODdCbzVuR3RMbWUxZGJk?=
+ =?utf-8?B?dU80YmJnMmx5SlVRUXJ2bmVpUEZYYVNGV1ducy85V0VIdEhXcmc4eExOZlB3?=
+ =?utf-8?B?UjNFcmlEZlhKdFZ0SHoxTElmQ1BVcWx4TGpBYzJLVU9BcEpyRGI4QkI4VkdC?=
+ =?utf-8?B?aytRdTdtMTh1U2VFbDlDRXhnTlBiaUdDMUZqY3ovK1ViRFpEa00rdVQ4Zml4?=
+ =?utf-8?B?M3Z4Mml1MXhsSjdlRHduWnF2bjhyVUF0OTBrSEROMFE1N0lPUnpNeDAzNE1G?=
+ =?utf-8?B?dGwrdHY0VUh1dHJSL010VzVkK1gxMjd0NHJSVTVKanpabk50c2N5cXRqZjJo?=
+ =?utf-8?B?NEh2Y21kcDl4MjEyM2RndlFPUU5kTDB0bFRxN2duWXNpc2VZdzNhL2pNMVdu?=
+ =?utf-8?B?dDB2K0xIcXplSHlDMWY4bktKUnBneVNXOHVDSTA4MVB6YW1UQWVvOWtYRU9r?=
+ =?utf-8?B?dmExRklIbWVzTTdvQm1lSmRGMGljcmdhaXUwWXphZk5RL1RrTlVWeTFHZWFl?=
+ =?utf-8?B?ZmVhQWd3NS9pMkdlNkN2Um4rZmk0Ym5BdERYMDZFSk9QNHJMbVcxbHF0UGtD?=
+ =?utf-8?B?UnJ2dUhQd3ZwOFJ1VWFTSm9laVlsbExBMEs4WlZoT0NsMXpWL0cwaU5QWDZH?=
+ =?utf-8?B?ZFBDYlRwTUZLSFF6cThnMitDWWNRc0hFTnhUWVNIcnB0NEYrVmNMZ1Nac2ZH?=
+ =?utf-8?B?K20yMElxSFVCejQrZktmZ1FiKzNLdkNKUEpLMk5KVUtGRTNqQ0M2MjBXQ04z?=
+ =?utf-8?B?aDJuekMwTVBvOFFRQ2lSZ3hQZk9qZEwwbG5XVHpwR3B3TWxHMEgydz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <4D9F4403435C9D41AC9E6BE349956CE4@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: g+w0eP0eWq2RrdJP19TElwV/MOEROUmBq+6yu4peVu+9ry4XxEFwmPGDVrnePlVcBq92L4MhwMlI7dsbcrQTtntLe40Mc5YA+nGXOUYpfUGFpz00T7maNTKlwm7GMEU/mZy4qbdYCGsSCVml/AUaNJSCkGRO2h+enT7zW/MyZog2QUn6NHbkOm4A4XU9hK9otJtNO7iBEMLuX7SRsAsjPHayBk3Ra7AmrTQPzSbkYRjNpv9eN1nn1lcRcd7fIsn6BEX9454mJ2VVte14CrAlCaYrmvCg25M/mD+kNdmcU+6dbl2YjSuyUUh4S9EuiJ68ryKpLH9pQpr6cTfHe1I9HQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4020ef7-e5f3-41ac-8d0f-08df567f505b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 05:34:51.8277
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: EoDISeakIBvAy/FJbt567oBcSPuyapv6oBOqUxy+zTFOqUiIJ67ft62bU+xTojI0dzpc5px/XocoChAWkg3kWA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR03MB10565
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_161653_231055_7C55C139 
-X-CRM114-Status: GOOD (  16.32  )
+X-CRM114-CacheID: sfid-20261209_213506_154398_E20EB6EF 
+X-CRM114-Status: GOOD (  18.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,71 +195,40 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On parts other than the MT7612U, mt76x2u_mcu_load_rom_patch() takes
-hardware semaphore 3 before checking whether the ROM patch is already
-applied. When it is, the function returns without releasing the
-semaphore, and so it does when the firmware request fails. The
-semaphore survives a warm reboot, so on the next probe the poll for it
-times out and the probe fails:
-
-  mt76x2u 2-1:1.2: could not get hardware semaphore for ROM PATCH
-  mt76x2u: probe of 2-1:1.2 failed with error -110
-
-This matches the report: the first boot applies the patch, the first
-reboot finds it applied and leaks the semaphore, and every later boot
-fails until a power cycle.
-
-Leave through the label that releases the semaphore, as the PCIe
-version in mt76x2/pci_mcu.c does.
-
-Only build-tested: on the MT7612U the semaphore is not taken.
-
-Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Link: https://github.com/openwrt/mt76/issues/471
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-index 9102be1803b7..ceb8896a53a2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
-@@ -59,8 +59,8 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 	bool rom_protect = !is_mt7612(dev);
- 	struct mt76x02_patch_header *hdr;
- 	u32 val, patch_mask, patch_reg;
--	const struct firmware *fw;
--	int err;
-+	const struct firmware *fw = NULL;
-+	int err = 0;
- 
- 	if (rom_protect &&
- 	    !mt76_poll_msec(dev, MT_MCU_SEMAPHORE_03, 1, 1, 600)) {
-@@ -79,12 +79,12 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
- 
- 	if (rom_protect && (mt76_rr(dev, patch_reg) & patch_mask)) {
- 		dev_info(dev->mt76.dev, "ROM patch already applied\n");
--		return 0;
-+		goto out;
- 	}
- 
- 	err = request_firmware(&fw, MT7662_ROM_PATCH, dev->mt76.dev);
- 	if (err < 0)
--		return err;
-+		goto out;
- 
- 	if (!fw || !fw->data || fw->size <= sizeof(*hdr)) {
- 		dev_err(dev->mt76.dev, "failed to load firmware\n");
--- 
-2.56.1
-
+T24gV2VkLCAyMDI2LTEyLTA5IGF0IDEzOjIwICswMTAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
+ZWdubyB3cm90ZToNCj4gT24gMTIvOS8yNiAxMDoyMSwgQ0sgSHUgKOiDoeS/iuWFiSkgd3JvdGU6
+DQo+ID4gT24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5v
+IERlbCBSZWdubyB3cm90ZToNCj4gPiA+IEludHJvZHVjZSBzdXBwb3J0IGZvciBhY3RhdWxseSBi
+cmluZ2luZyB1cCBhIGZ1bGwgY3J0YyBwYXRoIHRoYXQNCj4gPiANCj4gPiBhY3R1YWxseQ0KPiA+
+IA0KPiANCj4gLi4uLi5zbmlwDQo+IA0KPiA+ID4gKw0KPiA+ID4gKwkJCS8qDQo+ID4gPiArCQkJ
+ICogSWYgdGhpcyBpcyBhIG11bHRpLWNvbnRyb2xsZXIgcGF0aCwgbGluayB0aGUgZm9sbG93ZXIN
+Cj4gPiA+ICsJCQkgKiB3aXRoIHRoZSBsZWFkZXIgY29udHJvbGxlciB0byBtYWtlIHN1cmUgdGhh
+dCBhbnkgY2FsbA0KPiA+ID4gKwkJCSAqIHRvIFJ1bnRpbWUgUE0gYWN0cyBvbiBib3RoLg0KPiA+
+IA0KPiA+IE5laXRoZXIgbW1zeXNfZGV2IG5vciBtdXRleF9kZXYgaGFzIGRvIHBtIHJ1bnRpbWUg
+ZnVuY3Rpb24uDQo+ID4gUmVtb3ZlIHRoZXNlIGRldmljZSBsaW5rIG9yIGltcGxlbWVudCB0aGVz
+ZSBwbSBydW50aW1lLg0KPiANCj4gVGhlcmUncyBubyBkZXZpY2Utc3BlY2lmaWMgb25lLCB0aGF0
+J3MgdHJ1ZSAtIGhvd2V2ZXIsIHRoZSBnZW5lcmljIG9uZSBzdGlsbCBzdGFuZHMNCj4gYXMgdGhp
+cyBpcyB1c2VkIHRvIGtlZXAgdGhlIHBvd2VyIGRvbWFpbnMgb24gOi0pDQoNCkknbSBub3Qgc3Vy
+ZSB3aGF0IGRvZXMgeW91IG1lYW4gInRoZSBnZW5lcmljIG9uZSBzdGlsbCBzdGFuZHMgYXMgdGhp
+cyBpcyB1c2VkIHRvIGtlZXAgdGhlIHBvd2VyIGRvbWFpbnMgb24iLg0KQXMgSSBrbm93LCBhZnRl
+ciBkZXZpY2UgZHJpdmVyIHByb2JlLCB0aGUgcG93ZXIgaXMgYWx3YXlzIG9uIGlmIHlvdSBkbyBu
+b3QgdXNlIHBtIHJ1bnRpbWUgdG8gY29udHJvbCBpdC4NCldpdGhvdXQgZG9pbmcgdGhpcywgd2hp
+Y2ggcHJvYmxlbSB3b3VsZCBoYXBwZW4/DQoNClJlZ2FyZHMsDQpDSw0KDQo+IA0KPiBDaGVlcnMs
+DQo+IEFuZ2Vsbw0KPiANCj4gPiANCj4gPiBSZWdhcmRzLA0KPiA+IENLDQo+ID4gDQo+ID4gPiAr
+CQkJICovDQo+ID4gPiArCQkJaWYgKGNvbnRyb2xsZXJfcHJpdi0+bW1zeXNfZGV2ICE9IG10a19j
+cnRjLT5tbXN5c19kZXYpDQo+ID4gPiArCQkJCWRldmljZV9saW5rX2FkZChjb250cm9sbGVyX3By
+aXYtPm1tc3lzX2RldiwNCj4gPiA+ICsJCQkJCQltdGtfY3J0Yy0+bW1zeXNfZGV2LA0KPiA+ID4g
+KwkJCQkJCURMX0ZMQUdfUE1fUlVOVElNRSk7DQo+ID4gPiArDQo+ID4gPiArCQkJaWYgKGNvbnRy
+b2xsZXJfcHJpdi0+bXV0ZXhfZGV2ICE9IHByaXYtPm11dGV4X2RldikNCj4gPiA+ICsJCQkJZGV2
+aWNlX2xpbmtfYWRkKGNvbnRyb2xsZXJfcHJpdi0+bXV0ZXhfZGV2LA0KPiA+ID4gKwkJCQkJCXBy
+aXYtPm11dGV4X2RldiwNCj4gPiA+ICsJCQkJCQlETF9GTEFHX1BNX1JVTlRJTUUpOw0KPiA+ID4g
+KwkJCWJyZWFrOw0KPiA+ID4gKwkJfQ0KPiA+ID4gKwl9DQo+ID4gPiArDQo+ID4gPiArCXJldHVy
+biAwOw0KPiA+ID4gK30NCj4gPiA+ICsNCj4gPiANCg0K
 
