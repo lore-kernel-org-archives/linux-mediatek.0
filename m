@@ -2,120 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910F8606A6B3
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:05:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B50606A327
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tnT+fyEJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w2c6DWnU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2rQu/oJY;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LiNF19ZQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dTMjJ9oiKmC1981NjQUWOx6RpY3SYtKQ4s0Non4UhAY=; b=tnT+fyEJQXN/a9
-	8Vmpsn2omwC4DcN6Qw/aYVCIk8Phrx3FKUXp3YEN20JWXNllor6DD7yTKRNR4HYo0AtWWK1XtUtWY
-	Mb3Gi+9d2r8rhbVCnM1vkD/kz21V7UdN86OM8QObZ8zNRTO/7K4KgWPDptKDE7CKuqJssTItTUTn3
-	lY34sPe78tAG6D06sbrAPrWOHnyzzoL3ZgpAGWk+2oHVVAm28kyNy4PbT0hDLIYSVAnwggZwkGDqM
-	4SybJ84vrMx1/ijD3Qg/+Td5aubSGKDnOAmWyIxZTRyveTGqpl/39qpDOACyh3IpqMt4isAUzE+32
-	xAe4B/CVh2G+a8osox0Q==;
+	List-Owner; bh=0hk7t7fn7t5gfrKLUKtblNgRVp7zvcBZ89XfIocbmFI=; b=2rQu/oJYgrWMBF
+	RMquRwwz6B5Il5nFQaa2XoqkkUuXB8MeTdB2xNuAeqG0Z4sRE8/I493mn1N9StVSxjR8XSeCTFzxA
+	J/slYnwQyTHDgA+Vgc6pR38TdN664eO68gT8ItHUzR8Kh5/jT47e25fe2N+41kYT+iD+WNF+cAiQo
+	AsYGg4q9bfIEySDE6u3IQMJhHWJYze/+uR6m4l3EebfwLMjA6+Hjk6QtFSD5vz9ztJJKc1CQ8zfHa
+	dgpNblUkqsy7DWwVRgUSS9OHSLQr+8JtFX+VZrTlCZPoM+IfD7J4WdI4rReoh2VApZpYQ5g3Dj/Hh
+	4ETYABJHli9QK5Fan4tQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbemN-0000000FPIK-05GZ;
-	Thu, 10 Dec 2026 14:05:51 +0000
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeli-0000000FOSg-3mIz
-	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 14:05:26 +0000
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso18492605e9.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 06:05:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796911507; x=1797516307; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dTMjJ9oiKmC1981NjQUWOx6RpY3SYtKQ4s0Non4UhAY=;
-        b=w2c6DWnUXriyMyMNQkMiVNrV4opMQZOR9fJ0v62GnYIiFPV3ERC1wp/6CdZ5yfd56J
-         DPzbHDp4aOf/LhNCBw0ifoKJaLoSzsdMBU5BDV3XpX+u6fUr/xGPp48jzMpbvc/7S34U
-         DMIAIwwoJzfd7GveireU/VqHS6xXpax37B5VrY2UyFMDRlmrz7nV0yk+HEAXPV1x/Q5r
-         Qs32f13+JvO0oZ7LZtlwjs4xRNASOnx0Qu/7NEwKbLNVEYHhuZ0AHx03xXRDecH/mB/p
-         6DZRhwqnoN8gT3N+M9CtYI+VwDO/i5WMSrw7/K06XjSCTMt7JO0klpbM0joW0Mo6y4p+
-         Z79Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911507; x=1797516307;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dTMjJ9oiKmC1981NjQUWOx6RpY3SYtKQ4s0Non4UhAY=;
-        b=wBXLKp5sPAad6mBuxpFPu/BrT18XLWIUjq2r6y9LM3aOsvAyQnFBheUrwBO6AK3/DJ
-         7/LOohbDg8T+zU54gfMa8aeewAfST5LlLleI6zPSoMwffuyj0EHejyLDCyBpyEWGZAT/
-         pOFiBZey+fn/SDXi+lFU1YjOeZDTV5JitBLjQNU7ffIiT8+XfnLhj2t28hqdbqB2Hx8w
-         dMr1FvSUUh+i0Nc6EvkEn+qCjo3Nit1sY/0hxhnurL2+0TnHBG/3nXLNpmN1JiYU+Gm8
-         2+lNUhcCfoI5S7VQwgo7+4Nv9Y4BNBfq1POnE0QDaAFiLIjHCZhzZ1SgOffBcl1SZjG9
-         4Hrw==
-X-Forwarded-Encrypted: i=1; AL+hErEICaukQjCzzIX7IkSwpzTnLAXBdHWvc/sbgmU8nbi6JGPH+2tnWZr9TyUAQFarKTGBrePxPtPrYaIaQG+9Xg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8zUZe3EaN0v21k1EzRDosdDMDshR1P2g5w0l/ZpDTx9tx+Ok8t
-	9C7tom0tpJnZYYlClX3LqqZ7TwHnyCSXDRnp0xzJ3T21+gpUeR49KHmp
-X-Gm-Gg: AZFdTZekTz/onhwrnRZkRTiuRVoOvmaQJoU610a3COFj1Jw4PpMhtPyWzIWoLrhbLmA
-	NAC1UYsVbAKrzHLyLSXk+rsgUECn89/Vh+fdaIO6A6nSCQGSbI7LA+EfobDiUU1APN+Qa+yD7xF
-	tWQUWzLTa704oRNtF/jtbL1BQx7e9WOaE11sYjh3BE0B2uGmRFccQa80X37Ad9jqKJ0xyq1jcrr
-	Otir9szTaSZRQFZKIT3N/O6X6WQsq3f5E5Ly8dlScFNbHVZscAzy7GOMn54OLp5YiYkHOpWdJ8R
-	1aNQZ4xz72Xqe8oOFQcXwfEQw53FXok4dm+sXyPgWzxsLSpr3UW85sW3GqoQ8XOGxRD6T0Hdu1+
-	w11nWOZUB+TVkctjrDZDKeKHGzSof/3y0yU1C96f9uk6rdfNMoy2gHxvMSCVNMslM7Znuwk8406
-	TV+jaDLQxt9Hdzpf5rx+c/RdjndqmwYcD7OAmcCDeLgq+JBynu0W8/TBTbhUeCog3Sx4NhIM7FV
-	VK8B07e8B6BbT1Y0dkBQG+TqUDHcR7IDG8PMQe/gUvV/xKc/rVM5WdfJC4XaLLWN+E8cAYC0SDR
-	s0flhLK5FflhZtZZ+tuFy7XhAe7spLnQ2j2v2owPztg9j5ab5CnRb7kzxx04S1FVYjeQul02efY
-	phCIKHzOo4XPqZb8oWTeLWZbz+wuLoGcez0lCRQUg33Wk9mPA0qKadZTh
-X-Received: by 2002:a05:600c:4694:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bc0ed24d49mr114092065e9.14.1796911505599;
-        Thu, 10 Dec 2026 06:05:05 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c75sm54045965e9.3.2026.12.10.06.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:05:04 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Thu, 10 Dec 2026 15:04:31 +0100
-Subject: [PATCH net-next v26 14/15] net: pcs: airoha: add PCS driver for
- Airoha AN7581 SoC
+	id 1xbepc-0000000FQcS-48M5;
+	Thu, 10 Dec 2026 14:09:13 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbepX-0000000FQcE-317f;
+	Thu, 10 Dec 2026 14:09:10 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8512F1476;
+	Thu, 10 Dec 2026 06:09:03 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 774323F632;
+	Thu, 10 Dec 2026 06:09:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796911746; bh=zJNY/q+JOSAUV5XpsdXnKTHf2SMrphMJC5ToZSTuViA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LiNF19ZQBytO14eLoqzfg1HuPEvC+sWa1gXd7Jhygd7WU5kEcyWd8oIGM/RTWsqxW
+	 qljqdKQbrnDYUctZk7d6xflMEnahQQ/gUp83k7wojNtqdBbKuWhWzed7hl05DHrxi+
+	 4B3IrUU6ii4x/yjgQdBF5VseEOzzMUp7+mi6r0ck=
+Message-ID: <16edb93e-1a6c-42dc-a90d-836e94d415d1@arm.com>
+Date: Thu, 10 Dec 2026 15:09:00 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+To: Shubham Paralikar <shubham.paralikar@mediatek.com>,
+ Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Fred-WY.Chen@mediatek.com, Arnab.Layek@mediatek.com,
+ linux-gpio@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+ <20261130142053.189002-2-shubham.paralikar@mediatek.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261130142053.189002-2-shubham.paralikar@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phylink-generic-pcs-v26-14-5d6de3c16e33@gmail.com>
-References: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
-In-Reply-To: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
-To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Christian Marangi <ansuelsmth@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=215755;
- i=ansuelsmth@gmail.com; h=from:subject:message-id;
- bh=R519lTVu/P1Jy0P4cXjIdaZG4QpLKP5Se+xB6oec7S4=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrFyNBXJutjlzeDyne6tZ5vwofcTEqhBWT+go
- v/AQRd5vtyJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxqxcgAKCRCsAB0Jrb/q
- 14ZhB/9KI5BXPrZXlZtWbXNDhlcmECVF86NH5MIh3EmRAdam6V3O/4K0gBkVY9Z8yLQL46GCL51
- CuAbHJxzbgAIxGKEr33d8wxrnDvQYGnvZU7JNqruj2Xl2h9xo8lKPJXiQ6/fxPCN3AWfDu1zS46
- c76BMWV9DRWmt19hrCPndJpag4UWxz4k+bAbi9x9HOqAGBOyZ0MGOTXW67f9IXgyeEZxRuTH/z5
- P1EzRi1c/7FWNa3qW2/J9Y1u3SiX9fe9GG+ha0dISn2jUgDbmZmnV7zPgSBDlFWgPue0Aqvxr0z
- Z3oWYq3HpHQW7Ls3bsya5DjNFVOgtTWXpP1lR5GkZ73xjBRg
-X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
- fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
-X-Spam-Note: CRM114 run bypassed due to message size (216555 bytes)
-X-Spam-Score: -2.1 (--)
+X-Spam-Note: CRM114 run bypassed due to message size (271259 bytes)
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,4858 +73,7186 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add PCS driver for Airoha AN7581 SoC for Ethernet/PON/PCIe/USB SERDES
-and permit usage of external PHY or connected SFP cage. Supported modes
-are USXGMII, 10G-BASER, 2500BASE-X, 1000BASE-X and SGMII.
+Hi,
 
-The driver probe and register the various needed registers and register as
-a PCS provider for fwnode usage.
+On 11/30/26 15:20, Shubham Paralikar wrote:
+> MT8901 and MT8971 are booted with ACPI firmware and both describe their
+> GPIO controller with the same _HID, NVDA9221. The existing MediaTek
+> Paris pinctrl drivers only probe from devicetree and pick their SoC
+> data from the match table, so neither SoC gets pin control, GPIOs or
+> EINT interrupts.
+> 
+> Add pinctrl-mtk-acpi, a helper for Paris pin controllers on ACPI. Each
+> SoC driver matches NVDA9221 itself and calls mtk_pinctrl_acpi_probe()
+> with its own mtk_pin_soc and the "ChipId" value that identifies its
+> SoC. The helper reads ChipId from the controller's vendor _DSD and
+> returns -ENODEV when it belongs to another SoC, so the driver core
+> moves on to the next driver matching the same _HID. Adding a SoC only
+> needs a new SoC driver; the helper has no per-SoC table.
+> 
+> The _DSD uses a MediaTek UUID rather than the Device Properties UUID,
+> so device_property_read_u32() cannot read it. The helper evaluates
+> _DSD and walks the package directly.
+> 
+> Add pinctrl-mt8901 and pinctrl-mt8971 as separate drivers, each with
+> its own Kconfig symbol, built on top of the helper.
+> 
+> Make the shared Paris, common-v2 and EINT code work on ACPI and with
+> these SoCs:
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/pcs/Kconfig                    |    2 +
- drivers/net/pcs/Makefile                   |    2 +
- drivers/net/pcs/airoha/Kconfig             |   17 +
- drivers/net/pcs/airoha/Makefile            |    7 +
- drivers/net/pcs/airoha/pcs-airoha-common.c | 1323 +++++++++++++++++
- drivers/net/pcs/airoha/pcs-airoha.h        | 1311 +++++++++++++++++
- drivers/net/pcs/airoha/pcs-an7581.c        | 2115 ++++++++++++++++++++++++++++
- 7 files changed, 4777 insertions(+)
+Sorry, but why is this all in one patch? Just from browsing through this 
+briefly this falls into three categories:
+- preparatory patches, like the EINT skip list
+- introduction of ACPI helper
+- individual SoC support, with their (huge) pin lists
+So to me this looks like more than three patches, probably split along 
+those points you list below.
 
-diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-index 3d4d81c8e098..27fff9a53c52 100644
---- a/drivers/net/pcs/Kconfig
-+++ b/drivers/net/pcs/Kconfig
-@@ -64,4 +64,6 @@ config PCS_RZN1_MIIC
- 	  Renesas RZ/N1, RZ/N2H, and RZ/T2H SoCs. This PCS converts MII to
- 	  RMII/RGMII, or can be set in pass-through mode for MII.
- 
-+source "drivers/net/pcs/airoha/Kconfig"
-+
- endmenu
-diff --git a/drivers/net/pcs/Makefile b/drivers/net/pcs/Makefile
-index 53ba1d560f69..ef57efef172d 100644
---- a/drivers/net/pcs/Makefile
-+++ b/drivers/net/pcs/Makefile
-@@ -10,3 +10,5 @@ obj-$(CONFIG_PCS_XPCS_ROCKCHIP) += pcs-xpcs-rk.o
- obj-$(CONFIG_PCS_LYNX)		+= pcs-lynx.o
- obj-$(CONFIG_PCS_MTK_LYNXI)	+= pcs-mtk-lynxi.o
- obj-$(CONFIG_PCS_RZN1_MIIC)	+= pcs-rzn1-miic.o
-+
-+obj-$(CONFIG_PCS_AIROHA)	+= airoha/
-diff --git a/drivers/net/pcs/airoha/Kconfig b/drivers/net/pcs/airoha/Kconfig
-new file mode 100644
-index 000000000000..cfadf06827f0
---- /dev/null
-+++ b/drivers/net/pcs/airoha/Kconfig
-@@ -0,0 +1,17 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config PCS_AIROHA
-+	tristate
-+	select PHYLINK
-+	select FWNODE_PCS
-+	select MFD_SYSCON
-+	select REGMAP_MMIO
-+	select GENERIC_PHY
-+
-+config PCS_AIROHA_AN7581
-+	tristate "Airoha AN7581 PCS driver"
-+	depends on ARCH_AIROHA || COMPILE_TEST
-+	select PCS_AIROHA
-+	help
-+	  This module provides helper to phylink for managing the Airoha
-+	  AN7581 PCS for SoC Ethernet and PON SERDES.
-diff --git a/drivers/net/pcs/airoha/Makefile b/drivers/net/pcs/airoha/Makefile
-new file mode 100644
-index 000000000000..c5201d5cc356
---- /dev/null
-+++ b/drivers/net/pcs/airoha/Makefile
-@@ -0,0 +1,7 @@
-+# SPDX-License-Identifier: GPL-2.0
-+
-+obj-$(CONFIG_PCS_AIROHA)	:= pcs-airoha.o
-+pcs-airoha-objs			:= pcs-airoha-common.o
-+ifdef CONFIG_PCS_AIROHA_AN7581
-+pcs-airoha-objs			+= pcs-an7581.o
-+endif
-diff --git a/drivers/net/pcs/airoha/pcs-airoha-common.c b/drivers/net/pcs/airoha/pcs-airoha-common.c
-new file mode 100644
-index 000000000000..7200730ad0e2
---- /dev/null
-+++ b/drivers/net/pcs/airoha/pcs-airoha-common.c
-@@ -0,0 +1,1323 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2024 AIROHA Inc
-+ * Author: Christian Marangi <ansuelsmth@gmail.com>
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_platform.h>
-+#include <linux/pcs/pcs-provider.h>
-+#include <linux/phy/phy.h>
-+#include <linux/phylink.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/reset.h>
-+#include <linux/rtnetlink.h>
-+
-+#include "pcs-airoha.h"
-+
-+static void airoha_pcs_setup_scu_eth(struct airoha_pcs_priv *priv,
-+				     phy_interface_t interface)
-+{
-+	u32 xsi_sel;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		xsi_sel = AIROHA_SCU_ETH_XSI_HSGMII;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+	default:
-+		xsi_sel = AIROHA_SCU_ETH_XSI_USXGMII;
-+	}
-+
-+	regmap_update_bits(priv->scu, AIROHA_SCU_SSR3,
-+			   AIROHA_SCU_ETH_XSI_SEL,
-+			   xsi_sel);
-+}
-+
-+static void airoha_pcs_setup_scu_pon(struct airoha_pcs_priv *priv,
-+				     phy_interface_t interface)
-+{
-+	u32 xsi_sel, wan_sel;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		wan_sel = AIROHA_SCU_WAN_SEL_SGMII;
-+		xsi_sel = AIROHA_SCU_PON_XSI_HSGMII;
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		wan_sel = AIROHA_SCU_WAN_SEL_HSGMII;
-+		xsi_sel = AIROHA_SCU_PON_XSI_HSGMII;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+	default:
-+		wan_sel = AIROHA_SCU_WAN_SEL_USXGMII;
-+		xsi_sel = AIROHA_SCU_PON_XSI_USXGMII;
-+	}
-+
-+	regmap_update_bits(priv->scu, AIROHA_SCU_SSTR,
-+			   AIROHA_SCU_PON_XSI_SEL,
-+			   xsi_sel);
-+
-+	regmap_update_bits(priv->scu, AIROHA_SCU_WAN_CONF,
-+			   AIROHA_SCU_WAN_SEL,
-+			   wan_sel);
-+}
-+
-+static void airoha_pcs_setup_scu_pcie(struct airoha_pcs_priv *priv,
-+				      int index, phy_interface_t interface)
-+{
-+	u32 xsi_sel;
-+
-+	if (index == 0) {
-+		switch (interface) {
-+		case PHY_INTERFACE_MODE_SGMII:
-+		case PHY_INTERFACE_MODE_1000BASEX:
-+		case PHY_INTERFACE_MODE_2500BASEX:
-+			xsi_sel = AIROHA_SCU_PCIE_XSI0_HSGMII;
-+			break;
-+		case PHY_INTERFACE_MODE_USXGMII:
-+		case PHY_INTERFACE_MODE_10GBASER:
-+		default:
-+			xsi_sel = AIROHA_SCU_PCIE_XSI0_USXGMII;
-+		}
-+
-+		regmap_update_bits(priv->scu, AIROHA_SCU_SSTR,
-+				   AIROHA_SCU_PCIE_XSI0_SEL,
-+				   xsi_sel);
-+	} else {
-+		switch (interface) {
-+		case PHY_INTERFACE_MODE_SGMII:
-+		case PHY_INTERFACE_MODE_1000BASEX:
-+		case PHY_INTERFACE_MODE_2500BASEX:
-+			xsi_sel = AIROHA_SCU_PCIE_XSI1_HSGMII;
-+			break;
-+		case PHY_INTERFACE_MODE_USXGMII:
-+		case PHY_INTERFACE_MODE_10GBASER:
-+		default:
-+			xsi_sel = AIROHA_SCU_PCIE_XSI1_USXGMII;
-+		}
-+
-+		regmap_update_bits(priv->scu, AIROHA_SCU_SSTR,
-+				   AIROHA_SCU_PCIE_XSI1_SEL,
-+				   xsi_sel);
-+	}
-+}
-+
-+static int airoha_pcs_setup_scu(struct airoha_pcs_priv *priv,
-+				int index, phy_interface_t interface)
-+{
-+	const struct airoha_pcs_match_data *data = priv->data;
-+	int ret;
-+
-+	switch (data->port_type) {
-+	case AIROHA_PCS_ETH:
-+		airoha_pcs_setup_scu_eth(priv, interface);
-+		break;
-+	case AIROHA_PCS_PON:
-+		airoha_pcs_setup_scu_pon(priv, interface);
-+		break;
-+	case AIROHA_PCS_PCIE:
-+		airoha_pcs_setup_scu_pcie(priv, index, interface);
-+		break;
-+	case AIROHA_PCS_USB:
-+		break;
-+	}
-+
-+	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->rsts),
-+					priv->rsts);
-+	if (ret)
-+		return ret;
-+
-+	ret = reset_control_bulk_deassert(ARRAY_SIZE(priv->rsts),
-+					  priv->rsts);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static void airoha_pcs_init_usxgmii(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+
-+	regmap_set_bits(maps->multi_sgmii, AIROHA_PCS_MULTI_SGMII_MSG_RX_CTRL_0,
-+			AIROHA_PCS_HSGMII_XFI_SEL);
-+
-+	/* Disable Hibernation */
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTROL_1,
-+			  AIROHA_PCS_USXGMII_SPEED_SEL_H);
-+
-+	/* FIXME: wait Airoha */
-+	/* Avoid PCS sending garbage to MAC in some HW revision (E0) */
-+	regmap_write(maps->usxgmii_pcs, AIROHA_PCS_USGMII_VENDOR_DEFINE_116, 0);
-+}
-+
-+static void airoha_pcs_init_hsgmii(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+
-+	regmap_clear_bits(maps->multi_sgmii, AIROHA_PCS_MULTI_SGMII_MSG_RX_CTRL_0,
-+			  AIROHA_PCS_HSGMII_XFI_SEL);
-+
-+	regmap_update_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_1,
-+			   AIROHA_PCS_TBI_10B_MODE,
-+			   priv->phy ? 0 : AIROHA_PCS_TBI_10B_MODE);
-+}
-+
-+static void airoha_pcs_init_sgmii(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+
-+	regmap_clear_bits(maps->multi_sgmii, AIROHA_PCS_MULTI_SGMII_MSG_RX_CTRL_0,
-+			  AIROHA_PCS_HSGMII_XFI_SEL);
-+
-+	regmap_set_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_1,
-+			AIROHA_PCS_TBI_10B_MODE);
-+
-+	regmap_update_bits(maps->hsgmii_rate_adp, AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_6,
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_L,
-+			   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_L, 0x07070707));
-+
-+	regmap_update_bits(maps->hsgmii_rate_adp, AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_8,
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_C,
-+			   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_C, 0xff));
-+}
-+
-+static void airoha_pcs_init(struct airoha_pcs_priv *priv,
-+			    int index, phy_interface_t interface)
-+{
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		airoha_pcs_init_sgmii(priv, index);
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		airoha_pcs_init_hsgmii(priv, index);
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		airoha_pcs_init_usxgmii(priv, index);
-+		break;
-+	default:
-+		return;
-+	}
-+}
-+
-+static void airoha_pcs_interrupt_init_sgmii(struct airoha_pcs_priv *priv,
-+					    int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+
-+	/* Disable every interrupt */
-+	regmap_clear_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_HSGMII_MODE_INTERRUPT,
-+			  AIROHA_PCS_HSGMII_MODE2_REMOVE_FAULT_OCCUR_INT |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_CL37_TIMERDONE_INT |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_MIS_INT |
-+			  AIROHA_PCS_HSGMII_MODE2_RX_SYN_DONE_INT |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_DONE_INT);
-+
-+	/* Clear interrupt */
-+	regmap_set_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_HSGMII_MODE_INTERRUPT,
-+			AIROHA_PCS_HSGMII_MODE2_REMOVE_FAULT_OCCUR_INT_CLEAR |
-+			AIROHA_PCS_HSGMII_MODE2_AN_CL37_TIMERDONE_INT_CLEAR |
-+			AIROHA_PCS_HSGMII_MODE2_AN_MIS_INT_CLEAR |
-+			AIROHA_PCS_HSGMII_MODE2_RX_SYN_DONE_INT_CLEAR |
-+			AIROHA_PCS_HSGMII_MODE2_AN_DONE_INT_CLEAR);
-+
-+	regmap_clear_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_HSGMII_MODE_INTERRUPT,
-+			  AIROHA_PCS_HSGMII_MODE2_REMOVE_FAULT_OCCUR_INT_CLEAR |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_CL37_TIMERDONE_INT_CLEAR |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_MIS_INT_CLEAR |
-+			  AIROHA_PCS_HSGMII_MODE2_RX_SYN_DONE_INT_CLEAR |
-+			  AIROHA_PCS_HSGMII_MODE2_AN_DONE_INT_CLEAR);
-+}
-+
-+static void airoha_pcs_interrupt_init_usxgmii(struct airoha_pcs_priv *priv,
-+					      int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+
-+	/* Disable every Interrupt */
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTRL_0,
-+			  AIROHA_PCS_USXGMII_T_TYPE_T_INT_EN |
-+			  AIROHA_PCS_USXGMII_T_TYPE_D_INT_EN |
-+			  AIROHA_PCS_USXGMII_T_TYPE_C_INT_EN |
-+			  AIROHA_PCS_USXGMII_T_TYPE_S_INT_EN);
-+
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTRL_1,
-+			  AIROHA_PCS_USXGMII_R_TYPE_C_INT_EN |
-+			  AIROHA_PCS_USXGMII_R_TYPE_S_INT_EN |
-+			  AIROHA_PCS_USXGMII_TXPCS_FSM_ENC_ERR_INT_EN |
-+			  AIROHA_PCS_USXGMII_T_TYPE_E_INT_EN);
-+
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTRL_2,
-+			  AIROHA_PCS_USXGMII_RPCS_FSM_DEC_ERR_INT_EN |
-+			  AIROHA_PCS_USXGMII_R_TYPE_E_INT_EN |
-+			  AIROHA_PCS_USXGMII_R_TYPE_T_INT_EN |
-+			  AIROHA_PCS_USXGMII_R_TYPE_D_INT_EN);
-+
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTRL_3,
-+			  AIROHA_PCS_USXGMII_FAIL_SYNC_XOR_ST_INT_EN |
-+			  AIROHA_PCS_USXGMII_RX_BLOCK_LOCK_ST_INT_EN |
-+			  AIROHA_PCS_USXGMII_LINK_UP_ST_INT_EN |
-+			  AIROHA_PCS_USXGMII_HI_BER_ST_INT_EN);
-+
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_CTRL_4,
-+			  AIROHA_PCS_USXGMII_LINK_DOWN_ST_INT_EN);
-+
-+	/* Clear any pending interrupt */
-+	regmap_write_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_INT_STA_2,
-+			  AIROHA_PCS_USXGMII_RPCS_FSM_DEC_ERR_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_E_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_T_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_D_INT,
-+			  AIROHA_PCS_USXGMII_RPCS_FSM_DEC_ERR_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_E_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_T_INT |
-+			  AIROHA_PCS_USXGMII_R_TYPE_D_INT);
-+
-+	regmap_write_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_INT_STA_3,
-+			  AIROHA_PCS_USXGMII_FAIL_SYNC_XOR_ST_INT |
-+			  AIROHA_PCS_USXGMII_RX_BLOCK_LOCK_ST_INT |
-+			  AIROHA_PCS_USXGMII_LINK_UP_ST_INT |
-+			  AIROHA_PCS_USXGMII_HI_BER_ST_INT,
-+			  AIROHA_PCS_USXGMII_FAIL_SYNC_XOR_ST_INT |
-+			  AIROHA_PCS_USXGMII_RX_BLOCK_LOCK_ST_INT |
-+			  AIROHA_PCS_USXGMII_LINK_UP_ST_INT |
-+			  AIROHA_PCS_USXGMII_HI_BER_ST_INT);
-+
-+	regmap_write_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_INT_STA_4,
-+			  AIROHA_PCS_USXGMII_LINK_DOWN_ST_INT,
-+			  AIROHA_PCS_USXGMII_LINK_DOWN_ST_INT);
-+
-+	/*
-+	 * Interrupt sadly seems to be not well supported for Link Down.
-+	 * PCS Poll is a must to correctly read and react on Cable detach
-+	 * as only cable attach interrupt are fired and Link Down interrupt
-+	 * are fired only in special case like AN restart.
-+	 */
-+}
-+
-+static void airoha_pcs_interrupt_init(struct airoha_pcs_priv *priv,
-+				      int index, phy_interface_t interface)
-+{
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		return airoha_pcs_interrupt_init_sgmii(priv, index);
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		return airoha_pcs_interrupt_init_usxgmii(priv, index);
-+	default:
-+		return;
-+	}
-+}
-+
-+static void airoha_pcs_get_state_sgmii(struct airoha_pcs_priv *priv,
-+				       unsigned int neg_mode, int index,
-+				       struct phylink_link_state *state)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+	u32 bmsr = 0, lpa = 0;
-+
-+	regmap_read(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_1,
-+		    &bmsr);
-+	regmap_read(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_5,
-+		    &lpa);
-+
-+	bmsr = (AIROHA_PCS_HSGMII_AN_SGMII_AN_COMPLETE |
-+		AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT |
-+		AIROHA_PCS_HSGMII_AN_SGMII_AN_ABILITY |
-+		AIROHA_PCS_HSGMII_AN_SGMII_LINK_STATUS) & bmsr;
-+	lpa = AIROHA_PCS_HSGMII_AN_SGMII_PARTNER_ABILITY & lpa;
-+
-+	phylink_mii_c22_pcs_decode_state(state, neg_mode, bmsr, lpa);
-+}
-+
-+static void airoha_pcs_get_state_hsgmii(struct airoha_pcs_priv *priv, int index,
-+					struct phylink_link_state *state)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+	u32 bmsr = 0;
-+
-+	regmap_read(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_1,
-+		    &bmsr);
-+
-+	bmsr = (AIROHA_PCS_HSGMII_AN_SGMII_AN_COMPLETE |
-+		AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT |
-+		AIROHA_PCS_HSGMII_AN_SGMII_AN_ABILITY |
-+		AIROHA_PCS_HSGMII_AN_SGMII_LINK_STATUS) & bmsr;
-+
-+	state->link = !!(bmsr & BMSR_LSTATUS);
-+	state->an_complete = !!(bmsr & BMSR_ANEGCOMPLETE);
-+	state->speed = SPEED_2500;
-+	state->duplex = DUPLEX_FULL;
-+}
-+
-+static void airoha_pcs_get_state_usxgmii(struct airoha_pcs_priv *priv, int index,
-+					 struct phylink_link_state *state)
-+{
-+	const struct airoha_pcs_match_data *data = priv->data;
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+	u32 an_done = 0, lpa = 0;
-+
-+	/*
-+	 * Trigger HW workaround if needed. If an error is reported,
-+	 * consider link down and test again later.
-+	 */
-+	if (data->rxlock_workaround && data->rxlock_workaround(priv, index)) {
-+		state->link = false;
-+		return;
-+	}
-+
-+	/* Toggle AN Status */
-+	regmap_set_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_6,
-+			AIROHA_PCS_USXGMII_TOG_PCS_AUTONEG_STS);
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_6,
-+			  AIROHA_PCS_USXGMII_TOG_PCS_AUTONEG_STS);
-+
-+	regmap_read(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_STATS_0, &lpa);
-+	regmap_read(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_STATS_2, &an_done);
-+
-+	state->link = !!(lpa & MDIO_USXGMII_LINK);
-+	state->an_complete = !!(an_done & AIROHA_PCS_USXGMII_PCS_AN_COMPLETE);
-+
-+	phylink_decode_usxgmii_word(state, lpa);
-+}
-+
-+static void airoha_pcs_get_state_10gbaser(struct airoha_pcs_priv *priv, int index,
-+					  struct phylink_link_state *state)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+	u32 status = 0, curr_mode = 0;
-+
-+	/* Toggle AN Status */
-+	regmap_set_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_6,
-+			AIROHA_PCS_USXGMII_TOG_PCS_AUTONEG_STS);
-+	regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_6,
-+			  AIROHA_PCS_USXGMII_TOG_PCS_AUTONEG_STS);
-+
-+	regmap_read(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_BASE_R_10GB_T_PCS_STUS_1,
-+		    &status);
-+	regmap_read(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_STATS_0, &curr_mode);
-+
-+	state->link = !!(status & AIROHA_PCS_USXGMII_RX_LINK_STUS);
-+
-+	switch (curr_mode & AIROHA_PCS_USXGMII_CUR_USXGMII_MODE) {
-+	case AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_10G:
-+		state->speed = SPEED_10000;
-+		break;
-+	case AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_5G:
-+		state->speed = SPEED_5000;
-+		break;
-+	case AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_2_5G:
-+		state->speed = SPEED_2500;
-+		break;
-+	default:
-+		state->link = false;
-+		state->speed = SPEED_UNKNOWN;
-+		return;
-+	}
-+
-+	state->duplex = DUPLEX_FULL;
-+}
-+
-+static void airoha_pcs_get_state(struct phylink_pcs *pcs,
-+				 unsigned int neg_mode,
-+				 struct phylink_link_state *state)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+
-+	switch (state->interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		airoha_pcs_get_state_sgmii(priv, neg_mode, port->index, state);
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		airoha_pcs_get_state_hsgmii(priv, port->index, state);
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+		airoha_pcs_get_state_usxgmii(priv, port->index, state);
-+		break;
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		airoha_pcs_get_state_10gbaser(priv, port->index, state);
-+		break;
-+	default:
-+		return;
-+	}
-+}
-+
-+static int airoha_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
-+			     phy_interface_t interface,
-+			     const unsigned long *advertising,
-+			     bool permit_pause_to_mac)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	const struct airoha_pcs_match_data *data;
-+	struct airoha_pcs_maps *maps;
-+	int index = port->index;
-+	u32 rate_adapt;
-+	int ret;
-+
-+	maps = &priv->maps[port->index];
-+	data = priv->data;
-+
-+	/* Apply Analog and Digital configuration for PCS */
-+	if (data->bringup && port->interface != interface) {
-+		ret = data->bringup(priv, index, interface);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	port->interface = interface;
-+
-+	/* Set final configuration for various modes */
-+	airoha_pcs_init(priv, index, interface);
-+
-+	/* Configure Interrupt for various modes */
-+	airoha_pcs_interrupt_init(priv, index, interface);
-+
-+	rate_adapt = AIROHA_PCS_HSGMII_RATE_ADAPT_RX_EN |
-+		     AIROHA_PCS_HSGMII_RATE_ADAPT_TX_EN;
-+
-+	if (interface == PHY_INTERFACE_MODE_SGMII)
-+		rate_adapt |= AIROHA_PCS_HSGMII_RATE_ADAPT_RX_BYPASS |
-+			      AIROHA_PCS_HSGMII_RATE_ADAPT_TX_BYPASS;
-+
-+	/* AN Auto Settings (Rate Adaptation) */
-+	regmap_update_bits(maps->hsgmii_rate_adp, AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_0,
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_BYPASS |
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_TX_BYPASS |
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_EN |
-+			   AIROHA_PCS_HSGMII_RATE_ADAPT_TX_EN, rate_adapt);
-+
-+	if (interface == PHY_INTERFACE_MODE_USXGMII ||
-+	    interface == PHY_INTERFACE_MODE_10GBASER) {
-+		if (interface == PHY_INTERFACE_MODE_USXGMII) {
-+			if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED)
-+				regmap_set_bits(maps->usxgmii_pcs,
-+						AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0,
-+						AIROHA_PCS_USXGMII_AN_ENABLE);
-+			else
-+				regmap_clear_bits(maps->usxgmii_pcs,
-+						  AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0,
-+						  AIROHA_PCS_USXGMII_AN_ENABLE);
-+
-+			regmap_clear_bits(maps->usxgmii_pcs,
-+					  AIROHA_PCS_USXGMII_PCS_AN_CONTROL_7,
-+					  AIROHA_PCS_USXGMII_RATE_UPDATE_MODE);
-+		} else {
-+			regmap_clear_bits(maps->usxgmii_pcs,
-+					  AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0,
-+					  AIROHA_PCS_USXGMII_AN_ENABLE);
-+
-+			regmap_set_bits(maps->usxgmii_pcs,
-+					AIROHA_PCS_USXGMII_PCS_AN_CONTROL_7,
-+					AIROHA_PCS_USXGMII_RATE_UPDATE_MODE);
-+		}
-+	}
-+
-+	/* Clear any force bit that my be set by bootloader */
-+	if (interface == PHY_INTERFACE_MODE_SGMII ||
-+	    interface == PHY_INTERFACE_MODE_1000BASEX ||
-+	    interface == PHY_INTERFACE_MODE_2500BASEX) {
-+		regmap_clear_bits(maps->multi_sgmii, AIROHA_PCS_MULTI_SGMII_SGMII_STS_CTRL_0,
-+				  AIROHA_PCS_LINK_MODE_P0 |
-+				  AIROHA_PCS_FORCE_SPD_MODE_P0 |
-+				  AIROHA_PCS_FORCE_LINKDOWN_P0 |
-+				  AIROHA_PCS_FORCE_LINKUP_P0);
-+	}
-+
-+	/* Toggle Rate Adaption for SGMII/HSGMII mode */
-+	if (interface == PHY_INTERFACE_MODE_SGMII ||
-+	    interface == PHY_INTERFACE_MODE_1000BASEX ||
-+	    interface == PHY_INTERFACE_MODE_2500BASEX) {
-+		if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED)
-+			regmap_clear_bits(maps->hsgmii_rate_adp,
-+					  AIROHA_PCS_HSGMII_RATE_ADP_P0_CTRL_0,
-+					  AIROHA_PCS_HSGMII_P0_DIS_MII_MODE);
-+		else
-+			regmap_set_bits(maps->hsgmii_rate_adp,
-+					AIROHA_PCS_HSGMII_RATE_ADP_P0_CTRL_0,
-+					AIROHA_PCS_HSGMII_P0_DIS_MII_MODE);
-+	}
-+
-+	/* Setup AN Link Timer */
-+	if (interface == PHY_INTERFACE_MODE_SGMII ||
-+	    interface == PHY_INTERFACE_MODE_1000BASEX) {
-+		u32 an_timer;
-+
-+		an_timer = phylink_get_link_timer_ns(interface);
-+
-+		/* Value needs to be shifted by 4, seems value is internally * 16 */
-+		regmap_update_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_11,
-+				   AIROHA_PCS_HSGMII_AN_SGMII_LINK_TIMER,
-+				   FIELD_PREP(AIROHA_PCS_HSGMII_AN_SGMII_LINK_TIMER,
-+					      an_timer >> 4));
-+
-+		regmap_update_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_3,
-+				   AIROHA_PCS_HSGMII_PCS_LINK_STSTIME,
-+				   FIELD_PREP(AIROHA_PCS_HSGMII_PCS_LINK_STSTIME,
-+					      an_timer >> 4));
-+	}
-+
-+	/* Setup SGMII AN and advertisement in DEV_ABILITY */
-+	if (interface == PHY_INTERFACE_MODE_SGMII) {
-+		if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED) {
-+			int advertise = phylink_mii_c22_pcs_encode_advertisement(interface,
-+										 advertising);
-+			if (advertise < 0)
-+				return advertise;
-+
-+			regmap_update_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_4,
-+					   AIROHA_PCS_HSGMII_AN_SGMII_DEV_ABILITY,
-+					   FIELD_PREP(AIROHA_PCS_HSGMII_AN_SGMII_DEV_ABILITY,
-+						      advertise));
-+
-+			regmap_set_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+					AIROHA_PCS_HSGMII_AN_SGMII_RA_ENABLE);
-+		} else {
-+			regmap_clear_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+					  AIROHA_PCS_HSGMII_AN_SGMII_RA_ENABLE);
-+		}
-+	}
-+
-+	if (interface == PHY_INTERFACE_MODE_2500BASEX) {
-+		regmap_clear_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+				  AIROHA_PCS_HSGMII_AN_SGMII_RA_ENABLE);
-+
-+		regmap_set_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_6,
-+				AIROHA_PCS_HSGMII_PCS_TX_ENABLE);
-+	}
-+
-+	if (interface == PHY_INTERFACE_MODE_SGMII ||
-+	    interface == PHY_INTERFACE_MODE_1000BASEX) {
-+		u32 if_mode = AIROHA_PCS_HSGMII_AN_SIDEBAND_EN;
-+
-+		/* Toggle SGMII or 1000base-x mode */
-+		if (interface == PHY_INTERFACE_MODE_SGMII)
-+			if_mode |= AIROHA_PCS_HSGMII_AN_SGMII_EN;
-+
-+		if (neg_mode & PHYLINK_PCS_NEG_INBAND)
-+			regmap_set_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_13,
-+					AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT_DIS);
-+		else
-+			regmap_clear_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_13,
-+					  AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT_DIS);
-+
-+		if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED) {
-+			/* Clear force speed bits and MAC mode */
-+			regmap_clear_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_6,
-+					  AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_10 |
-+					  AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_100 |
-+					  AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_1000 |
-+					  AIROHA_PCS_HSGMII_PCS_MAC_MODE |
-+					  AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL |
-+					  AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT);
-+		} else {
-+			/* Enable compatibility with MAC PCS Layer */
-+			if_mode |= AIROHA_PCS_HSGMII_AN_SGMII_COMPAT_EN;
-+
-+			/* AN off force rate adaption, speed is set later in Link Up */
-+			regmap_set_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_6,
-+					AIROHA_PCS_HSGMII_PCS_MAC_MODE |
-+					AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT);
-+		}
-+
-+		regmap_update_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_13,
-+				   AIROHA_PCS_HSGMII_AN_SGMII_IF_MODE_5_0, if_mode);
-+
-+		regmap_set_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_6,
-+				AIROHA_PCS_HSGMII_PCS_TX_ENABLE |
-+				AIROHA_PCS_HSGMII_PCS_MODE2_EN);
-+	}
-+
-+	if (interface == PHY_INTERFACE_MODE_1000BASEX) {
-+		regmap_update_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_1,
-+				   AIROHA_PCS_SGMII_SEND_AN_ERR_EN,
-+				   neg_mode != PHYLINK_PCS_NEG_INBAND_ENABLED ?
-+				   AIROHA_PCS_SGMII_SEND_AN_ERR_EN : 0);
-+
-+		regmap_update_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_FORCE_CL37,
-+				   AIROHA_PCS_HSGMII_AN_FORCE_AN_DONE,
-+				   neg_mode != PHYLINK_PCS_NEG_INBAND_ENABLED ?
-+				   AIROHA_PCS_HSGMII_AN_FORCE_AN_DONE : 0);
-+	}
-+
-+	if (interface == PHY_INTERFACE_MODE_2500BASEX) {
-+		regmap_set_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+				AIROHA_PCS_HSGMII_AN_SGMII_RESET_PHY);
-+	}
-+
-+	/* Configure Flow Control on XFI */
-+	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			   AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN,
-+			   permit_pause_to_mac ?
-+				AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN :
-+				0);
-+
-+	return 0;
-+}
-+
-+static void airoha_pcs_an_restart(struct phylink_pcs *pcs)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	struct airoha_pcs_maps *maps;
-+
-+	maps = &priv->maps[port->index];
-+
-+	switch (port->interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		regmap_set_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+				AIROHA_PCS_HSGMII_AN_SGMII_AN_RESTART);
-+		udelay(3);
-+		regmap_clear_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0,
-+				  AIROHA_PCS_HSGMII_AN_SGMII_AN_RESTART);
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+		regmap_set_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0,
-+				AIROHA_PCS_USXGMII_AN_RESTART);
-+		udelay(3);
-+		regmap_clear_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0,
-+				  AIROHA_PCS_USXGMII_AN_RESTART);
-+		break;
-+	default:
-+		return;
-+	}
-+}
-+
-+static void airoha_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
-+			       phy_interface_t interface, int speed, int duplex)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	const struct airoha_pcs_match_data *data;
-+	struct airoha_pcs_maps *maps;
-+
-+	maps = &priv->maps[port->index];
-+	data = priv->data;
-+
-+	if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED) {
-+		if (interface == PHY_INTERFACE_MODE_SGMII) {
-+			regmap_update_bits(maps->hsgmii_rate_adp,
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_1,
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_WR_THR |
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_RD_THR,
-+					   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_WR_THR, 0x0) |
-+					   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_RD_THR, 0x0));
-+			udelay(1);
-+			regmap_update_bits(maps->hsgmii_rate_adp,
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_1,
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_WR_THR |
-+					   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_RD_THR,
-+					   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_WR_THR, 0xf) |
-+					   FIELD_PREP(AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_RD_THR, 0x5));
-+		}
-+	} else {
-+		if (interface == PHY_INTERFACE_MODE_USXGMII ||
-+		    interface == PHY_INTERFACE_MODE_10GBASER) {
-+			u32 mode;
-+			u32 rate_adapt;
-+
-+			switch (speed) {
-+			case SPEED_10000:
-+				rate_adapt = AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_10000;
-+				mode = AIROHA_PCS_USXGMII_MODE_10000;
-+				break;
-+			case SPEED_5000:
-+				rate_adapt = AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_5000;
-+				mode = AIROHA_PCS_USXGMII_MODE_5000;
-+				break;
-+			case SPEED_2500:
-+				rate_adapt = AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_2500;
-+				mode = AIROHA_PCS_USXGMII_MODE_2500;
-+				break;
-+			case SPEED_1000:
-+				rate_adapt = AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_1000;
-+				mode = AIROHA_PCS_USXGMII_MODE_1000;
-+				break;
-+			case SPEED_100:
-+				rate_adapt = AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_100;
-+				mode = AIROHA_PCS_USXGMII_MODE_100;
-+				break;
-+			default:
-+				/* Not supported */
-+				return;
-+			}
-+
-+			/* Force USXGMII to selected speed */
-+			regmap_update_bits(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_AN_CONTROL_7,
-+					   AIROHA_PCS_USXGMII_MODE, mode);
-+
-+			if (interface == PHY_INTERFACE_MODE_10GBASER)
-+				regmap_update_bits(maps->hsgmii_rate_adp, AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_11,
-+						   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_EN |
-+						   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE,
-+						   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_EN |
-+						   rate_adapt);
-+		}
-+
-+		if (interface == PHY_INTERFACE_MODE_SGMII ||
-+		    interface == PHY_INTERFACE_MODE_1000BASEX) {
-+			u32 force_speed;
-+			u32 rate_adapt;
-+
-+			switch (speed) {
-+			case SPEED_1000:
-+				force_speed = AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_1000;
-+				rate_adapt = AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_1000;
-+				break;
-+			case SPEED_100:
-+				force_speed = AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_100;
-+				rate_adapt = AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_100;
-+				break;
-+			case SPEED_10:
-+				force_speed = AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_10;
-+				rate_adapt = AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_10;
-+				break;
-+			default:
-+				/* Not supported */
-+				return;
-+			}
-+
-+			regmap_update_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_CTROL_6,
-+					   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_10 |
-+					   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_100 |
-+					   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_1000 |
-+					   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL,
-+					   force_speed | rate_adapt);
-+		}
-+
-+		if (interface == PHY_INTERFACE_MODE_SGMII ||
-+		    interface == PHY_INTERFACE_MODE_2500BASEX) {
-+			u32 ck_gen_mode;
-+			u32 speed_reg;
-+			u32 if_mode;
-+
-+			switch (speed) {
-+			case SPEED_2500:
-+				speed_reg = AIROHA_PCS_LINK_MODE_P0_2_5G;
-+				break;
-+			case SPEED_1000:
-+				speed_reg = AIROHA_PCS_LINK_MODE_P0_1G;
-+				if_mode = AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_1000;
-+				ck_gen_mode = AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_1000;
-+				break;
-+			case SPEED_100:
-+				speed_reg = AIROHA_PCS_LINK_MODE_P0_100M;
-+				if_mode = AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_100;
-+				ck_gen_mode = AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_100;
-+				break;
-+			case SPEED_10:
-+				speed_reg = AIROHA_PCS_LINK_MODE_P0_10M;
-+				if_mode = AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_10;
-+				ck_gen_mode = AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_10;
-+				break;
-+			default:
-+				/* Not supported */
-+				return;
-+			}
-+
-+			if (interface == PHY_INTERFACE_MODE_SGMII) {
-+				regmap_update_bits(maps->hsgmii_an, AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_13,
-+						   AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE,
-+						   if_mode);
-+
-+				regmap_update_bits(maps->hsgmii_pcs, AIROHA_PCS_HSGMII_PCS_AN_SGMII_MODE_FORCE,
-+						   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE |
-+						   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_SEL,
-+						   ck_gen_mode |
-+						   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_SEL);
-+			}
-+
-+			regmap_update_bits(maps->multi_sgmii, AIROHA_PCS_MULTI_SGMII_SGMII_STS_CTRL_0,
-+					   AIROHA_PCS_LINK_MODE_P0 |
-+					   AIROHA_PCS_FORCE_SPD_MODE_P0,
-+					   speed_reg |
-+					   AIROHA_PCS_FORCE_SPD_MODE_P0);
-+		}
-+	}
-+
-+	if (data->link_up)
-+		data->link_up(priv, port->index);
-+
-+	/* BPI BMI enable */
-+	regmap_clear_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			  AIROHA_PCS_XFI_RXMPI_STOP |
-+			  AIROHA_PCS_XFI_RXMBI_STOP |
-+			  AIROHA_PCS_XFI_TXMPI_STOP |
-+			  AIROHA_PCS_XFI_TXMBI_STOP);
-+}
-+
-+static void airoha_pcs_link_down(struct phylink_pcs *pcs)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	struct airoha_pcs_maps *maps;
-+
-+	maps = &priv->maps[port->index];
-+
-+	/* MPI MBI disable */
-+	regmap_set_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			AIROHA_PCS_XFI_RXMPI_STOP |
-+			AIROHA_PCS_XFI_RXMBI_STOP |
-+			AIROHA_PCS_XFI_TXMPI_STOP |
-+			AIROHA_PCS_XFI_TXMBI_STOP);
-+}
-+
-+static void airoha_pcs_pre_config(struct phylink_pcs *pcs,
-+				  phy_interface_t interface)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	struct airoha_pcs_maps *maps;
-+
-+	maps = &priv->maps[port->index];
-+
-+	/* Select HSGMII or USXGMII in SCU regs */
-+	airoha_pcs_setup_scu(priv, port->index, interface);
-+
-+	/* MPI MBI disable */
-+	regmap_set_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			AIROHA_PCS_XFI_RXMPI_STOP |
-+			AIROHA_PCS_XFI_RXMBI_STOP |
-+			AIROHA_PCS_XFI_TXMPI_STOP |
-+			AIROHA_PCS_XFI_TXMBI_STOP);
-+
-+	/* Write 1 to trigger reset and clear */
-+	regmap_clear_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_LOGIC_RST,
-+			  AIROHA_PCS_XFI_MAC_LOGIC_RST);
-+	regmap_set_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_LOGIC_RST,
-+			AIROHA_PCS_XFI_MAC_LOGIC_RST);
-+
-+	usleep_range(1000, 2000);
-+
-+	/* Clear XFI MAC counter */
-+	regmap_set_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_CNT_CLR,
-+			AIROHA_PCS_XFI_GLB_CNT_CLR);
-+}
-+
-+static int airoha_pcs_post_config(struct phylink_pcs *pcs,
-+				  phy_interface_t interface)
-+{
-+	struct airoha_pcs_port *port = to_airoha_pcs_port(pcs);
-+	struct airoha_pcs_priv *priv = port->priv;
-+	struct airoha_pcs_maps *maps;
-+
-+	maps = &priv->maps[port->index];
-+
-+	/* Frag disable */
-+	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			   AIROHA_PCS_XFI_RX_FRAG_LEN,
-+			   FIELD_PREP(AIROHA_PCS_XFI_RX_FRAG_LEN, 31));
-+	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			   AIROHA_PCS_XFI_TX_FRAG_LEN,
-+			   FIELD_PREP(AIROHA_PCS_XFI_TX_FRAG_LEN, 31));
-+
-+	/* IPG NUM */
-+	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-+			   AIROHA_PCS_XFI_IPG_NUM,
-+			   FIELD_PREP(AIROHA_PCS_XFI_IPG_NUM, 10));
-+
-+	return 0;
-+}
-+
-+static unsigned int airoha_pcs_inband_caps(struct phylink_pcs *pcs,
-+					   phy_interface_t interface)
-+{
-+	return LINK_INBAND_ENABLE | LINK_INBAND_DISABLE;
-+}
-+
-+static const struct phylink_pcs_ops airoha_pcs_ops = {
-+	.pcs_inband_caps = airoha_pcs_inband_caps,
-+	.pcs_pre_config = airoha_pcs_pre_config,
-+	.pcs_post_config = airoha_pcs_post_config,
-+	.pcs_get_state = airoha_pcs_get_state,
-+	.pcs_config = airoha_pcs_config,
-+	.pcs_an_restart = airoha_pcs_an_restart,
-+	.pcs_link_up = airoha_pcs_link_up,
-+	.pcs_link_down = airoha_pcs_link_down,
-+};
-+
-+static int airoha_pcs_init_named_regmap(struct platform_device *pdev,
-+					const char *name, struct regmap **regmap)
-+{
-+	struct regmap_config config = {
-+		.reg_bits = 32,
-+		.val_bits = 32,
-+		.reg_stride = 4,
-+	};
-+	void __iomem *base;
-+
-+	base = devm_platform_ioremap_resource_byname(pdev, name);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	config.name = name;
-+	*regmap = devm_regmap_init_mmio(&pdev->dev, base, &config);
-+
-+	return PTR_ERR_OR_ZERO(*regmap);
-+}
-+
-+static int airoha_pcs_alloc_maps(struct platform_device *pdev,
-+				 struct airoha_pcs_priv *priv)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[0];
-+	int ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_mac", &maps->pcs_mac);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_an", &maps->hsgmii_an);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_pcs", &maps->hsgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_rate_adp", &maps->hsgmii_rate_adp);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "multi_sgmii", &maps->multi_sgmii);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "usxgmii", &maps->usxgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_pma", &priv->pcs_pma[0]);
-+	if (ret)
-+		return ret;
-+
-+	return airoha_pcs_init_named_regmap(pdev, "pcs_ana", &priv->pcs_ana);
-+}
-+
-+static int airoha_pcs_usb_alloc_maps(struct platform_device *pdev,
-+				     struct airoha_pcs_priv *priv)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[0];
-+	int ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_mac", &maps->pcs_mac);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_an", &maps->hsgmii_an);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_pcs", &maps->hsgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_rate_adp", &maps->hsgmii_rate_adp);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "multi_sgmii", &maps->multi_sgmii);
-+	if (ret)
-+		return ret;
-+
-+	return airoha_pcs_init_named_regmap(pdev, "pcs_ana", &priv->pcs_ana);
-+}
-+
-+static int airoha_pcs_pcie_alloc_maps(struct platform_device *pdev,
-+				      struct airoha_pcs_priv *priv)
-+{
-+	struct airoha_pcs_maps *maps = priv->maps;
-+	int ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_mac0", &maps[0].pcs_mac);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_an0", &maps[0].hsgmii_an);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_pcs0", &maps[0].hsgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_rate_adp0", &maps[0].hsgmii_rate_adp);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "multi_sgmii0", &maps[0].multi_sgmii);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "usxgmii0", &maps[0].usxgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_mac1", &maps[1].pcs_mac);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_an1", &maps[1].hsgmii_an);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_pcs1", &maps[1].hsgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "hsgmii_rate_adp1", &maps[1].hsgmii_rate_adp);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "multi_sgmii1", &maps[1].multi_sgmii);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "usxgmii1", &maps[1].usxgmii_pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_pma0", &priv->pcs_pma[0]);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_pcs_init_named_regmap(pdev, "pcs_pma1", &priv->pcs_pma[1]);
-+	if (ret)
-+		return ret;
-+
-+	return airoha_pcs_init_named_regmap(pdev, "pcs_ana", &priv->pcs_ana);
-+}
-+
-+static struct phylink_pcs *airoha_pcs_xlate(struct fwnode_reference_args *pcsspec,
-+					    void *data)
-+{
-+	struct airoha_pcs_priv *priv = data;
-+	struct device *dev = priv->dev;
-+	u64 index = 0;
-+
-+	switch (priv->data->port_type) {
-+	case AIROHA_PCS_ETH:
-+	case AIROHA_PCS_PON:
-+	case AIROHA_PCS_USB:
-+		if (pcsspec->nargs) {
-+			dev_err(dev, "invalid number of cells in 'pcs-handle' property\n");
-+			return ERR_PTR(-EINVAL);
-+		}
-+
-+		break;
-+	case AIROHA_PCS_PCIE:
-+		if (pcsspec->nargs != 1) {
-+			dev_err(dev, "invalid number of cells in 'pcs-handle' property\n");
-+			return ERR_PTR(-EINVAL);
-+		}
-+
-+		break;
-+	}
-+
-+	if (pcsspec->nargs)
-+		index = pcsspec->args[0];
-+
-+	if (index >= priv->data->num_port) {
-+		dev_err(dev, "invalid index cell in 'pcs-handle' property\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	return &priv->ports[index].pcs;
-+}
-+
-+static int airoha_pcs_probe(struct platform_device *pdev)
-+{
-+	const struct airoha_pcs_match_data *data;
-+	struct fwnode_pcs_provider *pcs_provider;
-+	struct device *dev = &pdev->dev;
-+	struct airoha_pcs_priv *priv;
-+	int index, ret;
-+
-+	data = of_device_get_match_data(dev);
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->ports = devm_kcalloc(dev, data->num_port,
-+				   sizeof(*priv->ports), GFP_KERNEL);
-+	if (!priv->ports)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	priv->data = data;
-+
-+	if (data->port_type == AIROHA_PCS_USB) {
-+		struct phy *phy;
-+
-+		phy = devm_phy_get(dev, NULL);
-+		if (IS_ERR(phy))
-+			return dev_err_probe(dev, PTR_ERR(phy), "failed to get phy\n");
-+
-+		priv->phy = phy;
-+	}
-+
-+	switch (data->port_type) {
-+	case AIROHA_PCS_ETH:
-+	case AIROHA_PCS_PON:
-+		ret = airoha_pcs_alloc_maps(pdev, priv);
-+		if (ret)
-+			return ret;
-+
-+		break;
-+	case AIROHA_PCS_PCIE:
-+		ret = airoha_pcs_pcie_alloc_maps(pdev, priv);
-+		if (ret)
-+			return ret;
-+
-+		break;
-+	case AIROHA_PCS_USB:
-+		ret = airoha_pcs_usb_alloc_maps(pdev, priv);
-+		if (ret)
-+			return ret;
-+
-+		break;
-+	}
-+
-+	if (data->alloc_regmap_fields) {
-+		ret = data->alloc_regmap_fields(priv);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* SCU is used to toggle XFI or HSGMII in global SoC registers */
-+	if (!priv->phy) {
-+		priv->scu = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,scu");
-+		if (IS_ERR(priv->scu))
-+			return PTR_ERR(priv->scu);
-+	}
-+
-+	priv->rsts[0].id = "mac";
-+	priv->rsts[1].id = "phy";
-+	ret = devm_reset_control_bulk_get_optional_exclusive(dev, ARRAY_SIZE(priv->rsts),
-+							     priv->rsts);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
-+
-+	/*
-+	 * For Ethernet PCS, read the AN7581 SoC revision to check if
-+	 * manual rx calibration is needed. This is only limited to
-+	 * any SoC revision before E2.
-+	 */
-+	if (device_is_compatible(dev, "airoha,an7581-pcs-eth")) {
-+		u32 val;
-+
-+		ret = regmap_read(priv->scu, AIROHA_SCU_PDIDR, &val);
-+		if (ret)
-+			return ret;
-+
-+		if (FIELD_GET(AIROHA_SCU_PRODUCT_ID, val) < 0x2)
-+			priv->manual_rx_calib = true;
-+	}
-+
-+	for (index = 0; index < data->num_port; index++) {
-+		struct airoha_pcs_port *port = &priv->ports[index];
-+
-+		port->priv = priv;
-+		port->index = index;
-+		port->pcs.poll = true;
-+		port->pcs.ops = &airoha_pcs_ops;
-+
-+		switch (data->port_type) {
-+		case AIROHA_PCS_ETH:
-+		case AIROHA_PCS_PON:
-+		case AIROHA_PCS_PCIE:
-+			__set_bit(PHY_INTERFACE_MODE_10GBASER,
-+				  port->pcs.supported_interfaces);
-+			__set_bit(PHY_INTERFACE_MODE_USXGMII,
-+				  port->pcs.supported_interfaces);
-+			fallthrough;
-+		case AIROHA_PCS_USB:
-+			__set_bit(PHY_INTERFACE_MODE_SGMII,
-+				  port->pcs.supported_interfaces);
-+			__set_bit(PHY_INTERFACE_MODE_1000BASEX,
-+				  port->pcs.supported_interfaces);
-+			__set_bit(PHY_INTERFACE_MODE_2500BASEX,
-+				  port->pcs.supported_interfaces);
-+			break;
-+		}
-+	}
-+
-+	platform_set_drvdata(pdev, priv);
-+
-+	pcs_provider = devm_fwnode_pcs_add_provider(dev, dev_fwnode(dev),
-+						    airoha_pcs_xlate, priv);
-+	if (IS_ERR(pcs_provider))
-+		return PTR_ERR(pcs_provider);
-+
-+	return 0;
-+}
-+
-+static const struct airoha_pcs_match_data an7581_pcs_eth = {
-+	.num_port = 1,
-+	.port_type = AIROHA_PCS_ETH,
-+	.alloc_regmap_fields = an7581_pcs_alloc_regmap_fields,
-+	.bringup = an7581_pcs_bringup,
-+	.link_up = an7581_pcs_phya_link_up,
-+	.rxlock_workaround = an7581_pcs_rxlock_workaround,
-+};
-+
-+static const struct airoha_pcs_match_data an7581_pcs_pon = {
-+	.num_port = 1,
-+	.port_type = AIROHA_PCS_PON,
-+	.alloc_regmap_fields = an7581_pcs_alloc_regmap_fields,
-+	.bringup = an7581_pcs_bringup,
-+	.link_up = an7581_pcs_phya_link_up,
-+};
-+
-+static const struct airoha_pcs_match_data an7581_pcs_pcie = {
-+	.num_port = 2,
-+	.port_type = AIROHA_PCS_PCIE,
-+	.alloc_regmap_fields = an7581_pcs_pcie_alloc_regmap_fields,
-+	.bringup = an7581_pcs_bringup,
-+	.link_up = an7581_pcs_phya_link_up,
-+};
-+
-+static const struct airoha_pcs_match_data an7581_pcs_usb = {
-+	.num_port = 1,
-+	.port_type = AIROHA_PCS_USB,
-+	.bringup = an7581_pcs_usb_bringup,
-+};
-+
-+static const struct of_device_id airoha_pcs_of_table[] = {
-+	{ .compatible = "airoha,an7581-pcs-eth", .data = &an7581_pcs_eth },
-+	{ .compatible = "airoha,an7581-pcs-pon", .data = &an7581_pcs_pon },
-+	{ .compatible = "airoha,an7581-pcs-pcie", .data = &an7581_pcs_pcie },
-+	{ .compatible = "airoha,an7581-pcs-usb", .data = &an7581_pcs_usb },
-+	{ /* sentinel */ },
-+};
-+MODULE_DEVICE_TABLE(of, airoha_pcs_of_table);
-+
-+static struct platform_driver airoha_pcs_driver = {
-+	.driver = {
-+		.name	 = "airoha-pcs",
-+		.of_match_table = airoha_pcs_of_table,
-+	},
-+	.probe = airoha_pcs_probe,
-+};
-+module_platform_driver(airoha_pcs_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Airoha PCS driver");
-+MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
-diff --git a/drivers/net/pcs/airoha/pcs-airoha.h b/drivers/net/pcs/airoha/pcs-airoha.h
-new file mode 100644
-index 000000000000..c2248df8efcc
---- /dev/null
-+++ b/drivers/net/pcs/airoha/pcs-airoha.h
-@@ -0,0 +1,1311 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (c) 2024 AIROHA Inc
-+ * Author: Christian Marangi <ansuelsmth@gmail.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/phylink.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/reset.h>
-+
-+/* SCU*/
-+#define AIROHA_SCU_PDIDR			0x5c
-+#define   AIROHA_SCU_PRODUCT_ID			GENMASK(15, 0)
-+#define AIROHA_SCU_WAN_CONF			0x70
-+#define   AIROHA_SCU_WAN_SEL			GENMASK(7, 0)
-+#define   AIROHA_SCU_WAN_SEL_SGMII		FIELD_PREP_CONST(AIROHA_SCU_WAN_SEL, 0x10)
-+#define   AIROHA_SCU_WAN_SEL_HSGMII		FIELD_PREP_CONST(AIROHA_SCU_WAN_SEL, 0x11)
-+#define   AIROHA_SCU_WAN_SEL_USXGMII		FIELD_PREP_CONST(AIROHA_SCU_WAN_SEL, 0x12)
-+#define AIROHA_SCU_SSR3				0x94
-+#define   AIROHA_SCU_ETH_XSI_SEL		GENMASK(14, 13)
-+#define   AIROHA_SCU_ETH_XSI_USXGMII		FIELD_PREP_CONST(AIROHA_SCU_ETH_XSI_SEL, 0x1)
-+#define   AIROHA_SCU_ETH_XSI_HSGMII		FIELD_PREP_CONST(AIROHA_SCU_ETH_XSI_SEL, 0x2)
-+#define AIROHA_SCU_SSTR				0x9c
-+#define   AIROHA_SCU_PCIE_XSI0_SEL		GENMASK(14, 13)
-+#define   AIROHA_SCU_PCIE_XSI0_USXGMII		FIELD_PREP_CONST(AIROHA_SCU_PCIE_XSI0_SEL, 0x1)
-+#define   AIROHA_SCU_PCIE_XSI0_HSGMII		FIELD_PREP_CONST(AIROHA_SCU_PCIE_XSI0_SEL, 0x2)
-+#define   AIROHA_SCU_PCIE_XSI1_SEL		GENMASK(12, 11)
-+#define   AIROHA_SCU_PCIE_XSI1_USXGMII		FIELD_PREP_CONST(AIROHA_SCU_PCIE_XSI1_SEL, 0x1)
-+#define   AIROHA_SCU_PCIE_XSI1_HSGMII		FIELD_PREP_CONST(AIROHA_SCU_PCIE_XSI1_SEL, 0x2)
-+#define   AIROHA_SCU_PON_XSI_SEL		GENMASK(10, 9)
-+#define   AIROHA_SCU_PON_XSI_USXGMII		FIELD_PREP_CONST(AIROHA_SCU_PON_XSI_SEL, 0x1)
-+#define   AIROHA_SCU_PON_XSI_HSGMII		FIELD_PREP_CONST(AIROHA_SCU_PON_XSI_SEL, 0x2)
-+
-+/* XFI_MAC */
-+#define AIROHA_PCS_XFI_MAC_XFI_GIB_CFG		0x0
-+#define   AIROHA_PCS_XFI_RX_FRAG_LEN		GENMASK(26, 22)
-+#define   AIROHA_PCS_XFI_TX_FRAG_LEN		GENMASK(21, 17)
-+#define   AIROHA_PCS_XFI_IPG_NUM		GENMASK(15, 10)
-+#define   AIROHA_PCS_XFI_TX_FC_EN		BIT(5)
-+#define   AIROHA_PCS_XFI_RX_FC_EN		BIT(4)
-+#define   AIROHA_PCS_XFI_RXMPI_STOP		BIT(3)
-+#define   AIROHA_PCS_XFI_RXMBI_STOP		BIT(2)
-+#define   AIROHA_PCS_XFI_TXMPI_STOP		BIT(1)
-+#define   AIROHA_PCS_XFI_TXMBI_STOP		BIT(0)
-+#define AIROHA_PCS_XFI_MAC_XFI_LOGIC_RST	0x10
-+#define   AIROHA_PCS_XFI_MAC_LOGIC_RST		BIT(0)
-+#define AIROHA_PCS_XFI_MAC_XFI_MACADDRH		0x60
-+#define   AIROHA_PCS_XFI_MAC_MACADDRH		GENMASK(15, 0)
-+#define AIROHA_PCS_XFI_MAC_XFI_MACADDRL		0x64
-+#define   AIROHA_PCS_XFI_MAC_MACADDRL		GENMASK(31, 0)
-+#define AIROHA_PCS_XFI_MAC_XFI_CNT_CLR		0x100
-+#define   AIROHA_PCS_XFI_GLB_CNT_CLR		BIT(0)
-+
-+/* HSGMII_AN */
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_0	0x0
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_RESET_PHY	BIT(15)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_RA_ENABLE	BIT(12)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_AN_RESTART	BIT(9)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_1	0x4 /* BMSR */
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_UNIDIR_ABILITY BIT(6)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_AN_COMPLETE BIT(5)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT BIT(4)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_AN_ABILITY BIT(3)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_LINK_STATUS BIT(2)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_4	0x10
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_DEV_ABILITY GENMASK(15, 0)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_5	0x14 /* LPA */
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_PARTNER_ABILITY GENMASK(15, 0)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_11	0x2c
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_LINK_TIMER	GENMASK(19, 0)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_13	0x34
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_REMOTE_FAULT_DIS BIT(8)
-+#define   AIROHA_PCS_HSGMII_AN_SGMII_IF_MODE_5_0 GENMASK(5, 0)
-+#define     AIROHA_PCS_HSGMII_AN_SGMII_COMPAT_EN BIT(5)
-+#define     AIROHA_PCS_HSGMII_AN_DUPLEX_FORCE_MODE BIT(4)
-+#define     AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE GENMASK(3, 2)
-+#define     AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_1000 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE, 0x2)
-+#define     AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_100 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE, 0x1)
-+#define     AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE_10 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_AN_SPEED_FORCE_MODE, 0x0)
-+#define     AIROHA_PCS_HSGMII_AN_SIDEBAND_EN	BIT(1)
-+#define     AIROHA_PCS_HSGMII_AN_SGMII_EN	BIT(0)
-+#define AIROHA_PCS_HSGMII_AN_SGMII_REG_AN_FORCE_CL37 0x60
-+#define   AIROHA_PCS_HSGMII_AN_FORCE_AN_DONE	BIT(0)
-+
-+/* HSGMII_PCS */
-+#define AIROHA_PCS_HSGMII_PCS_CTROL_1		0x0
-+#define   AIROHA_PCS_TBI_10B_MODE		BIT(30)
-+#define   AIROHA_PCS_SGMII_SEND_AN_ERR_EN	BIT(24)
-+#define   AIROHA_PCS_REMOTE_FAULT_DIS		BIT(12)
-+#define AIROHA_PCS_HSGMII_PCS_CTROL_3		0x8
-+#define   AIROHA_PCS_HSGMII_PCS_LINK_STSTIME	GENMASK(19, 0)
-+#define AIROHA_PCS_HSGMII_PCS_CTROL_6		0x14
-+#define   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_10 BIT(14)
-+#define   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_100 BIT(13)
-+#define   AIROHA_PCS_HSGMII_PCS_SGMII_SPD_FORCE_1000 BIT(12)
-+#define   AIROHA_PCS_HSGMII_PCS_MAC_MODE	BIT(8)
-+#define   AIROHA_PCS_HSGMII_PCS_TX_ENABLE	BIT(4)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL GENMASK(3, 2)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_1000 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL, 0x0)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_100 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL, 0x1)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL_10 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT_VAL, 0x2)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_RATEADAPT	BIT(1)
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_EN	BIT(0)
-+#define AIROHA_PCS_HSGMII_PCS_HSGMII_MODE_INTERRUPT 0x20
-+#define   AIROHA_PCS_HSGMII_MODE2_REMOVE_FAULT_OCCUR_INT_CLEAR BIT(11)
-+#define   AIROHA_PCS_HSGMII_MODE2_REMOVE_FAULT_OCCUR_INT BIT(10)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_CL37_TIMERDONE_INT_CLEAR BIT(9)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_CL37_TIMERDONE_INT BIT(8)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_MIS_INT_CLEAR BIT(5)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_MIS_INT	BIT(4)
-+#define   AIROHA_PCS_HSGMII_MODE2_RX_SYN_DONE_INT_CLEAR BIT(3)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_DONE_INT_CLEAR BIT(2)
-+#define   AIROHA_PCS_HSGMII_MODE2_RX_SYN_DONE_INT BIT(1)
-+#define   AIROHA_PCS_HSGMII_MODE2_AN_DONE_INT	BIT(0)
-+#define AIROHA_PCS_HSGMII_PCS_AN_SGMII_MODE_FORCE 0x24
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE GENMASK(5, 4)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_1000 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE, 0x0)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_100 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE, 0x1)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_10 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE, 0x2)
-+#define   AIROHA_PCS_HSGMII_PCS_FORCE_CUR_SGMII_MODE_SEL BIT(0)
-+#define ARIOHA_PCS_HSGMII_PCS_STATE_2		0x104
-+#define   AIROHA_PCS_HSGMII_PCS_RX_SYNC		BIT(5)
-+#define   AIROHA_PCS_HSGMII_PCS_AN_DONE		BIT(0)
-+#define AIROHA_PCS_HSGMII_PCS_INT_STATE		0x15c
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_REMOTE_FAULT_OCCUR_INT BIT(4)
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_AN_MLS	BIT(3)
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_AN_CL37_TIMERDONE_INT BIT(2)
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_RX_SYNC	BIT(1)
-+#define   AIROHA_PCS_HSGMII_PCS_MODE2_AN_DONE	BIT(0)
-+
-+/* HSGMII_ANA */
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_6	0x18
-+#define   AIROHA_PCS_HSGMII_ANA_FORCE_CDR_BIC	BIT(20)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_8	0x20
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTR GENMASK(11, 8)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD1 GENMASK(7, 4)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD0 GENMASK(3, 0)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_11	0x2c
-+#define   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED	GENMASK(3, 2)
-+#define   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED_SGMII FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_TPHY_SPEED, 0x0)
-+#define   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED_HSGMII FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_TPHY_SPEED, 0x1)
-+#define   AIROHA_PCS_HSGMII_ANA_TPHY_MODE	GENMASK(1, 0)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_18	0x48
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_BG_DIV	GENMASK(28, 27)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_19	0x4c
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE GENMASK(25, 10)
-+#define     AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_HV GENMASK(15, 8)
-+#define     AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_LV GENMASK(7, 0)
-+#define       AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG GENMASK(2, 0)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_GND FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x0)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_MONFBK_CK FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x1)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_MONPLL_CK FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x2)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_MONREF_CK FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x3)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_SSUSB_SYSPLL_CKMON FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x4)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_SSUSB_SYSPLL_FBCKMON FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x5)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_TX2500M_A FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x6)
-+#define         AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_SSUSB_CDR_250M_CK FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_MONCKBG, 0x7)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_24	0x60
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RESERVE GENMASK(31, 24)
-+#define AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_26	0x68
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY GENMASK(7, 6)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY_32 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY, 0x0)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY_64 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY, 0x1)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY_128 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY, 0x2)
-+#define   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY_216 FIELD_PREP_CONST(AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY, 0x3)
-+
-+/* MULTI_SGMII */
-+#define AIROHA_PCS_MULTI_SGMII_INTERRUPT_EN_0	0x14
-+#define   AIROHA_PCS_MULTI_SGMII_PCS_INT_EN_0	BIT(0)
-+#define AIROHA_PCS_MULTI_SGMII_SGMII_STS_CTRL_0 0x18
-+#define   AIROHA_PCS_LINK_MODE_P0		GENMASK(5, 4)
-+#define   AIROHA_PCS_LINK_MODE_P0_2_5G		FIELD_PREP_CONST(AIROHA_PCS_LINK_MODE_P0, 0x3)
-+#define   AIROHA_PCS_LINK_MODE_P0_1G		FIELD_PREP_CONST(AIROHA_PCS_LINK_MODE_P0, 0x2)
-+#define   AIROHA_PCS_LINK_MODE_P0_100M		FIELD_PREP_CONST(AIROHA_PCS_LINK_MODE_P0, 0x1)
-+#define   AIROHA_PCS_LINK_MODE_P0_10M		FIELD_PREP_CONST(AIROHA_PCS_LINK_MODE_P0, 0x0)
-+#define   AIROHA_PCS_FORCE_SPD_MODE_P0		BIT(2)
-+#define   AIROHA_PCS_FORCE_LINKDOWN_P0		BIT(1)
-+#define   AIROHA_PCS_FORCE_LINKUP_P0		BIT(0)
-+#define AIROHA_PCS_MULTI_SGMII_MSG_RX_CTRL_0	0x100
-+#define   AIROHA_PCS_HSGMII_XFI_SEL		BIT(28)
-+#define AIROHA_PCS_MULTI_SGMII_INTERRUPT_SEL	0x14c
-+#define   AIROHA_PCS_HSGMII_PCS_INT		BIT(0)
-+#define AIROHA_PCS_MULTI_SGMII_MSG_RX_STS_15	0x43c
-+#define   AIROHA_PCS_LINK_STS_P0		BIT(3)
-+#define   AIROHA_PCS_SPEED_STS_P0		GENMASK(2, 0)
-+#define   AIROHA_PCS_SPEED_STS_P0_1G		FIELD_PREP_CONST(AIROHA_PCS_SPEED_STS_P0, 0x2)
-+#define   AIROHA_PCS_SPEED_STS_P0_100M		FIELD_PREP_CONST(AIROHA_PCS_SPEED_STS_P0, 0x1)
-+#define   AIROHA_PCS_SPEED_STS_P0_10M		FIELD_PREP_CONST(AIROHA_PCS_SPEED_STS_P0, 0x0)
-+#define AIROHA_PCS_MULTI_SGMII_MSG_RX_STS_18	0x448
-+#define   AIROHA_PCS_P0_SGMII_IS_10		BIT(2)
-+#define   AIROHA_PCS_P0_SGMII_IS_100		BIT(1)
-+#define   AIROHA_PCS_P0_SGMII_IS_1000		BIT(0)
-+
-+/* HSGMII_RATE_ADP */
-+#define AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_0	0x0
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_BYPASS BIT(27)
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_TX_BYPASS BIT(26)
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_EN	BIT(4)
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_TX_EN	BIT(0)
-+#define AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_1	0x4
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_WR_THR GENMASK(20, 16)
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_RD_THR GENMASK(28, 24)
-+#define AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_6	0x18
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_L GENMASK(31, 0)
-+#define AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_8	0x20
-+#define   AIROHA_PCS_HSGMII_RATE_ADAPT_RX_AFIFO_DOUT_C GENMASK(7, 0)
-+#define AIROHA_PCS_HSGMII_RATE_ADAPT_CTRL_11	0x2c
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_EN BIT(8)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE GENMASK(15, 12)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_10000 \
-+	FIELD_PREP_CONST(AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE, 0x0)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_5000 \
-+	FIELD_PREP_CONST(AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE, 0x1)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_2500 \
-+	FIELD_PREP_CONST(AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE, 0x2)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_1000 \
-+	FIELD_PREP_CONST(AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE, 0x4)
-+#define   AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE_100 \
-+	FIELD_PREP_CONST(AIROHA_PCS_HSGMII_RATE_ADPT_FORCE_RATE_ADAPT_MODE, 0x6)
-+#define AIROHA_PCS_HSGMII_RATE_ADP_P0_CTRL_0	0x100
-+#define   AIROHA_PCS_HSGMII_P0_DIS_MII_MODE	BIT(31)
-+
-+/* USXGMII */
-+#define AIROHA_PCS_USXGMII_PCS_CTROL_1		0x0
-+#define   AIROHA_PCS_USXGMII_SPEED_SEL_H	BIT(13)
-+#define AIROHA_PCS_USXGMII_PCS_STUS_1		0x4
-+#define   AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS	BIT(2)
-+#define   AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS_UP \
-+	FIELD_PREP_CONST(AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS, 0x1)
-+#define   AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS_DOWN \
-+	FIELD_PREP_CONST(AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS, 0x0)
-+#define AIROHA_PCS_USXGMII_BASE_R_10GB_T_PCS_STUS_1 0x30
-+#define   AIROHA_PCS_USXGMII_RX_LINK_STUS	BIT(12)
-+#define   AIROHA_PCS_USXGMII_PRBS9_PATT_TST_ABILITY BIT(3)
-+#define   AIROHA_PCS_USXGMII_PRBS31_PATT_TST_ABILITY BIT(2)
-+#define   AIROHA_PCS_USXGMII_PCS_BLK_LK		BIT(0)
-+#define AIROHA_PCS_USGMII_VENDOR_DEFINE_116	0x22c
-+#define AIROHA_PCS_USXGMII_PCS_CTRL_0		0x2c0
-+#define   AIROHA_PCS_USXGMII_T_TYPE_T_INT_EN	BIT(24)
-+#define   AIROHA_PCS_USXGMII_T_TYPE_D_INT_EN	BIT(16)
-+#define   AIROHA_PCS_USXGMII_T_TYPE_C_INT_EN	BIT(8)
-+#define   AIROHA_PCS_USXGMII_T_TYPE_S_INT_EN	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_CTRL_1		0x2c4
-+#define   AIROHA_PCS_USXGMII_R_TYPE_C_INT_EN	BIT(24)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_S_INT_EN	BIT(16)
-+#define   AIROHA_PCS_USXGMII_TXPCS_FSM_ENC_ERR_INT_EN BIT(8)
-+#define   AIROHA_PCS_USXGMII_T_TYPE_E_INT_EN	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_CTRL_2		0x2c8
-+#define   AIROHA_PCS_USXGMII_RPCS_FSM_DEC_ERR_INT_EN BIT(24)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_E_INT_EN	BIT(16)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_T_INT_EN	BIT(8)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_D_INT_EN	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_CTRL_3		0x2cc
-+#define   AIROHA_PCS_USXGMII_FAIL_SYNC_XOR_ST_INT_EN BIT(24)
-+#define   AIROHA_PCS_USXGMII_RX_BLOCK_LOCK_ST_INT_EN BIT(16)
-+#define   AIROHA_PCS_USXGMII_LINK_UP_ST_INT_EN	BIT(8)
-+#define   AIROHA_PCS_USXGMII_HI_BER_ST_INT_EN	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_INT_STA_2	0x2d8
-+#define   AIROHA_PCS_USXGMII_RPCS_FSM_DEC_ERR_INT BIT(24)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_E_INT	BIT(16)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_T_INT	BIT(8)
-+#define   AIROHA_PCS_USXGMII_R_TYPE_D_INT	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_INT_STA_3	0x2dc
-+#define   AIROHA_PCS_USXGMII_FAIL_SYNC_XOR_ST_INT BIT(24)
-+#define   AIROHA_PCS_USXGMII_RX_BLOCK_LOCK_ST_INT BIT(16)
-+#define   AIROHA_PCS_USXGMII_LINK_UP_ST_INT	BIT(8)
-+#define   AIROHA_PCS_USXGMII_HI_BER_ST_INT	BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_CTRL_4		0x2e0
-+#define   AIROHA_PCS_USXGMII_LINK_DOWN_ST_INT_EN BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_INT_STA_4	0x2e4
-+#define   AIROHA_PCS_USXGMII_LINK_DOWN_ST_INT BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_AN_CONTROL_0	0x2f8
-+#define   AIROHA_PCS_USXGMII_AN_RESTART		BIT(8)
-+#define   AIROHA_PCS_USXGMII_AN_ENABLE		BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_AN_STATS_0	0x310
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE	GENMASK(30, 28)
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_10G FIELD_PREP_CONST(AIROHA_PCS_USXGMII_CUR_USXGMII_MODE, 0x0)
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_5G FIELD_PREP_CONST(AIROHA_PCS_USXGMII_CUR_USXGMII_MODE, 0x1)
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_2_5G FIELD_PREP_CONST(AIROHA_PCS_USXGMII_CUR_USXGMII_MODE, 0x2)
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_1G FIELD_PREP_CONST(AIROHA_PCS_USXGMII_CUR_USXGMII_MODE, 0x3)
-+#define   AIROHA_PCS_USXGMII_CUR_USXGMII_MODE_100M FIELD_PREP_CONST(AIROHA_PCS_USXGMII_CUR_USXGMII_MODE, 0x4)
-+#define   AIROHA_PCS_USXGMII_PARTNER_ABILITY	GENMASK(15, 0)
-+#define AIROHA_PCS_USXGMII_PCS_AN_STATS_2	0x318
-+#define   AIROHA_PCS_USXGMII_PCS_AN_COMPLETE	BIT(24)
-+#define AIROHA_PCS_USXGMII_PCS_AN_CONTROL_6	0x31c
-+#define   AIROHA_PCS_USXGMII_TOG_PCS_AUTONEG_STS BIT(0)
-+#define AIROHA_PCS_USXGMII_PCS_AN_CONTROL_7	0x320
-+#define   AIROHA_PCS_USXGMII_RATE_UPDATE_MODE	BIT(12)
-+#define   AIROHA_PCS_USXGMII_MODE		GENMASK(10, 8)
-+#define   AIROHA_PCS_USXGMII_MODE_10000		FIELD_PREP_CONST(AIROHA_PCS_USXGMII_MODE, 0x0)
-+#define   AIROHA_PCS_USXGMII_MODE_5000		FIELD_PREP_CONST(AIROHA_PCS_USXGMII_MODE, 0x1)
-+#define   AIROHA_PCS_USXGMII_MODE_2500		FIELD_PREP_CONST(AIROHA_PCS_USXGMII_MODE, 0x2)
-+#define   AIROHA_PCS_USXGMII_MODE_1000		FIELD_PREP_CONST(AIROHA_PCS_USXGMII_MODE, 0x3)
-+#define   AIROHA_PCS_USXGMII_MODE_100		FIELD_PREP_CONST(AIROHA_PCS_USXGMII_MODE, 0x4)
-+
-+/* PMA_PHYA */
-+#define AIROHA_PCS_ANA_PXP_CMN_EN		0x0
-+#define   AIROHA_PCS_ANA_CMN_EN			BIT(0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_IB_EXT_EN	0x4
-+#define   AIROHA_PCS_ANA_JCPLL_CHP_IOFST	GENMASK(29, 24)
-+#define   AIROHA_PCS_ANA_JCPLL_CHP_IBIAS	GENMASK(21, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_SHCK_EN	BIT(8)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_LPF_BR		0x8
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_BWR		GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_BP		GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_BC		GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_BR		GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_LPF_BWC	0xc
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_DIV	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_CODE	GENMASK(23, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_OPTION	BIT(8)
-+#define   AIROHA_PCS_ANA_JCPLL_LPF_BWC		GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_KBAND_KFC	0x10
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_KS		GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_KF		GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_KBAND_KFC	GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_MMD_PREDIV_MODE 0x14
-+#define   AIROHA_PCS_ANA_JCPLL_POSTDIV_D5	BIT(24)
-+#define   AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE	GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE_2 0x0
-+#define     AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE_3 0x1
-+#define     AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE_4 0x2
-+#define     AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE_1 0x3
-+#define AIROHA_PCS_ANA_PXP_JCPLL_RST_DLY	0x1c
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_DI_LS	GENMASK(25, 24)
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_DI_LS_2_23	0x0
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_DI_LS_2_21	0x1
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_DI_LS_2_19	0x2
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_DI_LS_2_15	0x3
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_DI_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_JCPLL_PLL_RSTB		BIT(8)
-+#define   AIROHA_PCS_ANA_JCPLL_RST_DLY		GENMASK(2, 0)
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_20_25	0x1
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_40_50	0x2
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_80_100	0x3
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_150_200 0x4
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_300_400 0x5
-+#define     AIROHA_PCS_ANA_JCPLL_RST_DLY_600_800 0x6
-+#define AIROHA_PCS_ANA_PXP_JCPLL_SDM_IFM	0x20
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_OUT		BIT(24)
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_ORD		GENMASK(17, 16)
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_ORD_INT	0x0
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_ORD_1SDM	0x1
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_ORD_2SDM	0x2
-+#define     AIROHA_PCS_ANA_JCPLL_SDM_ORD_3SDM	0x3
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_MODE		GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_IFM		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_SDM_HREN	0x24
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_AMP_VREF	GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN	GENMASK(18, 16)
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_2	0x0
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_4	0x1
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_6	0x2
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_8	0x3
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_10 0x4
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_AMP_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_JCPLL_SDM_HREN		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_TCL_CMP_EN	0x28
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW	GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_0_5	0x0
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_1	0x1
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_2	0x2
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_4	0x3
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_8	0x4
-+#define     AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_16	0x6
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_LPF_EN	BIT(16)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_VCODIV		0x2c
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_SCAPWR	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_HALFLSB_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_CFIX		GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_VCODIV		GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_JCPLL_VCODIV_1	0x0
-+#define     AIROHA_PCS_ANA_JCPLL_VCODIV_2	0x1
-+#define AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR	0x30
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_PHASE_INI	BIT(17)
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_EN		BIT(16)
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_VCOVAR_BIAS_L GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_VCOVAR_BIAS_H GENMASK(5, 3)
-+#define   AIROHA_PCS_ANA_JCPLL_VCO_TCLVAR	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_SSC_TRI_EN	0x34
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_DELTA1	GENMASK(23, 8)
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_TRI_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_SSC_DELTA	0x38
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_PERIOD	GENMASK(31, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_SSC_DELTA	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_JCPLL_SPARE_H	0x48
-+#define   AIROHA_PCS_ANA_JCPLL_TCL_KBAND_VREF	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_JCPLL_SPARE_L		GENMASK(15, 8)
-+#define     AIROHA_PCS_ANA_JCPLL_SPARE_L_LDO	BIT(5)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_CHP_IBIAS	0x50
-+#define   AIROHA_PCS_ANA_TXPLL_LPF_BC		GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_LPF_BR		GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_CHP_IOFST	GENMASK(13, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_CHP_IBIAS	GENMASK(5, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_LPF_BP		0x54
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_OPTION	BIT(24)
-+#define   AIROHA_PCS_ANA_TXPLL_LPF_BWC		GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_LPF_BWR		GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_LPF_BP		GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_KBAND_CODE	0x58
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_KF		GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_KFC	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_DIV	GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_CODE	GENMASK(7, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_KBAND_KS	0x5c
-+#define   AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE	GENMASK(17, 16)
-+#define     AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE_2 0x0
-+#define     AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE_3 0x1
-+#define     AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE_4 0x2
-+#define     AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE_1 0x3
-+#define   AIROHA_PCS_ANA_TXPLL_POSTDIV_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_TXPLL_KBAND_KS		GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_REFIN_INTERNAL	0x64
-+#define   AIROHA_PCS_ANA_TXPLL_PLL_RSTB		BIT(24)
-+#define   AIROHA_PCS_ANA_TXPLL_RST_DLY		GENMASK(18, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_DIV	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_DIV_1	0x0
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_DIV_2	0x1
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_DIV_3	0x2
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_DIV_4	0x3
-+#define   AIROHA_PCS_ANA_TXPLL_REFIN_INTERNAL	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_SDM_DI_EN	0x68
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_MODE		GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_IFM		BIT(16)
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_DI_LS	GENMASK(9, 8)
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_DI_LS_2_23	0x0
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_DI_LS_2_21	0x1
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_DI_LS_2_19	0x2
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_DI_LS_2_15	0x3
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_DI_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_SDM_ORD	0x6c
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_AMP_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_HREN		BIT(16)
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_OUT		BIT(8)
-+#define   AIROHA_PCS_ANA_TXPLL_SDM_ORD		GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_ORD_INT	0x0
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_ORD_1SDM	0x1
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_ORD_2SDM	0x2
-+#define     AIROHA_PCS_ANA_TXPLL_SDM_ORD_3SDM	0x3
-+#define AIROHA_PCS_ANA_PXP_TXPLL_TCL_AMP_GAIN	0x70
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_AMP_VREF	GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN	GENMASK(2, 0)
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_2	0x0
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_2_5 0x1
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_3	0x2
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_4	0x3
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_6	0x4
-+#define AIROHA_PCS_ANA_PXP_TXPLL_TCL_LPF_EN	0x74
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_CFIX		GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_VCODIV		GENMASK(17, 16)
-+#define     AIROHA_PCS_ANA_TXPLL_VCODIV_1	0x0
-+#define     AIROHA_PCS_ANA_TXPLL_VCODIV_2	0x1
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW	GENMASK(10, 8)
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_0_5	0x0
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_1	0x1
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_2	0x2
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_4	0x3
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_8	0x4
-+#define     AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_16	0x6
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_LPF_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN	0x78
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_VCOVAR_BIAS_L GENMASK(29, 27)
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_VCOVAR_BIAS_H GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_TCLVAR	GENMASK(18, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_SCAPWR	GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_TXPLL_VCO_HALFLSB_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_SSC_EN		0x7c
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_TRI_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_PHASE_INI	BIT(8)
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_EN		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_SSC_DELTA1	0x80
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_DELTA	GENMASK(31, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_DELTA1	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_SSC_PERIOD	0x84
-+#define   AIROHA_PCS_ANA_TXPLL_LDO_VCO_OUT	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_TXPLL_LDO_OUT		GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_TXPLL_SSC_PERIOD	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_TXPLL_TCL_KBAND_VREF	0x94
-+#define   AIROHA_PCS_ANA_TXPLL_TCL_KBAND_VREF	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_TX_CKLDO_EN		0xc4
-+#define   AIROHA_PCS_ANA_TX_DMEDGEGEN_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_TX_CKLDO_EN		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_RX_BUSBIT_SEL	0xcc
-+#define   AIROHA_PCS_ANA_RX_PHY_CK_SEL_FORCE	BIT(24)
-+#define   AIROHA_PCS_ANA_RX_PHY_CK_SEL		BIT(16)
-+#define     AIROHA_PCS_ANA_RX_PHY_CK_SEL_FROM_PR 0x0
-+#define     AIROHA_PCS_ANA_RX_PHY_CK_SEL_FROM_DES 0x1
-+#define AIROHA_PCS_ANA_PXP_RX_REV_0		0xd4
-+#define   AIROHA_PCS_ANA_RX_REV_1		GENMASK(31, 16)
-+#define     AIROHA_PCS_ANA_REV_1_FE_EQ_BIAS_CTRL GENMASK(30, 28)
-+#define     AIROHA_PCS_ANA_REV_1_FE_BUF1_BIAS_CTRL GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_REV_1_FE_BUF2_BIAS_CTRL GENMASK(22, 20)
-+#define     AIROHA_PCS_ANA_REV_1_SIGDET_ILEAK	GENMASK(19, 18)
-+#define     AIROHA_PCS_ANA_REV_1_FECUR_PWDB	BIT(16)
-+#define AIROHA_PCS_ANA_PXP_RX_PHYCK_DIV		0xd8
-+#define   AIROHA_PCS_ANA_RX_TDC_CK_SEL		BIT(24)
-+#define   AIROHA_PCS_ANA_RX_PHYCK_RSTB		BIT(16)
-+#define   AIROHA_PCS_ANA_RX_PHYCK_SEL		GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_RX_PHYCK_DIV		GENMASK(7, 0)
-+#define AIROHA_PCS_ANA_PXP_CDR_PD_PICAL_CKD8_INV 0xdc
-+#define   AIROHA_PCS_ANA_CDR_PD_EDGE_DIS	BIT(8)
-+#define   AIROHA_PCS_ANA_CDR_PD_PICAL_CKD8_INV	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_CDR_LPF_RATIO	0xe8
-+#define   AIROHA_PCS_ANA_CDR_LPF_TOP_LIM	GENMASK(26, 8)
-+#define   AIROHA_PCS_ANA_CDR_LPF_RATIO		GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_CDR_PR_INJ_MODE	0xf4
-+#define   AIROHA_PCS_ANA_CDR_PR_INJ_FORCE_OFF	BIT(24)
-+#define AIROHA_PCS_ANA_PXP_CDR_PR_BETA_DAC	0xf8
-+#define   AIROHA_PCS_ANA_CDR_PR_KBAND_DIV	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_CDR_PR_BETA_SEL	GENMASK(19, 16)
-+#define   AIROHA_PCS_ANA_CDR_PR_VCOADC_OS	GENMASK(11, 8)
-+#define   AIROHA_PCS_ANA_CDR_PR_BETA_DAC	GENMASK(6, 0)
-+#define AIROHA_PCS_ANA_PXP_CDR_PR_VREG_IBAND_VAL 0xfc
-+#define   AIROHA_PCS_ANA_CDR_PR_FBKSEL		GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_CDR_PR_DAC_BAND	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_CDR_PR_VREG_CKBUF_VAL	GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_CDR_PR_VREG_IBAND_VAL	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN	0x10c
-+#define   AIROHA_PCS_ANA_RX_DAC_MON		GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_CDR_PR_CAP_EN		BIT(19)
-+#define   AIROHA_PCS_ANA_CDR_BUF_IN_SR		GENMASK(18, 16)
-+#define   AIROHA_PCS_ANA_CDR_PR_XFICK_EN	BIT(2)
-+#define   AIROHA_PCS_ANA_CDR_PR_MONPI_EN	BIT(1)
-+#define   AIROHA_PCS_ANA_CDR_PR_MONPR_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_RX_DAC_RANGE		0x110
-+#define   AIROHA_PCS_ANA_RX_SIGDET_LPF_CTRL	GENMASK(25, 24)
-+#define AIROHA_PCS_ANA_PXP_RX_SIGDET_NOVTH	0x114
-+#define   AIROHA_PCS_ANA_RX_FE_50OHMS_SEL	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_RX_SIGDET_VTH_SEL	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_RX_SIGDET_PEAK		GENMASK(9, 8)
-+#define AIROHA_PCS_ANA_PXP_RX_FE_EQ_HZEN	0x118
-+#define   AIROHA_PCS_ANA_RX_FE_VB_EQ3_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_RX_FE_VB_EQ2_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_RX_FE_VB_EQ1_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_RX_FE_EQ_HZEN		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_RX_FE_VCM_GEN_PWDB	0x11c
-+#define   AIROHA_PCS_ANA_RX_FE_VCM_GEN_PWDB	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_RX_OSCAL_WATCH_WNDW	0x120
-+#define   AIROHA_PCS_ANA_RX_OSCAL_FORCE		GENMASK(17, 8)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA2VOS BIT(0)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA2IOS BIT(1)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA1VOS BIT(2)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA1IOS BIT(3)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE2VOS BIT(4)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE2IOS BIT(5)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE1VOS BIT(6)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE1IOS BIT(7)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_LVSH	BIT(8)
-+#define     AIROHA_PCS_ANA_RX_OSCAL_FORCE_COMPOS BIT(9)
-+#define AIROHA_PCS_ANA_PXP_AEQ_CFORCE		0x13c
-+#define   AIROHA_PCS_ANA_AEQ_OFORCE		GENMASK(19, 8)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_SAOS	BIT(0)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP1	BIT(1)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP2	BIT(2)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP3	BIT(3)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP4	BIT(4)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP5	BIT(5)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP6	BIT(6)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_DFETP7	BIT(7)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_VGA	BIT(8)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_CTLE	BIT(9)
-+#define     AIROHA_PCS_ANA_AEQ_OFORCE_ATT	BIT(10)
-+#define AIROHA_PCS_ANA_PXP_RX_FE_PEAKING_CTRL_MSB 0x144
-+#define   AIROHA_PCS_ANA_RX_DAC_D0_BYPASS_AEQ	BIT(24)
-+#define AIROHA_PCS_ANA_PXP_RX_DAC_D1_BYPASS_AEQ	0x148
-+#define   AIROHA_PCS_ANA_RX_DAC_EYE_BYPASS_AEQ	BIT(24)
-+#define   AIROHA_PCS_ANA_RX_DAC_E1_BYPASS_AEQ	BIT(16)
-+#define   AIROHA_PCS_ANA_RX_DAC_E0_BYPASS_AEQ	BIT(8)
-+#define   AIROHA_PCS_ANA_RX_DAC_D1_BYPASS_AEQ	BIT(0)
-+
-+/* PMA_PHYA 2L */
-+#define AIROHA_PCS_ANA_PXP_2L_CMN_EN		0x0
-+#define   AIROHA_PCS_ANA_2L_CMN_EN		BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN	0x4
-+#define   AIROHA_PCS_ANA_2L_JCPLL_CHP_IOFST	GENMASK(29, 24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_CHP_IBIAS	GENMASK(21, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_SHCK_EN	BIT(8)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR	0x8
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_BWR	GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_BP	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_BC	GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_BR	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC	0xc
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_DIV	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_CODE	GENMASK(23, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_OPTION	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_LPF_BWC	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC	0x10
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_KS	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_KF	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_KBAND_KFC	GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_MMD_PREDIV_MODE 0x14
-+#define   AIROHA_PCS_ANA_2L_JCPLL_POSTDIV_D5	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_MMD_PREDIV_MODE GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_MMD_PREDIV_MODE_2 0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_MMD_PREDIV_MODE_3 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_MMD_PREDIV_MODE_4 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_MMD_PREDIV_MODE_1 0x3
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY	0x1c
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_LS	GENMASK(25, 24)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_LS_2_23 0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_LS_2_21 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_LS_2_19 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_LS_2_15 0x3
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_DI_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_PLL_RSTB	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_RST_DLY	GENMASK(2, 0)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_20_25 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_40_50 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_80_100 0x3
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_150_200 0x4
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_300_400 0x5
-+#define     AIROHA_PCS_ANA_2L_JCPLL_RST_DLY_600_800 0x6
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM	0x20
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_OUT	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_ORD	GENMASK(17, 16)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_ORD_INT	0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_ORD_1SDM 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_ORD_2SDM 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SDM_ORD_3SDM 0x3
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_MODE	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_IFM	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN	0x24
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_VREF	GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN	GENMASK(18, 16)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN_2 0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN_4 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN_6 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN_8 0x3
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_GAIN_10 0x4
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_AMP_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SDM_HREN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_CMP_EN	0x28
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW	GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_0_5 0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_1 0x1
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_2 0x2
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_4 0x3
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_8 0x4
-+#define     AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW_16 0x6
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_LPF_BW	GENMASK(26, 24)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV	0x2c
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_SCAPWR	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_HALFLSB_EN BIT(16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_CFIX	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCODIV	GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_VCODIV_1	0x0
-+#define     AIROHA_PCS_ANA_2L_JCPLL_VCODIV_2	0x1
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR	0x30
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_VCOVAR_BIAS_L GENMASK(18, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_VCOVAR_BIAS_H GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_VCO_TCLVAR	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN	0x38
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SSC_TRI_EN	BIT(16)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_DELTA1	0x3c
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SSC_DELTA	GENMASK(31, 16)
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SSC_DELTA1	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_PERIOD	0x40
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SSC_PERIOD	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_VTP_EN	0x4c
-+#define   AIROHA_PCS_ANA_2L_JCPLL_SPARE_L	GENMASK(31, 24)
-+#define     AIROHA_PCS_ANA_2L_JCPLL_SPARE_L_LDO	FIELD_PREP_CONST(AIROHA_PCS_ANA_2L_JCPLL_SPARE_L, BIT(5))
-+#define AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_KBAND_VREF 0x50
-+#define   AIROHA_PCS_ANA_2L_JCPLL_TCL_KBAND_VREF GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_750M_SYS_CK_EN	0x54
-+#define   AIROHA_PCS_ANA_2L_TXPLL_CHP_IBIAS	GENMASK(29, 24)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST	0x58
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LPF_BP	GENMASK(28, 24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LPF_BC	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LPF_BR	GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_CHP_IOFST	GENMASK(5, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR	0x5c
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_CODE	GENMASK(31, 24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_OPTION	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LPF_BWC	GENMASK(12, 8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LPF_BWR	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV	0x60
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_KS	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_KF	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_KFC	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_KBAND_DIV	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_POSTDIV_EN	0x64
-+#define   AIROHA_PCS_ANA_2L_TXPLL_MMD_PREDIV_MODE GENMASK(9, 8)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_MMD_PREDIV_MODE_2 0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_MMD_PREDIV_MODE_3 0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_MMD_PREDIV_MODE_4 0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_MMD_PREDIV_MODE_1 0x3
-+#define   AIROHA_PCS_ANA_2L_TXPLL_POSTDIV_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_PHY_CK2_EN	0x68
-+#define   AIROHA_PCS_ANA_2L_TXPLL_REFIN_INTERNAL BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV	0x6c
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_PLL_RSTB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_RST_DLY	GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_REFIN_DIV	GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_REFIN_DIV_1	0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_REFIN_DIV_2	0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_REFIN_DIV_3	0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_REFIN_DIV_4	0x3
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS	0x70
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_ORD	GENMASK(25, 24)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_ORD_INT	0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_ORD_1SDM 0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_ORD_2SDM 0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_ORD_3SDM 0x3
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_MODE	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_IFM	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_LS	GENMASK(1, 0)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_LS_2_23 0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_LS_2_21 0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_LS_2_19 0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_SDM_DI_LS_2_15 0x3
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT	0x74
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN	GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN_2 0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN_2_5 0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN_3 0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN_4 0x3
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_GAIN_6 0x4
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_HREN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SDM_OUT	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_AMP_VREF 0x78
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_AMP_VREF	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW	0x7c
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_HALFLSB_EN BIT(24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_CFIX	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCODIV	GENMASK(9, 8)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_VCODIV_1	0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_VCODIV_2	0x1
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW	GENMASK(2, 0)
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_0_5 0x0
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_1 0x1
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_2 0x2
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_4 0x3
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_8 0x4
-+#define     AIROHA_PCS_ANA_2L_TXPLL_TCL_LPF_BW_16 0x6
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR	0x80
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_VCOVAR_BIAS_L GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_VCOVAR_BIAS_H GENMASK(18, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_TCLVAR	GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_VCO_SCAPWR	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN	0x84
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_TRI_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_PHASE_INI	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_DELTA1	0x88
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_DELTA	GENMASK(31, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_DELTA1	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD	0x8c
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LDO_VCO_OUT	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_LDO_OUT	GENMASK(17, 16)
-+#define   AIROHA_PCS_ANA_2L_TXPLL_SSC_PERIOD	GENMASK(15, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_KBAND_VREF 0x9c
-+#define   AIROHA_PCS_ANA_2L_TXPLL_TCL_KBAND_VREF GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_TX0_CKLDO_EN	0xcc
-+#define   AIROHA_PCS_ANA_2L_TX0_DMEDGEGEN_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_TX0_CKLDO_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_TX1_CKLDO_EN	0xe8
-+#define   AIROHA_PCS_ANA_2L_TX1_DMEDGEGEN_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_TX1_CKLDO_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_BUSBIT_SEL	0xf4
-+#define   AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL_FORCE BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL	BIT(16)
-+#define     AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL_FROM_PR 0x0
-+#define     AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL_FROM_DES 0x1
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_REV_0		0xfc
-+#define   AIROHA_PCS_ANA_2L_RX0_REV_1		GENMASK(31, 16)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_EQ_BIAS_CTRL GENMASK(30, 28)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_BUF1_BIAS_CTRL GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_BUF2_BIAS_CTRL GENMASK(22, 20)
-+#define     AIROHA_PCS_ANA_2L_REV_1_SIGDET_ILEAK GENMASK(19, 18)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FECUR_PWDB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX0_REV_0		GENMASK(15, 0)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF2_BIAS_TYPE GENMASK(13, 12)
-+#define     AIROHA_PCS_ANA_2L_REV_0_OSCAL_FE_MODE_SET_SEL BIT(11)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_EQ_GAIN_MODE_TRAINING BIT(10)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF_GAIN_MODE_TRAINING GENMASK(9, 8)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_EQ_GAIN_MODE_NORMAL BIT(6)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF_GAIN_MODE_NORMAL GENMASK(5, 4)
-+#define     AIROHA_PCS_ANA_2L_REV_0_VOS_PNINV	GENMASK(3, 2)
-+#define     AIROHA_PCS_ANA_2L_REV_0_PLEYEBD4	BIT(1)
-+#define     AIROHA_PCS_ANA_2L_REV_0_PLEYE_XOR_MON_EN BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_PHYCK_DIV	0x100
-+#define   AIROHA_PCS_ANA_2L_RX0_TDC_CK_SEL	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX0_PHYCK_RSTB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX0_PHYCK_SEL	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_RX0_PHYCK_DIV	GENMASK(7, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PD_PICAL_CKD8_INV 0x104
-+#define   AIROHA_PCS_ANA_2L_CDR0_PD_EDGE_DIS	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PD_PICAL_CKD8_INV BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_LPF_RATIO	0x110
-+#define   AIROHA_PCS_ANA_2L_CDR0_LPF_TOP_LIM	GENMASK(26, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_LPF_RATIO	GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_INJ_MODE	0x11c
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_INJ_FORCE_OFF BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BETA_DAC	0x120
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_KBAND_DIV	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_BETA_SEL	GENMASK(19, 16)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_VCOADC_OS	GENMASK(11, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_BETA_DAC	GENMASK(6, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_VREG_IBAND_VAL 0x124
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_FBKSEL	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_DAC_BAND	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_VREG_CKBUF_VAL GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_VREG_IBAND_VAL GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_COR_HBW_EN 0x130
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_MONPR_EN	BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_MONPI_EN	0x134
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_XFICK_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_MONPI_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BUF_IN_SR	0x138
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_CAP_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR0_PR_BUF_IN_SR	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_DAC_MON	0x13c
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_MON		GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_DCTEST_EN 0x140
-+#define   AIROHA_PCS_ANA_2L_RX0_SIGDET_PEAK	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_2L_RX0_SIGDET_LPF_CTRL	GENMASK(9, 8)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_VTH_SEL 0x144
-+#define   AIROHA_PCS_ANA_2L_RX0_FE_VB_EQ1_EN	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX0_FE_EQ_HZEN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX0_SIGDET_VTH_SEL	GENMASK(4, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_FE_VB_EQ2_EN	0x148
-+#define   AIROHA_PCS_ANA_2L_RX0_FE_VCM_GEN_PWDB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX0_FE_VB_EQ3_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_RX0_FE_VB_EQ2_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_OSCAL_FORCE	0x150
-+#define   AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE	GENMASK(17, 8)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_VGA2VOS BIT(0)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_VGA2IOS BIT(1)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_VGA1VOS BIT(2)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_VGA1IOS BIT(3)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_CTLE2VOS BIT(4)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_CTLE2IOS BIT(5)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_CTLE1VOS BIT(6)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_CTLE1IOS BIT(7)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_LVSH BIT(8)
-+#define     AIROHA_PCS_ANA_2L_RX0_OSCAL_FORCE_COMPOS BIT(9)
-+#define AIROHA_PCS_ANA_PXP_2L_AEQ0_CFORCE	0x170
-+#define   AIROHA_PCS_ANA_2L_AEQ0_OFORCE		GENMASK(19, 8)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_SAOS	BIT(0)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP1 BIT(1)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP2 BIT(2)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP3 BIT(3)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP4 BIT(4)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP5 BIT(5)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP6 BIT(6)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_DFETP7 BIT(7)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_VGA	BIT(8)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_CTLE	BIT(9)
-+#define     AIROHA_PCS_ANA_2L_AEQ0_OFORCE_ATT	BIT(10)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_DAC_D0_BYPASS_AEQ 0x17c
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_E1_BYPASS_AEQ BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_E0_BYPASS_AEQ BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_D1_BYPASS_AEQ BIT(8)
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_D0_BYPASS_AEQ BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX0_DAC_EYE_BYPASS_AEQ 0x180
-+#define   AIROHA_PCS_ANA_2L_RX0_DAC_EYE_BYPASS_AEQ BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_FE_PEACKING_CTRL_LSB 0x234
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_D0_BYPASS_AEQ BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_BUSBIT_SEL	0x1ac
-+#define   AIROHA_PCS_ANA_2L_RX1_PHY_CK_SEL_FORCE BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX1_PHY_CK_SEL	BIT(16)
-+#define      AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL_FROM_PR 0x0
-+#define      AIROHA_PCS_ANA_2L_RX0_PHY_CK_SEL_FROM_DES 0x1
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_REV_0		0x1b4
-+#define   AIROHA_PCS_ANA_2L_RX1_REV_1		GENMASK(31, 16)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_EQ_BIAS_CTRL GENMASK(30, 28)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_BUF1_BIAS_CTRL GENMASK(26, 24)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FE_BUF2_BIAS_CTRL GENMASK(22, 20)
-+#define     AIROHA_PCS_ANA_2L_REV_1_SIGDET_ILEAK GENMASK(19, 18)
-+#define     AIROHA_PCS_ANA_2L_REV_1_FECUR_PWDB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX1_REV_0		GENMASK(15, 0)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF2_BIAS_TYPE GENMASK(13, 12)
-+#define     AIROHA_PCS_ANA_2L_REV_0_OSCAL_FE_MODE_SET_SEL BIT(11)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_EQ_GAIN_MODE_TRAINING BIT(10)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF_GAIN_MODE_TRAINING GENMASK(9, 8)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_EQ_GAIN_MODE_NORMAL BIT(6)
-+#define     AIROHA_PCS_ANA_2L_REV_0_FE_BUF_GAIN_MODE_NORMAL GENMASK(5, 4)
-+#define     AIROHA_PCS_ANA_2L_REV_0_VOS_PNINV	GENMASK(3, 2)
-+#define     AIROHA_PCS_ANA_2L_REV_0_PLEYEBD4	BIT(1)
-+#define     AIROHA_PCS_ANA_2L_REV_0_PLEYE_XOR_MON_EN BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_PHYCK_DIV	0x1b8
-+#define   AIROHA_PCS_ANA_2L_RX1_TDC_CK_SEL	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX1_PHYCK_RSTB	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX1_PHYCK_SEL	GENMASK(9, 8)
-+#define   AIROHA_PCS_ANA_2L_RX1_PHYCK_DIV	GENMASK(7, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PD_PICAL_CKD8_INV 0x1bc
-+#define   AIROHA_PCS_ANA_2L_CDR1_PD_EDGE_DIS	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PD_PICAL_CKD8_INV BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_LPF_RATIO	0x1c8
-+#define   AIROHA_PCS_ANA_2L_CDR1_LPF_TOP_LIM	GENMASK(26, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_LPF_RATIO	GENMASK(1, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_INJ_MODE	0x1d4
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_INJ_FORCE_OFF BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BETA_DAC	0x1d8
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_KBAND_DIV	GENMASK(26, 24)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_BETA_SEL	GENMASK(19, 16)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_VCOADC_OS	GENMASK(11, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_BETA_DAC	GENMASK(6, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_VREG_IBAND_VAL 0x1dc
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_FBKSEL	GENMASK(25, 24)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_DAC_BAND	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_VREG_CKBUF_VAL GENMASK(10, 8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_VREG_IBAND_VAL GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_COR_HBW_EN 0x1e8
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_MONPR_EN	BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_MONPI_EN	0x1ec
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_XFICK_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_MONPI_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BUF_IN_SR	0x1f0
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_MON		GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_CAP_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_CDR1_PR_BUF_IN_SR	GENMASK(2, 0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_DAC_RANGE_EYE	0x1f4
-+#define   AIROHA_PCS_ANA_2L_RX1_SIGDET_LPF_CTRL	GENMASK(25, 24)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_SIGDET_NOVTH	0x1f8
-+#define   AIROHA_PCS_ANA_2L_RX1_SIGDET_VTH_SEL	GENMASK(20, 16)
-+#define   AIROHA_PCS_ANA_2L_RX1_SIGDET_PEAK	GENMASK(9, 8)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_FE_50OHMS_SEL	0x1fc
-+#define   AIROHA_PCS_ANA_2L_RX1_FE_EQ_HZEN	BIT(24)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_FE_VB_EQ1_EN	0x200
-+#define   AIROHA_PCS_ANA_2L_RX1_FE_VCM_GEN_PWDB	BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX1_FE_VB_EQ3_EN	BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX1_FE_VB_EQ2_EN	BIT(8)
-+#define   AIROHA_PCS_ANA_2L_RX1_FE_VB_EQ1_EN	BIT(0)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_OSCAL_WATCH_WNDW 0x208
-+#define   AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE	GENMASK(25, 16)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_VGA2VOS BIT(0)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_VGA2IOS BIT(1)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_VGA1VOS BIT(2)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_VGA1IOS BIT(3)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_CTLE2VOS BIT(4)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_CTLE2IOS BIT(5)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_CTLE1VOS BIT(6)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_CTLE1IOS BIT(7)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_LVSH BIT(8)
-+#define     AIROHA_PCS_ANA_2L_RX1_OSCAL_FORCE_COMPOS BIT(9)
-+#define AIROHA_PCS_ANA_PXP_2L_AEQ1_CFORCE	0x228
-+#define   AIROHA_PCS_ANA_2L_AEQ1_OFORCE		GENMASK(27, 16)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_SAOS	BIT(0)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP1 BIT(1)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP2 BIT(2)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP3 BIT(3)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP4 BIT(4)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP5 BIT(5)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP6 BIT(6)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_DFETP7 BIT(7)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_VGA	BIT(8)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_CTLE	BIT(9)
-+#define     AIROHA_PCS_ANA_2L_AEQ1_OFORCE_ATT	BIT(10)
-+#define AIROHA_PCS_ANA_PXP_2L_RX1_DAC_D1_BYPASS_AEQ 0x238
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_EYE_BYPASS_AEQ BIT(24)
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_E1_BYPASS_AEQ BIT(16)
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_E0_BYPASS_AEQ BIT(8)
-+#define   AIROHA_PCS_ANA_2L_RX1_DAC_D1_BYPASS_AEQ BIT(0)
-+
-+/* PMA_PHYD */
-+#define AIROHA_PCS_PMA_SS_LCPLL_PWCTL_SETTING_0	0x0
-+#define   AIROHA_PCS_PMA_SW_LCPLL_EN		BIT(24)
-+#define AIROHA_PCS_PMA_SS_LCPLL_PWCTL_SETTING_1	0x4
-+#define   AIROHA_PCS_PMA_LCPLL_MAN_PWDB		BIT(0)
-+#define AIROHA_PCS_PMA_RX_EYE_TOP_EYECNT_CTRL_2	0x88
-+#define   AIROHA_PCS_PMA_DATA_SHIFT		BIT(8)
-+#define   AIROHA_PCS_PMA_EYECNT_FAST		BIT(0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_0	0x8c
-+#define   AIROHA_PCS_PMA_RX_OS_START		GENMASK(23, 8)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT		GENMASK(2, 0)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_05	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x0)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_1	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x1)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_2	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x2)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_4	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x3)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_8	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x4)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_1_6	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x5)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_3_2	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x6)
-+#define   AIROHA_PCS_PMA_OSC_SPEED_OPT_6_4	FIELD_PREP_CONST(AIROHA_PCS_PMA_OSC_SPEED_OPT, 0x7)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_1	0x90
-+#define   AIROHA_PCS_PMA_RX_PICAL_END		GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_RX_PICAL_START		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_2	0x94
-+#define   AIROHA_PCS_PMA_RX_PDOS_END		GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_RX_PDOS_START		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_3	0x98
-+#define   AIROHA_PCS_PMA_RX_FEOS_END		GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_RX_FEOS_START		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_4	0x9c
-+#define   AIROHA_PCS_PMA_RX_SDCAL_END		GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_RX_SDCAL_START		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_5	0x100
-+#define   AIROHA_PCS_PMA_RX_RDY			GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_RX_BLWC_RDY_EN		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_6	0x104
-+#define   AIROHA_PCS_PMA_RX_OS_END		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_DISB_CTRL_1 0x10c
-+#define   AIROHA_PCS_PMA_DISB_RX_RDY		BIT(24)
-+#define AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_FORCE_CTRL_1 0x114
-+#define   AIROHA_PCS_PMA_FORCE_RX_RDY		BIT(24)
-+#define AIROHA_PCS_PMA_PHY_EQ_CTRL_2		0x120
-+#define   AIROHA_PCS_PMA_EQ_DEBUG_SEL		GENMASK(17, 16)
-+#define   AIROHA_PCS_PMA_FOM_NUM_ORDER		GENMASK(12, 8)
-+#define   AIROHA_PCS_PMA_A_SEL			GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_SS_RX_FREQ_DET_1		0x14c
-+#define   AIROHA_PCS_PMA_UNLOCK_CYCLECNT	GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_LOCK_CYCLECNT		GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_SS_RX_FREQ_DET_2		0x150
-+#define   AIROHA_PCS_PMA_LOCK_TARGET_END	GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_LOCK_TARGET_BEG	GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_SS_RX_FREQ_DET_3		0x154
-+#define   AIROHA_PCS_PMA_UNLOCK_TARGET_END	GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_UNLOCK_TARGET_BEG	GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_SS_RX_FREQ_DET_4		0x158
-+#define   AIROHA_PCS_PMA_LOCK_UNLOCKTH		GENMASK(15, 12)
-+#define   AIROHA_PCS_PMA_LOCK_LOCKTH		GENMASK(11, 8)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN	GENMASK(2, 0)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN_FORCE_0 FIELD_PREP_CONST(AIROHA_PCS_PMA_FREQLOCK_DET_EN, 0x0)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN_FORCE_1 FIELD_PREP_CONST(AIROHA_PCS_PMA_FREQLOCK_DET_EN, 0x1)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN_WAIT	FIELD_PREP_CONST(AIROHA_PCS_PMA_FREQLOCK_DET_EN, 0x2)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN_NORMAL	FIELD_PREP_CONST(AIROHA_PCS_PMA_FREQLOCK_DET_EN, 0x3)
-+#define   AIROHA_PCS_PMA_FREQLOCK_DET_EN_RX_STATE FIELD_PREP_CONST(AIROHA_PCS_PMA_FREQLOCK_DET_EN, 0x7)
-+#define AIROHA_PCS_PMA_SS_RX_SIGDET_1		0x16c
-+#define   AIROHA_PCS_PMA_SIGDET_EN		BIT(0)
-+#define AIROHA_PCS_PMA_RX_FLL_1			0x174
-+#define   AIROHA_PCS_PMA_LPATH_IDAC		GENMASK(10, 0)
-+#define AIROHA_PCS_PMA_RX_FLL_2			0x178
-+#define   AIROHA_PCS_PMA_CK_RATE		GENMASK(18, 16)
-+#define   AIROHA_PCS_PMA_CK_RATE_20		FIELD_PREP_CONST(AIROHA_PCS_PMA_CK_RATE, 0x0)
-+#define   AIROHA_PCS_PMA_CK_RATE_10		FIELD_PREP_CONST(AIROHA_PCS_PMA_CK_RATE, 0x1)
-+#define   AIROHA_PCS_PMA_CK_RATE_5		FIELD_PREP_CONST(AIROHA_PCS_PMA_CK_RATE, 0x2)
-+#define AIROHA_PCS_PMA_RX_FLL_5			0x184
-+#define   AIROHA_PCS_PMA_FLL_IDAC_MIN		GENMASK(26, 16)
-+#define   AIROHA_PCS_PMA_FLL_IDAC_MAX		GENMASK(10, 0)
-+#define AIROHA_PCS_PMA_RX_FLL_B			0x19c
-+#define   AIROHA_PCS_PMA_LOAD_EN		BIT(0)
-+#define AIROHA_PCS_PMA_RX_RESET_1		0x208
-+#define   AIROHA_PCS_PMA_SIGDET_RST_B		BIT(8)
-+#define AIROHA_PCS_PMA_TX_RST_B			0x260
-+#define   AIROHA_PCS_PMA_TXCALIB_RST_B		BIT(8)
-+#define   AIROHA_PCS_PMA_TX_TOP_RST_B		BIT(0)
-+#define AIROHA_PCS_PMA_RX_DISB_MODE_4		0x320
-+#define   AIROHA_PCS_PMA_DISB_BLWC_OFFSET	BIT(24)
-+#define AIROHA_PCS_PMA_RX_FORCE_MODE_9		0x330
-+#define   AIROHA_PCS_PMA_FORCE_FBCK_LOCK	BIT(0)
-+#define AIROHA_PCS_PMA_RX_DISB_MODE_8		0x33c
-+#define   AIROHA_PCS_PMA_DISB_FBCK_LOCK		BIT(0)
-+#define AIROHA_PCS_PMA_SS_DA_XPON_PWDB_0	0x34c
-+#define   AIROHA_PCS_PMA_XPON_CDR_PD_PWDB	BIT(24)
-+#define   AIROHA_PCS_PMA_XPON_CDR_PR_PIEYE_PWDB	BIT(16)
-+#define   AIROHA_PCS_PMA_XPON_CDR_PW_PWDB	BIT(8)
-+#define   AIROHA_PCS_PMA_XPON_RX_FE_PWDB	BIT(0)
-+#define AIROHA_PCS_PMA_SS_DA_XPON_PWDB_1	0x350
-+#define   AIROHA_PCS_PMA_RX_SIDGET_PWDB		BIT(0)
-+#define AIROHA_PCS_PMA_DIG_RESERVE_0		0x360
-+#define   AIROHA_PCS_TRIGGER_RX_SIDGET_SCAN	GENMASK(17, 16)
-+#define AIROHA_PCS_PMA_XPON_RX_RESERVED_1	0x374
-+#define   AIROHA_PCS_PMA_XPON_RX_RATE_CTRL	GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_DIG_RO_RESERVE_2		0x380
-+#define   AIROHA_PCS_RX_SIGDET			BIT(8)
-+#define AIROHA_PCS_PMA_RX_SYS_EN_SEL_0		0x38c
-+#define   AIROHA_PCS_PMA_RX_SYS_EN_SEL		GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_PLL_TDC_FREQDET_0	0x390
-+#define   AIROHA_PCS_PMA_PLL_LOCK_CYCLECNT	GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_PLL_TDC_FREQDET_1	0x394
-+#define   AIROHA_PCS_PMA_PLL_LOCK_TARGET_END	GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_PLL_LOCK_TARGET_BEG	GENMASK(15, 0)
-+#define AIROHA_PCS_PMA_PLL_TDC_FREQDET_3	0x39c
-+#define   AIROHA_PCS_PMA_PLL_LOCK_LOCKTH	GENMASK(11, 8)
-+#define AIROHA_PCS_PMA_ADD_XPON_MODE_1		0x414
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE		GENMASK(11, 9)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_10G3	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x0)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_5G15	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x1)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_6G25	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x2)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_2G57	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x3)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_3G12	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x4)
-+#define   AIROHA_PCS_PMA_XFI_RX_MODE_1G25	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_RX_MODE, 0x5)
-+#define   AIROHA_PCS_PMA_R2T_MODE		BIT(8)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE		GENMASK(5, 3)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_10G3	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x0)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_5G15	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x1)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_6G25	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x2)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_2G57	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x3)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_3G12	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x4)
-+#define   AIROHA_PCS_PMA_XFI_TX_MODE_1G25	FIELD_PREP_CONST(AIROHA_PCS_PMA_XFI_TX_MODE, 0x5)
-+#define AIROHA_PCS_PMA_SW_RST_SET		0x460
-+#define   AIROHA_PCS_PMA_SW_HSG_RXPCS_RST_N	BIT(11)
-+#define   AIROHA_PCS_PMA_SW_HSG_TXPCS_RST_N	BIT(10)
-+#define   AIROHA_PCS_PMA_SW_XFI_RXPCS_BIST_RST_N BIT(9)
-+#define   AIROHA_PCS_PMA_SW_XFI_RXPCS_RST_N	BIT(8)
-+#define   AIROHA_PCS_PMA_SW_XFI_TXPCS_RST_N	BIT(7)
-+#define   AIROHA_PCS_PMA_SW_TX_FIFO_RST_N	BIT(6)
-+#define   AIROHA_PCS_PMA_SW_REF_RST_N		BIT(5)
-+#define   AIROHA_PCS_PMA_SW_ALLPCS_RST_N	BIT(4)
-+#define   AIROHA_PCS_PMA_SW_PMA_RST_N		BIT(3)
-+#define   AIROHA_PCS_PMA_SW_TX_RST_N		BIT(2)
-+#define   AIROHA_PCS_PMA_SW_RX_RST_N		BIT(1)
-+#define   AIROHA_PCS_PMA_SW_RX_FIFO_RST_N	BIT(0)
-+#define AIROHA_PCS_PMA_XPON_INT_EN_3		0x474
-+#define   AIROHA_PCS_PMA_RX_SIGDET_INT_EN	BIT(16)
-+#define AIROHA_PCS_PMA_XPON_INT_STA_3		0x47c
-+#define   AIROHA_PCS_PMA_RX_SIGDET_INT		BIT(16)
-+#define AIROHA_PCS_PMA_RX_EXTRAL_CTRL		0x48c
-+#define   AIROHA_PCS_PMA_DISB_LEQ		BIT(0)
-+#define AIROHA_PCS_PMA_RX_FREQDET		0x530
-+#define   AIROHA_PCS_PMA_FL_OUT			GENMASK(31, 16)
-+#define   AIROHA_PCS_PMA_FBCK_LOCK		BIT(0)
-+#define AIROHA_PCS_PMA_XPON_TX_RATE_CTRL	0x580
-+#define   AIROHA_PCS_PMA_PON_TX_RATE_CTRL	GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_PXP_JCPLL_SDM_SCAN	0x768
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_PEAKING_CTRL BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_FE_PEAKING_CTRL GENMASK(19, 16)
-+#define AIROHA_PCS_PMA_PXP_AEQ_SPEED		0x76c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_OSR_SEL	BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_OSR_SEL	GENMASK(17, 16)
-+#define AIROHA_PCS_PMA_PXP_TX_FIR_C0B		0x778
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_CN1 BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_CN1	GENMASK(20, 16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C0B BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C0B	GENMASK(5, 0)
-+#define AIROHA_PCS_PMA_PXP_TX_TERM_SEL		0x77c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_CKIN_DIVISOR BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_CKIN_DIVISOR GENMASK(19, 16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_TERM_SEL BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_TERM_SEL	GENMASK(2, 0)
-+#define AIROHA_PCS_PMA_PXP_TX_FIR_C1		0x780
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C2 BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C2	GENMASK(20, 16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C1 BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C1	GENMASK(5, 0)
-+#define AIROHA_PCS_PMA_PXP_TX_RATE_CTRL		0x784
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_RATE_CTRL BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_RATE_CTRL GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_PXP_CDR_PR_IDAC		0x794
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_SDM_PCW BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_IDAC BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC	GENMASK(10, 0)
-+#define     AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC_MAJOR GENMASK(10, 8)
-+#define AIROHA_PCS_PMA_PXP_TXPLL_SDM_PCW	0x798
-+#define   AIROHA_PCS_PMA_FORCE_DA_TXPLL_SDM_PCW	GENMASK(30, 0)
-+#define AIROHA_PCS_PMA_PXP_RX_FE_VOS		0x79c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_SDM_PCW BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_FE_VOS	BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_FE_VOS	GENMASK(5, 0)
-+#define AIROHA_PCS_PMA_PXP_JCPLL_SDM_PCW	0x800
-+#define   AIROHA_PCS_PMA_FORCE_DA_JCPLL_SDM_PCW	GENMASK(30, 0)
-+#define AIROHA_PCS_PMA_PXP_AEQ_BYPASS		0x80c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_AEQ_CKON	BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_AEQ_CKON	BIT(16)
-+#define AIROHA_PCS_PMA_PXP_AEQ_RSTB		0x814
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_INJCK_SEL BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_INJCK_SEL	BIT(16)
-+#define AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA	0x818
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_RSTB BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_RSTB	BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_LCK2DATA BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_LCK2DATA BIT(0)
-+#define AIROHA_PCS_PMA_PXP_CDR_PD_PWDB		0x81c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_KBAND_RSTB BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_KBAND_RSTB BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PD_PWDB BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PD_PWDB BIT(0)
-+#define AIROHA_PCS_PMA_PXP_CDR_PR_LPF_C_EN	0x820
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_R_EN BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_LPF_R_EN BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_C_EN BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_LPF_C_EN BIT(0)
-+#define AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB	0x824
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PWDB BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB	BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PIEYE_PWDB BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PIEYE_PWDB BIT(0)
-+#define AIROHA_PCS_PMA_PXP_JCPLL_CKOUT_EN	0x828
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_EN	BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_JCPLL_EN	BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_CKOUT_EN BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_JCPLL_CKOUT_EN BIT(0)
-+#define AIROHA_PCS_PMA_PXP_RX_SCAN_RST_B	0x84c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_SIGDET_PWDB BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_SIGDET_PWDB BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_SCAN_RST_B BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_SCAN_RST_B	 BIT(0)
-+#define AIROHA_PCS_PMA_PXP_TXPLL_CKOUT_EN	0x854
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_EN	BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TXPLL_EN	BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_CKOUT_EN BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TXPLL_CKOUT_EN BIT(0)
-+#define AIROHA_PCS_PMA_PXP_TX_ACJTAG_EN		0x874
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_CKIN_SEL BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_TX_CKIN_SEL	BIT(16)
-+#define AIROHA_PCS_PMA_PXP_FE_GAIN_CTRL		0x88c
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_GAIN_CTRL BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_FE_GAIN_CTRL GENMASK(1, 0)
-+#define AIROHA_PCS_PMA_PXP_RX_FE_PWDB		0x894
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_PDOSCAL_EN BIT(24)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_PDOSCAL_EN	BIT(16)
-+#define   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_PWDB BIT(8)
-+#define   AIROHA_PCS_PMA_FORCE_DA_RX_FE_PWDB	 BIT(0)
-+#define AIROHA_PCS_PMA_DIG_RESERVE_29		0x910
-+#define   AIROHA_PCS_PMA_2L_TX_RATE_CTRL	GENMASK(1, 0)
-+#define   AIROHA_PCS_PMA_2L_RX_RATE_CTRL	GENMASK(5, 4)
-+
-+#define AIROHA_PCS_MAX_CALIBRATION_TRY		50
-+#define AIROHA_PCS_MAX_RX_SIGDET_TRY		6
-+#define AIROHA_PCS_MAX_RX_SIGDET_PRESENCE_CNT	4
-+#define AIROHA_PCS_MAX_NUM_RSTS			2
-+
-+enum xfi_port_type {
-+	AIROHA_PCS_ETH,
-+	AIROHA_PCS_PON,
-+	AIROHA_PCS_USB,
-+	AIROHA_PCS_PCIE,
-+};
-+
-+struct airoha_pcs_maps {
-+	struct regmap *pcs_mac;
-+	struct regmap *hsgmii_an;
-+	struct regmap *hsgmii_pcs;
-+	struct regmap *hsgmii_rate_adp;
-+	struct regmap *multi_sgmii;
-+	struct regmap *usxgmii_pcs;
-+};
-+
-+struct airoha_pcs_priv {
-+	struct device *dev;
-+	const struct airoha_pcs_match_data *data;
-+
-+	struct airoha_pcs_port *ports;
-+
-+	struct regmap *scu;
-+
-+	struct airoha_pcs_maps maps[2];
-+
-+	struct regmap *pcs_pma[2];
-+	struct regmap *pcs_ana;
-+	struct regmap_field **pcs_ana_fields[2];
-+
-+	struct reset_control_bulk_data rsts[AIROHA_PCS_MAX_NUM_RSTS];
-+
-+	struct phy *phy;
-+
-+	bool manual_rx_calib;
-+};
-+
-+struct airoha_pcs_port {
-+	struct airoha_pcs_priv *priv;
-+	phy_interface_t interface;
-+	int index;
-+
-+	struct phylink_pcs pcs;
-+};
-+
-+struct airoha_pcs_match_data {
-+	int num_port;
-+	enum xfi_port_type port_type;
-+
-+	int (*alloc_regmap_fields)(struct airoha_pcs_priv *priv);
-+	int (*bringup)(struct airoha_pcs_priv *priv,
-+		       int index, phy_interface_t interface);
-+	void (*link_up)(struct airoha_pcs_priv *priv, int index);
-+	int (*rxlock_workaround)(struct airoha_pcs_priv *priv, int index);
-+};
-+
-+#define to_airoha_pcs_port(n) container_of(n, struct airoha_pcs_port, pcs)
-+
-+#if IS_ENABLED(CONFIG_PCS_AIROHA_AN7581)
-+int an7581_pcs_alloc_regmap_fields(struct airoha_pcs_priv *priv);
-+int an7581_pcs_pcie_alloc_regmap_fields(struct airoha_pcs_priv *priv);
-+int an7581_pcs_bringup(struct airoha_pcs_priv *priv,
-+		       int index, phy_interface_t interface);
-+int an7581_pcs_usb_bringup(struct airoha_pcs_priv *priv,
-+			   int index, phy_interface_t interface);
-+
-+void an7581_pcs_phya_link_up(struct airoha_pcs_priv *priv, int index);
-+int an7581_pcs_rxlock_workaround(struct airoha_pcs_priv *priv, int index);
-+#else
-+static inline int an7581_pcs_alloc_regmap_fields(struct airoha_pcs_priv *priv)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int an7581_pcs_pcie_alloc_regmap_fields(struct airoha_pcs_priv *priv)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int an7581_pcs_bringup(struct airoha_pcs_priv *priv,
-+				     int index, phy_interface_t interface)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int an7581_pcs_usb_bringup(struct airoha_pcs_priv *priv,
-+					 int index, phy_interface_t interface)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline void an7581_pcs_phya_link_up(struct airoha_pcs_priv *priv,
-+					   int index)
-+{
-+}
-+
-+static inline int an7581_pcs_rxlock_workaround(struct airoha_pcs_priv *priv,
-+					       int index)
-+{
-+	return 0;
-+}
-+#endif
-diff --git a/drivers/net/pcs/airoha/pcs-an7581.c b/drivers/net/pcs/airoha/pcs-an7581.c
-new file mode 100644
-index 000000000000..bee9721aad2b
---- /dev/null
-+++ b/drivers/net/pcs/airoha/pcs-an7581.c
-@@ -0,0 +1,2115 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2024 AIROHA Inc
-+ * Author: Christian Marangi <ansuelsmth@gmail.com>
-+ */
-+#include <linux/math.h>
-+#include <linux/phy/phy.h>
-+#include <linux/phylink.h>
-+#include <linux/regmap.h>
-+
-+#include "pcs-airoha.h"
-+
-+#include <linux/of.h>
-+
-+enum {
-+	AN7581_PCS_CMN_EN,
-+
-+	AN7581_PCS_JCPLL_SPARE_L,
-+	AN7581_PCS_JCPLL_RST_DLY,
-+	AN7581_PCS_JCPLL_PLL_RSTB,
-+	AN7581_PCS_JCPLL_SDM_DI_EN,
-+	AN7581_PCS_JCPLL_SDM_DI_LS,
-+
-+	AN7581_PCS_JCPLL_SDM_OUT,
-+	AN7581_PCS_JCPLL_SDM_ORD,
-+	AN7581_PCS_JCPLL_SDM_MODE,
-+	AN7581_PCS_JCPLL_SDM_IFM,
-+	AN7581_PCS_JCPLL_SDM_HREN,
-+
-+	AN7581_PCS_JCPLL_CHP_IOFST,
-+	AN7581_PCS_JCPLL_CHP_IBIAS,
-+	AN7581_PCS_JCPLL_LPF_SHCK_EN,
-+
-+	AN7581_PCS_JCPLL_LPF_BWR,
-+	AN7581_PCS_JCPLL_LPF_BP,
-+	AN7581_PCS_JCPLL_LPF_BC,
-+	AN7581_PCS_JCPLL_LPF_BR,
-+	AN7581_PCS_JCPLL_LPF_BWC,
-+
-+	AN7581_PCS_JCPLL_VCO_SCAPWR,
-+	AN7581_PCS_JCPLL_VCO_HALFLSB_EN,
-+	AN7581_PCS_JCPLL_VCO_CFIX,
-+	AN7581_PCS_JCPLL_VCODIV,
-+	AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L,
-+	AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_H,
-+	AN7581_PCS_JCPLL_VCO_TCLVAR,
-+
-+	AN7581_PCS_JCPLL_POSTDIV_D5,
-+	AN7581_PCS_JCPLL_MMD_PREDIV_MODE,
-+
-+	AN7581_PCS_JCPLL_KBAND_KS,
-+	AN7581_PCS_JCPLL_KBAND_KF,
-+	AN7581_PCS_JCPLL_KBAND_KFC,
-+	AN7581_PCS_JCPLL_KBAND_DIV,
-+	AN7581_PCS_JCPLL_KBAND_CODE,
-+	AN7581_PCS_JCPLL_KBAND_OPTION,
-+
-+	AN7581_PCS_JCPLL_TCL_AMP_VREF,
-+	AN7581_PCS_JCPLL_TCL_AMP_GAIN,
-+	AN7581_PCS_JCPLL_TCL_AMP_EN,
-+
-+	AN7581_PCS_JCPLL_TCL_LPF_BW,
-+	AN7581_PCS_JCPLL_TCL_LPF_EN,
-+
-+	AN7581_PCS_JCPLL_SSC_DELTA,
-+	AN7581_PCS_JCPLL_SSC_DELTA1,
-+	AN7581_PCS_JCPLL_SSC_PERIOD,
-+	AN7581_PCS_JCPLL_SSC_TRI_EN,
-+	AN7581_PCS_JCPLL_SSC_EN,
-+	AN7581_PCS_JCPLL_SSC_PHASE_INI,
-+	AN7581_PCS_JCPLL_TCL_KBAND_VREF,
-+
-+	AN7581_PCS_TXPLL_LDO_VCO_OUT,
-+	AN7581_PCS_TXPLL_LDO_OUT,
-+	AN7581_PCS_TXPLL_PLL_RSTB,
-+	AN7581_PCS_TXPLL_RST_DLY,
-+	AN7581_PCS_TXPLL_REFIN_DIV,
-+	AN7581_PCS_TXPLL_REFIN_INTERNAL,
-+	AN7581_PCS_TXPLL_SDM_MODE,
-+	AN7581_PCS_TXPLL_SDM_IFM,
-+	AN7581_PCS_TXPLL_SDM_DI_LS,
-+	AN7581_PCS_TXPLL_SDM_DI_EN,
-+	AN7581_PCS_TXPLL_SDM_HREN,
-+	AN7581_PCS_TXPLL_SDM_ORD,
-+	AN7581_PCS_TXPLL_SDM_OUT,
-+	AN7581_PCS_TXPLL_SSC_DELTA1,
-+	AN7581_PCS_TXPLL_SSC_DELTA,
-+	AN7581_PCS_TXPLL_SSC_TRI_EN,
-+	AN7581_PCS_TXPLL_SSC_PHASE_INI,
-+	AN7581_PCS_TXPLL_SSC_EN,
-+	AN7581_PCS_TXPLL_SSC_PERIOD,
-+	AN7581_PCS_TXPLL_LPF_BC,
-+	AN7581_PCS_TXPLL_LPF_BR,
-+	AN7581_PCS_TXPLL_LPF_BP,
-+	AN7581_PCS_TXPLL_LPF_BWC,
-+	AN7581_PCS_TXPLL_LPF_BWR,
-+	AN7581_PCS_TXPLL_CHP_IOFST,
-+	AN7581_PCS_TXPLL_CHP_IBIAS,
-+	AN7581_PCS_TXPLL_VCO_CFIX,
-+	AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_L,
-+	AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_H,
-+	AN7581_PCS_TXPLL_VCO_TCLVAR,
-+	AN7581_PCS_TXPLL_VCO_SCAPWR,
-+	AN7581_PCS_TXPLL_VCO_HALFLSB_EN,
-+	AN7581_PCS_TXPLL_KBAND_CODE,
-+	AN7581_PCS_TXPLL_KBAND_OPTION,
-+	AN7581_PCS_TXPLL_KBAND_KS,
-+	AN7581_PCS_TXPLL_KBAND_KF,
-+	AN7581_PCS_TXPLL_KBAND_KFC,
-+	AN7581_PCS_TXPLL_KBAND_DIV,
-+	AN7581_PCS_TXPLL_MMD_PREDIV_MODE,
-+	AN7581_PCS_TXPLL_POSTDIV_EN,
-+	AN7581_PCS_TXPLL_VCODIV,
-+	AN7581_PCS_TXPLL_TCL_KBAND_VREF,
-+	AN7581_PCS_TXPLL_TCL_AMP_GAIN,
-+	AN7581_PCS_TXPLL_TCL_AMP_VREF,
-+	AN7581_PCS_TXPLL_TCL_LPF_BW,
-+	AN7581_PCS_TXPLL_TCL_LPF_EN,
-+	AN7581_PCS_TXPLL_TCL_AMP_EN,
-+
-+	AN7581_PCS_TX_DMEDGEGEN_EN,
-+	AN7581_PCS_TX_CKLDO_EN,
-+
-+	AN7581_PCS_RX_DAC_EYE_BYPASS_AEQ,
-+	AN7581_PCS_RX_DAC_E1_BYPASS_AEQ,
-+	AN7581_PCS_RX_DAC_E0_BYPASS_AEQ,
-+	AN7581_PCS_RX_DAC_D1_BYPASS_AEQ,
-+	AN7581_PCS_RX_DAC_D0_BYPASS_AEQ,
-+	AN7581_PCS_RX_FE_VCM_GEN_PWDB,
-+	AN7581_PCS_RX_OSCAL_FORCE,
-+	AN7581_PCS_RX_DAC_MON,
-+	AN7581_PCS_RX_REV_1_FE_BUF1_BIAS_CTRL,
-+	AN7581_PCS_RX_REV_1_FE_BUF2_BIAS_CTRL,
-+	AN7581_PCS_RX_REV_1_SIGDET_ILEAK,
-+	AN7581_PCS_RX_FE_VB_EQ3_EN,
-+	AN7581_PCS_RX_FE_VB_EQ2_EN,
-+	AN7581_PCS_RX_FE_VB_EQ1_EN,
-+	AN7581_PCS_RX_FE_EQ_HZEN,
-+	AN7581_PCS_RX_SIGDET_VTH_SEL,
-+	AN7581_PCS_RX_SIGDET_PEAK,
-+	AN7581_PCS_RX_SIGDET_LPF_CTRL,
-+	AN7581_PCS_RX_TDC_CK_SEL,
-+	AN7581_PCS_RX_PHYCK_RSTB,
-+	AN7581_PCS_RX_PHYCK_SEL,
-+	AN7581_PCS_RX_PHYCK_DIV,
-+	AN7581_PCS_RX_PHY_CK_SEL_FORCE,
-+	AN7581_PCS_RX_PHY_CK_SEL,
-+
-+	AN7581_PCS_AEQ_OFORCE,
-+
-+	AN7581_PCS_CDR_PD_EDGE_DIS,
-+	AN7581_PCS_CDR_PD_PICAL_CKD8_INV,
-+
-+	AN7581_PCS_CDR_PR_XFICK_EN,
-+	AN7581_PCS_CDR_PR_MONPI_EN,
-+	AN7581_PCS_CDR_PR_MONPR_EN,
-+	AN7581_PCS_CDR_PR_KBAND_DIV,
-+	AN7581_PCS_CDR_PR_BETA_SEL,
-+	AN7581_PCS_CDR_PR_VCOADC_OS,
-+	AN7581_PCS_CDR_PR_BETA_DAC,
-+	AN7581_PCS_CDR_PR_FBKSEL,
-+	AN7581_PCS_CDR_PR_DAC_BAND,
-+	AN7581_PCS_CDR_PR_VREG_CKBUF_VAL,
-+	AN7581_PCS_CDR_PR_VREG_IBAND_VAL,
-+	AN7581_PCS_CDR_PR_CAP_EN,
-+	AN7581_PCS_CDR_PR_INJ_FORCE_OFF,
-+
-+	AN7581_PCS_CDR_BUF_IN_SR,
-+
-+	AN7581_PCS_CDR_LPF_TOP_LIM,
-+	AN7581_PCS_CDR_LPF_RATIO,
-+
-+	AN7581_PCS_FIELDS_MAX,
-+};
-+
-+static const struct reg_field an7581_pcs_fields[AN7581_PCS_FIELDS_MAX] = {
-+	[AN7581_PCS_CMN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_CMN_EN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_SPARE_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SPARE_H, 8, 15),
-+
-+	[AN7581_PCS_JCPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_RST_DLY, 0, 2),
-+	[AN7581_PCS_JCPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_RST_DLY, 8, 8),
-+	[AN7581_PCS_JCPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_RST_DLY, 16, 16),
-+	[AN7581_PCS_JCPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_RST_DLY, 24, 25),
-+
-+	[AN7581_PCS_JCPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_IFM, 24, 24),
-+	[AN7581_PCS_JCPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_IFM, 16, 17),
-+	[AN7581_PCS_JCPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_IFM, 8, 9),
-+	[AN7581_PCS_JCPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_IFM, 0, 0),
-+	[AN7581_PCS_JCPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_HREN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SSC_DELTA, 16, 31),
-+	[AN7581_PCS_JCPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SSC_DELTA, 0, 15),
-+	[AN7581_PCS_JCPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SSC_TRI_EN, 8, 23),
-+	[AN7581_PCS_JCPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SSC_TRI_EN, 0, 0),
-+	[AN7581_PCS_JCPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR, 17, 17),
-+	[AN7581_PCS_JCPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR, 16, 16),
-+	[AN7581_PCS_JCPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SPARE_H, 16, 20),
-+
-+	[AN7581_PCS_JCPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_IB_EXT_EN, 24, 29),
-+	[AN7581_PCS_JCPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_IB_EXT_EN, 16, 21),
-+	[AN7581_PCS_JCPLL_LPF_SHCK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_IB_EXT_EN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BR, 24, 28),
-+	[AN7581_PCS_JCPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BR, 16, 20),
-+	[AN7581_PCS_JCPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BR, 8, 12),
-+	[AN7581_PCS_JCPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BR, 0, 4),
-+	[AN7581_PCS_JCPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BWC, 0, 4),
-+
-+	[AN7581_PCS_JCPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCODIV, 24, 26),
-+	[AN7581_PCS_JCPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCODIV, 16, 16),
-+	[AN7581_PCS_JCPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCODIV, 8, 9),
-+	[AN7581_PCS_JCPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCODIV, 0, 1),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR, 8, 10),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR, 3, 5),
-+	[AN7581_PCS_JCPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_VCO_TCLVAR, 0, 2),
-+
-+	[AN7581_PCS_JCPLL_POSTDIV_D5] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_MMD_PREDIV_MODE, 24, 24),
-+	[AN7581_PCS_JCPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_MMD_PREDIV_MODE, 0, 1),
-+
-+	[AN7581_PCS_JCPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_KBAND_KFC, 16, 17),
-+	[AN7581_PCS_JCPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_KBAND_KFC, 8, 9),
-+	[AN7581_PCS_JCPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_KBAND_KFC, 0, 1),
-+	[AN7581_PCS_JCPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BWC, 24, 26),
-+	[AN7581_PCS_JCPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BWC, 16, 23),
-+	[AN7581_PCS_JCPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_LPF_BWC, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_HREN, 24, 28),
-+	[AN7581_PCS_JCPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_HREN, 16, 18),
-+	[AN7581_PCS_JCPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_SDM_HREN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_TCL_CMP_EN, 24, 26),
-+	[AN7581_PCS_JCPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_JCPLL_TCL_CMP_EN, 16, 16),
-+
-+	[AN7581_PCS_TXPLL_LDO_VCO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_PERIOD, 24, 25),
-+	[AN7581_PCS_TXPLL_LDO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_PERIOD, 16, 17),
-+	[AN7581_PCS_TXPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_REFIN_INTERNAL, 24, 24),
-+	[AN7581_PCS_TXPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_REFIN_INTERNAL, 16, 18),
-+	[AN7581_PCS_TXPLL_REFIN_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_REFIN_INTERNAL, 8, 9),
-+	[AN7581_PCS_TXPLL_REFIN_INTERNAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_REFIN_INTERNAL, 0, 0),
-+	[AN7581_PCS_TXPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_DI_EN, 24, 25),
-+	[AN7581_PCS_TXPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_DI_EN, 16, 16),
-+	[AN7581_PCS_TXPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_DI_EN, 8, 9),
-+	[AN7581_PCS_TXPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_DI_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_ORD, 16, 16),
-+	[AN7581_PCS_TXPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_ORD, 8, 8),
-+	[AN7581_PCS_TXPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_ORD, 0, 1),
-+	[AN7581_PCS_TXPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_DELTA1, 0, 15),
-+	[AN7581_PCS_TXPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_DELTA1, 16, 31),
-+	[AN7581_PCS_TXPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_EN, 16, 16),
-+	[AN7581_PCS_TXPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_EN, 8, 8),
-+	[AN7581_PCS_TXPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SSC_PERIOD, 0, 15),
-+	[AN7581_PCS_TXPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_CHP_IBIAS, 24, 28),
-+	[AN7581_PCS_TXPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_CHP_IBIAS, 16, 20),
-+	[AN7581_PCS_TXPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_CHP_IBIAS, 8, 13),
-+	[AN7581_PCS_TXPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_CHP_IBIAS, 0, 5),
-+	[AN7581_PCS_TXPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_LPF_BP, 16, 20),
-+	[AN7581_PCS_TXPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_LPF_BP, 8, 12),
-+	[AN7581_PCS_TXPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_LPF_BP, 0, 4),
-+	[AN7581_PCS_TXPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_LPF_EN, 24, 25),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN, 27, 29),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN, 24, 26),
-+	[AN7581_PCS_TXPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN, 16, 18),
-+	[AN7581_PCS_TXPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN, 8, 10),
-+	[AN7581_PCS_TXPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_VCO_HALFLSB_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_CODE, 0, 7),
-+	[AN7581_PCS_TXPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_LPF_BP, 24, 24),
-+	[AN7581_PCS_TXPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_KS, 0, 1),
-+	[AN7581_PCS_TXPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_CODE, 24, 25),
-+	[AN7581_PCS_TXPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_CODE, 16, 17),
-+	[AN7581_PCS_TXPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_CODE, 8, 10),
-+	[AN7581_PCS_TXPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_KS, 16, 17),
-+	[AN7581_PCS_TXPLL_POSTDIV_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_KBAND_KS, 8, 8),
-+	[AN7581_PCS_TXPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_LPF_EN, 16, 17),
-+	[AN7581_PCS_TXPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_KBAND_VREF, 0, 4),
-+	[AN7581_PCS_TXPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_AMP_GAIN, 0, 2),
-+	[AN7581_PCS_TXPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_AMP_GAIN, 8, 12),
-+	[AN7581_PCS_TXPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_LPF_EN, 8, 10),
-+	[AN7581_PCS_TXPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_TCL_LPF_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TXPLL_SDM_ORD, 24, 24),
-+
-+	[AN7581_PCS_TX_DMEDGEGEN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TX_CKLDO_EN, 24, 24),
-+	[AN7581_PCS_TX_CKLDO_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_TX_CKLDO_EN, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_EYE_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_DAC_D1_BYPASS_AEQ, 24, 24),
-+	[AN7581_PCS_RX_DAC_E1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_DAC_D1_BYPASS_AEQ, 16, 16),
-+	[AN7581_PCS_RX_DAC_E0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_DAC_D1_BYPASS_AEQ, 8, 8),
-+	[AN7581_PCS_RX_DAC_D1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_DAC_D1_BYPASS_AEQ, 0, 0),
-+	[AN7581_PCS_RX_DAC_D0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_PEAKING_CTRL_MSB, 24, 24),
-+	[AN7581_PCS_RX_FE_VCM_GEN_PWDB] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_VCM_GEN_PWDB, 0, 0),
-+
-+	[AN7581_PCS_AEQ_OFORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_AEQ_CFORCE, 8, 19),
-+	[AN7581_PCS_RX_OSCAL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_OSCAL_WATCH_WNDW, 8, 17),
-+
-+	[AN7581_PCS_CDR_PD_EDGE_DIS] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PD_PICAL_CKD8_INV, 8, 8),
-+	[AN7581_PCS_CDR_PD_PICAL_CKD8_INV] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PD_PICAL_CKD8_INV, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_MON] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 24, 28),
-+	[AN7581_PCS_CDR_PR_XFICK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 2, 2),
-+	[AN7581_PCS_CDR_PR_MONPI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 1, 1),
-+	[AN7581_PCS_CDR_PR_MONPR_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 0, 0),
-+
-+	[AN7581_PCS_RX_REV_1_FE_BUF1_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_REV_0, 24, 26),
-+	[AN7581_PCS_RX_REV_1_FE_BUF2_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_REV_0, 20, 22),
-+	[AN7581_PCS_RX_REV_1_SIGDET_ILEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_REV_0, 18, 19),
-+
-+	[AN7581_PCS_CDR_LPF_TOP_LIM] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_LPF_RATIO, 8, 26),
-+	[AN7581_PCS_CDR_LPF_RATIO] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_LPF_RATIO, 0, 1),
-+
-+	[AN7581_PCS_CDR_PR_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_BETA_DAC, 24, 26),
-+	[AN7581_PCS_CDR_PR_BETA_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_BETA_DAC, 16, 19),
-+	[AN7581_PCS_CDR_PR_VCOADC_OS] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_BETA_DAC, 8, 11),
-+	[AN7581_PCS_CDR_PR_BETA_DAC] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_BETA_DAC, 0, 6),
-+	[AN7581_PCS_CDR_PR_FBKSEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_VREG_IBAND_VAL, 24, 25),
-+	[AN7581_PCS_CDR_PR_DAC_BAND] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_VREG_IBAND_VAL, 16, 20),
-+	[AN7581_PCS_CDR_PR_VREG_CKBUF_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_VREG_IBAND_VAL, 8, 10),
-+	[AN7581_PCS_CDR_PR_VREG_IBAND_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_VREG_IBAND_VAL, 0, 2),
-+
-+	[AN7581_PCS_RX_FE_VB_EQ3_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_EQ_HZEN, 24, 24),
-+	[AN7581_PCS_RX_FE_VB_EQ2_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_EQ_HZEN, 16, 16),
-+	[AN7581_PCS_RX_FE_VB_EQ1_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_EQ_HZEN, 8, 8),
-+	[AN7581_PCS_RX_FE_EQ_HZEN] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_FE_EQ_HZEN, 0, 0),
-+
-+	[AN7581_PCS_CDR_PR_CAP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 19, 19),
-+	[AN7581_PCS_CDR_BUF_IN_SR] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_MONPR_EN, 16, 18),
-+
-+	[AN7581_PCS_RX_SIGDET_VTH_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_SIGDET_NOVTH, 16, 20),
-+	[AN7581_PCS_RX_SIGDET_PEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_SIGDET_NOVTH, 8, 9),
-+	[AN7581_PCS_RX_SIGDET_LPF_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_DAC_RANGE, 24, 25),
-+
-+	[AN7581_PCS_RX_TDC_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_PHYCK_DIV, 24, 24),
-+	[AN7581_PCS_RX_PHYCK_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_PHYCK_DIV, 16, 16),
-+	[AN7581_PCS_RX_PHYCK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_PHYCK_DIV, 8, 9),
-+	[AN7581_PCS_RX_PHYCK_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_PHYCK_DIV, 0, 7),
-+	[AN7581_PCS_RX_PHY_CK_SEL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_BUSBIT_SEL, 24, 24),
-+	[AN7581_PCS_RX_PHY_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_RX_BUSBIT_SEL, 16, 16),
-+
-+	[AN7581_PCS_CDR_PR_INJ_FORCE_OFF] = REG_FIELD(AIROHA_PCS_ANA_PXP_CDR_PR_INJ_MODE, 24, 24),
-+};
-+
-+static const struct reg_field an7581_pcs_pcie0_fields[AN7581_PCS_FIELDS_MAX] = {
-+	[AN7581_PCS_CMN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CMN_EN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_SPARE_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_VTP_EN, 24, 31),
-+
-+	[AN7581_PCS_JCPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 0, 2),
-+	[AN7581_PCS_JCPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 8, 8),
-+	[AN7581_PCS_JCPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 16, 16),
-+	[AN7581_PCS_JCPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 24, 25),
-+
-+	[AN7581_PCS_JCPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 24, 24),
-+	[AN7581_PCS_JCPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 16, 17),
-+	[AN7581_PCS_JCPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 8, 9),
-+	[AN7581_PCS_JCPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 0, 0),
-+	[AN7581_PCS_JCPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 24, 29),
-+	[AN7581_PCS_JCPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 16, 21),
-+	[AN7581_PCS_JCPLL_LPF_SHCK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 24, 28),
-+	[AN7581_PCS_JCPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 16, 20),
-+	[AN7581_PCS_JCPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 8, 12),
-+	[AN7581_PCS_JCPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 0, 4),
-+	[AN7581_PCS_JCPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 0, 4),
-+
-+	[AN7581_PCS_JCPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 24, 26),
-+	[AN7581_PCS_JCPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 16, 16),
-+	[AN7581_PCS_JCPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 8, 9),
-+	[AN7581_PCS_JCPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 0, 1),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 16, 18),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 8, 10),
-+	[AN7581_PCS_JCPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 0, 2),
-+
-+	[AN7581_PCS_JCPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_DELTA1, 16, 31),
-+	[AN7581_PCS_JCPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_DELTA1, 0, 15),
-+	[AN7581_PCS_JCPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_PERIOD, 0, 15),
-+	[AN7581_PCS_JCPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 16, 16),
-+	[AN7581_PCS_JCPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 8, 8),
-+	[AN7581_PCS_JCPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 0, 0),
-+	[AN7581_PCS_JCPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_KBAND_VREF, 0, 4),
-+
-+	[AN7581_PCS_JCPLL_POSTDIV_D5] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_MMD_PREDIV_MODE, 24, 24),
-+	[AN7581_PCS_JCPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_MMD_PREDIV_MODE, 0, 1),
-+
-+	[AN7581_PCS_JCPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 16, 17),
-+	[AN7581_PCS_JCPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 8, 9),
-+	[AN7581_PCS_JCPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 0, 1),
-+	[AN7581_PCS_JCPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 24, 26),
-+	[AN7581_PCS_JCPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 16, 23),
-+	[AN7581_PCS_JCPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 24, 28),
-+	[AN7581_PCS_JCPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 16, 18),
-+	[AN7581_PCS_JCPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_CMP_EN, 24, 26),
-+	[AN7581_PCS_JCPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_CMP_EN, 16, 16),
-+
-+	[AN7581_PCS_TXPLL_LDO_VCO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 24, 25),
-+	[AN7581_PCS_TXPLL_LDO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 16, 17),
-+	[AN7581_PCS_TXPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 16, 16),
-+	[AN7581_PCS_TXPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 8, 10),
-+	[AN7581_PCS_TXPLL_REFIN_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 0, 1),
-+	[AN7581_PCS_TXPLL_REFIN_INTERNAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_PHY_CK2_EN, 24, 24),
-+	[AN7581_PCS_TXPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 16, 17),
-+	[AN7581_PCS_TXPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 8, 8),
-+	[AN7581_PCS_TXPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 0, 1),
-+	[AN7581_PCS_TXPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 24, 24),
-+	[AN7581_PCS_TXPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 8, 8),
-+	[AN7581_PCS_TXPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 0, 0),
-+	[AN7581_PCS_TXPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 24, 25),
-+	[AN7581_PCS_TXPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_DELTA1, 0, 15),
-+	[AN7581_PCS_TXPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_DELTA1, 16, 31),
-+	[AN7581_PCS_TXPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 16, 16),
-+	[AN7581_PCS_TXPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 8, 8),
-+	[AN7581_PCS_TXPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 0, 15),
-+	[AN7581_PCS_TXPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 16, 20),
-+	[AN7581_PCS_TXPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 8, 12),
-+	[AN7581_PCS_TXPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 0, 5),
-+	[AN7581_PCS_TXPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_750M_SYS_CK_EN, 24, 29),
-+	[AN7581_PCS_TXPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 8, 12),
-+	[AN7581_PCS_TXPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 0, 4),
-+	[AN7581_PCS_TXPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 24, 28),
-+	[AN7581_PCS_TXPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 16, 17),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 24, 26),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 16, 18),
-+	[AN7581_PCS_TXPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 8, 10),
-+	[AN7581_PCS_TXPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 0, 2),
-+	[AN7581_PCS_TXPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 24, 24),
-+	[AN7581_PCS_TXPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 24, 31),
-+	[AN7581_PCS_TXPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 16, 16),
-+	[AN7581_PCS_TXPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 24, 25),
-+	[AN7581_PCS_TXPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 16, 17),
-+	[AN7581_PCS_TXPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 8, 9),
-+	[AN7581_PCS_TXPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 0, 2),
-+	[AN7581_PCS_TXPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_POSTDIV_EN, 8, 9),
-+	[AN7581_PCS_TXPLL_POSTDIV_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_POSTDIV_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 8, 9),
-+	[AN7581_PCS_TXPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_KBAND_VREF, 0, 4),
-+	[AN7581_PCS_TXPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 24, 26),
-+	[AN7581_PCS_TXPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_AMP_VREF, 0, 4),
-+	[AN7581_PCS_TXPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 0, 2),
-+	[AN7581_PCS_TXPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_AMP_VREF, 24, 24),
-+	[AN7581_PCS_TXPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 16, 16),
-+
-+	[AN7581_PCS_TX_DMEDGEGEN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TX0_CKLDO_EN, 24, 24),
-+	[AN7581_PCS_TX_CKLDO_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TX0_CKLDO_EN, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_EYE_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_EYE_BYPASS_AEQ, 0, 0),
-+	[AN7581_PCS_RX_DAC_E1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_D0_BYPASS_AEQ, 24, 24),
-+	[AN7581_PCS_RX_DAC_E0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_D0_BYPASS_AEQ, 16, 16),
-+	[AN7581_PCS_RX_DAC_D1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_D0_BYPASS_AEQ, 8, 8),
-+	[AN7581_PCS_RX_DAC_D0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_D0_BYPASS_AEQ, 0, 0),
-+	[AN7581_PCS_RX_FE_VCM_GEN_PWDB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_FE_VB_EQ2_EN, 16, 16),
-+
-+	[AN7581_PCS_AEQ_OFORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_AEQ0_CFORCE, 8, 19),
-+	[AN7581_PCS_RX_OSCAL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_OSCAL_FORCE, 8, 17),
-+
-+	[AN7581_PCS_CDR_PD_EDGE_DIS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PD_PICAL_CKD8_INV, 8, 8),
-+	[AN7581_PCS_CDR_PD_PICAL_CKD8_INV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PD_PICAL_CKD8_INV, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_MON] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_DAC_MON, 0, 4),
-+	[AN7581_PCS_CDR_PR_XFICK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_MONPI_EN, 8, 8),
-+	[AN7581_PCS_CDR_PR_MONPI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_MONPI_EN, 0, 0),
-+	[AN7581_PCS_CDR_PR_MONPR_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_COR_HBW_EN, 24, 24),
-+
-+	[AN7581_PCS_RX_REV_1_FE_BUF1_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_REV_0, 24, 26),
-+	[AN7581_PCS_RX_REV_1_FE_BUF2_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_REV_0, 20, 22),
-+	[AN7581_PCS_RX_REV_1_SIGDET_ILEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_REV_0, 18, 19),
-+
-+	[AN7581_PCS_CDR_LPF_TOP_LIM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_LPF_RATIO, 8, 26),
-+	[AN7581_PCS_CDR_LPF_RATIO] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_LPF_RATIO, 0, 1),
-+
-+	[AN7581_PCS_CDR_PR_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BETA_DAC, 24, 26),
-+	[AN7581_PCS_CDR_PR_BETA_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BETA_DAC, 16, 19),
-+	[AN7581_PCS_CDR_PR_VCOADC_OS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BETA_DAC, 8, 11),
-+	[AN7581_PCS_CDR_PR_BETA_DAC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BETA_DAC, 0, 6),
-+	[AN7581_PCS_CDR_PR_FBKSEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_VREG_IBAND_VAL, 24, 25),
-+	[AN7581_PCS_CDR_PR_DAC_BAND] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_VREG_IBAND_VAL, 16, 20),
-+	[AN7581_PCS_CDR_PR_VREG_CKBUF_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_VREG_IBAND_VAL, 8, 10),
-+	[AN7581_PCS_CDR_PR_VREG_IBAND_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_VREG_IBAND_VAL, 0, 2),
-+
-+	[AN7581_PCS_RX_FE_VB_EQ3_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_FE_VB_EQ2_EN, 8, 8),
-+	[AN7581_PCS_RX_FE_VB_EQ2_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_FE_VB_EQ2_EN, 0, 0),
-+	[AN7581_PCS_RX_FE_VB_EQ1_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_VTH_SEL, 24, 24),
-+	[AN7581_PCS_RX_FE_EQ_HZEN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_VTH_SEL, 16, 16),
-+
-+	[AN7581_PCS_CDR_PR_CAP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BUF_IN_SR, 8, 8),
-+	[AN7581_PCS_CDR_BUF_IN_SR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_BUF_IN_SR, 0, 2),
-+
-+	[AN7581_PCS_RX_SIGDET_VTH_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_VTH_SEL, 0, 4),
-+	[AN7581_PCS_RX_SIGDET_PEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_DCTEST_EN, 24, 25),
-+	[AN7581_PCS_RX_SIGDET_LPF_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_SIGDET_DCTEST_EN, 8, 9),
-+
-+	[AN7581_PCS_RX_TDC_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_PHYCK_DIV, 24, 24),
-+	[AN7581_PCS_RX_PHYCK_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_PHYCK_DIV, 16, 16),
-+	[AN7581_PCS_RX_PHYCK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_PHYCK_DIV, 8, 9),
-+	[AN7581_PCS_RX_PHYCK_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_PHYCK_DIV, 0, 7),
-+	[AN7581_PCS_RX_PHY_CK_SEL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_BUSBIT_SEL, 24, 24),
-+	[AN7581_PCS_RX_PHY_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX0_BUSBIT_SEL, 16, 16),
-+
-+	[AN7581_PCS_CDR_PR_INJ_FORCE_OFF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR0_PR_INJ_MODE, 24, 24),
-+};
-+
-+static const struct reg_field an7581_pcs_pcie1_fields[AN7581_PCS_FIELDS_MAX] = {
-+	[AN7581_PCS_CMN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CMN_EN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_SPARE_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_VTP_EN, 24, 31),
-+
-+	[AN7581_PCS_JCPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 0, 2),
-+	[AN7581_PCS_JCPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 8, 8),
-+	[AN7581_PCS_JCPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 16, 16),
-+	[AN7581_PCS_JCPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_RST_DLY, 24, 25),
-+
-+	[AN7581_PCS_JCPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 24, 24),
-+	[AN7581_PCS_JCPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 16, 17),
-+	[AN7581_PCS_JCPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 8, 9),
-+	[AN7581_PCS_JCPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_IFM, 0, 0),
-+	[AN7581_PCS_JCPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 0, 0),
-+
-+	[AN7581_PCS_JCPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 24, 29),
-+	[AN7581_PCS_JCPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 16, 21),
-+	[AN7581_PCS_JCPLL_LPF_SHCK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_IB_EXT_EN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 24, 28),
-+	[AN7581_PCS_JCPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 16, 20),
-+	[AN7581_PCS_JCPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 8, 12),
-+	[AN7581_PCS_JCPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BR, 0, 4),
-+	[AN7581_PCS_JCPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 0, 4),
-+
-+	[AN7581_PCS_JCPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 24, 26),
-+	[AN7581_PCS_JCPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 16, 16),
-+	[AN7581_PCS_JCPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 8, 9),
-+	[AN7581_PCS_JCPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCODIV, 0, 1),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 16, 18),
-+	[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 8, 10),
-+	[AN7581_PCS_JCPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_VCO_TCLVAR, 0, 2),
-+
-+	[AN7581_PCS_JCPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_DELTA1, 16, 31),
-+	[AN7581_PCS_JCPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_DELTA1, 0, 15),
-+	[AN7581_PCS_JCPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_PERIOD, 0, 15),
-+	[AN7581_PCS_JCPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 16, 16),
-+	[AN7581_PCS_JCPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 8, 8),
-+	[AN7581_PCS_JCPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SSC_EN, 0, 0),
-+	[AN7581_PCS_JCPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_KBAND_VREF, 0, 4),
-+
-+	[AN7581_PCS_JCPLL_POSTDIV_D5] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_MMD_PREDIV_MODE, 24, 24),
-+	[AN7581_PCS_JCPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_MMD_PREDIV_MODE, 0, 1),
-+
-+	[AN7581_PCS_JCPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 16, 17),
-+	[AN7581_PCS_JCPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 8, 9),
-+	[AN7581_PCS_JCPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_KBAND_KFC, 0, 1),
-+	[AN7581_PCS_JCPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 24, 26),
-+	[AN7581_PCS_JCPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 16, 23),
-+	[AN7581_PCS_JCPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_LPF_BWC, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 24, 28),
-+	[AN7581_PCS_JCPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 16, 18),
-+	[AN7581_PCS_JCPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_SDM_HREN, 8, 8),
-+
-+	[AN7581_PCS_JCPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_CMP_EN, 24, 26),
-+	[AN7581_PCS_JCPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_JCPLL_TCL_CMP_EN, 16, 16),
-+
-+	[AN7581_PCS_TXPLL_LDO_VCO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 24, 25),
-+	[AN7581_PCS_TXPLL_LDO_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 16, 17),
-+	[AN7581_PCS_TXPLL_PLL_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 16, 16),
-+	[AN7581_PCS_TXPLL_RST_DLY] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 8, 10),
-+	[AN7581_PCS_TXPLL_REFIN_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 0, 1),
-+	[AN7581_PCS_TXPLL_REFIN_INTERNAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_PHY_CK2_EN, 24, 24),
-+	[AN7581_PCS_TXPLL_SDM_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 16, 17),
-+	[AN7581_PCS_TXPLL_SDM_IFM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 8, 8),
-+	[AN7581_PCS_TXPLL_SDM_DI_LS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 0, 1),
-+	[AN7581_PCS_TXPLL_SDM_DI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_REFIN_DIV, 24, 24),
-+	[AN7581_PCS_TXPLL_SDM_HREN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 8, 8),
-+	[AN7581_PCS_TXPLL_SDM_OUT] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 0, 0),
-+	[AN7581_PCS_TXPLL_SDM_ORD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_DI_LS, 24, 25),
-+	[AN7581_PCS_TXPLL_SSC_DELTA1] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_DELTA1, 0, 15),
-+	[AN7581_PCS_TXPLL_SSC_DELTA] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_DELTA1, 16, 31),
-+	[AN7581_PCS_TXPLL_SSC_TRI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 16, 16),
-+	[AN7581_PCS_TXPLL_SSC_PHASE_INI] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 8, 8),
-+	[AN7581_PCS_TXPLL_SSC_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_SSC_PERIOD] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SSC_PERIOD, 0, 15),
-+	[AN7581_PCS_TXPLL_LPF_BC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 16, 20),
-+	[AN7581_PCS_TXPLL_LPF_BR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 8, 12),
-+	[AN7581_PCS_TXPLL_CHP_IOFST] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 0, 5),
-+	[AN7581_PCS_TXPLL_CHP_IBIAS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_750M_SYS_CK_EN, 24, 29),
-+	[AN7581_PCS_TXPLL_LPF_BWC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 8, 12),
-+	[AN7581_PCS_TXPLL_LPF_BWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 0, 4),
-+	[AN7581_PCS_TXPLL_LPF_BP] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_CHP_IOFST, 24, 28),
-+	[AN7581_PCS_TXPLL_VCO_CFIX] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 16, 17),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_L] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 24, 26),
-+	[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_H] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 16, 18),
-+	[AN7581_PCS_TXPLL_VCO_TCLVAR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 8, 10),
-+	[AN7581_PCS_TXPLL_VCO_SCAPWR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_VCO_SCAPWR, 0, 2),
-+	[AN7581_PCS_TXPLL_VCO_HALFLSB_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 24, 24),
-+	[AN7581_PCS_TXPLL_KBAND_CODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 24, 31),
-+	[AN7581_PCS_TXPLL_KBAND_OPTION] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_LPF_BWR, 16, 16),
-+	[AN7581_PCS_TXPLL_KBAND_KS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 24, 25),
-+	[AN7581_PCS_TXPLL_KBAND_KF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 16, 17),
-+	[AN7581_PCS_TXPLL_KBAND_KFC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 8, 9),
-+	[AN7581_PCS_TXPLL_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_KBAND_DIV, 0, 2),
-+	[AN7581_PCS_TXPLL_MMD_PREDIV_MODE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_POSTDIV_EN, 8, 9),
-+	[AN7581_PCS_TXPLL_POSTDIV_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_POSTDIV_EN, 0, 0),
-+	[AN7581_PCS_TXPLL_VCODIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 8, 9),
-+	[AN7581_PCS_TXPLL_TCL_KBAND_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_KBAND_VREF, 0, 4),
-+	[AN7581_PCS_TXPLL_TCL_AMP_GAIN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 24, 26),
-+	[AN7581_PCS_TXPLL_TCL_AMP_VREF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_AMP_VREF, 0, 4),
-+	[AN7581_PCS_TXPLL_TCL_LPF_BW] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_LPF_BW, 0, 2),
-+	[AN7581_PCS_TXPLL_TCL_LPF_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_TCL_AMP_VREF, 24, 24),
-+	[AN7581_PCS_TXPLL_TCL_AMP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TXPLL_SDM_OUT, 16, 16),
-+
-+	[AN7581_PCS_TX_DMEDGEGEN_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TX1_CKLDO_EN, 24, 24),
-+	[AN7581_PCS_TX_CKLDO_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_TX1_CKLDO_EN, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_EYE_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_DAC_D1_BYPASS_AEQ, 24, 24),
-+	[AN7581_PCS_RX_DAC_E1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_DAC_D1_BYPASS_AEQ, 16, 16),
-+	[AN7581_PCS_RX_DAC_E0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_DAC_D1_BYPASS_AEQ, 8, 8),
-+	[AN7581_PCS_RX_DAC_D1_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_DAC_D1_BYPASS_AEQ, 0, 0),
-+	[AN7581_PCS_RX_DAC_D0_BYPASS_AEQ] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_PEACKING_CTRL_LSB, 24, 24),
-+	[AN7581_PCS_RX_FE_VCM_GEN_PWDB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_VB_EQ1_EN, 24, 24),
-+
-+	[AN7581_PCS_AEQ_OFORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_AEQ1_CFORCE, 16, 27),
-+	[AN7581_PCS_RX_OSCAL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_OSCAL_WATCH_WNDW, 16, 25),
-+
-+	[AN7581_PCS_CDR_PD_EDGE_DIS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PD_PICAL_CKD8_INV, 8, 8),
-+	[AN7581_PCS_CDR_PD_PICAL_CKD8_INV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PD_PICAL_CKD8_INV, 0, 0),
-+
-+	[AN7581_PCS_RX_DAC_MON] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BUF_IN_SR, 16, 20),
-+	[AN7581_PCS_CDR_PR_XFICK_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_MONPI_EN, 8, 8),
-+	[AN7581_PCS_CDR_PR_MONPI_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_MONPI_EN, 0, 0),
-+	[AN7581_PCS_CDR_PR_MONPR_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_COR_HBW_EN, 24, 24),
-+
-+	[AN7581_PCS_RX_REV_1_FE_BUF1_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_REV_0, 24, 26),
-+	[AN7581_PCS_RX_REV_1_FE_BUF2_BIAS_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_REV_0, 20, 22),
-+	[AN7581_PCS_RX_REV_1_SIGDET_ILEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_REV_0, 18, 19),
-+
-+	[AN7581_PCS_CDR_LPF_TOP_LIM] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_LPF_RATIO, 8, 26),
-+	[AN7581_PCS_CDR_LPF_RATIO] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_LPF_RATIO, 0, 1),
-+
-+	[AN7581_PCS_CDR_PR_KBAND_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BETA_DAC, 24, 26),
-+	[AN7581_PCS_CDR_PR_BETA_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BETA_DAC, 16, 19),
-+	[AN7581_PCS_CDR_PR_VCOADC_OS] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BETA_DAC, 8, 11),
-+	[AN7581_PCS_CDR_PR_BETA_DAC] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BETA_DAC, 0, 6),
-+	[AN7581_PCS_CDR_PR_FBKSEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_VREG_IBAND_VAL, 24, 25),
-+	[AN7581_PCS_CDR_PR_DAC_BAND] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_VREG_IBAND_VAL, 16, 20),
-+	[AN7581_PCS_CDR_PR_VREG_CKBUF_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_VREG_IBAND_VAL, 8, 10),
-+	[AN7581_PCS_CDR_PR_VREG_IBAND_VAL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_VREG_IBAND_VAL, 0, 2),
-+
-+	[AN7581_PCS_RX_FE_VB_EQ3_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_VB_EQ1_EN, 16, 16),
-+	[AN7581_PCS_RX_FE_VB_EQ2_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_VB_EQ1_EN, 8, 8),
-+	[AN7581_PCS_RX_FE_VB_EQ1_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_VB_EQ1_EN, 0, 0),
-+	[AN7581_PCS_RX_FE_EQ_HZEN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_FE_50OHMS_SEL, 24, 24),
-+
-+	[AN7581_PCS_CDR_PR_CAP_EN] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BUF_IN_SR, 8, 8),
-+	[AN7581_PCS_CDR_BUF_IN_SR] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_BUF_IN_SR, 0, 2),
-+
-+	[AN7581_PCS_RX_SIGDET_VTH_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_SIGDET_NOVTH, 16, 20),
-+	[AN7581_PCS_RX_SIGDET_PEAK] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_SIGDET_NOVTH, 8, 9),
-+	[AN7581_PCS_RX_SIGDET_LPF_CTRL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_DAC_RANGE_EYE, 24, 25),
-+
-+	[AN7581_PCS_RX_TDC_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_PHYCK_DIV, 24, 24),
-+	[AN7581_PCS_RX_PHYCK_RSTB] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_PHYCK_DIV, 16, 16),
-+	[AN7581_PCS_RX_PHYCK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_PHYCK_DIV, 8, 9),
-+	[AN7581_PCS_RX_PHYCK_DIV] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_PHYCK_DIV, 0, 7),
-+	[AN7581_PCS_RX_PHY_CK_SEL_FORCE] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_BUSBIT_SEL, 24, 24),
-+	[AN7581_PCS_RX_PHY_CK_SEL] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_RX1_BUSBIT_SEL, 16, 16),
-+
-+	[AN7581_PCS_CDR_PR_INJ_FORCE_OFF] = REG_FIELD(AIROHA_PCS_ANA_PXP_2L_CDR1_PR_INJ_MODE, 24, 24),
-+};
-+
-+static void an7581_pcs_jcpll_bringup(struct airoha_pcs_priv *priv,
-+				     int index, phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+	struct regmap *pcs_pma;
-+	u32 kband_vref;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		kband_vref = 0x10;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		kband_vref = 0xf;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	/*
-+	 * This comment only apply to Serdes PCIe that expose
-+	 * 2 PCS.
-+	 *
-+	 * The Serdes PCIe expose 2 PCS but always require
-+	 * the PMA for the first PCS to be configured
-+	 * for correct functionality for JCPLL.
-+	 */
-+	pcs_pma = priv->pcs_pma[0];
-+
-+	/* Setup LDO */
-+	usleep_range(200, 300);
-+
-+	regmap_field_set_bits(pcs_ana_fields[AN7581_PCS_JCPLL_SPARE_L],
-+			      AIROHA_PCS_ANA_JCPLL_SPARE_L_LDO);
-+
-+	/* Setup RSTB */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_RST_DLY],
-+			   AIROHA_PCS_ANA_JCPLL_RST_DLY_150_200);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_PLL_RSTB], 0x1);
-+
-+	/* Enable PLL force selection and Force Disable */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_JCPLL_CKOUT_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_JCPLL_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_EN);
-+
-+	/* Setup SDM */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_DI_LS],
-+			   AIROHA_PCS_ANA_JCPLL_SDM_DI_LS_2_23);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_DI_EN], 0x0);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_OUT], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_ORD],
-+			   AIROHA_PCS_ANA_JCPLL_SDM_ORD_3SDM);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_MODE], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_IFM], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SDM_HREN], 0x0);
-+
-+	/* Setup SSC */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_DELTA], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_DELTA1], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_PERIOD], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_TRI_EN], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_EN], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_SSC_PHASE_INI], 0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_TCLVAR], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L], 0);
-+
-+	/* Setup LPF */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_CHP_IOFST], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_CHP_IBIAS], 0x18);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_SHCK_EN], 0);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_BWR], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_BP], 0x10);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_BC], 0x1f);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_BR], BIT(3) | BIT(1));
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_LPF_BWC], 0x0);
-+
-+	/* Setup VCO */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_SCAPWR], 0x4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_HALFLSB_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_CFIX], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_L], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_VCOVAR_BIAS_H], 0x3);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCO_TCLVAR], 0x3);
-+
-+	/* Setup PCW */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_JCPLL_SDM_PCW,
-+			   AIROHA_PCS_PMA_FORCE_DA_JCPLL_SDM_PCW,
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_JCPLL_SDM_PCW, 0x25800000));
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_FE_VOS,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_SDM_PCW);
-+
-+	/* Setup DIV */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_POSTDIV_D5], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_MMD_PREDIV_MODE],
-+			   AIROHA_PCS_ANA_JCPLL_MMD_PREDIV_MODE_2);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_VCODIV],
-+			   AIROHA_PCS_ANA_JCPLL_VCODIV_1);
-+
-+	/* Setup KBand */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_KS], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_KF], 0x3);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_KFC], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_DIV], 0x2);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_CODE], 0xe4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_KBAND_OPTION], 0x0);
-+
-+	/* Setup TCL */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_KBAND_VREF],
-+			   kband_vref);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_AMP_VREF], 0x5);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_AMP_GAIN],
-+			   AIROHA_PCS_ANA_JCPLL_TCL_AMP_GAIN_4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_AMP_EN], 0x1);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_LPF_BW],
-+			   AIROHA_PCS_ANA_JCPLL_TCL_LPF_BW_1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_JCPLL_TCL_LPF_EN], 0x1);
-+
-+	/* Enable PLL */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_JCPLL_CKOUT_EN,
-+			AIROHA_PCS_PMA_FORCE_DA_JCPLL_EN);
-+
-+	/* Enale PLL Output */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_JCPLL_CKOUT_EN,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_JCPLL_CKOUT_EN |
-+			AIROHA_PCS_PMA_FORCE_DA_JCPLL_CKOUT_EN);
-+}
-+
-+static void an7581_pcs_txpll_bringup(struct airoha_pcs_priv *priv,
-+				     int index, phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+	u32 lpf_chp_ibias, lpf_bp, lpf_bwr, lpf_bwc;
-+	struct regmap *pcs_pma;
-+	u32 tcl_amp_vref;
-+	bool sdm_hren;
-+	u32 vco_cfix;
-+	bool vcodiv;
-+	u32 pcw;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		lpf_chp_ibias = 0xf;
-+		lpf_bp = BIT(1);
-+		lpf_bwr = BIT(3) | BIT(1) | BIT(0);
-+		lpf_bwc = BIT(4) | BIT(3);
-+		vco_cfix = BIT(1) | BIT(0);
-+		pcw = BIT(27);
-+		tcl_amp_vref = BIT(3) | BIT(1) | BIT(0);
-+		vcodiv = false;
-+		sdm_hren = false;
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		lpf_chp_ibias = 0xa;
-+		lpf_bp = BIT(2) | BIT(0);
-+		lpf_bwr = 0;
-+		lpf_bwc = 0;
-+		vco_cfix = 0;
-+		pcw = BIT(27) | BIT(25);
-+		tcl_amp_vref = BIT(3) | BIT(2) | BIT(0);
-+		vcodiv = true;
-+		sdm_hren = false;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		lpf_chp_ibias = 0xf;
-+		lpf_bp = BIT(1);
-+		lpf_bwr = BIT(3) | BIT(1) | BIT(0);
-+		lpf_bwc = BIT(4) | BIT(3);
-+		vco_cfix = BIT(0);
-+		pcw = BIT(27) | BIT(22);
-+		tcl_amp_vref = BIT(3) | BIT(1) | BIT(0);
-+		vcodiv = false;
-+		sdm_hren = true;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	/*
-+	 * This comment only apply to Serdes PCIe that expose
-+	 * 2 PCS.
-+	 *
-+	 * The Serdes PCIe expose 2 PCS but always require
-+	 * the PMA for the first PCS to be configured
-+	 * for correct functionality for TXPLL.
-+	 */
-+	pcs_pma = priv->pcs_pma[0];
-+
-+	/* Setup VCO LDO Output */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LDO_VCO_OUT], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LDO_OUT], 0x1);
-+
-+	/* Setup RSTB */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_PLL_RSTB], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_RST_DLY], 0x4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_REFIN_DIV],
-+			   AIROHA_PCS_ANA_TXPLL_REFIN_DIV_1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_REFIN_INTERNAL], 0x1);
-+
-+	/* Enable PLL force selection and Force Disable */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TXPLL_CKOUT_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_TXPLL_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_EN);
-+
-+	/* Setup SDM */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_MODE], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_IFM], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_DI_LS],
-+			   AIROHA_PCS_ANA_TXPLL_SDM_DI_LS_2_23);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_DI_EN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_HREN], sdm_hren);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_OUT], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SDM_ORD],
-+			   AIROHA_PCS_ANA_TXPLL_SDM_ORD_3SDM);
-+
-+	/* Setup SSC */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_DELTA1], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_DELTA], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_TRI_EN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_PHASE_INI], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_EN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_SSC_PERIOD], 0x0);
-+
-+	/* Setup LPF */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_CHP_IBIAS],
-+			   lpf_chp_ibias);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_CHP_IOFST], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LPF_BC], 0x1f);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LPF_BR], 0x5);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LPF_BWC], lpf_bwc);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LPF_BWR], lpf_bwr);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_LPF_BP], lpf_bp);
-+
-+	/* Setup VCO */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_CFIX], vco_cfix);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_L], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_VCOVAR_BIAS_H], 0x4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_TCLVAR], 0x4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_SCAPWR], 0x7);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCO_HALFLSB_EN], 0x1);
-+
-+	/* Setup PCW */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TXPLL_SDM_PCW,
-+			   AIROHA_PCS_PMA_FORCE_DA_TXPLL_SDM_PCW, pcw);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_IDAC,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_SDM_PCW);
-+
-+	/* Setup KBand */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_CODE], 0xe4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_OPTION], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_KS], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_KF], 0x3);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_KFC], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_KBAND_DIV], 0x4);
-+
-+	/* Setup DIV */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_POSTDIV_EN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_MMD_PREDIV_MODE],
-+			   AIROHA_PCS_ANA_TXPLL_MMD_PREDIV_MODE_2);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_VCODIV],
-+			   vcodiv ? AIROHA_PCS_ANA_TXPLL_VCODIV_2 :
-+				    AIROHA_PCS_ANA_TXPLL_VCODIV_1);
-+
-+	/* Setup TCL */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_KBAND_VREF], 0xf);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_AMP_VREF],
-+			   tcl_amp_vref);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_AMP_GAIN],
-+			   AIROHA_PCS_ANA_TXPLL_TCL_AMP_GAIN_4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_LPF_BW],
-+			   AIROHA_PCS_ANA_TXPLL_TCL_LPF_BW_0_5);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_LPF_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TXPLL_TCL_AMP_EN], 0x1);
-+
-+	/* Enable PLL */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TXPLL_CKOUT_EN,
-+			AIROHA_PCS_PMA_FORCE_DA_TXPLL_EN);
-+
-+	/* Enale PLL Output */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TXPLL_CKOUT_EN,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_TXPLL_CKOUT_EN |
-+			AIROHA_PCS_PMA_FORCE_DA_TXPLL_CKOUT_EN);
-+}
-+
-+static void an7581_pcs_tx_bringup(struct airoha_pcs_priv *priv,
-+				  int index, phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	u32 fir_cn1, fir_c0b, fir_c1;
-+	u32 tx_rate_ctrl;
-+	u32 ckin_divisor;
-+	u32 xfi_tx_mode;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		ckin_divisor = BIT(1);
-+		tx_rate_ctrl = BIT(0);
-+		fir_cn1 = 0;
-+		fir_c0b = 12;
-+		fir_c1 = 0;
-+		xfi_tx_mode = AIROHA_PCS_PMA_XFI_TX_MODE_1G25;
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		ckin_divisor = BIT(2);
-+		tx_rate_ctrl = BIT(0);
-+		fir_cn1 = 0;
-+		fir_c0b = 11;
-+		fir_c1 = 1;
-+		xfi_tx_mode = AIROHA_PCS_PMA_XFI_TX_MODE_3G12;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		ckin_divisor = BIT(2) | BIT(0);
-+		tx_rate_ctrl = BIT(1);
-+		fir_cn1 = 1;
-+		fir_c0b = 1;
-+		fir_c1 = 11;
-+		xfi_tx_mode = AIROHA_PCS_PMA_XFI_TX_MODE_10G3;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	/* Set TX rate ctrl */
-+	if (priv->data->port_type == AIROHA_PCS_PCIE) {
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_DIG_RESERVE_29,
-+				   AIROHA_PCS_PMA_2L_TX_RATE_CTRL,
-+				   FIELD_PREP(AIROHA_PCS_PMA_2L_TX_RATE_CTRL,
-+					      tx_rate_ctrl));
-+
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_ADD_XPON_MODE_1,
-+				   AIROHA_PCS_PMA_XFI_TX_MODE,
-+				   xfi_tx_mode);
-+	} else {
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_XPON_TX_RATE_CTRL,
-+				   AIROHA_PCS_PMA_PON_TX_RATE_CTRL,
-+				   FIELD_PREP(AIROHA_PCS_PMA_PON_TX_RATE_CTRL,
-+					      tx_rate_ctrl));
-+	}
-+
-+	/* Setup TX Config */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TX_DMEDGEGEN_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_TX_CKLDO_EN], 0x1);
-+
-+	udelay(1);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TX_ACJTAG_EN,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_TX_CKIN_SEL |
-+			AIROHA_PCS_PMA_FORCE_DA_TX_CKIN_SEL);
-+
-+	/* FIXME: Ask Airoha TX term is OK to reset? */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TX_TERM_SEL,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_CKIN_DIVISOR |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_CKIN_DIVISOR |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_TERM_SEL |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_TERM_SEL,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_CKIN_DIVISOR |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_TX_CKIN_DIVISOR,
-+				      ckin_divisor));
-+
-+	if (priv->data->port_type != AIROHA_PCS_PCIE) {
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TX_RATE_CTRL,
-+				   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_RATE_CTRL |
-+				   AIROHA_PCS_PMA_FORCE_DA_TX_RATE_CTRL,
-+				   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_RATE_CTRL |
-+				   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_TX_RATE_CTRL,
-+					      tx_rate_ctrl));
-+	}
-+
-+	/* Setup TX FIR Load Parameters (Reference 660mV) */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TX_FIR_C0B,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_CN1 |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_CN1 |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C0B |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C0B,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_CN1 |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_TX_FIR_CN1, fir_cn1) |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C0B |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C0B, fir_c0b));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_TX_FIR_C1,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C2 |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C2 |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C1 |
-+			   AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C1,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_TX_FIR_C1 |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_TX_FIR_C1, fir_c1));
-+
-+	/* Reset TX Bar */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_TX_RST_B,
-+			AIROHA_PCS_PMA_TXCALIB_RST_B | AIROHA_PCS_PMA_TX_TOP_RST_B);
-+}
-+
-+static void an7581_pcs_rx_bringup(struct airoha_pcs_priv *priv,
-+				  int index, phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	u32 phyck_div, phyck_sel;
-+	u32 pr_cdr_beta_dac;
-+	u32 cdr_pr_buf_in_sr;
-+	bool cdr_pr_cap_en;
-+	u32 sigdet_vth_sel;
-+	u32 rx_rate_ctrl;
-+	u32 xfi_rx_mode;
-+	u32 osr;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		osr = BIT(1) | BIT(0); /* 1.25G */
-+		pr_cdr_beta_dac = BIT(3);
-+		rx_rate_ctrl = 0;
-+		cdr_pr_cap_en = false;
-+		cdr_pr_buf_in_sr = BIT(2) | BIT(1) | BIT(0);
-+		sigdet_vth_sel = BIT(2) | BIT(1);
-+		phyck_div = BIT(5) | BIT(3) | BIT(0);
-+		phyck_sel = BIT(0);
-+		xfi_rx_mode = AIROHA_PCS_PMA_XFI_RX_MODE_1G25;
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX:
-+		osr = BIT(0); /* 2.5G */
-+		pr_cdr_beta_dac = BIT(2) | BIT(1);
-+		rx_rate_ctrl = 0;
-+		cdr_pr_cap_en = true;
-+		cdr_pr_buf_in_sr = BIT(2) | BIT(1);
-+		sigdet_vth_sel = BIT(2) | BIT(1);
-+		phyck_div = BIT(3) | BIT(1) | BIT(0);
-+		phyck_sel = BIT(0);
-+		xfi_rx_mode = AIROHA_PCS_PMA_XFI_RX_MODE_3G12;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		osr = 0; /* 10G */
-+		cdr_pr_cap_en = false;
-+		pr_cdr_beta_dac = BIT(3);
-+		rx_rate_ctrl = BIT(1);
-+		cdr_pr_buf_in_sr = BIT(2) | BIT(1) | BIT(0);
-+		sigdet_vth_sel = BIT(1);
-+		phyck_div = BIT(6) | BIT(1);
-+		phyck_sel = BIT(1);
-+		xfi_rx_mode = AIROHA_PCS_PMA_XFI_RX_MODE_10G3;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	/* Set RX rate ctrl */
-+	if (interface == PHY_INTERFACE_MODE_2500BASEX)
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_FLL_2,
-+				   AIROHA_PCS_PMA_CK_RATE,
-+				   AIROHA_PCS_PMA_CK_RATE_10);
-+
-+	if (priv->data->port_type == AIROHA_PCS_PCIE) {
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_DIG_RESERVE_29,
-+				   AIROHA_PCS_PMA_2L_RX_RATE_CTRL,
-+				   FIELD_PREP(AIROHA_PCS_PMA_2L_RX_RATE_CTRL,
-+					      rx_rate_ctrl));
-+
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_ADD_XPON_MODE_1,
-+				   AIROHA_PCS_PMA_XFI_RX_MODE,
-+				   xfi_rx_mode);
-+	} else {
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_XPON_RX_RESERVED_1,
-+				   AIROHA_PCS_PMA_XPON_RX_RATE_CTRL,
-+				   FIELD_PREP(AIROHA_PCS_PMA_XPON_RX_RATE_CTRL,
-+					      rx_rate_ctrl));
-+	}
-+
-+	/* Setup RX Path */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_FLL_5,
-+			   AIROHA_PCS_PMA_FLL_IDAC_MIN |
-+			   AIROHA_PCS_PMA_FLL_IDAC_MAX,
-+			   FIELD_PREP(AIROHA_PCS_PMA_FLL_IDAC_MIN, 0x400) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FLL_IDAC_MAX, 0x3ff));
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_EYE_BYPASS_AEQ], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_E1_BYPASS_AEQ], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_E0_BYPASS_AEQ], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_D1_BYPASS_AEQ], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_D0_BYPASS_AEQ], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_FE_VCM_GEN_PWDB], 0x1);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SS_LCPLL_PWCTL_SETTING_1,
-+			AIROHA_PCS_PMA_LCPLL_MAN_PWDB);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_AEQ_OFORCE],
-+			   AIROHA_PCS_ANA_AEQ_OFORCE_CTLE);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_OSCAL_FORCE],
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA2VOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA2IOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA1VOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_VGA1IOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE2VOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE2IOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE1VOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_CTLE1IOS |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_LVSH |
-+			   AIROHA_PCS_ANA_RX_OSCAL_FORCE_COMPOS);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_RX_DISB_MODE_4,
-+			  AIROHA_PCS_PMA_DISB_BLWC_OFFSET);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_RX_EXTRAL_CTRL,
-+			  AIROHA_PCS_PMA_DISB_LEQ);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PD_EDGE_DIS], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PD_PICAL_CKD8_INV], 0x0);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_AEQ_BYPASS,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_AEQ_CKON |
-+			   AIROHA_PCS_PMA_FORCE_DA_AEQ_CKON,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_AEQ_CKON);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_AEQ_RSTB,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_INJCK_SEL |
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_INJCK_SEL);
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_DAC_MON], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_XFICK_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_MONPI_EN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_MONPR_EN], 0x0);
-+
-+	/* Setup FE Gain and FE Peacking */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_FE_GAIN_CTRL,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_GAIN_CTRL |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_FE_GAIN_CTRL,
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_RX_FE_GAIN_CTRL, 0x0));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_JCPLL_SDM_SCAN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_PEAKING_CTRL |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_FE_PEAKING_CTRL,
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_RX_FE_PEAKING_CTRL, 0x0));
-+
-+	/* Setup FE VOS */
-+	if (interface != PHY_INTERFACE_MODE_USXGMII &&
-+	    interface != PHY_INTERFACE_MODE_10GBASER)
-+		regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_FE_VOS,
-+				   AIROHA_PCS_PMA_FORCE_SEL_DA_FE_VOS |
-+				   AIROHA_PCS_PMA_FORCE_DA_FE_VOS,
-+				   AIROHA_PCS_PMA_FORCE_SEL_DA_FE_VOS |
-+				   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_FE_VOS, 0x0));
-+
-+	/* Setup FLL PR FMeter (no bypass mode)*/
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PLL_TDC_FREQDET_0,
-+			   AIROHA_PCS_PMA_PLL_LOCK_CYCLECNT,
-+			   FIELD_PREP(AIROHA_PCS_PMA_PLL_LOCK_CYCLECNT, 0x1));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PLL_TDC_FREQDET_1,
-+			   AIROHA_PCS_PMA_PLL_LOCK_TARGET_END |
-+			   AIROHA_PCS_PMA_PLL_LOCK_TARGET_BEG,
-+			   FIELD_PREP(AIROHA_PCS_PMA_PLL_LOCK_TARGET_END, 0xffff) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_PLL_LOCK_TARGET_BEG, 0x0));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PLL_TDC_FREQDET_3,
-+			   AIROHA_PCS_PMA_PLL_LOCK_LOCKTH,
-+			   FIELD_PREP(AIROHA_PCS_PMA_PLL_LOCK_LOCKTH, 0x1));
-+
-+	/* FIXME: Warn and Ask Airoha about typo in air_eth_xsgmii.c line 1391 */
-+	/* AIROHA_PCS_ANA_REV_1_FE_BUF1_BIAS_CTRL is set 0x0 in SDK but seems a typo */
-+	/* Setup REV */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_REV_1_FE_BUF1_BIAS_CTRL],
-+			   BIT(2));
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_REV_1_FE_BUF2_BIAS_CTRL],
-+			   BIT(2));
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_REV_1_SIGDET_ILEAK], 0x0);
-+
-+	/* Setup Rdy Timeout */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_5,
-+			   AIROHA_PCS_PMA_RX_RDY |
-+			   AIROHA_PCS_PMA_RX_BLWC_RDY_EN,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_RDY, 0xa) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_BLWC_RDY_EN, 0x5));
-+
-+	/* Setup CaBoundry Init */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_0,
-+			   AIROHA_PCS_PMA_RX_OS_START |
-+			   AIROHA_PCS_PMA_OSC_SPEED_OPT,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_OS_START, 0x1) |
-+			   AIROHA_PCS_PMA_OSC_SPEED_OPT_0_1);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_6,
-+			   AIROHA_PCS_PMA_RX_OS_END,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_OS_END, 0x2));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_1,
-+			   AIROHA_PCS_PMA_RX_PICAL_END |
-+			   AIROHA_PCS_PMA_RX_PICAL_START,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_PICAL_END, 0x32) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_PICAL_START, 0x2));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_4,
-+			   AIROHA_PCS_PMA_RX_SDCAL_END |
-+			   AIROHA_PCS_PMA_RX_SDCAL_START,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_SDCAL_END, 0x32) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_SDCAL_START, 0x2));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_2,
-+			   AIROHA_PCS_PMA_RX_PDOS_END |
-+			   AIROHA_PCS_PMA_RX_PDOS_START,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_PDOS_END, 0x32) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_PDOS_START, 0x2));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_CTRL_SEQUENCE_CTRL_3,
-+			   AIROHA_PCS_PMA_RX_FEOS_END |
-+			   AIROHA_PCS_PMA_RX_FEOS_START,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_FEOS_END, 0x32) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_FEOS_START, 0x2));
-+
-+	/* Setup By Serdes*/
-+	/* Setup RX OSR */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_AEQ_SPEED,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_OSR_SEL |
-+			   AIROHA_PCS_PMA_FORCE_DA_OSR_SEL,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_OSR_SEL |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_DA_OSR_SEL, osr));
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PD_EDGE_DIS], !!osr);
-+
-+	/* Setup CDR LPF Ratio */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_LPF_TOP_LIM], 0x20000);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_LPF_RATIO], osr);
-+
-+	/* Setup CDR PR */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_KBAND_DIV], 0x4);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_BETA_SEL], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_VCOADC_OS], 0x8);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_BETA_DAC],
-+			   pr_cdr_beta_dac);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_FBKSEL], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_DAC_BAND],
-+			   pr_cdr_beta_dac);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_VREG_CKBUF_VAL], 0x6);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_VREG_IBAND_VAL], 0x6);
-+
-+	/* Setup Eye Mon */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PHY_EQ_CTRL_2,
-+			   AIROHA_PCS_PMA_EQ_DEBUG_SEL |
-+			   AIROHA_PCS_PMA_FOM_NUM_ORDER |
-+			   AIROHA_PCS_PMA_A_SEL,
-+			   FIELD_PREP(AIROHA_PCS_PMA_EQ_DEBUG_SEL, 0x0) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_FOM_NUM_ORDER, 0x1) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_A_SEL, 0x3));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_EYE_TOP_EYECNT_CTRL_2,
-+			   AIROHA_PCS_PMA_DATA_SHIFT |
-+			   AIROHA_PCS_PMA_EYECNT_FAST,
-+			   AIROHA_PCS_PMA_EYECNT_FAST);
-+
-+	/* Calibration Start */
-+
-+	/* Enable SYS */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_SYS_EN_SEL_0,
-+			   AIROHA_PCS_PMA_RX_SYS_EN_SEL,
-+			   FIELD_PREP(AIROHA_PCS_PMA_RX_SYS_EN_SEL, 0x1));
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SS_LCPLL_PWCTL_SETTING_0,
-+			AIROHA_PCS_PMA_SW_LCPLL_EN);
-+
-+	usleep_range(500, 600);
-+
-+	/* Setup FLL PR FMeter (bypass mode)*/
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_RX_DISB_MODE_8,
-+			  AIROHA_PCS_PMA_DISB_FBCK_LOCK);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_RX_FORCE_MODE_9,
-+			AIROHA_PCS_PMA_FORCE_FBCK_LOCK);
-+
-+	/* Enable CMLEQ */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_FE_EQ_HZEN], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_FE_VB_EQ3_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_FE_VB_EQ2_EN], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_FE_VB_EQ1_EN], 0x1);
-+
-+	/* Setup CDR PR */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_CAP_EN],
-+			   cdr_pr_cap_en);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_BUF_IN_SR],
-+			   cdr_pr_buf_in_sr);
-+
-+	/* Setup CDR xxx Pwdb, set force and disable */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PIEYE_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PIEYE_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PIEYE_PWDB);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PD_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_KBAND_RSTB |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_KBAND_RSTB |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PD_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PD_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PD_PWDB);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_FE_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_PDOSCAL_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_PDOSCAL_EN |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_FE_PWDB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_FE_PWDB);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_SCAN_RST_B,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_SIGDET_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_SIGDET_PWDB |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_SCAN_RST_B |
-+			   AIROHA_PCS_PMA_FORCE_DA_RX_SCAN_RST_B,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_RX_SIGDET_PWDB);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_SS_DA_XPON_PWDB_0,
-+			  AIROHA_PCS_PMA_XPON_CDR_PD_PWDB |
-+			  AIROHA_PCS_PMA_XPON_CDR_PR_PIEYE_PWDB |
-+			  AIROHA_PCS_PMA_XPON_CDR_PW_PWDB |
-+			  AIROHA_PCS_PMA_XPON_RX_FE_PWDB);
-+
-+	/* FIXME: Ask Airoha WHY it's cleared? */
-+	/*
-+	 * regmap_clear_bits(priv->pcs_ana, AIROHA_PCS_ANA_PXP_RX_SIGDET_NOVTH,
-+	 *		  AIROHA_PCS_ANA_RX_FE_50OHMS_SEL);
-+	 */
-+
-+	/* Setup SigDet */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_SIGDET_VTH_SEL],
-+			   sigdet_vth_sel);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_SIGDET_PEAK],
-+			   BIT(1));
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_SIGDET_LPF_CTRL],
-+			   BIT(1) | BIT(0));
-+
-+	/* Disable SigDet Pwdb */
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_SS_DA_XPON_PWDB_1,
-+			  AIROHA_PCS_PMA_RX_SIDGET_PWDB);
-+
-+	/* Setup PHYCK */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_TDC_CK_SEL], 0x0);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_PHYCK_RSTB], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_PHYCK_SEL],
-+			   phyck_sel);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_PHYCK_DIV],
-+			   phyck_div);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_PHY_CK_SEL_FORCE], 0x1);
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_RX_PHY_CK_SEL], 0x0);
-+
-+	usleep_range(100, 200);
-+
-+	/* Enable CDR xxx Pwdb */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB |
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PIEYE_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PD_PWDB,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PD_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_FE_PWDB,
-+			AIROHA_PCS_PMA_FORCE_DA_RX_FE_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_RX_SCAN_RST_B,
-+			AIROHA_PCS_PMA_FORCE_DA_RX_SIGDET_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SS_DA_XPON_PWDB_0,
-+			AIROHA_PCS_PMA_XPON_CDR_PD_PWDB |
-+			AIROHA_PCS_PMA_XPON_CDR_PR_PIEYE_PWDB |
-+			AIROHA_PCS_PMA_XPON_CDR_PW_PWDB |
-+			AIROHA_PCS_PMA_XPON_RX_FE_PWDB);
-+
-+	/* Enable SigDet Pwdb */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SS_DA_XPON_PWDB_1,
-+			AIROHA_PCS_PMA_RX_SIDGET_PWDB);
-+}
-+
-+static unsigned int an7581_pcs_apply_cdr_pr_idac(struct airoha_pcs_priv *priv,
-+						 int index, u32 cdr_pr_idac)
-+{
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	u32 val = UINT_MAX;
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_IDAC,
-+			   AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC,
-+			   FIELD_PREP(AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC,
-+				      cdr_pr_idac));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_4,
-+			   AIROHA_PCS_PMA_FREQLOCK_DET_EN,
-+			   AIROHA_PCS_PMA_FREQLOCK_DET_EN_FORCE_0);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_4,
-+			   AIROHA_PCS_PMA_FREQLOCK_DET_EN,
-+			   AIROHA_PCS_PMA_FREQLOCK_DET_EN_NORMAL);
-+
-+	usleep_range(5000, 7000);
-+
-+	regmap_read(pcs_pma, AIROHA_PCS_PMA_RX_FREQDET, &val);
-+
-+	return FIELD_GET(AIROHA_PCS_PMA_FL_OUT, val);
-+}
-+
-+static u32 an7581_pcs_rx_prcal_idac_major(struct airoha_pcs_priv *priv,
-+					  int index, u32 target_fl_out)
-+{
-+	unsigned int fl_out_diff = UINT_MAX;
-+	unsigned int prcal_search;
-+	u32 cdr_pr_idac = 0;
-+
-+	for (prcal_search = 0; prcal_search < 8 ; prcal_search++) {
-+		unsigned int fl_out_diff_new;
-+		unsigned int fl_out;
-+		u32 cdr_pr_idac_tmp;
-+
-+		/* try to find the upper value by setting the last 3 bit */
-+		cdr_pr_idac_tmp = FIELD_PREP(AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC_MAJOR,
-+					     prcal_search);
-+		fl_out = an7581_pcs_apply_cdr_pr_idac(priv, index, cdr_pr_idac_tmp);
-+
-+		/* Use absolute values to find the closest one to target */
-+		fl_out_diff_new = abs_diff(fl_out, target_fl_out);
-+		dev_dbg(priv->dev, "Tested CDR Pr Idac: %x Fl Out: %x Diff: %u\n",
-+			cdr_pr_idac_tmp, fl_out, fl_out_diff_new);
-+		if (fl_out_diff_new < fl_out_diff) {
-+			cdr_pr_idac = cdr_pr_idac_tmp;
-+			fl_out_diff = fl_out_diff_new;
-+		}
-+	}
-+
-+	return cdr_pr_idac;
-+}
-+
-+static u32 an7581_pcs_rx_prcal_idac_minor(struct airoha_pcs_priv *priv, int index,
-+					  u32 target_fl_out, u32 cdr_pr_idac_major)
-+{
-+	unsigned int remaining_prcal_search_bits = 0;
-+	u32 cdr_pr_idac = cdr_pr_idac_major;
-+	unsigned int fl_out, fl_out_diff;
-+	int best_prcal_search_bit = -1;
-+	int prcal_search_bit;
-+
-+	fl_out = an7581_pcs_apply_cdr_pr_idac(priv, index, cdr_pr_idac);
-+	fl_out_diff = abs_diff(fl_out, target_fl_out);
-+
-+	/*
-+	 * Deadline search part.
-+	 * We start from top bits to bottom as we progressively decrease the
-+	 * signal.
-+	 */
-+	for (prcal_search_bit = 7; prcal_search_bit >= 0; prcal_search_bit--) {
-+		unsigned int fl_out_diff_new;
-+		u32 cdr_pr_idac_tmp;
-+
-+		cdr_pr_idac_tmp = cdr_pr_idac | BIT(prcal_search_bit);
-+		fl_out = an7581_pcs_apply_cdr_pr_idac(priv, index, cdr_pr_idac_tmp);
-+
-+		/* Use absolute values to find the closest one to target */
-+		fl_out_diff_new = abs_diff(fl_out, target_fl_out);
-+		dev_dbg(priv->dev, "Tested CDR Pr Idac: %x Fl Out: %x Diff: %u\n",
-+			cdr_pr_idac_tmp, fl_out, fl_out_diff_new);
-+		if (fl_out_diff_new < fl_out_diff) {
-+			best_prcal_search_bit = prcal_search_bit;
-+			fl_out_diff = fl_out_diff_new;
-+		}
-+	}
-+
-+	/*
-+	 * Set the idac with the best value we found and
-+	 * reset the search bit to start from bottom to top.
-+	 */
-+	if (best_prcal_search_bit >= 0) {
-+		cdr_pr_idac |= BIT(best_prcal_search_bit);
-+		remaining_prcal_search_bits = best_prcal_search_bit;
-+		prcal_search_bit = 0;
-+	}
-+
-+	/*
-+	 * Fine tune part.
-+	 * Test remaining bits to find an even closer signal level to target
-+	 * by increasing the signal.
-+	 */
-+	while (remaining_prcal_search_bits) {
-+		unsigned int fl_out_diff_new;
-+		u32 cdr_pr_idac_tmp;
-+
-+		cdr_pr_idac_tmp = cdr_pr_idac | BIT(prcal_search_bit);
-+		fl_out = an7581_pcs_apply_cdr_pr_idac(priv, index, cdr_pr_idac_tmp);
-+
-+		/* Use absolute values to find the closest one to target */
-+		fl_out_diff_new = abs_diff(fl_out, target_fl_out);
-+		/*
-+		 * Assume we found the deadline when the new absolute signal difference
-+		 * from target is greater than the previous and the difference is at
-+		 * least 10% greater between the old and new value.
-+		 * This is to account for signal detection level tolerance making
-+		 * sure we are actually over a deadline (AKA we are getting farther
-+		 * from target)
-+		 */
-+		dev_dbg(priv->dev, "Tested CDR Pr Idac: %x Fl Out: %x Diff: %u\n",
-+			cdr_pr_idac_tmp, fl_out, fl_out_diff_new);
-+
-+		/* Exact match, set the bit and exit */
-+		if (!fl_out_diff_new) {
-+			cdr_pr_idac |= BIT(prcal_search_bit);
-+			break;
-+		}
-+
-+		if (fl_out_diff && fl_out_diff_new > fl_out_diff &&
-+		    (abs_diff(fl_out_diff_new, fl_out_diff) * 100) / fl_out_diff > 10) {
-+			/* Exit early if we are already at the deadline */
-+			if (prcal_search_bit == 0)
-+				break;
-+
-+			/*
-+			 * We found the deadline, set the value to the previous
-+			 * bit, and reset the loop to fine tune with the
-+			 * remaining values.
-+			 */
-+			cdr_pr_idac |= BIT(prcal_search_bit - 1);
-+			remaining_prcal_search_bits = prcal_search_bit - 1;
-+			prcal_search_bit = 0;
-+		} else {
-+			/* Update the signal level diff and try the next bit */
-+			fl_out_diff = fl_out_diff_new;
-+
-+			/*
-+			 * If we didn't found the deadline, set the last bit
-+			 * and reset the loop to fine tune with the remaining
-+			 * values.
-+			 */
-+			if (prcal_search_bit == remaining_prcal_search_bits - 1) {
-+				cdr_pr_idac |= BIT(prcal_search_bit);
-+				remaining_prcal_search_bits = prcal_search_bit;
-+				prcal_search_bit = 0;
-+			} else {
-+				prcal_search_bit++;
-+			}
-+		}
-+	}
-+
-+	return cdr_pr_idac;
-+}
-+
-+static void an7581_pcs_rx_prcal(struct airoha_pcs_priv *priv,
-+				int index, phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	u32 cdr_pr_idac_major, cdr_pr_idac;
-+	unsigned int fl_out, fl_out_diff;
-+
-+	u32 target_fl_out;
-+	u32 cyclecnt;
-+
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_SGMII:  /* DS_1.25G      / US_1.25G  */
-+	case PHY_INTERFACE_MODE_1000BASEX:
-+		target_fl_out = 0xa3d6;
-+		cyclecnt = 32767;
-+		break;
-+	case PHY_INTERFACE_MODE_2500BASEX: /* DS_9.95328G   / US_9.95328G */
-+		target_fl_out = 0xa000;
-+		cyclecnt = 20000;
-+		break;
-+	case PHY_INTERFACE_MODE_USXGMII: /* DS_10.3125G  / US_1.25G */
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		target_fl_out = 0x9edf;
-+		cyclecnt = 32767;
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			AIROHA_PCS_PMA_SW_REF_RST_N);
-+
-+	usleep_range(100, 200);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_2,
-+			   AIROHA_PCS_PMA_LOCK_TARGET_END |
-+			   AIROHA_PCS_PMA_LOCK_TARGET_BEG,
-+			   FIELD_PREP(AIROHA_PCS_PMA_LOCK_TARGET_END, target_fl_out + 100) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_LOCK_TARGET_BEG, target_fl_out - 100));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_1,
-+			   AIROHA_PCS_PMA_UNLOCK_CYCLECNT |
-+			   AIROHA_PCS_PMA_LOCK_CYCLECNT,
-+			   FIELD_PREP(AIROHA_PCS_PMA_UNLOCK_CYCLECNT, cyclecnt) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_LOCK_CYCLECNT, cyclecnt));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_4,
-+			   AIROHA_PCS_PMA_LOCK_UNLOCKTH |
-+			   AIROHA_PCS_PMA_LOCK_LOCKTH,
-+			   FIELD_PREP(AIROHA_PCS_PMA_LOCK_UNLOCKTH, 3) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_LOCK_LOCKTH, 3));
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SS_RX_FREQ_DET_3,
-+			   AIROHA_PCS_PMA_UNLOCK_TARGET_END |
-+			   AIROHA_PCS_PMA_UNLOCK_TARGET_BEG,
-+			   FIELD_PREP(AIROHA_PCS_PMA_UNLOCK_TARGET_END, target_fl_out + 100) |
-+			   FIELD_PREP(AIROHA_PCS_PMA_UNLOCK_TARGET_BEG, target_fl_out - 100));
-+
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_INJ_FORCE_OFF], 0x1);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_LPF_C_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_R_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_LPF_R_EN |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_C_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_LPF_C_EN,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_R_EN |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_PR_LPF_R_EN |
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_C_EN);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_IDAC,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_IDAC);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PWDB);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			  AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB);
-+
-+	/*
-+	 * Calibration logic:
-+	 * First check the major value by looping with every
-+	 * value in the last 3 bit of CDR_PR_IDAC.
-+	 * Get the signal level and save the value that is closer to
-+	 * the target.
-+	 *
-+	 * Then check each remaining 7 bits in search of the deadline
-+	 * where the signal gets farther than signal target.
-+	 *
-+	 * Finally fine tune for the remaining bits to find the one that
-+	 * produce the closest signal level.
-+	 */
-+	cdr_pr_idac_major = an7581_pcs_rx_prcal_idac_major(priv, index, target_fl_out);
-+
-+	cdr_pr_idac = an7581_pcs_rx_prcal_idac_minor(priv, index,
-+						     target_fl_out, cdr_pr_idac_major);
-+
-+	fl_out = an7581_pcs_apply_cdr_pr_idac(priv, index, cdr_pr_idac);
-+	fl_out_diff = abs_diff(fl_out, target_fl_out);
-+	if (fl_out_diff > 100) {
-+		u32 pr_idac_major = FIELD_GET(AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC_MAJOR,
-+					      cdr_pr_idac_major);
-+		unsigned int fl_out_tmp, fl_out_diff_tmp;
-+		u32 cdr_pr_idac_tmp;
-+
-+		if (pr_idac_major > 0) {
-+			cdr_pr_idac_tmp = FIELD_PREP(AIROHA_PCS_PMA_FORCE_CDR_PR_IDAC_MAJOR,
-+						     pr_idac_major - 1);
-+
-+			dev_dbg(priv->dev, "Fl Out is %d far from target %d with Pr Idac %x. Trying with Pr Idac %x.\n",
-+				fl_out_diff, target_fl_out, cdr_pr_idac_major, cdr_pr_idac_tmp);
-+
-+			cdr_pr_idac_tmp = an7581_pcs_rx_prcal_idac_minor(priv, index,
-+									 target_fl_out,
-+									 cdr_pr_idac_tmp);
-+
-+			fl_out_tmp = an7581_pcs_apply_cdr_pr_idac(priv, index,
-+								  cdr_pr_idac_tmp);
-+			fl_out_diff_tmp = abs_diff(fl_out_tmp, target_fl_out);
-+			if (fl_out_diff_tmp < fl_out_diff) {
-+				fl_out = fl_out_tmp;
-+				fl_out_diff = fl_out_diff_tmp;
-+				cdr_pr_idac = cdr_pr_idac_tmp;
-+			}
-+		}
-+	}
-+	dev_dbg(priv->dev, "Selected CDR Pr Idac: %x Fl Out: %x\n", cdr_pr_idac, fl_out);
-+	if (fl_out_diff > 100)
-+		dev_dbg(priv->dev, "Fl Out is %d far from target %d on intermediate calibration.\n",
-+			fl_out_diff, target_fl_out);
-+
-+	/* Setup Load Band */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CDR_PR_INJ_FORCE_OFF], 0x0);
-+
-+	/* Disable force of LPF C previously enabled */
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_LPF_C_EN,
-+			  AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_LPF_C_EN);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_IDAC,
-+			  AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_IDAC);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_RX_FLL_B,
-+			AIROHA_PCS_PMA_LOAD_EN);
-+
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_RX_FLL_1,
-+			   AIROHA_PCS_PMA_LPATH_IDAC,
-+			   FIELD_PREP(AIROHA_PCS_PMA_LPATH_IDAC, cdr_pr_idac));
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			  AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_PR_PWDB);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_PR_PIEYE_PWDB,
-+			  AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_PR_PWDB);
-+
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			  AIROHA_PCS_PMA_SW_REF_RST_N);
-+
-+	usleep_range(100, 200);
-+}
-+
-+/*
-+ * This is used to both calibrate and lock to signal (after a previous
-+ * calibration) after a global reset.
-+ */
-+static void an7581_pcs_cdr_reset(struct airoha_pcs_priv *priv, int index,
-+				 phy_interface_t interface, bool calibrate)
-+{
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+
-+	/* Setup LPF L2D force and disable */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_LCK2DATA |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_LCK2DATA,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_LCK2DATA);
-+
-+	/* Calibrate IDAC and setup Load Band */
-+	if (calibrate)
-+		an7581_pcs_rx_prcal(priv, index, interface);
-+
-+	/* Setup LPF RSTB force and disable */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_RSTB |
-+			   AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_RSTB,
-+			   AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_RSTB);
-+
-+	usleep_range(700, 1000);
-+
-+	/* Force Enable LPF RSTB */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_RSTB);
-+
-+	usleep_range(100, 200);
-+
-+	/* Force Enable LPF L2D */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			AIROHA_PCS_PMA_FORCE_DA_CDR_LPF_LCK2DATA);
-+
-+	/* Disable LPF RSTB force bit */
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			  AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_RSTB);
-+
-+	/* Disable LPF L2D force bit */
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_PXP_CDR_LPF_LCK_2DATA,
-+			  AIROHA_PCS_PMA_FORCE_SEL_DA_CDR_LPF_LCK2DATA);
-+}
-+
-+static int an7581_pcs_phya_bringup(struct airoha_pcs_priv *priv,
-+				   int index, phy_interface_t interface)
-+{
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	int calibration_try = 0;
-+	u32 val = 0;
-+
-+	an7581_pcs_tx_bringup(priv, index, interface);
-+	an7581_pcs_rx_bringup(priv, index, interface);
-+
-+	usleep_range(100, 200);
-+
-+retry_calibration:
-+	an7581_pcs_cdr_reset(priv, index, interface, priv->manual_rx_calib);
-+
-+	/* Global reset clear */
-+	regmap_update_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			   AIROHA_PCS_PMA_SW_HSG_RXPCS_RST_N |
-+			   AIROHA_PCS_PMA_SW_HSG_TXPCS_RST_N |
-+			   AIROHA_PCS_PMA_SW_XFI_RXPCS_BIST_RST_N |
-+			   AIROHA_PCS_PMA_SW_XFI_RXPCS_RST_N |
-+			   AIROHA_PCS_PMA_SW_XFI_TXPCS_RST_N |
-+			   AIROHA_PCS_PMA_SW_TX_FIFO_RST_N |
-+			   AIROHA_PCS_PMA_SW_REF_RST_N |
-+			   AIROHA_PCS_PMA_SW_ALLPCS_RST_N |
-+			   AIROHA_PCS_PMA_SW_PMA_RST_N |
-+			   AIROHA_PCS_PMA_SW_TX_RST_N |
-+			   AIROHA_PCS_PMA_SW_RX_RST_N |
-+			   AIROHA_PCS_PMA_SW_RX_FIFO_RST_N,
-+			   AIROHA_PCS_PMA_SW_REF_RST_N);
-+
-+	usleep_range(100, 200);
-+
-+	/* Global reset */
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			AIROHA_PCS_PMA_SW_HSG_RXPCS_RST_N |
-+			AIROHA_PCS_PMA_SW_HSG_TXPCS_RST_N |
-+			AIROHA_PCS_PMA_SW_XFI_RXPCS_BIST_RST_N |
-+			AIROHA_PCS_PMA_SW_XFI_RXPCS_RST_N |
-+			AIROHA_PCS_PMA_SW_XFI_TXPCS_RST_N |
-+			AIROHA_PCS_PMA_SW_TX_FIFO_RST_N |
-+			AIROHA_PCS_PMA_SW_REF_RST_N |
-+			AIROHA_PCS_PMA_SW_ALLPCS_RST_N |
-+			AIROHA_PCS_PMA_SW_PMA_RST_N |
-+			AIROHA_PCS_PMA_SW_TX_RST_N |
-+			AIROHA_PCS_PMA_SW_RX_RST_N |
-+			AIROHA_PCS_PMA_SW_RX_FIFO_RST_N);
-+
-+	usleep_range(5000, 7000);
-+
-+	an7581_pcs_cdr_reset(priv, index, interface, false);
-+
-+	/*
-+	 * Manual RX calibration is required only for SoC before E2
-+	 * revision. E2+ SoC autocalibrate RX and only CDR reset is needed.
-+	 */
-+	if (!priv->manual_rx_calib)
-+		return 0;
-+
-+	/*
-+	 * It was discovered that after a global reset and auto mode gets
-+	 * actually enabled, the fl_out from calibration might change and
-+	 * might deviates a lot from the expected value it was calibrated for.
-+	 * To correctly work, the PCS FreqDet module needs to Lock to the fl_out
-+	 * (frequency level output) or no signal can correctly be transmitted.
-+	 * This is detected by checking the FreqDet module Lock bit.
-+	 *
-+	 * If it's detected that the FreqDet module is not locked, retry
-+	 * calibration. From observation on real hardware with a 10g SFP module,
-+	 * it required a maximum of an additional calibration to actually make
-+	 * the FreqDet module to lock. Try 50 times before failing to handle
-+	 * really strange case.
-+	 */
-+	regmap_read(pcs_pma, AIROHA_PCS_PMA_RX_FREQDET, &val);
-+	if (!(val & AIROHA_PCS_PMA_FBCK_LOCK)) {
-+		if (calibration_try > AIROHA_PCS_MAX_CALIBRATION_TRY) {
-+			dev_err(priv->dev, "No FBCK Lock from FreqDet module after %d calibration try. PCS won't work.\n",
-+				AIROHA_PCS_MAX_CALIBRATION_TRY);
-+			return -EIO;
-+		}
-+
-+		calibration_try++;
-+
-+		dev_dbg(priv->dev, "No FBCK Lock from FreqDet module, retry calibration.\n");
-+		goto retry_calibration;
-+	}
-+
-+	return 0;
-+}
-+
-+static void an7581_pcs_pll_bringup(struct airoha_pcs_priv *priv,
-+				   int index, phy_interface_t interface)
-+{
-+	an7581_pcs_jcpll_bringup(priv, index, interface);
-+
-+	usleep_range(200, 300);
-+
-+	an7581_pcs_txpll_bringup(priv, index, interface);
-+
-+	usleep_range(200, 300);
-+}
-+
-+int an7581_pcs_bringup(struct airoha_pcs_priv *priv, int index,
-+		       phy_interface_t interface)
-+{
-+	struct regmap_field **pcs_ana_fields = priv->pcs_ana_fields[index];
-+
-+	/* Enable Analog Common Lane */
-+	regmap_field_write(pcs_ana_fields[AN7581_PCS_CMN_EN], 0x1);
-+
-+	/* Setup PLL */
-+	an7581_pcs_pll_bringup(priv, index, interface);
-+
-+	msleep(100);
-+
-+	/* Setup PHYA */
-+	return an7581_pcs_phya_bringup(priv, index, interface);
-+}
-+
-+int an7581_pcs_usb_bringup(struct airoha_pcs_priv *priv,
-+			   int index, phy_interface_t interface)
-+{
-+	int ret;
-+
-+	ret = phy_set_mode_ext(priv->phy, PHY_MODE_ETHERNET, interface);
-+	if (ret)
-+		return ret;
-+
-+	if (interface == PHY_INTERFACE_MODE_2500BASEX) {
-+		regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_8,
-+				   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTR |
-+				   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD1 |
-+				   AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD0,
-+				   FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTR, 0xf) |
-+				   FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD1, 0xc) |
-+				   FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_CDR_BICLTD0, 0x3));
-+
-+		regmap_set_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_6,
-+				AIROHA_PCS_HSGMII_ANA_FORCE_CDR_BIC);
-+	} else {
-+		regmap_clear_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_6,
-+				  AIROHA_PCS_HSGMII_ANA_FORCE_CDR_BIC);
-+	}
-+
-+	regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_26,
-+			   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY,
-+			   AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RST_DLY_32);
-+
-+	regmap_clear_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_24,
-+			  AIROHA_PCS_HSGMII_ANA_SSUSB_LN0_CDR_RESERVE);
-+
-+	regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_18,
-+			   AIROHA_PCS_HSGMII_ANA_SSUSB_BG_DIV,
-+			   FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_BG_DIV, 0x1));
-+
-+	regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_19,
-+			   AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE,
-+			   FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE,
-+				      FIELD_PREP(AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_HV,
-+						 AIROHA_PCS_HSGMII_ANA_SSUSB_XTAL_TOP_RESERVE_NS_MONPLL_CK)));
-+
-+	if (interface == PHY_INTERFACE_MODE_2500BASEX)
-+		regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_11,
-+				   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED,
-+				   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED_HSGMII);
-+	else
-+		regmap_update_bits(priv->pcs_ana, AIROHA_PCS_HSGMII_ANA_SGMII_PHYA_11,
-+				   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED,
-+				   AIROHA_PCS_HSGMII_ANA_TPHY_SPEED_SGMII);
-+
-+	return 0;
-+}
-+
-+void an7581_pcs_phya_link_up(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+
-+	/* Reset TXPCS on link up */
-+	regmap_clear_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			  AIROHA_PCS_PMA_SW_HSG_TXPCS_RST_N);
-+
-+	usleep_range(100, 200);
-+
-+	regmap_set_bits(pcs_pma, AIROHA_PCS_PMA_SW_RST_SET,
-+			AIROHA_PCS_PMA_SW_HSG_TXPCS_RST_N);
-+}
-+
-+static int __an7581_pcs_alloc_regmap_fields(struct airoha_pcs_priv *priv, int index,
-+					    const struct reg_field *fields)
-+{
-+	struct device *dev = priv->dev;
-+	int i;
-+
-+	priv->pcs_ana_fields[index] = devm_kcalloc(dev, AN7581_PCS_FIELDS_MAX,
-+						   sizeof(*priv->pcs_ana_fields[index]),
-+						   GFP_KERNEL);
-+	if (!priv->pcs_ana_fields[index])
-+		return -ENOMEM;
-+
-+	for (i = 0; i < AN7581_PCS_FIELDS_MAX; i++) {
-+		struct regmap_field *field;
-+
-+		field = devm_regmap_field_alloc(dev, priv->pcs_ana,
-+						fields[i]);
-+		if (IS_ERR(field))
-+			return PTR_ERR(field);
-+
-+		priv->pcs_ana_fields[index][i] = field;
-+	}
-+
-+	return 0;
-+}
-+
-+int an7581_pcs_alloc_regmap_fields(struct airoha_pcs_priv *priv)
-+{
-+	return __an7581_pcs_alloc_regmap_fields(priv, 0, an7581_pcs_fields);
-+}
-+
-+int an7581_pcs_pcie_alloc_regmap_fields(struct airoha_pcs_priv *priv)
-+{
-+	int ret;
-+
-+	ret = __an7581_pcs_alloc_regmap_fields(priv, 0, an7581_pcs_pcie0_fields);
-+	if (ret)
-+		return ret;
-+
-+	return __an7581_pcs_alloc_regmap_fields(priv, 1, an7581_pcs_pcie1_fields);
-+}
-+
-+static bool an7581_pcs_have_rx_signal(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct regmap *pcs_pma = priv->pcs_pma[index];
-+	unsigned int count = 0;
-+	u32 val = 0;
-+	int i;
-+
-+	regmap_write(pcs_pma, AIROHA_PCS_PMA_DIG_RESERVE_0,
-+		     AIROHA_PCS_TRIGGER_RX_SIDGET_SCAN);
-+
-+	/* Scan 6 times for RX sigdet module to detect RX signal */
-+	for (i = 0; i < AIROHA_PCS_MAX_RX_SIGDET_TRY; i++) {
-+		regmap_read(pcs_pma, AIROHA_PCS_PMA_DIG_RO_RESERVE_2,
-+			    &val);
-+		if (val & AIROHA_PCS_RX_SIGDET)
-+			count++;
-+	}
-+
-+	/* Consider signal presence if we detect signal at least 4 times */
-+	return count >= AIROHA_PCS_MAX_RX_SIGDET_PRESENCE_CNT;
-+}
-+
-+int an7581_pcs_rxlock_workaround(struct airoha_pcs_priv *priv, int index)
-+{
-+	struct airoha_pcs_maps *maps = &priv->maps[index];
-+	u32 val = 0;
-+
-+	/* Check if PCS is UP or Down */
-+	regmap_read(maps->usxgmii_pcs, AIROHA_PCS_USXGMII_PCS_STUS_1, &val);
-+	if (val & AIROHA_PCS_USXGMII_PCS_RX_LINK_STATUS_UP)
-+		return 0;
-+
-+	/* Validate if this is consistent with RX SigDet module */
-+	if (!an7581_pcs_have_rx_signal(priv, index))
-+		return 0;
-+
-+	/*
-+	 * If PCS is down but RX SigDet module detected signal,
-+	 * trigger CDR reset.
-+	 */
-+	an7581_pcs_cdr_reset(priv, index, PHY_INTERFACE_MODE_NA, false);
-+
-+	/*
-+	 * Report there is an error with Link Detection and we
-+	 * should test again later.
-+	 */
-+	return -EINVAL;
-+}
+I think this would help review a lot, since in particular the ACPI part 
+requires a different crowd than those typically looking at SoC's pinctrl 
+driver details.
 
--- 
-2.55.0
+Cheers,
+Andre
+
+> 
+> - paris: add mtk_paris_pinctrl_probe_soc() for drivers that pick the
+>    SoC data themselves. ACPI resources have no names, so map the pin
+>    register bases by resource index on ACPI. Add the GPIO to pin range
+>    from the gpio_chip add_pin_ranges() callback, so it exists before
+>    ACPI can use a GPIO, request the ACPI _AEI event interrupts, and
+>    support PIN_CONFIG_BIAS_BUS_HOLD.
+> - common-v2: on ACPI, count the EINT banks from the MEM resources and
+>    take the IRQ from the platform device instead of from DT. Map the
+>    EINT banks with devm_ioremap() so they are unmapped on removal. Add
+>    reg_order[] field tables for SoCs whose per-pin registers sit at a
+>    fixed stride (MT8971), bias support for SoCs that report each pin's
+>    pull type in a register (MT8971), wake-event EINT lists and bus-hold
+>    bias (PU=1, PD=1).
+> - mtk-eint: add a skip list for EINTs owned by firmware (MT8971 EINT215,
+>    PROCHOT). Linux only writes the D0EN, mask and ack bits of the EINTs
+>    it owns, at init, on suspend and resume and in the interrupt handler,
+>    and creates no Linux IRQ for skip-listed EINTs, so they are never
+>    masked. D0EN is a plain read/write register and is now updated with
+>    read-modify-write. Ack interrupts left pending by firmware at init.
+>    On SoCs with a wake-event mask (both), unmask the event for the
+>    static event list at init and for EINTs armed through irq_set_wake(),
+>    mask it again when wake is disabled, and re-apply both on resume.
+>    Refuse both-edge triggers on EINTs without a pin level to read.
+> - MT8901 and MT8971: do not use hardware debounce. ACPI requests
+>    debounce for every GpioInt, even with a timeout of 0 and before the
+>    trigger type is set, and the hardware cannot debounce edge triggers.
+>    Debounce is reported as unsupported, so callers fall back to
+>    software debounce.
+> - MT8901 and MT8971: add EINT-only virtual GPIOs (MT8901 182-208,
+>    MT8971 182-186), such as the xHCI wake events, which firmware
+>    describes as GpioInt resources on this controller. Skip pinmux,
+>    direction and pinconf for them.
+> - moore: do not report bus-hold (PU=1, PD=1) as pull-up.
+> - gpio: declare acpi_gpiochip_request_interrupts() and
+>    acpi_gpiochip_free_interrupts() in linux/gpio/driver.h. MediaTek
+>    EINT provides .to_irq instead of a gpio_irq_chip, so gpiolib does
+>    not request the _AEI interrupts for this controller by itself.
+> 
+> Signed-off-by: Shubham Paralikar <shubham.paralikar@mediatek.com>
+> ---
+> Sorry for the delay since v4. v5 addresses the review comments on v4.
+> 
+> Changes in v5:
+> - Drop <linux/mod_devicetable.h> and use designated initializers
+>    (.id = "NVDA9221") in the ACPI match tables (Uwe)
+> - Skip list: remove mtk_eint_restore_skip_list(), whose writel() to the
+>    plain read/write D0EN register cleared D0EN of the other EINTs in the
+>    word. Limit D0EN, mask and ack writes at init, the mask restore on
+>    suspend and resume and the interrupt handler to the EINTs Linux owns,
+>    and create no Linux IRQ for skip-listed EINTs, so EINT215 is no
+>    longer masked on suspend, on resume or by handle_level_irq() (Sashiko)
+> - Ack EINTs left pending by firmware at init
+> - MT8971: add bias support. Each pad reports its pull design in its
+>    PULL_TYPE register field; read it instead of keeping a static table
+>    (Sashiko)
+> - MT8971: drop DRV_ADV and the adv_drive ops; the field is a 5-bit raw
+>    value, not the format drive-strength-microamp expects (Sashiko)
+> - MT8971: enable the wake-event mask (has_event_mask) (Sashiko)
+> - MT8901: do not use hardware debounce, drop debounce_time_mt8901
+>    (Sashiko)
+> - Map the EINT banks with devm_ioremap() (Sashiko)
+> - Add the ACPI GPIO range from the add_pin_ranges() callback (Sashiko)
+> - moore: do not report bus-hold as pull-up (Sashiko)
+> - Refuse IRQ_TYPE_EDGE_BOTH on EINTs without a GPIO pad, whose missing
+>    pin level made the emulation catch only falling edges
+> - MT8971: use a named EINT_INVALID_BASE for EINTs without EINT hardware
+> - Drop the v4 known issue about EINT215 on suspend, fixed above
+> 
+> The changes marked (Sashiko) fix problems reported by the Sashiko AI
+> review of v4.
+> 
+> Built and tested on MT8901 and MT8971 hardware.
+> 
+> ---
+>   drivers/pinctrl/mediatek/Kconfig              |   33 +-
+>   drivers/pinctrl/mediatek/Makefile             |    3 +
+>   drivers/pinctrl/mediatek/mtk-eint.c           |  286 +-
+>   drivers/pinctrl/mediatek/mtk-eint.h           |   15 +-
+>   drivers/pinctrl/mediatek/pinctrl-moore.c      |    7 +-
+>   drivers/pinctrl/mediatek/pinctrl-mt8901.c     | 1481 +++++++++++
+>   drivers/pinctrl/mediatek/pinctrl-mt8971.c     |  108 +
+>   drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c   |  153 ++
+>   drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h   |   17 +
+>   .../pinctrl/mediatek/pinctrl-mtk-common-v2.c  |  181 +-
+>   .../pinctrl/mediatek/pinctrl-mtk-common-v2.h  |   41 +
+>   drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h | 2296 +++++++++++++++++
+>   drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h | 1676 ++++++++++++
+>   drivers/pinctrl/mediatek/pinctrl-paris.c      |  125 +-
+>   drivers/pinctrl/mediatek/pinctrl-paris.h      |    2 +
+>   include/linux/gpio/driver.h                   |    5 +
+>   16 files changed, 6358 insertions(+), 71 deletions(-)
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8901.c
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8971.c
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h
+>   create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h
+> 
+> diff --git a/drivers/pinctrl/mediatek/Kconfig b/drivers/pinctrl/mediatek/Kconfig
+> index 912d782fb6a5..e7a11a5c99af 100644
+> --- a/drivers/pinctrl/mediatek/Kconfig
+> +++ b/drivers/pinctrl/mediatek/Kconfig
+> @@ -39,13 +39,18 @@ config PINCTRL_MTK_MOORE
+>   
+>   config PINCTRL_MTK_PARIS
+>   	tristate
+> -	depends on OF
+> +	depends on OF || ACPI
+>   	select PINMUX
+>   	select GENERIC_PINCONF
+>   	select GPIOLIB
+>   	select EINT_MTK
+>   	select PINCTRL_MTK_V2
+>   
+> +config PINCTRL_MTK_ACPI
+> +	tristate
+> +	depends on ACPI
+> +	select PINCTRL_MTK_PARIS
+> +
+>   # For MIPS SoCs
+>   config PINCTRL_MT7620
+>   	tristate "MediaTek MT7620 pin control"
+> @@ -323,6 +328,32 @@ config PINCTRL_MT8516
+>   	default ARM64 && ARCH_MEDIATEK
+>   	select PINCTRL_MTK
+>   
+> +config PINCTRL_MT8901
+> +	tristate "MediaTek MT8901 pin control"
+> +	depends on ACPI
+> +	depends on ARM64 || COMPILE_TEST
+> +	default ARM64 && ARCH_MEDIATEK
+> +	select PINCTRL_MTK_ACPI
+> +	help
+> +	  Say yes here to support the pin controller and GPIO driver on
+> +	  MediaTek MT8901 SoC with ACPI firmware. The driver provides pin
+> +	  multiplexing, pin configuration, GPIOs and EINT interrupts. It
+> +	  also exposes virtual GPIOs for EINTs that have no GPIO pad, such
+> +	  as the xHCI wake events.
+> +
+> +config PINCTRL_MT8971
+> +	tristate "MediaTek MT8971 pin control"
+> +	depends on ACPI
+> +	depends on ARM64 || COMPILE_TEST
+> +	default ARM64 && ARCH_MEDIATEK
+> +	select PINCTRL_MTK_ACPI
+> +	help
+> +	  Say yes here to support the pin controller and GPIO driver on
+> +	  MediaTek MT8971 SoC with ACPI firmware. The driver provides pin
+> +	  multiplexing, pin configuration, GPIOs and EINT interrupts.
+> +	  Both this and the MT8901 driver match the same ACPI _HID; the
+> +	  _DSD ChipId selects which one binds.
+> +
+>   # For PMIC
+>   config PINCTRL_MT6397
+>   	tristate "MediaTek MT6397 pin control"
+> diff --git a/drivers/pinctrl/mediatek/Makefile b/drivers/pinctrl/mediatek/Makefile
+> index 9982866359af..18e061df0981 100644
+> --- a/drivers/pinctrl/mediatek/Makefile
+> +++ b/drivers/pinctrl/mediatek/Makefile
+> @@ -6,6 +6,7 @@ obj-$(CONFIG_PINCTRL_MTK_V2)		+= pinctrl-mtk-common-v2.o
+>   obj-$(CONFIG_PINCTRL_MTK_MTMIPS)	+= pinctrl-mtmips.o
+>   obj-$(CONFIG_PINCTRL_MTK_MOORE)		+= pinctrl-moore.o
+>   obj-$(CONFIG_PINCTRL_MTK_PARIS)		+= pinctrl-paris.o
+> +obj-$(CONFIG_PINCTRL_MTK_ACPI)		+= pinctrl-mtk-acpi.o
+>   
+>   # SoC Drivers
+>   obj-$(CONFIG_PINCTRL_MT7620)		+= pinctrl-mt7620.o
+> @@ -43,4 +44,6 @@ obj-$(CONFIG_PINCTRL_MT8195)		+= pinctrl-mt8195.o
+>   obj-$(CONFIG_PINCTRL_MT8196)		+= pinctrl-mt8196.o
+>   obj-$(CONFIG_PINCTRL_MT8365)		+= pinctrl-mt8365.o
+>   obj-$(CONFIG_PINCTRL_MT8516)		+= pinctrl-mt8516.o
+> +obj-$(CONFIG_PINCTRL_MT8901)		+= pinctrl-mt8901.o
+> +obj-$(CONFIG_PINCTRL_MT8971)		+= pinctrl-mt8971.o
+>   obj-$(CONFIG_PINCTRL_MT6397)		+= pinctrl-mt6397.o
+> diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
+> index 389ceaffcee4..7c9f25aebd4a 100644
+> --- a/drivers/pinctrl/mediatek/mtk-eint.c
+> +++ b/drivers/pinctrl/mediatek/mtk-eint.c
+> @@ -51,6 +51,9 @@ static const struct mtk_eint_regs mtk_generic_eint_regs = {
+>   	.dbnc_ctrl = 0x500,
+>   	.dbnc_set  = 0x600,
+>   	.dbnc_clr  = 0x700,
+> +	.event     = 0x800,
+> +	.event_set = 0x840,
+> +	.event_clr = 0x880,
+>   };
+>   
+>   const unsigned int debounce_time_mt2701[] = {
+> @@ -74,13 +77,17 @@ const unsigned int debounce_time_mt6878[] = {
+>   EXPORT_SYMBOL_GPL(debounce_time_mt6878);
+>   
+>   static void __iomem *mtk_eint_get_offset(struct mtk_eint *eint,
+> -					 unsigned int eint_num,
+> +					 unsigned long eint_num,
+>   					 unsigned int offset)
+>   {
+>   	unsigned int idx = eint->pins[eint_num].index;
+>   	unsigned int inst = eint->pins[eint_num].instance;
+>   	void __iomem *reg;
+>   
+> +	/* Pins without EINT hardware have instance >= nbase. */
+> +	if (inst >= eint->nbase)
+> +		return NULL;
+> +
+>   	reg = eint->base[inst] + offset + (idx / 32 * 4);
+>   
+>   	return reg;
+> @@ -94,6 +101,10 @@ static unsigned int mtk_eint_can_en_debounce(struct mtk_eint *eint,
+>   	void __iomem *reg = mtk_eint_get_offset(eint, eint_num,
+>   						eint->regs->sens);
+>   
+> +	/* Pins without EINT hardware cannot debounce. */
+> +	if (!reg)
+> +		return 0;
+> +
+>   	if (readl(reg) & bit)
+>   		sens = MTK_EINT_LEVEL_SENSITIVE;
+>   	else
+> @@ -111,7 +122,14 @@ static int mtk_eint_flip_edge(struct mtk_eint *eint, int hwirq)
+>   	unsigned int reg_offset;
+>   	unsigned int mask = BIT(eint->pins[hwirq].index & 0x1f);
+>   	unsigned int port = (eint->pins[hwirq].index >> 5) & eint->hw->port_mask;
+> -	void __iomem *reg = eint->base[eint->pins[hwirq].instance] + (port << 2);
+> +	unsigned int inst = eint->pins[hwirq].instance;
+> +	void __iomem *reg;
+> +
+> +	/* Pins without EINT hardware have nothing to flip. */
+> +	if (inst >= eint->nbase)
+> +		return 0;
+> +
+> +	reg = eint->base[inst] + (port << 2);
+>   
+>   	curr_level = eint->gpio_xlate->get_gpio_state(eint->pctl, hwirq);
+>   
+> @@ -136,9 +154,13 @@ static void mtk_eint_mask(struct irq_data *d)
+>   	unsigned int idx = eint->pins[d->hwirq].index;
+>   	unsigned int inst = eint->pins[d->hwirq].instance;
+>   	unsigned int mask = BIT(idx & 0x1f);
+> -	void __iomem *reg = mtk_eint_get_offset(eint, d->hwirq,
+> -						eint->regs->mask_set);
+> +	void __iomem *reg;
+>   
+> +	/* Pins without EINT hardware cannot be masked. */
+> +	if (inst >= eint->nbase)
+> +		return;
+> +
+> +	reg = mtk_eint_get_offset(eint, d->hwirq, eint->regs->mask_set);
+>   	eint->cur_mask[inst][idx >> 5] &= ~mask;
+>   
+>   	writel(mask, reg);
+> @@ -150,9 +172,13 @@ static void mtk_eint_unmask(struct irq_data *d)
+>   	unsigned int idx = eint->pins[d->hwirq].index;
+>   	unsigned int inst = eint->pins[d->hwirq].instance;
+>   	unsigned int mask = BIT(idx & 0x1f);
+> -	void __iomem *reg = mtk_eint_get_offset(eint, d->hwirq,
+> -						eint->regs->mask_clr);
+> +	void __iomem *reg;
+> +
+> +	/* Pins without EINT hardware cannot be unmasked. */
+> +	if (inst >= eint->nbase)
+> +		return;
+>   
+> +	reg = mtk_eint_get_offset(eint, d->hwirq, eint->regs->mask_clr);
+>   	eint->cur_mask[inst][idx >> 5] |= mask;
+>   
+>   	writel(mask, reg);
+> @@ -161,6 +187,94 @@ static void mtk_eint_unmask(struct irq_data *d)
+>   		mtk_eint_flip_edge(eint, d->hwirq);
+>   }
+>   
+> +static void mtk_eint_write_event_mask(struct mtk_eint *eint,
+> +				      unsigned long eint_num,
+> +				      unsigned int reg_offset)
+> +{
+> +	unsigned int idx, inst;
+> +	unsigned int mask;
+> +	void __iomem *reg;
+> +
+> +	if (!eint->hw->has_event_mask)
+> +		return;
+> +
+> +	if (eint_num >= eint->hw->ap_num)
+> +		return;
+> +
+> +	idx  = eint->pins[eint_num].index;
+> +	inst = eint->pins[eint_num].instance;
+> +
+> +	if (inst >= eint->nbase)
+> +		return;
+> +
+> +	mask = BIT(idx & 0x1f);
+> +	reg = mtk_eint_get_offset(eint, eint_num, reg_offset);
+> +	writel(mask, reg);
+> +}
+> +
+> +/* Unmask the wake event of one EINT. */
+> +static void mtk_eint_event_unmask_one(struct mtk_eint *eint,
+> +				      unsigned long eint_num)
+> +{
+> +	mtk_eint_write_event_mask(eint, eint_num, eint->regs->event_clr);
+> +}
+> +
+> +static bool mtk_eint_is_static_event_unmask_pin(struct mtk_eint *eint,
+> +						unsigned long eint_num)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < eint->num_event_pins; i++) {
+> +		if (eint->event_pins[i] == eint_num)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +/* Mask the wake event of one EINT. Not for pins in the static event list. */
+> +static void mtk_eint_event_mask_one(struct mtk_eint *eint,
+> +				    unsigned long eint_num)
+> +{
+> +	mtk_eint_write_event_mask(eint, eint_num, eint->regs->event_set);
+> +}
+> +
+> +/* Unmask the wake events of the SoC's static event list. */
+> +static void mtk_eint_apply_event_unmask(struct mtk_eint *eint)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < eint->num_event_pins; i++)
+> +		mtk_eint_event_unmask_one(eint, eint->event_pins[i]);
+> +}
+> +
+> +static void mtk_eint_apply_wake_event_unmask(struct mtk_eint *eint)
+> +{
+> +	unsigned int eint_num, pin, shift;
+> +	unsigned int inst, port, port_num;
+> +	u32 bits;
+> +
+> +	if (!eint->hw->has_event_mask)
+> +		return;
+> +
+> +	for (inst = 0; inst < eint->nbase; inst++) {
+> +		port_num = DIV_ROUND_UP(eint->base_pin_num[inst], 32);
+> +		for (port = 0; port < port_num; port++) {
+> +			bits = eint->wake_mask[inst][port];
+> +			while (bits) {
+> +				shift = __ffs(bits);
+> +				bits &= ~BIT(shift);
+> +				pin = port * 32 + shift;
+> +				if (pin >= eint->base_pin_num[inst])
+> +					continue;
+> +
+> +				eint_num = eint->pin_list[inst][pin];
+> +				mtk_eint_event_unmask_one(eint, eint_num);
+> +			}
+> +		}
+> +	}
+> +}
+> +
+>   static unsigned int mtk_eint_get_mask(struct mtk_eint *eint,
+>   				      unsigned int eint_num)
+>   {
+> @@ -196,6 +310,21 @@ static int mtk_eint_set_type(struct irq_data *d, unsigned int type)
+>   		return -EINVAL;
+>   	}
+>   
+> +	/*
+> +	 * The hardware cannot trigger on both edges. It is emulated by reading
+> +	 * the pin level after every edge and flipping the polarity. EINTs
+> +	 * without a GPIO pad (virtual GPIOs) have no input level to read, so
+> +	 * refuse both-edge for them instead of silently catching only falling
+> +	 * edges.
+> +	 */
+> +	if ((type & IRQ_TYPE_EDGE_BOTH) == IRQ_TYPE_EDGE_BOTH &&
+> +	    eint->gpio_xlate->get_gpio_state(eint->pctl, d->hwirq) < 0) {
+> +		dev_err(eint->dev,
+> +			"IRQ%d (EINT%lu) has no pin level, both edges not supported\n",
+> +			d->irq, d->hwirq);
+> +		return -EINVAL;
+> +	}
+> +
+>   	if ((type & IRQ_TYPE_EDGE_BOTH) == IRQ_TYPE_EDGE_BOTH)
+>   		eint->pins[d->hwirq].dual_edge = 1;
+>   	else
+> @@ -239,26 +368,95 @@ static int mtk_eint_irq_set_wake(struct irq_data *d, unsigned int on)
+>   	unsigned int shift = idx & 0x1f;
+>   	unsigned int port = idx >> 5;
+>   
+> -	if (on)
+> +	/* Pins without EINT hardware cannot wake. */
+> +	if (inst >= eint->nbase)
+> +		return 0;
+> +
+> +	if (on) {
+>   		eint->wake_mask[inst][port] |= BIT(shift);
+> -	else
+> +		mtk_eint_event_unmask_one(eint, d->hwirq);
+> +	} else {
+>   		eint->wake_mask[inst][port] &= ~BIT(shift);
+> +		if (!mtk_eint_is_static_event_unmask_pin(eint, d->hwirq))
+> +			mtk_eint_event_mask_one(eint, d->hwirq);
+> +	}
+>   
+>   	return 0;
+>   }
+>   
+> +/* Is @eint_num on the skip list, i.e. owned by firmware and not by Linux? */
+> +static bool mtk_eint_is_skipped(const struct mtk_eint *eint,
+> +				unsigned long eint_num)
+> +{
+> +	unsigned int k;
+> +
+> +	for (k = 0; k < eint->num_skip_eint; k++)
+> +		if (eint->skip_eint_list[k] == eint_num)
+> +			return true;
+> +
+> +	return false;
+> +}
+> +
+> +/*
+> + * Return which bits of one 32-bit register word belong to Linux.
+> + * @inst is the EINT bank and @word_base the index of the word's first EINT
+> + * (0, 32, 64, ...).
+> + *
+> + * A bit belongs to Linux when its EINT is in the SoC's pin table (indices
+> + * 0 .. base_pin_num - 1 of the bank) and is not on the skip list.
+> + *
+> + * Every write that covers a whole word (D0EN, MASK, ACK) and the status
+> + * scan in the interrupt handler use this, so Linux never changes the
+> + * other bits:
+> + * - Skip-listed EINTs are set up and used by firmware. On MT8971, EINT215
+> + *   is the PROCHOT (CPU over-temperature) signal: if Linux masks it,
+> + *   thermal throttling stops working. Its interrupt goes to firmware on
+> + *   a separate line, not to the EINT interrupt that Linux handles.
+> + * - Bits with no EINT in the table are left at their reset or firmware
+> + *   value.
+> + */
+> +static u32 mtk_eint_owned_bits(const struct mtk_eint *eint, unsigned int inst,
+> +			       unsigned int word_base)
+> +{
+> +	unsigned int n = eint->base_pin_num[inst] - word_base;
+> +	unsigned int k, eint_num, idx;
+> +	u32 bits = n >= 32 ? ~0U : GENMASK(n - 1, 0);
+> +
+> +	for (k = 0; k < eint->num_skip_eint; k++) {
+> +		eint_num = eint->skip_eint_list[k];
+> +		if (eint_num >= eint->hw->ap_num ||
+> +		    eint->pins[eint_num].instance != inst)
+> +			continue;
+> +		idx = eint->pins[eint_num].index;
+> +		if ((idx & ~0x1fU) == word_base)
+> +			bits &= ~BIT(idx & 0x1f);
+> +	}
+> +
+> +	return bits;
+> +}
+> +
+>   static void mtk_eint_chip_write_mask(const struct mtk_eint *eint,
+>   				     unsigned int **buf)
+>   {
+> -	int inst, port, port_num;
+> +	unsigned int inst, port, port_num;
+>   	void __iomem *reg;
+> +	u32 owned;
+>   
+>   	for (inst = 0; inst < eint->nbase; inst++) {
+>   		port_num = DIV_ROUND_UP(eint->base_pin_num[inst], 32);
+>   		for (port = 0; port < port_num; port++) {
+>   			reg = eint->base[inst] + (port << 2);
+> -			writel_relaxed(~buf[inst][port], reg + eint->regs->mask_set);
+> -			writel_relaxed(buf[inst][port], reg + eint->regs->mask_clr);
+> +			/*
+> +			 * Only write Linux's bits. Skip-listed EINTs are never
+> +			 * set in buf (no Linux driver unmasks them), so writing
+> +			 * ~buf to MASK_SET would mask them on every suspend and
+> +			 * resume.
+> +			 */
+> +			owned = mtk_eint_owned_bits(eint, inst, port << 5);
+> +			writel_relaxed(~buf[inst][port] & owned,
+> +				       reg + eint->regs->mask_set);
+> +			writel_relaxed(buf[inst][port] & owned,
+> +				       reg + eint->regs->mask_clr);
+>   		}
+>   	}
+>   }
+> @@ -270,6 +468,13 @@ static int mtk_eint_irq_request_resources(struct irq_data *d)
+>   	unsigned int gpio_n;
+>   	int err;
+>   
+> +	/* Pins without EINT hardware cannot be used as interrupts. */
+> +	if (eint->pins[d->hwirq].instance >= eint->nbase) {
+> +		dev_dbg(eint->dev, "EINT %lu has no EINT hardware\n",
+> +			d->hwirq);
+> +		return -ENXIO;
+> +	}
+> +
+>   	err = eint->gpio_xlate->get_gpio_n(eint->pctl, d->hwirq,
+>   					   &gpio_n, &gpio_c);
+>   	if (err < 0) {
+> @@ -317,23 +522,35 @@ static struct irq_chip mtk_eint_irq_chip = {
+>   	.irq_release_resources = mtk_eint_irq_release_resources,
+>   };
+>   
+> -static unsigned int mtk_eint_hw_init(struct mtk_eint *eint)
+> +/*
+> + * Initial setup of the EINTs that belong to Linux (see
+> + * mtk_eint_owned_bits()):
+> + * - D0EN = 1: deliver the EINT to the CPU running Linux. D0EN is a normal
+> + *   read/write register (writing it replaces all 32 bits), so read it
+> + *   first and only add Linux's bits. Writing the whole word would also
+> + *   change firmware-owned EINTs.
+> + * - MASK_SET: keep them masked until a driver requests them.
+> + * - ACK: clear interrupts left pending by the boot firmware, so they do
+> + *   not fire as soon as a driver unmasks them.
+> + * MASK_SET and ACK only change the bits written as 1, so the other EINTs
+> + * are not affected.
+> + */
+> +static void mtk_eint_hw_init(struct mtk_eint *eint)
+>   {
+> -	void __iomem *dom_reg, *mask_reg;
+> +	void __iomem *base;
+>   	unsigned int i, j;
+> +	u32 owned;
+>   
+>   	for (i = 0; i < eint->nbase; i++) {
+> -		dom_reg = eint->base[i] + eint->regs->dom_en;
+> -		mask_reg = eint->base[i] + eint->regs->mask_set;
+>   		for (j = 0; j < eint->base_pin_num[i]; j += 32) {
+> -			writel(0xffffffff, dom_reg);
+> -			writel(0xffffffff, mask_reg);
+> -			dom_reg += 4;
+> -			mask_reg += 4;
+> +			base = eint->base[i] + (j >> 5) * 4;
+> +			owned = mtk_eint_owned_bits(eint, i, j);
+> +			writel(readl(base + eint->regs->dom_en) | owned,
+> +			       base + eint->regs->dom_en);
+> +			writel(owned, base + eint->regs->mask_set);
+> +			writel(owned, base + eint->regs->ack);
+>   		}
+>   	}
+> -
+> -	return 0;
+>   }
+>   
+>   static inline void
+> @@ -366,11 +583,21 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
+>   	for (i = 0; i < eint->nbase; i++) {
+>   		for (j = 0; j < eint->base_pin_num[i]; j += 32) {
+>   			port = j >> 5;
+> -			status = readl(eint->base[i] + port * 4 + eint->regs->stat);
+> +			/*
+> +			 * Only handle EINTs that belong to Linux. A skip-listed
+> +			 * EINT (e.g. MT8971 PROCHOT) may be pending here, but
+> +			 * firmware handles it: it has its own interrupt line,
+> +			 * not this one, and handing it to the generic IRQ code
+> +			 * would mask it.
+> +			 */
+> +			status = readl(eint->base[i] + port * 4 + eint->regs->stat) &
+> +				 mtk_eint_owned_bits(eint, i, j);
+>   			while (status) {
+>   				shift = __ffs(status);
+>   				status &= ~BIT(shift);
+>   				mask = BIT(shift);
+> +				if (shift + j >= eint->base_pin_num[i])
+> +					continue;
+>   				eint_num = eint->pin_list[i][shift + j];
+>   
+>   				/*
+> @@ -417,7 +644,7 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
+>   					}
+>   				}
+>   
+> -				if (eint->pins[eint_num].debounce)
+> +				if (eint->hw->db_time && eint->pins[eint_num].debounce)
+>   					mtk_eint_debounce_process(eint, eint_num);
+>   			}
+>   		}
+> @@ -436,6 +663,8 @@ EXPORT_SYMBOL_GPL(mtk_eint_do_suspend);
+>   int mtk_eint_do_resume(struct mtk_eint *eint)
+>   {
+>   	mtk_eint_chip_write_mask(eint, eint->cur_mask);
+> +	mtk_eint_apply_event_unmask(eint);
+> +	mtk_eint_apply_wake_event_unmask(eint);
+>   
+>   	return 0;
+>   }
+> @@ -615,6 +844,12 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
+>   		if (inst >= eint->nbase)
+>   			continue;
+>   		eint->pin_list[inst][eint->pins[i].index] = i;
+> +		/*
+> +		 * Skip-listed EINTs belong to firmware: do not create a
+> +		 * Linux IRQ for them, so no driver can request or mask them.
+> +		 */
+> +		if (mtk_eint_is_skipped(eint, i))
+> +			continue;
+>   		virq = irq_create_mapping(eint->domain, i);
+>   		irq_set_chip_and_handler(virq, &mtk_eint_irq_chip,
+>   					 handle_level_irq);
+> @@ -624,9 +859,14 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
+>   	irq_set_chained_handler_and_data(eint->irq, mtk_eint_irq_handler,
+>   					 eint);
+>   
+> +	mtk_eint_apply_event_unmask(eint);
+>   	return devm_add_action_or_reset(eint->dev, mtk_eint_teardown, eint);
+>   
+>   err_eint:
+> +	if (eint->domain) {
+> +		irq_domain_remove(eint->domain);
+> +		eint->domain = NULL;
+> +	}
+>   	for (i = 0; i < eint->nbase; i++) {
+>   		devm_kfree(eint->dev, eint->cur_mask[i]);
+>   		devm_kfree(eint->dev, eint->wake_mask[i]);
+> diff --git a/drivers/pinctrl/mediatek/mtk-eint.h b/drivers/pinctrl/mediatek/mtk-eint.h
+> index 3cdd6f6310cd..c8795a9c8bf2 100644
+> --- a/drivers/pinctrl/mediatek/mtk-eint.h
+> +++ b/drivers/pinctrl/mediatek/mtk-eint.h
+> @@ -31,6 +31,9 @@ struct mtk_eint_regs {
+>   	unsigned int	dbnc_ctrl;
+>   	unsigned int	dbnc_set;
+>   	unsigned int	dbnc_clr;
+> +	unsigned int	event;
+> +	unsigned int	event_set;
+> +	unsigned int	event_clr;
+>   };
+>   
+>   struct mtk_eint_hw {
+> @@ -39,6 +42,7 @@ struct mtk_eint_hw {
+>   	unsigned int	ap_num;
+>   	unsigned int	db_cnt;
+>   	const unsigned int *db_time;
+> +	bool		has_event_mask;
+>   };
+>   
+>   struct mtk_eint_pin {
+> @@ -55,6 +59,7 @@ extern const unsigned int debounce_time_mt6795[];
+>   extern const unsigned int debounce_time_mt6878[];
+>   
+>   struct mtk_eint;
+> +struct gpio_chip;
+>   
+>   struct mtk_eint_xt {
+>   	int (*get_gpio_n)(void *data, unsigned long eint_n,
+> @@ -67,7 +72,7 @@ struct mtk_eint_xt {
+>   struct mtk_eint {
+>   	struct device *dev;
+>   	void __iomem **base;
+> -	int nbase;
+> +	unsigned int nbase;
+>   	u16 *base_pin_num;
+>   	struct irq_domain *domain;
+>   	int irq;
+> @@ -83,6 +88,14 @@ struct mtk_eint {
+>   	struct mtk_eint_pin *pins;
+>   	u16 num_db_time;
+>   
+> +	/* EINTs whose wake event is unmasked after init and resume */
+> +	const unsigned int *event_pins;
+> +	unsigned int num_event_pins;
+> +
+> +	/* EINTs owned by firmware that must never be masked */
+> +	const unsigned int *skip_eint_list;
+> +	unsigned int num_skip_eint;
+> +
+>   	/* Used to fit into various pinctrl device */
+>   	void *pctl;
+>   	const struct mtk_eint_xt *gpio_xlate;
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-moore.c b/drivers/pinctrl/mediatek/pinctrl-moore.c
+> index 487b146e9c05..64433619c1de 100644
+> --- a/drivers/pinctrl/mediatek/pinctrl-moore.c
+> +++ b/drivers/pinctrl/mediatek/pinctrl-moore.c
+> @@ -143,7 +143,12 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
+>   				return err;
+>   			if (ret == MTK_PUPD_SET_R1R0_00 || ret == MTK_DISABLE)
+>   				return -EINVAL;
+> -			if (!pullup)
+> +			/*
+> +			 * Only report pull-up for a real pull-up. Bus-hold
+> +			 * (PU = PD = 1) returns MTK_BUS_HOLD, which is also
+> +			 * non-zero.
+> +			 */
+> +			if (pullup != MTK_PULLUP)
+>   				return -EINVAL;
+>   		} else if (hw->soc->bias_get) {
+>   			err = hw->soc->bias_get(hw, desc, 1, &ret);
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt8901.c b/drivers/pinctrl/mediatek/pinctrl-mt8901.c
+> new file mode 100644
+> index 000000000000..72dc0f0d9081
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mt8901.c
+> @@ -0,0 +1,1481 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2025 MediaTek Inc.
+> + *
+> + */
+> +
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#include "pinctrl-mtk-acpi.h"
+> +#include "pinctrl-mtk-mt8901.h"
+> +#include "pinctrl-paris.h"
+> +
+> +/* _DSD ChipId assigned to MT8901 by firmware */
+> +#define MT8901_ACPI_CHIP_ID	1
+> +
+> +#define PIN_FIELD_BASE(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits)  \
+> +	PIN_FIELD_CALC(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits, 32, 0)
+> +#define PINS_FIELD_BASE(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits) \
+> +	PIN_FIELD_CALC(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits, 32, 1)
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_mode_range[] = {
+> +	PIN_FIELD(0, 181, 0x0300, 0x10, 0, 4),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_dir_range[] = {
+> +	PIN_FIELD(0, 181, 0x0000, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_di_range[] = {
+> +	PIN_FIELD(0, 181, 0x0200, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_do_range[] = {
+> +	PIN_FIELD(0, 181, 0x0100, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_smt_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(8, 8, 2, 0x0120, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x0120, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x0120, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x0120, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x0140, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x0140, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x0140, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x0140, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x0140, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x0140, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x0140, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x0140, 0x10, 27, 1),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x0140, 0x10, 28, 1),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x0140, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x0140, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x0140, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x0140, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x0140, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x0140, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x0140, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x0140, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x0140, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x0140, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x0140, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x0100, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x0140, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x0140, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x0140, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x0100, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x0120, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x0120, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x0140, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x0120, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x0120, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x0120, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x0120, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x0120, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x0120, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x0140, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x0140, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x0120, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x0120, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x0120, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x0120, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x0120, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x0120, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0120, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0120, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x0140, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x0140, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x0140, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(59, 59, 2, 0x0120, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x0100, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x0100, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x0100, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x0100, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x0100, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x0100, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0120, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0120, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x0100, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(69, 69, 7, 0x0110, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x0110, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x0110, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x0110, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x0110, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x0110, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x0110, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x0110, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x0110, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x0110, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x0110, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x0110, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x0110, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x0110, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x0110, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x0110, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x0110, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x0110, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x0110, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x0110, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x0110, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x0110, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x0110, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x0130, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x0130, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x0130, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x0130, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x0130, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x0130, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x0130, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x0130, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x0130, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x0130, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x0130, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x0130, 0x10, 27, 1),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x0130, 0x10, 28, 1),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x0130, 0x10, 29, 1),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x00c0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x00c0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x00c0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x00c0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x0120, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x0120, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x0120, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x0120, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x0120, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0110, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0110, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0110, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0110, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0110, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0110, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0110, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0110, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x0110, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0120, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0120, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0120, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0120, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x0110, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x0110, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x0110, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x0110, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x0130, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x0130, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x0130, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x0130, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x0130, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x0130, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x0130, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x0130, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x0130, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x0130, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x0130, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x0130, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x0130, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x0130, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x0130, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x0130, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x0110, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x0110, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x0110, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x0110, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x0110, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x0110, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x0110, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x0110, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x0110, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x0110, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x0110, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x0110, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x0110, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x0110, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x0120, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0120, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0120, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x0120, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x0120, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x0120, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x0120, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(181, 181, 10, 0x0080, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_ies_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x0050, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x0050, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x0050, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x0050, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x0050, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x0050, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x0050, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x0050, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(8, 8, 2, 0x0070, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x0070, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x0070, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x0070, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x0080, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x0080, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x0080, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x0080, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x0080, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x0080, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x0080, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x0080, 0x10, 27, 1),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x0080, 0x10, 28, 1),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x0080, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x0080, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x0080, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x0080, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x0080, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x0080, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x0080, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x0080, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x0080, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x0080, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x0080, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x0060, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x0080, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x0080, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x0080, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x0060, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x0070, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x0070, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x0080, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x0070, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x0070, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x0070, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x0070, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x0070, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x0070, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x0080, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x0080, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x0070, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x0070, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x0070, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x0070, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x0070, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x0070, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0060, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0060, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x0080, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x0080, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x0080, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(59, 59, 2, 0x0070, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x0060, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x0060, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x0060, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x0060, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x0060, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x0060, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0060, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0060, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x0060, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(69, 69, 7, 0x0070, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x0070, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x0070, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x0070, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x0070, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x0070, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x0070, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x0070, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x0070, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x0070, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x0070, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x0070, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x0070, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x0070, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x0070, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x0070, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x0070, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x0070, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x0070, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x0070, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x0070, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x0070, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x0070, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x0080, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x0080, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x0080, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x0080, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x0080, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x0080, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x0080, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x0080, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x0080, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x0080, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x0080, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x0080, 0x10, 27, 1),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x0080, 0x10, 28, 1),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x0080, 0x10, 29, 1),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x0050, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x0050, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x0050, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x0050, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x0050, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x0050, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x0060, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x0060, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x0060, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x0060, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x0060, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0060, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0060, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0060, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0060, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0060, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0060, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0060, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0060, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x0060, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0060, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0060, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0060, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0060, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x0060, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x0060, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x0060, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x0060, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x0080, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x0080, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x0080, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x0080, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x0080, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x0080, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x0080, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x0080, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x0080, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x0080, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x0080, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x0080, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x0080, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x0080, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x0080, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x0080, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x0060, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x0060, 0x10, 26, 1),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x0060, 0x10, 25, 1),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x0060, 0x10, 24, 1),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x0060, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x0060, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x0060, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x0060, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x0060, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x0060, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x0060, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x0060, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x0060, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x0060, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x0060, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0060, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0060, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x0060, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x0060, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x0060, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x0060, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x0050, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x0050, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x0050, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x0050, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x0050, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x0050, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x0050, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x0050, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x0050, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x0050, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(181, 181, 10, 0x0020, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_pupd_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x0080, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x0080, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x0080, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x0080, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x0080, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x0080, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x0080, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x0080, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x00c0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x00c0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x00c0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x00c0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x00c0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x00c0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x00c0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x00c0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x00c0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x00b0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x00b0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x00c0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x00c0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x00c0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x00b0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x00b0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x00b0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x00b0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x00c0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x00b0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x00b0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x00b0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x00b0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x00b0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x00b0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x00b0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x00b0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x00b0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x00b0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x00c0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x00c0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x00c0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x00c0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x00c0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x00c0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x00c0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x00c0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x00c0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x00c0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x00c0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x00c0, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x0080, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x0080, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x0080, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x0080, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x0080, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x0080, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x00a0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x00a0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x00a0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x00a0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x00a0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x00a0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x00a0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x00a0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x00c0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x00c0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x00a0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x00a0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x00a0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x00a0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x00a0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x00a0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x00a0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x0080, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x0080, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x0080, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x0080, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x0080, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x0080, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x0080, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x0080, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x0080, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x0080, 0x10, 9, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_r0_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x0090, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x0090, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x0090, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x0090, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x0090, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x0090, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x0090, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x0090, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x00e0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x00e0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x00e0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x00e0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x00e0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x00e0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x00e0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x00e0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x00e0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x00e0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x00e0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x00e0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x00e0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x00e0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x00e0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x00e0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x00e0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x00e0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x00e0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x00d0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x00d0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x00e0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x00e0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x00e0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x00d0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x00d0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x00d0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x00d0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x00e0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x00d0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x00d0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x00d0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x00d0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x00d0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x00d0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x00d0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x00d0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x00d0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x00d0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x00e0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x00e0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x00e0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x00e0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x00e0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x00e0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x00e0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x00e0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x00e0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x00e0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x00e0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x00e0, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x0090, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x0090, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x0090, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x0090, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x0090, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x0090, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x00c0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x00c0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x00c0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x00c0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x00c0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x00e0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x00e0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x00e0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x00e0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x00e0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x00e0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x00e0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x00e0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x00e0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x00e0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x00e0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x00e0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x00c0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x00c0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x00c0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x00c0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x00c0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x00c0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x00c0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x0090, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x0090, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x0090, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x0090, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x0090, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x0090, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x0090, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x0090, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x0090, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x0090, 0x10, 9, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_r1_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x00a0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x00f0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x00f0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x00f0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x00f0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x00f0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x00f0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x00f0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x00f0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x00f0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x00f0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x00f0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x00f0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x00f0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x00f0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x00f0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x00f0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x00f0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x00f0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x00f0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x00d0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x00e0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x00e0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x00f0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x00e0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x00e0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x00e0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x00e0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x00e0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x00e0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x00f0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x00f0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x00e0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x00e0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x00e0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x00e0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x00f0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x00e0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x00e0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x00e0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x00e0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x00e0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x00e0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x00e0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x00e0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x00e0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x00e0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x00e0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x00e0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x00e0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x00e0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x00e0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x00e0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x00f0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x00f0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x00f0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x00f0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x00f0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x00f0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x00f0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x00f0, 0x10, 19, 1),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x00f0, 0x10, 20, 1),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x00f0, 0x10, 21, 1),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x00f0, 0x10, 22, 1),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x00f0, 0x10, 23, 1),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x00a0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x00a0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x00a0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x00a0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x00a0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x00a0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x00d0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x00d0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x00d0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x00d0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x00d0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x00d0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x00d0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x00d0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x00d0, 0x10, 12, 1),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x00f0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x00f0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x00f0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x00f0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x00f0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x00f0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x00f0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x00f0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x00f0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x00f0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x00f0, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x00f0, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x00d0, 0x10, 13, 1),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x00d0, 0x10, 18, 1),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x00d0, 0x10, 17, 1),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x00d0, 0x10, 16, 1),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x00d0, 0x10, 14, 1),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x00d0, 0x10, 15, 1),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x00d0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x00d0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x00a0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x00a0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x00a0, 0x10, 9, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_pu_range[] = {
+> +	PIN_FIELD_BASE(8, 8, 2, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x00b0, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x00b0, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(59, 59, 2, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(69, 69, 7, 0x00c0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x00c0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x00c0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x00c0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x00c0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x00c0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x00c0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x00d0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x00d0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x00b0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x00b0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x00b0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x00b0, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x00d0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x00d0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x00d0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x00d0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(181, 181, 10, 0x0060, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_pd_range[] = {
+> +	PIN_FIELD_BASE(8, 8, 2, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0090, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0090, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(59, 59, 2, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x0090, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x0090, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0090, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0090, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(69, 69, 7, 0x00a0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x00a0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x00a0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x00a0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x00a0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x00a0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x00a0, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x00b0, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x00b0, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0090, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0090, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0090, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0090, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0090, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0090, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0090, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0090, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0090, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0090, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0090, 0x10, 6, 1),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0090, 0x10, 7, 1),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x00b0, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x00b0, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x00b0, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x00b0, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0090, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0090, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(181, 181, 10, 0x0050, 0x10, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_drv_range[] = {
+> +	PIN_FIELD_BASE(0, 0, 8, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(1, 1, 8, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(2, 2, 8, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(3, 3, 8, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(4, 4, 8, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(5, 5, 8, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(6, 6, 8, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(7, 7, 8, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(8, 8, 2, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(14, 14, 1, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(15, 15, 1, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(16, 16, 1, 0x0010, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x0020, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x0020, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(19, 19, 1, 0x0020, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(20, 20, 1, 0x0020, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(21, 21, 1, 0x0020, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(22, 22, 1, 0x0020, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(23, 23, 1, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(24, 24, 1, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(25, 25, 1, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(26, 26, 1, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(27, 27, 1, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(28, 28, 1, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(29, 29, 1, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(30, 30, 1, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(31, 31, 1, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(32, 32, 9, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(33, 33, 1, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(34, 34, 1, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(35, 35, 1, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(36, 36, 9, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(37, 37, 2, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(38, 38, 2, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(39, 39, 1, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(40, 40, 2, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(41, 41, 2, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(42, 42, 2, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(43, 43, 2, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(44, 44, 2, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(45, 45, 2, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(46, 46, 1, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(47, 47, 1, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(48, 48, 2, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(49, 49, 2, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(50, 50, 2, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(51, 51, 2, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x0020, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x0020, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(58, 58, 1, 0x0020, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(59, 59, 2, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(62, 62, 9, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(63, 63, 9, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(64, 64, 9, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(65, 65, 9, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(68, 68, 9, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(69, 69, 7, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(74, 74, 7, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(75, 75, 7, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(76, 76, 7, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(77, 77, 7, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(78, 78, 7, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(79, 79, 7, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(80, 80, 7, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(81, 81, 7, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(82, 82, 7, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(83, 83, 7, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(84, 84, 7, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(85, 85, 7, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(86, 86, 7, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(87, 87, 7, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x0010, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x0020, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(90, 90, 7, 0x0020, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(91, 91, 7, 0x0020, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(94, 94, 3, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(95, 95, 3, 0x0010, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(96, 96, 3, 0x0020, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(97, 97, 3, 0x0020, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(98, 98, 3, 0x0020, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(99, 99, 3, 0x0020, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(100, 100, 3, 0x0020, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(101, 101, 3, 0x0020, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(102, 102, 3, 0x0020, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(103, 103, 3, 0x0020, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(104, 104, 3, 0x0020, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(105, 105, 3, 0x0020, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(106, 106, 8, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(107, 107, 8, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(108, 108, 8, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(109, 109, 8, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(110, 110, 8, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(111, 111, 8, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(112, 112, 5, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(113, 113, 5, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(114, 114, 5, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(115, 115, 5, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(116, 116, 5, 0x0010, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(125, 125, 4, 0x0010, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(130, 130, 4, 0x0010, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(131, 131, 4, 0x0010, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(132, 132, 4, 0x0010, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(133, 133, 4, 0x0020, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(138, 138, 3, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(139, 139, 3, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(140, 140, 3, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(141, 141, 3, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(142, 142, 3, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(143, 143, 3, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(144, 144, 3, 0x0010, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(145, 145, 3, 0x0010, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(146, 146, 3, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(147, 147, 3, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(148, 148, 3, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(149, 149, 3, 0x0010, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(150, 150, 4, 0x0020, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(151, 151, 4, 0x0020, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(152, 152, 4, 0x0020, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(153, 153, 4, 0x0020, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(154, 154, 4, 0x0020, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(155, 155, 4, 0x0020, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(156, 156, 4, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(157, 157, 4, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(158, 158, 4, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(159, 159, 4, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(160, 160, 4, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(161, 161, 4, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(162, 162, 4, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(163, 163, 4, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(164, 164, 5, 0x0010, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(167, 167, 5, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(168, 168, 5, 0x0010, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(169, 169, 5, 0x0010, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(170, 170, 5, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(171, 171, 6, 0x0000, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(172, 172, 6, 0x0000, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(173, 173, 6, 0x0000, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(174, 174, 6, 0x0000, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(175, 175, 6, 0x0000, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(176, 176, 6, 0x0000, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(177, 177, 6, 0x0000, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(178, 178, 6, 0x0000, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(179, 179, 6, 0x0000, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(180, 180, 6, 0x0000, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(181, 181, 10, 0x0000, 0x10, 0, 3),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_drv_adv_range[] = {
+> +	PIN_FIELD_BASE(8, 8, 2, 0x0030, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x0030, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x0030, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x0030, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x0040, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x0040, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x0040, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x0040, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x0030, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x0030, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0030, 0x10, 24, 3),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0030, 0x10, 27, 3),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x0040, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x0040, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x0020, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x0020, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0030, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0030, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x0030, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x0030, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x0030, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x0030, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x0030, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x0030, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x0040, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x0040, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0030, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0030, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0030, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0030, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0030, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0030, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0030, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0030, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0030, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0030, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0030, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0030, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x0040, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x0040, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x0040, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x0040, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0030, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0030, 0x10, 9, 3),
+> +};
+> +
+> +static const struct mtk_pin_field_calc mt8901_pin_rsel_range[] = {
+> +	PIN_FIELD_BASE(8, 8, 2, 0x0110, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(9, 9, 2, 0x0110, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(10, 10, 2, 0x0110, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(11, 11, 2, 0x0110, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(12, 12, 1, 0x0130, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(13, 13, 1, 0x0130, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(17, 17, 1, 0x0130, 0x10, 2, 1),
+> +	PIN_FIELD_BASE(18, 18, 1, 0x0130, 0x10, 3, 1),
+> +	PIN_FIELD_BASE(52, 52, 2, 0x0110, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(53, 53, 2, 0x0110, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(54, 54, 5, 0x0110, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(55, 55, 5, 0x0110, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(56, 56, 1, 0x0130, 0x10, 4, 1),
+> +	PIN_FIELD_BASE(57, 57, 1, 0x0130, 0x10, 5, 1),
+> +	PIN_FIELD_BASE(60, 60, 9, 0x00f0, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(61, 61, 9, 0x00f0, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(66, 66, 5, 0x0110, 0x10, 0, 1),
+> +	PIN_FIELD_BASE(67, 67, 5, 0x0110, 0x10, 1, 1),
+> +	PIN_FIELD_BASE(70, 70, 7, 0x0100, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(71, 71, 7, 0x0100, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(72, 72, 7, 0x0100, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(73, 73, 7, 0x0100, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(88, 88, 7, 0x0100, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(89, 89, 7, 0x0100, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(92, 92, 3, 0x0120, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(93, 93, 3, 0x0120, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(117, 117, 4, 0x0100, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(118, 118, 4, 0x0100, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(119, 119, 4, 0x0100, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(120, 120, 4, 0x0100, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(121, 121, 4, 0x0100, 0x10, 12, 3),
+> +	PIN_FIELD_BASE(122, 122, 4, 0x0100, 0x10, 15, 3),
+> +	PIN_FIELD_BASE(123, 123, 4, 0x0100, 0x10, 18, 3),
+> +	PIN_FIELD_BASE(124, 124, 4, 0x0100, 0x10, 21, 3),
+> +	PIN_FIELD_BASE(126, 126, 5, 0x0110, 0x10, 8, 1),
+> +	PIN_FIELD_BASE(127, 127, 5, 0x0110, 0x10, 9, 1),
+> +	PIN_FIELD_BASE(128, 128, 5, 0x0110, 0x10, 10, 1),
+> +	PIN_FIELD_BASE(129, 129, 5, 0x0110, 0x10, 11, 1),
+> +	PIN_FIELD_BASE(134, 134, 3, 0x0120, 0x10, 0, 3),
+> +	PIN_FIELD_BASE(135, 135, 3, 0x0120, 0x10, 3, 3),
+> +	PIN_FIELD_BASE(136, 136, 3, 0x0120, 0x10, 6, 3),
+> +	PIN_FIELD_BASE(137, 137, 3, 0x0120, 0x10, 9, 3),
+> +	PIN_FIELD_BASE(165, 165, 5, 0x0110, 0x10, 2, 3),
+> +	PIN_FIELD_BASE(166, 166, 5, 0x0110, 0x10, 5, 3),
+> +};
+> +
+> +static const unsigned int mt8901_pull_type[] = {
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*0*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*1*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*2*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*3*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*4*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*5*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*6*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*7*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*8*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*9*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*10*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*11*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*12*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*13*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*14*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*15*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*16*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*17*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*18*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*19*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*20*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*21*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*22*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*23*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*24*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*25*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*26*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*27*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*28*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*29*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*30*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*31*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*32*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*33*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*34*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*35*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*36*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*37*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*38*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*39*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*40*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*41*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*42*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*43*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*44*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*45*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*46*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*47*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*48*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*49*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*50*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*51*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*52*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*53*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*54*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*55*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*56*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*57*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*58*/
+> +	MTK_PULL_PU_PD_TYPE, /*59*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*60*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*61*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*62*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*63*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*64*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*65*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*66*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*67*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*68*/
+> +	MTK_PULL_PU_PD_TYPE, /*69*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*70*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*71*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*72*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*73*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*74*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*75*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*76*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*77*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*78*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*79*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*80*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*81*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*82*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*83*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*84*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*85*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*86*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*87*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*88*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*89*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*90*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*91*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*92*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*93*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*94*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*95*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*96*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*97*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*98*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*99*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*100*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*101*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*102*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*103*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*104*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*105*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*106*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*107*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*108*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*109*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*110*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*111*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*112*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*113*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*114*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*115*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*116*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*117*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*118*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*119*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*120*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*121*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*122*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*123*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*124*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*125*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*126*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*127*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*128*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*129*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*130*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*131*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*132*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*133*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*134*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*135*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*136*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*137*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*138*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*139*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*140*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*141*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*142*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*143*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*144*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*145*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*146*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*147*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*148*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*149*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*150*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*151*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*152*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*153*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*154*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*155*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*156*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*157*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*158*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*159*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*160*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*161*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*162*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*163*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*164*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*165*/
+> +	MTK_PULL_PU_PD_RSEL_TYPE, /*166*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*167*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*168*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*169*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*170*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*171*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*172*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*173*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*174*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*175*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*176*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*177*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*178*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*179*/
+> +	MTK_PULL_PUPD_R1R0_TYPE, /*180*/
+> +	MTK_PULL_PU_PD_TYPE, /*181*/
+> +};
+> +
+> +static const struct mtk_pin_reg_calc mt8901_reg_cals[PINCTRL_PIN_REG_MAX] = {
+> +	[PINCTRL_PIN_REG_MODE] = MTK_RANGE(mt8901_pin_mode_range),
+> +	[PINCTRL_PIN_REG_DIR] = MTK_RANGE(mt8901_pin_dir_range),
+> +	[PINCTRL_PIN_REG_DI] = MTK_RANGE(mt8901_pin_di_range),
+> +	[PINCTRL_PIN_REG_DO] = MTK_RANGE(mt8901_pin_do_range),
+> +	[PINCTRL_PIN_REG_SMT] = MTK_RANGE(mt8901_pin_smt_range),
+> +	[PINCTRL_PIN_REG_IES] = MTK_RANGE(mt8901_pin_ies_range),
+> +	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt8901_pin_pupd_range),
+> +	[PINCTRL_PIN_REG_R0] = MTK_RANGE(mt8901_pin_r0_range),
+> +	[PINCTRL_PIN_REG_R1] = MTK_RANGE(mt8901_pin_r1_range),
+> +	[PINCTRL_PIN_REG_PU] = MTK_RANGE(mt8901_pin_pu_range),
+> +	[PINCTRL_PIN_REG_PD] = MTK_RANGE(mt8901_pin_pd_range),
+> +	[PINCTRL_PIN_REG_DRV] = MTK_RANGE(mt8901_pin_drv_range),
+> +	[PINCTRL_PIN_REG_DRV_ADV] = MTK_RANGE(mt8901_pin_drv_adv_range),
+> +	[PINCTRL_PIN_REG_RSEL] = MTK_RANGE(mt8901_pin_rsel_range),
+> +};
+> +
+> +static const char * const mt8901_pinctrl_register_base_name[] = {
+> +	"iocfg0", "iocfg_lt2", "iocfg_lt3", "iocfg_rt1", "iocfg_rt2", "iocfg_rt3",
+> +	"iocfg_tr", "iocfg_rt0", "iocfg_lt1", "iocfg_lb", "iocfg_rb",
+> +};
+> +
+> +static const struct mtk_eint_hw mt8901_eint_hw = {
+> +	.port_mask = 0xf,
+> +	.ports     = 7,
+> +	.ap_num    = 209,
+> +	.db_cnt    = 32,
+> +	/*
+> +	 * Do not use hardware debounce:
+> +	 * - ACPI asks for debounce on every GpioInt, even when the timeout is
+> +	 *   0, so 0 would turn on the shortest filter instead of none.
+> +	 * - ACPI asks for debounce before setting the trigger type, and the
+> +	 *   hardware cannot debounce edge interrupts, so edge GpioInts would
+> +	 *   fail to probe.
+> +	 * With no db_time, debounce requests return -ENOTSUPP. gpiolib then
+> +	 * treats debounce as optional, and drivers such as gpio-keys debounce
+> +	 * in software.
+> +	 */
+> +	.db_time   = NULL,
+> +	.has_event_mask = true,
+> +};
+> +
+> +static const unsigned int eint_event_mt8901[] = {20};
+> +
+> +static const struct mtk_pin_soc mt8901_data = {
+> +	.reg_cal = mt8901_reg_cals,
+> +	.pins = mtk_pins_mt8901,
+> +	.npins = ARRAY_SIZE(mtk_pins_mt8901),
+> +	.ngrps = ARRAY_SIZE(mtk_pins_mt8901),
+> +	.eint_hw = &mt8901_eint_hw,
+> +	.eint_pin = eint_pins_mt8901,
+> +	.nfuncs = 8,
+> +	.gpio_m = 0,
+> +	.base_names = mt8901_pinctrl_register_base_name,
+> +	.nbase_names = ARRAY_SIZE(mt8901_pinctrl_register_base_name),
+> +	.pull_type = mt8901_pull_type,
+> +	.pin_rsel = NULL,
+> +	.npin_rsel = 0,
+> +	.bias_set_combo = mtk_pinconf_bias_set_combo,
+> +	.bias_get_combo = mtk_pinconf_bias_get_combo,
+> +	.drive_set = mtk_pinconf_drive_set_rev1,
+> +	.drive_get = mtk_pinconf_drive_get_rev1,
+> +	.adv_drive_set = mtk_pinconf_adv_drive_set_raw,
+> +	.adv_drive_get = mtk_pinconf_adv_drive_get_raw,
+> +	.eint_event = eint_event_mt8901,
+> +	.total_wake_eints =	ARRAY_SIZE(eint_event_mt8901),
+> +};
+> +
+> +static int mt8901_pinctrl_probe(struct platform_device *pdev)
+> +{
+> +	return mtk_pinctrl_acpi_probe(pdev, &mt8901_data, MT8901_ACPI_CHIP_ID);
+> +}
+> +
+> +static const struct acpi_device_id mt8901_pinctrl_acpi_match[] = {
+> +	{ .id = "NVDA9221" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(acpi, mt8901_pinctrl_acpi_match);
+> +
+> +static struct platform_driver mt8901_pinctrl_driver = {
+> +	.driver = {
+> +		.name = "mt8901-pinctrl",
+> +		.acpi_match_table = mt8901_pinctrl_acpi_match,
+> +		.pm = pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +	},
+> +	.probe = mt8901_pinctrl_probe,
+> +};
+> +
+> +static int __init mt8901_pinctrl_init(void)
+> +{
+> +	return platform_driver_register(&mt8901_pinctrl_driver);
+> +}
+> +arch_initcall(mt8901_pinctrl_init);
+> +
+> +MODULE_DESCRIPTION("MediaTek MT8901 Pinctrl Driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt8971.c b/drivers/pinctrl/mediatek/pinctrl-mt8971.c
+> new file mode 100644
+> index 000000000000..2c8b80a345d0
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mt8971.c
+> @@ -0,0 +1,108 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2026 MediaTek Inc.
+> + */
+> +
+> +#include <dt-bindings/pinctrl/mt65xx.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#include "mtk-eint.h"
+> +#include "pinctrl-mtk-acpi.h"
+> +#include "pinctrl-mtk-common-v2.h"
+> +#include "pinctrl-mtk-mt8971.h"
+> +
+> +/* _DSD ChipId assigned to MT8971 by firmware */
+> +#define MT8971_ACPI_CHIP_ID	0
+> +
+> +/* Pin register bases. The remaining memory resources are EINT banks. */
+> +static const char * const mt8971_pinctrl_register_base_name[] = {
+> +	"iocfg0", "iocfg1",
+> +};
+> +
+> +static const struct mtk_eint_hw mt8971_eint_hw = {
+> +	.port_mask = 0xf,
+> +	.ports     = 4,
+> +	.ap_num    = 216,
+> +	.db_cnt    = 32,
+> +	/*
+> +	 * Do not use hardware debounce, for the same reasons as on MT8901
+> +	 * (see mt8901_eint_hw): ACPI requests debounce for every GpioInt,
+> +	 * even with a timeout of 0, and before the trigger type is set.
+> +	 */
+> +	.db_time   = NULL,
+> +	/*
+> +	 * MT8971 has wake event mask registers (EVENT_MASK, 0x800). Enable
+> +	 * them so that:
+> +	 * - EINT20 (eint_event_mt8971[]) is always a wake source: its event
+> +	 *   mask is cleared at probe and again on resume;
+> +	 * - enable_irq_wake() turns on wake for an EINT, and
+> +	 *   disable_irq_wake() turns it off again.
+> +	 */
+> +	.has_event_mask = true,
+> +};
+> +
+> +static const unsigned int eint_event_mt8971[] = {20};
+> +
+> +/* EINT215 is used by firmware for PROCHOT and must stay unmasked. */
+> +static const unsigned int mt8971_skip_eint_list[] = {215};
+> +
+> +static const struct mtk_pin_soc mt8971_data = {
+> +	.reg_order = mt8971_reg_order,
+> +	.reg_order_stride = 0x4000,
+> +	.pins = mtk_pins_mt8971,
+> +	.npins = ARRAY_SIZE(mtk_pins_mt8971),
+> +	.ngrps = ARRAY_SIZE(mtk_pins_mt8971),
+> +	.eint_hw = &mt8971_eint_hw,
+> +	.eint_pin = eint_pins_mt8971,
+> +	.nfuncs = 16,
+> +	.gpio_m = 0,
+> +	.base_names = mt8971_pinctrl_register_base_name,
+> +	.nbase_names = ARRAY_SIZE(mt8971_pinctrl_register_base_name),
+> +	.pull_type_reg = &mt8971_pull_type_reg,
+> +	.pull_type_map = mt8971_pull_type_map,
+> +	.n_pull_type_map = ARRAY_SIZE(mt8971_pull_type_map),
+> +	.bias_set_combo = mtk_pinconf_bias_set_combo,
+> +	.bias_get_combo = mtk_pinconf_bias_get_combo,
+> +	/*
+> +	 * No adv_drive_set/get: MT8971's advanced drive field is a 5-bit raw
+> +	 * value, not the format drive-strength-microamp expects (see
+> +	 * mt8971_reg_order). Firmware keeps it; Linux would otherwise also
+> +	 * reset it to 0 on every pin configuration.
+> +	 */
+> +	.drive_set = mtk_pinconf_drive_set_rev1,
+> +	.drive_get = mtk_pinconf_drive_get_rev1,
+> +	.eint_event = eint_event_mt8971,
+> +	.total_wake_eints = ARRAY_SIZE(eint_event_mt8971),
+> +	.skip_eint_list = mt8971_skip_eint_list,
+> +	.n_skip_eint = ARRAY_SIZE(mt8971_skip_eint_list),
+> +};
+> +
+> +static int mt8971_pinctrl_probe(struct platform_device *pdev)
+> +{
+> +	return mtk_pinctrl_acpi_probe(pdev, &mt8971_data, MT8971_ACPI_CHIP_ID);
+> +}
+> +
+> +static const struct acpi_device_id mt8971_pinctrl_acpi_match[] = {
+> +	{ .id = "NVDA9221" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(acpi, mt8971_pinctrl_acpi_match);
+> +
+> +static struct platform_driver mt8971_pinctrl_driver = {
+> +	.driver = {
+> +		.name = "mt8971-pinctrl",
+> +		.acpi_match_table = mt8971_pinctrl_acpi_match,
+> +		.pm = pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +	},
+> +	.probe = mt8971_pinctrl_probe,
+> +};
+> +
+> +static int __init mt8971_pinctrl_init(void)
+> +{
+> +	return platform_driver_register(&mt8971_pinctrl_driver);
+> +}
+> +arch_initcall(mt8971_pinctrl_init);
+> +
+> +MODULE_DESCRIPTION("MediaTek MT8971 Pinctrl Driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c b/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c
+> new file mode 100644
+> index 000000000000..8b30098ecd37
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c
+> @@ -0,0 +1,153 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2026 MediaTek Inc.
+> + *
+> + * ACPI probe helper for MediaTek Paris pin controllers.
+> + *
+> + * Several SoCs describe their pin controller with the same _HID. Each SoC
+> + * driver matches that _HID and calls mtk_pinctrl_acpi_probe() with its own
+> + * SoC data and ChipId. The ChipId is read from a vendor _DSD; the device is
+> + * left to the next driver when it does not match.
+> + *
+> + * The _DSD uses a MediaTek UUID rather than the Device Properties UUID, so
+> + * device_property_read_*() cannot read it. Evaluate _DSD and walk the
+> + * package directly instead.
+> + */
+> +
+> +#include <linux/acpi.h>
+> +#include <linux/device.h>
+> +#include <linux/errno.h>
+> +#include <linux/export.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/string.h>
+> +#include <linux/uuid.h>
+> +
+> +#include "mtk-eint.h"
+> +#include "pinctrl-mtk-acpi.h"
+> +#include "pinctrl-mtk-common-v2.h"
+> +#include "pinctrl-paris.h"
+> +
+> +static const guid_t mtk_acpi_dsd_guid =
+> +	GUID_INIT(0x351b4cc0, 0x67a7, 0x4e18,
+> +		  0x83, 0x8c, 0x7f, 0x44, 0xd6, 0xb1, 0x69, 0xd6);
+> +
+> +struct mtk_acpi_dsd {
+> +	u32 chip_id;
+> +	u32 total_gpios;
+> +	u32 total_eint_pins;
+> +};
+> +
+> +/* Parse a package of (name, integer) pairs. */
+> +static int mtk_acpi_dsd_parse(const union acpi_object *props,
+> +			      struct mtk_acpi_dsd *dsd)
+> +{
+> +	bool have_chip_id = false;
+> +	unsigned int i;
+> +
+> +	if (props->type != ACPI_TYPE_PACKAGE)
+> +		return -EINVAL;
+> +
+> +	for (i = 0; i < props->package.count; i++) {
+> +		const union acpi_object *prop = &props->package.elements[i];
+> +		const union acpi_object *key, *val;
+> +
+> +		if (prop->type != ACPI_TYPE_PACKAGE || prop->package.count != 2)
+> +			continue;
+> +
+> +		key = &prop->package.elements[0];
+> +		val = &prop->package.elements[1];
+> +		if (key->type != ACPI_TYPE_STRING ||
+> +		    val->type != ACPI_TYPE_INTEGER)
+> +			continue;
+> +
+> +		if (!strcmp(key->string.pointer, "ChipId")) {
+> +			dsd->chip_id = val->integer.value;
+> +			have_chip_id = true;
+> +		} else if (!strcmp(key->string.pointer, "TotalGpios")) {
+> +			dsd->total_gpios = val->integer.value;
+> +		} else if (!strcmp(key->string.pointer, "TotalEintPins")) {
+> +			dsd->total_eint_pins = val->integer.value;
+> +		}
+> +	}
+> +
+> +	return have_chip_id ? 0 : -ENOENT;
+> +}
+> +
+> +static int mtk_acpi_dsd_read(struct device *dev, struct mtk_acpi_dsd *dsd)
+> +{
+> +	struct acpi_buffer buf = { ACPI_ALLOCATE_BUFFER, NULL };
+> +	acpi_handle handle = ACPI_HANDLE(dev);
+> +	const union acpi_object *pkg;
+> +	acpi_status status;
+> +	unsigned int i;
+> +	int ret = -ENOENT;
+> +
+> +	if (!handle)
+> +		return -ENODEV;
+> +
+> +	status = acpi_evaluate_object_typed(handle, "_DSD", NULL, &buf,
+> +					    ACPI_TYPE_PACKAGE);
+> +	if (ACPI_FAILURE(status))
+> +		return -ENODEV;
+> +
+> +	/* _DSD is a list of (UUID, package) pairs. */
+> +	pkg = buf.pointer;
+> +	for (i = 0; i + 1 < pkg->package.count; i += 2) {
+> +		const union acpi_object *uuid = &pkg->package.elements[i];
+> +
+> +		if (uuid->type != ACPI_TYPE_BUFFER ||
+> +		    uuid->buffer.length != sizeof(guid_t) ||
+> +		    !guid_equal((const guid_t *)uuid->buffer.pointer,
+> +				&mtk_acpi_dsd_guid))
+> +			continue;
+> +
+> +		ret = mtk_acpi_dsd_parse(&pkg->package.elements[i + 1], dsd);
+> +		break;
+> +	}
+> +
+> +	ACPI_FREE(buf.pointer);
+> +	return ret;
+> +}
+> +
+> +/**
+> + * mtk_pinctrl_acpi_probe() - probe a MediaTek pin controller on ACPI
+> + * @pdev: platform device
+> + * @soc: SoC data of the calling driver
+> + * @chip_id: _DSD ChipId value that identifies the calling driver's SoC
+> + *
+> + * Return: 0 on success, -ENODEV if the device belongs to another SoC,
+> + * or a negative error code on failure.
+> + */
+> +int mtk_pinctrl_acpi_probe(struct platform_device *pdev,
+> +			   const struct mtk_pin_soc *soc, u32 chip_id)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct mtk_acpi_dsd dsd = { };
+> +	int ret;
+> +
+> +	ret = mtk_acpi_dsd_read(dev, &dsd);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to read ChipId from _DSD\n");
+> +
+> +	/* The _HID is shared between SoCs, let the matching driver bind. */
+> +	if (dsd.chip_id != chip_id) {
+> +		dev_dbg(dev, "ChipId %u, expected %u\n", dsd.chip_id, chip_id);
+> +		return -ENODEV;
+> +	}
+> +
+> +	if (dsd.total_gpios && dsd.total_gpios != soc->npins)
+> +		dev_warn(dev, "_DSD reports %u GPIOs, driver has %u\n",
+> +			 dsd.total_gpios, soc->npins);
+> +
+> +	if (dsd.total_eint_pins && soc->eint_hw &&
+> +	    dsd.total_eint_pins != soc->eint_hw->ap_num)
+> +		dev_warn(dev, "_DSD reports %u EINTs, driver has %u\n",
+> +			 dsd.total_eint_pins, soc->eint_hw->ap_num);
+> +
+> +	return mtk_paris_pinctrl_probe_soc(pdev, soc);
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_pinctrl_acpi_probe);
+> +
+> +MODULE_DESCRIPTION("MediaTek ACPI pinctrl probe helper");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h b/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h
+> new file mode 100644
+> index 000000000000..b70cd0279fb5
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h
+> @@ -0,0 +1,17 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright (C) 2026 MediaTek Inc.
+> + */
+> +
+> +#ifndef __PINCTRL_MTK_ACPI_H
+> +#define __PINCTRL_MTK_ACPI_H
+> +
+> +#include <linux/types.h>
+> +
+> +struct mtk_pin_soc;
+> +struct platform_device;
+> +
+> +int mtk_pinctrl_acpi_probe(struct platform_device *pdev,
+> +			   const struct mtk_pin_soc *soc, u32 chip_id);
+> +
+> +#endif /* __PINCTRL_MTK_ACPI_H */
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+> index ca8782f9358a..d8eee77f3e17 100644
+> --- a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+> @@ -81,7 +81,37 @@ static int mtk_hw_pin_field_lookup(struct mtk_pinctrl *hw,
+>   	bool found = false;
+>   	u32 bits;
+>   
+> -	if (hw->soc->reg_cal && hw->soc->reg_cal[field].range) {
+> +	/*
+> +	 * With reg_order, each pin has a fixed-size register block:
+> +	 * offset = reg_order[field].offset + pin * reg_order_stride.
+> +	 * Fields not present on this SoC have a zero mask, and virtual GPIOs
+> +	 * have no pad registers; both are handled by the "not supported" path
+> +	 * below.
+> +	 */
+> +	if (hw->soc->reg_order && hw->soc->reg_order[field].mask &&
+> +	    !mtk_is_virt_gpio(hw, desc->number)) {
+> +		const struct mtk_pin_field_order *o = &hw->soc->reg_order[field];
+> +
+> +		if (o->index >= hw->nbase) {
+> +			dev_err(hw->dev,
+> +				"Invalid base for field %d for pin = %d (%s)\n",
+> +				field, desc->number, desc->name);
+> +			return -EINVAL;
+> +		}
+> +
+> +		pfd->index  = o->index;
+> +		pfd->offset = o->offset +
+> +			      desc->number * hw->soc->reg_order_stride;
+> +		pfd->bitpos = o->bitpos;
+> +		pfd->mask   = o->mask;
+> +		/* Fields never cross a register boundary in this layout. */
+> +		pfd->next   = 0;
+> +
+> +		return 0;
+> +	}
+> +
+> +	if (!hw->soc->reg_order && hw->soc->reg_cal &&
+> +	    hw->soc->reg_cal[field].range) {
+>   		rc = &hw->soc->reg_cal[field];
+>   	} else {
+>   		dev_dbg(hw->dev,
+> @@ -369,26 +399,42 @@ static const struct mtk_eint_xt mtk_eint_xt = {
+>   int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
+>   {
+>   	struct device_node *np = pdev->dev.of_node;
+> -	int ret, i, j, count_reg_names;
+> +	int ret, i, count_reg_names;
+> +	unsigned int j, nbase;
+> +	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
+> +	struct resource *res;
+>   
+>   	if (!IS_ENABLED(CONFIG_EINT_MTK))
+>   		return 0;
+>   
+> -	if (!of_property_read_bool(np, "interrupt-controller"))
+> +	if (is_of_node(fwnode) && !of_property_read_bool(np, "interrupt-controller"))
+>   		return -ENODEV;
+>   
+> -	hw->eint = devm_kzalloc_obj(hw->dev, *hw->eint);
+> -	if (!hw->eint)
+> -		return -ENOMEM;
+> +	if (is_of_node(fwnode)) {
+> +		count_reg_names = of_property_count_strings(np, "reg-names");
+> +	} else {
+> +		count_reg_names = 0;
+> +		for (i = 0; i < pdev->num_resources; i++) {
+> +			struct resource *r = &pdev->resource[i];
+>   
+> -	count_reg_names = of_property_count_strings(np, "reg-names");
+> +			if (resource_type(r) == IORESOURCE_MEM)
+> +				count_reg_names++;
+> +		}
+> +	}
+>   	if (count_reg_names < 0)
+>   		return -EINVAL;
+>   
+> -	hw->eint->nbase = count_reg_names - (int)hw->soc->nbase_names;
+> -	if (hw->eint->nbase <= 0)
+> +	/* need at least one EINT bank after the pin register bases */
+> +	if ((unsigned int)count_reg_names <= hw->soc->nbase_names)
+>   		return -EINVAL;
+>   
+> +	hw->eint = devm_kzalloc_obj(hw->dev, *hw->eint);
+> +	if (!hw->eint)
+> +		return -ENOMEM;
+> +
+> +	nbase = (unsigned int)count_reg_names - hw->soc->nbase_names;
+> +	hw->eint->nbase = nbase;
+> +
+>   	hw->eint->base = devm_kmalloc_objs(&pdev->dev, *hw->eint->base,
+>   					   hw->eint->nbase,
+>   					   GFP_KERNEL | __GFP_ZERO);
+> @@ -397,17 +443,32 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
+>   		goto err_free_base;
+>   	}
+>   
+> +	/*
+> +	 * Map the EINT banks with devm_ioremap() so they are unmapped
+> +	 * automatically when the driver is removed or a later probe step
+> +	 * fails. Before, of_iomap()/ioremap() mappings were never unmapped.
+> +	 *
+> +	 * Resource i is entry i of "reg" on DT and of _CRS on ACPI, so one
+> +	 * code path covers both. devm_ioremap() does not reserve the region,
+> +	 * just like the old of_iomap(), so nothing changes for other users of
+> +	 * these addresses.
+> +	 */
+>   	for (i = hw->soc->nbase_names, j = 0; i < count_reg_names; i++, j++) {
+> -		hw->eint->base[j] = of_iomap(np, i);
+> +		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
+> +		hw->eint->base[j] = res ? devm_ioremap(&pdev->dev, res->start,
+> +						       resource_size(res)) : NULL;
+>   		if (!hw->eint->base[j]) {
+>   			ret = -ENOMEM;
+>   			goto err_free_eint;
+>   		}
+>   	}
+>   
+> -	hw->eint->irq = irq_of_parse_and_map(np, 0);
+> -	if (!hw->eint->irq) {
+> -		ret = -EINVAL;
+> +	if (is_of_node(fwnode))
+> +		hw->eint->irq = irq_of_parse_and_map(np, 0);
+> +	else
+> +		hw->eint->irq = platform_get_irq(pdev, 0);
+> +	if (hw->eint->irq <= 0) {
+> +		ret = hw->eint->irq < 0 ? hw->eint->irq : -EINVAL;
+>   		goto err_free_eint;
+>   	}
+>   
+> @@ -420,6 +481,10 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
+>   	hw->eint->hw = hw->soc->eint_hw;
+>   	hw->eint->pctl = hw;
+>   	hw->eint->gpio_xlate = &mtk_eint_xt;
+> +	hw->eint->event_pins = hw->soc->eint_event;
+> +	hw->eint->num_event_pins = hw->soc->total_wake_eints;
+> +	hw->eint->skip_eint_list = hw->soc->skip_eint_list;
+> +	hw->eint->num_skip_eint = hw->soc->n_skip_eint;
+>   
+>   	ret = mtk_eint_do_init(hw->eint, hw->soc->eint_pin);
+>   	if (ret)
+> @@ -428,9 +493,9 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
+>   	return 0;
+>   
+>   err_free_eint:
+> -	for (j = 0; j < hw->eint->nbase; j++) {
+> +	for (j = 0; j < nbase; j++) {
+>   		if (hw->eint->base[j])
+> -			iounmap(hw->eint->base[j]);
+> +			devm_iounmap(&pdev->dev, hw->eint->base[j]);
+>   	}
+>   	devm_kfree(hw->dev, hw->eint->base);
+>   err_free_base:
+> @@ -610,10 +675,15 @@ static int mtk_pinconf_bias_set_pu_pd(struct mtk_pinctrl *hw,
+>   	if (arg == MTK_DISABLE) {
+>   		pu = 0;
+>   		pd = 0;
+> -	} else if ((arg == MTK_ENABLE) && pullup) {
+> +	} else if (arg == MTK_ENABLE && pullup == MTK_BUS_HOLD) {
+> +		if (pd_only)
+> +			return -EINVAL; /* bus-hold needs both PU and PD */
+> +		pu = 1;
+> +		pd = 1;
+> +	} else if ((arg == MTK_ENABLE) && pullup == MTK_PULLUP) {
+>   		pu = 1;
+>   		pd = 0;
+> -	} else if ((arg == MTK_ENABLE) && !pullup) {
+> +	} else if ((arg == MTK_ENABLE) && pullup == MTK_PULLDOWN) {
+>   		pu = 0;
+>   		pd = 1;
+>   	} else {
+> @@ -635,6 +705,12 @@ static int mtk_pinconf_bias_set_pullsel_pullen(struct mtk_pinctrl *hw,
+>   {
+>   	int err, enable;
+>   
+> +	/* Bus-hold is not supported by PULLSEL/PULLEN */
+> +	if (pullup == MTK_BUS_HOLD) {
+> +		err = -EINVAL;
+> +		goto out;
+> +	}
+> +
+>   	if (arg == MTK_DISABLE)
+>   		enable = 0;
+>   	else if (arg == MTK_ENABLE)
+> @@ -660,6 +736,12 @@ static int mtk_pinconf_bias_set_pupd_r1_r0(struct mtk_pinctrl *hw,
+>   {
+>   	int err, r0, r1;
+>   
+> +	/* Bus-hold is not supported by R1R0 */
+> +	if (pullup == MTK_BUS_HOLD) {
+> +		err = -EINVAL;
+> +		goto out;
+> +	}
+> +
+>   	if ((arg == MTK_DISABLE) || (arg == MTK_PUPD_SET_R1R0_00)) {
+>   		pullup = 0;
+>   		r0 = 0;
+> @@ -768,19 +850,50 @@ static int mtk_pinconf_bias_set_pu_pd_rsel(struct mtk_pinctrl *hw,
+>   	return mtk_pinconf_bias_set_pu_pd(hw, desc, pullup, enable, false);
+>   }
+>   
+> +/**
+> + * mtk_pinconf_get_pull_type() - pull designs (MTK_PULL_*_TYPE) of a pin
+> + * @hw: pin controller
+> + * @desc: pin
+> + *
+> + * The pull design comes from the SoC's static pull_type[] table, or is read
+> + * from the pin's own pull type register field (pull_type_reg).
+> + *
+> + * Return: the MTK_PULL_*_TYPE bits to try for @desc. SoCs without any pull
+> + * type information get MTK_PULL_TYPE_MASK (try all designs, as before).
+> + * Pins without a pad or with an unknown pull type get 0 (no bias support).
+> + */
+> +u32 mtk_pinconf_get_pull_type(struct mtk_pinctrl *hw,
+> +			      const struct mtk_pin_desc *desc)
+> +{
+> +	const struct mtk_pin_field_order *f = hw->soc->pull_type_reg;
+> +	u32 val;
+> +
+> +	if (hw->soc->pull_type)
+> +		return hw->soc->pull_type[desc->number];
+> +
+> +	if (!f)
+> +		return MTK_PULL_TYPE_MASK;
+> +
+> +	if (mtk_is_virt_gpio(hw, desc->number) || f->index >= hw->nbase)
+> +		return 0;
+> +
+> +	val = mtk_r32(hw, f->index,
+> +		      f->offset + desc->number * hw->soc->reg_order_stride);
+> +	val = (val >> f->bitpos) & f->mask;
+> +
+> +	return val < hw->soc->n_pull_type_map ? hw->soc->pull_type_map[val] : 0;
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_pinconf_get_pull_type);
+> +
+>   int mtk_pinconf_bias_set_combo(struct mtk_pinctrl *hw,
+>   			       const struct mtk_pin_desc *desc,
+>   			       u32 pullup, u32 arg)
+>   {
+>   	int err = -ENOTSUPP;
+> -	u32 try_all_type;
+> +	u32 try_all_type = mtk_pinconf_get_pull_type(hw, desc);
+>   
+> -	if (hw->soc->pull_type)
+> -		try_all_type = hw->soc->pull_type[desc->number];
+> -	else
+> -		try_all_type = MTK_PULL_TYPE_MASK;
+> -
+> -	if (try_all_type & MTK_PULL_RSEL_TYPE) {
+> +	/* Bus-hold is not supported by the RSEL path, skip it */
+> +	if ((try_all_type & MTK_PULL_RSEL_TYPE) && pullup != MTK_BUS_HOLD) {
+>   		err = mtk_pinconf_bias_set_pu_pd_rsel(hw, desc, pullup, arg);
+>   		if (!err)
+>   			return 0;
+> @@ -873,6 +986,13 @@ static int mtk_pinconf_bias_get_pu_pd_rsel(struct mtk_pinctrl *hw,
+>   			mtk_rsel_get_si_unit(hw, desc, *pullup, rsel, enable);
+>   		else
+>   			*enable = rsel + MTK_PULL_SET_RSEL_000;
+> +	} else if (pu == 1 && pd == 1) {
+> +		/* Keeper (bus-hold) reports pull-up resistance via up-RSEL lookup */
+> +		*pullup = MTK_BUS_HOLD;
+> +		if (hw->rsel_si_unit)
+> +			mtk_rsel_get_si_unit(hw, desc, *pullup, rsel, enable);
+> +		else
+> +			*enable = rsel + MTK_PULL_SET_RSEL_000;
+>   	} else {
+>   		err = -EINVAL;
+>   		goto out;
+> @@ -905,8 +1025,12 @@ static int mtk_pinconf_bias_get_pu_pd(struct mtk_pinctrl *hw,
+>   	} else if (pu == 0 && pd == 1) {
+>   		*pullup = 0;
+>   		*enable = MTK_ENABLE;
+> -	} else
+> +	} else if (pu == 1 && pd == 1) {
+> +		*pullup = MTK_BUS_HOLD;
+> +		*enable = MTK_ENABLE;
+> +	} else {
+>   		err = -EINVAL;
+> +	}
+>   
+>   out:
+>   	return err;
+> @@ -991,12 +1115,7 @@ int mtk_pinconf_bias_get_combo(struct mtk_pinctrl *hw,
+>   			      u32 *pullup, u32 *enable)
+>   {
+>   	int err = -ENOTSUPP;
+> -	u32 try_all_type;
+> -
+> -	if (hw->soc->pull_type)
+> -		try_all_type = hw->soc->pull_type[desc->number];
+> -	else
+> -		try_all_type = MTK_PULL_TYPE_MASK;
+> +	u32 try_all_type = mtk_pinconf_get_pull_type(hw, desc);
+>   
+>   	if (try_all_type & MTK_PULL_RSEL_TYPE) {
+>   		err = mtk_pinconf_bias_get_pu_pd_rsel(hw, desc, pullup, enable);
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.h b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.h
+> index fa7c0ed49346..41010be2b773 100644
+> --- a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.h
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.h
+> @@ -17,6 +17,7 @@
+>   #define MTK_ENABLE     1
+>   #define MTK_PULLDOWN   0
+>   #define MTK_PULLUP     1
+> +#define MTK_BUS_HOLD   2
+>   #define MTK_PULL_PU_PD_TYPE		BIT(0)
+>   #define MTK_PULL_PULLSEL_TYPE		BIT(1)
+>   #define MTK_PULL_PUPD_R1R0_TYPE		BIT(2)
+> @@ -155,6 +156,23 @@ struct mtk_pin_field_calc {
+>   	u8  fixed;
+>   };
+>   
+> +/**
+> + * struct mtk_pin_field_order - pin field at a fixed per-pin stride
+> + * @index:	the index pointing to the entry in the base address list
+> + * @offset:	the register offset relative to the base address, for pin 0
+> + * @mask:	the mask used to filter out the field from the register
+> + * @bitpos:	the start bit relative to the register, for pin 0
+> + *
+> + * Used by SoCs whose per-pin registers are at offset + pin * reg_order_stride.
+> + * A field never crosses a register boundary.
+> + */
+> +struct mtk_pin_field_order {
+> +	u8  index;
+> +	u32 offset;
+> +	u32 mask;
+> +	u8  bitpos;
+> +};
+> +
+>   /**
+>    * struct mtk_pin_rsel - the structure that provides bias resistance selection.
+>    * @s_pin:		the start pin within the rsel range
+> @@ -236,6 +254,15 @@ struct mtk_pin_soc {
+>   	const struct mtk_pin_reg_calc	*reg_cal;
+>   	const struct mtk_pin_desc	*pins;
+>   	unsigned int			npins;
+> +
+> +	/* If set, used instead of reg_cal[] */
+> +	const struct mtk_pin_field_order *reg_order;
+> +	u32				reg_order_stride;
+> +
+> +	/* EINTs configured by firmware that must not be masked at init */
+> +	const unsigned int		*skip_eint_list;
+> +	unsigned int			n_skip_eint;
+> +
+>   	const struct group_desc		*grps;
+>   	unsigned int			ngrps;
+>   	const struct pinfunction	*funcs;
+> @@ -250,6 +277,14 @@ struct mtk_pin_soc {
+>   	const char * const		*base_names;
+>   	unsigned int			nbase_names;
+>   	const unsigned int		*pull_type;
+> +	/*
+> +	 * For SoCs where each pin reports its own pull design in a register
+> +	 * (used when pull_type is NULL): pull_type_reg is that register field,
+> +	 * and pull_type_map[] converts its value to MTK_PULL_*_TYPE.
+> +	 */
+> +	const struct mtk_pin_field_order *pull_type_reg;
+> +	const unsigned int		*pull_type_map;
+> +	unsigned int			n_pull_type_map;
+>   	const struct mtk_pin_rsel	*pin_rsel;
+>   	unsigned int			npin_rsel;
+>   
+> @@ -284,6 +319,10 @@ struct mtk_pin_soc {
+>   	int (*adv_drive_get)(struct mtk_pinctrl *hw,
+>   			     const struct mtk_pin_desc *desc, u32 *val);
+>   
+> +	/* EINTs that can wake the system */
+> +	const unsigned int		*eint_event;
+> +	unsigned int			total_wake_eints;
+> +
+>   	/* Specific driver data */
+>   	void				*driver_data;
+>   };
+> @@ -333,6 +372,8 @@ int mtk_pinconf_bias_set_rev1(struct mtk_pinctrl *hw,
+>   int mtk_pinconf_bias_get_rev1(struct mtk_pinctrl *hw,
+>   			      const struct mtk_pin_desc *desc, bool pullup,
+>   			      int *res);
+> +u32 mtk_pinconf_get_pull_type(struct mtk_pinctrl *hw,
+> +			      const struct mtk_pin_desc *desc);
+>   int mtk_pinconf_bias_set_combo(struct mtk_pinctrl *hw,
+>   				const struct mtk_pin_desc *desc,
+>   				u32 pullup, u32 enable);
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h
+> new file mode 100644
+> index 000000000000..cac25af38110
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h
+> @@ -0,0 +1,2296 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright (C) 2025 MediaTek Inc.
+> + *
+> + */
+> +
+> +#ifndef __PINCTRL_MTK_MT8901_H
+> +#define __PINCTRL_MTK_MT8901_H
+> +
+> +#include "pinctrl-paris.h"
+> +
+> +#define INVALID_BASE	0xFF
+> +
+> +static const struct mtk_pin_desc mtk_pins_mt8901[] = {
+> +	MTK_PIN(
+> +		0, "GPIO0",
+> +		MTK_EINT_FUNCTION(0, 0),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO0"),
+> +		MTK_FUNCTION(1, "O:ESPI_SCK")
+> +	),
+> +	MTK_PIN(
+> +		1, "GPIO1",
+> +		MTK_EINT_FUNCTION(0, 1),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO1"),
+> +		MTK_FUNCTION(1, "B1_ESPI_IO0")
+> +	),
+> +	MTK_PIN(
+> +		2, "GPIO2",
+> +		MTK_EINT_FUNCTION(0, 2),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO2"),
+> +		MTK_FUNCTION(1, "B1_ESPI_IO1")
+> +	),
+> +	MTK_PIN(
+> +		3, "GPIO3",
+> +		MTK_EINT_FUNCTION(0, 3),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO3"),
+> +		MTK_FUNCTION(1, "B1_ESPI_IO2")
+> +	),
+> +	MTK_PIN(
+> +		4, "GPIO4",
+> +		MTK_EINT_FUNCTION(0, 4),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO4"),
+> +		MTK_FUNCTION(1, "B1_ESPI_IO3")
+> +	),
+> +	MTK_PIN(
+> +		5, "GPIO5",
+> +		MTK_EINT_FUNCTION(0, 5),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO5"),
+> +		MTK_FUNCTION(1, "O_ESPI_CSN")
+> +	),
+> +	MTK_PIN(
+> +		6, "GPIO6",
+> +		MTK_EINT_FUNCTION(0, 6),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO6"),
+> +		MTK_FUNCTION(1, "O_ESPI_RESET_O"),
+> +		MTK_FUNCTION(2, "I1_ESPI_RESET_I")
+> +	),
+> +	MTK_PIN(
+> +		7, "GPIO7",
+> +		MTK_EINT_FUNCTION(0, 7),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO7"),
+> +		MTK_FUNCTION(1, "I1_ESPI_ALERT")
+> +	),
+> +	MTK_PIN(
+> +		8, "GPIO8",
+> +		MTK_EINT_FUNCTION(0, 8),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO8"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL3"),
+> +		MTK_FUNCTION(2, "B1_DISP_SCL2"),
+> +		MTK_FUNCTION(4, "O_PMSR_SMAP"),
+> +		MTK_FUNCTION(6, "O_MD32_0_TXD"),
+> +		MTK_FUNCTION(7, "O_MD32_1_TXD")
+> +	),
+> +	MTK_PIN(
+> +		9, "GPIO9",
+> +		MTK_EINT_FUNCTION(0, 9),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO9"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA3"),
+> +		MTK_FUNCTION(2, "B1_DISP_SDA2"),
+> +		MTK_FUNCTION(4, "O_PMSR_SMAP_MAX"),
+> +		MTK_FUNCTION(6, "I1_MD32_0_RXD"),
+> +		MTK_FUNCTION(7, "I1_MD32_1_RXD")
+> +	),
+> +	MTK_PIN(
+> +		10, "GPIO10",
+> +		MTK_EINT_FUNCTION(0, 10),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO10"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL4"),
+> +		MTK_FUNCTION(2, "B1_DISP_SCL2"),
+> +		MTK_FUNCTION(4, "O_PMSR_SMAP_MAX_W"),
+> +		MTK_FUNCTION(6, "O_MD32_0_GPIO0"),
+> +		MTK_FUNCTION(7, "O_MD32_1_GPIO0")
+> +	),
+> +	MTK_PIN(
+> +		11, "GPIO11",
+> +		MTK_EINT_FUNCTION(0, 11),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO11"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA4"),
+> +		MTK_FUNCTION(2, "B1_DISP_SDA2")
+> +	),
+> +	MTK_PIN(
+> +		12, "GPIO12",
+> +		MTK_EINT_FUNCTION(0, 12),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO12"),
+> +		MTK_FUNCTION(1, "B0_SPMI_M_SCL"),
+> +		MTK_FUNCTION(2, "B0_TP_GPIO31_AO")
+> +	),
+> +	MTK_PIN(
+> +		13, "GPIO13",
+> +		MTK_EINT_FUNCTION(0, 13),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO13"),
+> +		MTK_FUNCTION(1, "B0_SPMI_M_SDA"),
+> +		MTK_FUNCTION(2, "B0_TP_GPIO6_AO")
+> +	),
+> +	MTK_PIN(
+> +		14, "GPIO14",
+> +		MTK_EINT_FUNCTION(0, 14),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO14"),
+> +		MTK_FUNCTION(1, "I0_DPAUX_HPD_IN_2"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A0")
+> +	),
+> +	MTK_PIN(
+> +		15, "GPIO15",
+> +		MTK_EINT_FUNCTION(0, 15),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO15"),
+> +		MTK_FUNCTION(1, "I0_DPAUX_HPD_IN_3"),
+> +		MTK_FUNCTION(2, "B0_TP_GPIO25_AO"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A1")
+> +	),
+> +	MTK_PIN(
+> +		16, "GPIO16",
+> +		MTK_EINT_FUNCTION(0, 16),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO16"),
+> +		MTK_FUNCTION(1, "O_USB4_L_TCPC_RESET"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A18")
+> +	),
+> +	MTK_PIN(
+> +		17, "GPIO17",
+> +		MTK_EINT_FUNCTION(0, 17),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO17"),
+> +		MTK_FUNCTION(1, "B0_SPMI_P_SCL")
+> +	),
+> +	MTK_PIN(
+> +		18, "GPIO18",
+> +		MTK_EINT_FUNCTION(0, 18),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO18"),
+> +		MTK_FUNCTION(1, "B0_SPMI_P_SDA")
+> +	),
+> +	MTK_PIN(
+> +		19, "GPIO19",
+> +		MTK_EINT_FUNCTION(0, 19),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO19"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO29_AO")
+> +	),
+> +	MTK_PIN(
+> +		20, "GPIO20",
+> +		MTK_EINT_FUNCTION(0, 20),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO20"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO30_AO")
+> +	),
+> +	MTK_PIN(
+> +		21, "GPIO21",
+> +		MTK_EINT_FUNCTION(0, 21),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO21"),
+> +		MTK_FUNCTION(1, "B1_PROCHOT")
+> +	),
+> +	MTK_PIN(
+> +		22, "GPIO22",
+> +		MTK_EINT_FUNCTION(0, 22),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO22"),
+> +		MTK_FUNCTION(1, "I0_RTC32K_CK")
+> +	),
+> +	MTK_PIN(
+> +		23, "GPIO23",
+> +		MTK_EINT_FUNCTION(0, 23),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO23"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO0_AO")
+> +	),
+> +	MTK_PIN(
+> +		24, "GPIO24",
+> +		MTK_EINT_FUNCTION(0, 24),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO24"),
+> +		MTK_FUNCTION(2, "B0_TP_GPIO1_AO"),
+> +		MTK_FUNCTION(3, "O_CMMCLK1"),
+> +		MTK_FUNCTION(4, "O_SROOT_GPIO_O"),
+> +		MTK_FUNCTION(5, "O_MD32_10_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32_11_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A3")
+> +	),
+> +	MTK_PIN(
+> +		25, "GPIO25",
+> +		MTK_EINT_FUNCTION(0, 25),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO25"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO2_AO"),
+> +		MTK_FUNCTION(2, "I0_VBUSVALID_0P"),
+> +		MTK_FUNCTION(4, "I0_SROOT_GPIO_I"),
+> +		MTK_FUNCTION(5, "I1_MD32_10_RXD"),
+> +		MTK_FUNCTION(6, "I1_MD32_11_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A4")
+> +	),
+> +	MTK_PIN(
+> +		26, "GPIO26",
+> +		MTK_EINT_FUNCTION(0, 26),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO26"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO3_AO"),
+> +		MTK_FUNCTION(5, "O_MD32_12_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32_13_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A5")
+> +	),
+> +	MTK_PIN(
+> +		27, "GPIO27",
+> +		MTK_EINT_FUNCTION(0, 27),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO27"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO4_AO"),
+> +		MTK_FUNCTION(5, "I1_MD32_12_RXD"),
+> +		MTK_FUNCTION(6, "I1_MD32_13_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A6")
+> +	),
+> +	MTK_PIN(
+> +		28, "GPIO28",
+> +		MTK_EINT_FUNCTION(0, 28),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO28"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO5_AO"),
+> +		MTK_FUNCTION(5, "O_MD32_12_GPIO0"),
+> +		MTK_FUNCTION(6, "O_MD32_13_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A7")
+> +	),
+> +	MTK_PIN(
+> +		29, "GPIO29",
+> +		MTK_EINT_FUNCTION(0, 29),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO29"),
+> +		MTK_FUNCTION(1, "B1_THERMTRIP")
+> +	),
+> +	MTK_PIN(
+> +		30, "GPIO30",
+> +		MTK_EINT_FUNCTION(0, 30),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO30"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO7_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK0"),
+> +		MTK_FUNCTION(4, "I0_CLUSTER0_SLV_CPUEB_JTAG_TRSTN"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER1_SLV_CPUEB_JTAG_TRSTN"),
+> +		MTK_FUNCTION(6, "I0_OSROOT_GPIO_I"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A8")
+> +	),
+> +	MTK_PIN(
+> +		31, "GPIO31",
+> +		MTK_EINT_FUNCTION(0, 31),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO31"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO8_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK1"),
+> +		MTK_FUNCTION(4, "I1_CLUSTER0_SLV_CPUEB_JTAG_TMS"),
+> +		MTK_FUNCTION(5, "I1_CLUSTER1_SLV_CPUEB_JTAG_TMS"),
+> +		MTK_FUNCTION(6, "O_OSROOT_GPIO_O"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A9")
+> +	),
+> +	MTK_PIN(
+> +		32, "GPIO32",
+> +		MTK_EINT_FUNCTION(0, 32),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO32"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO9_AO"),
+> +		MTK_FUNCTION(5, "O_SROOT_UTX"),
+> +		MTK_FUNCTION(6, "I1_TP_UCTS1_VLP"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A10")
+> +	),
+> +	MTK_PIN(
+> +		33, "GPIO33",
+> +		MTK_EINT_FUNCTION(0, 33),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO33"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO10_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK2"),
+> +		MTK_FUNCTION(3, "I0_VBUSVALID_1P"),
+> +		MTK_FUNCTION(4, "I1_CLUSTER0_SLV_CPUEB_JTAG_TCK"),
+> +		MTK_FUNCTION(5, "I1_CLUSTER1_SLV_CPUEB_JTAG_TCK"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TCK"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TCK")
+> +	),
+> +	MTK_PIN(
+> +		34, "GPIO34",
+> +		MTK_EINT_FUNCTION(0, 34),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO34"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO11_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK4"),
+> +		MTK_FUNCTION(3, "I0_VBUSVALID_3P"),
+> +		MTK_FUNCTION(4, "I1_CLUSTER0_SLV_CPUEB_JTAG_TDI"),
+> +		MTK_FUNCTION(5, "I1_CLUSTER1_SLV_CPUEB_JTAG_TDI"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TDI"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TDI")
+> +	),
+> +	MTK_PIN(
+> +		35, "GPIO35",
+> +		MTK_EINT_FUNCTION(0, 35),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO35"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO12_AO"),
+> +		MTK_FUNCTION(2, "O_SCP_PWM_1_VLP"),
+> +		MTK_FUNCTION(4, "O_CLUSTER0_SLV_CPUEB_JTAG_TDO"),
+> +		MTK_FUNCTION(5, "O_CLUSTER1_SLV_CPUEB_JTAG_TDO"),
+> +		MTK_FUNCTION(6, "O_SROOT_TDO"),
+> +		MTK_FUNCTION(7, "O_OSROOT_TDO")
+> +	),
+> +	MTK_PIN(
+> +		36, "GPIO36",
+> +		MTK_EINT_FUNCTION(0, 36),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO36"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO22_AO"),
+> +		MTK_FUNCTION(5, "I1_SROOT_URX"),
+> +		MTK_FUNCTION(6, "O_TP_URTS1_VLP"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A31")
+> +	),
+> +	MTK_PIN(
+> +		37, "GPIO37",
+> +		MTK_EINT_FUNCTION(0, 37),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO37"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO23_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK3"),
+> +		MTK_FUNCTION(4, "O_SCP_PWM_2_VLP"),
+> +		MTK_FUNCTION(6, "O_MD32_5_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A11")
+> +	),
+> +	MTK_PIN(
+> +		38, "GPIO38",
+> +		MTK_EINT_FUNCTION(0, 38),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO38"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO24_AO"),
+> +		MTK_FUNCTION(2, "O_SCP_VREQ_VAO")
+> +	),
+> +	MTK_PIN(
+> +		39, "GPIO39",
+> +		MTK_EINT_FUNCTION(0, 39),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO39"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO13_AO"),
+> +		MTK_FUNCTION(2, "O_SCP_PWM_2_VLP"),
+> +		MTK_FUNCTION(3, "O_CMMCLK0"),
+> +		MTK_FUNCTION(4, "I0_VBUSVALID_2P"),
+> +		MTK_FUNCTION(5, "O_MD32_10_GPIO0"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TMS"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TMS")
+> +	),
+> +	MTK_PIN(
+> +		40, "GPIO40",
+> +		MTK_EINT_FUNCTION(0, 40),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO40"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO14_AO"),
+> +		MTK_FUNCTION(2, "I0_VBUSVALID_1P"),
+> +		MTK_FUNCTION(3, "O_URTS2"),
+> +		MTK_FUNCTION(4, "O_TP_URTS2_VLP"),
+> +		MTK_FUNCTION(5, "O_SPMI_P_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "I1_MD32_5_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A13")
+> +	),
+> +	MTK_PIN(
+> +		41, "GPIO41",
+> +		MTK_EINT_FUNCTION(0, 41),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO41"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO15_AO"),
+> +		MTK_FUNCTION(2, "I0_VBUSVALID_0P"),
+> +		MTK_FUNCTION(3, "I1_UCTS2"),
+> +		MTK_FUNCTION(4, "I1_TP_UCTS2_VLP"),
+> +		MTK_FUNCTION(5, "O_SPMI_S_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "O_MD32_5_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A12")
+> +	),
+> +	MTK_PIN(
+> +		42, "GPIO42",
+> +		MTK_EINT_FUNCTION(0, 42),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO42"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO16_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK3"),
+> +		MTK_FUNCTION(3, "O_UTXD2"),
+> +		MTK_FUNCTION(4, "O_TP_UTXD2_VLP"),
+> +		MTK_FUNCTION(5, "O_SPMI_M_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "I0_SROOT_NTRST"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_NTRST")
+> +	),
+> +	MTK_PIN(
+> +		43, "GPIO43",
+> +		MTK_EINT_FUNCTION(0, 43),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO43"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO17_AO"),
+> +		MTK_FUNCTION(2, "O_CMMCLK4"),
+> +		MTK_FUNCTION(3, "I1_URXD2"),
+> +		MTK_FUNCTION(4, "I1_TP_URXD2_VLP"),
+> +		MTK_FUNCTION(5, "O_MD32_4_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32PCM_UTXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		44, "GPIO44",
+> +		MTK_EINT_FUNCTION(0, 44),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO44"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO18_AO"),
+> +		MTK_FUNCTION(2, "I1_TP_UCTS2_VLP"),
+> +		MTK_FUNCTION(3, "I1_UCTS2"),
+> +		MTK_FUNCTION(5, "I1_MD32_4_RXD"),
+> +		MTK_FUNCTION(6, "I1_MD32PCM_URXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		45, "GPIO45",
+> +		MTK_EINT_FUNCTION(0, 45),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO45"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO19_AO"),
+> +		MTK_FUNCTION(2, "O_TP_URTS2_VLP"),
+> +		MTK_FUNCTION(3, "O_URTS2"),
+> +		MTK_FUNCTION(5, "O_MD32_4_GPIO0"),
+> +		MTK_FUNCTION(6, "O_MD32_11_GPIO0")
+> +	),
+> +	MTK_PIN(
+> +		46, "GPIO46",
+> +		MTK_EINT_FUNCTION(0, 46),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO46"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO20_AO"),
+> +		MTK_FUNCTION(2, "I0_VBUSVALID_2P"),
+> +		MTK_FUNCTION(3, "O_SCP_VREQ_VAO"),
+> +		MTK_FUNCTION(4, "O_SCP_PWM_1_VLP"),
+> +		MTK_FUNCTION(5, "O_SROOT_GPIO_O"),
+> +		MTK_FUNCTION(6, "O_OSROOT_GPIO_O")
+> +	),
+> +	MTK_PIN(
+> +		47, "GPIO47",
+> +		MTK_EINT_FUNCTION(0, 47),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO47"),
+> +		MTK_FUNCTION(1, "B0_TP_GPIO21_AO"),
+> +		MTK_FUNCTION(2, "I0_VBUSVALID_3P"),
+> +		MTK_FUNCTION(3, "O_CMMCLK2"),
+> +		MTK_FUNCTION(5, "I0_SROOT_GPIO_I"),
+> +		MTK_FUNCTION(6, "I0_OSROOT_GPIO_I"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A2")
+> +	),
+> +	MTK_PIN(
+> +		48, "GPIO48",
+> +		MTK_EINT_FUNCTION(0, 48),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO48"),
+> +		MTK_FUNCTION(1, "O_UTXD0"),
+> +		MTK_FUNCTION(2, "O_TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(6, "O_ADSP_UTXD0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A19")
+> +	),
+> +	MTK_PIN(
+> +		49, "GPIO49",
+> +		MTK_EINT_FUNCTION(0, 49),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO49"),
+> +		MTK_FUNCTION(1, "I1_URXD0"),
+> +		MTK_FUNCTION(2, "I1_TP_URXD1_VLP"),
+> +		MTK_FUNCTION(6, "I1_ADSP_URXD0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A20")
+> +	),
+> +	MTK_PIN(
+> +		50, "GPIO50",
+> +		MTK_EINT_FUNCTION(0, 50),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO50"),
+> +		MTK_FUNCTION(1, "O_TP_UTXD2_VLP"),
+> +		MTK_FUNCTION(2, "O_UTXD2"),
+> +		MTK_FUNCTION(4, "B0_TP_GPIO26_AO"),
+> +		MTK_FUNCTION(5, "O_TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(7, "O_SROOT_UTX")
+> +	),
+> +	MTK_PIN(
+> +		51, "GPIO51",
+> +		MTK_EINT_FUNCTION(0, 51),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO51"),
+> +		MTK_FUNCTION(1, "I1_TP_URXD2_VLP"),
+> +		MTK_FUNCTION(2, "I1_URXD2"),
+> +		MTK_FUNCTION(4, "B0_TP_GPIO27_AO"),
+> +		MTK_FUNCTION(5, "I1_TP_URXD1_VLP"),
+> +		MTK_FUNCTION(7, "I1_SROOT_URX")
+> +	),
+> +	MTK_PIN(
+> +		52, "GPIO52",
+> +		MTK_EINT_FUNCTION(0, 52),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO52"),
+> +		MTK_FUNCTION(1, "B1_USB4_L_PD_SCL"),
+> +		MTK_FUNCTION(7, "O_ADSP_UTXD0")
+> +	),
+> +	MTK_PIN(
+> +		53, "GPIO53",
+> +		MTK_EINT_FUNCTION(0, 53),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO53"),
+> +		MTK_FUNCTION(1, "B1_USB4_L_PD_SDA"),
+> +		MTK_FUNCTION(5, "O_MD32_7_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32_6_TXD"),
+> +		MTK_FUNCTION(7, "I1_ADSP_URXD0")
+> +	),
+> +	MTK_PIN(
+> +		54, "GPIO54",
+> +		MTK_EINT_FUNCTION(0, 54),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO54"),
+> +		MTK_FUNCTION(1, "B1_USB4_R_PD_SCL"),
+> +		MTK_FUNCTION(4, "I1_CKM_SCL"),
+> +		MTK_FUNCTION(5, "I1_MD32_7_RXD"),
+> +		MTK_FUNCTION(6, "I1_USB4_L_PAR_SCL"),
+> +		MTK_FUNCTION(7, "O_PBUD_CTRL_UTXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		55, "GPIO55",
+> +		MTK_EINT_FUNCTION(0, 55),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO55"),
+> +		MTK_FUNCTION(1, "B1_USB4_R_PD_SDA"),
+> +		MTK_FUNCTION(4, "B1_CKM_SDA"),
+> +		MTK_FUNCTION(5, "O_MD32_7_GPIO0"),
+> +		MTK_FUNCTION(6, "B1_USB4_L_PAR_SDA"),
+> +		MTK_FUNCTION(7, "I1_PBUD_CTRL_URXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		56, "GPIO56",
+> +		MTK_EINT_FUNCTION(0, 56),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO56"),
+> +		MTK_FUNCTION(1, "B0_SPMI_S_SCL")
+> +	),
+> +	MTK_PIN(
+> +		57, "GPIO57",
+> +		MTK_EINT_FUNCTION(0, 57),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO57"),
+> +		MTK_FUNCTION(1, "B0_SPMI_S_SDA")
+> +	),
+> +	MTK_PIN(
+> +		58, "GPIO58",
+> +		MTK_EINT_FUNCTION(0, 58),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO58"),
+> +		MTK_FUNCTION(1, "O_WATCHDOG")
+> +	),
+> +	MTK_PIN(
+> +		59, "GPIO59",
+> +		MTK_EINT_FUNCTION(0, 59),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO59"),
+> +		MTK_FUNCTION(1, "B0_PAD_RESET_DRAM_0")
+> +	),
+> +	MTK_PIN(
+> +		60, "GPIO60",
+> +		MTK_EINT_FUNCTION(0, 60),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO60"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL0"),
+> +		MTK_FUNCTION(5, "O_MD32_2_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32_3_TXD")
+> +	),
+> +	MTK_PIN(
+> +		61, "GPIO61",
+> +		MTK_EINT_FUNCTION(0, 61),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO61"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA0"),
+> +		MTK_FUNCTION(5, "I1_MD32_2_RXD"),
+> +		MTK_FUNCTION(6, "I1_MD32_3_RXD")
+> +	),
+> +	MTK_PIN(
+> +		62, "GPIO62",
+> +		MTK_EINT_FUNCTION(0, 62),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO62"),
+> +		MTK_FUNCTION(1, "I0_DMIC0_DAT"),
+> +		MTK_FUNCTION(6, "O_TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B0")
+> +	),
+> +	MTK_PIN(
+> +		63, "GPIO63",
+> +		MTK_EINT_FUNCTION(0, 63),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO63"),
+> +		MTK_FUNCTION(1, "O_DMIC0_CLK"),
+> +		MTK_FUNCTION(6, "I1_TP_URXD1_VLP"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B1")
+> +	),
+> +	MTK_PIN(
+> +		64, "GPIO64",
+> +		MTK_EINT_FUNCTION(0, 64),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO64"),
+> +		MTK_FUNCTION(1, "I0_DMIC1_DAT"),
+> +		MTK_FUNCTION(5, "O_MD32_2_GPIO0"),
+> +		MTK_FUNCTION(6, "O_MD32_3_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B2")
+> +	),
+> +	MTK_PIN(
+> +		65, "GPIO65",
+> +		MTK_EINT_FUNCTION(0, 65),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO65"),
+> +		MTK_FUNCTION(1, "O_DMIC1_CLK"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B3")
+> +	),
+> +	MTK_PIN(
+> +		66, "GPIO66",
+> +		MTK_EINT_FUNCTION(0, 66),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO66"),
+> +		MTK_FUNCTION(1, "O_SOUNDWIRE0_CK"),
+> +		MTK_FUNCTION(3, "I1_TP_UCTS0_VLP"),
+> +		MTK_FUNCTION(4, "O_SPI_HID_IRQ_S_MON0"),
+> +		MTK_FUNCTION(7, "O_VADSP_UTXD0")
+> +	),
+> +	MTK_PIN(
+> +		67, "GPIO67",
+> +		MTK_EINT_FUNCTION(0, 67),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO67"),
+> +		MTK_FUNCTION(1, "B0_SOUNDWIRE0_D0"),
+> +		MTK_FUNCTION(3, "O_TP_URTS0_VLP"),
+> +		MTK_FUNCTION(7, "I1_VADSP_URXD0")
+> +	),
+> +	MTK_PIN(
+> +		68, "GPIO68",
+> +		MTK_EINT_FUNCTION(0, 68),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO68"),
+> +		MTK_FUNCTION(1, "O_SCP_PWM_0_VLP"),
+> +		MTK_FUNCTION(2, "O_PWM_VLP"),
+> +		MTK_FUNCTION(3, "B0_TP_GPIO28_AO")
+> +	),
+> +	MTK_PIN(
+> +		69, "GPIO69",
+> +		MTK_EINT_FUNCTION(0, 69),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO69"),
+> +		MTK_FUNCTION(1, "B0_PAD_RESET_DRAM_8")
+> +	),
+> +	MTK_PIN(
+> +		70, "GPIO70",
+> +		MTK_EINT_FUNCTION(0, 70),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO70"),
+> +		MTK_FUNCTION(1, "B1_SCP_SCL0"),
+> +		MTK_FUNCTION(4, "I0_VADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(5, "I1_PCIE4_USB3_PAR_SCL"),
+> +		MTK_FUNCTION(6, "I1_SCP_JTAG0_TCK_VLP"),
+> +		MTK_FUNCTION(7, "B1_SROOT_SCL")
+> +	),
+> +	MTK_PIN(
+> +		71, "GPIO71",
+> +		MTK_EINT_FUNCTION(0, 71),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO71"),
+> +		MTK_FUNCTION(1, "B1_SCP_SDA0"),
+> +		MTK_FUNCTION(4, "I1_VADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(5, "B1_PCIE4_USB3_PAR_SDA"),
+> +		MTK_FUNCTION(6, "B1_SCP_JTAG0_TMS_VLP"),
+> +		MTK_FUNCTION(7, "B1_SROOT_SDA")
+> +	),
+> +	MTK_PIN(
+> +		72, "GPIO72",
+> +		MTK_EINT_FUNCTION(0, 72),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO72"),
+> +		MTK_FUNCTION(1, "B1_SCP_SCL2"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1_VADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(5, "I1_PCIE5_PAR_SCL"),
+> +		MTK_FUNCTION(6, "I1_SCP_JTAG0_TDI_VLP"),
+> +		MTK_FUNCTION(7, "O_OSROOT_UTX")
+> +	),
+> +	MTK_PIN(
+> +		73, "GPIO73",
+> +		MTK_EINT_FUNCTION(0, 73),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO73"),
+> +		MTK_FUNCTION(1, "B1_SCP_SDA2"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_AO_SDA"),
+> +		MTK_FUNCTION(4, "O_VADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(5, "B1_PCIE5_PAR_SDA"),
+> +		MTK_FUNCTION(6, "O_SCP_JTAG0_TDO_VLP"),
+> +		MTK_FUNCTION(7, "I1_OSROOT_URX")
+> +	),
+> +	MTK_PIN(
+> +		74, "GPIO74",
+> +		MTK_EINT_FUNCTION(0, 74),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO74"),
+> +		MTK_FUNCTION(1, "I0_SCP_SPIS0_SCL"),
+> +		MTK_FUNCTION(2, "O_SPI2_CLK"),
+> +		MTK_FUNCTION(3, "O_SCP_SPIM0_CK"),
+> +		MTK_FUNCTION(4, "I1_SPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(5, "I1_SSPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TCK")
+> +	),
+> +	MTK_PIN(
+> +		75, "GPIO75",
+> +		MTK_EINT_FUNCTION(0, 75),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO75"),
+> +		MTK_FUNCTION(1, "B0_SCP_SPIS0_SIO0"),
+> +		MTK_FUNCTION(2, "B0_SPI2_MI"),
+> +		MTK_FUNCTION(3, "B0_SCP_SPIM0_SIO0"),
+> +		MTK_FUNCTION(4, "I1_SPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(5, "I1_SSPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TDI")
+> +	),
+> +	MTK_PIN(
+> +		76, "GPIO76",
+> +		MTK_EINT_FUNCTION(0, 76),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO76"),
+> +		MTK_FUNCTION(1, "B0_SCP_SPIS0_SIO1"),
+> +		MTK_FUNCTION(2, "B0_SPI2_MO"),
+> +		MTK_FUNCTION(3, "B0_SCP_SPIM0_SIO1"),
+> +		MTK_FUNCTION(4, "B1_SPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(5, "O_SSPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(6, "O_PBUD_CTRL_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(7, "O_OSROOT_TDO")
+> +	),
+> +	MTK_PIN(
+> +		77, "GPIO77",
+> +		MTK_EINT_FUNCTION(0, 77),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO77"),
+> +		MTK_FUNCTION(1, "B0_SCP_SPIS0_SIO2"),
+> +		MTK_FUNCTION(2, "B0_SPI2_WP"),
+> +		MTK_FUNCTION(3, "B0_SCP_SPIM0_SIO2"),
+> +		MTK_FUNCTION(4, "I1_SPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(5, "I1_SSPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_TMS")
+> +	),
+> +	MTK_PIN(
+> +		78, "GPIO78",
+> +		MTK_EINT_FUNCTION(0, 78),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO78"),
+> +		MTK_FUNCTION(1, "B0_SCP_SPIS0_SIO3"),
+> +		MTK_FUNCTION(2, "B0_SPI2_HOLD"),
+> +		MTK_FUNCTION(3, "B0_SCP_SPIM0_SIO3"),
+> +		MTK_FUNCTION(4, "I0_SPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(5, "I0_SSPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(6, "I0_PBUD_CTRL_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(7, "I0_OSROOT_NTRST")
+> +	),
+> +	MTK_PIN(
+> +		79, "GPIO79",
+> +		MTK_EINT_FUNCTION(0, 79),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO79"),
+> +		MTK_FUNCTION(1, "I1_SCP_SPIS0_CS"),
+> +		MTK_FUNCTION(2, "O_SPI2_CSB"),
+> +		MTK_FUNCTION(3, "O_SCP_SPIM0_CS"),
+> +		MTK_FUNCTION(4, "I1_VADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0_SCP_JTAG0_TRSTN_VLP")
+> +	),
+> +	MTK_PIN(
+> +		80, "GPIO80",
+> +		MTK_EINT_FUNCTION(0, 80),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO80"),
+> +		MTK_FUNCTION(1, "O_SPI0_CLK"),
+> +		MTK_FUNCTION(2, "B0_SPI0_OSROOT_CLK"),
+> +		MTK_FUNCTION(4, "I1_SSPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(5, "I0_VADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(6, "I1_SPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(7, "I1_SCP_JTAG0_TCK_VLP")
+> +	),
+> +	MTK_PIN(
+> +		81, "GPIO81",
+> +		MTK_EINT_FUNCTION(0, 81),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO81"),
+> +		MTK_FUNCTION(1, "B0_SPI0_MI"),
+> +		MTK_FUNCTION(2, "I0_SPI0_OSROOT_MI"),
+> +		MTK_FUNCTION(4, "I1_SSPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(5, "I1_VADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(6, "I1_SPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(7, "I1_SCP_JTAG0_TDI_VLP")
+> +	),
+> +	MTK_PIN(
+> +		82, "GPIO82",
+> +		MTK_EINT_FUNCTION(0, 82),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO82"),
+> +		MTK_FUNCTION(1, "B0_SPI0_MO"),
+> +		MTK_FUNCTION(2, "O_SPI0_OSROOT_MO"),
+> +		MTK_FUNCTION(4, "O_SSPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(5, "O_VADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(6, "B1_SPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(7, "O_SCP_JTAG0_TDO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		83, "GPIO83",
+> +		MTK_EINT_FUNCTION(0, 83),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO83"),
+> +		MTK_FUNCTION(1, "O_SPI0_CSB0"),
+> +		MTK_FUNCTION(2, "O_SPI0_OSROOT_CSB"),
+> +		MTK_FUNCTION(4, "I1_SSPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(5, "I1_VADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(6, "I1_SPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(7, "B1_SCP_JTAG0_TMS_VLP")
+> +	),
+> +	MTK_PIN(
+> +		84, "GPIO84",
+> +		MTK_EINT_FUNCTION(0, 84),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO84"),
+> +		MTK_FUNCTION(1, "O_SPI0_CSB1"),
+> +		MTK_FUNCTION(4, "I0_SSPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(5, "I1_VADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0_SPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(7, "I0_SCP_JTAG0_TRSTN_VLP")
+> +	),
+> +	MTK_PIN(
+> +		85, "GPIO85",
+> +		MTK_EINT_FUNCTION(0, 85),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO85"),
+> +		MTK_FUNCTION(1, "O_DISP_PWM"),
+> +		MTK_FUNCTION(4, "B1_U4CP_JTAG_TMS"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_1"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_1"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A21")
+> +	),
+> +	MTK_PIN(
+> +		86, "GPIO86",
+> +		MTK_EINT_FUNCTION(0, 86),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO86"),
+> +		MTK_FUNCTION(1, "O_DISP_BL_EN"),
+> +		MTK_FUNCTION(4, "I1_U4CP_JTAG_TDI"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_1"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_1"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A22")
+> +	),
+> +	MTK_PIN(
+> +		87, "GPIO87",
+> +		MTK_EINT_FUNCTION(0, 87),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO87"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N_1"),
+> +		MTK_FUNCTION(4, "O_U4CP_JTAG_TDO"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_2"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_2"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A23")
+> +	),
+> +	MTK_PIN(
+> +		88, "GPIO88",
+> +		MTK_EINT_FUNCTION(0, 88),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO88"),
+> +		MTK_FUNCTION(1, "B1_DISP_SCL1"),
+> +		MTK_FUNCTION(4, "I1_U4CP_JTAG_TCK"),
+> +		MTK_FUNCTION(5, "I1_EDP0_SCL"),
+> +		MTK_FUNCTION(6, "I1_HDMITX_DBG_I2C_SCL")
+> +	),
+> +	MTK_PIN(
+> +		89, "GPIO89",
+> +		MTK_EINT_FUNCTION(0, 89),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO89"),
+> +		MTK_FUNCTION(1, "B1_DISP_SDA1"),
+> +		MTK_FUNCTION(4, "I0_U4CP_JTAG_TRSTN"),
+> +		MTK_FUNCTION(5, "B1_EDP0_SDA"),
+> +		MTK_FUNCTION(6, "B1_HDMITX_DBG_I2C_SDA")
+> +	),
+> +	MTK_PIN(
+> +		90, "GPIO90",
+> +		MTK_EINT_FUNCTION(0, 90),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO90"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N2"),
+> +		MTK_FUNCTION(4, "O_CLKM0_C"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_2"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_2"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A24")
+> +	),
+> +	MTK_PIN(
+> +		91, "GPIO91",
+> +		MTK_EINT_FUNCTION(0, 91),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO91"),
+> +		MTK_FUNCTION(1, "I0_DPAUX_HPD_IN_4"),
+> +		MTK_FUNCTION(4, "O_CLKM1_C"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_3"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_3"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A25")
+> +	),
+> +	MTK_PIN(
+> +		92, "GPIO92",
+> +		MTK_EINT_FUNCTION(0, 92),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO92"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL5"),
+> +		MTK_FUNCTION(2, "O_TP_UTXD0_VLP"),
+> +		MTK_FUNCTION(3, "O_SSPM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(4, "O_TSFDC_FOUT"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_3"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_3"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A26")
+> +	),
+> +	MTK_PIN(
+> +		93, "GPIO93",
+> +		MTK_EINT_FUNCTION(0, 93),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO93"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA5"),
+> +		MTK_FUNCTION(2, "I1_TP_URXD0_VLP"),
+> +		MTK_FUNCTION(3, "I1_SSPM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(4, "O_TSFDC_SDO"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_4"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_4"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A27")
+> +	),
+> +	MTK_PIN(
+> +		94, "GPIO94",
+> +		MTK_EINT_FUNCTION(0, 94),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO94"),
+> +		MTK_FUNCTION(1, "O_CMFLASH0"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_26M"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_4"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_4"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A28")
+> +	),
+> +	MTK_PIN(
+> +		95, "GPIO95",
+> +		MTK_EINT_FUNCTION(0, 95),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO95"),
+> +		MTK_FUNCTION(1, "O_CMFLASH1"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SCF"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_5"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_5"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A29")
+> +	),
+> +	MTK_PIN(
+> +		96, "GPIO96",
+> +		MTK_EINT_FUNCTION(0, 96),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO96"),
+> +		MTK_FUNCTION(1, "O_CMVREF0"),
+> +		MTK_FUNCTION(2, "O_CMFLASH1"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SCK"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_5"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_5"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A30")
+> +	),
+> +	MTK_PIN(
+> +		97, "GPIO97",
+> +		MTK_EINT_FUNCTION(0, 97),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO97"),
+> +		MTK_FUNCTION(1, "O_CMVREF1"),
+> +		MTK_FUNCTION(2, "O_CMFLASH0"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SDI"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_6"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_6"),
+> +		MTK_FUNCTION(7, "O_U4CP_UTXD")
+> +	),
+> +	MTK_PIN(
+> +		98, "GPIO98",
+> +		MTK_EINT_FUNCTION(0, 98),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO98"),
+> +		MTK_FUNCTION(2, "O_CMFLASH2"),
+> +		MTK_FUNCTION(4, "I0_RG_TSFDC_LDO_EN"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_6"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_6"),
+> +		MTK_FUNCTION(7, "I1_U4CP_URXD")
+> +	),
+> +	MTK_PIN(
+> +		99, "GPIO99",
+> +		MTK_EINT_FUNCTION(0, 99),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO99"),
+> +		MTK_FUNCTION(1, "I0_MCU_M_PMIC_POC_I"),
+> +		MTK_FUNCTION(4, "I0_DA_TSFDC_LDO_MODE"),
+> +		MTK_FUNCTION(5, "I0_CLUSTER0_UDI_TDI_7"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER1_UDI_TDI_7"),
+> +		MTK_FUNCTION(7, "O_U4CP_URTS")
+> +	),
+> +	MTK_PIN(
+> +		100, "GPIO100",
+> +		MTK_EINT_FUNCTION(0, 100),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO100"),
+> +		MTK_FUNCTION(1, "I0_MCU_B_PMIC_POC_I"),
+> +		MTK_FUNCTION(4, "I0_RG_TSFDC_LDO_REFSEL1"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_UDI_TDO_7"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_UDI_TDO_7"),
+> +		MTK_FUNCTION(7, "I1_U4CP_UCTS")
+> +	),
+> +	MTK_PIN(
+> +		101, "GPIO101",
+> +		MTK_EINT_FUNCTION(0, 101),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO101"),
+> +		MTK_FUNCTION(1, "O_CMFLASH2"),
+> +		MTK_FUNCTION(2, "O_CMVREF1"),
+> +		MTK_FUNCTION(3, "I1_UCTS0"),
+> +		MTK_FUNCTION(4, "I0_RG_TSFDC_LDO_REFSEL0"),
+> +		MTK_FUNCTION(5, "I1_U4CP_JTAG_TCK"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TCK_VCORE"),
+> +		MTK_FUNCTION(7, "O_CLKM0_A")
+> +	),
+> +	MTK_PIN(
+> +		102, "GPIO102",
+> +		MTK_EINT_FUNCTION(0, 102),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO102"),
+> +		MTK_FUNCTION(1, "O_CMFLASH3"),
+> +		MTK_FUNCTION(2, "O_CMVREF0"),
+> +		MTK_FUNCTION(3, "O_URTS0"),
+> +		MTK_FUNCTION(4, "O_TSFDC_BG_COMP"),
+> +		MTK_FUNCTION(5, "B1_U4CP_JTAG_TMS"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TMS_VCORE"),
+> +		MTK_FUNCTION(7, "O_CLKM1_A")
+> +	),
+> +	MTK_PIN(
+> +		103, "GPIO103",
+> +		MTK_EINT_FUNCTION(0, 103),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO103"),
+> +		MTK_FUNCTION(1, "O_CMVREF2"),
+> +		MTK_FUNCTION(2, "O_UTXD0"),
+> +		MTK_FUNCTION(4, "O_CLKM2_B"),
+> +		MTK_FUNCTION(5, "I1_U4CP_JTAG_TDI"),
+> +		MTK_FUNCTION(6, "I1_PBUD_CTRL_JTAG_TDI_VCORE"),
+> +		MTK_FUNCTION(7, "O_CLKM2_A")
+> +	),
+> +	MTK_PIN(
+> +		104, "GPIO104",
+> +		MTK_EINT_FUNCTION(0, 104),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO104"),
+> +		MTK_FUNCTION(1, "O_CMVREF3"),
+> +		MTK_FUNCTION(2, "I1_URXD0"),
+> +		MTK_FUNCTION(4, "O_CLKM3_B"),
+> +		MTK_FUNCTION(5, "O_U4CP_JTAG_TDO"),
+> +		MTK_FUNCTION(6, "O_PBUD_CTRL_JTAG_TDO_VCORE"),
+> +		MTK_FUNCTION(7, "O_CLKM3_A")
+> +	),
+> +	MTK_PIN(
+> +		105, "GPIO105",
+> +		MTK_EINT_FUNCTION(0, 105),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO105"),
+> +		MTK_FUNCTION(2, "O_CMFLASH3"),
+> +		MTK_FUNCTION(4, "O_CLKM0_B"),
+> +		MTK_FUNCTION(5, "I0_U4CP_JTAG_TRSTN"),
+> +		MTK_FUNCTION(6, "I0_PBUD_CTRL_JTAG_TRSTN_VCORE"),
+> +		MTK_FUNCTION(7, "O_PMSR_SMAP")
+> +	),
+> +	MTK_PIN(
+> +		106, "GPIO106",
+> +		MTK_EINT_FUNCTION(0, 106),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO106"),
+> +		MTK_FUNCTION(1, "B0_SPINOR_CK")
+> +	),
+> +	MTK_PIN(
+> +		107, "GPIO107",
+> +		MTK_EINT_FUNCTION(0, 107),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO107"),
+> +		MTK_FUNCTION(1, "B0_SPINOR_IO0")
+> +	),
+> +	MTK_PIN(
+> +		108, "GPIO108",
+> +		MTK_EINT_FUNCTION(0, 108),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO108"),
+> +		MTK_FUNCTION(1, "B0_SPINOR_IO1")
+> +	),
+> +	MTK_PIN(
+> +		109, "GPIO109",
+> +		MTK_EINT_FUNCTION(0, 109),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO109"),
+> +		MTK_FUNCTION(1, "B0_SPINOR_IO2")
+> +	),
+> +	MTK_PIN(
+> +		110, "GPIO110",
+> +		MTK_EINT_FUNCTION(0, 110),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO110"),
+> +		MTK_FUNCTION(1, "B0_SPINOR_IO3")
+> +	),
+> +	MTK_PIN(
+> +		111, "GPIO111",
+> +		MTK_EINT_FUNCTION(0, 111),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO111"),
+> +		MTK_FUNCTION(1, "B1_SPINOR_CS")
+> +	),
+> +	MTK_PIN(
+> +		112, "GPIO112",
+> +		MTK_EINT_FUNCTION(0, 112),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO112"),
+> +		MTK_FUNCTION(1, "O_SPI1_CLK"),
+> +		MTK_FUNCTION(5, "I1_HFRP_JTAG1_TCK")
+> +	),
+> +	MTK_PIN(
+> +		113, "GPIO113",
+> +		MTK_EINT_FUNCTION(0, 113),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO113"),
+> +		MTK_FUNCTION(1, "B0_SPI1_MI"),
+> +		MTK_FUNCTION(5, "I1_HFRP_JTAG1_TMS")
+> +	),
+> +	MTK_PIN(
+> +		114, "GPIO114",
+> +		MTK_EINT_FUNCTION(0, 114),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO114"),
+> +		MTK_FUNCTION(1, "B0_SPI1_MO"),
+> +		MTK_FUNCTION(5, "I1_HFRP_JTAG1_TDI")
+> +	),
+> +	MTK_PIN(
+> +		115, "GPIO115",
+> +		MTK_EINT_FUNCTION(0, 115),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO115"),
+> +		MTK_FUNCTION(1, "O_SPI1_CSB0"),
+> +		MTK_FUNCTION(5, "O_HFRP_JTAG1_TDO")
+> +	),
+> +	MTK_PIN(
+> +		116, "GPIO116",
+> +		MTK_EINT_FUNCTION(0, 116),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO116"),
+> +		MTK_FUNCTION(1, "O_SPI1_CSB1"),
+> +		MTK_FUNCTION(5, "I0_HFRP_JTAG1_TRSTN")
+> +	),
+> +	MTK_PIN(
+> +		117, "GPIO117",
+> +		MTK_EINT_FUNCTION(0, 117),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO117"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL1"),
+> +		MTK_FUNCTION(2, "B1_OSROOT_SCL"),
+> +		MTK_FUNCTION(4, "O_SPI_CS_S_MON0"),
+> +		MTK_FUNCTION(5, "I1_USB4_L_PAR_SCL"),
+> +		MTK_FUNCTION(6, "I1_CKM_SCL"),
+> +		MTK_FUNCTION(7, "I1_USB4_R_PAR_SCL")
+> +	),
+> +	MTK_PIN(
+> +		118, "GPIO118",
+> +		MTK_EINT_FUNCTION(0, 118),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO118"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA1"),
+> +		MTK_FUNCTION(2, "B1_OSROOT_SDA"),
+> +		MTK_FUNCTION(4, "O_SPI_SCL_S_MON0"),
+> +		MTK_FUNCTION(5, "B1_USB4_L_PAR_SDA"),
+> +		MTK_FUNCTION(6, "B1_CKM_SDA"),
+> +		MTK_FUNCTION(7, "B1_USB4_R_PAR_SDA")
+> +	),
+> +	MTK_PIN(
+> +		119, "GPIO119",
+> +		MTK_EINT_FUNCTION(0, 119),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO119"),
+> +		MTK_FUNCTION(1, "B1_I2C_SCL2"),
+> +		MTK_FUNCTION(4, "I1_HDMITX_DBG_I2C_SCL"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_MBISTREADEN_TRIGGER"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_MBISTREADEN_TRIGGER"),
+> +		MTK_FUNCTION(7, "O_PMSR_SMAP_MAX")
+> +	),
+> +	MTK_PIN(
+> +		120, "GPIO120",
+> +		MTK_EINT_FUNCTION(0, 120),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO120"),
+> +		MTK_FUNCTION(1, "B1_I2C_SDA2+J130_S133"),
+> +		MTK_FUNCTION(4, "B1_HDMITX_DBG_I2C_SDA"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_MBISTWRITEEN_TRIGGER"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_MBISTWRITEEN_TRIGGER"),
+> +		MTK_FUNCTION(7, "O_PMSR_SMAP_MAX_W")
+> +	),
+> +	MTK_PIN(
+> +		121, "GPIO121",
+> +		MTK_EINT_FUNCTION(0, 121),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO121"),
+> +		MTK_FUNCTION(1, "B1_I3C_SCL0"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_0_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1_PCIE5_PAR_SCL"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(7, "I1_USB4_R_PAR_SCL")
+> +	),
+> +	MTK_PIN(
+> +		122, "GPIO122",
+> +		MTK_EINT_FUNCTION(0, 122),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO122"),
+> +		MTK_FUNCTION(1, "B1_I3C_SDA0"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_0_AO_SDA"),
+> +		MTK_FUNCTION(4, "B1_PCIE5_PAR_SDA"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(7, "B1_USB4_R_PAR_SDA")
+> +	),
+> +	MTK_PIN(
+> +		123, "GPIO123",
+> +		MTK_EINT_FUNCTION(0, 123),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO123"),
+> +		MTK_FUNCTION(1, "B1_I3C_SCL1"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_1_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1_PCIE4_USB3_PAR_SCL"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(7, "O_VADSP_UTXD0")
+> +	),
+> +	MTK_PIN(
+> +		124, "GPIO124",
+> +		MTK_EINT_FUNCTION(0, 124),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO124"),
+> +		MTK_FUNCTION(1, "B1_I3C_SDA1"),
+> +		MTK_FUNCTION(2, "B1_I3C_HCI_1_AO_SDA"),
+> +		MTK_FUNCTION(4, "B1_PCIE4_USB3_PAR_SDA"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(7, "I1_VADSP_URXD0")
+> +	),
+> +	MTK_PIN(
+> +		125, "GPIO125",
+> +		MTK_EINT_FUNCTION(0, 125),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO125"),
+> +		MTK_FUNCTION(1, "O_I2SIN_1_MCK"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SCK"),
+> +		MTK_FUNCTION(6, "O_CLKM2_C")
+> +	),
+> +	MTK_PIN(
+> +		126, "GPIO126",
+> +		MTK_EINT_FUNCTION(0, 126),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO126"),
+> +		MTK_FUNCTION(1, "O_SOUNDWIRE1_CK"),
+> +		MTK_FUNCTION(2, "O_I2SIN_1_BCK"),
+> +		MTK_FUNCTION(4, "O_CLUSTER0_AD_ILDO_DTEST4"),
+> +		MTK_FUNCTION(5, "O_CLUSTER1_AD_ILDO_DTEST4"),
+> +		MTK_FUNCTION(6, "I0_ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(7, "I1_HFRP_JTAG0_TCK")
+> +	),
+> +	MTK_PIN(
+> +		127, "GPIO127",
+> +		MTK_EINT_FUNCTION(0, 127),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO127"),
+> +		MTK_FUNCTION(1, "B0_SOUNDWIRE1_D0"),
+> +		MTK_FUNCTION(2, "O_I2SOUT1_DO"),
+> +		MTK_FUNCTION(4, "O_CLUSTER0_AD_ILDO_DTEST5"),
+> +		MTK_FUNCTION(5, "O_CLUSTER1_AD_ILDO_DTEST5"),
+> +		MTK_FUNCTION(6, "I1_ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(7, "B1_HFRP_JTAG0_TMS")
+> +	),
+> +	MTK_PIN(
+> +		128, "GPIO128",
+> +		MTK_EINT_FUNCTION(0, 128),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO128"),
+> +		MTK_FUNCTION(1, "B0_SOUNDWIRE1_D1"),
+> +		MTK_FUNCTION(2, "I0_I2SIN_1_DI"),
+> +		MTK_FUNCTION(4, "O_CLUSTER0_AD_ILDO_DTEST6"),
+> +		MTK_FUNCTION(5, "O_CLUSTER1_AD_ILDO_DTEST6"),
+> +		MTK_FUNCTION(6, "I1_ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(7, "I1_HFRP_JTAG0_TDI")
+> +	),
+> +	MTK_PIN(
+> +		129, "GPIO129",
+> +		MTK_EINT_FUNCTION(0, 129),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO129"),
+> +		MTK_FUNCTION(1, "B0_SOUNDWIRE1_D2"),
+> +		MTK_FUNCTION(2, "O_I2SIN_1_LRCK"),
+> +		MTK_FUNCTION(4, "O_CLUSTER0_AD_ILDO_DTEST7"),
+> +		MTK_FUNCTION(5, "O_CLUSTER1_AD_ILDO_DTEST7"),
+> +		MTK_FUNCTION(6, "O_ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(7, "O_HFRP_JTAG0_TDO")
+> +	),
+> +	MTK_PIN(
+> +		130, "GPIO130",
+> +		MTK_EINT_FUNCTION(0, 130),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO130"),
+> +		MTK_FUNCTION(1, "B0_I2SIN0_BCK"),
+> +		MTK_FUNCTION(3, "O_DISP_CLKM0"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_26M"),
+> +		MTK_FUNCTION(5, "I0_RG_TSFDC_LDO_EN"),
+> +		MTK_FUNCTION(6, "O_CCU0_URTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B4")
+> +	),
+> +	MTK_PIN(
+> +		131, "GPIO131",
+> +		MTK_EINT_FUNCTION(0, 131),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO131"),
+> +		MTK_FUNCTION(1, "I0_I2SIN0_DI"),
+> +		MTK_FUNCTION(3, "O_DISP_CLKM1"),
+> +		MTK_FUNCTION(4, "O_TSFDC_FOUT"),
+> +		MTK_FUNCTION(5, "I0_DA_TSFDC_LDO_MODE"),
+> +		MTK_FUNCTION(6, "I1_CCU0_UCTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B5")
+> +	),
+> +	MTK_PIN(
+> +		132, "GPIO132",
+> +		MTK_EINT_FUNCTION(0, 132),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO132"),
+> +		MTK_FUNCTION(1, "O_I2SOUT0_DO"),
+> +		MTK_FUNCTION(3, "O_DISP_CLKM2"),
+> +		MTK_FUNCTION(4, "O_TSFDC_SDO"),
+> +		MTK_FUNCTION(5, "I0_RG_TSFDC_LDO_REFSEL1"),
+> +		MTK_FUNCTION(6, "O_CCU1_URTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B6")
+> +	),
+> +	MTK_PIN(
+> +		133, "GPIO133",
+> +		MTK_EINT_FUNCTION(0, 133),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO133"),
+> +		MTK_FUNCTION(1, "B0_I2SIN0_LRCK"),
+> +		MTK_FUNCTION(3, "O_DISP_CLKM3"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SCF"),
+> +		MTK_FUNCTION(5, "I0_RG_TSFDC_LDO_REFSEL0"),
+> +		MTK_FUNCTION(6, "I1_CCU1_UCTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B7")
+> +	),
+> +	MTK_PIN(
+> +		134, "GPIO134",
+> +		MTK_EINT_FUNCTION(0, 134),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO134"),
+> +		MTK_FUNCTION(1, "B1_SCP_SCL1"),
+> +		MTK_FUNCTION(2, "B1_VADSP_SCL0"),
+> +		MTK_FUNCTION(3, "B1_SROOT_SCL"),
+> +		MTK_FUNCTION(4, "O_SSPM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "O_SPI_HID_IRQ_S_MON0"),
+> +		MTK_FUNCTION(6, "I1_ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B8")
+> +	),
+> +	MTK_PIN(
+> +		135, "GPIO135",
+> +		MTK_EINT_FUNCTION(0, 135),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO135"),
+> +		MTK_FUNCTION(1, "B1_SCP_SDA1"),
+> +		MTK_FUNCTION(2, "B1_VADSP_SDA0"),
+> +		MTK_FUNCTION(3, "B1_SROOT_SDA"),
+> +		MTK_FUNCTION(4, "I1_SSPM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B9")
+> +	),
+> +	MTK_PIN(
+> +		136, "GPIO136",
+> +		MTK_EINT_FUNCTION(0, 136),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO136"),
+> +		MTK_FUNCTION(1, "O_CMVREF2"),
+> +		MTK_FUNCTION(2, "B1_SCP_SCL3"),
+> +		MTK_FUNCTION(3, "B1_VADSP_SCL0"),
+> +		MTK_FUNCTION(4, "B1_SCP_SCL1"),
+> +		MTK_FUNCTION(5, "I1_MD32_8_RXD"),
+> +		MTK_FUNCTION(6, "I1_MD32_9_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B10")
+> +	),
+> +	MTK_PIN(
+> +		137, "GPIO137",
+> +		MTK_EINT_FUNCTION(0, 137),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO137"),
+> +		MTK_FUNCTION(1, "O_CMVREF3"),
+> +		MTK_FUNCTION(2, "B1_SCP_SDA3"),
+> +		MTK_FUNCTION(3, "B1_VADSP_SDA0"),
+> +		MTK_FUNCTION(4, "B1_SCP_SDA1"),
+> +		MTK_FUNCTION(5, "O_MD32_8_GPIO0"),
+> +		MTK_FUNCTION(6, "O_MD32_9_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B11")
+> +	),
+> +	MTK_PIN(
+> +		138, "GPIO138",
+> +		MTK_EINT_FUNCTION(0, 138),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO138"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N3"),
+> +		MTK_FUNCTION(2, "I0_DISP_LSPII"),
+> +		MTK_FUNCTION(4, "O_CLKM1_B"),
+> +		MTK_FUNCTION(5, "O_MD32_8_TXD"),
+> +		MTK_FUNCTION(6, "O_MD32_9_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B12")
+> +	),
+> +	MTK_PIN(
+> +		139, "GPIO139",
+> +		MTK_EINT_FUNCTION(0, 139),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO139"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N4"),
+> +		MTK_FUNCTION(2, "O_DISP_HSYNC0"),
+> +		MTK_FUNCTION(3, "O_DISP_HSYNC1"),
+> +		MTK_FUNCTION(4, "O_CLKM0_A"),
+> +		MTK_FUNCTION(5, "O_CLKM0_B"),
+> +		MTK_FUNCTION(6, "O_CLKM0_C"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B13")
+> +	),
+> +	MTK_PIN(
+> +		140, "GPIO140",
+> +		MTK_EINT_FUNCTION(0, 140),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO140"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N5"),
+> +		MTK_FUNCTION(2, "O_DISP_VSYNC0"),
+> +		MTK_FUNCTION(3, "O_DISP_VSYNC1"),
+> +		MTK_FUNCTION(4, "O_CLKM1_A"),
+> +		MTK_FUNCTION(5, "O_CLKM1_B"),
+> +		MTK_FUNCTION(6, "O_CLKM1_C"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A14")
+> +	),
+> +	MTK_PIN(
+> +		141, "GPIO141",
+> +		MTK_EINT_FUNCTION(0, 141),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO141"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N6"),
+> +		MTK_FUNCTION(2, "O_DISP_HSYNC2"),
+> +		MTK_FUNCTION(3, "O_DISP_HSYNC3"),
+> +		MTK_FUNCTION(4, "O_CLKM2_A"),
+> +		MTK_FUNCTION(5, "O_CLKM2_B"),
+> +		MTK_FUNCTION(6, "O_CLKM2_C"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A15")
+> +	),
+> +	MTK_PIN(
+> +		142, "GPIO142",
+> +		MTK_EINT_FUNCTION(0, 142),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO142"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N7"),
+> +		MTK_FUNCTION(2, "O_DISP_VSYNC2"),
+> +		MTK_FUNCTION(3, "O_DISP_VSYNC3"),
+> +		MTK_FUNCTION(4, "O_CLKM3_A"),
+> +		MTK_FUNCTION(5, "O_CLKM3_B"),
+> +		MTK_FUNCTION(6, "O_CLKM3_C"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A16")
+> +	),
+> +	MTK_PIN(
+> +		143, "GPIO143",
+> +		MTK_EINT_FUNCTION(0, 143),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO143"),
+> +		MTK_FUNCTION(1, "I0_MCU_M_PMIC_POC_I"),
+> +		MTK_FUNCTION(2, "I0_JTCK_SEL1"),
+> +		MTK_FUNCTION(3, "O_JTAGAP_JTCK"),
+> +		MTK_FUNCTION(4, "I0_ADSP_JTAG1_TCK"),
+> +		MTK_FUNCTION(5, "I0_ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER0_UDI_TCK"),
+> +		MTK_FUNCTION(7, "I0_CLUSTER1_UDI_TCK")
+> +	),
+> +	MTK_PIN(
+> +		144, "GPIO144",
+> +		MTK_EINT_FUNCTION(0, 144),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO144"),
+> +		MTK_FUNCTION(1, "I0_MCU_B_PMIC_POC_I"),
+> +		MTK_FUNCTION(2, "B1_JTMS_SEL1"),
+> +		MTK_FUNCTION(3, "O_JTAGAP_JTMS"),
+> +		MTK_FUNCTION(4, "I1_ADSP_JTAG1_TMS"),
+> +		MTK_FUNCTION(5, "I1_ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER0_UDI_TMS"),
+> +		MTK_FUNCTION(7, "I0_CLUSTER1_UDI_TMS")
+> +	),
+> +	MTK_PIN(
+> +		145, "GPIO145",
+> +		MTK_EINT_FUNCTION(0, 145),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO145"),
+> +		MTK_FUNCTION(1, "I1_UCTS0"),
+> +		MTK_FUNCTION(2, "I1_JTDI_SEL1"),
+> +		MTK_FUNCTION(3, "O_JTAGAP_JTDI"),
+> +		MTK_FUNCTION(4, "I1_ADSP_JTAG1_TDI"),
+> +		MTK_FUNCTION(5, "I1_ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER0_UDI_TDI_0"),
+> +		MTK_FUNCTION(7, "I0_CLUSTER1_UDI_TDI_0")
+> +	),
+> +	MTK_PIN(
+> +		146, "GPIO146",
+> +		MTK_EINT_FUNCTION(0, 146),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO146"),
+> +		MTK_FUNCTION(1, "O_URTS0"),
+> +		MTK_FUNCTION(2, "O_JTDO_SEL1"),
+> +		MTK_FUNCTION(3, "I0_JTAGAP_JTDO"),
+> +		MTK_FUNCTION(4, "O_ADSP_JTAG1_TDO"),
+> +		MTK_FUNCTION(5, "O_ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(6, "O_CLUSTER0_UDI_TDO_0"),
+> +		MTK_FUNCTION(7, "O_CLUSTER1_UDI_TDO_0")
+> +	),
+> +	MTK_PIN(
+> +		147, "GPIO147",
+> +		MTK_EINT_FUNCTION(0, 147),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO147"),
+> +		MTK_FUNCTION(2, "I1_JTRSTn_SEL1"),
+> +		MTK_FUNCTION(3, "O_JTAGAP_JTRSTn"),
+> +		MTK_FUNCTION(4, "I1_ADSP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(5, "I1_ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0_CLUSTER0_UDI_NTRST"),
+> +		MTK_FUNCTION(7, "I0_CLUSTER1_UDI_NTRST")
+> +	),
+> +	MTK_PIN(
+> +		148, "GPIO148",
+> +		MTK_EINT_FUNCTION(0, 148),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO148"),
+> +		MTK_FUNCTION(1, "O_SRCLKENA0")
+> +	),
+> +	MTK_PIN(
+> +		149, "GPIO149",
+> +		MTK_EINT_FUNCTION(0, 149),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO149"),
+> +		MTK_FUNCTION(1, "O_SRCLKENA1")
+> +	),
+> +	MTK_PIN(
+> +		150, "GPIO150",
+> +		MTK_EINT_FUNCTION(0, 150),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO150"),
+> +		MTK_FUNCTION(2, "O_NVJTAG_SEL"),
+> +		MTK_FUNCTION(4, "I0_TSFDC_SDI"),
+> +		MTK_FUNCTION(5, "O_TSFDC_BG_COMP"),
+> +		MTK_FUNCTION(6, "O_CLKM3_C"),
+> +		MTK_FUNCTION(7, "I0_HFRP_JTAG0_TRSTN")
+> +	),
+> +	MTK_PIN(
+> +		151, "GPIO151",
+> +		MTK_EINT_FUNCTION(0, 151),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO151"),
+> +		MTK_FUNCTION(1, "I1_JTRSTn_SEL1"),
+> +		MTK_FUNCTION(2, "O_JTAGAP_JTRSTn"),
+> +		MTK_FUNCTION(6, "I0_HFRP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(7, "I1_ADSP_JTAG1_TRSTN")
+> +	),
+> +	MTK_PIN(
+> +		152, "GPIO152",
+> +		MTK_EINT_FUNCTION(0, 152),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO152"),
+> +		MTK_FUNCTION(1, "B1_JTMS_SEL1"),
+> +		MTK_FUNCTION(2, "O_JTAGAP_JTMS"),
+> +		MTK_FUNCTION(6, "I1_HFRP_JTAG1_TMS"),
+> +		MTK_FUNCTION(7, "I1_ADSP_JTAG1_TMS")
+> +	),
+> +	MTK_PIN(
+> +		153, "GPIO153",
+> +		MTK_EINT_FUNCTION(0, 153),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO153"),
+> +		MTK_FUNCTION(1, "O_JTDO_SEL1"),
+> +		MTK_FUNCTION(2, "I0_JTAGAP_JTDO"),
+> +		MTK_FUNCTION(6, "O_HFRP_JTAG1_TDO"),
+> +		MTK_FUNCTION(7, "O_ADSP_JTAG1_TDO")
+> +	),
+> +	MTK_PIN(
+> +		154, "GPIO154",
+> +		MTK_EINT_FUNCTION(0, 154),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO154"),
+> +		MTK_FUNCTION(1, "I0_JTCK_SEL1"),
+> +		MTK_FUNCTION(2, "O_JTAGAP_JTCK"),
+> +		MTK_FUNCTION(6, "I1_HFRP_JTAG1_TCK"),
+> +		MTK_FUNCTION(7, "I0_ADSP_JTAG1_TCK")
+> +	),
+> +	MTK_PIN(
+> +		155, "GPIO155",
+> +		MTK_EINT_FUNCTION(0, 155),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO155"),
+> +		MTK_FUNCTION(1, "I1_JTDI_SEL1"),
+> +		MTK_FUNCTION(2, "O_JTAGAP_JTDI"),
+> +		MTK_FUNCTION(6, "I1_HFRP_JTAG1_TDI"),
+> +		MTK_FUNCTION(7, "I1_ADSP_JTAG1_TDI")
+> +	),
+> +	MTK_PIN(
+> +		156, "GPIO156",
+> +		MTK_EINT_FUNCTION(0, 156),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO156"),
+> +		MTK_FUNCTION(1, "O_TP_UTXD0_VLP"),
+> +		MTK_FUNCTION(2, "O_UTXD3"),
+> +		MTK_FUNCTION(3, "O_VADSP_UTXD1"),
+> +		MTK_FUNCTION(4, "O_SPI_SIO0_S_MON0"),
+> +		MTK_FUNCTION(5, "O_ADSP_UTXD1"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TCK"),
+> +		MTK_FUNCTION(7, "O_OSROOT_UTX")
+> +	),
+> +	MTK_PIN(
+> +		157, "GPIO157",
+> +		MTK_EINT_FUNCTION(0, 157),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO157"),
+> +		MTK_FUNCTION(1, "I1_TP_URXD0_VLP"),
+> +		MTK_FUNCTION(2, "I1_URXD3"),
+> +		MTK_FUNCTION(3, "I1_VADSP_URXD1"),
+> +		MTK_FUNCTION(4, "O_SPI_SIO1_S_MON0"),
+> +		MTK_FUNCTION(5, "I1_ADSP_URXD1"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TDI"),
+> +		MTK_FUNCTION(7, "I1_OSROOT_URX")
+> +	),
+> +	MTK_PIN(
+> +		158, "GPIO158",
+> +		MTK_EINT_FUNCTION(0, 158),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO158"),
+> +		MTK_FUNCTION(1, "O_TP_URTS0_VLP"),
+> +		MTK_FUNCTION(2, "O_URTS3"),
+> +		MTK_FUNCTION(3, "O_VADSP_URTS1"),
+> +		MTK_FUNCTION(4, "O_SPI_SIO2_S_MON0"),
+> +		MTK_FUNCTION(5, "O_ADSP_URTX1"),
+> +		MTK_FUNCTION(6, "O_SROOT_TDO"),
+> +		MTK_FUNCTION(7, "O_PBUD_CTRL_UTXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		159, "GPIO159",
+> +		MTK_EINT_FUNCTION(0, 159),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO159"),
+> +		MTK_FUNCTION(1, "I1_TP_UCTS0_VLP"),
+> +		MTK_FUNCTION(2, "I1_UCTS3"),
+> +		MTK_FUNCTION(3, "I1_VADSP_UCTS1"),
+> +		MTK_FUNCTION(4, "O_SPI_SIO3_S_MON0"),
+> +		MTK_FUNCTION(5, "I1_ADSP_UCTS1"),
+> +		MTK_FUNCTION(6, "I0_SROOT_TMS"),
+> +		MTK_FUNCTION(7, "I1_PBUD_CTRL_URXD_AO_VLP")
+> +	),
+> +	MTK_PIN(
+> +		160, "GPIO160",
+> +		MTK_EINT_FUNCTION(0, 160),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO160"),
+> +		MTK_FUNCTION(1, "O_UTXD1"),
+> +		MTK_FUNCTION(2, "O_ADSP_UTXD1"),
+> +		MTK_FUNCTION(3, "O_HFRP_UTXD1"),
+> +		MTK_FUNCTION(4, "O_CCU1_UTXD"),
+> +		MTK_FUNCTION(5, "O_PBUD_CTRL_UTXD_AO_VCORE"),
+> +		MTK_FUNCTION(6, "O_U4CP_UTXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B14")
+> +	),
+> +	MTK_PIN(
+> +		161, "GPIO161",
+> +		MTK_EINT_FUNCTION(0, 161),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO161"),
+> +		MTK_FUNCTION(1, "I1_URXD1"),
+> +		MTK_FUNCTION(2, "I1_ADSP_URXD1"),
+> +		MTK_FUNCTION(3, "I1_HFRP_URXD1"),
+> +		MTK_FUNCTION(4, "I1_CCU1_URXD"),
+> +		MTK_FUNCTION(5, "I1_PBUD_CTRL_URXD_AO_VCORE"),
+> +		MTK_FUNCTION(6, "I1_U4CP_URXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B15")
+> +	),
+> +	MTK_PIN(
+> +		162, "GPIO162",
+> +		MTK_EINT_FUNCTION(0, 162),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO162"),
+> +		MTK_FUNCTION(1, "O_URTS1"),
+> +		MTK_FUNCTION(2, "O_ADSP_URTX1"),
+> +		MTK_FUNCTION(3, "O_HFRP_URTS1"),
+> +		MTK_FUNCTION(4, "O_CCU0_UTXD"),
+> +		MTK_FUNCTION(5, "O_PBUD_CTRL_UTXD_AO_VCORE"),
+> +		MTK_FUNCTION(6, "O_U4CP_URTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B16")
+> +	),
+> +	MTK_PIN(
+> +		163, "GPIO163",
+> +		MTK_EINT_FUNCTION(0, 163),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO163"),
+> +		MTK_FUNCTION(1, "I1_UCTS1"),
+> +		MTK_FUNCTION(2, "I1_ADSP_UCTS1"),
+> +		MTK_FUNCTION(3, "I1_HFRP_UCTS1"),
+> +		MTK_FUNCTION(4, "I1_CCU0_URXD"),
+> +		MTK_FUNCTION(5, "I1_PBUD_CTRL_URXD_AO_VCORE"),
+> +		MTK_FUNCTION(6, "I1_U4CP_UCTS"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B17")
+> +	),
+> +	MTK_PIN(
+> +		164, "GPIO164",
+> +		MTK_EINT_FUNCTION(0, 164),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO164"),
+> +		MTK_FUNCTION(1, "O_HDMITX_DC_CTRL"),
+> +		MTK_FUNCTION(6, "I0_SROOT_NTRST"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B18")
+> +	),
+> +	MTK_PIN(
+> +		165, "GPIO165",
+> +		MTK_EINT_FUNCTION(0, 165),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO165"),
+> +		MTK_FUNCTION(1, "B1_DISP_SCL0"),
+> +		MTK_FUNCTION(4, "I1_EDP0_SCL"),
+> +		MTK_FUNCTION(5, "O_CCU0_URTS"),
+> +		MTK_FUNCTION(6, "O_CCU1_URTS"),
+> +		MTK_FUNCTION(7, "I1_MD32_6_RXD")
+> +	),
+> +	MTK_PIN(
+> +		166, "GPIO166",
+> +		MTK_EINT_FUNCTION(0, 166),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO166"),
+> +		MTK_FUNCTION(1, "B1_DISP_SDA0"),
+> +		MTK_FUNCTION(4, "B1_EDP0_SDA"),
+> +		MTK_FUNCTION(5, "I1_CCU0_UCTS"),
+> +		MTK_FUNCTION(6, "I1_CCU1_UCTS"),
+> +		MTK_FUNCTION(7, "O_MD32_6_GPIO0")
+> +	),
+> +	MTK_PIN(
+> +		167, "GPIO167",
+> +		MTK_EINT_FUNCTION(0, 167),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO167"),
+> +		MTK_FUNCTION(1, "B0_DISP_GPIO_N0"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B19")
+> +	),
+> +	MTK_PIN(
+> +		168, "GPIO168",
+> +		MTK_EINT_FUNCTION(0, 168),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO168"),
+> +		MTK_FUNCTION(1, "I0_DPAUX_HPD_IN_0"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B20")
+> +	),
+> +	MTK_PIN(
+> +		169, "GPIO169",
+> +		MTK_EINT_FUNCTION(0, 169),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO169"),
+> +		MTK_FUNCTION(1, "I0_DPAUX_HPD_IN_1"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B21")
+> +	),
+> +	MTK_PIN(
+> +		170, "GPIO170",
+> +		MTK_EINT_FUNCTION(0, 170),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO170"),
+> +		MTK_FUNCTION(1, "O_USB4_R_TCPC_RESET"),
+> +		MTK_FUNCTION(5, "O_CLUSTER0_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(6, "O_CLUSTER1_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_A17")
+> +	),
+> +	MTK_PIN(
+> +		171, "GPIO171",
+> +		MTK_EINT_FUNCTION(0, 171),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO171"),
+> +		MTK_FUNCTION(1, "O_PCIE_PERSTN"),
+> +		MTK_FUNCTION(4, "O_MD32_14_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B22")
+> +	),
+> +	MTK_PIN(
+> +		172, "GPIO172",
+> +		MTK_EINT_FUNCTION(0, 172),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO172"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_0P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_0P"),
+> +		MTK_FUNCTION(5, "O_HFRP_UTXD1"),
+> +		MTK_FUNCTION(6, "O_CCU0_UTXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B23")
+> +	),
+> +	MTK_PIN(
+> +		173, "GPIO173",
+> +		MTK_EINT_FUNCTION(0, 173),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO173"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_1P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_1P"),
+> +		MTK_FUNCTION(5, "I1_HFRP_URXD1"),
+> +		MTK_FUNCTION(6, "I1_CCU0_URXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B24")
+> +	),
+> +	MTK_PIN(
+> +		174, "GPIO174",
+> +		MTK_EINT_FUNCTION(0, 174),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO174"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_2P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_2P"),
+> +		MTK_FUNCTION(4, "O_MD32PCM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "O_HFRP_URTS1"),
+> +		MTK_FUNCTION(6, "O_CCU1_UTXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B25")
+> +	),
+> +	MTK_PIN(
+> +		175, "GPIO175",
+> +		MTK_EINT_FUNCTION(0, 175),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO175"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_3P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_3P"),
+> +		MTK_FUNCTION(4, "I1_MD32PCM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "I1_HFRP_UCTS1"),
+> +		MTK_FUNCTION(6, "I1_CCU1_URXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B26")
+> +	),
+> +	MTK_PIN(
+> +		176, "GPIO176",
+> +		MTK_EINT_FUNCTION(0, 176),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO176"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_4P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_4P"),
+> +		MTK_FUNCTION(4, "O_MD32_14_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B27")
+> +	),
+> +	MTK_PIN(
+> +		177, "GPIO177",
+> +		MTK_EINT_FUNCTION(0, 177),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO177"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_5P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_5P"),
+> +		MTK_FUNCTION(4, "I1_MD32_14_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B28")
+> +	),
+> +	MTK_PIN(
+> +		178, "GPIO178",
+> +		MTK_EINT_FUNCTION(0, 178),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO178"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_6P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_6P"),
+> +		MTK_FUNCTION(4, "O_MD32_15_TXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B29")
+> +	),
+> +	MTK_PIN(
+> +		179, "GPIO179",
+> +		MTK_EINT_FUNCTION(0, 179),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO179"),
+> +		MTK_FUNCTION(1, "B1_PCIE_CLKREQN_7P"),
+> +		MTK_FUNCTION(2, "I1_PCIE_PRSNT_7P"),
+> +		MTK_FUNCTION(4, "I1_MD32_15_RXD"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B30")
+> +	),
+> +	MTK_PIN(
+> +		180, "GPIO180",
+> +		MTK_EINT_FUNCTION(0, 180),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO180"),
+> +		MTK_FUNCTION(1, "I1_PCIE_WAKEN"),
+> +		MTK_FUNCTION(4, "O_MD32_15_GPIO0"),
+> +		MTK_FUNCTION(7, "O_DBG_MON_B31")
+> +	),
+> +	MTK_PIN(
+> +		181, "GPIO181",
+> +		MTK_EINT_FUNCTION(0, 181),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, "B_GPIO181"),
+> +		MTK_FUNCTION(1, "O_GPU_PWRGOOD")
+> +	),
+> +	/*
+> +	 * Virtual GPIOs: EINT-only lines that have no pad.  Firmware refers to
+> +	 * them by EINT number, e.g. the xHCI wake events (EINT 181-186) are
+> +	 * described as ACPI GpioInt resources on this controller.
+> +	 */
+> +	MTK_PIN(
+> +		182, "GPIO182",
+> +		MTK_EINT_FUNCTION(0, 182),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		183, "GPIO183",
+> +		MTK_EINT_FUNCTION(0, 183),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		184, "GPIO184",
+> +		MTK_EINT_FUNCTION(0, 184),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		185, "GPIO185",
+> +		MTK_EINT_FUNCTION(0, 185),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		186, "GPIO186",
+> +		MTK_EINT_FUNCTION(0, 186),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		187, "GPIO187",
+> +		MTK_EINT_FUNCTION(0, 187),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		188, "GPIO188",
+> +		MTK_EINT_FUNCTION(0, 188),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		189, "GPIO189",
+> +		MTK_EINT_FUNCTION(0, 189),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		190, "GPIO190",
+> +		MTK_EINT_FUNCTION(0, 190),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		191, "GPIO191",
+> +		MTK_EINT_FUNCTION(0, 191),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		192, "GPIO192",
+> +		MTK_EINT_FUNCTION(0, 192),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		193, "GPIO193",
+> +		MTK_EINT_FUNCTION(0, 193),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		194, "GPIO194",
+> +		MTK_EINT_FUNCTION(0, 194),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		195, "GPIO195",
+> +		MTK_EINT_FUNCTION(0, 195),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		196, "GPIO196",
+> +		MTK_EINT_FUNCTION(0, 196),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		197, "GPIO197",
+> +		MTK_EINT_FUNCTION(0, 197),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		198, "GPIO198",
+> +		MTK_EINT_FUNCTION(0, 198),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		199, "GPIO199",
+> +		MTK_EINT_FUNCTION(0, 199),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		200, "GPIO200",
+> +		MTK_EINT_FUNCTION(0, 200),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		201, "GPIO201",
+> +		MTK_EINT_FUNCTION(0, 201),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		202, "GPIO202",
+> +		MTK_EINT_FUNCTION(0, 202),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		203, "GPIO203",
+> +		MTK_EINT_FUNCTION(0, 203),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		204, "GPIO204",
+> +		MTK_EINT_FUNCTION(0, 204),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		205, "GPIO205",
+> +		MTK_EINT_FUNCTION(0, 205),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		206, "GPIO206",
+> +		MTK_EINT_FUNCTION(0, 206),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		207, "GPIO207",
+> +		MTK_EINT_FUNCTION(0, 207),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +	MTK_PIN(
+> +		208, "GPIO208",
+> +		MTK_EINT_FUNCTION(0, 208),
+> +		DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)
+> +	),
+> +};
+> +
+> +static struct mtk_eint_pin eint_pins_mt8901[] = {
+> +	MTK_EINT_PIN(0, 0, 16, 0),
+> +	MTK_EINT_PIN(1, 0, 17, 0),
+> +	MTK_EINT_PIN(2, 0, 18, 0),
+> +	MTK_EINT_PIN(3, 0, 19, 0),
+> +	MTK_EINT_PIN(4, 0, 20, 0),
+> +	MTK_EINT_PIN(5, 0, 21, 0),
+> +	MTK_EINT_PIN(6, 0, 22, 0),
+> +	MTK_EINT_PIN(7, 0, 23, 0),
+> +	MTK_EINT_PIN(8, 0, 24, 0),
+> +	MTK_EINT_PIN(9, 0, 25, 0),
+> +	MTK_EINT_PIN(10, 0, 26, 0),
+> +	MTK_EINT_PIN(11, 0, 27, 0),
+> +	MTK_EINT_PIN(12, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(13, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(14, 0, 28, 0),
+> +	MTK_EINT_PIN(15, 0, 29, 0),
+> +	MTK_EINT_PIN(16, 0, 30, 0),
+> +	MTK_EINT_PIN(17, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(18, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(19, 0, 31, 0),
+> +	MTK_EINT_PIN(20, 0, 0, 1),
+> +	MTK_EINT_PIN(21, 0, 1, 1),
+> +	MTK_EINT_PIN(22, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(23, 0, 2, 1),
+> +	MTK_EINT_PIN(24, 0, 3, 1),
+> +	MTK_EINT_PIN(25, 0, 4, 1),
+> +	MTK_EINT_PIN(26, 0, 5, 1),
+> +	MTK_EINT_PIN(27, 0, 6, 1),
+> +	MTK_EINT_PIN(28, 0, 7, 1),
+> +	MTK_EINT_PIN(29, 0, 8, 1),
+> +	MTK_EINT_PIN(30, 0, 9, 1),
+> +	MTK_EINT_PIN(31, 0, 10, 1),
+> +	MTK_EINT_PIN(32, 1, 0, 1),
+> +	MTK_EINT_PIN(33, 0, 32, 0),
+> +	MTK_EINT_PIN(34, 0, 33, 0),
+> +	MTK_EINT_PIN(35, 0, 34, 0),
+> +	MTK_EINT_PIN(36, 1, 1, 1),
+> +	MTK_EINT_PIN(37, 0, 11, 1),
+> +	MTK_EINT_PIN(38, 0, 12, 1),
+> +	MTK_EINT_PIN(39, 0, 35, 0),
+> +	MTK_EINT_PIN(40, 0, 36, 0),
+> +	MTK_EINT_PIN(41, 0, 37, 0),
+> +	MTK_EINT_PIN(42, 0, 13, 1),
+> +	MTK_EINT_PIN(43, 0, 14, 1),
+> +	MTK_EINT_PIN(44, 0, 38, 0),
+> +	MTK_EINT_PIN(45, 0, 39, 0),
+> +	MTK_EINT_PIN(46, 0, 40, 0),
+> +	MTK_EINT_PIN(47, 0, 15, 1),
+> +	MTK_EINT_PIN(48, 0, 41, 0),
+> +	MTK_EINT_PIN(49, 0, 42, 0),
+> +	MTK_EINT_PIN(50, 0, 43, 0),
+> +	MTK_EINT_PIN(51, 0, 44, 0),
+> +	MTK_EINT_PIN(52, 0, 45, 0),
+> +	MTK_EINT_PIN(53, 0, 46, 0),
+> +	MTK_EINT_PIN(54, 2, 13, 0),
+> +	MTK_EINT_PIN(55, 2, 14, 0),
+> +	MTK_EINT_PIN(56, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(57, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(58, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(59, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(60, 1, 3, 0),
+> +	MTK_EINT_PIN(61, 1, 4, 0),
+> +	MTK_EINT_PIN(62, 1, 5, 0),
+> +	MTK_EINT_PIN(63, 1, 6, 0),
+> +	MTK_EINT_PIN(64, 1, 7, 0),
+> +	MTK_EINT_PIN(65, 1, 8, 0),
+> +	MTK_EINT_PIN(66, 2, 15, 0),
+> +	MTK_EINT_PIN(67, 2, 16, 0),
+> +	MTK_EINT_PIN(68, 1, 2, 1),
+> +	MTK_EINT_PIN(69, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(70, 2, 17, 0),
+> +	MTK_EINT_PIN(71, 2, 18, 0),
+> +	MTK_EINT_PIN(72, 2, 19, 0),
+> +	MTK_EINT_PIN(73, 2, 20, 0),
+> +	MTK_EINT_PIN(74, 2, 21, 0),
+> +	MTK_EINT_PIN(75, 2, 22, 0),
+> +	MTK_EINT_PIN(76, 2, 23, 0),
+> +	MTK_EINT_PIN(77, 2, 24, 0),
+> +	MTK_EINT_PIN(78, 2, 25, 0),
+> +	MTK_EINT_PIN(79, 2, 26, 0),
+> +	MTK_EINT_PIN(80, 2, 27, 0),
+> +	MTK_EINT_PIN(81, 2, 28, 0),
+> +	MTK_EINT_PIN(82, 2, 29, 1),
+> +	MTK_EINT_PIN(83, 2, 30, 1),
+> +	MTK_EINT_PIN(84, 2, 31, 1),
+> +	MTK_EINT_PIN(85, 2, 32, 1),
+> +	MTK_EINT_PIN(86, 2, 33, 0),
+> +	MTK_EINT_PIN(87, 2, 34, 0),
+> +	MTK_EINT_PIN(88, 2, 35, 0),
+> +	MTK_EINT_PIN(89, 2, 36, 0),
+> +	MTK_EINT_PIN(90, 2, 37, 0),
+> +	MTK_EINT_PIN(91, 2, 38, 0),
+> +	MTK_EINT_PIN(92, 2, 39, 0),
+> +	MTK_EINT_PIN(93, 2, 40, 0),
+> +	MTK_EINT_PIN(94, 2, 0, 1),
+> +	MTK_EINT_PIN(95, 2, 1, 1),
+> +	MTK_EINT_PIN(96, 2, 2, 1),
+> +	MTK_EINT_PIN(97, 2, 3, 1),
+> +	MTK_EINT_PIN(98, 2, 41, 0),
+> +	MTK_EINT_PIN(99, 2, 4, 1),
+> +	MTK_EINT_PIN(100, 2, 5, 1),
+> +	MTK_EINT_PIN(101, 2, 6, 1),
+> +	MTK_EINT_PIN(102, 2, 7, 1),
+> +	MTK_EINT_PIN(103, 2, 8, 1),
+> +	MTK_EINT_PIN(104, 2, 9, 1),
+> +	MTK_EINT_PIN(105, 2, 10, 1),
+> +	MTK_EINT_PIN(106, 0, 47, 0),
+> +	MTK_EINT_PIN(107, 0, 48, 0),
+> +	MTK_EINT_PIN(108, 0, 49, 0),
+> +	MTK_EINT_PIN(109, 0, 50, 0),
+> +	MTK_EINT_PIN(110, 0, 51, 0),
+> +	MTK_EINT_PIN(111, 0, 52, 0),
+> +	MTK_EINT_PIN(112, 2, 42, 0),
+> +	MTK_EINT_PIN(113, 2, 43, 0),
+> +	MTK_EINT_PIN(114, 2, 44, 0),
+> +	MTK_EINT_PIN(115, 2, 45, 0),
+> +	MTK_EINT_PIN(116, 2, 46, 0),
+> +	MTK_EINT_PIN(117, 2, 47, 0),
+> +	MTK_EINT_PIN(118, 2, 48, 0),
+> +	MTK_EINT_PIN(119, 2, 49, 0),
+> +	MTK_EINT_PIN(120, 2, 50, 0),
+> +	MTK_EINT_PIN(121, 2, 51, 0),
+> +	MTK_EINT_PIN(122, 2, 52, 0),
+> +	MTK_EINT_PIN(123, 2, 53, 0),
+> +	MTK_EINT_PIN(124, 2, 54, 0),
+> +	MTK_EINT_PIN(125, 2, 55, 0),
+> +	MTK_EINT_PIN(126, 2, 56, 0),
+> +	MTK_EINT_PIN(127, 2, 57, 0),
+> +	MTK_EINT_PIN(128, 2, 58, 0),
+> +	MTK_EINT_PIN(129, 2, 59, 0),
+> +	MTK_EINT_PIN(130, 2, 60, 0),
+> +	MTK_EINT_PIN(131, 2, 61, 0),
+> +	MTK_EINT_PIN(132, 2, 62, 0),
+> +	MTK_EINT_PIN(133, 2, 63, 0),
+> +	MTK_EINT_PIN(134, 2, 64, 0),
+> +	MTK_EINT_PIN(135, 2, 65, 0),
+> +	MTK_EINT_PIN(136, 2, 66, 0),
+> +	MTK_EINT_PIN(137, 2, 67, 0),
+> +	MTK_EINT_PIN(138, 2, 11, 1),
+> +	MTK_EINT_PIN(139, 2, 12, 1),
+> +	MTK_EINT_PIN(140, 2, 68, 0),
+> +	MTK_EINT_PIN(141, 2, 69, 0),
+> +	MTK_EINT_PIN(142, 2, 70, 0),
+> +	MTK_EINT_PIN(143, 2, 71, 0),
+> +	MTK_EINT_PIN(144, 2, 72, 0),
+> +	MTK_EINT_PIN(145, 2, 73, 0),
+> +	MTK_EINT_PIN(146, 2, 74, 0),
+> +	MTK_EINT_PIN(147, 2, 75, 0),
+> +	MTK_EINT_PIN(148, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(149, INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(150, 2, 76, 0),
+> +	MTK_EINT_PIN(151, 2, 77, 0),
+> +	MTK_EINT_PIN(152, 2, 78, 0),
+> +	MTK_EINT_PIN(153, 2, 79, 0),
+> +	MTK_EINT_PIN(154, 2, 80, 0),
+> +	MTK_EINT_PIN(155, 2, 81, 0),
+> +	MTK_EINT_PIN(156, 2, 82, 0),
+> +	MTK_EINT_PIN(157, 2, 83, 0),
+> +	MTK_EINT_PIN(158, 2, 84, 0),
+> +	MTK_EINT_PIN(159, 2, 85, 0),
+> +	MTK_EINT_PIN(160, 2, 86, 0),
+> +	MTK_EINT_PIN(161, 2, 87, 0),
+> +	MTK_EINT_PIN(162, 2, 88, 0),
+> +	MTK_EINT_PIN(163, 2, 89, 0),
+> +	MTK_EINT_PIN(164, 2, 90, 0),
+> +	MTK_EINT_PIN(165, 2, 91, 0),
+> +	MTK_EINT_PIN(166, 2, 92, 0),
+> +	MTK_EINT_PIN(167, 2, 93, 0),
+> +	MTK_EINT_PIN(168, 2, 94, 0),
+> +	MTK_EINT_PIN(169, 2, 95, 0),
+> +	MTK_EINT_PIN(170, 2, 96, 0),
+> +	MTK_EINT_PIN(171, 2, 97, 0),
+> +	MTK_EINT_PIN(172, 2, 98, 0),
+> +	MTK_EINT_PIN(173, 2, 99, 0),
+> +	MTK_EINT_PIN(174, 2, 100, 0),
+> +	MTK_EINT_PIN(175, 2, 101, 0),
+> +	MTK_EINT_PIN(176, 2, 102, 0),
+> +	MTK_EINT_PIN(177, 2, 103, 0),
+> +	MTK_EINT_PIN(178, 2, 104, 0),
+> +	MTK_EINT_PIN(179, 2, 105, 0),
+> +	MTK_EINT_PIN(180, 2, 106, 0),
+> +	MTK_EINT_PIN(181, 3, 0, 0),
+> +	MTK_EINT_PIN(182, 3, 1, 0),
+> +	MTK_EINT_PIN(183, 3, 2, 0),
+> +	MTK_EINT_PIN(184, 3, 3, 0),
+> +	MTK_EINT_PIN(185, 3, 4, 0),
+> +	MTK_EINT_PIN(186, 3, 5, 0),
+> +	MTK_EINT_PIN(187, 3, 6, 0),
+> +	MTK_EINT_PIN(188, 3, 7, 0),
+> +	MTK_EINT_PIN(189, 3, 8, 0),
+> +	MTK_EINT_PIN(190, 3, 9, 0),
+> +	MTK_EINT_PIN(191, 3, 10, 0),
+> +	MTK_EINT_PIN(192, 3, 11, 0),
+> +	MTK_EINT_PIN(193, 3, 12, 0),
+> +	MTK_EINT_PIN(194, 3, 13, 0),
+> +	MTK_EINT_PIN(195, 3, 14, 0),
+> +	MTK_EINT_PIN(196, 3, 15, 0),
+> +	MTK_EINT_PIN(197, 3, 16, 0),
+> +	MTK_EINT_PIN(198, 3, 17, 0),
+> +	MTK_EINT_PIN(199, 3, 18, 0),
+> +	MTK_EINT_PIN(200, 3, 19, 0),
+> +	MTK_EINT_PIN(201, 3, 20, 0),
+> +	MTK_EINT_PIN(202, 3, 21, 0),
+> +	MTK_EINT_PIN(203, 3, 22, 0),
+> +	MTK_EINT_PIN(204, 3, 23, 0),
+> +	MTK_EINT_PIN(205, 3, 24, 0),
+> +	MTK_EINT_PIN(206, 3, 25, 0),
+> +	MTK_EINT_PIN(207, 3, 26, 0),
+> +	MTK_EINT_PIN(208, 3, 27, 0),
+> +};
+> +#endif /* __PINCTRL_MTK_MT8901_H */
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h
+> new file mode 100644
+> index 000000000000..4620eb2d9d69
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h
+> @@ -0,0 +1,1676 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright (C) 2026 MediaTek Inc.
+> + *
+> + * MediaTek MT8971 pin data.
+> + */
+> +#ifndef __PINCTRL_MTK_MT8971_H
+> +#define __PINCTRL_MTK_MT8971_H
+> +
+> +#include "pinctrl-paris.h"
+> +
+> +/*
+> + * Bank number for EINTs without EINT hardware. Any value >= the number of
+> + * EINT banks (5 on MT8971) works; use the same 0xff as other SoCs.
+> + */
+> +#define EINT_INVALID_BASE	0xff
+> +
+> +static const struct mtk_pin_field_order mt8971_reg_order[PINCTRL_PIN_REG_MAX] = {
+> +	[PINCTRL_PIN_REG_DIR]     = { .index = 0, .offset = 0x00, .mask = 0x1,  .bitpos = 0 },
+> +	[PINCTRL_PIN_REG_DO]      = { .index = 0, .offset = 0x10, .mask = 0x1,  .bitpos = 0 },
+> +	[PINCTRL_PIN_REG_DI]      = { .index = 0, .offset = 0x20, .mask = 0x1,  .bitpos = 0 },
+> +	[PINCTRL_PIN_REG_MODE]    = { .index = 0, .offset = 0x30, .mask = 0xf,  .bitpos = 0 },
+> +	[PINCTRL_PIN_REG_DRV]     = { .index = 1, .offset = 0x00, .mask = 0x7,  .bitpos = 0 },
+> +	/*
+> +	 * DRV_ADV (bits [12:8]) is left out on purpose. On MT8971 it is a
+> +	 * 5-bit raw value, but the generic code expects a 3-bit enable plus
+> +	 * current-select field and would warn when reading it.
+> +	 */
+> +	[PINCTRL_PIN_REG_IES]     = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 16 },
+> +	[PINCTRL_PIN_REG_SMT]     = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 17 },
+> +	[PINCTRL_PIN_REG_PU]      = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 18 },
+> +	[PINCTRL_PIN_REG_PD]      = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 19 },
+> +	[PINCTRL_PIN_REG_PUPD]    = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 20 },
+> +	[PINCTRL_PIN_REG_R0]      = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 21 },
+> +	[PINCTRL_PIN_REG_R1]      = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 22 },
+> +	[PINCTRL_PIN_REG_RSEL]    = { .index = 1, .offset = 0x00, .mask = 0x7,  .bitpos = 24 },
+> +	[PINCTRL_PIN_REG_SR]      = { .index = 1, .offset = 0x00, .mask = 0x1,  .bitpos = 27 },
+> +};
+> +
+> +/*
+> + * MT8971 pads do not all have the same pull resistor circuit. Some use
+> + * PU/PD bits, some PU/PD plus a resistor select (RSEL), and some PUPD with
+> + * R0/R1. Each pad tells which one it has in its PULL_TYPE field
+> + * (IOCFG + 0x30, bits [7:4]). The bias code reads this field and only
+> + * programs the bits that exist on that pad, so no per-pin table is needed.
+> + */
+> +static const struct mtk_pin_field_order mt8971_pull_type_reg = {
+> +	.index = 1, .offset = 0x30, .mask = 0xf, .bitpos = 4,
+> +};
+> +
+> +/* PULL_TYPE register value -> pull design used by the bias code */
+> +static const unsigned int mt8971_pull_type_map[] = {
+> +	[0] = MTK_PULL_PU_PD_TYPE,		/* PU/PD */
+> +	[1] = MTK_PULL_PU_PD_RSEL_TYPE,		/* PU/PD/RSEL (+RSEL1/RSEL2) */
+> +	[2] = MTK_PULL_PUPD_R1R0_TYPE,		/* PUPD/R0/R1 */
+> +	[3] = MTK_PULL_PUPD_R1R0_TYPE,		/* PUPD/R0/R1/RSIMSEL */
+> +	[4] = MTK_PULL_PU_PD_RSEL_TYPE,		/* PU/PD/RSEL */
+> +};
+> +
+> +static struct mtk_eint_pin eint_pins_mt8971[] = {
+> +	MTK_EINT_PIN(0, 4, 5, 1),
+> +	MTK_EINT_PIN(1, 4, 7, 1),
+> +	MTK_EINT_PIN(2, 4, 60, 0),
+> +	MTK_EINT_PIN(3, 4, 2, 1),
+> +	MTK_EINT_PIN(4, 4, 3, 1),
+> +	MTK_EINT_PIN(5, 4, 73, 0),
+> +	MTK_EINT_PIN(6, 4, 16, 1),
+> +	MTK_EINT_PIN(7, 4, 22, 0),
+> +	MTK_EINT_PIN(8, 4, 96, 0),
+> +	MTK_EINT_PIN(9, 4, 99, 0),
+> +	MTK_EINT_PIN(10, 4, 28, 0),
+> +	MTK_EINT_PIN(11, 4, 34, 0),
+> +	MTK_EINT_PIN(12, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(13, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(14, 4, 44, 0),
+> +	MTK_EINT_PIN(15, 0, 46, 0),
+> +	MTK_EINT_PIN(16, 4, 19, 0),
+> +	MTK_EINT_PIN(17, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(18, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(19, 0, 56, 0),
+> +	MTK_EINT_PIN(20, 4, 8, 1),
+> +	MTK_EINT_PIN(21, 4, 9, 1),
+> +	MTK_EINT_PIN(22, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(23, 4, 0, 1),
+> +	MTK_EINT_PIN(24, 4, 10, 1),
+> +	MTK_EINT_PIN(25, 4, 1, 1),
+> +	MTK_EINT_PIN(26, 3, 0, 1),
+> +	MTK_EINT_PIN(27, 3, 1, 1),
+> +	MTK_EINT_PIN(28, 0, 2, 1),
+> +	MTK_EINT_PIN(29, 4, 11, 1),
+> +	MTK_EINT_PIN(30, 3, 2, 1),
+> +	MTK_EINT_PIN(31, 3, 3, 1),
+> +	MTK_EINT_PIN(32, 3, 4, 1),
+> +	MTK_EINT_PIN(33, 3, 5, 0),
+> +	MTK_EINT_PIN(34, 3, 9, 0),
+> +	MTK_EINT_PIN(35, 3, 10, 0),
+> +	MTK_EINT_PIN(36, 3, 11, 0),
+> +	MTK_EINT_PIN(37, 3, 6, 0),
+> +	MTK_EINT_PIN(38, 3, 12, 0),
+> +	MTK_EINT_PIN(39, 3, 13, 0),
+> +	MTK_EINT_PIN(40, 4, 61, 0),
+> +	MTK_EINT_PIN(41, 4, 62, 0),
+> +	MTK_EINT_PIN(42, 4, 12, 1),
+> +	MTK_EINT_PIN(43, 4, 13, 1),
+> +	MTK_EINT_PIN(44, 4, 63, 0),
+> +	MTK_EINT_PIN(45, 4, 64, 0),
+> +	MTK_EINT_PIN(46, 0, 9, 0),
+> +	MTK_EINT_PIN(47, 4, 14, 1),
+> +	MTK_EINT_PIN(48, 4, 65, 0),
+> +	MTK_EINT_PIN(49, 4, 66, 0),
+> +	MTK_EINT_PIN(50, 4, 67, 0),
+> +	MTK_EINT_PIN(51, 4, 68, 0),
+> +	MTK_EINT_PIN(52, 4, 69, 0),
+> +	MTK_EINT_PIN(53, 4, 70, 0),
+> +	MTK_EINT_PIN(54, 4, 71, 0),
+> +	MTK_EINT_PIN(55, 4, 72, 0),
+> +	MTK_EINT_PIN(56, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(57, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(58, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(59, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(60, 4, 74, 0),
+> +	MTK_EINT_PIN(61, 4, 75, 0),
+> +	MTK_EINT_PIN(62, 4, 76, 0),
+> +	MTK_EINT_PIN(63, 4, 77, 0),
+> +	MTK_EINT_PIN(64, 4, 78, 0),
+> +	MTK_EINT_PIN(65, 4, 79, 0),
+> +	MTK_EINT_PIN(66, 0, 57, 0),
+> +	MTK_EINT_PIN(67, 0, 58, 0),
+> +	MTK_EINT_PIN(68, 4, 15, 1),
+> +	MTK_EINT_PIN(69, 4, 4, 1),
+> +	MTK_EINT_PIN(70, 4, 80, 0),
+> +	MTK_EINT_PIN(71, 4, 81, 0),
+> +	MTK_EINT_PIN(72, 4, 82, 0),
+> +	MTK_EINT_PIN(73, 4, 83, 0),
+> +	MTK_EINT_PIN(74, 4, 84, 0),
+> +	MTK_EINT_PIN(75, 4, 85, 0),
+> +	MTK_EINT_PIN(76, 4, 86, 0),
+> +	MTK_EINT_PIN(77, 4, 20, 0),
+> +	MTK_EINT_PIN(78, 4, 21, 0),
+> +	MTK_EINT_PIN(79, 4, 87, 0),
+> +	MTK_EINT_PIN(80, 4, 88, 0),
+> +	MTK_EINT_PIN(81, 4, 89, 0),
+> +	MTK_EINT_PIN(82, 4, 90, 0),
+> +	MTK_EINT_PIN(83, 4, 91, 0),
+> +	MTK_EINT_PIN(84, 4, 17, 1),
+> +	MTK_EINT_PIN(85, 4, 92, 0),
+> +	MTK_EINT_PIN(86, 4, 93, 0),
+> +	MTK_EINT_PIN(87, 4, 23, 0),
+> +	MTK_EINT_PIN(88, 4, 94, 0),
+> +	MTK_EINT_PIN(89, 4, 95, 0),
+> +	MTK_EINT_PIN(90, 3, 7, 0),
+> +	MTK_EINT_PIN(91, 3, 8, 0),
+> +	MTK_EINT_PIN(92, 4, 97, 0),
+> +	MTK_EINT_PIN(93, 4, 98, 0),
+> +	MTK_EINT_PIN(94, 0, 3, 1),
+> +	MTK_EINT_PIN(95, 0, 4, 1),
+> +	MTK_EINT_PIN(96, 0, 5, 1),
+> +	MTK_EINT_PIN(97, 0, 6, 1),
+> +	MTK_EINT_PIN(98, 0, 59, 0),
+> +	MTK_EINT_PIN(99, 0, 60, 0),
+> +	MTK_EINT_PIN(100, 0, 10, 0),
+> +	MTK_EINT_PIN(101, 0, 11, 0),
+> +	MTK_EINT_PIN(102, 0, 12, 0),
+> +	MTK_EINT_PIN(103, 0, 13, 0),
+> +	MTK_EINT_PIN(104, 0, 14, 0),
+> +	MTK_EINT_PIN(105, 0, 15, 0),
+> +	MTK_EINT_PIN(106, 4, 24, 0),
+> +	MTK_EINT_PIN(107, 4, 25, 0),
+> +	MTK_EINT_PIN(108, 4, 26, 0),
+> +	MTK_EINT_PIN(109, 4, 27, 0),
+> +	MTK_EINT_PIN(110, 4, 29, 0),
+> +	MTK_EINT_PIN(111, 4, 30, 0),
+> +	MTK_EINT_PIN(112, 0, 16, 0),
+> +	MTK_EINT_PIN(113, 0, 17, 0),
+> +	MTK_EINT_PIN(114, 0, 18, 0),
+> +	MTK_EINT_PIN(115, 0, 19, 0),
+> +	MTK_EINT_PIN(116, 0, 7, 1),
+> +	MTK_EINT_PIN(117, 4, 31, 0),
+> +	MTK_EINT_PIN(118, 4, 32, 0),
+> +	MTK_EINT_PIN(119, 4, 33, 0),
+> +	MTK_EINT_PIN(120, 4, 35, 0),
+> +	MTK_EINT_PIN(121, 4, 36, 0),
+> +	MTK_EINT_PIN(122, 4, 37, 0),
+> +	MTK_EINT_PIN(123, 4, 38, 0),
+> +	MTK_EINT_PIN(124, 4, 39, 0),
+> +	MTK_EINT_PIN(125, 0, 20, 0),
+> +	MTK_EINT_PIN(126, 0, 0, 1),
+> +	MTK_EINT_PIN(127, 0, 1, 1),
+> +	MTK_EINT_PIN(128, 0, 21, 0),
+> +	MTK_EINT_PIN(129, 0, 8, 1),
+> +	MTK_EINT_PIN(130, 0, 22, 0),
+> +	MTK_EINT_PIN(131, 0, 23, 0),
+> +	MTK_EINT_PIN(132, 0, 24, 0),
+> +	MTK_EINT_PIN(133, 0, 25, 0),
+> +	MTK_EINT_PIN(134, 4, 40, 0),
+> +	MTK_EINT_PIN(135, 4, 41, 0),
+> +	MTK_EINT_PIN(136, 4, 42, 0),
+> +	MTK_EINT_PIN(137, 4, 43, 0),
+> +	MTK_EINT_PIN(138, 0, 26, 0),
+> +	MTK_EINT_PIN(139, 0, 27, 0),
+> +	MTK_EINT_PIN(140, 0, 28, 0),
+> +	MTK_EINT_PIN(141, 0, 29, 0),
+> +	MTK_EINT_PIN(142, 0, 30, 0),
+> +	MTK_EINT_PIN(143, 0, 31, 0),
+> +	MTK_EINT_PIN(144, 0, 32, 0),
+> +	MTK_EINT_PIN(145, 0, 33, 0),
+> +	MTK_EINT_PIN(146, 0, 34, 0),
+> +	MTK_EINT_PIN(147, 0, 35, 0),
+> +	MTK_EINT_PIN(148, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(149, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(150, 0, 36, 0),
+> +	MTK_EINT_PIN(151, 0, 37, 0),
+> +	MTK_EINT_PIN(152, 0, 38, 0),
+> +	MTK_EINT_PIN(153, 0, 39, 0),
+> +	MTK_EINT_PIN(154, 0, 40, 0),
+> +	MTK_EINT_PIN(155, 0, 41, 0),
+> +	MTK_EINT_PIN(156, 0, 42, 0),
+> +	MTK_EINT_PIN(157, 0, 43, 0),
+> +	MTK_EINT_PIN(158, 0, 44, 0),
+> +	MTK_EINT_PIN(159, 0, 45, 0),
+> +	MTK_EINT_PIN(160, 0, 47, 0),
+> +	MTK_EINT_PIN(161, 0, 48, 0),
+> +	MTK_EINT_PIN(162, 0, 49, 0),
+> +	MTK_EINT_PIN(163, 0, 50, 0),
+> +	MTK_EINT_PIN(164, 4, 45, 0),
+> +	MTK_EINT_PIN(165, 4, 46, 0),
+> +	MTK_EINT_PIN(166, 4, 47, 0),
+> +	MTK_EINT_PIN(167, 4, 18, 0),
+> +	MTK_EINT_PIN(168, 4, 48, 0),
+> +	MTK_EINT_PIN(169, 4, 49, 0),
+> +	MTK_EINT_PIN(170, 4, 6, 1),
+> +	MTK_EINT_PIN(171, 4, 50, 0),
+> +	MTK_EINT_PIN(172, 4, 51, 0),
+> +	MTK_EINT_PIN(173, 4, 52, 0),
+> +	MTK_EINT_PIN(174, 4, 53, 0),
+> +	MTK_EINT_PIN(175, 4, 54, 0),
+> +	MTK_EINT_PIN(176, 4, 55, 0),
+> +	MTK_EINT_PIN(177, 4, 56, 0),
+> +	MTK_EINT_PIN(178, 4, 57, 0),
+> +	MTK_EINT_PIN(179, 4, 58, 0),
+> +	MTK_EINT_PIN(180, 4, 59, 0),
+> +	MTK_EINT_PIN(181, EINT_INVALID_BASE, 0, 0),
+> +	MTK_EINT_PIN(182, 0, 51, 0),
+> +	MTK_EINT_PIN(183, 0, 52, 0),
+> +	MTK_EINT_PIN(184, 0, 53, 0),
+> +	MTK_EINT_PIN(185, 0, 54, 0),
+> +	MTK_EINT_PIN(186, 0, 55, 0),
+> +	MTK_EINT_PIN(187, 1, 0, 1),
+> +	MTK_EINT_PIN(188, 1, 1, 1),
+> +	MTK_EINT_PIN(189, 1, 2, 1),
+> +	MTK_EINT_PIN(190, 1, 3, 1),
+> +	MTK_EINT_PIN(191, 1, 4, 0),
+> +	MTK_EINT_PIN(192, 1, 5, 0),
+> +	MTK_EINT_PIN(193, 1, 6, 0),
+> +	MTK_EINT_PIN(194, 1, 7, 0),
+> +	MTK_EINT_PIN(195, 1, 8, 0),
+> +	MTK_EINT_PIN(196, 1, 9, 0),
+> +	MTK_EINT_PIN(197, 1, 10, 0),
+> +	MTK_EINT_PIN(198, 1, 11, 0),
+> +	MTK_EINT_PIN(199, 1, 12, 0),
+> +	MTK_EINT_PIN(200, 1, 13, 0),
+> +	MTK_EINT_PIN(201, 1, 14, 0),
+> +	MTK_EINT_PIN(202, 1, 15, 0),
+> +	MTK_EINT_PIN(203, 1, 16, 0),
+> +	MTK_EINT_PIN(204, 1, 17, 0),
+> +	MTK_EINT_PIN(205, 1, 18, 0),
+> +	MTK_EINT_PIN(206, 1, 19, 0),
+> +	MTK_EINT_PIN(207, 1, 20, 0),
+> +	MTK_EINT_PIN(208, 1, 21, 0),
+> +	MTK_EINT_PIN(209, 1, 22, 0),
+> +	MTK_EINT_PIN(210, 1, 23, 0),
+> +	MTK_EINT_PIN(211, 1, 24, 0),
+> +	MTK_EINT_PIN(212, 1, 25, 0),
+> +	MTK_EINT_PIN(213, 1, 26, 0),
+> +	MTK_EINT_PIN(214, 1, 27, 0),
+> +	MTK_EINT_PIN(215, 2, 0, 1),
+> +};
+> +
+> +static const struct mtk_pin_desc mtk_pins_mt8971[] = {
+> +	MTK_PIN(0, "GPIO0", MTK_EINT_FUNCTION(0, 0), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO0"),
+> +		MTK_FUNCTION(1, "O:ESPI_SCK"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N8"),
+> +		MTK_FUNCTION(9, "O:UTXD6")),
+> +	MTK_PIN(1, "GPIO1", MTK_EINT_FUNCTION(0, 1), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO1"),
+> +		MTK_FUNCTION(1, "B1:ESPI_IO0"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N9"),
+> +		MTK_FUNCTION(9, "I1:URXD6")),
+> +	MTK_PIN(2, "GPIO2", MTK_EINT_FUNCTION(0, 2), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO2"),
+> +		MTK_FUNCTION(1, "B1:ESPI_IO1"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N10"),
+> +		MTK_FUNCTION(9, "I1:UCTS6")),
+> +	MTK_PIN(3, "GPIO3", MTK_EINT_FUNCTION(0, 3), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO3"),
+> +		MTK_FUNCTION(1, "B1:ESPI_IO2"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N12")),
+> +	MTK_PIN(4, "GPIO4", MTK_EINT_FUNCTION(0, 4), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO4"),
+> +		MTK_FUNCTION(1, "B1:ESPI_IO3"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N13")),
+> +	MTK_PIN(5, "GPIO5", MTK_EINT_FUNCTION(0, 5), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO5"),
+> +		MTK_FUNCTION(1, "O:ESPI_CSN"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N11"),
+> +		MTK_FUNCTION(9, "O:URTS6")),
+> +	MTK_PIN(6, "GPIO6", MTK_EINT_FUNCTION(0, 6), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO6"),
+> +		MTK_FUNCTION(1, "O:ESPI_RESET_O"),
+> +		MTK_FUNCTION(2, "I1:ESPI_RESET_I"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N14")),
+> +	MTK_PIN(7, "GPIO7", MTK_EINT_FUNCTION(0, 7), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO7"),
+> +		MTK_FUNCTION(1, "I1:ESPI_ALERT"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N15")),
+> +	MTK_PIN(8, "GPIO8", MTK_EINT_FUNCTION(0, 8), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO8"),
+> +		MTK_FUNCTION(1, "B1:I2C_SCL3"),
+> +		MTK_FUNCTION(2, "B1:DISP_SCL2"),
+> +		MTK_FUNCTION(4, "O:PMSR_SMAP"),
+> +		MTK_FUNCTION(6, "O:MD32_0_TXD"),
+> +		MTK_FUNCTION(7, "O:MD32_1_TXD"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N18")),
+> +	MTK_PIN(9, "GPIO9", MTK_EINT_FUNCTION(0, 9), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO9"),
+> +		MTK_FUNCTION(1, "B1:I2C_SDA3"),
+> +		MTK_FUNCTION(2, "B1:DISP_SDA2"),
+> +		MTK_FUNCTION(4, "O:PMSR_SMAP_MAX"),
+> +		MTK_FUNCTION(6, "I1:MD32_0_RXD"),
+> +		MTK_FUNCTION(7, "I1:MD32_1_RXD"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N19")),
+> +	MTK_PIN(10, "GPIO10", MTK_EINT_FUNCTION(0, 10), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO10"),
+> +		MTK_FUNCTION(1, "B1:I2C_SCL4"),
+> +		MTK_FUNCTION(2, "B1:DISP_SCL2"),
+> +		MTK_FUNCTION(4, "O:PMSR_SMAP_MAX_W"),
+> +		MTK_FUNCTION(6, "O:MD32_0_GPIO0"),
+> +		MTK_FUNCTION(7, "O:MD32_1_GPIO0"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL0"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N20")),
+> +	MTK_PIN(11, "GPIO11", MTK_EINT_FUNCTION(0, 11), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO11"),
+> +		MTK_FUNCTION(1, "B1:I2C_SDA4"),
+> +		MTK_FUNCTION(2, "B1:DISP_SDA2"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA0"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N21")),
+> +	MTK_PIN(12, "GPIO12", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO12"),
+> +		MTK_FUNCTION(1, "B0:SPMI_M_SCL"),
+> +		MTK_FUNCTION(2, "B0:TP_GPIO31_AO")),
+> +	MTK_PIN(13, "GPIO13", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO13"),
+> +		MTK_FUNCTION(1, "B0:SPMI_M_SDA"),
+> +		MTK_FUNCTION(2, "B0:TP_GPIO6_AO")),
+> +	MTK_PIN(14, "GPIO14", MTK_EINT_FUNCTION(0, 14), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO14"),
+> +		MTK_FUNCTION(1, "I0:DPAUX_HPD_IN_2"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A0"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N2")),
+> +	MTK_PIN(15, "GPIO15", MTK_EINT_FUNCTION(0, 15), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO15"),
+> +		MTK_FUNCTION(1, "I0:DPAUX_HPD_IN_3"),
+> +		MTK_FUNCTION(2, "B0:TP_GPIO25_AO"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A1"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N3")),
+> +	MTK_PIN(16, "GPIO16", MTK_EINT_FUNCTION(0, 16), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO16"),
+> +		MTK_FUNCTION(1, "O:USB4_L_TCPC_RESET"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A18"),
+> +		MTK_FUNCTION(8, "I0:VBUSVALID_0P")),
+> +	MTK_PIN(17, "GPIO17", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO17"),
+> +		MTK_FUNCTION(1, "B0:SPMI_P_SCL")),
+> +	MTK_PIN(18, "GPIO18", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO18"),
+> +		MTK_FUNCTION(1, "B0:SPMI_P_SDA")),
+> +	MTK_PIN(19, "GPIO19", MTK_EINT_FUNCTION(0, 19), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO19"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO29_AO"),
+> +		MTK_FUNCTION(8, "I0:AVB_CLK2")),
+> +	MTK_PIN(20, "GPIO20", MTK_EINT_FUNCTION(0, 20), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO20"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO30_AO"),
+> +		MTK_FUNCTION(8, "O:SOC_ERR_inv")),
+> +	MTK_PIN(21, "GPIO21", MTK_EINT_FUNCTION(0, 21), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO21"),
+> +		MTK_FUNCTION(1, "B1:PROCHOT")),
+> +	MTK_PIN(22, "GPIO22", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO22"),
+> +		MTK_FUNCTION(1, "I0:RTC32K_CK")),
+> +	MTK_PIN(23, "GPIO23", MTK_EINT_FUNCTION(0, 23), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO23"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO0_AO")),
+> +	MTK_PIN(24, "GPIO24", MTK_EINT_FUNCTION(0, 24), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO24"),
+> +		MTK_FUNCTION(1, "O:SOC_ERR"),
+> +		MTK_FUNCTION(2, "B0:TP_GPIO1_AO"),
+> +		MTK_FUNCTION(4, "O:SROOT_GPIO_O"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A3")),
+> +	MTK_PIN(25, "GPIO25", MTK_EINT_FUNCTION(0, 25), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO25"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO2_AO"),
+> +		MTK_FUNCTION(2, "I0:VBUSVALID_0P"),
+> +		MTK_FUNCTION(4, "I0:SROOT_GPIO_I"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A4"),
+> +		MTK_FUNCTION(8, "O:PCIE_PERSTN_4P")),
+> +	MTK_PIN(26, "GPIO26", MTK_EINT_FUNCTION(0, 26), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO26"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO3_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK1"),
+> +		MTK_FUNCTION(4, "B0:SPI0_OSROOT_CLK"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A5"),
+> +		MTK_FUNCTION(8, "O:SPI6_CLK")),
+> +	MTK_PIN(27, "GPIO27", MTK_EINT_FUNCTION(0, 27), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO27"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO4_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK2"),
+> +		MTK_FUNCTION(4, "I0:SPI0_OSROOT_MI"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A6"),
+> +		MTK_FUNCTION(8, "B0:SPI6_MI")),
+> +	MTK_PIN(28, "GPIO28", MTK_EINT_FUNCTION(0, 28), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO28"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO5_AO"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A7"),
+> +		MTK_FUNCTION(8, "O:SOC_ERR_inv")),
+> +	MTK_PIN(29, "GPIO29", MTK_EINT_FUNCTION(0, 29), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO29"),
+> +		MTK_FUNCTION(1, "B1:THERMTRIP")),
+> +	MTK_PIN(30, "GPIO30", MTK_EINT_FUNCTION(0, 30), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO30"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO7_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK0"),
+> +		MTK_FUNCTION(4, "I0:CLUSTER0_CPUEB_JTAG_TRSTN"),
+> +		MTK_FUNCTION(6, "I0:OSROOT_GPIO_I"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A8"),
+> +		MTK_FUNCTION(8, "O:ETHER_MDC")),
+> +	MTK_PIN(31, "GPIO31", MTK_EINT_FUNCTION(0, 31), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO31"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO8_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK1"),
+> +		MTK_FUNCTION(4, "I1:CLUSTER0_CPUEB_JTAG_TMS"),
+> +		MTK_FUNCTION(6, "O:OSROOT_GPIO_O"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A9"),
+> +		MTK_FUNCTION(8, "B1:ETHER_MDIO")),
+> +	MTK_PIN(32, "GPIO32", MTK_EINT_FUNCTION(0, 32), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO32"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO9_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK4"),
+> +		MTK_FUNCTION(5, "O:SROOT_UTX"),
+> +		MTK_FUNCTION(6, "I1:TP_UCTS1_VLP"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A10")),
+> +	MTK_PIN(33, "GPIO33", MTK_EINT_FUNCTION(0, 33), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO33"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO10_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK2"),
+> +		MTK_FUNCTION(3, "I0:VBUSVALID_1P"),
+> +		MTK_FUNCTION(4, "I1:CLUSTER0_CPUEB_JTAG_TCK"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TCK"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TCK"),
+> +		MTK_FUNCTION(8, "B0:ETHER_AUX_PPS0")),
+> +	MTK_PIN(34, "GPIO34", MTK_EINT_FUNCTION(0, 34), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO34"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO11_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK4"),
+> +		MTK_FUNCTION(4, "I1:CLUSTER0_CPUEB_JTAG_TDI"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TDI"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TDI"),
+> +		MTK_FUNCTION(8, "B0:ETHER_AUX_PPS1")),
+> +	MTK_PIN(35, "GPIO35", MTK_EINT_FUNCTION(0, 35), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO35"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO12_AO"),
+> +		MTK_FUNCTION(2, "O:SCP_PWM_1_VLP"),
+> +		MTK_FUNCTION(3, "O:CMMCLK3"),
+> +		MTK_FUNCTION(4, "O:CLUSTER0_CPUEB_JTAG_TDO"),
+> +		MTK_FUNCTION(6, "O:SROOT_TDO"),
+> +		MTK_FUNCTION(7, "O:OSROOT_TDO"),
+> +		MTK_FUNCTION(8, "B0:ETHER_AUX_PPS2")),
+> +	MTK_PIN(36, "GPIO36", MTK_EINT_FUNCTION(0, 36), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO36"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO22_AO"),
+> +		MTK_FUNCTION(4, "O:SPI0_OSROOT_MO"),
+> +		MTK_FUNCTION(5, "I1:SROOT_URX"),
+> +		MTK_FUNCTION(6, "O:TP_URTS1_VLP"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A31"),
+> +		MTK_FUNCTION(8, "B0:SPI6_MO")),
+> +	MTK_PIN(37, "GPIO37", MTK_EINT_FUNCTION(0, 37), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO37"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO23_AO"),
+> +		MTK_FUNCTION(2, "O:CMMCLK3"),
+> +		MTK_FUNCTION(4, "O:SCP_PWM_2_VLP"),
+> +		MTK_FUNCTION(6, "O:MD32_5_GPIO0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A11"),
+> +		MTK_FUNCTION(8, "I0:ETHER_INTR")),
+> +	MTK_PIN(38, "GPIO38", MTK_EINT_FUNCTION(0, 38), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO38"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO24_AO"),
+> +		MTK_FUNCTION(2, "O:SCP_VREQ_VAO"),
+> +		MTK_FUNCTION(3, "I0:DCA_LSPII_IN"),
+> +		MTK_FUNCTION(4, "O:SPI0_OSROOT_CSB"),
+> +		MTK_FUNCTION(8, "O:SPI6_CSB0")),
+> +	MTK_PIN(39, "GPIO39", MTK_EINT_FUNCTION(0, 39), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO39"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO13_AO"),
+> +		MTK_FUNCTION(2, "O:SCP_PWM_2_VLP"),
+> +		MTK_FUNCTION(3, "O:CMMCLK0"),
+> +		MTK_FUNCTION(4, "I0:VBUSVALID_2P"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TMS"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TMS"),
+> +		MTK_FUNCTION(8, "B0:ETHER_AUX_PPS3")),
+> +	MTK_PIN(40, "GPIO40", MTK_EINT_FUNCTION(0, 40), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO40"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO14_AO"),
+> +		MTK_FUNCTION(2, "I0:VBUSVALID_1P"),
+> +		MTK_FUNCTION(3, "O:URTS2"),
+> +		MTK_FUNCTION(4, "O:TP_URTS2_VLP"),
+> +		MTK_FUNCTION(5, "O:SPMI_P_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "I1:MD32_5_RXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A13"),
+> +		MTK_FUNCTION(8, "O:URTS4"),
+> +		MTK_FUNCTION(9, "I0:I2SIN1_BT_DI"),
+> +		MTK_FUNCTION(10, "B1:PCIE_CLKREQN_5P")),
+> +	MTK_PIN(41, "GPIO41", MTK_EINT_FUNCTION(0, 41), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO41"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO15_AO"),
+> +		MTK_FUNCTION(2, "I0:VBUSVALID_0P"),
+> +		MTK_FUNCTION(3, "I1:UCTS2"),
+> +		MTK_FUNCTION(4, "I1:TP_UCTS2_VLP"),
+> +		MTK_FUNCTION(5, "O:SPMI_S_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "O:MD32_5_TXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A12"),
+> +		MTK_FUNCTION(8, "I1:UCTS4"),
+> +		MTK_FUNCTION(9, "O:I2SOUT1_BT_DO"),
+> +		MTK_FUNCTION(10, "B1:PCIE_CLKREQN_6P")),
+> +	MTK_PIN(42, "GPIO42", MTK_EINT_FUNCTION(0, 42), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO42"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO16_AO"),
+> +		MTK_FUNCTION(3, "O:UTXD2"),
+> +		MTK_FUNCTION(4, "O:TP_UTXD2_VLP"),
+> +		MTK_FUNCTION(5, "O:SPMI_M_TRIG_FLAG"),
+> +		MTK_FUNCTION(6, "I0:SROOT_NTRST"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_NTRST"),
+> +		MTK_FUNCTION(9, "B0:I2SIN2_BT_BCK")),
+> +	MTK_PIN(43, "GPIO43", MTK_EINT_FUNCTION(0, 43), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO43"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO17_AO"),
+> +		MTK_FUNCTION(3, "I1:URXD2"),
+> +		MTK_FUNCTION(4, "I1:TP_URXD2_VLP"),
+> +		MTK_FUNCTION(5, "O:MD32_4_TXD"),
+> +		MTK_FUNCTION(6, "O:MD32PCM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(9, "B0:I2SIN2_BT_LRCK")),
+> +	MTK_PIN(44, "GPIO44", MTK_EINT_FUNCTION(0, 44), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO44"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO18_AO"),
+> +		MTK_FUNCTION(2, "I1:TP_UCTS2_VLP"),
+> +		MTK_FUNCTION(3, "I1:UCTS2"),
+> +		MTK_FUNCTION(5, "I1:MD32_4_RXD"),
+> +		MTK_FUNCTION(6, "I1:MD32PCM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(9, "I0:I2SIN2_BT_DI")),
+> +	MTK_PIN(45, "GPIO45", MTK_EINT_FUNCTION(0, 45), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO45"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO19_AO"),
+> +		MTK_FUNCTION(2, "O:TP_URTS2_VLP"),
+> +		MTK_FUNCTION(3, "O:URTS2"),
+> +		MTK_FUNCTION(5, "O:MD32_4_GPIO0"),
+> +		MTK_FUNCTION(9, "O:I2SOUT2_BT_DO")),
+> +	MTK_PIN(46, "GPIO46", MTK_EINT_FUNCTION(0, 46), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO46"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO20_AO"),
+> +		MTK_FUNCTION(2, "I0:VBUSVALID_2P"),
+> +		MTK_FUNCTION(3, "O:SCP_VREQ_VAO"),
+> +		MTK_FUNCTION(4, "O:SCP_PWM_1_VLP"),
+> +		MTK_FUNCTION(5, "O:SROOT_GPIO_O"),
+> +		MTK_FUNCTION(6, "O:OSROOT_GPIO_O"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N18")),
+> +	MTK_PIN(47, "GPIO47", MTK_EINT_FUNCTION(0, 47), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO47"),
+> +		MTK_FUNCTION(1, "B0:TP_GPIO21_AO"),
+> +		MTK_FUNCTION(5, "I0:SROOT_GPIO_I"),
+> +		MTK_FUNCTION(6, "I0:OSROOT_GPIO_I"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A2"),
+> +		MTK_FUNCTION(8, "O:UTXD4"),
+> +		MTK_FUNCTION(9, "B0:I2SIN1_BT_BCK"),
+> +		MTK_FUNCTION(10, "O:PCIE_PERSTN_5P")),
+> +	MTK_PIN(48, "GPIO48", MTK_EINT_FUNCTION(0, 48), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO48"),
+> +		MTK_FUNCTION(1, "O:UTXD0"),
+> +		MTK_FUNCTION(2, "O:TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(6, "O:ADSP_UTXD0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A19")),
+> +	MTK_PIN(49, "GPIO49", MTK_EINT_FUNCTION(0, 49), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO49"),
+> +		MTK_FUNCTION(1, "I1:URXD0"),
+> +		MTK_FUNCTION(2, "I1:TP_URXD1_VLP"),
+> +		MTK_FUNCTION(6, "I1:ADSP_URXD0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A20")),
+> +	MTK_PIN(50, "GPIO50", MTK_EINT_FUNCTION(0, 50), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO50"),
+> +		MTK_FUNCTION(1, "O:TP_UTXD2_VLP"),
+> +		MTK_FUNCTION(2, "O:UTXD2"),
+> +		MTK_FUNCTION(4, "B0:TP_GPIO26_AO"),
+> +		MTK_FUNCTION(5, "O:TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(7, "O:SROOT_UTX")),
+> +	MTK_PIN(51, "GPIO51", MTK_EINT_FUNCTION(0, 51), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO51"),
+> +		MTK_FUNCTION(1, "I1:TP_URXD2_VLP"),
+> +		MTK_FUNCTION(2, "I1:URXD2"),
+> +		MTK_FUNCTION(4, "B0:TP_GPIO27_AO"),
+> +		MTK_FUNCTION(5, "I1:TP_URXD1_VLP"),
+> +		MTK_FUNCTION(7, "I1:SROOT_URX")),
+> +	MTK_PIN(52, "GPIO52", MTK_EINT_FUNCTION(0, 52), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO52"),
+> +		MTK_FUNCTION(1, "B1:USB4_L_PD_SCL"),
+> +		MTK_FUNCTION(7, "O:ADSP_UTXD0"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL7"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N16")),
+> +	MTK_PIN(53, "GPIO53", MTK_EINT_FUNCTION(0, 53), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO53"),
+> +		MTK_FUNCTION(1, "B1:USB4_L_PD_SDA"),
+> +		MTK_FUNCTION(5, "O:MD32_7_TXD"),
+> +		MTK_FUNCTION(6, "O:MD32_6_TXD"),
+> +		MTK_FUNCTION(7, "I1:ADSP_URXD0"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA7"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N17")),
+> +	MTK_PIN(54, "GPIO54", MTK_EINT_FUNCTION(0, 54), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO54"),
+> +		MTK_FUNCTION(1, "B1:USB4_R_PD_SCL"),
+> +		MTK_FUNCTION(5, "I1:MD32_7_RXD"),
+> +		MTK_FUNCTION(6, "I1:USB4_L_PAR_SCL"),
+> +		MTK_FUNCTION(7, "O:SPBM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_4VC_SCL13")),
+> +	MTK_PIN(55, "GPIO55", MTK_EINT_FUNCTION(0, 55), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO55"),
+> +		MTK_FUNCTION(1, "B1:USB4_R_PD_SDA"),
+> +		MTK_FUNCTION(5, "O:MD32_7_GPIO0"),
+> +		MTK_FUNCTION(6, "B1:USB4_L_PAR_SDA"),
+> +		MTK_FUNCTION(7, "I1:SPBM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_4VC_SDA13")),
+> +	MTK_PIN(56, "GPIO56", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO56"),
+> +		MTK_FUNCTION(1, "B0:SPMI_S_SCL")),
+> +	MTK_PIN(57, "GPIO57", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO57"),
+> +		MTK_FUNCTION(1, "B0:SPMI_S_SDA")),
+> +	MTK_PIN(58, "GPIO58", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO58"),
+> +		MTK_FUNCTION(1, "O:WATCHDOG")),
+> +	MTK_PIN(59, "GPIO59", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO59"),
+> +		MTK_FUNCTION(1, "B0:PAD_RESET_DRAM_0")),
+> +	MTK_PIN(60, "GPIO60", MTK_EINT_FUNCTION(0, 60), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO60"),
+> +		MTK_FUNCTION(1, "B1:I2C_SCL0"),
+> +		MTK_FUNCTION(5, "O:MD32_2_TXD"),
+> +		MTK_FUNCTION(6, "O:MD32_3_TXD")),
+> +	MTK_PIN(61, "GPIO61", MTK_EINT_FUNCTION(0, 61), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO61"),
+> +		MTK_FUNCTION(1, "B1:I2C_SDA0"),
+> +		MTK_FUNCTION(5, "I1:MD32_2_RXD"),
+> +		MTK_FUNCTION(6, "I1:MD32_3_RXD")),
+> +	MTK_PIN(62, "GPIO62", MTK_EINT_FUNCTION(0, 62), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO62"),
+> +		MTK_FUNCTION(1, "I0:DMIC0_DAT"),
+> +		MTK_FUNCTION(2, "B1:I2C_SCL6"),
+> +		MTK_FUNCTION(6, "O:TP_UTXD1_VLP"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B0"),
+> +		MTK_FUNCTION(8, "B0:I2SIN4_BT_BCK"),
+> +		MTK_FUNCTION(9, "O:SPI4_CLK")),
+> +	MTK_PIN(63, "GPIO63", MTK_EINT_FUNCTION(0, 63), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO63"),
+> +		MTK_FUNCTION(1, "O:DMIC0_CLK"),
+> +		MTK_FUNCTION(2, "B1:I2C_SDA6"),
+> +		MTK_FUNCTION(6, "I1:TP_URXD1_VLP"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B1"),
+> +		MTK_FUNCTION(8, "B0:I2SIN4_BT_LRCK"),
+> +		MTK_FUNCTION(9, "B0:SPI4_MI")),
+> +	MTK_PIN(64, "GPIO64", MTK_EINT_FUNCTION(0, 64), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO64"),
+> +		MTK_FUNCTION(1, "I0:DMIC1_DAT"),
+> +		MTK_FUNCTION(2, "B1:I2C_SCL7"),
+> +		MTK_FUNCTION(5, "O:MD32_2_GPIO0"),
+> +		MTK_FUNCTION(6, "O:MD32_3_GPIO0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B2"),
+> +		MTK_FUNCTION(8, "I0:I2SIN4_BT_DI"),
+> +		MTK_FUNCTION(9, "B0:SPI4_MO")),
+> +	MTK_PIN(65, "GPIO65", MTK_EINT_FUNCTION(0, 65), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO65"),
+> +		MTK_FUNCTION(1, "O:DMIC1_CLK"),
+> +		MTK_FUNCTION(2, "B1:I2C_SDA7"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B3"),
+> +		MTK_FUNCTION(8, "O:I2SOUT4_BT_DO"),
+> +		MTK_FUNCTION(9, "O:SPI4_CSB0")),
+> +	MTK_PIN(66, "GPIO66", MTK_EINT_FUNCTION(0, 66), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO66"),
+> +		MTK_FUNCTION(1, "O:SOUNDWIRE0_CK"),
+> +		MTK_FUNCTION(2, "O:I2SIN1_MCK"),
+> +		MTK_FUNCTION(3, "I1:TP_UCTS0_VLP"),
+> +		MTK_FUNCTION(4, "O:SPI_HID_IRQ_S_MON0"),
+> +		MTK_FUNCTION(7, "O:VADSP_UTXD0"),
+> +		MTK_FUNCTION(8, "O:I2SIN_DIR2_MCK"),
+> +		MTK_FUNCTION(9, "I0:I2SIN_DIR2_DI1"),
+> +		MTK_FUNCTION(10, "B0:DISP_GPIO_N23")),
+> +	MTK_PIN(67, "GPIO67", MTK_EINT_FUNCTION(0, 67), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO67"),
+> +		MTK_FUNCTION(1, "B0:SOUNDWIRE0_D0"),
+> +		MTK_FUNCTION(2, "B0:I2SIN1_LRCK"),
+> +		MTK_FUNCTION(3, "O:TP_URTS0_VLP"),
+> +		MTK_FUNCTION(7, "I1:VADSP_URXD0"),
+> +		MTK_FUNCTION(8, "O:I2SIN_DIR2_LRCK")),
+> +	MTK_PIN(68, "GPIO68", MTK_EINT_FUNCTION(0, 68), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO68"),
+> +		MTK_FUNCTION(1, "O:SCP_PWM_0_VLP"),
+> +		MTK_FUNCTION(2, "O:PWM_VLP"),
+> +		MTK_FUNCTION(3, "B0:TP_GPIO28_AO"),
+> +		MTK_FUNCTION(8, "I0:VBUSVALID_1P"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N16")),
+> +	MTK_PIN(69, "GPIO69", MTK_EINT_FUNCTION(0, 69), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO69"),
+> +		MTK_FUNCTION(2, "O:DISP_VSYNC4"),
+> +		MTK_FUNCTION(3, "O:DISP_VSYNC5"),
+> +		MTK_FUNCTION(6, "O:FRSYNC3")),
+> +	MTK_PIN(70, "GPIO70", MTK_EINT_FUNCTION(0, 70), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO70"),
+> +		MTK_FUNCTION(1, "B1:SCP_SCL0"),
+> +		MTK_FUNCTION(4, "I0:VADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(5, "I1:PCIE4_USB3_PAR_SCL"),
+> +		MTK_FUNCTION(6, "I1:SCP_JTAG0_TCK_VLP"),
+> +		MTK_FUNCTION(7, "B1:SROOT_SCL"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL3"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N24")),
+> +	MTK_PIN(71, "GPIO71", MTK_EINT_FUNCTION(0, 71), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO71"),
+> +		MTK_FUNCTION(1, "B1:SCP_SDA0"),
+> +		MTK_FUNCTION(4, "I1:VADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(5, "B1:PCIE4_USB3_PAR_SDA"),
+> +		MTK_FUNCTION(6, "B1:SCP_JTAG0_TMS_VLP"),
+> +		MTK_FUNCTION(7, "B1:SROOT_SDA"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA3"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N25")),
+> +	MTK_PIN(72, "GPIO72", MTK_EINT_FUNCTION(0, 72), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO72"),
+> +		MTK_FUNCTION(1, "B1:SCP_SCL2"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1:VADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(5, "I1:PCIE5_PAR_SCL"),
+> +		MTK_FUNCTION(6, "I1:SCP_JTAG0_TDI_VLP"),
+> +		MTK_FUNCTION(7, "O:OSROOT_UTX"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_4VC_SCL10")),
+> +	MTK_PIN(73, "GPIO73", MTK_EINT_FUNCTION(0, 73), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO73"),
+> +		MTK_FUNCTION(1, "B1:SCP_SDA2"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_AO_SDA"),
+> +		MTK_FUNCTION(4, "O:VADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(5, "B1:PCIE5_PAR_SDA"),
+> +		MTK_FUNCTION(6, "O:SCP_JTAG0_TDO_VLP"),
+> +		MTK_FUNCTION(7, "I1:OSROOT_URX"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_4VC_SDA10")),
+> +	MTK_PIN(74, "GPIO74", MTK_EINT_FUNCTION(0, 74), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO74"),
+> +		MTK_FUNCTION(1, "I0:SCP_SPIS0_SCK"),
+> +		MTK_FUNCTION(2, "O:SPI2_A_CLK"),
+> +		MTK_FUNCTION(3, "O:SCP_SPIM0_CK"),
+> +		MTK_FUNCTION(4, "I1:SPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(5, "I1:SSPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(6, "I1:SPBM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TCK"),
+> +		MTK_FUNCTION(8, "O:TP_UTXD0_VLP")),
+> +	MTK_PIN(75, "GPIO75", MTK_EINT_FUNCTION(0, 75), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO75"),
+> +		MTK_FUNCTION(1, "B0:SCP_SPIS0_SIO0"),
+> +		MTK_FUNCTION(2, "B0:SPI2_A_MO"),
+> +		MTK_FUNCTION(3, "B0:SCP_SPIM0_SIO0"),
+> +		MTK_FUNCTION(4, "I1:SPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(5, "I1:SSPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(6, "I1:SPBM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TDI"),
+> +		MTK_FUNCTION(8, "I1:TP_URXD0_VLP")),
+> +	MTK_PIN(76, "GPIO76", MTK_EINT_FUNCTION(0, 76), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO76"),
+> +		MTK_FUNCTION(1, "B0:SCP_SPIS0_SIO1"),
+> +		MTK_FUNCTION(2, "B0:SPI2_A_MI"),
+> +		MTK_FUNCTION(3, "B0:SCP_SPIM0_SIO1"),
+> +		MTK_FUNCTION(4, "B1:SPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(5, "O:SSPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(6, "O:SPBM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(7, "O:OSROOT_TDO"),
+> +		MTK_FUNCTION(8, "O:TP_URTS0_VLP")),
+> +	MTK_PIN(77, "GPIO77", MTK_EINT_FUNCTION(0, 77), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO77"),
+> +		MTK_FUNCTION(1, "B0:SCP_SPIS0_SIO2"),
+> +		MTK_FUNCTION(2, "B0:SPI2_A_WP"),
+> +		MTK_FUNCTION(3, "B0:SCP_SPIM0_SIO2"),
+> +		MTK_FUNCTION(4, "I1:SPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(5, "I1:SSPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(6, "I1:SPBM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_TMS")),
+> +	MTK_PIN(78, "GPIO78", MTK_EINT_FUNCTION(0, 78), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO78"),
+> +		MTK_FUNCTION(1, "B0:SCP_SPIS0_SIO3"),
+> +		MTK_FUNCTION(2, "B0:SPI2_A_HOLD"),
+> +		MTK_FUNCTION(3, "B0:SCP_SPIM0_SIO3"),
+> +		MTK_FUNCTION(4, "I0:SPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(5, "I0:SSPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(6, "I0:SPBM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(7, "I0:OSROOT_NTRST")),
+> +	MTK_PIN(79, "GPIO79", MTK_EINT_FUNCTION(0, 79), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO79"),
+> +		MTK_FUNCTION(1, "I1:SCP_SPIS0_CS"),
+> +		MTK_FUNCTION(2, "O:SPI2_A_CSB"),
+> +		MTK_FUNCTION(3, "O:SCP_SPIM0_CS"),
+> +		MTK_FUNCTION(4, "I1:VADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0:SCP_JTAG0_TRSTN_VLP"),
+> +		MTK_FUNCTION(8, "I1:TP_UCTS0_VLP")),
+> +	MTK_PIN(80, "GPIO80", MTK_EINT_FUNCTION(0, 80), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO80"),
+> +		MTK_FUNCTION(1, "O:SPI0_CLK"),
+> +		MTK_FUNCTION(4, "I1:SSPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(5, "I0:VADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(6, "I1:SPM_JTAG_TCK_VLP"),
+> +		MTK_FUNCTION(7, "I1:SCP_JTAG0_TCK_VLP"),
+> +		MTK_FUNCTION(8, "I0:AP_SPIS0_SCK"),
+> +		MTK_FUNCTION(9, "I1:UCTS2")),
+> +	MTK_PIN(81, "GPIO81", MTK_EINT_FUNCTION(0, 81), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO81"),
+> +		MTK_FUNCTION(1, "B0:SPI0_MI"),
+> +		MTK_FUNCTION(4, "I1:SSPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(5, "I1:VADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(6, "I1:SPM_JTAG_TDI_VLP"),
+> +		MTK_FUNCTION(7, "I1:SCP_JTAG0_TDI_VLP"),
+> +		MTK_FUNCTION(8, "B0:AP_SPIS0_MISO"),
+> +		MTK_FUNCTION(9, "O:URTS2")),
+> +	MTK_PIN(82, "GPIO82", MTK_EINT_FUNCTION(0, 82), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO82"),
+> +		MTK_FUNCTION(1, "B0:SPI0_MO"),
+> +		MTK_FUNCTION(4, "O:SSPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(5, "O:VADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(6, "B1:SPM_JTAG_TDO_VLP"),
+> +		MTK_FUNCTION(7, "O:SCP_JTAG0_TDO_VLP"),
+> +		MTK_FUNCTION(8, "B0:AP_SPIS0_MOSI"),
+> +		MTK_FUNCTION(9, "O:UTXD2")),
+> +	MTK_PIN(83, "GPIO83", MTK_EINT_FUNCTION(0, 83), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO83"),
+> +		MTK_FUNCTION(1, "O:SPI0_CSB0"),
+> +		MTK_FUNCTION(4, "I1:SSPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(5, "I1:VADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(6, "I1:SPM_JTAG_TMS_VLP"),
+> +		MTK_FUNCTION(7, "B1:SCP_JTAG0_TMS_VLP"),
+> +		MTK_FUNCTION(8, "I1:AP_SPIS0_CS"),
+> +		MTK_FUNCTION(9, "I1:URXD2")),
+> +	MTK_PIN(84, "GPIO84", MTK_EINT_FUNCTION(0, 84), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO84"),
+> +		MTK_FUNCTION(1, "O:SPI0_CSB1"),
+> +		MTK_FUNCTION(4, "I0:SSPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(5, "I1:VADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0:SPM_JTAG_TRSTN_VLP"),
+> +		MTK_FUNCTION(7, "I0:SCP_JTAG0_TRSTN_VLP"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N17"),
+> +		MTK_FUNCTION(9, "O:SOC_ERR_inv")),
+> +	MTK_PIN(85, "GPIO85", MTK_EINT_FUNCTION(0, 85), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO85"),
+> +		MTK_FUNCTION(1, "O:DISP_PWM"),
+> +		MTK_FUNCTION(2, "O:DISP_HSYNC5"),
+> +		MTK_FUNCTION(3, "O:DISP_HSYNC4"),
+> +		MTK_FUNCTION(4, "B1:U4CP_JTAG_TMS"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_1"),
+> +		MTK_FUNCTION(6, "O:FRSYNC1"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A21")),
+> +	MTK_PIN(86, "GPIO86", MTK_EINT_FUNCTION(0, 86), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO86"),
+> +		MTK_FUNCTION(1, "O:DISP_BL_EN"),
+> +		MTK_FUNCTION(2, "O:DISP_VSYNC5"),
+> +		MTK_FUNCTION(3, "O:DISP_VSYNC4"),
+> +		MTK_FUNCTION(4, "I1:U4CP_JTAG_TDI"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_1"),
+> +		MTK_FUNCTION(6, "O:FRSYNC2"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A22")),
+> +	MTK_PIN(87, "GPIO87", MTK_EINT_FUNCTION(0, 87), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO87"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N1"),
+> +		MTK_FUNCTION(4, "O:U4CP_JTAG_TDO"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_2"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A23")),
+> +	MTK_PIN(88, "GPIO88", MTK_EINT_FUNCTION(0, 88), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO88"),
+> +		MTK_FUNCTION(1, "B1:DISP_SCL1"),
+> +		MTK_FUNCTION(4, "I1:U4CP_JTAG_TCK"),
+> +		MTK_FUNCTION(5, "I1:EDP0_SCL"),
+> +		MTK_FUNCTION(6, "I1:HDMITX_DBG_I2C_SCL"),
+> +		MTK_FUNCTION(8, "B1:I2C_SCL15")),
+> +	MTK_PIN(89, "GPIO89", MTK_EINT_FUNCTION(0, 89), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO89"),
+> +		MTK_FUNCTION(1, "B1:DISP_SDA1"),
+> +		MTK_FUNCTION(4, "I0:U4CP_JTAG_TRSTN"),
+> +		MTK_FUNCTION(5, "B1:EDP0_SDA"),
+> +		MTK_FUNCTION(6, "B1:HDMITX_DBG_I2C_SDA"),
+> +		MTK_FUNCTION(8, "B1:I2C_SDA15")),
+> +	MTK_PIN(90, "GPIO90", MTK_EINT_FUNCTION(0, 90), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO90"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N2"),
+> +		MTK_FUNCTION(4, "O:CLKM0_C"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_2"),
+> +		MTK_FUNCTION(6, "O:FRSYNC5"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A24"),
+> +		MTK_FUNCTION(8, "B0:SPI6_IO2"),
+> +		MTK_FUNCTION(9, "O:PCIE_PERSTN_5P")),
+> +	MTK_PIN(91, "GPIO91", MTK_EINT_FUNCTION(0, 91), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO91"),
+> +		MTK_FUNCTION(4, "O:CLKM1_C"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_3"),
+> +		MTK_FUNCTION(6, "O:FRSYNC6"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A25"),
+> +		MTK_FUNCTION(8, "B0:SPI6_IO3"),
+> +		MTK_FUNCTION(9, "O:PCIE_PERSTN_6P"),
+> +		MTK_FUNCTION(10, "B0:DISP_GPIO_N24")),
+> +	MTK_PIN(92, "GPIO92", MTK_EINT_FUNCTION(0, 92), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO92"),
+> +		MTK_FUNCTION(1, "B1:PMIF_I2C_SCL"),
+> +		MTK_FUNCTION(2, "O:TP_UTXD0_VLP"),
+> +		MTK_FUNCTION(3, "O:SSPM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(4, "O:TSFDC_FOUT"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_3"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A26"),
+> +		MTK_FUNCTION(8, "B1:I2C_SCL5")),
+> +	MTK_PIN(93, "GPIO93", MTK_EINT_FUNCTION(0, 93), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO93"),
+> +		MTK_FUNCTION(1, "B1:PMIF_I2C_SDA"),
+> +		MTK_FUNCTION(2, "I1:TP_URXD0_VLP"),
+> +		MTK_FUNCTION(3, "I1:SSPM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(4, "O:TSFDC_SDO"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_4"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A27"),
+> +		MTK_FUNCTION(8, "B1:I2C_SDA5")),
+> +	MTK_PIN(94, "GPIO94", MTK_EINT_FUNCTION(0, 94), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO94"),
+> +		MTK_FUNCTION(1, "O:CMFLASH0"),
+> +		MTK_FUNCTION(2, "B0:I2SOUT6_BCK"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_26M"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_4"),
+> +		MTK_FUNCTION(6, "I1:HFRP_UCTS0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A28"),
+> +		MTK_FUNCTION(8, "I1:UCTS5"),
+> +		MTK_FUNCTION(9, "O:SPI2_B_CLK"),
+> +		MTK_FUNCTION(10, "B0:I2SIN6_BCK")),
+> +	MTK_PIN(95, "GPIO95", MTK_EINT_FUNCTION(0, 95), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO95"),
+> +		MTK_FUNCTION(1, "O:CMFLASH1"),
+> +		MTK_FUNCTION(2, "B0:I2SOUT6_LRCK"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SCF"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_5"),
+> +		MTK_FUNCTION(6, "O:HFRP_URTS0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A29"),
+> +		MTK_FUNCTION(8, "O:URTS5"),
+> +		MTK_FUNCTION(9, "B0:SPI2_B_MI"),
+> +		MTK_FUNCTION(10, "B0:I2SIN6_LRCK")),
+> +	MTK_PIN(96, "GPIO96", MTK_EINT_FUNCTION(0, 96), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO96"),
+> +		MTK_FUNCTION(1, "O:FRSYNC1"),
+> +		MTK_FUNCTION(2, "O:CMFLASH1"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SCK"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_5"),
+> +		MTK_FUNCTION(6, "O:HFRP_UTXD0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A30"),
+> +		MTK_FUNCTION(8, "O:UTXD5"),
+> +		MTK_FUNCTION(9, "B0:SPI2_B_MO"),
+> +		MTK_FUNCTION(10, "I0:I2SIN6_DI")),
+> +	MTK_PIN(97, "GPIO97", MTK_EINT_FUNCTION(0, 97), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO97"),
+> +		MTK_FUNCTION(1, "O:FRSYNC2"),
+> +		MTK_FUNCTION(2, "O:CMFLASH0"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SDI"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_6"),
+> +		MTK_FUNCTION(6, "I1:HFRP_URXD0"),
+> +		MTK_FUNCTION(7, "O:U4CP_UTXD"),
+> +		MTK_FUNCTION(8, "I1:URXD5"),
+> +		MTK_FUNCTION(9, "O:SPI2_B_CSB0"),
+> +		MTK_FUNCTION(10, "O:I2SOUT6_DO0")),
+> +	MTK_PIN(98, "GPIO98", MTK_EINT_FUNCTION(0, 98), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO98"),
+> +		MTK_FUNCTION(2, "O:CMFLASH2"),
+> +		MTK_FUNCTION(4, "I0:RG_TSFDC_LDO_EN"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_6"),
+> +		MTK_FUNCTION(6, "O:I2SOUT_DIR2_DO"),
+> +		MTK_FUNCTION(7, "I1:U4CP_URXD"),
+> +		MTK_FUNCTION(8, "B0:I2SIN1_BT_BCK"),
+> +		MTK_FUNCTION(10, "O:I2SOUT6_DO1")),
+> +	MTK_PIN(99, "GPIO99", MTK_EINT_FUNCTION(0, 99), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO99"),
+> +		MTK_FUNCTION(4, "I0:DA_TSFDC_LDO_MODE"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_7"),
+> +		MTK_FUNCTION(6, "I0:I2SIN_DIR2_DI"),
+> +		MTK_FUNCTION(7, "O:U4CP_URTS"),
+> +		MTK_FUNCTION(8, "B0:I2SIN1_BT_LRCK"),
+> +		MTK_FUNCTION(9, "I0:I2SIN6_DI1"),
+> +		MTK_FUNCTION(10, "O:I2SOUT6_DO2")),
+> +	MTK_PIN(100, "GPIO100", MTK_EINT_FUNCTION(0, 100), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO100"),
+> +		MTK_FUNCTION(1, "I0:MCU_B_PMIC_POC_I"),
+> +		MTK_FUNCTION(4, "I0:RG_TSFDC_LDO_REFSEL1"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_7"),
+> +		MTK_FUNCTION(6, "O:I2SIN_DIR2_BCK"),
+> +		MTK_FUNCTION(7, "I1:U4CP_UCTS"),
+> +		MTK_FUNCTION(8, "I0:I2SIN1_BT_DI"),
+> +		MTK_FUNCTION(9, "B0:I2SOUT6_BCK"),
+> +		MTK_FUNCTION(10, "O:I2SOUT6_DO3")),
+> +	MTK_PIN(101, "GPIO101", MTK_EINT_FUNCTION(0, 101), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO101"),
+> +		MTK_FUNCTION(1, "O:CMFLASH2"),
+> +		MTK_FUNCTION(2, "O:FRSYNC2"),
+> +		MTK_FUNCTION(3, "I1:UCTS0"),
+> +		MTK_FUNCTION(4, "I0:RG_TSFDC_LDO_REFSEL0"),
+> +		MTK_FUNCTION(5, "I1:U4CP_JTAG_TCK"),
+> +		MTK_FUNCTION(6, "O:I2SIN_DIR2_LRCK"),
+> +		MTK_FUNCTION(7, "O:CLKM0_A"),
+> +		MTK_FUNCTION(8, "O:I2SOUT1_BT_DO"),
+> +		MTK_FUNCTION(9, "B0:I2SOUT6_LRCK"),
+> +		MTK_FUNCTION(10, "O:I2SIN6_MCK")),
+> +	MTK_PIN(102, "GPIO102", MTK_EINT_FUNCTION(0, 102), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO102"),
+> +		MTK_FUNCTION(1, "O:CMFLASH3"),
+> +		MTK_FUNCTION(2, "O:FRSYNC1"),
+> +		MTK_FUNCTION(3, "O:URTS0"),
+> +		MTK_FUNCTION(4, "O:TSFDC_BG_COMP"),
+> +		MTK_FUNCTION(5, "B1:U4CP_JTAG_TMS"),
+> +		MTK_FUNCTION(6, "I0:I2SIN_DMA1_BCK"),
+> +		MTK_FUNCTION(7, "O:CLKM1_A"),
+> +		MTK_FUNCTION(8, "B0:I2SIN2_BT_BCK"),
+> +		MTK_FUNCTION(9, "I1:UCTS4"),
+> +		MTK_FUNCTION(10, "O:I2SIN_DIR1_BCK")),
+> +	MTK_PIN(103, "GPIO103", MTK_EINT_FUNCTION(0, 103), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO103"),
+> +		MTK_FUNCTION(1, "O:FRSYNC3"),
+> +		MTK_FUNCTION(2, "O:UTXD0"),
+> +		MTK_FUNCTION(4, "O:CLKM2_B"),
+> +		MTK_FUNCTION(5, "I1:U4CP_JTAG_TDI"),
+> +		MTK_FUNCTION(6, "I0:I2SIN_DMA1_LRCK"),
+> +		MTK_FUNCTION(7, "O:CLKM2_A"),
+> +		MTK_FUNCTION(8, "B0:I2SIN2_BT_LRCK"),
+> +		MTK_FUNCTION(9, "O:URTS4"),
+> +		MTK_FUNCTION(10, "O:I2SIN_DIR1_LRCK")),
+> +	MTK_PIN(104, "GPIO104", MTK_EINT_FUNCTION(0, 104), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO104"),
+> +		MTK_FUNCTION(1, "O:FRSYNC4"),
+> +		MTK_FUNCTION(2, "I1:URXD0"),
+> +		MTK_FUNCTION(4, "O:CLKM3_B"),
+> +		MTK_FUNCTION(5, "O:U4CP_JTAG_TDO"),
+> +		MTK_FUNCTION(7, "O:CLKM3_A"),
+> +		MTK_FUNCTION(8, "I0:I2SIN2_BT_DI"),
+> +		MTK_FUNCTION(9, "O:UTXD4"),
+> +		MTK_FUNCTION(10, "I0:I2SIN_DIR1_DI0")),
+> +	MTK_PIN(105, "GPIO105", MTK_EINT_FUNCTION(0, 105), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO105"),
+> +		MTK_FUNCTION(2, "O:CMFLASH3"),
+> +		MTK_FUNCTION(4, "O:CLKM0_B"),
+> +		MTK_FUNCTION(5, "I0:U4CP_JTAG_TRSTN"),
+> +		MTK_FUNCTION(7, "O:PMSR_SMAP"),
+> +		MTK_FUNCTION(8, "O:I2SOUT2_BT_DO"),
+> +		MTK_FUNCTION(9, "I1:URXD4"),
+> +		MTK_FUNCTION(10, "I0:I2SIN_DIR1_DI1")),
+> +	MTK_PIN(106, "GPIO106", MTK_EINT_FUNCTION(0, 106), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO106"),
+> +		MTK_FUNCTION(1, "B0:SPINOR_CK")),
+> +	MTK_PIN(107, "GPIO107", MTK_EINT_FUNCTION(0, 107), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO107"),
+> +		MTK_FUNCTION(1, "B0:SPINOR_IO0")),
+> +	MTK_PIN(108, "GPIO108", MTK_EINT_FUNCTION(0, 108), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO108"),
+> +		MTK_FUNCTION(1, "B0:SPINOR_IO1")),
+> +	MTK_PIN(109, "GPIO109", MTK_EINT_FUNCTION(0, 109), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO109"),
+> +		MTK_FUNCTION(1, "B0:SPINOR_IO2")),
+> +	MTK_PIN(110, "GPIO110", MTK_EINT_FUNCTION(0, 110), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO110"),
+> +		MTK_FUNCTION(1, "B0:SPINOR_IO3")),
+> +	MTK_PIN(111, "GPIO111", MTK_EINT_FUNCTION(0, 111), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO111"),
+> +		MTK_FUNCTION(1, "B1:SPINOR_CS")),
+> +	MTK_PIN(112, "GPIO112", MTK_EINT_FUNCTION(0, 112), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO112"),
+> +		MTK_FUNCTION(1, "O:SPI1_CLK"),
+> +		MTK_FUNCTION(2, "O:HFRP_UTXD0"),
+> +		MTK_FUNCTION(3, "I0:ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(4, "I0:ADSP_JTAG1_TCK"),
+> +		MTK_FUNCTION(5, "I1:HFRP_JTAG1_TCK"),
+> +		MTK_FUNCTION(6, "I0:VADSP_JTAG1_TCK"),
+> +		MTK_FUNCTION(8, "O:UTXD5"),
+> +		MTK_FUNCTION(9, "I0:I2SIN6_DI1")),
+> +	MTK_PIN(113, "GPIO113", MTK_EINT_FUNCTION(0, 113), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO113"),
+> +		MTK_FUNCTION(1, "B0:SPI1_MI"),
+> +		MTK_FUNCTION(2, "I1:HFRP_URXD0"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TMS"),
+> +		MTK_FUNCTION(5, "I1:HFRP_JTAG1_TMS"),
+> +		MTK_FUNCTION(6, "I1:VADSP_JTAG1_TMS"),
+> +		MTK_FUNCTION(8, "I1:URXD5"),
+> +		MTK_FUNCTION(9, "O:I2SOUT6_DO1")),
+> +	MTK_PIN(114, "GPIO114", MTK_EINT_FUNCTION(0, 114), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO114"),
+> +		MTK_FUNCTION(1, "B0:SPI1_MO"),
+> +		MTK_FUNCTION(2, "I1:HFRP_UCTS0"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TDI"),
+> +		MTK_FUNCTION(5, "I1:HFRP_JTAG1_TDI"),
+> +		MTK_FUNCTION(6, "I1:VADSP_JTAG1_TDI"),
+> +		MTK_FUNCTION(8, "I1:UCTS5"),
+> +		MTK_FUNCTION(9, "B0:I2SOUT6_BCK")),
+> +	MTK_PIN(115, "GPIO115", MTK_EINT_FUNCTION(0, 115), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO115"),
+> +		MTK_FUNCTION(1, "O:SPI1_CSB0"),
+> +		MTK_FUNCTION(2, "O:HFRP_URTS0"),
+> +		MTK_FUNCTION(3, "O:ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(4, "O:ADSP_JTAG1_TDO"),
+> +		MTK_FUNCTION(5, "O:HFRP_JTAG1_TDO"),
+> +		MTK_FUNCTION(6, "O:VADSP_JTAG1_TDO"),
+> +		MTK_FUNCTION(8, "O:URTS5"),
+> +		MTK_FUNCTION(9, "B0:I2SOUT6_LRCK")),
+> +	MTK_PIN(116, "GPIO116", MTK_EINT_FUNCTION(0, 116), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO116"),
+> +		MTK_FUNCTION(1, "O:SPI1_CSB1"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(5, "I0:HFRP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(6, "I1:VADSP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N21")),
+> +	MTK_PIN(117, "GPIO117", MTK_EINT_FUNCTION(0, 117), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO117"),
+> +		MTK_FUNCTION(1, "B1:I2C_SCL1"),
+> +		MTK_FUNCTION(2, "B1:OSROOT_SCL"),
+> +		MTK_FUNCTION(4, "O:SPI_CS_S_MON0"),
+> +		MTK_FUNCTION(5, "I1:USB4_L_PAR_SCL"),
+> +		MTK_FUNCTION(7, "I1:USB4_R_PAR_SCL"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL6"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N30")),
+> +	MTK_PIN(118, "GPIO118", MTK_EINT_FUNCTION(0, 118), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO118"),
+> +		MTK_FUNCTION(1, "B1:I2C_SDA1"),
+> +		MTK_FUNCTION(2, "B1:OSROOT_SDA"),
+> +		MTK_FUNCTION(4, "O:SPI_SCL_S_MON0"),
+> +		MTK_FUNCTION(5, "B1:USB4_L_PAR_SDA"),
+> +		MTK_FUNCTION(7, "B1:USB4_R_PAR_SDA"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA6"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N31")),
+> +	MTK_PIN(119, "GPIO119", MTK_EINT_FUNCTION(0, 119), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO119"),
+> +		MTK_FUNCTION(1, "B1:I2C_SCL2"),
+> +		MTK_FUNCTION(4, "I1:HDMITX_DBG_I2C_SCL"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_MBISTREADEN_TRIGGER"),
+> +		MTK_FUNCTION(7, "O:PMSR_SMAP_MAX"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL1"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N22")),
+> +	MTK_PIN(120, "GPIO120", MTK_EINT_FUNCTION(0, 120), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO120"),
+> +		MTK_FUNCTION(1, "B1:I2C_SDA2"),
+> +		MTK_FUNCTION(4, "B1:HDMITX_DBG_I2C_SDA"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_MBISTWRITEEN_TRIGGER"),
+> +		MTK_FUNCTION(7, "O:PMSR_SMAP_MAX_W"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA1"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N23")),
+> +	MTK_PIN(121, "GPIO121", MTK_EINT_FUNCTION(0, 121), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO121"),
+> +		MTK_FUNCTION(1, "B1:I3C_SCL0"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_0_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1:PCIE5_PAR_SCL"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(7, "I1:USB4_R_PAR_SCL"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_8VC_SCL11")),
+> +	MTK_PIN(122, "GPIO122", MTK_EINT_FUNCTION(0, 122), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO122"),
+> +		MTK_FUNCTION(1, "B1:I3C_SDA0"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_0_AO_SDA"),
+> +		MTK_FUNCTION(4, "B1:PCIE5_PAR_SDA"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(7, "B1:USB4_R_PAR_SDA"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_8VC_SDA11")),
+> +	MTK_PIN(123, "GPIO123", MTK_EINT_FUNCTION(0, 123), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO123"),
+> +		MTK_FUNCTION(1, "B1:I3C_SCL1"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_1_AO_SCL"),
+> +		MTK_FUNCTION(4, "I1:PCIE4_USB3_PAR_SCL"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(7, "O:VADSP_UTXD0"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_8VC_SCL12")),
+> +	MTK_PIN(124, "GPIO124", MTK_EINT_FUNCTION(0, 124), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO124"),
+> +		MTK_FUNCTION(1, "B1:I3C_SDA1"),
+> +		MTK_FUNCTION(2, "B1:I3C_HCI_1_AO_SDA"),
+> +		MTK_FUNCTION(4, "B1:PCIE4_USB3_PAR_SDA"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(7, "I1:VADSP_URXD0"),
+> +		MTK_FUNCTION(8, "B1:CSIDES_8VC_SDA12")),
+> +	MTK_PIN(125, "GPIO125", MTK_EINT_FUNCTION(0, 125), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO125"),
+> +		MTK_FUNCTION(1, "O:I2SIN1_MCK"),
+> +		MTK_FUNCTION(2, "O:I2SIN0_MCK"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SCK"),
+> +		MTK_FUNCTION(6, "O:CLKM2_C"),
+> +		MTK_FUNCTION(8, "O:I2SIN6_MCK"),
+> +		MTK_FUNCTION(9, "O:I2SOUT_DIR2_DO1"),
+> +		MTK_FUNCTION(10, "B0:DISP_GPIO_N20")),
+> +	MTK_PIN(126, "GPIO126", MTK_EINT_FUNCTION(0, 126), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO126"),
+> +		MTK_FUNCTION(1, "O:SOUNDWIRE1_CK"),
+> +		MTK_FUNCTION(2, "B0:I2SIN1_BCK"),
+> +		MTK_FUNCTION(4, "O:CLUSTER0_AD_ILDO_DTEST4"),
+> +		MTK_FUNCTION(6, "I0:ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(7, "I1:HFRP_JTAG0_TCK"),
+> +		MTK_FUNCTION(8, "O:I2SIN_DIR2_BCK")),
+> +	MTK_PIN(127, "GPIO127", MTK_EINT_FUNCTION(0, 127), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO127"),
+> +		MTK_FUNCTION(1, "B0:SOUNDWIRE1_D0"),
+> +		MTK_FUNCTION(2, "O:I2SOUT1_DO"),
+> +		MTK_FUNCTION(4, "O:CLUSTER0_AD_ILDO_DTEST5"),
+> +		MTK_FUNCTION(6, "I1:ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(7, "I1:HFRP_JTAG0_TMS"),
+> +		MTK_FUNCTION(8, "O:I2SOUT_DIR2_DO")),
+> +	MTK_PIN(128, "GPIO128", MTK_EINT_FUNCTION(0, 128), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO128"),
+> +		MTK_FUNCTION(1, "B0:SOUNDWIRE1_D1"),
+> +		MTK_FUNCTION(2, "I0:I2SIN1_DI"),
+> +		MTK_FUNCTION(4, "O:CLUSTER0_AD_ILDO_DTEST6"),
+> +		MTK_FUNCTION(6, "I1:ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(7, "I1:HFRP_JTAG0_TDI"),
+> +		MTK_FUNCTION(8, "I0:I2SIN_DIR2_DI")),
+> +	MTK_PIN(129, "GPIO129", MTK_EINT_FUNCTION(0, 129), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO129"),
+> +		MTK_FUNCTION(1, "B0:SOUNDWIRE1_D2"),
+> +		MTK_FUNCTION(2, "B0:I2SIN1_LRCK"),
+> +		MTK_FUNCTION(4, "O:CLUSTER0_AD_ILDO_DTEST7"),
+> +		MTK_FUNCTION(6, "O:ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(7, "O:HFRP_JTAG0_TDO")),
+> +	MTK_PIN(130, "GPIO130", MTK_EINT_FUNCTION(0, 130), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO130"),
+> +		MTK_FUNCTION(1, "B0:I2SIN0_BCK"),
+> +		MTK_FUNCTION(3, "O:DISP_CLKM0"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_26M"),
+> +		MTK_FUNCTION(5, "I0:RG_TSFDC_LDO_EN"),
+> +		MTK_FUNCTION(6, "O:CCU0_URTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B4"),
+> +		MTK_FUNCTION(8, "B0:I2SIN6_BCK")),
+> +	MTK_PIN(131, "GPIO131", MTK_EINT_FUNCTION(0, 131), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO131"),
+> +		MTK_FUNCTION(1, "I0:I2SIN0_DI"),
+> +		MTK_FUNCTION(3, "O:DISP_CLKM1"),
+> +		MTK_FUNCTION(4, "O:TSFDC_FOUT"),
+> +		MTK_FUNCTION(5, "I0:DA_TSFDC_LDO_MODE"),
+> +		MTK_FUNCTION(6, "I1:CCU0_UCTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B5"),
+> +		MTK_FUNCTION(8, "I0:I2SIN6_DI")),
+> +	MTK_PIN(132, "GPIO132", MTK_EINT_FUNCTION(0, 132), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO132"),
+> +		MTK_FUNCTION(1, "O:I2SOUT0_DO"),
+> +		MTK_FUNCTION(3, "O:DISP_CLKM2"),
+> +		MTK_FUNCTION(4, "O:TSFDC_SDO"),
+> +		MTK_FUNCTION(5, "I0:RG_TSFDC_LDO_REFSEL1"),
+> +		MTK_FUNCTION(6, "O:CCU1_URTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B6"),
+> +		MTK_FUNCTION(8, "O:I2SOUT6_DO0")),
+> +	MTK_PIN(133, "GPIO133", MTK_EINT_FUNCTION(0, 133), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO133"),
+> +		MTK_FUNCTION(1, "B0:I2SIN0_LRCK"),
+> +		MTK_FUNCTION(3, "O:DISP_CLKM3"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SCF"),
+> +		MTK_FUNCTION(5, "I0:RG_TSFDC_LDO_REFSEL0"),
+> +		MTK_FUNCTION(6, "I1:CCU1_UCTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B7"),
+> +		MTK_FUNCTION(8, "B0:I2SIN6_LRCK")),
+> +	MTK_PIN(134, "GPIO134", MTK_EINT_FUNCTION(0, 134), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO134"),
+> +		MTK_FUNCTION(1, "B1:SCP_SCL1"),
+> +		MTK_FUNCTION(2, "B1:VADSP_SCL0"),
+> +		MTK_FUNCTION(3, "B1:SROOT_SCL"),
+> +		MTK_FUNCTION(4, "O:SSPM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "O:SPI_HID_IRQ_S_MON0"),
+> +		MTK_FUNCTION(6, "I1:ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B8"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL4"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N26"),
+> +		MTK_FUNCTION(10, "I1:UFS_MPHY_SCL")),
+> +	MTK_PIN(135, "GPIO135", MTK_EINT_FUNCTION(0, 135), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO135"),
+> +		MTK_FUNCTION(1, "B1:SCP_SDA1"),
+> +		MTK_FUNCTION(2, "B1:VADSP_SDA0"),
+> +		MTK_FUNCTION(3, "B1:SROOT_SDA"),
+> +		MTK_FUNCTION(4, "I1:SSPM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B9"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA4"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N27"),
+> +		MTK_FUNCTION(10, "B1:UFS_MPHY_SDA")),
+> +	MTK_PIN(136, "GPIO136", MTK_EINT_FUNCTION(0, 136), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO136"),
+> +		MTK_FUNCTION(1, "O:FRSYNC3"),
+> +		MTK_FUNCTION(2, "B1:SCP_SCL3"),
+> +		MTK_FUNCTION(3, "B1:VADSP_SCL0"),
+> +		MTK_FUNCTION(4, "B1:SCP_SCL1"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B10"),
+> +		MTK_FUNCTION(8, "B1:DISP_SCL5"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N28"),
+> +		MTK_FUNCTION(10, "B1:CSIDES_1VC_SCL14")),
+> +	MTK_PIN(137, "GPIO137", MTK_EINT_FUNCTION(0, 137), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO137"),
+> +		MTK_FUNCTION(1, "O:FRSYNC4"),
+> +		MTK_FUNCTION(2, "B1:SCP_SDA3"),
+> +		MTK_FUNCTION(3, "B1:VADSP_SDA0"),
+> +		MTK_FUNCTION(4, "B1:SCP_SDA1"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B11"),
+> +		MTK_FUNCTION(8, "B1:DISP_SDA5"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N29"),
+> +		MTK_FUNCTION(10, "B1:CSIDES_1VC_SDA14")),
+> +	MTK_PIN(138, "GPIO138", MTK_EINT_FUNCTION(0, 138), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO138"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N3"),
+> +		MTK_FUNCTION(2, "I0:DCA_LSPII_IN"),
+> +		MTK_FUNCTION(4, "O:CLKM1_B"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B12"),
+> +		MTK_FUNCTION(8, "B0:I2SIN3_BT_BCK"),
+> +		MTK_FUNCTION(9, "O:UTXD6"),
+> +		MTK_FUNCTION(10, "I0:I2SIN_DIR1_DI2")),
+> +	MTK_PIN(139, "GPIO139", MTK_EINT_FUNCTION(0, 139), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO139"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N4"),
+> +		MTK_FUNCTION(2, "O:DISP_HSYNC0"),
+> +		MTK_FUNCTION(3, "O:DISP_HSYNC1"),
+> +		MTK_FUNCTION(4, "O:CLKM0_A"),
+> +		MTK_FUNCTION(5, "O:CLKM0_B"),
+> +		MTK_FUNCTION(6, "O:CLKM0_C"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B13"),
+> +		MTK_FUNCTION(8, "B0:I2SIN3_BT_LRCK"),
+> +		MTK_FUNCTION(9, "I1:URXD6"),
+> +		MTK_FUNCTION(10, "I0:I2SIN_DIR1_DI3")),
+> +	MTK_PIN(140, "GPIO140", MTK_EINT_FUNCTION(0, 140), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO140"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N5"),
+> +		MTK_FUNCTION(2, "O:DISP_VSYNC0"),
+> +		MTK_FUNCTION(3, "O:DISP_VSYNC1"),
+> +		MTK_FUNCTION(4, "O:CLKM1_A"),
+> +		MTK_FUNCTION(5, "O:CLKM1_B"),
+> +		MTK_FUNCTION(6, "O:CLKM1_C"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A14"),
+> +		MTK_FUNCTION(8, "I0:I2SIN3_BT_DI"),
+> +		MTK_FUNCTION(9, "I1:UCTS6")),
+> +	MTK_PIN(141, "GPIO141", MTK_EINT_FUNCTION(0, 141), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO141"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N6"),
+> +		MTK_FUNCTION(2, "O:DISP_HSYNC2"),
+> +		MTK_FUNCTION(3, "O:DISP_HSYNC3"),
+> +		MTK_FUNCTION(4, "O:CLKM2_A"),
+> +		MTK_FUNCTION(5, "O:CLKM2_B"),
+> +		MTK_FUNCTION(6, "O:CLKM2_C"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A15"),
+> +		MTK_FUNCTION(8, "O:I2SOUT3_BT_DO"),
+> +		MTK_FUNCTION(9, "O:URTS6")),
+> +	MTK_PIN(142, "GPIO142", MTK_EINT_FUNCTION(0, 142), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO142"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N7"),
+> +		MTK_FUNCTION(2, "O:DISP_VSYNC2"),
+> +		MTK_FUNCTION(3, "O:DISP_VSYNC3"),
+> +		MTK_FUNCTION(4, "O:CLKM3_A"),
+> +		MTK_FUNCTION(5, "O:CLKM3_B"),
+> +		MTK_FUNCTION(6, "O:CLKM3_C"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A16"),
+> +		MTK_FUNCTION(8, "I0:I2SIN_DIR0_DI0"),
+> +		MTK_FUNCTION(9, "I0:I2SIN_DIR1_DI3"),
+> +		MTK_FUNCTION(10, "O:FRSYNC1")),
+> +	MTK_PIN(143, "GPIO143", MTK_EINT_FUNCTION(0, 143), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO143"),
+> +		MTK_FUNCTION(3, "I0:I2SIN_DMA0_LRCK"),
+> +		MTK_FUNCTION(4, "I0:ADSP_JTAG1_TCK"),
+> +		MTK_FUNCTION(5, "I0:ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(6, "I0:CLUSTER0_UDI_TCK"),
+> +		MTK_FUNCTION(8, "B0:I2SIN_DIR0_LRCK"),
+> +		MTK_FUNCTION(9, "I0:I2SIN_DIR1_DI2"),
+> +		MTK_FUNCTION(10, "O:FRSYNC2")),
+> +	MTK_PIN(144, "GPIO144", MTK_EINT_FUNCTION(0, 144), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO144"),
+> +		MTK_FUNCTION(1, "I0:MCU_B_PMIC_POC_I"),
+> +		MTK_FUNCTION(3, "I0:I2SIN_DMA0_BCK"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TMS"),
+> +		MTK_FUNCTION(5, "I1:ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(6, "I0:CLUSTER0_UDI_TMS"),
+> +		MTK_FUNCTION(8, "B0:I2SIN_DIR0_BCK"),
+> +		MTK_FUNCTION(9, "I0:I2SIN_DIR1_DI1"),
+> +		MTK_FUNCTION(10, "O:FRSYNC3")),
+> +	MTK_PIN(145, "GPIO145", MTK_EINT_FUNCTION(0, 145), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO145"),
+> +		MTK_FUNCTION(1, "I1:UCTS0"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TDI"),
+> +		MTK_FUNCTION(5, "I1:ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(6, "I0:CLUSTER0_UDI_TDI_0"),
+> +		MTK_FUNCTION(8, "I0:I2SIN_DIR0_DI1"),
+> +		MTK_FUNCTION(9, "I0:I2SIN_DIR1_DI0"),
+> +		MTK_FUNCTION(10, "O:FRSYNC4")),
+> +	MTK_PIN(146, "GPIO146", MTK_EINT_FUNCTION(0, 146), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO146"),
+> +		MTK_FUNCTION(1, "O:URTS0"),
+> +		MTK_FUNCTION(3, "I0:I2SIN_DMA1_LRCK"),
+> +		MTK_FUNCTION(4, "O:ADSP_JTAG1_TDO"),
+> +		MTK_FUNCTION(5, "O:ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(6, "O:CLUSTER0_UDI_TDO_0"),
+> +		MTK_FUNCTION(8, "I0:I2SIN_DIR0_DI2"),
+> +		MTK_FUNCTION(9, "O:I2SIN_DIR1_LRCK"),
+> +		MTK_FUNCTION(10, "O:FRSYNC5")),
+> +	MTK_PIN(147, "GPIO147", MTK_EINT_FUNCTION(0, 147), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO147"),
+> +		MTK_FUNCTION(3, "I0:I2SIN_DMA1_BCK"),
+> +		MTK_FUNCTION(4, "I1:ADSP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(5, "I1:ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(6, "I0:CLUSTER0_UDI_NTRST"),
+> +		MTK_FUNCTION(8, "I0:I2SIN_DIR0_DI3"),
+> +		MTK_FUNCTION(9, "O:I2SIN_DIR1_BCK"),
+> +		MTK_FUNCTION(10, "O:FRSYNC6")),
+> +	MTK_PIN(148, "GPIO148", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO148"),
+> +		MTK_FUNCTION(1, "O:SRCLKENA0")),
+> +	MTK_PIN(149, "GPIO149", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO149"),
+> +		MTK_FUNCTION(1, "O:SRCLKENA1")),
+> +	MTK_PIN(150, "GPIO150", MTK_EINT_FUNCTION(0, 150), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO150"),
+> +		MTK_FUNCTION(2, "O:NVJTAG_SEL"),
+> +		MTK_FUNCTION(4, "I0:TSFDC_SDI"),
+> +		MTK_FUNCTION(5, "O:TSFDC_BG_COMP"),
+> +		MTK_FUNCTION(6, "O:CLKM3_C"),
+> +		MTK_FUNCTION(7, "I0:HFRP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(9, "B0:DISP_GPIO_N19")),
+> +	MTK_PIN(151, "GPIO151", MTK_EINT_FUNCTION(0, 151), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO151"),
+> +		MTK_FUNCTION(1, "I1:JTRSTn_SEL1"),
+> +		MTK_FUNCTION(2, "O:JTAGAP_JTRSTn"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TRSTN"),
+> +		MTK_FUNCTION(4, "I0:U4CP_JTAG_TRSTN"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_NTRST"),
+> +		MTK_FUNCTION(6, "I0:HFRP_JTAG1_TRSTN"),
+> +		MTK_FUNCTION(7, "I1:ADSP_JTAG1_TRSTN")),
+> +	MTK_PIN(152, "GPIO152", MTK_EINT_FUNCTION(0, 152), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO152"),
+> +		MTK_FUNCTION(1, "B1:JTMS_SEL1"),
+> +		MTK_FUNCTION(2, "O:JTAGAP_JTMS"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TMS"),
+> +		MTK_FUNCTION(4, "B1:U4CP_JTAG_TMS"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TMS"),
+> +		MTK_FUNCTION(6, "I1:HFRP_JTAG1_TMS"),
+> +		MTK_FUNCTION(7, "I1:ADSP_JTAG1_TMS")),
+> +	MTK_PIN(153, "GPIO153", MTK_EINT_FUNCTION(0, 153), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO153"),
+> +		MTK_FUNCTION(1, "O:JTDO_SEL1"),
+> +		MTK_FUNCTION(2, "I0:JTAGAP_JTDO"),
+> +		MTK_FUNCTION(3, "O:ADSP_JTAG0_TDO"),
+> +		MTK_FUNCTION(4, "O:U4CP_JTAG_TDO"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_UDI_TDO_0"),
+> +		MTK_FUNCTION(6, "O:HFRP_JTAG1_TDO"),
+> +		MTK_FUNCTION(7, "O:ADSP_JTAG1_TDO")),
+> +	MTK_PIN(154, "GPIO154", MTK_EINT_FUNCTION(0, 154), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO154"),
+> +		MTK_FUNCTION(1, "I0:JTCK_SEL1"),
+> +		MTK_FUNCTION(2, "O:JTAGAP_JTCK"),
+> +		MTK_FUNCTION(3, "I0:ADSP_JTAG0_TCK"),
+> +		MTK_FUNCTION(4, "I1:U4CP_JTAG_TCK"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TCK"),
+> +		MTK_FUNCTION(6, "I1:HFRP_JTAG1_TCK"),
+> +		MTK_FUNCTION(7, "I0:ADSP_JTAG1_TCK")),
+> +	MTK_PIN(155, "GPIO155", MTK_EINT_FUNCTION(0, 155), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO155"),
+> +		MTK_FUNCTION(1, "I1:JTDI_SEL1"),
+> +		MTK_FUNCTION(2, "O:JTAGAP_JTDI"),
+> +		MTK_FUNCTION(3, "I1:ADSP_JTAG0_TDI"),
+> +		MTK_FUNCTION(4, "I1:U4CP_JTAG_TDI"),
+> +		MTK_FUNCTION(5, "I0:CLUSTER0_UDI_TDI_0"),
+> +		MTK_FUNCTION(6, "I1:HFRP_JTAG1_TDI"),
+> +		MTK_FUNCTION(7, "I1:ADSP_JTAG1_TDI")),
+> +	MTK_PIN(156, "GPIO156", MTK_EINT_FUNCTION(0, 156), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO156"),
+> +		MTK_FUNCTION(1, "O:TP_UTXD0_VLP"),
+> +		MTK_FUNCTION(2, "O:UTXD3"),
+> +		MTK_FUNCTION(3, "O:VADSP_UTXD1"),
+> +		MTK_FUNCTION(4, "O:SPI_SIO0_S_MON0"),
+> +		MTK_FUNCTION(5, "O:ADSP_UTXD1"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TCK"),
+> +		MTK_FUNCTION(7, "O:OSROOT_UTX")),
+> +	MTK_PIN(157, "GPIO157", MTK_EINT_FUNCTION(0, 157), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO157"),
+> +		MTK_FUNCTION(1, "I1:TP_URXD0_VLP"),
+> +		MTK_FUNCTION(2, "I1:URXD3"),
+> +		MTK_FUNCTION(3, "I1:VADSP_URXD1"),
+> +		MTK_FUNCTION(4, "O:SPI_SIO1_S_MON0"),
+> +		MTK_FUNCTION(5, "I1:ADSP_URXD1"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TDI"),
+> +		MTK_FUNCTION(7, "I1:OSROOT_URX")),
+> +	MTK_PIN(158, "GPIO158", MTK_EINT_FUNCTION(0, 158), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO158"),
+> +		MTK_FUNCTION(1, "O:TP_URTS0_VLP"),
+> +		MTK_FUNCTION(2, "O:URTS3"),
+> +		MTK_FUNCTION(3, "O:VADSP_URTS1"),
+> +		MTK_FUNCTION(4, "O:SPI_SIO2_S_MON0"),
+> +		MTK_FUNCTION(5, "O:ADSP_URTX1"),
+> +		MTK_FUNCTION(6, "O:SROOT_TDO"),
+> +		MTK_FUNCTION(7, "O:SPBM_UTXD_AO_VLP")),
+> +	MTK_PIN(159, "GPIO159", MTK_EINT_FUNCTION(0, 159), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO159"),
+> +		MTK_FUNCTION(1, "I1:TP_UCTS0_VLP"),
+> +		MTK_FUNCTION(2, "I1:UCTS3"),
+> +		MTK_FUNCTION(3, "I1:VADSP_UCTS1"),
+> +		MTK_FUNCTION(4, "O:SPI_SIO3_S_MON0"),
+> +		MTK_FUNCTION(5, "I1:ADSP_UCTS1"),
+> +		MTK_FUNCTION(6, "I0:SROOT_TMS"),
+> +		MTK_FUNCTION(7, "I1:SPBM_URXD_AO_VLP")),
+> +	MTK_PIN(160, "GPIO160", MTK_EINT_FUNCTION(0, 160), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO160"),
+> +		MTK_FUNCTION(1, "O:UTXD1"),
+> +		MTK_FUNCTION(2, "O:ADSP_UTXD1"),
+> +		MTK_FUNCTION(3, "O:HFRP_UTXD1"),
+> +		MTK_FUNCTION(4, "O:CCU1_UTXD"),
+> +		MTK_FUNCTION(5, "B0:I2SOUT1_LRCK"),
+> +		MTK_FUNCTION(6, "O:U4CP_UTXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B14"),
+> +		MTK_FUNCTION(8, "O:SPI5_A_CLK"),
+> +		MTK_FUNCTION(9, "O:I2SOUT_DIR2_BCK")),
+> +	MTK_PIN(161, "GPIO161", MTK_EINT_FUNCTION(0, 161), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO161"),
+> +		MTK_FUNCTION(1, "I1:URXD1"),
+> +		MTK_FUNCTION(2, "I1:ADSP_URXD1"),
+> +		MTK_FUNCTION(3, "I1:HFRP_URXD1"),
+> +		MTK_FUNCTION(4, "I1:CCU1_URXD"),
+> +		MTK_FUNCTION(5, "B0:I2SOUT1_BCK"),
+> +		MTK_FUNCTION(6, "I1:U4CP_URXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B15"),
+> +		MTK_FUNCTION(8, "B0:SPI5_A_MI"),
+> +		MTK_FUNCTION(9, "O:I2SOUT_DIR2_LRCK")),
+> +	MTK_PIN(162, "GPIO162", MTK_EINT_FUNCTION(0, 162), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO162"),
+> +		MTK_FUNCTION(1, "O:URTS1"),
+> +		MTK_FUNCTION(2, "O:ADSP_URTX1"),
+> +		MTK_FUNCTION(3, "O:HFRP_URTS1"),
+> +		MTK_FUNCTION(4, "O:CCU0_UTXD"),
+> +		MTK_FUNCTION(5, "B0:I2SOUT0_BCK"),
+> +		MTK_FUNCTION(6, "O:U4CP_URTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B16"),
+> +		MTK_FUNCTION(8, "B0:SPI5_A_MO")),
+> +	MTK_PIN(163, "GPIO163", MTK_EINT_FUNCTION(0, 163), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO163"),
+> +		MTK_FUNCTION(1, "I1:UCTS1"),
+> +		MTK_FUNCTION(2, "I1:ADSP_UCTS1"),
+> +		MTK_FUNCTION(3, "I1:HFRP_UCTS1"),
+> +		MTK_FUNCTION(4, "I1:CCU0_URXD"),
+> +		MTK_FUNCTION(5, "B0:I2SOUT0_LRCK"),
+> +		MTK_FUNCTION(6, "I1:U4CP_UCTS"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B17"),
+> +		MTK_FUNCTION(8, "O:SPI5_A_CSB0")),
+> +	MTK_PIN(164, "GPIO164", MTK_EINT_FUNCTION(0, 164), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO164"),
+> +		MTK_FUNCTION(1, "O:HDMITX_DC_CTRL"),
+> +		MTK_FUNCTION(2, "I0:VBUSVALID_2P"),
+> +		MTK_FUNCTION(6, "I0:SROOT_NTRST"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B18"),
+> +		MTK_FUNCTION(8, "I1:URXD4"),
+> +		MTK_FUNCTION(9, "B0:I2SIN1_BT_LRCK"),
+> +		MTK_FUNCTION(10, "O:PCIE_PERSTN_6P")),
+> +	MTK_PIN(165, "GPIO165", MTK_EINT_FUNCTION(0, 165), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO165"),
+> +		MTK_FUNCTION(1, "B1:DISP_SCL0"),
+> +		MTK_FUNCTION(4, "I1:EDP0_SCL"),
+> +		MTK_FUNCTION(5, "O:CCU0_URTS"),
+> +		MTK_FUNCTION(6, "O:CCU1_URTS"),
+> +		MTK_FUNCTION(7, "I1:MD32_6_RXD"),
+> +		MTK_FUNCTION(8, "B1:IOE_8VC_SCL16")),
+> +	MTK_PIN(166, "GPIO166", MTK_EINT_FUNCTION(0, 166), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO166"),
+> +		MTK_FUNCTION(1, "B1:DISP_SDA0"),
+> +		MTK_FUNCTION(4, "B1:EDP0_SDA"),
+> +		MTK_FUNCTION(5, "I1:CCU0_UCTS"),
+> +		MTK_FUNCTION(6, "I1:CCU1_UCTS"),
+> +		MTK_FUNCTION(7, "O:MD32_6_GPIO0"),
+> +		MTK_FUNCTION(8, "B1:IOE_8VC_SDA16")),
+> +	MTK_PIN(167, "GPIO167", MTK_EINT_FUNCTION(0, 167), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO167"),
+> +		MTK_FUNCTION(1, "B0:DISP_GPIO_N0"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST0"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B19")),
+> +	MTK_PIN(168, "GPIO168", MTK_EINT_FUNCTION(0, 168), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO168"),
+> +		MTK_FUNCTION(1, "I0:DPAUX_HPD_IN_0"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST1"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B20"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N0")),
+> +	MTK_PIN(169, "GPIO169", MTK_EINT_FUNCTION(0, 169), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO169"),
+> +		MTK_FUNCTION(1, "I0:DPAUX_HPD_IN_1"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST3"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B21"),
+> +		MTK_FUNCTION(8, "B0:DISP_GPIO_N1")),
+> +	MTK_PIN(170, "GPIO170", MTK_EINT_FUNCTION(0, 170), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO170"),
+> +		MTK_FUNCTION(1, "O:USB4_R_TCPC_RESET"),
+> +		MTK_FUNCTION(2, "O:DISP_HSYNC4"),
+> +		MTK_FUNCTION(3, "O:DISP_HSYNC5"),
+> +		MTK_FUNCTION(5, "O:CLUSTER0_AD_ILDO_DTEST2"),
+> +		MTK_FUNCTION(6, "O:FRSYNC4"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_A17")),
+> +	MTK_PIN(171, "GPIO171", MTK_EINT_FUNCTION(0, 171), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO171"),
+> +		MTK_FUNCTION(1, "O:PCIE_PERSTN"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B22")),
+> +	MTK_PIN(172, "GPIO172", MTK_EINT_FUNCTION(0, 172), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO172"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_0P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_0P"),
+> +		MTK_FUNCTION(5, "O:HFRP_UTXD1"),
+> +		MTK_FUNCTION(6, "O:CCU0_UTXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B23")),
+> +	MTK_PIN(173, "GPIO173", MTK_EINT_FUNCTION(0, 173), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO173"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_1P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_1P"),
+> +		MTK_FUNCTION(5, "I1:HFRP_URXD1"),
+> +		MTK_FUNCTION(6, "I1:CCU0_URXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B24")),
+> +	MTK_PIN(174, "GPIO174", MTK_EINT_FUNCTION(0, 174), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO174"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_2P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_2P"),
+> +		MTK_FUNCTION(4, "O:MD32PCM_UTXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "O:HFRP_URTS1"),
+> +		MTK_FUNCTION(6, "O:CCU1_UTXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B25")),
+> +	MTK_PIN(175, "GPIO175", MTK_EINT_FUNCTION(0, 175), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO175"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_3P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_3P"),
+> +		MTK_FUNCTION(4, "I1:MD32PCM_URXD_AO_VLP"),
+> +		MTK_FUNCTION(5, "I1:HFRP_UCTS1"),
+> +		MTK_FUNCTION(6, "I1:CCU1_URXD"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B26")),
+> +	MTK_PIN(176, "GPIO176", MTK_EINT_FUNCTION(0, 176), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO176"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_4P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_4P"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B27")),
+> +	MTK_PIN(177, "GPIO177", MTK_EINT_FUNCTION(0, 177), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO177"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_5P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_5P"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B28"),
+> +		MTK_FUNCTION(8, "O:PCIE_PERSTN_1P")),
+> +	MTK_PIN(178, "GPIO178", MTK_EINT_FUNCTION(0, 178), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO178"),
+> +		MTK_FUNCTION(1, "B1:PCIE_CLKREQN_6P"),
+> +		MTK_FUNCTION(2, "I1:PCIE_PRSNT_6P"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B29"),
+> +		MTK_FUNCTION(8, "O:PCIE_PERSTN_2P")),
+> +	MTK_PIN(179, "GPIO179", MTK_EINT_FUNCTION(0, 179), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO179"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B30"),
+> +		MTK_FUNCTION(8, "O:PCIE_PERSTN_3P")),
+> +	MTK_PIN(180, "GPIO180", MTK_EINT_FUNCTION(0, 180), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO180"),
+> +		MTK_FUNCTION(1, "I1:PCIE_WAKEN"),
+> +		MTK_FUNCTION(7, "O:DBG_MON_B31")),
+> +	MTK_PIN(181, "GPIO181", MTK_EINT_FUNCTION(NO_EINT_SUPPORT, NO_EINT_SUPPORT), DRV_GRP4,
+> +		MTK_FUNCTION(0, "B:GPIO181"),
+> +		MTK_FUNCTION(1, "O:GPU_PWRGOOD")),
+> +	/*
+> +	 * Virtual GPIO: no ball, but backed by EINT hardware. funcs[0] has
+> +	 * no name so that mtk_is_virt_gpio() treats it as virtual.
+> +	 */
+> +	MTK_PIN(182, "GPIO182", MTK_EINT_FUNCTION(0, 182), DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)),
+> +	MTK_PIN(183, "GPIO183", MTK_EINT_FUNCTION(0, 183), DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)),
+> +	MTK_PIN(184, "GPIO184", MTK_EINT_FUNCTION(0, 184), DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)),
+> +	MTK_PIN(185, "GPIO185", MTK_EINT_FUNCTION(0, 185), DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)),
+> +	MTK_PIN(186, "GPIO186", MTK_EINT_FUNCTION(0, 186), DRV_GRP4,
+> +		MTK_FUNCTION(0, NULL)),
+> +};
+> +
+> +#endif /* __PINCTRL_MTK_MT8971_H */
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-paris.c b/drivers/pinctrl/mediatek/pinctrl-paris.c
+> index 1ae8133dd9c5..190ce82da0d6 100644
+> --- a/drivers/pinctrl/mediatek/pinctrl-paris.c
+> +++ b/drivers/pinctrl/mediatek/pinctrl-paris.c
+> @@ -107,6 +107,10 @@ static int mtk_pinmux_gpio_request_enable(struct pinctrl_dev *pctldev,
+>   	struct mtk_pinctrl *hw = pinctrl_dev_get_drvdata(pctldev);
+>   	const struct mtk_pin_desc *desc;
+>   
+> +	/* Virtual GPIOs have no pad to mux. */
+> +	if (mtk_is_virt_gpio(hw, pin))
+> +		return 0;
+> +
+>   	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
+>   
+>   	return mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_MODE,
+> @@ -120,6 +124,10 @@ static int mtk_pinmux_gpio_set_direction(struct pinctrl_dev *pctldev,
+>   	struct mtk_pinctrl *hw = pinctrl_dev_get_drvdata(pctldev);
+>   	const struct mtk_pin_desc *desc;
+>   
+> +	/* Virtual GPIOs are only used for interrupts, so they are always inputs. */
+> +	if (mtk_is_virt_gpio(hw, pin))
+> +		return input ? 0 : -EINVAL;
+> +
+>   	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
+>   
+>   	/* hardware would take 0 as input direction */
+> @@ -137,12 +145,17 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
+>   	if (pin >= hw->soc->npins)
+>   		return -EINVAL;
+>   
+> +	/* Virtual GPIOs have no pad to configure. */
+> +	if (mtk_is_virt_gpio(hw, pin))
+> +		return err;
+> +
+>   	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
+>   
+>   	switch (param) {
+>   	case PIN_CONFIG_BIAS_DISABLE:
+>   	case PIN_CONFIG_BIAS_PULL_UP:
+>   	case PIN_CONFIG_BIAS_PULL_DOWN:
+> +	case PIN_CONFIG_BIAS_BUS_HOLD:
+>   		if (!hw->soc->bias_get_combo)
+>   			break;
+>   		err = hw->soc->bias_get_combo(hw, desc, &pullup, &ret);
+> @@ -154,10 +167,13 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
+>   			if (ret != MTK_DISABLE)
+>   				err = -EINVAL;
+>   		} else if (param == PIN_CONFIG_BIAS_PULL_UP) {
+> -			if (!pullup || ret == MTK_DISABLE)
+> +			if (pullup != MTK_PULLUP || ret == MTK_DISABLE)
+>   				err = -EINVAL;
+>   		} else if (param == PIN_CONFIG_BIAS_PULL_DOWN) {
+> -			if (pullup || ret == MTK_DISABLE)
+> +			if (pullup != MTK_PULLDOWN || ret == MTK_DISABLE)
+> +				err = -EINVAL;
+> +		} else if (param == PIN_CONFIG_BIAS_BUS_HOLD) {
+> +			if (pullup != MTK_BUS_HOLD || ret == MTK_DISABLE)
+>   				err = -EINVAL;
+>   		}
+>   		break;
+> @@ -266,6 +282,10 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
+>   	if (pin >= hw->soc->npins)
+>   		return -EINVAL;
+>   
+> +	/* Virtual GPIOs have no pad to configure. */
+> +	if (mtk_is_virt_gpio(hw, pin))
+> +		return err;
+> +
+>   	desc = (const struct mtk_pin_desc *)&hw->soc->pins[pin];
+>   
+>   	switch ((u32)param) {
+> @@ -284,6 +304,13 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
+>   			break;
+>   		err = hw->soc->bias_set_combo(hw, desc, 0, arg);
+>   		break;
+> +	case PIN_CONFIG_BIAS_BUS_HOLD:
+> +		if (!hw->soc->bias_set_combo)
+> +			break;
+> +		/* bias-bus-hold takes no argument; its presence means enable. */
+> +		err = hw->soc->bias_set_combo(hw, desc, MTK_BUS_HOLD,
+> +					      MTK_ENABLE);
+> +		break;
+>   	case PIN_CONFIG_INPUT_ENABLE:
+>   		/* regard all non-zero value as enable */
+>   		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_IES, !!arg);
+> @@ -641,8 +668,8 @@ ssize_t mtk_pctrl_show_one_pin(struct mtk_pinctrl *hw,
+>   
+>   	mtk_pinconf_bias_get_combo(hw, desc, &pullup, &pullen);
+>   
+> -	if (hw->soc->pull_type)
+> -		try_all_type = hw->soc->pull_type[desc->number];
+> +	if (hw->soc->pull_type || hw->soc->pull_type_reg)
+> +		try_all_type = mtk_pinconf_get_pull_type(hw, desc);
+>   
+>   	if (hw->rsel_si_unit && (try_all_type & MTK_PULL_RSEL_TYPE)) {
+>   		rsel = pullen;
+> @@ -928,9 +955,22 @@ static int mtk_gpio_set_config(struct gpio_chip *chip, unsigned int offset,
+>   
+>   	desc = (const struct mtk_pin_desc *)&hw->soc->pins[offset];
+>   
+> +	/*
+> +	 * Not every EINT has debounce hardware, the virtual GPIOs among them,
+> +	 * and some SoCs have no debounce table at all (db_time is NULL).
+> +	 * Report that as unsupported so gpiolib treats the request as optional
+> +	 * rather than warning about an -EINVAL from the EINT driver.
+> +	 *
+> +	 * MT8901 and MT8971 (ACPI) have no db_time on purpose, see
+> +	 * mt8901_eint_hw: ACPI requests debounce for every GpioInt, even with
+> +	 * a timeout of 0 and before the trigger type is set, which hardware
+> +	 * debounce cannot handle.
+> +	 */
+>   	if (!hw->eint ||
+>   	    pinconf_to_config_param(config) != PIN_CONFIG_INPUT_DEBOUNCE ||
+> -	    desc->eint.eint_n == EINT_NA)
+> +	    desc->eint.eint_n == EINT_NA ||
+> +	    !hw->eint->hw->db_time ||
+> +	    !hw->eint->pins[desc->eint.eint_n].debounce)
+>   		return -ENOTSUPP;
+>   
+>   	debounce = pinconf_to_config_argument(config);
+> @@ -938,10 +978,29 @@ static int mtk_gpio_set_config(struct gpio_chip *chip, unsigned int offset,
+>   	return mtk_eint_set_debounce(hw->eint, desc->eint.eint_n, debounce);
+>   }
+>   
+> +/*
+> + * Tell gpiolib that GPIO n is pin n of this pin controller (ACPI only; on
+> + * DT the "gpio-ranges" property does this).
+> + *
+> + * gpiolib calls this while registering the GPIO chip, before ACPI can use
+> + * any GPIO (OpRegion _REG, _DEP). If the range were added after
+> + * registration, a GPIO requested in between would skip the pinmux setup
+> + * (switching the pin to GPIO mode).
+> + */
+> +static int mtk_gpio_add_pin_ranges(struct gpio_chip *chip)
+> +{
+> +	struct mtk_pinctrl *hw = gpiochip_get_data(chip);
+> +
+> +	if (is_of_node(dev_fwnode(hw->dev)))
+> +		return 0;
+> +
+> +	return gpiochip_add_pin_range(chip, dev_name(hw->dev), 0, 0,
+> +				      chip->ngpio);
+> +}
+> +
+>   static int mtk_build_gpiochip(struct mtk_pinctrl *hw)
+>   {
+>   	struct gpio_chip *chip = &hw->chip;
+> -	int ret;
+>   
+>   	chip->label		= PINCTRL_PINCTRL_DEV;
+>   	chip->parent		= hw->dev;
+> @@ -954,15 +1013,19 @@ static int mtk_build_gpiochip(struct mtk_pinctrl *hw)
+>   	chip->set		= mtk_gpio_set;
+>   	chip->to_irq		= mtk_gpio_to_irq;
+>   	chip->set_config	= mtk_gpio_set_config;
+> +	chip->add_pin_ranges	= mtk_gpio_add_pin_ranges;
+>   	chip->base		= -1;
+>   	chip->ngpio		= hw->soc->npins;
+>   
+> -	ret = devm_gpiochip_add_data(hw->dev, chip, hw);
+> -	if (ret < 0)
+> -		return ret;
+> +	return devm_gpiochip_add_data(hw->dev, chip, hw);
+> +}
+>   
+> -	return 0;
+> +#ifdef CONFIG_GPIO_ACPI
+> +static void mtk_pinctrl_acpi_free_interrupts(void *data)
+> +{
+> +	acpi_gpiochip_free_interrupts(data);
+>   }
+> +#endif
+>   
+>   static int mtk_pctrl_build_state(struct platform_device *pdev)
+>   {
+> @@ -993,7 +1056,12 @@ static int mtk_pctrl_build_state(struct platform_device *pdev)
+>   	return 0;
+>   }
+>   
+> -int mtk_paris_pinctrl_probe(struct platform_device *pdev)
+> +/*
+> + * Like mtk_paris_pinctrl_probe(), but the caller passes in the SoC data.
+> + * Used by drivers that select the SoC at runtime.
+> + */
+> +int mtk_paris_pinctrl_probe_soc(struct platform_device *pdev,
+> +				const struct mtk_pin_soc *soc)
+>   {
+>   	struct device *dev = &pdev->dev;
+>   	struct pinctrl_pin_desc *pins;
+> @@ -1006,7 +1074,7 @@ int mtk_paris_pinctrl_probe(struct platform_device *pdev)
+>   
+>   	platform_set_drvdata(pdev, hw);
+>   
+> -	hw->soc = device_get_match_data(dev);
+> +	hw->soc = soc;
+>   	if (!hw->soc)
+>   		return -ENOENT;
+>   
+> @@ -1022,8 +1090,12 @@ int mtk_paris_pinctrl_probe(struct platform_device *pdev)
+>   		return -ENOMEM;
+>   
+>   	for (i = 0; i < hw->soc->nbase_names; i++) {
+> -		hw->base[i] = devm_platform_ioremap_resource_byname(pdev,
+> -					hw->soc->base_names[i]);
+> +		/* ACPI resources have no names, map them by index. */
+> +		if (is_of_node(dev_fwnode(dev)))
+> +			hw->base[i] = devm_platform_ioremap_resource_byname(
+> +					pdev, hw->soc->base_names[i]);
+> +		else
+> +			hw->base[i] = devm_platform_ioremap_resource(pdev, i);
+>   		if (IS_ERR(hw->base[i]))
+>   			return PTR_ERR(hw->base[i]);
+>   	}
+> @@ -1077,16 +1149,38 @@ int mtk_paris_pinctrl_probe(struct platform_device *pdev)
+>   	if (err)
+>   		return dev_err_probe(dev, err, "Failed to add gpio_chip\n");
+>   
+> +#ifdef CONFIG_GPIO_ACPI
+> +	if (hw->eint) {
+> +		acpi_gpiochip_request_interrupts(&hw->chip);
+> +
+> +		err = devm_add_action_or_reset(dev,
+> +					       mtk_pinctrl_acpi_free_interrupts,
+> +					       &hw->chip);
+> +		if (err)
+> +			return err;
+> +	}
+> +#endif
+> +
+>   	platform_set_drvdata(pdev, hw);
+>   
+>   	return 0;
+>   }
+> +EXPORT_SYMBOL_GPL(mtk_paris_pinctrl_probe_soc);
+> +
+> +int mtk_paris_pinctrl_probe(struct platform_device *pdev)
+> +{
+> +	return mtk_paris_pinctrl_probe_soc(pdev,
+> +					   device_get_match_data(&pdev->dev));
+> +}
+>   EXPORT_SYMBOL_GPL(mtk_paris_pinctrl_probe);
+>   
+>   static int mtk_paris_pinctrl_suspend(struct device *device)
+>   {
+>   	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
+>   
+> +	if (!pctl->eint)
+> +		return 0;
+> +
+>   	return mtk_eint_do_suspend(pctl->eint);
+>   }
+>   
+> @@ -1094,6 +1188,9 @@ static int mtk_paris_pinctrl_resume(struct device *device)
+>   {
+>   	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
+>   
+> +	if (!pctl->eint)
+> +		return 0;
+> +
+>   	return mtk_eint_do_resume(pctl->eint);
+>   }
+>   
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-paris.h b/drivers/pinctrl/mediatek/pinctrl-paris.h
+> index d8c1822662fc..6ee7e5c64b0d 100644
+> --- a/drivers/pinctrl/mediatek/pinctrl-paris.h
+> +++ b/drivers/pinctrl/mediatek/pinctrl-paris.h
+> @@ -63,6 +63,8 @@
+>   	}
+>   
+>   int mtk_paris_pinctrl_probe(struct platform_device *pdev);
+> +int mtk_paris_pinctrl_probe_soc(struct platform_device *pdev,
+> +				const struct mtk_pin_soc *soc);
+>   
+>   ssize_t mtk_pctrl_show_one_pin(struct mtk_pinctrl *hw,
+>   	unsigned int gpio, char *buf, unsigned int bufLen);
+> diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+> index 4077dc678cae..abb3f7fa37ff 100644
+> --- a/include/linux/gpio/driver.h
+> +++ b/include/linux/gpio/driver.h
+> @@ -637,6 +637,11 @@ int devm_gpiochip_add_data_with_key(struct device *dev, struct gpio_chip *gc,
+>   				    void *data, struct lock_class_key *lock_key,
+>   				    struct lock_class_key *request_key);
+>   
+> +#ifdef CONFIG_GPIO_ACPI
+> +void acpi_gpiochip_request_interrupts(struct gpio_chip *chip);
+> +void acpi_gpiochip_free_interrupts(struct gpio_chip *chip);
+> +#endif
+> +
+>   struct gpio_device *gpio_device_find(const void *data,
+>   				int (*match)(struct gpio_chip *gc,
+>   					     const void *data));
+> 
+> base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
 
 
