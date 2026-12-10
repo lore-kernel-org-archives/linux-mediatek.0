@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D63606A32D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 19:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D923A606A330
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 19:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uu89TC7s;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhpYshfQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yfVXty2D;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=; b=uu89TC7sYNB+1pDASpRNhnmsSH
-	VuVdGy6au32tE36tUlsYTsg2tSTkvKib5lozNbyQBo3JVnz14QfTh7lX3UDxlF4ec7MjPvmfIXcNS
-	ODiDEOEDz+XSJYz3IHVRezVOM3bSEAskI+7NgGDA553gilY0Z1QVY3Iu6NkMFVVvGRVYRIfx8Yf/h
-	nJ68CpPgKg1KJtk8aZXb6O/SCA8aUcQeLXCTY6wE0rthzf+i3ByZeez+3skMm9O4TGEEf766+qeL3
-	vMbDGq8SflX7G6T9Lqz0srnr5fZUkMfk6bhO2mUGke8YobWwO20kT+XFO3F9GHCY8ZQFR0GgJPPZd
-	bAl9wH5g==;
+	bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=; b=yfVXty2DSBiND+li27i+Y1xotD
+	KZv8sFt7p+b8J3A5XJXkx+6IYoY1+pVLwQ9UVgLiU1Z6aJ8DSWcmUVMutB+lFs02uqD4d4gBB9MS7
+	qzkPZtr6Z/LZ2m1MsfOxUbz2CnYmyVScucv6zl2U6uNVWn+SBDdjBxiUgb3HnDZ4+NiMdAeqO/EaP
+	t5DOOD2Kw1N9a1lNs2aB5f3Hm5m6IQ2xbT5wA4odAUz9JUOCzAO73JuiAxaWeDTccLFEPYjoJVCMC
+	B7YideSiGi7NjD32NUu6wac7+65h1n4hYaU3DNpSGbl7uiDF28RQ9dd2bH+yGRYhJaGW5w85ymqcJ
+	moR8bNLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjNo-0000000GMSl-20JL;
-	Thu, 10 Dec 2026 19:00:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbk9k-0000000GS1r-2Puh;
+	Thu, 10 Dec 2026 19:50:20 +0000
+Received: from mgamail.intel.com ([198.175.65.21])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjNn-0000000GMSP-0cyK;
-	Thu, 10 Dec 2026 19:00:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 77A026110B;
-	Thu, 10 Dec 2026 19:00:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6539D1F00936;
-	Thu, 10 Dec 2026 19:00:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929246;
-	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OhpYshfQ1qDp/aoAXVfI2nlvQXYb0wHOS6R7OIYdLwpYsuPS7KMADvV6YrQ0DpJX2
-	 Xi7JB0YTGwwrgv2SP3tska0Q3QCe+61V/h4U+ahrqV1OPHfzuw6UMv+laN/AgznRAS
-	 qsx/rGQZ7wh+3yWhzb7cMN+kKml35C2ibzmZNdaM0T7vipqWEzHLc+QQl5W6tcykc5
-	 yJG2S8aVkbJetG0xa4E/ULcE3wG5Ml5sKUT4quFxI278/rqb1G8L7IwRlQPG8RrB30
-	 CA34yIuY3Ez5VkjxPufCC6NQImUfBsGS1sEKI8NopAZAAd1rbk4xY5bKj2OrKCVYnY
-	 JD2Z3u23Hco/g==
-Date: Thu, 10 Dec 2026 19:00:41 +0000
-From: Conor Dooley <conor@kernel.org>
-To: rva333@protonmail.com
-Cc: Yong Wu <yong.wu@mediatek.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	id 1xbk9h-0000000GS12-3U27;
+	Thu, 10 Dec 2026 19:50:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796932218; x=1828468218;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
+  b=Q8pbDPSHXMRqFf7zRQCb3+2uXFt1bgUjz8VS4mnT6JDtiSAmDxF4eJeA
+   bHmlTe+L8i/VnT1hKhlFGFxE70yMpE3PTojjcp1mBzcyn2QScTTmEvvrp
+   KC4DHxmFr0lgNP/KVWZ1V4IRK7skFHb5FDIXJKdZ5CsMTkwrVal730pXR
+   SnXQCVBKoBJOaeQ0Mf444Sbo7MRVKatPQcVC5yDYTDY5DoWl03RuXL0HL
+   4HZpevKnmjbbfasRPkvhUz15wLeSem+41yYXtl6NStCi8kJ8X8d9o/sqv
+   0PTwV53+N5pZN3SnmJTFfVsKI713JUNoNgLgGvR2FZPfxW8ZQTh5eW+hi
+   A==;
+X-CSE-ConnectionGUID: qnJlea6ISryHZqJkb5kFEA==
+X-CSE-MsgGUID: W5DpXtA5THyHFWY7kqw7Uw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6064757"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6064757"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:50:17 -0800
+X-CSE-ConnectionGUID: h7zuqFwlSz+sXLkmm5TGmA==
+X-CSE-MsgGUID: XUL3AHs1QmOQ5SZkQZ73ew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15797298"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 11:50:13 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbk9a-0000000074t-0iZH;
+	Thu, 10 Dec 2026 19:50:10 +0000
+Date: Fri, 11 Dec 2026 03:49:35 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	iommu@lists.linux.dev, linux-mediatek@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: iommu: mediatek,iommu: add mt6797
-Message-ID: <20261210-sliver-isolated-71a3da04c718@spud>
-References: <20261210-6797-iommu-v1-0-773147f5c53d@protonmail.com>
- <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
+ register access after bus hang
+Message-ID: <20261211034003.OiurIU4k-lkp@intel.com>
+References: <20261210001619.110708-5-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9r35rmQS/I5OfP1E"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
+In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_115017_955412_4CB3877F 
+X-CRM114-Status: GOOD (  11.89  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,28 +98,77 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---9r35rmQS/I5OfP1E
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Hi Rosen,
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+kernel test robot noticed the following build errors:
 
---9r35rmQS/I5OfP1E
-Content-Type: application/pgp-signature; name=signature.asc
+[auto build test ERROR on wireless/main]
+[also build test ERROR on linus/master v7.4-rc6]
+[cannot apply to wireless-next/main next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
------BEGIN PGP SIGNATURE-----
+url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
+patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/reproduce)
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr22QAKCRB4tDGHoIJi
-0jSCAP42H3CEhvK/EgCAshUemLkSczjnONKFGQG8rggHJjNwKwEA1eSCsAyjR343
-AWtqKFXWQqHNjKeZW7a1gmC+Z4QWfwE=
-=goO+
------END PGP SIGNATURE-----
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211034003.OiurIU4k-lkp@intel.com/
 
---9r35rmQS/I5OfP1E--
+All errors (new ones prefixed by >>):
+
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:2: error: use of undeclared identifier 'mdev'; did you mean 'dev'?
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ^~~~
+         |         dev
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:115:22: note: 'dev' declared here
+     115 |         struct mt76x02_dev *dev = usb_get_intfdata(intf);
+         |                             ^
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:8: error: no member named 'usb' in 'struct mt76x02_dev'
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ~~~~  ^
+   2 errors generated.
+
+
+vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+
+   112	
+   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+   114	{
+   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
+   116		int err;
+   117	
+   118		err = mt76u_resume_rx(&dev->mt76);
+   119		if (err < 0)
+   120			goto err;
+   121	
+   122		err = mt76x2u_init_hardware(dev);
+   123		if (err < 0)
+   124			goto err;
+   125	
+ > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+   127	
+   128		return 0;
+   129	
+   130	err:
+   131		mt76x2u_cleanup(dev);
+   132		return err;
+   133	}
+   134	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
