@@ -2,73 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8212606A331
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 10:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6791606A323
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 11:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D9w5K8z3;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=o8OBz3hL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2rTvpu+;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J4V/vnx5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wk+XrbHi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6Jy/zmnU4Y7mylAqCohl/w3lHjHInhp+crSbDc6Ba9Y=; b=D9w5K8z35Wm2wr
-	3vPYZ26Q+q1nNa2Rx9iMFCxLmdaKpk3rvxn/vvGFRRXkDGD4m3NrYyoKw6ybTfXhwYTuq8wMkD+QC
-	sXUlaLLAoZpnzpnGyJtsp3rFrtH1k5z3ZWPQztuCeA6pP2dr+zHN8TTMzNRUax+HBcoshDm/JL8lj
-	Z2hjgnSchrxUOtIRsxDqznP0RhMz3cL1dcF18IqV7a8IcGK1mvYldQejqXMxN+tOC4i3VmpNTgEgt
-	5pzbSek5dLXQrETW85/ryk1lCSyCHk6yVIDoMEpzSsvda0V6ga6uZ3JW1+sfKoE+EjxpODCHPHqRN
-	U1KItwrB/5ADtw7uvcJw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pxcyp/MugJd+FdbbXJ+HnwjDDpLGqnMHKuCA8rmKkvw=; b=u2rTvpu+ZqXCTp6KypLoDq+oBa
+	FU6V1qweOAhfPTFnAsaeV0RsuMNORkkpNDyh2qBkBR9q8mdguHXc71WSmbZMYjX7A+ZuPa+x1JPeM
+	lCHrnJDzcaS1XDAafJux1ZQCmB4qIS3CPmvLF2PLTjmN0Ruygrm9brY5Val1XLs8p2XSV1Cx8BJXX
+	sqOMPn8YIWU3uCad4+lkvoDscUJhyzQopNJMfOJO5QZLsM0MLbN1xXgN2tDxIWG6yh3ejzZ6DcpRo
+	iTbgTVrQGUxf5jcqwa/jeqm1NfXsuXPISe2nHOP39Ttl3pxp+ZkLqcW3K0Gh6UrcQyO0elaWdBAe3
+	eKAshs1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbZR-0000000EbJG-2f43;
-	Thu, 10 Dec 2026 10:40:17 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xbbtQ-0000000Edcx-1yxk;
+	Thu, 10 Dec 2026 11:00:56 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbZJ-0000000EbCg-1OkT;
-	Thu, 10 Dec 2026 10:40:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796899207;
-	bh=QW+kI713Q7R7EplZnI0WaXxJT/VuO71DzrTlvOKcuOg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=o8OBz3hLwPwPpvSvZ+mL15Az2iB25a+yWgn7MnhvkQxEPa2bhVzBVoQLLyaDF4yLn
-	 lzi3ar5ET8HtEc2myyrWkGKc6KRSaPmYGfQBGpL4LjPZ2f5nH/DgPLr6+Rk9Bw2qIb
-	 4yFu9jQ5XnsZVRNXyBkmq91zaeyOPuSPjEGAxRfAsDejHUEcdORb44GOcxinpW6Ya+
-	 j/J9FVEVyLrdHcG1wWSq5Nu4IVOADacNym7MMcs1CXGSQw9d12RMhyAV8V5dvuHbpV
-	 A1Pnmd0JKdEQ33gsvxvyTlkAzSaNUTNwasthL3HptDrwUnZasQ3pcKIbeOF16zkmQj
-	 0pdbGbU4tC9Bg==
-Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C081917E0955;
-	Thu, 10 Dec 2026 11:40:06 +0100 (CET)
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: abelvesa@kernel.org
-Cc: sboyd@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	nfraprado@collabora.com,
-	gregkh@linuxfoundation.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	kernel@collabora.com,
-	Chris Chen <chris-qj.chen@mediatek.com>
-Subject: [PATCH 3/3] spmi: mtk-pmif: Set up the SWINF channel before adding the buses
-Date: Thu, 10 Dec 2026 11:34:40 +0100
-Message-ID: <20261210103440.11083-4-angelogioacchino.delregno@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210103440.11083-1-angelogioacchino.delregno@collabora.com>
+	id 1xbbtN-0000000Edbo-3iyx
+	for linux-mediatek@lists.infradead.org;
+	Thu, 10 Dec 2026 11:00:55 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA71fNv3135497
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 11:00:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=pxcyp/MugJd+FdbbXJ+HnwjD
+	DpLGqnMHKuCA8rmKkvw=; b=J4V/vnx5oC1EXuxc9mw7/WUVTZ82VVZtJePd4zX/
+	AQgb4p85oRk20UAnEaD9kCUU4nr66kR2hWrQn0+k3BlzNb5herqXihyDhlrzLsLO
+	xCQJ13uouZsDBJrBx+OSpSvGc9YHMLr0fyKOMHDqwOg+6KgKVPCtQNBUxjTmo/i/
+	8qeKnf3quEw6Wx2YpZH8p/SnOJb/Q8ZNT0dvDNzyQk8zvlFMh4jKhaAd4UZi/9jC
+	NWCeDyFphCmRhsXZoCcaKmphe2djgJx2XGD7KGxFnRCDxnjcJw854K96kSGc5x0p
+	CpGRvkKfHi4cbgipXTiOPZkqg6neWHZmwKIAveifRPuiYQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523tfk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 11:00:52 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55e521df962so5937381cf.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 03:00:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796900452; x=1797505252; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pxcyp/MugJd+FdbbXJ+HnwjDDpLGqnMHKuCA8rmKkvw=;
+        b=Wk+XrbHiPK3Qyokty8nrOLF+nuywJvynkJKvjcwSeUweRmin4CegyAbaktH/wSX3fO
+         L3VFrM3T4a9mFXFhSujJZXgLfLNtO1vb09oQtjW0DKO51B8Tt/V+M9FixET58zGwHY5h
+         GmrukOth6Da8zCoXWKI4fIKE6Wm+71D1la9UlwmhZLjj/Y9Mq4g7p5j5yRiHt8ueXgvO
+         AXJSCnKtMuTRS3OSHQvLeqWQhYootUDB2AIGATXBWbA9ebm95CBnPcXboh5MRXjyAQZk
+         oNAyifIq7tN/SvBhA/zNI3cIc+IB2/JT0c3azb42pbzjYk1zsi2ypIcFGd7tG2gsxZIp
+         M8OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796900452; x=1797505252;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pxcyp/MugJd+FdbbXJ+HnwjDDpLGqnMHKuCA8rmKkvw=;
+        b=TpZ7GOHQKcfNVwgddPqfVHfslSrmG/vfkibNdPSJNg0Edc6tiZNVwmaAocHE6huycz
+         iyXm53apjbzxtJ59hA+cYfqW+7AO14bEBh/4bR0F3MyOQhWHGwcBndpGTM6ft43fO02d
+         SfNRadvxHXKRJ4SUFGgS5buUNkd710aFlL8fyenE8y4UA+52ys1INBI91hRvsa6i0oQM
+         zGzvkbhDQhjfjonDirSh+1CkNCADhEgSkvq0tpDhPotdNslXwQnuBOiwSEChwEDP/BlS
+         lBhgBKiKjxE93l9Op7v4BIt2LcknwMzJT20gvDGus6gH2mWpwB3jq8hwmIfMuXRfyp+y
+         XVzA==
+X-Forwarded-Encrypted: i=1; AL+hErFPefe9rUb+oigXzQ5uZfhc0L08j5G45Cttgtm7AxnOLFy2LSRG9OjIledzD0ID4GXx+nxFCNVAKd1a318/ug==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+K2BmmUV/V8hDfhRh07OzQJm2ZcvbN8+84OAGPM3q1ZncDGLsg
+	l0azv9LG4BJQI1D0npjfE8nlR5p3pjKyCA/Ibg6xtwodCM5ewdlz2M/yeoMQx42RAbYcIQobmuq
+	5qpEA1mertdYD6kHCzbgR6BzLl/HM5obVJVgiQGfCC9Y3V1dgxEffBPA23nnNHoJi7G+x9/6+s0
+	c=
+X-Gm-Gg: AZFdTZclsIFl3z3tGX1sttBBqXi++mtf0flLKWxJZrkCMOue7sSbQ6yACQr8biDxYnG
+	j3qeLbfxR3oSyVR+HksGsdGN0rz574gkqF/kY/o8568i4qZYqvZVVo0ArLj/c2frP6hD1MKNFlA
+	kRow0dml/aTlUoHiPF/B0Cp1dGONH2GFdFe0raeFBzgtJyT8NLnekjhYO9T2PsCm6C/7ZAcP7hf
+	FAqIe1/GG3gSvYPgAdPhJ0u3YhWCL1rmMxWIHReieTyg1F7gSdJgiv6lHwQzniY0i2G1ReSwziC
+	PqWswwP2WijI3dD1FvBB5l0hHonB1McBGy3cUqz6fHhE0Xt2XfdLLWpMeX9Vexe84ei+1KodxPR
+	fdbElp9rACRZ5e/3hwqTk/48rLx6cfgKTzViNa7CbxhWoqLVqFE6+nAUL8qBPlw==
+X-Received: by 2002:a05:622a:1393:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e7da3f172mr82951621cf.46.1796900452093;
+        Thu, 10 Dec 2026 03:00:52 -0800 (PST)
+X-Received: by 2002:a05:622a:1393:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e7da3f172mr82945761cf.46.1796900445424;
+        Thu, 10 Dec 2026 03:00:45 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm37434815e9.0.2026.12.10.03.00.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:00:44 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:00:42 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: abelvesa@kernel.org, sboyd@kernel.org, matthias.bgg@gmail.com,
+        nfraprado@collabora.com, gregkh@linuxfoundation.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, kernel@collabora.com
+Subject: Re: [PATCH 1/3] spmi: mtk-pmif: Fix bank register offset calculation
+ for RCS irq
+Message-ID: <7qfehffqvx4oemej25fmc2gfem6kcqpg3vgsuuhcuddd4jmtmi@capiijv3cnv6>
 References: <20261210103440.11083-1-angelogioacchino.delregno@collabora.com>
+ <20261210103440.11083-2-angelogioacchino.delregno@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210103440.11083-2-angelogioacchino.delregno@collabora.com>
+X-Proofpoint-GUID: ImfChIvKuFif8jgvOkU3IE9uwVK4bgwm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX+R5UEnmcWwWc
+ Vg1K59eQy1I8HIx9FoLk3O0AsQFvwCEAEY9YrpT9r8O+qn/+7dvIYjUUcxDAwg01wQ5guYgEwvr
+ M2TYU/eZCPSZW1oQNoRv3y/rhnTox9MSgw6m+bHMlc54/ZCPrgtVbWgJ/mPos3X/5mfi79SjHsn
+ zogyoiXq2rZ6CzTLngczUHl+Sh1rQZHN87Vq7K3GFhE+7U4K1ev1xXpiaJMx1lr2sbtlViKzMK2
+ ddDJYOEN7qK5dICxTo2M5c0TrOIo7yxXD7aH4cLqq2uMqNYqdmM+4LmJ/c45DZHI7pJG9/yRRVW
+ ILZpvCbkFxSMtBJOj3IwaxnAbLG5pmIoUehDBBz+mkgkR5oSyH+pElopxHD55Fqc2GT5vy/YuM+
+ VcKiPjZR9D3ZVE5gwD120m5nHgmaoNV3qRRMTEHAPj2vIU6+SEw6j8LG+HjtqJvjkXCUTCdPsJB
+ +FvYWVBkTQ1pVvMZklQ==
+X-Proofpoint-ORIG-GUID: ImfChIvKuFif8jgvOkU3IE9uwVK4bgwm
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a8664 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=QX4gbG5DAAAA:8 a=EUspDBNiAAAA:8 a=3wRSdH1P7-4l-LmzfOQA:9 a=CjuIK1q_8ugA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=AbAUZ8qAyYyZVLSsDulk:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX1Rx2X7W6JQiU
+ BHxqKYDMFp+Ib/9PKHYJUz1KRT3cTWP+tZHrWc7L2Zt9kvBkbv3sDJAQlHZsmKTyERIu/WUQzW/
+ aomNrMLT1EnXnUWBfi8/0gVK8s/Ef1s=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100043
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_024009_555104_DAD1F1A3 
-X-CRM114-Status: GOOD (  12.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_030054_035833_EDE61E0D 
+X-CRM114-Status: GOOD (  11.58  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,69 +151,25 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Chen <chris-qj.chen@mediatek.com>
+On 26-12-10 11:34:38, AngeloGioacchino Del Regno wrote:
+> Each SPMI_SLV_xxx_EINT register holds four interrupt banks, with
+> eight interrupts per bank, where one interrupt line is one bit.
+> 
+> The bank calculation erroneously divided `bit` by 7, but that
+> variable is supposed to be [1..8] and not [0..7] as per what the
+> find first set function returns.
+> 
+> Fix the calculation by correctly dividing `bit` by 8.
+> 
+> Fixes: 078117963b2c ("spmi: mtk-pmif: Add multi-bus support for SPMI 2.0")
+> Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-The SWINF channel registers are only filled in once all the buses have
-been added, but spmi_controller_add() already probes the slave devices.
-Until then the channel offsets are all zero, so the slave drivers that
-probe from there poll PMIF_INIT_DONE for the FSM state and write their
-commands to it: the reads time out with "failed to wait for
-SWINF_WFVLDCLR" and the writes are silently lost.
-
-On MT8894 this drops the RCS ack and the IRQ setup of the MT6363 PMIC,
-which then never reports the power key.
-
-Set up the channel before adding the buses.
-
-Fixes: 078117963b2c ("spmi: mtk-pmif: Add multi-bus support for SPMI 2.0")
-Signed-off-by: Chris Chen <chris-qj.chen@mediatek.com>
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
----
- drivers/spmi/spmi-mtk-pmif.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-index d93a8da8c8d6..6a582154aeba 100644
---- a/drivers/spmi/spmi-mtk-pmif.c
-+++ b/drivers/spmi/spmi-mtk-pmif.c
-@@ -821,6 +821,14 @@ static int mtk_spmi_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, arb);
- 
-+	/* The slave devices may already be accessed while adding the buses */
-+	chan_offset = PMIF_CHAN_OFFSET * arb->data->soc_chan;
-+	arb->chan.ch_sta = PMIF_SWINF_0_STA + chan_offset;
-+	arb->chan.wdata = PMIF_SWINF_0_WDATA_31_0 + chan_offset;
-+	arb->chan.rdata = PMIF_SWINF_0_RDATA_31_0 + chan_offset;
-+	arb->chan.ch_send = PMIF_SWINF_0_ACC + chan_offset;
-+	arb->chan.ch_rdy = PMIF_SWINF_0_VLD_CLR + chan_offset;
-+
- 	if (!arb->data->num_spmi_buses) {
- 		ret = mtk_spmi_bus_probe(pdev, node, arb->data, &arb->bus[cur_bus]);
- 		if (ret)
-@@ -838,13 +846,6 @@ static int mtk_spmi_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	chan_offset = PMIF_CHAN_OFFSET * arb->data->soc_chan;
--	arb->chan.ch_sta = PMIF_SWINF_0_STA + chan_offset;
--	arb->chan.wdata = PMIF_SWINF_0_WDATA_31_0 + chan_offset;
--	arb->chan.rdata = PMIF_SWINF_0_RDATA_31_0 + chan_offset;
--	arb->chan.ch_send = PMIF_SWINF_0_ACC + chan_offset;
--	arb->chan.ch_rdy = PMIF_SWINF_0_VLD_CLR + chan_offset;
--
- 	return 0;
- }
- 
--- 
-2.56.1
-
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
