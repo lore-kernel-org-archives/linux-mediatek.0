@@ -2,76 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99388606A69B
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BA606A327
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4MA17R3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTqo7HIG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eWKCY17B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJj264zV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1oBo6lGf1iIETLLWrDL/Iitu3n2qH0ogfmeJrQ4N8Zo=; b=n4MA17R3E0zQvo
-	8Z291LNNmy1ebv2F+jXaOQ6FCuqKOxr1ltq3HqH+gEhQhnM5ymOVN3J+2bL17Jh05L+Dezvw5A2P/
-	RdAQw1PH/KPNKI0J53WUozGU5HywyEh7ZUXN6OxDGuEQfj8k0veNWMNH1cq5yoQS/sWep22jykAsd
-	9KRINHG0/QqbakLi1pgFokQEedt1AH2DmsqP+1GeWJTR7fhJRRXKGJf4JIttbQFYiZjPWYH+sc/+D
-	E61YvpOd7yKjjO9wYlv7tUcXP6l91FyQgEaw5jbA9wAqCcegZ43eN4NrMubna7N/HXG/tHSjtMZOo
-	4ssCsMVLxRx9BIEVDxMw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=; b=eWKCY17BSvqlSzS6T2h330ugvT
+	+D3vvGlIFfK9BOFfkWrzlqb6VTOBl/SBmfvi5XzZ3QkCz0hye1ftfs7GaZ20SvU6PGmfzXwsY5Pv0
+	4h4RybR5rknRq38LxDeZuKEZot4sTYpapJ1o2KysJv6Lo6uzwfpzbVnn1flWD1lcZBeNnkew+ohyw
+	CzM7brpVgc/aBt+YPnDfb23vVPgHM32FPCzuPfU9/GUYpjAh5vr9gKehr3jYM34BtoZilxys3f9WC
+	fqRrsXdMnGAMmvPRtA8HWDu/p8uAgPvy0sM29xjp7cEzHf2jrQfGwUHrJrxChmdWIr00+ckKBPZ+v
+	e3mJ5e/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xber8-0000000FQr3-0R6t;
-	Thu, 10 Dec 2026 14:10:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbf3e-0000000FUhj-1COz;
+	Thu, 10 Dec 2026 14:23:42 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xber7-0000000FQqb-07dh
-	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 14:10:45 +0000
+	id 1xbf3d-0000000FUhN-0QOa;
+	Thu, 10 Dec 2026 14:23:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 75413442A5
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 14:10:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5962D1F00A11
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 14:10:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C4437416B4;
+	Thu, 10 Dec 2026 14:23:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD821F00A1B;
+	Thu, 10 Dec 2026 14:23:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911844;
-	bh=1oBo6lGf1iIETLLWrDL/Iitu3n2qH0ogfmeJrQ4N8Zo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mTqo7HIGBt/YjA0NzDxGVk50XAYQ7Rmw5reDnq6zY4h8XYqmxvNIRC/plwNTUl+cr
-	 ofouyi729mPVCGmetPQwziZEtUEApIWTwc4z9DvN70xI0Q/XVNcQ81b6c9Fnc7LkhS
-	 9wI0ArfowLJgVx0sbf332rb8j4R49Ny3k7/O9fx4ArkPblN7blvfm5u+KVthQXBMib
-	 NFKUPeKBIrFh6e/dWxlBozeJzheOoF7bGk01tuzl4y9/zUol2lqQgQ6m6lKPT5J9v1
-	 I4neMRDdqu4lIXa0y8KvdMpDX7AYkqUaC1gzh5ZBLtE5akSg43E+1wTQ1aCknCeSY+
-	 KPwQwnrMyTJJg==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so1425122e87.2
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 06:10:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE6G2e5SgDNFK2p2NdK7DRCsyCv6uCPD8eKQA1PtjHi0UWOerp/dGw0mSPapEKtMiLtLOnUVUdDkMrIy0BTiw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGsJ5Jg/I4GDbOxxL15sDxLM2Rt52foGJGbJjrjN+uEhC41PLF0
-	KB4d4+05949Qw8Qa8jEjHgFw2s/7MgJaMgRyN2CBJZNhZVXrTmXvbOOW+iTtKLisxM3PyyHEljI
-	ZeNLbIdWiiBxBE/DTC8Ct777WOGtJnh8=
-X-Received: by 2002:a05:6512:1103:b0:5c3:4a63:c4ac with SMTP id
- 2adb3069b0e04-5c3b4bc6759mr1624976e87.21.1796911843163; Thu, 10 Dec 2026
- 06:10:43 -0800 (PST)
+	s=k20260515; t=1796912620;
+	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CJj264zV+hsRivmShK/M4qGzLl72TOUWSIsCOPco7TrwiGxwzuOPUvmCR8u83d0uz
+	 cLUNcErAAyvqd5f2Aj4W+WKf/4BlXTMie0F2MlkZobjP/pQC9m/psj5MCIMcXgag97
+	 i1Wj56p2Gl2EWHAKUFUan/8Nk44GNQLgY/n83DE0YNEHA0EgFB152i0QFzCnbu9LYv
+	 VhFPdPK7sE0nU5EqZEhMZBU0M2jTe984bIZClfWCkaotMyzUaTnIS9xHS6kqlBOk7j
+	 LtIskyQReIYLFFebR4dFJ0LIiJ9sM1BA4wr25qug+npLK6OrgTByF3VCGp945UEUxc
+	 aYa0PNTi2T1AA==
+Date: Thu, 10 Dec 2026 16:23:34 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
+Cc: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
+	"konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
+ modularize PCIe NHI
+Message-ID: <20261210142334.GC14338@thinkpad>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261209062545.GF210128@black.igk.intel.com>
+ <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com> <20261203-mt8196-pcie-pinctrl-v1-2-3ad964dca8a3@collabora.com>
-In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-2-3ad964dca8a3@collabora.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:10:30 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkQvBTeJW3RyJK1KhOMm7VriV3pg4LHqsh9Ptef+E6arg@mail.gmail.com>
-X-Gm-Features: Aa3M54oX9x7krPdnMSDLI_cZQDZM879mEYw1Ix6l6EiptOp4S-weesZgfFOiIOo
-Message-ID: <CAD++jLkQvBTeJW3RyJK1KhOMm7VriV3pg4LHqsh9Ptef+E6arg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] pinctrl: mediatek: mt8196: support PCIe functions for
- pins 169-171
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,22 +80,58 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 2:05=E2=80=AFPM Arnaud Ferraris
-<arnaud.ferraris@collabora.com> wrote:
+Hi,
 
-> GPIOs 169 to 171 can also be used for PCI-Express using function 6.
->
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+On Thu, Dec 10, 2026 at 08:13:03AM +0000, Chunfeng Yun (云春峰) wrote:
+> Hi,
+> On 三, 2026-12-09 at 07:25 +0100, Mika Westerberg wrote:
+> > Hi,
+> > 
+> > On Sat, Dec 05, 2026 at 04:33:25PM +0800, Chunfeng Yun wrote:
+> > > 
+> > > Chunfeng Yun (13):
+> > >   thunderbolt: Fix error handling and unwind paths in nhi_probe()
+> > >   thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
+> > >   thunderbolt: Internalize non-MSI-X interrupt request and work in
+> > > NHI
+> > >     core
+> > >   thunderbolt: Encapsulate router device type checks in switch.c
+> > >   thunderbolt: Move rpm_complete bus walk to domain.c
+> > >   thunderbolt: Consolidate domain and NHI teardown into
+> > > tb_nhi_remove()
+> > >   thunderbolt: Move ICM mailbox functions to icm.c
+> > >   thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
+> > >   thunderbolt: Make nhi->ops optional
+> > >   thunderbolt: Add platform NHI driver
+> > >   thunderbolt: Increase the lane adapter link-up timeout value
+> > >   thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
+> > >     TB_PORT_UP
+> > >   thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
+> > > 
+> > > Konrad Dybcio (1):
+> > >   thunderbolt: Make PCIe NHI support opt-in
+> > 
+> > This is great material in general. There were points, I sent reply
+> > for them
+> > separately.
+> > 
+> > I think the patch 1 and then the last 3 can be taken already through
+> > my
+> > next tree as they should be independent on the rest of the series and
+> > should be useful for others. Let me know what you think.
+> 
+> That sounds great to me! Please go ahead and take patch 1 and the last
+> 3 patches through your next tree.
 
-This patch 2/2 applied to the pinctrl tree.
-
-Yours,
-Linus Walleij
+I now applied patches 1, 12, 13 and 14 to my thunderbolt.git/next. I
+dropped both Fixes tags. The first one is on probe error path that is
+not something regular user is expected to experience, and to the
+WARN_ON() I don't think it deserves it at all.
 
