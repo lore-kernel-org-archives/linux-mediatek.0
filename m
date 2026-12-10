@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87734606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9509F606A6BF
 	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 08:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FZUeLZ+e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JObFokhc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JM3h8AwU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIsjsYEV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=; b=FZUeLZ+eXSKvUzlyVNeRNGOVny
-	xUMqQ6llTwuZboUz2pSjV8O4vzDa8Uy+JkRYvG9jg+gwwt7r8cJxih+QwbbjkWe5y0JFrQ6UV8gQG
-	JvbchbrUozFleIouvkFaempRMSoufO4EhhcL6W+an58Z36imoIzJSfoSGZ2UgARmWYwv5vo5UzeM8
-	kIt4zuxH8fyssfIVQnG/+7kYJirvbizKRFP70s9Z5yzYjGkYvTeRvAWFOUNeY/5uyNG1OIpA2R6qb
-	w4WrHZjyhziFaYBT81XOnnunFySOkqcjVhkqc0F9BFh9dq0PMGwcbOwdEd4oybbUQI4mNGYadyKmx
-	NmA99qaw==;
+	bh=mEidabZ46EWEQT0YMptey8fO6XspplvgOp7CklpX7hU=; b=JM3h8AwULfjZX7bdsi0du/d361
+	+hBsWqP/TaNJ6N9mJ+h7/CpZSYOtKhF2jh+UZ6u8KRYzh15DoRtrb6AMQViNG4M4GhMg1RTO9h7Xc
+	HkVX+4xqYyh6m3UwRx2MmlGeTgdcc0y4sJm258sORMzJOy7MVX0RD9Du6xkH5h0O5HpRANtuhsgKT
+	at5NXJs165i8twCKSP7aS/bjV2cAXeHSTwGTLolaskGqm5bjPaa8Bc7FWmHHhnyUYEH5g+DpRqurl
+	KcGMAnxoTf/XBwQgWRdMX/0kyJjD9MnpMhtJFOEkICuhCTM6y4YnK2H9VUzJ/Iq4B5DUS+ajYV//t
+	0QJ4LINA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZlU-0000000EDGA-0xr8;
+	id 1xbZlU-0000000EDFv-0aMe;
 	Thu, 10 Dec 2026 08:44:36 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZlG-0000000ED5H-3UQM;
+	id 1xbZlG-0000000ED5C-3Biz;
 	Thu, 10 Dec 2026 08:44:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9595D44D53;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6D734450FA;
 	Thu, 10 Dec 2026 08:44:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796892262;
-	b=UVFo+Osp9dQKk9682aSg4N7jbJUknHGu2GWHV4dxlU/wmrulEOOd+GSETF74EtxlmRvY
-	 Fz9ENXTI1XeBDqvJrqQNxwHfSQfNHKrJwPxqmTTNz4Pznv6c3vjqKJdWvXAeVlmHVEi8h
-	 H0GPpJqElxS14aYQEixdLrtV3kAXbI/m2wzQUp3Yx3CiRv6oCLxCYxAUQ9QBhpw5FdCNG
-	 VEqPvOf0Jd5xa4AnTnTMH9/PXE6/oDETc4SqBLlbjoyVg25TbkW8sYG/z6E0qcA3cT+SB
-	 tidq4Mq4nx5qqNkjoCHbfmfIVYdhmCNItnCyioRZenNVTtEhSjRpRhXVG3ALWrx22WA==
+	b=20rN8sneeEjDjjgl7GJ5AOZnQkwEqVyuAIYcUxhkSnFu5Yq6/mRuR+G5NVjCU9CmPnPd
+	 BQV7GzNjd3x1NoObLoBiqCoMn/RhfYSY1KQm9iVxQlQCEJl8NcGJpY1LHdPfWwagG6QV0
+	 dq+N70631I0No6biXq3p3C7F7zO19elTfKeWlWfEX5g9PBZV7aRM7OUytID4SSFO4g4Pp
+	 tSAeorE2vLphKKjn0Fz5I5FEYiXABHNSAZCtYxvcFxtwgsIw2z/po8txVoz3gdX8OjPl9
+	 v5xywAY3A6FouWo+DzRgxpGWQreRn8qRAe1gPNfkduH1+pCbK6iFWCghkI5Lx639KqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796892262;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=;
-	b=r3wDaKPOA+BP9JIQkLS/uJDhv3Jv+RiWPS05hhjrkNtehNs863ciWCiDfuiYLdlBSgqx
-	 5PDC1HKmFtBll3A6l1BuYB9SjO4vJqRxdUO33q0zLMerDE+YBy8FIo51YkWyW27p27q3H
-	 rXcA8ayQKp/Qm0naeqRR2emfzqZNNXTJm/ONjYYAQRmiBMWOsuXvImD+1PKpi4cDOi3kz
-	 AbWKMEt+UTqLmJJ9Nmp1nMqTiV1MbYnvRH5dQO6Ht7LQq9NlESLqGr1HiubvGtWWzULHZ
-	 UoddX8mu4Rkwx/M6r+YvXrob1AF6QyZiEsiwRU+E+KSAQBCPXm/J3Mtc9OZVOu/ACbA==
+	bh=mEidabZ46EWEQT0YMptey8fO6XspplvgOp7CklpX7hU=;
+	b=V4DRjVkVlx1MpRXCZh363S1we6dw6rllBbK9CYzijmB5SS9Vg1YtEWzZzht4Cun8paV/
+	 U8Qrp7gyv2CpqsnoB2tAGXmFqlLp30Yd6/5CuNTyz7GrOkJeSTrBjjPELeYgQNXz59rBX
+	 eLbg5/HME+0uqGU9LoXaIYnALGUfbnRU6eGOFrtoT+LCUrq4IB8uQCYIM0oNWhwLDC3xC
+	 HSrofj1AOe1+OPcthSAvyiMc54ngCGO4NZysqz5l7DUWftCnjzpbjWOKSl4NLluANdlJU
+	 LnL+MvsQxPW4Tsou1liudsweNvN2XsuK57qrm//t32PGTbpUlA0tk3dgx86jW6ctorw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B6B2E1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CA111F00A06;
 	Thu, 10 Dec 2026 08:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796892262;
-	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=;
+	bh=mEidabZ46EWEQT0YMptey8fO6XspplvgOp7CklpX7hU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JObFokhcCyYFFro6Y3fXyDaEHdB0Tu7r4gOf6+T1VpEdX8isIOzOdb2HWsa3MZjEV
-	 zhoA4BlAe6+GHyCNgeme8HoVnRnAPC79Lvrdx29nNFgqA+bx9DOQAMRyFG4MmKooRx
-	 KqxKAZkAXxVvI/byRNSt2xO55GC8P9NnqQLQ2wvGdo3OHMeuur/19uEkLyGf3DXkeU
-	 PmjjABqeoJ1qT0Q4bOMpA4Av45OsGryBNKI1XqSnzs632RZgnE2aVWpNm4pyE5DgJT
-	 X2CN6VYyFUtB75/+uVhOyO5jGwPArz9znwT4tyCCZkBDBYIPO9M0/JGisULmH0omlc
-	 Q3GxM2CyAb9Sw==
+	b=YIsjsYEVnaFZC9k0+HfZeNZl3lS5xBQGyQf/SynHG7o4pveFJiMbCVzXZBJ5MqW6g
+	 pDvYE8UTU/xbsQe3YpKeFXZsk5ljovTH6E8kKGC8N4vz3WDLedOKT+mIvacZ6KtBfE
+	 oONvzc/n5Zhouy/3ID/GFH1Da4m9AFSkCwh8MOlbku1PkuQW7I54uslGmHdIKKT/0Q
+	 qAPkh0VbYyA2feDIYdYuuqUm/54rEty+rqMI+0BCTJebb+PhgILfxrZWtJYtEullWg
+	 moq2CtcbqgOk/PBU4M7p30BaoMkKAlkX2fnjfC2V7vWU4pqktg0DwaI+s6YYkugjzp
+	 9yUsyzYYxCSlg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4078351EC3;
+	by lkml.kernel.org (Postfix) with ESMTP id 1528A51EBF;
 	Thu, 10 Dec 2026 08:44:21 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 03:44:23 -0500
-Subject: [PATCH wireless-next 4/5] wifi: mt76: mt792x: disable the USB
- reset work before the device is freed
+Date: Thu, 10 Dec 2026 03:44:22 -0500
+Subject: [PATCH wireless-next 3/5] wifi: mt76: mt7921u: stop scan_work and
+ the ROC timer before unregister
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-disp-8f62f040-v1-4-787a36f1a1dc@proton.me>
+Message-Id: <20261210-b4-disp-8f62f040-v1-3-787a36f1a1dc@proton.me>
 References: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
 In-Reply-To: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
@@ -96,11 +96,11 @@ Cc: Hao Zhang <hao.zhang@mediatek.com>,
  Devin Wittmayer <lucid_duck@justthetip.ca>, 
  Quan Zhou <quan.zhou@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796892259; l=3288;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796892259; l=4342;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=7kXZsYXSN/xw/NQoQpfgF/4fsCXjz+gmLWJfAYwbu5g=;
- b=rKh3WkRy6TPMEMvccfeENvQO6xnIT/QyeOKiP8B2Ck2mTYSVScqrPTVSFXYTsUGsCdkvAJVs7
- /EVOjESDR7IAAVBzm2bOGh3A6Dyc2XfUqgpUkoSthu6Ser0N8iIGoTU
+ bh=cRLyVAnwVEjFPHDAhaFPS7YN5UfSrRlLssmUl5KhQGY=;
+ b=VfsgPFuwjBNbb2X+LdJ434mK96iuZnGHId1Z9M16AJwdoiFSmsEjGwi1bwc3cqCHp6EnOxvhm
+ 2XfOl+djs8vCWFSxqhuj9BAJUr2qpAsB5ofzfDq+/nVZNZ3NGbKmYl/
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -128,76 +128,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-mt792xu_reset_work_cleanup() cancels usb_reset_work, but a control
-request that fails later queues it again through the ctrl_timeout hook.
-mt792xu_disconnect() still sends control requests after that call: in
-mt76_unregister_device() and in the WFSYS reset that mt792xu_cleanup()
-runs. If the work has not run by the time mt76_free_device() returns,
-it runs on a freed device.
+Unsolicited MCU events arm scan_work and the remain-on-channel (ROC)
+timer. Both queue work on the mac80211 workqueue. On USB, nothing in
+the teardown stops either one: nothing cancels scan_work, and the ROC
+timer is stopped only when a ROC that mac80211 asked for is aborted. On
+unbind, RX also runs until mt792xu_cleanup(), so events keep arming
+them. A timer then fires after the workqueue, or the device, is gone:
 
-Disable the work instead of canceling it. No caller needs a USB reset
-after mt792xu_reset_work_cleanup() runs: the two probe error paths and
-mt792xu_disconnect() are tearing the device down. Print the "queueing
-device reset" line only when the work was queued.
+  BUG: KASAN: slab-use-after-free in __queue_work+0xf03/0x15b0
+  workqueue: cannot queue mt7921_roc_work [mt7921_common] on wq phy0
 
-The work normally runs at once. The use-after-free was seen only with
-a delay added to the work.
+Before mt792xu_disconnect() runs, set mcu_events_stopped, stop
+scan_work, the ROC timer and roc_work, and free the queued scan events.
+mcu_events_stopped comes from commit c5e22045ee33 ("wifi: mt76: mt7921:
+quiesce work before unregistering"). PCIe and SDIO stop the same work
+on removal.
 
-Fixes: e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after bus hang")
+Fixes: 0d2afe09fad5 ("mt76: mt7921: add mt7921u driver")
+Fixes: 034ae28b56f1 ("wifi: mt76: mt7921: introduce remain_on_channel support")
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
 Notes:
-    Test 12 in the cover letter. The test delays the work with a 3 s
-    msleep() (test only) before mt792xu_reset_work() first reads the device
-    structure. Right before an unbind, the model stops answering the UHW
-    requests (mt792xu_uhw_rr(), mt792xu_uhw_wr()). The WFSYS reset in the
-    teardown sends the first such request. On wireless-next this gives
-    "BUG: KASAN: use-after-free in mt792xu_reset_work+0xdd/0xf0". With 1/5
-    to 4/5 and the same delay, the work does not run (kprobe on the work:
-    0 hits, 1 without the series), there is no splat, and the log has
-    "marking bus hung" without the "queueing device reset" line. One run
-    each.
-    A chip reset that is still running can also queue the work, from
-    mt792xu_reset_on_bus_error(). 1/5 waits for that reset before
-    mt792xu_reset_work_cleanup() runs. 1/5 also rejects later resets, so
-    that path does not need this patch.
+    Tests 5 to 8 in the cover letter. The model sends unsolicited events up
+    to the teardown (on unplug, the USB core stops rx before it calls the
+    disconnect):
+    - SCHED_SCAN_DONE every 20 ms, then unbind (test 6): KASAN UAF in
+      __run_timers and "cannot queue mt7921_scan_work" without the series;
+      with the series, neither line. With an unplug (test 5) there is no
+      splat without the series either;
+    - ROC grants of 150 ms each, which no ROC request asked for, then
+      unplug (test 7): the splat above without the series. With an unbind
+      (test 8): the same workqueue line, and KASAN UAF in __run_timers.
+      With the series, neither test gives a splat.
+    A kprobe on mt76_free_device() read the length of scan_event_list.
+    With this patch minus its skb_queue_purge() call, it read 5 in test 5
+    and 4 in test 6; with the call, 0.
+    Test 6 also leaves 1 to 3 pages in an rx page pool
+    (page_pool_release_retry()). That happened in 6 of 8 runs without the
+    series, 1 of 2 with only 1/5 applied, 1 of 2 with 1/5 and 2/5, 0 of 2
+    with 1/5 to 3/5 and 0 of 8 with 1/5 to 4/5.
+    mt7921_unregister_device() itself cannot be called from the USB
+    disconnect. Its PM wake step schedules NAPI on every rx queue, and USB
+    has no NAPI on the MCU queue. It also unregisters from mac80211 before
+    the USB steps that mt792xu_disconnect() runs.
+    The mcu_events_stopped step and the three cancels are the same as in
+    mt7921_unregister_device(). They are repeated here, not moved to a
+    shared helper, to keep this fix inside the USB driver.
 ---
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7921/usb.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index d1979c461d43..46d04f22428a 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -36,13 +36,12 @@ static void mt792xu_reset_work(struct work_struct *work)
- 
- static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
- {
--	if (!atomic_xchg(&dev->usb_reset_pending, 1)) {
-+	/* schedule_work() fails once the teardown has disabled the work */
-+	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
-+	    schedule_work(&dev->usb_reset_work))
- 		dev_warn(dev->mt76.dev,
- 			 "USB transport access failed (%d), queueing device reset\n",
- 			 err);
--
--		schedule_work(&dev->usb_reset_work);
--	}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
+index 90b9bdf15e9a..41bce4802e5f 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
+@@ -328,6 +328,28 @@ static int mt7921u_resume(struct usb_interface *intf)
  }
+ #endif /* CONFIG_PM */
  
- static u32 mt792xu_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
-@@ -108,7 +107,10 @@ EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
- 
- void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
- {
--	cancel_work_sync(&dev->usb_reset_work);
-+	/* Every caller is tearing the device down. A control request that
-+	 * fails from here on must not queue the work again.
-+	 */
-+	disable_work_sync(&dev->usb_reset_work);
- 	atomic_set(&dev->usb_reset_pending, 0);
- }
- EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
++static void mt7921u_disconnect(struct usb_interface *usb_intf)
++{
++	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
++
++	if (dev) {
++		/* Same steps as PCIe and SDIO on removal. Reject unsolicited
++		 * MCU events, then stop the work and the timer that earlier
++		 * events armed. Free the scan events still queued.
++		 */
++		spin_lock_bh(&dev->mcu_event_lock);
++		dev->mcu_events_stopped = true;
++		spin_unlock_bh(&dev->mcu_event_lock);
++
++		cancel_delayed_work_sync(&dev->phy.scan_work);
++		skb_queue_purge(&dev->phy.scan_event_list);
++		timer_shutdown_sync(&dev->phy.roc_timer);
++		cancel_work_sync(&dev->phy.roc_work);
++	}
++
++	mt792xu_disconnect(usb_intf);
++}
++
+ MODULE_DEVICE_TABLE(usb, mt7921u_device_table);
+ MODULE_FIRMWARE(MT7921_FIRMWARE_WM);
+ MODULE_FIRMWARE(MT7921_ROM_PATCH);
+@@ -336,7 +358,7 @@ static struct usb_driver mt7921u_driver = {
+ 	.name		= KBUILD_MODNAME,
+ 	.id_table	= mt7921u_device_table,
+ 	.probe		= mt7921u_probe,
+-	.disconnect	= mt792xu_disconnect,
++	.disconnect	= mt7921u_disconnect,
+ #ifdef CONFIG_PM
+ 	.suspend	= mt7921u_suspend,
+ 	.resume		= mt7921u_resume,
 
 -- 
 2.56.1
