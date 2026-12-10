@@ -2,75 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9900E606A31A
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 16:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F24B60A3808
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 16:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iTNavvQ6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4fNXrzoY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liwce9uf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=; b=iTNavvQ6Ml7Mn6sbLySbWt7/8T
-	4jRoSzYcTDR6ukJDNhKRvnqPKGW7oZLVRalA/D6V4KMszvTmz3CXJS3MgnKZpEFcV+p0C6oVfV7ct
-	q8LkvwM8V8v/TDP6aYv7SaGHOFZsDONnKJJ3DRI4TznTeXnKqrpf+ySH1aYDsVRPQhmGCrbYVANH9
-	eG1qB3cKLrEeIDqNTgbXuzZ9dYEKtE8qKIz7QXIiT6WzElZFp0xtE1479WGCNYddJ0ACjgiCylmSm
-	RnTp8ix/yT3q9Yj6/CUEU1pMRQ7LP8FVpxKTXyA960OSkkG+TOlSr1cXJFBkyAdl0p3LGSdATPQZX
-	leqdRZmA==;
+	bh=s6gJINMugrHQKpvBqY4sSWxJDoOKcx3goOikm92rnUU=; b=4fNXrzoYOvMmjXLvIh1MxwYDqq
+	NT8Z7EBa2haeI2acC2R6ycUWP1x4nePIu+VxcdU9vj0/pGnP4pYHgjoTLUxRKHoVkuQ0nZm4ywIZm
+	da65t3UUiEzt7HxEeFP7g3ML62vrcRMTGbJGQHeWfInx6yzgqhckzrxdWx/UpcWi9NHmAB1tBsRJH
+	+LbkAo1iCCdkEky2V6F3SliYiYg0QDnSZygEg3fCOm8XGEMYHXkYjSLOR2w8/fh8bl+CPRQiqcrD3
+	I2N9hqHVZlh7mDZfj0r8mDBNeC0ah6vqFkVQCkjFxjg2dmUC4U6FpPvl54uXBB+APIFFnyjOoCwwZ
+	U7NS0yPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgcN-0000000FtEP-12KA;
-	Thu, 10 Dec 2026 16:03:39 +0000
+	id 1xbgzA-0000000FxKi-3m3g;
+	Thu, 10 Dec 2026 16:27:12 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgcM-0000000FtDd-01XE;
-	Thu, 10 Dec 2026 16:03:38 +0000
+	id 1xbgz9-0000000FxJU-202C;
+	Thu, 10 Dec 2026 16:27:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7D8C344380;
-	Thu, 10 Dec 2026 16:03:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EF91F0092B;
-	Thu, 10 Dec 2026 16:03:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 190AA44501;
+	Thu, 10 Dec 2026 16:27:11 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796920031;
+	b=vTQWQ0XrI+6BQWBruSXkiJ8MdqQiGt1VjPsn1IVc975oFRDQe/ra/jJToxnRJ+KdOHw0
+	 RfNRI8GcPe9GH5BZ6wobOO0aMQgZPsTXqXH13QQ/rRhnJZFm9DYjsazO+aCEzexwb8isT
+	 QUCr2lWU6zwpjfNdl3uc0OGx1LUpsbC9SrQevfV231cYIKLjtSyBRkg4rwqAZCUOUelgk
+	 0UTPVAwxwvL+JhyGvWxOSgmCVixqP5faeAMlTLUf0w8y/Q2dP9ofuweKbqmTK+RIf0olj
+	 GjKjiMrGHilHNKogbNI52HLnJu4IYt/NGZFqmzJVxhCF5p/OH2VmRBIit7TLKFXHhFQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796920031;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=s6gJINMugrHQKpvBqY4sSWxJDoOKcx3goOikm92rnUU=;
+	b=GlDVc8d8dURPod2FOX2MMlN9f+99lFrtXOoJ7QETV90ukBfRUI/Y6iznAYu/xjOc6af3
+	 FMh99E456VqUZYZadnPBZsUVWKHVUZ0Px0qk/VMJstJJVqSG+7/i3puxymsEoFOqHKulU
+	 U3LoCA162BKDGz+LgJ+COufqqmvaL5IyxFvrznEK6WoI149OHx344jBaR9ynK6S6PcCnz
+	 qTm8KZVgHuJ+qUCftB3rGbK1J4k0s5doaHSiX+0DUrCRKc0q9kdl+pgEuTAtwna5ffPqn
+	 F2h/Htn4lQ+k1oiFndUbPgIfyYJS1k6MLW7jkA7wUwoVGm8U2N7OCZSX2XrH000HxVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BC041F00A15;
+	Thu, 10 Dec 2026 16:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918617;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mFkUZavI8FW8sSvlO5EPrDY7e2QQ7PAiaHydUmcwx/vgd22RntiVv36hVFfMVPvqk
-	 0YFdJaMw+Lhq4BLHc9Mev6tL9eAGh1q8C0g9PfjUF2LuNxtZAhDgLiyDxca/qpPfxe
-	 Ha3zOKi6LdY2Pkmhi468Y0Lt7y2Rr3Uq5VeZyYOhXxlGD/39RCFBpNvWAq8vNCeStQ
-	 T3JpXiRB4tF9X4ioqp5CxZINEqh8LH3zpzchl5GhAVIqGa1JwrtHgG26YjiLFNIqwp
-	 wJArvUO4CQXVHUsXiE6R8z8qck+5ESdLP/TeA2u9U1yu4MqI1A2KPxIj+8FA8myM2B
-	 U/NWZMYVcX0cw==
-From: netdev-bot+sinfo@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
- Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
- Liu Haijun <haijun.liu@mediatek.com>,
- Ricardo Martinez <ricardo.martinez@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
- driver is ready
-Date: Thu, 10 Dec 2026 16:03:35 +0000
-Message-ID: <179691861560.3307.4375938458931876462@kernel.org>
-In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796920030;
+	bh=s6gJINMugrHQKpvBqY4sSWxJDoOKcx3goOikm92rnUU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=liwce9ufugcIFPKIfNrvliaidUMA/9nIvzc5Ci7SQsXIJ39lUnOeO3WvhjpkKZI0p
+	 K4k1pGv3cIKgNufRx/Gq7hrWwTZ31wJwIBv6F9BWySVXmzcqCp8sS+an4jw7WxCrY7
+	 MntucGXfwBnMaDMgv6/KcvwLokSMBoUugGrgdrJRpwXAgD0Z4Tsagf/C+GyWUEJ5JC
+	 CAHOA4h8sKD2qBvhkkXGeZ719vRC+pfVTVsgn2KxboVRzzdLNenl2xxxOux9d+QShX
+	 nhRUdpraX79MHderqh+PE6inTJomw/dmp4tRJ3VEjmPqHU0EiJcw2uRjOcy9YSkrf8
+	 JlfOnZ6zB6w/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A0DBD521A0;
+	Thu, 10 Dec 2026 16:27:08 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next v2 0/8] net: dsa: mt7530: support the switch
+ integrated in MT7620A/N
+Date: Thu, 10 Dec 2026 16:27:06 +0000
+Message-Id: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42QwU7DMBBEf6XyGSN7HSd2T0hIfABX1IPj7LauS
+ AK2GxVV/XecFCggDhzXs555syeWMAZMbL06sYhTSGEcygA3K+Z3btgiD12ZGQioJQjD+9zUIHi
+ XHI/keRcdZf6lVgCkjVHKErLi8RKRwnHxf2KPD/fz24CZD3jMbHNZSId2jz7PKbO8CymP8W0hm
+ uTy8Z/hk+SCo3AoPDRWyPZu27vwfOvHnm3Ol7CIr4dSMn8gtS4hL3of8nol66oCA8obT6S6VjS
+ 1Udp4YztBVdUSaQJ0eqbsMSW3XKccawGQ4hMP8w7j3HJmvNKpQkdWgbaNlla4b3R/Gl77ptGHg
+ cZffpJLjkp13kBNxuofbc/vDw2nltoBAAA=
+X-Change-ID: 20261208-mt7620-dsa-rfc-draft-20261208-422f588339fe
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920027; l=4881;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=YsjNhAQb7xDDOJOJ+92LK3Vi8vhOdPjN/+MyIvNH6yg=;
+ b=mNMbKcW4kgPC7o55ZEPtqYmT7AubNuRCb7M0ptOMg8n5K/hfbQKDBcZ0D/xlajZ03RSTzdFm/
+ GzIhrhQyrXPBiGAVz5bkz377OND1CGvy7Dn+4Ad4MwRchEkstzy5Qfx
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,30 +128,102 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+MT7620 carries the switch port in the DMA descriptor. The mtk-oob
+tagger and the single Ethernet conduit exchange the port number using
+METADATA_HW_PORT_MUX. The integrated switch registers as an MMIO member
+of the MT7530 family. It uses a 16-slot VID table and five embedded
+10/100 PHYs. The PHY driver uses the package identity to tune them.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This series applies on top of the MT7620 Ethernet RFC v3 [1] and the
+MT7620 SoC information patch [2], in that order. Both apply in sequence
+to the public mt7620/fe-prereqs-20261208 branch [3]. The cover lists
+the base commit and both prerequisite Message-IDs.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+The shared MT7530 changes cover MAC/MDIO operations, register and frame
+format differences and per-chip counters. Feedback on this split and
+the boundary between the tagger and the conduit would be appreciated.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+The affected objects built with W=1 and KCFLAGS=-Werror on little-endian
+MIPS, arm64 and x86. The MT7530 binding and example passed
+dt_binding_check. A kernel with the platform patches and WE826-T2 board
+description booted on a WE826-T2 (MT7620A rev 2 ECO 6). All five
+embedded PHYs bound to the driver. WAN and LAN1 established 100 Mb/s
+full-duplex links and passed bidirectional IPv4 traffic. The switch
+forwarded within the same VLAN and isolated ports in different VLANs.
+Broadcast ARP requests sent by the standalone WAN and LAN1 interfaces
+were observed only on the corresponding external port. LAN1 recovered
+after a down/up cycle. Immediately after moving LAN1 back to the common
+VLAN, 3/4 and 2/4 initial pings arrived in two runs. A subsequent
+100-packet run in each direction passed without loss.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+OpenAI Codex (GPT-6) assisted with the driver integration, series
+preparation and testing.
+
+[1] https://lore.kernel.org/r/20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com
+[2] https://lore.kernel.org/r/20261208-mt7620-socinfo-rfc-20261208-v1-1-e33dc826f895@gmail.com
+[3] https://github.com/dormancygrace/net-next/tree/mt7620/fe-prereqs-20261208
+
+---
+Changes in v2:
+- Move the PHY driver and its Kconfig entry into the MediaTek directory.
+  Use phy_package_init_once(), propagate the shared MDIO result, simplify
+  the package match data and keep calibration bounds local to config_init.
+- Move the tuning tables to file scope and sort Kconfig by prompt.
+- Document the port-number interface and switch-index limit of mtk-oob.
+- Rebase on Ethernet RFC v3 and write the MT7620 destination bitmap
+  directly to each physical PDMA descriptor, without reading it back.
+- Identify the Ethernet and SoC prerequisites for b4.
+- Link to v1: https://lore.kernel.org/r/20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com
+
+---
+Gleb Pesin (8):
+      net: phy: add a driver for the MT7620 embedded PHYs
+      net: dsa: add a tagger for MediaTek DMA descriptor metadata
+      net: ethernet: mtk_eth_soc: carry MT7620 DSA ports in DMA descriptors
+      dt-bindings: net: dsa: mediatek,mt7530: add the MT7620 switch
+      net: dsa: mt7530: describe register and frame format differences in chip data
+      net: dsa: mt7530: select MAC, MDIO and TC operations from chip data
+      net: dsa: mt7530: separate counter layouts through statistics operations
+      net: dsa: mt7530: add the MT7620 integrated switch
+
+ .../bindings/net/dsa/mediatek,mt7530.yaml          |  50 +-
+ MAINTAINERS                                        |   2 +
+ drivers/net/dsa/Kconfig                            |   3 +-
+ drivers/net/dsa/mt7530-mmio.c                      |   5 +-
+ drivers/net/dsa/mt7530.c                           | 844 +++++++++++++++++++--
+ drivers/net/dsa/mt7530.h                           |  68 +-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c        |  95 ++-
+ drivers/net/phy/mediatek/Kconfig                   |  10 +
+ drivers/net/phy/mediatek/Makefile                  |   1 +
+ drivers/net/phy/mediatek/mt7620-ephy.c             | 171 +++++
+ include/net/dsa.h                                  |   2 +
+ net/dsa/Kconfig                                    |  11 +
+ net/dsa/Makefile                                   |   1 +
+ net/dsa/tag_mtk_oob.c                              |  96 +++
+ 14 files changed, 1273 insertions(+), 86 deletions(-)
+---
+base-commit: 16442823c8cff3db0768358c89d0f44bff5f2ea5
+change-id: 20261208-mt7620-dsa-rfc-draft-20261208-422f588339fe
+prerequisite-message-id: 20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com
+prerequisite-patch-id: a96d2f299753ed7629faedd63b37d3e91d418af0
+prerequisite-patch-id: 06529a380842f0e199b0779263f7d5068e6a077c
+prerequisite-patch-id: d598ca743611f59ff72046565d546239bbd9c4e4
+prerequisite-message-id: 20261208-mt7620-socinfo-rfc-20261208-v1-1-e33dc826f895@gmail.com
+prerequisite-patch-id: 5694f4399e0ea540495bbbf6ddd467fed2e8102a
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
 
