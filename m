@@ -2,70 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219C7606A31D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 13:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713E4606A327
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 13:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B63O+T8Z;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivC0HIz6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pkh/3Zwc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yf5oVoVE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aipfBDzU2a1/zm//R5gpJrVyPpfxyp2WW5vpZnIchuA=; b=B63O+T8ZeNckG+
-	TrdAl90EGyJCSiCVeKIsegxzfHazUcefsNALIni58rY6UG//BXZrPek2sGGVSJIL99FM6/NykUVS4
-	3uohGZ90IanJAIuaaV77W1PPQVHQkInSKHKEXvfQnddPa8eYuJ892MgnkQ4xCJaT0cJM6Rc1fWWGB
-	409pQUj/qb3/P2F3eHiSz88MKaxLYkNXPGz/YpDeXOv6TEhU0s+soPO669qq5BnXR3xlgSBF7oziR
-	G7uAO95Gm2+f20PISBIat278tZSsyHIiQZmMZTYTj3Gb7Fj1M1vAlkjFA8NyE7v1yjhk4W5KUmspB
-	BmF8r1QT4RdswzkogIqQ==;
+	List-Owner; bh=mV4nMSg3aGGra8GZNDgkwCUCTk3J8dAKP+k6MfgLNAM=; b=Pkh/3ZwcYz/tdv
+	7P946O3s3DkAnS5hz7TOY8iOF9YL1qaaTE2KaUc/GgzBg0a+J4EcHdb6yuTzncfeH1lIqSGHI48RM
+	t9CsMIX13MvP0LQUbf0t33BLmvlwJAgSoOkMcQWXOaMZA/Mc98bYuaylqITf/ofyqQCqcfapEAkW7
+	PGsSCcvUDIhb/n1A82lFF73HRzjzjfIVEB0jU7LMhGBinsZOpkYom+KdYyG7JDZyS5++RmeJ/c7mm
+	/Kwr8LAy8YK8ay4Zf2rWcjyN/mVQvuueLGv9ctZ/PXj9/7x3c91q5deD2K+Mme/DXmUlFImbCuinI
+	DsewCd0+kxr3fL1E2uRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeA1-0000000FF57-3DY4;
-	Thu, 10 Dec 2026 13:26:13 +0000
+	id 1xbeT7-0000000FHe6-1vAG;
+	Thu, 10 Dec 2026 13:45:57 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeA0-0000000FF4o-2G6E
+	id 1xbeT5-0000000FHdS-3xTE
 	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 13:26:12 +0000
+	Thu, 10 Dec 2026 13:45:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EC6CE42D6D
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:26:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13931F0092B
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:26:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8136840E07
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:45:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0791F00A13
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:45:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909171;
-	bh=aipfBDzU2a1/zm//R5gpJrVyPpfxyp2WW5vpZnIchuA=;
+	s=k20260515; t=1796910355;
+	bh=mV4nMSg3aGGra8GZNDgkwCUCTk3J8dAKP+k6MfgLNAM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ivC0HIz6QsgQ6RZQELoL7gotrZCm9AqXouGAA67yDTrat0m6UIddjT3SzwDxEbcyX
-	 bn5V/jTXYyZ1mMZ1/NcuLn57y3cSfZRb2GE5DrAX8bo4Q9e6e1YiKVPENqXv5X3uGW
-	 i9XnQPrvsc1/+L6xisz+suy56aam2YlV+taTd57pka9Mz8vXEdC0/yHOtc6c5fRsDV
-	 YQ3cOgj3bvwO72RmExZau3jXNTEQjlC4JjQ4N40aadc58C/ItnM56aNEOJDrRf9RJG
-	 MF3Kd9BdBQUFi/PSqlMbQdVcuZml3S+TnrjKY8L9mhM2SguEPGFfHyVXfMnJc2MVmE
-	 SKtM50nXwL3oA==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so445686e87.3
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 05:26:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHR0dAoQm8/h2vPD/2Lw+9cXo/0PxJ8gkm06w2EjKuBZ/8CG+ziM4MaunX+ixbgdb7rUSsfJjCrXhZnS83/wQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGIInKmXvDVQ4fWMf1CXlAlNE2H59MFoKH7aX0s/4E7YDWjDS3F
-	Ee5z0nazDcnjhg1TpSp6KpoJDd9nbxBNkfEpXCqR57iSf1ihhGZlA0D53+VtRpu6MjmDIq0x1+U
-	mULDwnLmYYm9EEgN13IwF9wBhAxnA9kc=
-X-Received: by 2002:a05:6512:3e08:b0:5c1:53b5:92c9 with SMTP id
- 2adb3069b0e04-5c3b4ba7beamr1739665e87.12.1796909170649; Thu, 10 Dec 2026
- 05:26:10 -0800 (PST)
+	b=Yf5oVoVEA4sp3hwxnN11Uwqw3YX+47FDrX8rknJvlKvdWZLTSYIQbZRZguI1BbhfV
+	 m/hAPO/n2tYLHiryl9CQ49FArNjn69Tx9NEN2+c8Xi5tnsTta2xyrkoxKH7g5ZTvdw
+	 zGFCGhZWXbmbGWB+lru7a2EM4x5Fzmk8G3sd8nNFBBc/EnFu29TsetQzifuinYZ4Xi
+	 lEleUVPjpI9k8au2oRxi6VLDxLbyH/EITu4N7fEtIaF0Gb0Da3DZMn0pHoQ0x/wkYd
+	 Kscg4cugvqHgeUyA8PKzlW+QOaeAw5/+H3hHNfth/MaFBt0Piu2ZVZf5ZmuASwItwi
+	 2TJcbQSTstJfw==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso1834620e87.0
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 05:45:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEYAX+X4Cb+JipNV5ckrTz1pyLO5dgUmtCmjH2yUjDeqWZD8R5LeI6cysruZsKzYaShse5j6cYGttA+xIA/DA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGiam7Mi0oZqwT8Wjvl6I7S3wW05iw45oGBu335qYwvSo8Sc4+u
+	tejzNVkC7vYkMSUfGpjbixTZlCnhygwgy2vbVHt+W6D4QCeBdP6X7y6sFltXdTxYDgLlHhisEOm
+	fNPySQD3VF3iUUUSaTNp6nNoNgpydyB8=
+X-Received: by 2002:a05:6512:2353:b0:5c0:d78:ebb5 with SMTP id
+ 2adb3069b0e04-5c3b4bae999mr1566895e87.66.1796910354168; Thu, 10 Dec 2026
+ 05:45:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
-In-Reply-To: <20261201145624.30092-1-vikrantyadav4802@gmail.com>
+References: <20261202130845.30868-1-vikrantyadav4802@gmail.com>
+In-Reply-To: <20261202130845.30868-1-vikrantyadav4802@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:25:57 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmPLvJ6s8zf3GmOYdnKNzE9AAwtApkQ06q_KAReqaegiA@mail.gmail.com>
-X-Gm-Features: Aa3M54oAL36vW91Hje3IWa_YN17BIqwv_bn7wV_znITHbwDnX-VgFOybDBC3YS8
-Message-ID: <CAD++jLmPLvJ6s8zf3GmOYdnKNzE9AAwtApkQ06q_KAReqaegiA@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: airoha: fix parent IRQ vs gpiochip registration order
+Date: Thu, 10 Dec 2026 14:45:41 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkD4FsHFhwpTBg342EiyoRn0sofx26UPaz=zos9+fs=AQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rGKt7_Rg2Fj5AYl6yAa6w5gtXxYSDKyNF1FSMUmO3XBrGuijsE4B_FETQ
+Message-ID: <CAD++jLkD4FsHFhwpTBg342EiyoRn0sofx26UPaz=zos9+fs=AQ@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: airoha: fix parent IRQ vs gpiochip
+ registration order
 To: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Cc: lorenzo@kernel.org, angelogioacchino.delregno@collabora.com, 
-	benjamin.larsson@genexis.eu, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org
+Cc: lorenzo@kernel.org, john@phrozen.org, 
+	angelogioacchino.delregno@collabora.com, benjamin.larsson@genexis.eu, 
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -85,22 +86,29 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 3:56=E2=80=AFPM Vikrant Yadav <vikrantyadav4802@gmai=
+On Wed, Dec 2, 2026 at 2:09=E2=80=AFPM Vikrant Yadav <vikrantyadav4802@gmai=
 l.com> wrote:
 
-> The parent IRQ was requested before devm_gpiochip_add_data(). devm
-> releases resources in reverse order, so on unbind gpiochip_remove()
-> tore down the IRQ domain while the (shared) parent IRQ handler was
-> still registered. A late interrupt could then call
-> generic_handle_domain_irq() with a NULL domain.
+> The parent IRQ is requested before devm_gpiochip_add_data(), so the
+> handler is live while the gpiochip and its IRQ domain do not exist.
 >
-> Register the gpiochip first and request the parent IRQ afterwards, so
-> the IRQ is freed before the domain is removed.
+> On unbind, devm releases resources in reverse order: gpiochip_remove()
+> runs first and frees the IRQ domain, while the shared parent IRQ is
+> still registered. gpiolib does not clear gc->irq.domain, so a late
+> interrupt makes generic_handle_domain_irq() use a stale pointer.
+>
+> On probe, the handler can run before the gpiochip is added, while
+> gc->irq.domain is still NULL.
+>
+> Register the gpiochip first and request the parent IRQ afterwards.
+> The IRQ is then requested only once the domain exists, and freed
+> before the domain is removed.
 >
 > Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
 > Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
+> Reviewed-by: John Crispin <john@phrozen.org>
 
-Patch applied.
+I already applied v1, I think it's fine.
 
 Yours,
 Linus Walleij
