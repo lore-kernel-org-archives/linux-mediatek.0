@@ -2,73 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713E4606A327
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 13:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6090606A68A
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 14:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pkh/3Zwc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yf5oVoVE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2dGSavf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmMtO8fD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mV4nMSg3aGGra8GZNDgkwCUCTk3J8dAKP+k6MfgLNAM=; b=Pkh/3ZwcYz/tdv
-	7P946O3s3DkAnS5hz7TOY8iOF9YL1qaaTE2KaUc/GgzBg0a+J4EcHdb6yuTzncfeH1lIqSGHI48RM
-	t9CsMIX13MvP0LQUbf0t33BLmvlwJAgSoOkMcQWXOaMZA/Mc98bYuaylqITf/ofyqQCqcfapEAkW7
-	PGsSCcvUDIhb/n1A82lFF73HRzjzjfIVEB0jU7LMhGBinsZOpkYom+KdYyG7JDZyS5++RmeJ/c7mm
-	/Kwr8LAy8YK8ay4Zf2rWcjyN/mVQvuueLGv9ctZ/PXj9/7x3c91q5deD2K+Mme/DXmUlFImbCuinI
-	DsewCd0+kxr3fL1E2uRw==;
+	List-Owner; bh=ufmUNtuObiEzr1nmRfc7sP+nhxG9CQdpK4ZanFWJeJk=; b=U2dGSavfFD0Dcr
+	2tH7hg0ERzqtOxteUecNCHq7/iFA1LG8ob5qW3DJVdIAkCEunls6J7r/B8aFIgOqLFCljBV2E3PWF
+	3YMc9Rr4Vkq35/jdI+5vp/LW1EgJ/A2sNBBHzolhlH7lsY6oj2yrvjFhjIKSaE6TCXCyPSpA31++q
+	UuEYuv0ZHuCIe6RuN/em4M45flbZ5FyElPOOe2l4EbwxcQKNMGXgCW2Cw5t2Wibsbviv8wDvLdEBm
+	3UqFmeKJG9ac5HC+ZBVQ2cAmR1Qyuo4mvYdpUnS4I47QMRPZLyLec7o1pb4Y+ztDBVTLhv/FobyJM
+	7G82n+b4KHuLWOdNW07A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeT7-0000000FHe6-1vAG;
-	Thu, 10 Dec 2026 13:45:57 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbekn-0000000FNVO-1psE;
+	Thu, 10 Dec 2026 14:04:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeT5-0000000FHdS-3xTE
-	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 13:45:56 +0000
+	id 1xbekm-0000000FNV2-0YYq;
+	Thu, 10 Dec 2026 14:04:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8136840E07
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:45:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0791F00A13
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 13:45:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 528DE62599;
+	Thu, 10 Dec 2026 14:04:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AFE01F00936;
+	Thu, 10 Dec 2026 14:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910355;
-	bh=mV4nMSg3aGGra8GZNDgkwCUCTk3J8dAKP+k6MfgLNAM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Yf5oVoVEA4sp3hwxnN11Uwqw3YX+47FDrX8rknJvlKvdWZLTSYIQbZRZguI1BbhfV
-	 m/hAPO/n2tYLHiryl9CQ49FArNjn69Tx9NEN2+c8Xi5tnsTta2xyrkoxKH7g5ZTvdw
-	 zGFCGhZWXbmbGWB+lru7a2EM4x5Fzmk8G3sd8nNFBBc/EnFu29TsetQzifuinYZ4Xi
-	 lEleUVPjpI9k8au2oRxi6VLDxLbyH/EITu4N7fEtIaF0Gb0Da3DZMn0pHoQ0x/wkYd
-	 Kscg4cugvqHgeUyA8PKzlW+QOaeAw5/+H3hHNfth/MaFBt0Piu2ZVZf5ZmuASwItwi
-	 2TJcbQSTstJfw==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso1834620e87.0
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 05:45:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEYAX+X4Cb+JipNV5ckrTz1pyLO5dgUmtCmjH2yUjDeqWZD8R5LeI6cysruZsKzYaShse5j6cYGttA+xIA/DA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGiam7Mi0oZqwT8Wjvl6I7S3wW05iw45oGBu335qYwvSo8Sc4+u
-	tejzNVkC7vYkMSUfGpjbixTZlCnhygwgy2vbVHt+W6D4QCeBdP6X7y6sFltXdTxYDgLlHhisEOm
-	fNPySQD3VF3iUUUSaTNp6nNoNgpydyB8=
-X-Received: by 2002:a05:6512:2353:b0:5c0:d78:ebb5 with SMTP id
- 2adb3069b0e04-5c3b4bae999mr1566895e87.66.1796910354168; Thu, 10 Dec 2026
- 05:45:54 -0800 (PST)
+	s=k20260515; t=1796911451;
+	bh=ufmUNtuObiEzr1nmRfc7sP+nhxG9CQdpK4ZanFWJeJk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=YmMtO8fDlqTR088kUEe/TVwFrBadN5kWsBvx7VwXfNFVxXcZ6PJFpgmApudzc7cNB
+	 1aDJeGZnBOiodUPy+QYzLhoo4XnC6LXLSu+dy6qBovRzJYp30WrFrZ2+QSd8T0Cbc7
+	 alp7m5ub5wujYSbKtLCMLzU9JuAf7ZMxvwAF4Usdw/UdvM8OyUVuRJzXXWDa8Gd12b
+	 SpWhFowaxDFfGtAmIxPRWHxm30UnOfRwh1OmPoOZ4vSeZCjIX1KYVojsANOC4ENsV7
+	 lGGGbj+gZOGwlRWJIZSZPXjl+bRjNFeNGEzF9SJCKmN3n6Xmnf37vuiXhLEB6la7GT
+	 +HAswJ4PlCt9w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202130845.30868-1-vikrantyadav4802@gmail.com>
-In-Reply-To: <20261202130845.30868-1-vikrantyadav4802@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:45:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkD4FsHFhwpTBg342EiyoRn0sofx26UPaz=zos9+fs=AQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rGKt7_Rg2Fj5AYl6yAa6w5gtXxYSDKyNF1FSMUmO3XBrGuijsE4B_FETQ
-Message-ID: <CAD++jLkD4FsHFhwpTBg342EiyoRn0sofx26UPaz=zos9+fs=AQ@mail.gmail.com>
-Subject: Re: [PATCH v2] pinctrl: airoha: fix parent IRQ vs gpiochip
- registration order
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Cc: lorenzo@kernel.org, john@phrozen.org, 
-	angelogioacchino.delregno@collabora.com, benjamin.larsson@genexis.eu, 
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v13 1/2] regulator: dt-bindings: Document MediaTek
+ MT6373 PMIC Regulators
+From: Mark Brown <broonie@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: lgirdwood@gmail.com, broonie@kernel.org, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+In-Reply-To: <20261210101219.9931-2-angelogioacchino.delregno@collabora.com>
+References: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
+ <20261210101219.9931-2-angelogioacchino.delregno@collabora.com>
+Date: Thu, 10 Dec 2026 14:04:06 +0000
+Message-Id: <179691144689.176092.3311439368049187803.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=358; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EPniUu81lkD6gwu8plTDLsmebSLeF4sxO5+W9TgrY3M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlNoYr5TDVrOV8axv49Fnc2599sj5T5NtVb528Nt334
+ 52q5duNO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARxaeMDL0L8n+eP/P2yprq
+ pqz2+zWP6rZv+Kggwd7jFe+1fPeS2zIMf6W7KpI6eJdkt+/QNtvmIbVsovJLLmbzucIOK58+PVf
+ KxwQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,37 +78,24 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 2:09=E2=80=AFPM Vikrant Yadav <vikrantyadav4802@gmai=
-l.com> wrote:
+> Add bindings for the regulators found in the MediaTek MT6363 PMIC,
+> usually found in board designs using the MT6991 Dimensity 9400 and
+> on MT8196 Kompanio SoC for Chromebooks, along with the MT6316 and
+> MT6363 PMICs.
 
-> The parent IRQ is requested before devm_gpiochip_add_data(), so the
-> handler is live while the gpiochip and its IRQ domain do not exist.
->
-> On unbind, devm releases resources in reverse order: gpiochip_remove()
-> runs first and frees the IRQ domain, while the shared parent IRQ is
-> still registered. gpiolib does not clear gc->irq.domain, so a late
-> interrupt makes generic_handle_domain_irq() use a stale pointer.
->
-> On probe, the handler can run before the gpiochip is added, while
-> gc->irq.domain is still NULL.
->
-> Register the gpiochip first and request the parent IRQ afterwards.
-> The IRQ is then requested only once the domain exists, and freed
-> before the domain is removed.
->
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
-> Reviewed-by: John Crispin <john@phrozen.org>
+> +required:
+> +  - compatible
+> +  - reg
 
-I already applied v1, I think it's fine.
+The driver says interrupts are mandatory.
 
-Yours,
-Linus Walleij
+-- 
+Mark Brown <broonie@kernel.org>
 
