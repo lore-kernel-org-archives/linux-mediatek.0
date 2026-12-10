@@ -2,104 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970AC606A31D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 12:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08914606A32F
+	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 12:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2OgvaMm3;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kipAgENa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BNZ/i+Gu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qtC++QzI;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CcH8s6je;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LlB743RA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=; b=2OgvaMm3O9wUCr
-	x4VhetitxKVrxpBJVakggZFNM0bYrbN0OdYb4qQFg3bO+liiSc3ThMpET3eIay3W0mqGSaXSHd3N4
-	cbdfNxpv3LN85BdSI3C4W2197YwX3m6pJoqxDDeHxwIIvQ+iS9fs1F8Kv4uGG46xTXcjN3CE138DD
-	l5SXRbkNyoxu8biK/TQWggwvgXtfdoC0E7IzKzETgANNNP26xHp4YJJXl+RadiVT3ZI2zoNOoO2cz
-	x68RYLQSbd9mg9lG7vONpuKNRguzF5y3o+6v37wCS7nT4NrCEb800BSwEQOkcPTWwkkkon6Lu/9rM
-	258h1Y6lQ/4L6/Hvx1Fg==;
+	List-Owner; bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=; b=qtC++QzI7oQfpy
+	nm0yptGMLMqvJ+V8ks/RZQhApO0Axx4/1Wh7kWGRZ9HMspPohczvazP551mjZyVxes9TloudaCSMs
+	2Z8wUiAcvj4nI4WIyIQOY5ifSUotlT7pDpY24EjZ2mTYR/UdO8PG4p2n/7RSCu0uiLbxKnYRzFJts
+	GD6MHn7enF0r3Xus0gQgbNEMrbPM/ZEp14v4WdQbQl2jwhHHNJhTuq/7uoadL1Wes/x20Ue9n4XFF
+	1x78kfORYv398r0rJB6c4fiSA6bUd9yochpq25HSjJND/oULEkkL7Bs2YWEabRJ5sEhcaItmWPqU8
+	iORejaCBdhzBn7gqlPDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd7a-0000000ExcP-3vQB;
-	Thu, 10 Dec 2026 12:19:39 +0000
+	id 1xbd8v-0000000Exxr-3CBd;
+	Thu, 10 Dec 2026 12:21:01 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd7X-0000000Exb5-1qRu
+	id 1xbd8s-0000000Exwl-46KC
 	for linux-mediatek@lists.infradead.org;
-	Thu, 10 Dec 2026 12:19:37 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7OCnf3749405
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 12:19:33 GMT
+	Thu, 10 Dec 2026 12:21:00 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7O5mt099152
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 12:20:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=; b=kipAgENaISJLSI5Z
-	vxHyuuwLegpMeWPTz1CDY4hSLInP129f7py0HXtpe2W+O84dPcsxl5ehqlDLVzKZ
-	kcPFvNkgEP1cnOr6zLB+vum/B1WsaMW63VacbMHzUb4IZfKFFPRPgM0Lg5aI5Kck
-	kAL1Zk6pQf5r2vWpu8rJ0nSauBQZcA8xt8kftj5hWnnhfNqv3DwH+3pfIWkezMHS
-	BaUPKbAsosAwLgl4d4RR6g/Le9bvjtaEwT2ESY6FKWbwkbR/hV5Re6iUzkWqio4t
-	QnsC7birU4zwBkN+l2kl7QKu2E/45jvA/gPh1t1a7B9QBxn2wg+rg5/96Byxy6vc
-	vIQO3w==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnph2wm-1
+	VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=; b=CcH8s6jeBw9I42Nq
+	5tkXSpyJZf4rYizGczuvHVyxeg91kvLE4TOf4z9STrfgdMqloq1NM79ByOI4qU3r
+	8JetVkxjqcEOoLmr/P2PJ5ZezdEWOwNHaKPjFtVolVwrTZU7TLnPcZYy0XbHPBnS
+	QMG8iSp/H2IXGlmVJc451l8HsJCRjsfOoeGe63m609kxjRTB+QuVQhNG3ztcvzU7
+	xiEyZqlhsK4OVprPebSpERVJe5HXAQaAFYdjEW/4Jz+BoJrg95GAW6LI0w0pEBEO
+	0v3kqA7zRupCqWWsc2TPKOXyXcSZnezcXMTacETXZIV8t7j6l2UDyMZcklbbkRT2
+	ZUtoVQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqngh4ha-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 12:19:33 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99edaa71f8fso26080241.3
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 04:19:33 -0800 (PST)
+	for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 12:20:57 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949664eec1fso49323085a.0
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 04:20:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796905173; x=1797509973; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796905257; x=1797510057; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=;
-        b=BNZ/i+GufIfqCNXEHPIHgrokaJ81CH9b/rVhYb1WCdwT41zuEu5tRoqgIYHtKIrOXZ
-         SlupQpDFF4WUJQgPsI+4mOmWe0lw8KwwZEY0ErDe8egHjGM+ciVBNybdr9r70T0plrOC
-         4D2tRvQBgP+tEWFGjk746+lRg23OxmcrLg0ZqH6oJdccDbKIj/0JNGGzMWKNt75NwtMJ
-         6KxxrQHzklMOg4MDaFtYmUOVI4NPcKJMdt0V8lJGr4BuNG2Fk+J5HvQttlVHAh+kcITJ
-         1wN5eXnNip6/pY1ZlaZCfctuSbqwGYnG8U1G+dvPPT+iwpLB6s8Ie8xCZ9Cvx7AIUeLk
-         gWHg==
+        bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=;
+        b=LlB743RAEZQ7j9lsbWncKXRl2P411Ki56y5O+4kubjDhUQDNpsgZJ3vZQptlhOXuTJ
+         o7g9yCop5Le7kUeJzG/FJbtZOATOEZXcJxIl0Us/hKvtKPonKVWPiPJoDeYdy/l7gf64
+         1WfNonpf8+xuLgJrzGtYEYXmMik98oeUHNnmDYiFsAVS0CRjWfJ4YmyQgAhwUfmsZADF
+         lRhvyrcekZBVO6Kj3JsNtap1ET0L9UlAmjxCXx4z2Bh7SaujejXwpTX9Tnp2mAou0Amp
+         nwMdEm6Er56fR3b+T2AAOhoW84Hs9/8RTX3S9J0PeBz6zavxtz1pjuhN10KCkoiwbmDv
+         gt7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905173; x=1797509973;
+        d=1e100.net; s=20260707; t=1796905257; x=1797510057;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=;
-        b=m+D/hXUE+TKmeoEsMSKCUw/kyLiwXnsEmi4sUU54sZwfvjRavIUjJWWxH8xrPjEvaU
-         7ZpG7+1lLhu5jsilron52r+H5wFMT7OextqxTGiU1ptPcmVb5rF4dEzFLNPcqVnxv5mb
-         gBXeybH5SZAY4D0PYJtWdqHjAA01/5NaYUwfrdGdxaqTUW4dY6obPBk2kFxfQ6HO5NTS
-         bqfUZgAUheyPDeG+264HbhpaqZHWRshifQ4V7/BMYp57eRMY9BWFmo83l8N5szcSCosu
-         O6jWZnJfWvInCScz50DnGEA0VE+Is1pHC2YjzjZHx0XGyx2pzgShDKFLHcJqeXaSL4GM
-         m+1A==
-X-Forwarded-Encrypted: i=1; AL+hErHvTvWLEbBbj0C4wgfNj5FoBsn8wc53WOwUq8nkOfDdn+4U4XeR6lNqww78EHERh/S6CQbszrAmVbY/cc5b/A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHjWFf+tSlxUFaC+KFBzpeqTjuXMTr96W+bTCWaS1bFml63BACZ
-	/sCbbwbbTRlAn1kI4sfuoCYvfNeL9uXPEd5sIxxaq7ILq0i8tvfzgFYa/VJu3Cd5XrdBMpSPI6g
-	PvRYh0NaiqMPDxlhqaS6sV4iNXVcyymxoMhk/1FHRt/9sGbUiRfcu6lBdeGpIfPHkialsKqfCMh
-	o=
-X-Gm-Gg: AZFdTZcPQcLwvQ2sHiI0I9v4MuypsXAo9UTtgZoaGo1HuGlApgPrOYSTNkoNrLV7f1e
-	zub0bhWw/DlRw1qJC4T2rCOwMA0QhhEVKw3exg2MLCIY/FFLMVNr2k5PjcsURpA49gTLAMdr/Lj
-	UJQMrR8jqgeE+kYSCBiUldltm5gILP+QOGPT1G9ah9bBgpS1kf4nXOwuv9Ich9nZOQXtucvTqWE
-	lZHUo+3XVbRxTh0hL69Gx1UCbGtehJ24RF/ryycx5cWXVYMAHLGoFzGr/thMOrLPPCqN+2VrSTn
-	WosC9EiIbV0LcVJZtdL5KmvzruZJIIPhH3pWt3LFpjDSed4uJzspvZlF2lkAJX+Vc6WxFmjRCNX
-	aOYGIVmyyg7Hw/LtyBacsK1vErNIPEq12xLB4KJZnxhmNoz/5PC58WtViZpR3wRkXUPrYAlk=
-X-Received: by 2002:a05:6102:6fc3:b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db5018cae9mr3042962137.3.1796905173036;
-        Thu, 10 Dec 2026 04:19:33 -0800 (PST)
-X-Received: by 2002:a05:6102:6fc3:b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db5018cae9mr3042936137.3.1796905172537;
-        Thu, 10 Dec 2026 04:19:32 -0800 (PST)
+        bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=;
+        b=tKVaYlWcPISRATS8jNn6y185rPlbtV1hIMUM+xqcRcy5xwYmXn4cnptzOl9/mnPGGC
+         VuPw1GLvKkvu0A2WPTJSzf3avcfSGE4oDojd0+SdfTgW69MRUbZTKQ1GnFXzh20wSCIi
+         fFgJZ3mIgVVOQzhT0dBczgQOQFwCSvYQWk50Mtuy/MW59YBdqLqmofCNiKziHTQpzH+N
+         AXpkCkEZYccKvU+KnAt+cZ3GqLoftyY3Gwb4S8t5f0QaPutRA+ju1cNsQ6+Bn2s8o40i
+         ASDfQqqa/2GrRSWZtST927xw+KIrPqWNhwkV3t7ztCH0IESOOu6SKpumA6THPCfieXcn
+         Lu0w==
+X-Forwarded-Encrypted: i=1; AL+hErF94kGY9LkElrymcIANx/vTfjno4ICWRN8+kC0T+oMyTgiW/n8YIo5np9YziPAYrW57/xdKT5fDxdTvsVLkMA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/nBoTvKiNWmln11oUZEr3Y+NcDBatvtZ6rWt2ZNuLmLsEHGzBs
+	gRg0kcAT9Xl0SrIfS6A7wjXJsFuFIdcx8tcb1nLIMCOEoZjzO27ROY7iInaY4si7pBe8pa2PGm4
+	Qz8egDey+pwjpMhnTQHNGve6eqJEwqFIizENOX7L5SYzePFUZhmDN1HyQLnbfMHVc89A98njbtd
+	Q=
+X-Gm-Gg: AZFdTZfoUsbpMw+//Pfc4ICBzenBPiJiK7QEQxZE3zZ6YCpLznbIVoYwyq73m+H189D
+	wm5+0RH8GdVBl46Ou/FPlZw2MgskXCrRf/o49pti22Rps3lu1XZesfXHYK6Nt9/to8s8XqoUzIQ
+	H6RTuANIOp/wNRJwg2UPfchSfahd48Zsys2rliKotcTs3FCCFx0UFTdE/5hYlOL9GQi7e+kX0RO
+	SsUhctMUHg/dFDpp1N5h+gABnIhzJdNxqLqfWppnBgsLWbvaev37c7EggHYi4cm2FkdaScTzcqu
+	0pY5XTWQjZ+k7Q8CyqvbUagwhoeAuknvBDhy6KeEvVLxYmMIOf/Nx/WC7hld1iMF/UDz2JVmrUZ
+	lY+CTzat+2NI/MeFgTxADpsqgQNCOOni4RDlI1PCbP1VVkiLz1da3tKCt8GX7NoneuCcyxpg=
+X-Received: by 2002:a05:620a:4623:b0:949:7a4f:1604 with SMTP id af79cd13be357-94ac943f9f6mr950705585a.5.1796905257207;
+        Thu, 10 Dec 2026 04:20:57 -0800 (PST)
+X-Received: by 2002:a05:620a:4623:b0:949:7a4f:1604 with SMTP id af79cd13be357-94ac943f9f6mr950701285a.5.1796905256681;
+        Thu, 10 Dec 2026 04:20:56 -0800 (PST)
 Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc70e0sm183145466b.22.2026.12.10.04.19.30
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66676123sm1695640a12.35.2026.12.10.04.20.54
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:19:31 -0800 (PST)
-Message-ID: <00a3e05d-eefd-4fda-89b6-36b6148fff5e@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 13:19:29 +0100
+        Thu, 10 Dec 2026 04:20:55 -0800 (PST)
+Message-ID: <411644b6-e085-4daa-8b2b-e8c8bf40bcaf@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 13:20:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/14] thunderbolt: Consolidate domain and NHI teardown
- into tb_nhi_remove()
+Subject: Re: [PATCH v4 10/14] thunderbolt: Make nhi->ops optional
 To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
         Mika Westerberg <westeri@kernel.org>
 Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
@@ -111,42 +110,42 @@ Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
         linux-arm-kernel@lists.infradead.org,
         linux-mediatek@lists.infradead.org
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-7-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-11-chunfeng.yun@mediatek.com>
 Content-Language: en-US
 From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205083342.4009278-7-chunfeng.yun@mediatek.com>
+In-Reply-To: <20261205083342.4009278-11-chunfeng.yun@mediatek.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OCBTYWx0ZWRfX1V3qNy7LpVcw
- x8GR++Iw1ykdD/EUkmvGcDZkh2CXFOnA3CYA/D8YCMg16WYcKigRxI15k2iqt2CXtKVAxL+c+Pc
- OIqaMf9KegNCjd/zrynRzRK4Qb+45PAh3am2teGTilJN7QOL23EEx4T6EL3So7NEXihRM6Dlwp2
- EXvWyPwWa0/pc8atdL7uxwHCDjUFPVHYhAGFhwNSYq8LSrqO1b27QIhqcs8EVDDBJbLh9nhmD2W
- PT9t2plVgVpTCk/QUkzbSvU9g853E8CqHVmjPIYRb07hmAOZXAGoRt6xVkoWh92PUxeQ0cnS2IM
- XLOzY1VA7IUVsAw+Trmq+DwzsH1pkGhqekTFUUWlSEBlBChbt4KvYsK9r3Vkb7N5Sg+NN42OoZl
- 7PnHb946wU9+vt5yKyqTqr9ji8lTLAACTIisVW3tV0lNS4L+7p96Zi99SxoD6igbX9aZGX7H+ti
- lJXT8kR3SZgO3S5U4yQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OCBTYWx0ZWRfXyrgah/vnmtZj
- rUaIyZX9y7nb44hOaqSpMSmP+Jw7OI70xjpCvd/iWplB4AXk/TnNJe6ZjiZ3FiPKtVt/xoId8Bs
- VVkpb8854Mnhzpwrm8KLQyHP+v6lJY4=
-X-Proofpoint-ORIG-GUID: K1pWc6UN2v6ePm9tdyMcF1OPUN5b-fP5
-X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1a98d5 cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+X-Proofpoint-ORIG-GUID: 9nNs7MPq4kHBO4LIbdV7M7Hr7stAPU4Z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX6J0Oja8SE4tF
+ LaHQI2smrJM1+A1Twg9pUXpv0b02sQ9t0sODc04YIobtsj1CyMYLWJhGThg7YwOETZOKRN0n4BM
+ Tsd9VwZcgcnjGwxBkNILfZk+24yjke4I5ymJ0EDW3tR1vZzc1lvGjRlQh+C0nuBvM00k8ZoV440
+ /uZYgpqgFwxlf1VcZ858nUb0TTBywZi6kS+8jlyO87kTcW2aPB1eZf7MiCLgH1TSNBAGgOhlMJ4
+ mCXFpalyyRoz7UNLtZtGjyMlGfg2ZqFnLWyfrrKuEKFsAnxF5gzg66jT680IY2PzsVdnl14+Nw5
+ M/KHpOHumKiKGJgynbp0NbV+0qUf3xh0SQ8PXsqL0jnCFFB+E9/mlrngmUfVJrv7BIJUplRE8qg
+ NXYWrTayR5272QOQ5Au2SYJAewFOV0jrnipkInUGmj9b8/f6KDvHol7hVZtCOw9d2dW02kkVW+C
+ BVzrO5Aokd1rqcwWXzA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX1yv/jWOx1CxO
+ D/XaRQ9QQ+Rfq3ny09KKzK+fCntJhfyCLb3Y8ms2QKmULVzU/8O6b5iYDeQwvmxts/BV4oBgNWK
+ uiUlowgGpweUQ8Eaf+LZbLrc2Ymq2L8=
+X-Proofpoint-GUID: 9nNs7MPq4kHBO4LIbdV7M7Hr7stAPU4Z
+X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1a9929 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=mpaa-ttXAAAA:8 a=z8MidYAX7OwNVtnhFbUA:9 a=QEXdDO2ut3YA:10
- a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-GUID: K1pWc6UN2v6ePm9tdyMcF1OPUN5b-fP5
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=I__mV1GmW9er5O8e6C8A:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100048
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_041935_590198_F0D8262D 
-X-CRM114-Status: GOOD (  15.73  )
+X-CRM114-CacheID: sfid-20261210_042059_131638_D6247802 
+X-CRM114-Status: GOOD (  10.08  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -158,68 +157,28 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/5/26 9:33 AM, Chunfeng Yun wrote:
-> Currently, the remove and shutdown paths in pci.c manually do several
-> core teardown steps which breaks abstraction symmetry with tb_nhi_probe()
-> and exposes internal teardown primitives (tb_domain_remove, nhi_shutdown)
-> across file and module boundaries.
+> Commit dd60fb487e55 ("thunderbolt: Require nhi->ops be valid")
+> previously added a mandatory sanity-check in tb_nhi_probe() because
+> ops->init_interrupts() was required for all drivers.
 > 
-> Consolidate this teardown sequence into a symmetric tb_nhi_remove()
-> helper in nhi.c, and make nhi_shutdown() static to nhi.c. Backend bus
-> drivers (PCI and platform) only need to handle their bus-specific power
-> management before calling tb_nhi_remove().
+> Now that non-MSI-X interrupt handling has been internalized into
+> the NHI core, simple platform NHI drivers that use native software
+> Connection Manager may not need to supply any custom callbacks,
+> leaving nhi->ops as NULL. So make struct tb_nhi_ops optional again.
 > 
 > Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 > ---
 
-Sashiko has some concerns:
-
-
-> @@ -568,21 +568,11 @@ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
->  	struct tb *tb = pci_get_drvdata(pdev);
->  	struct tb_nhi *nhi = tb->nhi;
->  
-> -	/*
-> -	 * On system shutdown/reboot force a host router reset so the
-> -	 * connection manager asserts DPR on connected Thunderbolt 3 devices
-> -	 * before the router tree is removed (see tb_stop()).
-> -	 */
-> -	if (reset)
-> -		nhi->host_reset = true;
-> -
-> -	pm_runtime_get_sync(&pdev->dev);
-> -	pm_runtime_dont_use_autosuspend(&pdev->dev);
-> +	/* Restore PCI device to forbid state */
->  	pm_runtime_forbid(&pdev->dev);
->  
-> -	tb_domain_remove(tb);
-> -	wait_for_completion(&nhi->domain_released);
-> -	nhi_shutdown(nhi);
-> +	tb_nhi_remove(nhi, reset);
-> +
->  	nhi_pci_release_msi(nhi_to_pci(nhi));
->  }
-
-Should pm_runtime_allow() also move into nhi_pci_probe() now that
-pm_runtime_forbid() stays in nhi_pci_do_remove()?
-
-PCI devices start forbidden in pci_pm_init(), while non-PCI devices start
-allowed.  Leaving pm_runtime_allow(dev) in tb_nhi_probe() silently
-overrides userspace power/control=on on platform NHI devices (commit
-"thunderbolt: Add platform NHI driver"), allowing runtime suspend.
-
-Also, tb_nhi_remove() takes an unbalanced pm_runtime_get_sync(dev), so
-callers must keep runtime PM enabled on entry and drop the reference
-afterwards.  That contract is undocumented in kernel-doc and contradicts
-the commit message saying backends only handle PM before tb_nhi_remove().
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
 Konrad
 
