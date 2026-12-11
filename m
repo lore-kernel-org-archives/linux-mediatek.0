@@ -2,161 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A25606A31A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 15:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4AD606A31A
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 15:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xt6oBh2+;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NhaYkisf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E3mHcio7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUpkzzfY;
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zjn2recrM7QjqJjS96XqV7tYKbIE59OrfG6NqzUGZMI=; b=xt6oBh2+2OjPCV
-	9EGaxMteMU0dxAIXTHxtLsC3ge02QIpn/ShAPAG/mFTT1l8yOUGf3MPkR4Vi0NA3lRDUE/FR5C8A2
-	MxfzxzpSv9MC6SqmXKN9ucRir8/53BoJOfS7yupjEWs4yetmdKPa5x4mTMYTdwO+6iPLc3ehMlMph
-	CLG14qmUJolrvLGEM6frqzZW7+vb4xAcuHEwLSdbRppLb7Nq18SN3RVM/h/vKaZ8oUVdIzx4i89cg
-	NSxIz2J9AwgMa2kH0szn6ov3/oCsfHWwnpQrcXcNb/YJl6GtaJfYtWW0Ivq/QFc8wZGFcgXJKdsS5
-	wtXqFibFexehmTXG8TNQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=; b=LUpkzzfYpW9gkeg95lGDwaAe7d
+	rtlaTaI3aMQuAMZx5xH3mOMTj/SGw73jRMHZLGIOuBSL4Qokmz8Z0U3dQGEh+WcG/r4E7Zzx1hlgx
+	yASyO4i2lE/NgfGOm0UqfYqJdAHe9MFYh9x/8Uj7BmIrWrG60FVVT62Jrc7ta30KZ2dKkbSqGJLDn
+	7KortXQr/soGmizyNNQSkjbGooaQ/DBgPwkbMRCtu671TFy9KowCTBS0PLZS70HQsQf06AlosFofi
+	xl6jFkw+3mIIU+OOpTCVCE/mbLDD1iQlcuvA1IX4b5oQl69wf63KWmHjcxUFsIxLD4oQ/pEANgePB
+	Key3Xk4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2Xt-000000019m4-2lGV;
-	Fri, 11 Dec 2026 15:28:29 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xc2hY-00000001C4K-49yW;
+	Fri, 11 Dec 2026 15:38:29 +0000
+Received: from mail.simonwunderlich.de ([2a01:4f8:c17:e8c0::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2Xf-000000019eC-3Riu
-	for linux-mediatek@lists.infradead.org;
-	Fri, 11 Dec 2026 15:28:19 +0000
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEwL271724602
-	for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 15:28:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zjn2recrM7QjqJjS96XqV7tYKbIE59OrfG6NqzUGZMI=; b=NhaYkisfzeozA8Hu
-	SN3unmoJxicj2orAGU1IYH4FZhvl5oWSXMgGq4/nbpv7SGIieamsTslGBgQApfIa
-	ZAlMH7NzZkJBptW7gYuP5Y9MugfeXuNqBb5MkGFz8gxT5T4+yjKfuYTcS3gnP1bC
-	niolimUpYsSz9zw6kkCZEYxsxo+yQBdSMmfluNYj2i3JEO1Tm3HzdFMfBixG8ixQ
-	cpbNPWhBW3qA/7So1qFxsHVErE1Q+tM9dCQYzkF7poGuVYO4h3DAM+YJkfpHfHj3
-	DcBfAXwk6M0NoJNY7dpCpiK87kCWFFTYI734x3HoNGjocxVI/9t2C+Y9Bdhg2cvl
-	84f9kA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpb00s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 15:28:13 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc01d48a1bso492569137.1
-        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 07:28:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797002892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WpTCBg4taIgeXe02vYuJqL0nAieVxVdtQbiDlcBhau5vtJlT1ReyFHv+6mwlvB+hkB
-         vEphGZCV/OWr8bFWV/jJGa1rdlieGBXbjvScVp9jlQqbaTth0lUgf2wOG6RA1j1uQZtc
-         OsMSVFjewdlfh9WEw8kzF++VMWAPe+jt+BKnQWKgWkhVF+X2Ge1qfubqnaCx7okDhWgh
-         8wkiMh3kB2021nnPVHtyX/PGiV/EBvEBJJJbZ1ezHXnKa/VGPPTD1KLTn8Jsla5WIeH+
-         7OV30CSC/tUE/PpVVyP0ziJVznnxiZeGGOoC+Lpz9NwoU8qTLwM73ApsbUtmVUNuETEM
-         By9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zjn2recrM7QjqJjS96XqV7tYKbIE59OrfG6NqzUGZMI=;
-        fh=jr08TqpJiYhjCuoSHHcYtCjgoDGqdN0V01FQiOyNXBE=;
-        b=AFVKf/dYzOI1z+dgP2ahZy1ZeyKiJHuLmNejx3fcaOm9py6a7jLiYqcTIdd4r5MdhT
-         a0y5dY9mltWfirkwZ0ZLupDJI0S1SwGctuLd4PF6PdExFDiGCYUfRwcI0HeF1URn4ELH
-         g5Owpr3F+lxqhCY+k6BJEXl4YUbQ9HNZkS5z0r6tl0SxmYxdMV2ezPA3JW+dHrqKoqOP
-         9C4f3J1shs+NKSGKZwwSBMjbxmz1F3Vuf1e6lsfTeLAXrtD7nhZYnjx0jXSX36st/F3X
-         5aRwSn+AvZYXdlEuQ2xF7WROM8gCzy1YT5aZRohAikI51J4FQo0RbPmm9s1ViNwOciN9
-         UY/w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797002892; x=1797607692; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zjn2recrM7QjqJjS96XqV7tYKbIE59OrfG6NqzUGZMI=;
-        b=E3mHcio71UmnydgYMJs7rOuLMgckzWS+GfruVl82XR819u/0FguumT874JysLj+UM0
-         t0StBBV/1NtB7ALDWLExbzlkpbzXTq8I2ogWBoKg8NVIjjuecvfpVO4e2vv0r7HcoB07
-         ZHgZLdjz/53597er+o1MDVMiihn5XC5TEAHEdAGR7Qi51+Zr/HRUtEoiBdgXLEbLiGjT
-         DAIv2XERYQw3Pm+gycg4fUNui2ymT3xr/9z93wDdOCoe6s0mbtzxmYtKFSJIaxEnKrn/
-         2KDJjEUeOu2pJyzECeyYmquA+X8SsAf7SO7K+xbnGNVsTuUAVayqVCBSDeM0gvaqzcco
-         s50w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002892; x=1797607692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zjn2recrM7QjqJjS96XqV7tYKbIE59OrfG6NqzUGZMI=;
-        b=I/6iRPbq3hCLnsEvy/QYlVS4AhMf7rXiOY3Rsdm5msQySXIqppZcphOLebzms7G6aq
-         zD9zuHAGVWugu6Z1DSXMIK+x8p5+woOEVo64Kajw6IqlxL1Pj/sdvVEzd+LxSRilL09m
-         Vu2zHhTgOpw1PpD5RNE4AiNGAoPgiuDMxayEwBtCmMYW5E3ceCc4trQt/wDCP7vWW3H4
-         aPf0hGzCkUda1GaJN7o0zXhN1hRdPyloc/HmUX1a4tWQUNVIUutqewRq2BGrW7gItHFS
-         ezbabwWv/+zxIiOupxyqFEjnjL4cB9KuJNuBtokCsQBrYr8cwA8hbEt/WmwDpGmnlpNl
-         08DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGK5lROmbFXGb0g197eso7xHWm1jyku4vx02noJXI8CRDUrKRSRNUZ/uTgvrbaixMm/KKzZ82YfJszTEm+zkQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGEZbx1M5Mq6fWaAWZ6ccYqUqC0+l1FMwLhrVIub5k8VrDKA7Qb
-	S//7OplQgPfsWwTIILng46ZIeTSkO9FVdisLoZ7IMJdTMuuEmEiwxcNR5h1tw02CHWRr+NONWtx
-	4XKS+bnk40djVB6+C7wHgOV2yOHe+eYVa4s7ZXtAXzYGIh1Xn1q79u3JZCVU0+/Gy6jWEf5vRUx
-	47U2U95VzgWtUeHTR8eMUl6O+zI9QgJrT0iDcrY9robDMb3X3dZQ==
-X-Gm-Gg: AZFdTZeDcDQtAPdr/CJ/38uOxQ2cexN1pc+Cw7KGJ3+7Rt2ba2Y89l0ONntWTkj8YFY
-	kTcYjAkGsSeJC5nvfHIpDFYseF7+SbUzka8Ow4Nm3MKWSBtgmNfrdnMnTEb9qVTDc3kl5mFa1Mx
-	gz8njkQkrGQ6b/gEdKkeRkpHH3Mn29OcAY92vi74FvtI2H3+p9fWtC3wJa7nh6P4JQBK3S
-X-Received: by 2002:a05:6102:943:b0:7db:14ec:f6f3 with SMTP id ada2fe7eead31-7db77cd686fmr1311177137.19.1797002892272;
-        Fri, 11 Dec 2026 07:28:12 -0800 (PST)
-X-Received: by 2002:a05:6102:943:b0:7db:14ec:f6f3 with SMTP id
- ada2fe7eead31-7db77cd686fmr1311150137.19.1797002891747; Fri, 11 Dec 2026
- 07:28:11 -0800 (PST)
+	id 1xc2hN-00000001Bv1-41rv;
+	Fri, 11 Dec 2026 15:38:25 +0000
+Received: by mail.simonwunderlich.de (Postfix) id DB516FA039;
+	Fri, 11 Dec 2026 16:38:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1797003492;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
+	b=laFATTgdoqmGkdDAa7tv9XOGv8VkUdWw/FSTrs0mAEmt6JsKoVnxsvBTs4uRkFsJ4LW4Uw
+	bXpY2AeZQ17NadX9faxSkKhl2gjY+BsXm586DJX41PWXR+m6kn875Sot4988SXx6jqp8m/
+	qQ0F5eRhpaZLmyUElJLJ3iGJGGMyTjcvWQbQqcLYboHe3aijxxn7T63IxR52KklPHDXEtD
+	6PM0lhsw2moh6yOFc80Xuzen+PFDTq2wQkVAkfCdggnK5G3yY26wYxMhz6RGg1mUct/UB1
+	ai8bDeew8Jv96We3olcmo2WqmF9b6wJWLg50IZXQUE2rUaIILsesVS/EFA+Xig==
+From: Sven Eckelmann <se@simonwunderlich.de>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
+ Sean Wang <sean.wang@mediatek.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
+ Johannes Berg <johannes@sipsolutions.net>,
+ Benjamin Koerner <bk@simonwunderlich.de>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
+ Benjamin Koerner <bk@simonwunderlich.de>
+Subject: Re: [PATCH RFC mt76-next v2 2/2] wifi: mt76: mt7996: implement spectrum scan
+ / IQ capture support
+Date: Fri, 11 Dec 2026 16:38:03 +0100
+Message-ID: <12009453.nUPlyArG6x@ripper>
+In-Reply-To: <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
+References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+ <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
-In-Reply-To: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:27:56 +0100
-X-Gm-Features: Aa3M54rU9voWVRueHWhllGub2vdE7fzGEoxUUy7POY8KH9oJ-Smfcnna0RI7ye8
-Message-ID: <CAPx+jO8=DHkrvJ=k=7K3tGYHkZdBye8p4u8ENs530Rzp7KuD9w@mail.gmail.com>
-Subject: Re: [PATCH 0/2] pmdomain: mediatek: Add support for MT8196 Ethernet domains
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
-        kernel@collabora.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX5sJrmo6pTUHp
- 3a4I+RMoROZhQVGnQAk3OVbGmApH9CLjTwTTcZN+6lj/Qx7rN4BjK8XzkNfjxaxMZ2kTB7aOZXf
- KfZHRxOXikS1uKOHCPz2A1B5tASeKBU=
-X-Proofpoint-GUID: _cQq6oM3T1qtRXfWDoT7IuisyioqnXT1
-X-Proofpoint-ORIG-GUID: _cQq6oM3T1qtRXfWDoT7IuisyioqnXT1
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1c168d cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=3WHJM1ZQz_JShphwDgj5:22 a=QX4gbG5DAAAA:8 a=eerWtSv1X-ZjWBu8iXQA:9
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22 a=AbAUZ8qAyYyZVLSsDulk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX4EA5zbHl54as
- XM4vKhTz/rQ79bjpxTBjRA0gdfr/fUjYbHaWxVvV1TTZxUshIICkz15dHkpezhE/a+RtAuCvLlG
- bcATnAZNREOzdZZS7HEPxRzS4URnVWxPrRkwcALealmFEKHQ9+lH+XOKEFDliy32S5wGbKE4QMv
- QrEu6dYhu+5dGYUVaG3OvOujT6uqZ+d09SrLGFA2FX+G2g5NqF+oH7lN7rACDDn9acgYnb5PW+E
- kcEogCuGegxP/PCKY+p21iipRuqZjacK3nZ5HlKIwfuXr6qWBS7JjXweFPVaUdK4afA6xbYZzLq
- b4sNY23J//FH2qVbZomdk3QjMH66JJ1T5f6CGQu3rEbUGjdZDsIHeRCfrjaga+dPreOu9sXftia
- GPf9265PQ/tHOmGm6goyThnjsZZg9xu2BqaQRfJUT9+zy6sjJ66LO3O1cw0RpIZwi8xYy0B8hlt
- QGqEvTSzG1rRkpCRNlA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110061
+Content-Type: multipart/signed; boundary="nextPart3422832.iZASKD2KPV";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_072816_328589_D08F9B7A 
-X-CRM114-Status: GOOD (  14.26  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261211_073818_199830_1F75EC97 
+X-CRM114-Status: GOOD (  17.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -167,41 +82,145 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 3:37=E2=80=AFPM Arnaud Ferraris
-<arnaud.ferraris@collabora.com> wrote:
->
-> Add support for the Ethernet-related power domains of the MT8196 SoC.
-> Those control the Ethernet MAC and both HSGMII PHY IPs.
->
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-> ---
-> Arnaud Ferraris (2):
->       dt-bindings: power: Add IDs for MediaTek MT8196 Ethernet domains
->       pmdomain: mediatek: Add support for MT8196 Ethernet domains
->
->  drivers/pmdomain/mediatek/mt8196-pm-domains.h     | 58 +++++++++++++++++=
-++++++
->  include/dt-bindings/power/mediatek,mt8196-power.h |  3 ++
->  2 files changed, 61 insertions(+)
-> ---
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> change-id: 20261203-mt8196-net-pmdomain-acd08dabce15
->
-> Best regards,
-> --
-> Arnaud Ferraris <arnaud.ferraris@collabora.com>
->
+--nextPart3422832.iZASKD2KPV
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <se@simonwunderlich.de>
+Date: Fri, 11 Dec 2026 16:38:03 +0100
+Message-ID: <12009453.nUPlyArG6x@ripper>
+MIME-Version: 1.0
 
-Applied for next, thanks!
+On Friday, 11 December 2026 13:49:05 CET Benjamin Koerner wrote:
+> +       relay_reset(dev->spectrum.relay);
 
-Kind regards
-Uffe
+Sashiko reported again some problems with this:
+https://sashiko.dev/#/patchset/20261211-spectrum-scan-v2-0-7026ec84466e%40simonwunderlich.de
+
+We all know that the relayfs code needs some care. But for now (as discussed 
+with you offline), it could be possible to get the inode lock:
+
+diff --git c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
+index f28c0f3431471..fc6f9efe73b5d 100644
+--- c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
++++ w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
+@@ -317,6 +317,25 @@ static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
+ 	dev->spectrum.relay = NULL;
+ }
+ 
++static void mt7996_spectrum_relay_reset(struct mt7996_dev *dev)
++	__must_hold(&dev->spectrum.mutex)
++{
++	struct rchan_buf *buf = *per_cpu_ptr(dev->spectrum.relay->buf, 0);
++	struct inode *inode = d_inode(buf->dentry);
++
++	/* read() updates the consumed counters under the inode lock of the
++	 * buffer file. relay_reset() clears them. Without the lock, a running
++	 * read() writes its old values back over the reset.
++	 *
++	 * The channel is global, so its only buffer is the one of CPU 0. The
++	 * channel is opened with a file name and relay_open() fails if it
++	 * cannot create the buffer file. So buf and its dentry always exist.
++	 */
++	inode_lock(inode);
++	relay_reset(dev->spectrum.relay);
++	inode_unlock(inode);
++}
++
+ static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
+ 	__must_hold(&dev->spectrum.mutex)
+ {
+@@ -376,7 +395,7 @@ static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
+ 	if (ret)
+ 		goto out;
+ 
+-	relay_reset(dev->spectrum.relay);
++	mt7996_spectrum_relay_reset(dev);
+ 
+ 	dev->spectrum.trigger = trigger;
+ 	dev->spectrum.run.seq = 0;
+
+
+Maybe it would be better to later move this inside the __relay_reset function. 
+But one step at a time - the relayfs fixes can follow later. Having relayfs 
+API changes as part of this PR is just a little bit too much.
+
+
+Just as reference the reader code (which must not run in parallel to a 
+relay_reset):
+
+static ssize_t relay_file_read(struct file *filp,
+			       char __user *buffer,
+			       size_t count,
+			       loff_t *ppos)
+{
+	struct rchan_buf *buf = filp->private_data;
+	size_t read_start, avail;
+	size_t written = 0;
+	int ret;
+
+	if (!count)
+		return 0;
+
+	inode_lock(file_inode(filp));
+	do {
+		void *from;
+
+		if (!relay_file_read_avail(buf))
+			break;
+
+		read_start = relay_file_read_start_pos(buf);
+		avail = relay_file_read_subbuf_avail(read_start, buf);
+		if (!avail)
+			break;
+
+		avail = min(count, avail);
+		from = buf->start + read_start;
+		ret = avail;
+		if (copy_to_user(buffer, from, avail))
+			break;
+
+		buffer += ret;
+		written += ret;
+		count -= ret;
+
+		relay_file_read_consume(buf, read_start, ret);
+		*ppos = relay_file_read_end_pos(buf, read_start, ret);
+	} while (count);
+	inode_unlock(file_inode(filp));
+
+	return written;
+}
+
+
+The reader is not blocking and the code which must be mutual exclusive is 
+completely inside this locked region.
+
+
+Regards,
+	Sven
+--nextPart3422832.iZASKD2KPV
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxwY2wAKCRBND3cr0xT1
+y0yKAP4lPLAEEAdrDisC1AP06mZ0l8VPZa4ObS9GYTzP6KGliQD/dled6ULknOxE
+7aBeKVQH6mz3tYlNOgQhTKE0sVlVaws=
+=7OdU
+-----END PGP SIGNATURE-----
+
+--nextPart3422832.iZASKD2KPV--
+
+
+
 
