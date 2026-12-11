@@ -2,86 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E8F606A31A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 02:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15CF606A334
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 04:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zhw4Jf8s;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AwGGuuqM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kxV0zfhv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=X8UQyjdb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=; b=Zhw4Jf8sGqdE6QmVyp/OYPles/
-	yvGZD/ZBdrJ/wK6PEhD5E6zwrTzfwboaaZA4Pzba+mrE+zu0+UQlmFotigd4c6eT8jP1iGPbDVxT3
-	ORLmd45J5LdlBa8IslsgLe83nc/jx9UeaCg+htJz2GXOOogDB3lSraQOZaqneKTrkj2NKkJyaNg86
-	pgapl0VsgmVVLHfOdurvlSCtkMnlEjTPeYVHDsxF6N3fMmmp0z/z1A+BM6n1pOJsXXPgVnMq/NzlX
-	oVtGbEv/yzOpFLuKpgsU77rDgCRXNJImWsCnJklhcJ1qJKq6SjB82TnkLfVIa2RTYf8DgYzyUtl5R
-	Gmcm/8xw==;
+	bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=; b=kxV0zfhvBusbrNO2VsEYZsvXNC
+	GS/8mNuaaGv5IUUokuUzTMCFbIKd7HA/AjOBIZrMiTxPPkR4OihluBdBIoKmqiv3wsQYEy9bUA8hJ
+	tTAKmX0ebOYXToet1oCEi/jqeeP3ppFw0w5Q4pizNXQ6q5CWTde0cwtIWGhqSriUqFHs4oalr2y8W
+	zf+DD6EC+L9t5Y1wJcj2Ow7dT253wfdOBYMs16xhpjacYQnSjWUdJEyakfLcktBy29oTcetzmM1vz
+	XBdPsEcHcY82ZWKURiJC683JlO4DdVnzdJ6PyJWDPTT4QTG4WOumidHUHSMHlBXO+Fa+aYj/DZt+G
+	Bouy2cPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqEK-0000000H5R0-04qG;
-	Fri, 11 Dec 2026 02:19:28 +0000
-Received: from mgamail.intel.com ([192.198.163.17])
+	id 1xbs6b-0000000HFdo-3n2f;
+	Fri, 11 Dec 2026 04:19:37 +0000
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqEF-0000000H5QW-2BX1;
-	Fri, 11 Dec 2026 02:19:26 +0000
+	id 1xbs6Z-0000000HFd5-2Y9n
+	for linux-mediatek@lists.infradead.org;
+	Fri, 11 Dec 2026 04:19:36 +0000
+Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-ce16b3e3f93so292861a12.2
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 20:19:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796955564; x=1828491564;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=;
-  b=AwGGuuqMNpjul0Ktwc7rwnMMBfss+U1sg33YEQXJhp/xRgux3N+AbiPA
-   MU/+F/GwxumCK7MCPnpg2jXyFRh08sF7J9Rh7ZuHsoJEJvCrgb8PpX5Pf
-   D6DSSy96Cml990CzOZJVelBMq92igiQEKScRWDganyyId1Kc2smMu57N8
-   mPjevENzp/AtYEOjbZP1JUK6WsxtG+NpB9CFgNydxQ1LmduI2s6zP6x+5
-   gr3jgUqWzUrKhXFAHAfJYgsVQiZspmNVHRxM4fimy62cfnkUHtOTrvd3y
-   wV63r2gKTTiOFM/Qt9zxRzyZD+UfZpleVqs5+iwAnHuNmwI2PsUbmYhLk
-   w==;
-X-CSE-ConnectionGUID: Ww+se3uTSPC5UgVNag39AA==
-X-CSE-MsgGUID: B+Be5yDGSJmVQpePh9eXaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5988483"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5988483"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:19:20 -0800
-X-CSE-ConnectionGUID: P1v816XVTHC3bMBnT0kKWw==
-X-CSE-MsgGUID: cK7YcyVkThuIHdUv8ZwNKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15538219"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 18:19:17 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbqE6-0000000084N-3fQq;
-	Fri, 11 Dec 2026 02:19:14 +0000
-Date: Fri, 11 Dec 2026 10:18:55 +0800
-From: kernel test robot <lkp@intel.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	lgirdwood@gmail.com
-Cc: oe-kbuild-all@lists.linux.dev, broonie@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI
- PMIC Regulators
-Message-ID: <20261211100703.soZocjxc-lkp@intel.com>
-References: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
+        d=chromium.org; s=google; t=1796962774; x=1797567574; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
+        b=X8UQyjdb6kyHMoHaT/J7fgmaF55d3cb86oAHUqtIt0B351sGBx2h8hgeaze0c4AI8p
+         ESBoYmbBp9Ay6o+hrnOeUsrA9GsNQR/93BbF23yEfzWMhljyAFqujhOQyLeCVaTpEWa2
+         I+T710SIq3SkM4RdVHaP4yTCK8ZXqQSFzeggE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796962774; x=1797567574;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
+        b=yLsZeiadVjeqL7vtfKYMSc6JxmIZ7G2eVP1hE/yhaeb/AOto/6dBVzZAC4XAvttbA4
+         nHKH7Zayg8AwsWb5xon2tf1hhN0wgzgwA0QXCpOxGFEyMaTH/f7x03CKCHgFpNGztCPF
+         9x5i0YcvTarCdrxnISiyiRa71XwCuHgTD1PA7iRemzylzsfhydgWyNPwM87OkkmS8xXE
+         UyPoTDovvoVVPo8pjPizEEdZaxd6kKHyCq5BeCOcGjES9AhW21ddre4OQqP3fLHE0N7w
+         uPCWD/RlSgDvhXwSQizxB5PeciZBl2+6MANKYNGQBHZYnWp6yLrT+iaqexTkL2X18CqH
+         HzVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFFTQrkwA/JppzlwuWV5XQWnuzbGiNdsFGLr17xoi0u5OvXiGu8s2DXnYAiCtVOr827LUvVJMKrkKfzNqO0rQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Qun1acT6dO/v2sMXBC8J+ZCRvUtFHfLlLGtBib8aIno0uXNtn
+	rEQxmVTVr7kcdPKPXBXQPnltJc/l9GQKGEmoVlqPW+9eucrkPi9t4dYG13d28XomzQ==
+X-Gm-Gg: AZFdTZeUu4OhFg1fos7LbNFl5dL+D7K7cY9FTpBmm8m0fu1F305RxzvV017+F3aRsQ8
+	MUBKhNya8mEp8Qjsd2iF8Nuk/DaQlwL11WTcTUkk0B7lyPYOC0kFjsDQriXr0OrLRzwn/qadNvl
+	bYN4qjoUmdbI1/Y3n494K1EPtYLxvdwes6RTfAoDIHZhvrJ61xCrHgDxpjG6ven286Q8M0ZlNRn
+	civNgAvUlItUyaZyTAv8+m0qWtVGycI7XOx7jLNr4+R9ELpqMdmSK7XGyxFy2igXIi+KSdSllaW
+	W5t+wix7MvV8cp6SmuROG3Q9T2Wungw2ArbRt5EvrWFm++l4cDFzFnAsWnH0jTYdGvkmu3b9RrQ
+	fCwRIPaTN7HGVqjng4LdgkFdsak3Gpmq6gyR2hNVsJvKZUlumj1sZsxCZ8gtb8DY6qg8RkSsLaQ
+	E8UX5xzEv01xUL6voXl7ysSzyu2un3PyKwaK1pPjVvwl6AaBLHu0UYvweFX/rBgsD8b/TNlAzgL
+	UwedP1rt3EGPzTkNqnUnByNwFXJU1rVtGMQhHllX31GYNdBJq/DTD3ZeBskBcNXrPmnV2+1MBEf
+	sfnhKfJTrtuUO+qMa/OMsFtlaUrCOZxNu78+efhrkjeytpt8ioVxgUz+NgmLhrWNKKT1sKCfV3k
+	mLydUEL0a3SpZqghshYVqPw==
+X-Received: by 2002:a05:6a20:4306:b0:3fa:63d2:4aa6 with SMTP id adf61e73a8af0-41f3218a021mr1450463637.36.1796962774130;
+        Thu, 10 Dec 2026 20:19:34 -0800 (PST)
+Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c871d3sm579141a12.19.2026.12.10.20.19.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:19:33 -0800 (PST)
+From: Fei Shao <fshao@chromium.org>
+Date: Fri, 11 Dec 2026 12:19:17 +0800
+Subject: [PATCH] spi: mt65xx: Use per-CPU dev_pm_qos instead of global
+ cpu_latency_qos
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-b4-spi-mt65xx-per-cpu-qos-v1-1-5f075d6ff1ae@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAMR5G2sC/yXMQQqDMBBA0avIrB0wwWrxKsVFEsc6BTXNRAmId
+ 2+0y7f4/wChwCTQFQcE2ll4XTJUWYCbzPIm5CEbdKUbpasn2hrFM86xeaSEngI6v+F3FXS6Vsa
+ asR0sQe59oJHT/X71f8tmP+TiNYTz/AFkXjMgfQAAAA==
+X-Change-ID: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
+To: Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_181923_592022_F4031729 
-X-CRM114-Status: GOOD (  10.88  )
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261210_201935_687172_25B0ACD7 
+X-CRM114-Status: GOOD (  16.64  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,67 +99,262 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Cc: Leilk Liu <leilk.liu@mediatek.com>, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-mediatek@lists.infradead.org, Matthias Brugger <matthias.bgg@gmail.com>, linux-arm-kernel@lists.infradead.org, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi AngeloGioacchino,
+Commit 632556d5799a ("spi: mt65xx: add PM QoS support") toggles a global
+cpu_latency_qos request around every SPI message. Each limit change
+triggers wake_up_all_idle_cpus(), sending reschedule IPIs to every idle
+CPU twice per message. Under periodic SPI traffic, this keeps other CPUs
+out of deeper idle states and wastes power.
 
-kernel test robot noticed the following build warnings:
+Switch to per-CPU DEV_PM_QOS_RESUME_LATENCY requests and update only the
+CPU(s) handling the SPI controller IRQ. Updating a per-CPU request
+constrains idle-state selection without waking other idle CPUs. Save the
+constrained cpumask per transfer so the same CPUs are cleared even if
+IRQ affinity changes mid-transfer.
 
-[auto build test WARNING on broonie-regulator/for-next]
-[also build test WARNING on linus/master v7.4-rc6 next-20261210]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Also clear the constraint on exit from mtk_spi_mem_exec_op(), which
+calls mtk_spi_hw_init() without running mtk_spi_unprepare_message().
 
-url:    https://github.com/intel-lab-lkp/linux/commits/AngeloGioacchino-Del-Regno/regulator-dt-bindings-Document-MediaTek-MT6373-PMIC-Regulators/20261210-111218
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-next
-patch link:    https://lore.kernel.org/r/20261210101219.9931-3-angelogioacchino.delregno%40collabora.com
-patch subject: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
-config: m68k-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/reproduce)
+Fixes: 632556d5799a ("spi: mt65xx: add PM QoS support")
+Signed-off-by: Fei Shao <fshao@chromium.org>
+---
+ drivers/spi/spi-mt65xx.c | 118 +++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 109 insertions(+), 9 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211100703.soZocjxc-lkp@intel.com/
+diff --git a/drivers/spi/spi-mt65xx.c b/drivers/spi/spi-mt65xx.c
+index 850b3f8a9a0b..9a80363f8194 100644
+--- a/drivers/spi/spi-mt65xx.c
++++ b/drivers/spi/spi-mt65xx.c
+@@ -5,11 +5,14 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/ioport.h>
++#include <linux/irq.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/gpio/consumer.h>
+@@ -112,6 +115,8 @@
+ #define DMA_ADDR_EXT_BITS		(36)
+ #define DMA_ADDR_DEF_BITS		(32)
+ 
++#define MTK_SPI_CPU_LATENCY_US		500
++
+ /**
+  * struct mtk_spi_compatible - device data structure
+  * @need_pad_sel:	Enable pad (pins) selection in SPI controller
+@@ -148,7 +153,9 @@ struct mtk_spi_compatible {
+  * @tx_sgl_len:		Size of TX DMA transfer
+  * @rx_sgl_len:		Size of RX DMA transfer
+  * @dev_comp:		Device data structure
+- * @qos_request:	QoS request
++ * @irq:		SPI controller IRQ number
++ * @cpu_qos_req:	Resume latency requests, one per possible CPU
++ * @qos_cpumask:	CPUs with an active resume latency constraint
+  * @spi_clk_hz:		Current SPI clock in Hz
+  * @spimem_done:	SPI-MEM operation completion
+  * @use_spimem:		Enables SPI-MEM
+@@ -168,7 +175,9 @@ struct mtk_spi {
+ 	struct scatterlist *tx_sgl, *rx_sgl;
+ 	u32 tx_sgl_len, rx_sgl_len;
+ 	const struct mtk_spi_compatible *dev_comp;
+-	struct pm_qos_request qos_request;
++	int irq;
++	struct dev_pm_qos_request *cpu_qos_req;
++	cpumask_var_t qos_cpumask;
+ 	u32 spi_clk_hz;
+ 	struct completion spimem_done;
+ 	bool use_spimem;
+@@ -362,6 +371,93 @@ static int mtk_spi_set_hw_cs_timing(struct spi_device *spi)
+ 	return 0;
+ }
+ 
++/*
++ * Constrain only the SPI IRQ target CPU(s) via per-CPU dev_pm_qos; global
++ * cpu_latency_qos wakes all idle CPUs on every update.
++ */
++static void mtk_spi_update_cpu_latency(struct mtk_spi *mdata, s32 latency_us)
++{
++	int cpu;
++
++	for_each_cpu(cpu, mdata->qos_cpumask) {
++		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
++
++		if (dev_pm_qos_request_active(req))
++			dev_pm_qos_update_request(req, latency_us);
++	}
++}
++
++static void mtk_spi_set_cpu_latency(struct mtk_spi *mdata)
++{
++	const struct cpumask *mask;
++
++	mask = irq_get_effective_affinity_mask(mdata->irq);
++	if (!mask || cpumask_empty(mask))
++		mask = irq_get_affinity_mask(mdata->irq);
++	if (!mask || cpumask_empty(mask))
++		mask = cpu_possible_mask;
++
++	/*
++	 * Snapshot the target CPUs so clearing releases the same set even if
++	 * IRQ affinity changes mid-transfer.
++	 */
++	cpumask_and(mdata->qos_cpumask, mask, cpu_possible_mask);
++	mtk_spi_update_cpu_latency(mdata, MTK_SPI_CPU_LATENCY_US);
++}
++
++static void mtk_spi_clear_cpu_latency(struct mtk_spi *mdata)
++{
++	mtk_spi_update_cpu_latency(mdata, PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
++	cpumask_clear(mdata->qos_cpumask);
++}
++
++static void mtk_spi_remove_cpu_latency(void *data)
++{
++	struct mtk_spi *mdata = data;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
++
++		if (dev_pm_qos_request_active(req))
++			dev_pm_qos_remove_request(req);
++	}
++
++	free_cpumask_var(mdata->qos_cpumask);
++}
++
++static int mtk_spi_add_cpu_latency(struct device *dev, struct mtk_spi *mdata)
++{
++	int cpu, ret;
++
++	mdata->cpu_qos_req = devm_kzalloc_objs(dev, *mdata->cpu_qos_req,
++					       nr_cpu_ids);
++	if (!mdata->cpu_qos_req)
++		return -ENOMEM;
++
++	if (!zalloc_cpumask_var(&mdata->qos_cpumask, GFP_KERNEL))
++		return -ENOMEM;
++
++	ret = devm_add_action_or_reset(dev, mtk_spi_remove_cpu_latency, mdata);
++	if (ret)
++		return ret;
++
++	for_each_possible_cpu(cpu) {
++		struct device *cpu_dev = get_cpu_device(cpu);
++
++		if (!cpu_dev)
++			continue;
++
++		ret = dev_pm_qos_add_request(cpu_dev, &mdata->cpu_qos_req[cpu],
++					     DEV_PM_QOS_RESUME_LATENCY,
++					     PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
++		if (ret < 0)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int mtk_spi_hw_init(struct spi_controller *host,
+ 			   struct spi_device *spi)
+ {
+@@ -370,7 +466,6 @@ static int mtk_spi_hw_init(struct spi_controller *host,
+ 	struct mtk_chip_config *chip_config = spi->controller_data;
+ 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
+ 
+-	cpu_latency_qos_update_request(&mdata->qos_request, 500);
+ 	cpha = spi->mode & SPI_CPHA ? 1 : 0;
+ 	cpol = spi->mode & SPI_CPOL ? 1 : 0;
+ 
+@@ -465,6 +560,7 @@ static int mtk_spi_hw_init(struct spi_controller *host,
+ 
+ 	/* set hw cs timing */
+ 	mtk_spi_set_hw_cs_timing(spi);
++	mtk_spi_set_cpu_latency(mdata);
+ 	return 0;
+ }
+ 
+@@ -479,7 +575,7 @@ static int mtk_spi_unprepare_message(struct spi_controller *host,
+ {
+ 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
+ 
+-	cpu_latency_qos_update_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
++	mtk_spi_clear_cpu_latency(mdata);
+ 	return 0;
+ }
+ 
+@@ -1066,8 +1162,8 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
+ 
+ 	tx_tmp_buf = kzalloc(tx_size, GFP_KERNEL | GFP_DMA);
+ 	if (!tx_tmp_buf) {
+-		mdata->use_spimem = false;
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_exit;
+ 	}
+ 
+ 	tx_tmp_buf[0] = op->cmd.opcode;
+@@ -1157,6 +1253,7 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
+ 			 tx_size, DMA_TO_DEVICE);
+ err_exit:
+ 	kfree(tx_tmp_buf);
++	mtk_spi_clear_cpu_latency(mdata);
+ 	mdata->use_spimem = false;
+ 
+ 	return ret;
+@@ -1244,6 +1341,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
++	mdata->irq = irq;
+ 
+ 	if (!dev->dma_mask)
+ 		dev->dma_mask = &dev->coherent_dma_mask;
+@@ -1320,13 +1418,16 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register irq\n");
+ 
+-	cpu_latency_qos_add_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
++	ret = mtk_spi_add_cpu_latency(dev, mdata);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to add CPU latency requests\n");
++
+ 	pm_runtime_enable(dev);
+ 
+ 	ret = spi_register_controller(host);
+ 	if (ret) {
+ 		pm_runtime_disable(dev);
+-		cpu_latency_qos_remove_request(&mdata->qos_request);
+ 		return dev_err_probe(dev, ret, "failed to register host\n");
+ 	}
+ 
+@@ -1341,7 +1442,6 @@ static void mtk_spi_remove(struct platform_device *pdev)
+ 
+ 	spi_unregister_controller(host);
+ 
+-	cpu_latency_qos_remove_request(&mdata->qos_request);
+ 	if (mdata->use_spimem && !completion_done(&mdata->spimem_done))
+ 		complete(&mdata->spimem_done);
+ 
 
-All warnings (new ones prefixed by >>):
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
 
-   drivers/regulator/mt6373-regulator.c: In function 'mt6373_buck_write_secure':
->> drivers/regulator/mt6373-regulator.c:403:13: warning: unused variable 'key' [-Wunused-variable]
-     403 |         u16 key;
-         |             ^~~
-
-
-vim +/key +403 drivers/regulator/mt6373-regulator.c
-
-   400	
-   401	static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
-   402	{
- > 403		u16 key;
-   404		int ret;
-   405	
-   406		guard(mutex)(&mt6373_buck_top_lock);
-   407	
-   408		ret = mt6373_buck_unlock(map, true);
-   409		if (ret)
-   410			return ret;
-   411	
-   412		ret = regmap_update_bits(map, reg, mask, val);
-   413	
-   414		mt6373_buck_unlock(map, false);
-   415		return ret;
-   416	}
-   417	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
