@@ -2,67 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967A7606A330
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 08:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBC7606A684
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 08:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X4PfgcN+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz0F7S37
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O1x8Ytfi;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HbSDzxtb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=; b=X4PfgcN+9vYRgQPN2wpmwSAX8J
-	rTBAYdOvK1ndOOw8h+DAyKVdb6URaiWhjW/dx1yxU/4PBZ2Zoe4gTNaaVC0hnTsd6qBtjOU1l2SRp
-	jxbuPJ4mEfUB87k3nG1m7UeJL8qKIZwO0w8w57nmcp4HA7QO7zWwlw9R8Fnghtte0iYGfFlKQozgh
-	xGUwzyF3JgjOl6w/dmP1kjRvypuNpum1ho1kMredu+bryjVUxudrvAARzjtINTxVrirpNKNbQFzTx
-	BqNEawRu9fyy+3uU5pMh/EpJ8lTuaXQB+ahfR2smZqcnMVdrtEuFY8Ucg9kFxC3fTDsbulcxs6LE0
-	b476MA7Q==;
+	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=; b=O1x8Ytfi2rTZR9CId7CSubFXZ7
+	7loy9R2nB8Y76J77Hx1kVKCJchJq6DEPvwxL/YF6jw++eaHiPQe3REplFvUuoxuFACvz0g+Eo75nR
+	9Q4tB6bDSgXKTJUkyVDVtsxK5OWrju1u/PjsgXOFjOwUOksyXI2Z0ZSJZnF4CQG1GeGA9LnACG+CM
+	G2n6lBzHekjq0c0Qa6L+h0eD/+rChYv/w9D/C7snaQMiJOn0mVmof7uR5Q/sy28B+vHQH6SmuCvcu
+	zg6BGSuqYRIhoioLPjuyOQoTAG20xPyLShHMTy1HbULg+/OEJSgg3h8QGFFfXc5Ze74h76W6tti22
+	YDC2xRhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwQw-000000007pd-0n6a;
-	Fri, 11 Dec 2026 08:56:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbwSp-0000000085E-3Odx;
+	Fri, 11 Dec 2026 08:58:51 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwQu-000000007pP-1ICL;
-	Fri, 11 Dec 2026 08:56:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8E407600E7;
-	Fri, 11 Dec 2026 08:56:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0081F0093B;
-	Fri, 11 Dec 2026 08:56:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979411;
-	bh=enDTxlXQuB8eMoVDBTW1MEdvTWLKAYu9O17wWgCYWPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sz0F7S377qhzcx+ijyszloBorFLjnBPV/ntV9rDVo2zhHghQMzCNcR/cuH3sQq7KH
-	 +oAYJBXyYhRZUmcfe/1SnwSx5gZEbTralaabSad6Y8sZ5ndA8MICjU2f0onloYmaeZ
-	 44+9k+zzTiLIDVWD0FEylt6WY5IM6QkbMrinCWeWUz5OE5CEHZesKXk+M2RLws1ReN
-	 9RBuof1I2EFAKIaucWFoWEMMXSZgAKqZN/e8wvBnBmTkMo7edOjQ8qHmLTM/kjNRgv
-	 BwdniGXmeQZ9srr+utsE2B7dCTYTmmlPYmnZxuaNlk2VzAuP54tqoaXt+or3FgB5nx
-	 9jqS3G4IOGXpQ==
-Date: Fri, 11 Dec 2026 09:56:48 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	id 1xbwSn-0000000084b-2zcd;
+	Fri, 11 Dec 2026 08:58:50 +0000
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70955c13a;
+	Fri, 11 Dec 2026 16:58:41 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Bin Liu <bin.liu@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 2/3] net: airoha: autoremove offload provider device
- links on consumer unbind
-Message-ID: <axu60PCsM6vIXill@lore-desk>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-3-yyh94306@gmail.com>
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] media: mtk-jpeg: free the IRQ before releasing m2m_dev
+Date: Fri, 11 Dec 2026 16:57:46 +0800
+Message-Id: <20261211085746.2066076-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A0vm/TVIYDB8K86r"
-Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-3-yyh94306@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26453772d03a1kunm7b281484ce2e4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxoaVh9LTU9LGkhKGk8fGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=HbSDzxtbUT/9+h+fxhKCTu8fq4Hw9nT1J/rC3tF4ybIeGhJ4YCtqzPeuRtEZBQEz2cC6V4x5SxVbn/M2nRzWKZVRdk8dsra5IoF8qoRnFP+fQjA8Hp+qNQ0hsGCHJuEDdjgmz4mnU50d7EF6yXay09BiSRSDRGQeuHKmq/zBcYs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_005849_979369_43289F4F 
+X-CRM114-Status: GOOD (  12.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,83 +73,80 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---A0vm/TVIYDB8K86r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+mtk_jpeg_remove() releases the m2m device with v4l2_m2m_release(), which
+frees jpeg->m2m_dev, before the interrupt handler registered by
+mtk_jpeg_single_core_init() is torn down.  That handler is registered with
+devm_request_irq() and stays active until devres_release_all() runs after
+mtk_jpeg_remove() returns.  An interrupt arriving in that window enters
+mtk_jpeg_enc_irq() -> mtk_jpeg_enc_done() ->
+v4l2_m2m_get_curr_priv(jpeg->m2m_dev), which takes job_spinlock inside the
+already freed m2m device, causing a slab-use-after-free.
 
-> airoha_npu_get() and airoha_ppe_get_dev() create managed device links
-> between an Ethernet or Wi-Fi offload consumer and the NPU/PPE provider
-> (for example during mt76 PCI probe or lazily from Ethernet
-> airoha_ppe_setup_tc_block_cb()). Using DL_FLAG_AUTOREMOVE_SUPPLIER
-> keeps the managed consumer dependency alive after consumer probe
-> failure or unbind until the supplier itself unbinds.
->=20
-> Use DL_FLAG_AUTOREMOVE_CONSUMER so the driver core tears down each link
-> automatically whenever the consumer unbinds or fails to probe.
->=20
-> Fixes: 23290c7bc190 ("net: airoha: Introduce Airoha NPU support")
-> Fixes: f45fc18b6de0 ("net: airoha: Add airoha_ppe_dev struct definition")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+A KASAN report in v4l2_m2m_get_curr_priv() is included below.  The window
+is short, so the fault needs an interrupt delivered between the two calls;
+it was triggered on Linux 7.4-rc6 with CONFIG_KASAN and CONFIG_DEBUG_SHIRQ
+enabled.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Free the IRQ with devm_free_irq() before v4l2_m2m_release().  free_irq()
+removes the action and synchronizes with any handler in flight while
+m2m_dev is still allocated, and it consumes the devres entry so that
+devres_release_all() will not release the IRQ a second time.  Only free
+the IRQ when it was registered on this device: the single-core init path
+is the only place that requests it, so guard the call with
+!jpeg->variant->multi_core, exactly mirroring the registration site.  The
+multi-core (mt8195) variants register their interrupts on the component
+devices and their core platform device has no interrupt resource at all.
 
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
->  drivers/net/ethernet/airoha/airoha_ppe.c | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 41e3d0d19..2aea420bc 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -630,7 +630,7 @@ struct airoha_npu *airoha_npu_get(struct device *dev)
->  		goto error_module_put;
->  	}
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index f5369c457..43542ce73 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -1565,7 +1565,7 @@ struct airoha_ppe_dev *airoha_ppe_get_dev(struct de=
-vice *dev)
->  	if (!eth)
->  		goto error_module_put;
-> =20
-> -	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER)) {
-> +	if (!device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
->  		dev_err(&pdev->dev,
->  			"failed to create device link to consumer %s\n",
->  			dev_name(dev));
-> --=20
-> 2.43.0
->=20
+Fixes: b2f0d2724ba4 ("[media] vcodec: mediatek: Add Mediatek JPEG Decoder Driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_LOCKDEP=y) with a fake MediaTek JPEG platform device.  Without the
+patch the sequence below triggers the report; with the patch applied the
+same injection produces no KASAN report and the device unbinds cleanly.
+A reproducer is available privately on request.
 
---A0vm/TVIYDB8K86r
-Content-Type: application/pgp-signature; name=signature.asc
+[   11.437965] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   11.437985] Read of size 1 at addr ffff88800c14e230 by task mtk_jpeg_env_ki/82
+[   11.438044] Call Trace:
+[   11.438051]  <IRQ>
+[   11.438345]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   11.438413]  mtk_jpeg_enc_irq+0x96/0x200 [mtk_jpeg]
+[   11.438477]  __handle_irq_event_percpu+0x110/0x430
+[   11.439060] Allocated by task 84:
+[   11.439114]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   11.439156]  mtk_jpeg_probe+0x2bc/0x790 [mtk_jpeg]
+[   11.439365] Freed by task 96:
+[   11.439416]  kfree+0x31f/0x500
+[   11.439427]  mtk_jpeg_remove+0x5d/0x70 [mtk_jpeg]
+[   11.439449]  device_release_driver_internal+0x21b/0x2e0
+[   11.439462]  unbind_store+0xac/0xb0
 
------BEGIN PGP SIGNATURE-----
+ drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu60AAKCRA6cBh0uS2t
-rBbPAP4+U3S700jlQ8rqdT5vqf668D+37p+P56OriUreozzd2QEAyY+d0hxM2pOy
-cMe9QVR+SQI7Q2ZGFJiOO7zvHzNPCgI=
-=O2ik
------END PGP SIGNATURE-----
-
---A0vm/TVIYDB8K86r--
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+index e01dd4d80..b6138eac6 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+@@ -1405,6 +1405,8 @@ static void mtk_jpeg_remove(struct platform_device *pdev)
+ 
+ 	pm_runtime_disable(&pdev->dev);
+ 	video_unregister_device(jpeg->vdev);
++	if (!jpeg->variant->multi_core)
++		devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpeg);
+ 	v4l2_m2m_release(jpeg->m2m_dev);
+ 	v4l2_device_unregister(&jpeg->v4l2_dev);
+ }
+-- 
+2.43.0
 
