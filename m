@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B33606A691
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 13:27:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C52606A330
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 13:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmCKr8SA;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Ab/ZCSaq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i49voE9U;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy/FZEiI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,54 +14,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=; b=XmCKr8SAVL25UDPeLVLdYO5HNt
-	nwOfpBvHnAzCJCzEC3i36LAYOk+ztHvnFJKCPAQEIOu15spUrNedGWFv387NgdBRDeJhzHMNhwm23
-	v+kxi5r8H+lxs9LPOxtXO+ibyLwpKwl3X6lUBe7VhOixfocK9Y+HmPWPV9+DTHXr1CnhLvEalOkH0
-	6Vcbhp43Wx91kKx+VuodxWBeMvUVva7m/g8E42NmDM86mi5/AXUYmxMcIA6dR1UzJ7AA6gFeXH4pU
-	9tG51IQrCRuhPyGeMZjcFIBr1DB4Z8ZK0N5VzYk4qnPBZvXcFaUMFv3FPD8934bOpoyYsUE+I8RKp
-	0AJ+4MDg==;
+	bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=; b=i49voE9U9+xbSnPZxSbjmwJQLM
+	8rWqn3ogTgeu61XZMOM2CfB4M8ibSnKvzvcSOaOz8DIHdia5nI9lzmdUYDHxGNvHUpfvE63XHE39B
+	zmCPecHvB2lafdSRbduFcAgXby8wZXahO/Lt+6QMccec0PU7PEFrExg+PX/oUbJoaHdB90gNwWGiG
+	1T1ox+w1Pl0S+s6T14ASpHEJDIN/CAByNSA+WRF5oKLAK0pg+qVPcmv4wCnLfA3oA3Cll3XrrtBcO
+	YdG+Sqpp52TMDK2NY/IjFsWDs+qdkIz7UNxgiBhY9QyfTdMezezgUJoCd+DXB6OvovWptqqTqs2Ej
+	kKamw/rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0fF-00000000nsy-1xdz;
-	Fri, 11 Dec 2026 13:27:57 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xc0pA-00000000ox3-0ueJ;
+	Fri, 11 Dec 2026 13:38:12 +0000
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0fC-00000000nq3-3TZr;
-	Fri, 11 Dec 2026 13:27:56 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709d029bb;
-	Fri, 11 Dec 2026 21:27:50 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-gpio@vger.kernel.org
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
+	id 1xc0p6-00000000ow4-4B7b
+	for linux-mediatek@lists.infradead.org;
+	Fri, 11 Dec 2026 13:38:10 +0000
+Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-ce1525052a1so323935a12.2
+        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 05:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996288; x=1797601088; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=Oy/FZEiIpHeXV7xMWMjH5OBOBz4zLe9P6lxG/0+4CH5AlCMqt4sKsKzIfZhjv5rb/4
+         pRN5IRHShcBkZ+YYwVmJ24i9Wc/UXkqLpfrNucwQsBk8GJZaZ8MFtvhTN3QwvjbMjL5B
+         NT0yMbVx7l83JRvki91/WbBZ2wmuDHM+Rx2ZQEhJGnOAq2auOuXgjG/cEnQbJ7F3oNz+
+         1ysuqVlC1DzCiAifrRiUuV5nyOhFp9KKnTmuPs8y/nuMTFmRva7ISWKNCeFTGoVxljLa
+         doc1lBcK+zrozAfLUEQYOO6nXX9ZumoVEJF4yl3ql3SFsXpKICMWy35WV6zU8J8JkhKR
+         JUGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996288; x=1797601088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=WVCy0nRlnIz2m9TEb+060rT//zFOULILNkQBJOUshbpExwPUwtwTmKjwGtzL68a5Lb
+         GBc741EOJvyGAwkir8PYhWzBVjLU+eTxyKVEcnW3vBQ0TEvtYkMvz3U0AVv8Dt+PjDII
+         jAySXsbPjwF0gtKx4nf6DTHnqo+D9w3yZAnVToF7nj8+sX2dz7T4bO+jJocDf9dHP+aB
+         m3UHissozUMaiilJn5J0a2d9VA9U0lhjupLIVpoozvDmsZg8mC4uq2aCR4VlqJuvvHwo
+         jAuzyVyD4N0PgB2BdQds6SRYMyQwbh+F2CSWEtmQ1zJdjSspjU0raHDEs4vtVJdiHWR3
+         zh0Q==
+X-Forwarded-Encrypted: i=1; AL+hErH5C+jmyJM6StZLYeSvDY/qNainP8qcBGeecMsTE5NVkQa4denecTu4KR3MpWs1uPCikMnz743mFM5TsrdEUQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/INwJnD8cvb5NWZD3IzwNNjzn+78aJllZZ/qn82dTCBNG9eO5b
+	QU8xeIYDkSep3bigaHhmNaXdfJWcWDzghMgZ9J86jZ4xWI7/UkOz+lBd
+X-Gm-Gg: AZFdTZcme1NPIXU+pXhqvdMVxXv+1Ex9nTXZ0zqAmULcw5Cge9uLFyb9AdOPfmoJIgH
+	t4EuEyFjz9VtOKd18fm/JamevP8+cMpIo6ObjPLyhaVHcUSlkMFN4a1Cbcbrpl0FHBYlHaw+wsM
+	UXmF7MZB9HuifT91xL/SQQExZqX3TBdEIdks+E1lU+1eqdyhb9Zg5x5GJkX0eV29LV9x04RXxnm
+	4PT3idxTmCZ6M1QjMdKvY2+qpYzSaEv6alDX/QbBSFflKnvWRxFfsc0GS9qKbjhgYX0yH2axann
+	NuysWpSxLttqv6y+N/8Xec/+kU6W/DSxi/kBblxX1ouvzUussyGeT2wrW6n3OPo0Uq6frh31YCH
+	5+UPNZatvNhMFiibF9tT5oqUA6wM2RyXd9SFnPFk25DAuUBBPa2GWIgb+VsU1MeD0F1SV/pYfJ0
+	3E5oI2EqVLQIvzPsWh8POWy0rLmONoyP6UyoSVhLsjS3gUoFyGrvu95jnbZ3qENyulqkFP5Hd7Z
+	f5Foph1imKshb6niPvWRkRMYhFpVgvEvg8hhNt5GAGJsbl3xSKq4lOASDbxfJ33Khn30c8y+w8N
+	BumWRGLnKSLAOzk08EINXjObQmyelERqvZO1VSxhmmymTRJ3pcLe4eJPonHI58O3pNHYweRGuSL
+	chUPpyJig1hrV/KtMVcrjRZ1Dbe2C
+X-Received: by 2002:a05:6a21:328c:b0:3e2:7030:9080 with SMTP id adf61e73a8af0-41f31e89eb7mr2742867637.47.1796996287687;
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: mt7621: install chained handler after probing the banks
-Date: Fri, 11 Dec 2026 21:27:48 +0800
-Message-ID: <20261211132749.1379614-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v2 0/3] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Fri, 11 Dec 2026 19:07:40 +0530
+Message-ID: <20261211133756.18950-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26549e33203a1kunm9bbb8584def0e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSh8ZVhoYTBpNGkNJTEoaTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Ab/ZCSaq3Cfn8oe0SRCYbip1y+I3j2IlrNqagn9mfmRLJ/Cpah1VgGN7nmpRFU/7RWd0VrRT1/binTtaNRpECBHLH+BSCFeHlM4/s78SqGZq6ausj3IrljmEwR6HY8Qd5KCeOjQKHZo0JOO/sKHVU8GWrNW9x4EHEPp+xWGkLIU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=5tvhNJ84kjtpz4z9q0Gz3Rp94ZcL2v35CRfYpddPFoI=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_052755_263310_16DD4D6B 
-X-CRM114-Status: GOOD (  11.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_053809_069077_C6A35C71 
+X-CRM114-Status: GOOD (  11.73  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,77 +111,48 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt7621_gpio_probe() installs mt7621_gpio_irq_handler as the chained
-handler of the parent interrupt before mt7621_gpio_bank_probe() fills
-in bank->parent_priv for the three banks. If the parent interrupt
-fires in that window, mt7621_gpio_irq_bank_handler() dereferences the
-NULL parent_priv and the kernel crashes in hardirq context.
+This series adds initial support for Google Tarkin Chromebook, which is
+ an ASUS Chromebook (CM1405,CM1406) based on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-Keep creating the IRQ domain before the GPIO chips are registered,
-but install the chained handler only after all banks have been
-initialized.
+This series adds Skywalker platform dtsi and tarkin board dts, and ChromeOS hardware prober for its
+second source trackpad.
 
-The crash seen when the parent interrupt arrives during the window:
+Tested on an ASUS Chromebook CM1405
 
- BUG: KASAN: null-ptr-deref in mt7621_gpio_irq_handler+0x95/0x2a0
- Read of size 8 at addr 0000000000000010 by task swapper/1
- Call Trace:
-  <IRQ>
-  kasan_report+0x96/0xd0
-  mt7621_gpio_irq_handler+0x95/0x2a0 [gpio_mt7621_ev]
-  handle_irq_desc+0x60/0x80
-  irq_work_single+0x94/0x110
+This series is based on next-20261210 and depends on the Genio
+520/720-EVK series v4 [1] and its prerequisites.
 
-Fixes: 0e024f58291d ("gpio: mt7621: be sure IRQ domain is created before exposing GPIO chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/gpio/gpio-mt7621.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Changes in v2:
+- Rebased on the Genio 520/720-EVK v4 series, which now has the SPI
+  nodes and the watchdog label, so those two patches are dropped
+  (Louis-Alexis)
+- The SPI binding was sent on its own and is now applied (Mark)
+- Picked up Rob's Acked-by on the Tarkin binding
+- Link to v1: https://lore.kernel.org/r/20261128141443.13065-1-sinha.aryan03@gmail.com
 
-Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver built as a module and bound to a stub platform device (virtual
-parent IRQ, memmap register page). Injecting the parent interrupt
-between irq_set_chained_handler_and_data() and the bank setup
-dereferences the NULL parent_priv in mt7621_gpio_irq_bank_handler()
-(3/3 runs); with this change applied all three banks are initialized
-before the handler is installed and the same PoC produces no warning.
-Both builds are clean with W=1; checkpatch --strict passes.
+Aryan Sinha (3):
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
 
-diff --git a/drivers/gpio/gpio-mt7621.c b/drivers/gpio/gpio-mt7621.c
-index e6a7f98656c8..2220649a7c18 100644
---- a/drivers/gpio/gpio-mt7621.c
-+++ b/drivers/gpio/gpio-mt7621.c
-@@ -359,10 +359,6 @@ mt7621_gpio_irq_setup(struct platform_device *pdev,
- 		return -ENXIO;
- 	}
- 
--	irq_set_chained_handler_and_data(priv->gpio_irq,
--					 mt7621_gpio_irq_handler, priv);
--	irq_set_status_flags(priv->gpio_irq, IRQ_DISABLE_UNLAZY);
--
- 	return 0;
- }
- 
-@@ -482,6 +478,12 @@ mt7621_gpio_probe(struct platform_device *pdev)
- 			return ret;
- 	}
- 
-+	if (mtk->gpio_irq > 0) {
-+		irq_set_chained_handler_and_data(mtk->gpio_irq,
-+						 mt7621_gpio_irq_handler, mtk);
-+		irq_set_status_flags(mtk->gpio_irq, IRQ_DISABLE_UNLAZY);
-+	}
-+
- 	return 0;
- }
- 
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
+ .../platform/chrome/chromeos_of_hw_prober.c   |   4 +
+ 5 files changed, 524 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
+
+-- 
+2.46.0
+
 
