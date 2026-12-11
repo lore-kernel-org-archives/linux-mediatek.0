@@ -2,75 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D49606A68A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 14:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75930606A68C
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SIDUoy+o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ju3QI2DN;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Fcebq6hB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=; b=SIDUoy+oHygtcG
-	8Fn2EqDfoljgNQUEpHdFFTVtGTXjdWQD1d052iZqaJAbt02Ut8jl2aitjJhNcVWGbAecb6YItAEuY
-	fr9kh6cLqvy72UzdPryzd2GTKQe4qX5SePAWxxbqyrmpVrLQlV/Nb/w8BMsTyXkGgEd8k+axIin8I
-	uhwNgw9mdpvMc2sG6rPlN0kdaOc2FhpR2bArqg4PfBgRa1dzDM4MWxs0Ds5mU3BCOhK/UJIaZiAi2
-	5O4kce4LwtUBD04fHs0mJF1QcZt9yVKXiFN6GeAjQLm8iQB0G1gYKkfAo2+UC235wCq/qKkWVmfEF
-	vNAfqVWMwaWwFDcH/bOA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=; b=ju3QI2DNrFgcNWdNhZsvJlhtO2
+	g07ICnI5xW+H2fEA6B+tOllRe7CSl2ikXm1P3aOKAU9Ysw0VAWfbfjrCu9pnjJQHQoRMexXXlgwZV
+	J4J4EEfu/dtcfIyewG6Vq9OxDmCVCnRUl4l1YOUhL0dv73AyCgl72Y9+o0/CKlqkDbjAajtFKUGiN
+	xFfzPTdHo/43c1jDlieE/RgQ4b2JVB3tb6FkBsa3DK0XKSq3/XIVJdauHXfyYN3iCVI0wSlAqwSsU
+	FxfvjR8EEipwr2Gk4i0jxMtg82zu+7sFuJjfrOdKHU04sCC6dhCSOYWedVsnx72Q+9RRtUTM1oDKo
+	oAdPu3/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1JV-00000000vAp-0y0U;
-	Fri, 11 Dec 2026 14:09:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xc1ii-00000000z0i-0wNZ;
+	Fri, 11 Dec 2026 14:35:36 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1JT-00000000vAU-3BVj
-	for linux-mediatek@lists.infradead.org;
-	Fri, 11 Dec 2026 14:09:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DF9DC62816
-	for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9721C1F0093B
-	for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998170;
-	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GZb5azviC05MP/Iguw/haCXXeQ1jMfwNlkQcmylbM+hQ0kM+VT/5puo8BqECsWDBe
-	 8v9FMVzgoHXHCLPJ/yd6IvRSXpvJwMFz/Wswkt/gJLWzZVnYnGfwFAwNYyCCkcf2Ot
-	 ER4YfXG+viOQb6ndfkCbC2xhkNVJziyA1vGLREBPBrVEZzEFtlQWZe/LCPOAQA5N0i
-	 nlVImZDKgdwfs4xN0Wfx0mBELa2arO2C1OtfVMZbST88oAovxhwuLRIdQC5dMOUrC7
-	 JQ792xxP/rstyrsBedvsGFU4XdPFpeBZhLEYc7GXmRA/lpg6+DflNlM5wKqdEl5Vfr
-	 R577MHddcWiFw==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so600348e87.1
-        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 06:09:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEG9AX0j/n9ouPW6bKZvTeGZOcSaADeyJHzV6bE3aC6aJVGLOVTYS/LuVjx12domEw0ELKd2T4fZAXKf67WbA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhpCvH08naArciGOCaR7zKEIhz1EN/is5IWFGNkbbaupC6QELZ
-	LfQ0VoTUMDJjTZsS/2BbXxqCUKVRO6oxwWiUmW4PQa70LE85ecF1Mwi8orsdWwp/rYOe+oez8Ry
-	vcyWuezDFqKNCOrndqJhcOK5eKgtFaMY=
-X-Received: by 2002:a05:6512:3c92:b0:5c3:ab7f:4bc2 with SMTP id
- 2adb3069b0e04-5c50555f237mr731706e87.55.1796998169420; Fri, 11 Dec 2026
- 06:09:29 -0800 (PST)
+	id 1xc1if-00000000yzy-2dwG;
+	Fri, 11 Dec 2026 14:35:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Vpp2lzv9vAIhBwSIhCt7Y8mIdPlzSfr9MH/hf2RtMIarP2Ott4tvVFzz6lrBs9fjmkspvZ5VxuWaOwSKIwU32diT79LJCAYSua2SL15v5+6h1iMZjVzCXNMLS2lg8dilNGNVkPCbHpvXd09QF+eYIpJ4rdHM7775vewX3KBn7UOa8mNfM71BYWN3aUG2RsWAEo3r8WrbeUZGvXrJ7BgJ/SoNn1j0OFB6xVOI/VXgq/mKFw/a2HkgoxQoc7Pg7l1UQSrsMGkPM0VZZ2/9NoalFPzlKKKdPvEQkOl90d/mZwImruskw/HcWu2hbLETU8jQEDjix/bcr0lsjvngX0T1Lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=;
+ b=Akj8Sesx49Pwz7Od6Y+9PaJ4BJcNO8qcO2CdgTVg4X7nTxwwi2zyj+Ht3eJhqj0g1lzeT0ZJX+VBS+br060i4lGM3GB2484g2nBnOWi3hFoSPNuaHbl4AM2Bcg2vl/SOy0RYUHDvnX28dfiajRFkfr747RMYx/2DUV/bIB9uDO+QaVwnxxjhVgqa7Wcv7dt+OngNMKULucyY4IOH6lnnWZiH8IzTGl00OombTVBsdQnt938gCuoiU9inpVzEjpygO0ZGpa588EGf2dt5EdqsoqDHgx7OEL6l1gfGwNIZ3GTNVap66diLL7tolkUDS+wsxK4zblOGgP+K56VzdyRKvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UU81NYAea1C7y+z+Z7NurMhYE8TG1dYbvxHzqXXGnYM=;
+ b=Fcebq6hBzUywShRMSBpaN4opwLQgWaL6gK1GhlMv0YNbXzVgCMTDFABYIvysmVFaVCQSo/0wxamL1zysLiSQ2wwcP/LfeQlUui5/ciPXQ34p91mztQPbL+pvlbMvZXjXjHn4T5X8JOObUE6p7g1MMLTaMF8gByyQDGnepN0xboLgQqs/RQ21Meoq8nm2/AhWhMbSA+ul3YT+HgxZXV5pzMgeVLd8so7d3VtKV0jD9JtD2NZMGclGFJPqHf9pu6jKNLdiRez2xTdUXiYblXK2C5oabsiqVppbAG8G3jeEeaY6KTanMB7b8FxD6UhFLNOnxMGrCbT/6YFwANVO3jQcOg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GVXPR04MB10474.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 14:35:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 14:35:27 +0000
+Date: Fri, 11 Dec 2026 08:35:19 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Sean Wang <sean.wang@mediatek.com>, dmaengine@vger.kernel.org,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: mtk-cqdma: initialize channels before
+ enabling interrupts
+Message-ID: <axwKJzdCS4ev1_Pw@SMW015318>
+References: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
+X-ClientProxiedBy: CPAP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
-In-Reply-To: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 15:09:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
-X-Gm-Features: Aa3M54rcyvUCvU0tsgC2kVVNYJmK2h_LbpmnuPw6luWUxvhDE60m22MbD24KscA
-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
-Subject: Re: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-To: Shubham Paralikar <shubham.paralikar@mediatek.com>
-Cc: Sean Wang <sean.wang@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
-	Fred-WY.Chen@mediatek.com, Arnab.Layek@mediatek.com, 
-	linux-gpio@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVXPR04MB10474:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d2f1a13f-6616-4fed-ae88-63256ef4c49e
+request-id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Office365-Filtering-Correlation-Id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|7416014|22082099003|18002099003|10067099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|56012099006|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 18qJLWWmf/rkYgdpeA7AG+iz2qPOOVYKDBu4+AZoSNRd/urjg3i1OodXv9O/AqaYOGoy80t65R4yUx+tVzNiuRd0b4hHt7sGpXTDJIFi7NI7ZSf0g9MET4T+9RiN5trXdFbaupZm3FQZ9jqCanJj+m+dZNX5pSRx8rzua9AZVM/C2Uybeu8V0KViT1zlQ99eJILytqq6dBmm1ZrCBiq56VfhFD0lMqv7Xsb/lJGoRM4dCc/RSe029DQzX+wPNeNYh8s7+kVs1jEDanIxa3OMegyx98zx/W9S9M9T77y8r2IdLwA1h7dkHhXOScPtOS3lxT1XdZhSRZiJC0lTxH9rDgQOjwL70/KtNA9HshZm/6w4rZXJWSGDMT5ypHMZN3JGX6tuMIRxv0bv6A6qjCXPsxDIIEXFj/UU99KprSWU8oTv+Dd9fBjG7qjbBQga6hKLX7idsVXs+7kPcc1cVRvS97h6DjiJ+TKyewxJT2wmN4CbOxyyAXDcNU+qKTu6yAxVbizcS+NRXLHSGf4l3E45ZJ0yRQUbTMpJAE02eSZucwUKs6o1Ggye33iBc1JNexxAkabG6cMw02Gwmg9ABSXB1jx71Cz1Tk5fHC2JULsx+Pylk8U882DVneWXHsQblGBkNHHqAnXj3l6ovIj4Xi2rgCQmzULK6PzzQ85R/PrlUPM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(56012099006)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KdLyDf7EFZY2FijFM/VKt8eq2A07rJMEV/u41PtGgCETBZuyNyPtTPJfALGB?=
+ =?us-ascii?Q?wM4amO9YiQMO7V65nkCILxnrrURUBErpnIed/7wurpmpVbCciLiBRDfa4x8B?=
+ =?us-ascii?Q?lrZT9IcxcsNuUdToyN4PShl8vi+4wIeaRnq5HGHs2/uCoKAxQhSImIQvm1DX?=
+ =?us-ascii?Q?rz9Sn9iasgfb7dtlxi/BHDMxbDNABC601xDKsY8BUMlxxSvvwFMT+JWDM87z?=
+ =?us-ascii?Q?Ueo/CBtriDXHUAqEIPOTUlpiHQFuh60bJqKdFs5fFvS2Ve6zNibTnMTzX0hS?=
+ =?us-ascii?Q?KQ/t7nLoFDCEwrnLNhShW60f8gsoltDshnWE+UvhdqNRh47lCEaKKd9mDL7H?=
+ =?us-ascii?Q?C3s4bYY9wVYQ7dkQbi97baIU8LafiLu6XaOIDPf9XIADf81zZeUXNW7VGuV2?=
+ =?us-ascii?Q?3R26mD4ttVNHYM58UXMe5f/qIjIGFsCXkIO/J5xOAcEciiQ+IvTfbIns0iLM?=
+ =?us-ascii?Q?mJHrP6rjnCaSf351/pys7UWEatJBja6Ij0VmZxTJzN518FBbmqMtdgXDjcYR?=
+ =?us-ascii?Q?Tgx7tSmeZXobXgC4R1Nuuz8x7auwBluTViF0/fAxUU+vyT4/Eah1uBU3LR00?=
+ =?us-ascii?Q?8NZP76MHcMucL90gJit+xeNQbX524V+6HsAZHkHA5JCFcBM/prD7RyjEVx4V?=
+ =?us-ascii?Q?8VPITWXe6+4EtH3OyBB91oI12YqrhdhrQi4XFJpW9IbTlAJFL0/Gxb85QLbj?=
+ =?us-ascii?Q?d26kjw3n5uO5xfqaCcv/HR+XMi3++USL48HjExhbwL1aoojRhWd3RfPRjrav?=
+ =?us-ascii?Q?xJhG21C1Tdt1thY3cGiw5vquc5Psux64Srjr7QEiZOpZavrZhet3vEURZDt/?=
+ =?us-ascii?Q?9H80G8cGboSjxlzE3H3DUL+UZLI9tSo2jEG8Pp3Zc/1z1nG8iUFrj9ynk5xN?=
+ =?us-ascii?Q?1p2QIKS9aaMGi8E552TgURJJQU5iPBhjWHxc79tmgV7L8fL+n5hn3+aThynu?=
+ =?us-ascii?Q?glouHRCMCC1khkbuafIFIpkvEATXWnXKafmGxzxHhxD8JtN4bOgqGKsNlBQu?=
+ =?us-ascii?Q?nmqYyG/ricxHsmbxD5JvzRymhQmqIhYB4qsPf+/G4Ag5XGkcEtJnvT5sw7DW?=
+ =?us-ascii?Q?PXxyGdxVKO71+N8u4ieo67ru3tqP581Xdl8Ydl2LKglg21pwIabC/tAz01zp?=
+ =?us-ascii?Q?nEtKCEb3CY9wHGPmI7F5xUsFxWDFd3o7zx90uiSCsY+nCx4Ctx2YrmFCei07?=
+ =?us-ascii?Q?kWcOxUWz61hwjLfp2Puy7OQjAI/shiclqo0ErYUj0PYjXqayFJhvYI5eEKX0?=
+ =?us-ascii?Q?ayU6QSFPv2H9G9DqYoCwbAmnpfp9wYSKwW/2x71wePJgQTdxtMhSTHOn27R1?=
+ =?us-ascii?Q?MG/DdyjL+pZYxaF2byME25F8NLxP5Tyf9tD7SlN8imvWNX3ncmQC6DNAREzT?=
+ =?us-ascii?Q?Wf5Eluk3EHmWlAd9SoTiLxerfmAL+GeUf/UrOGTzmqHjGMMBNi+fIqsSSX26?=
+ =?us-ascii?Q?Yt+qCDa1kN2EtAsAiUaznslc+bCDV+q1eR78N9BjH1N2+xYOAML50Vqzt+w8?=
+ =?us-ascii?Q?vniDFj4AWSE6NpJcUS2jDrrBu8Mhxf6INGLs4iBfR0T4gvYRHGae5/oeX0nB?=
+ =?us-ascii?Q?9GH+0rhESUEllK/AVs+bTOBI+AYF+CoashJ1IFaoQIAmY4MdQt74pFZTPCNg?=
+ =?us-ascii?Q?3ix2k82SnPvXjkYvy+rBB/UmE/m0ep0RD12nx+H9Wyc4thBEPMmH6z4/BLE/?=
+ =?us-ascii?Q?4Exu6LxuCjLfCYn/NpdQ8/9ns2TX7CQd4ufieL/RhoV5749RvVmyR1rQ1W1T?=
+ =?us-ascii?Q?o8e3336WVQevtPnAkPf88UX8C+9po4w8ao7Ym20d49JTKsoHkBmD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28b53742-53ad-4383-9e2d-08df5793ffc4
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:35:27.4896
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: r3+iXE0ZSdMWrr1uqdUaYQUQr840P+m+zDugbOw65qU03tR7GeV8rov1xtk1j29jgqfDaOsxbuobr+bJKwdBY5xtMxidImrHI+Q7EQi7+KDOHf5qdKZcr/ZCCXx+wnYA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10474
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_063533_671700_F5A267DA 
+X-CRM114-Status: GOOD (  24.58  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,34 +139,82 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shubham,
+On Fri, Dec 11, 2026 at 09:26:07PM +0800, Yuanfu Xie wrote:
+> [You don't often get email from yuanfuxie@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> mtk_cqdma_probe() requests the IRQ of each PC inside the channel
+> allocation loop. When the first devm_request_irq() returns, the
+> remaining PCs have not been allocated yet and the tasklets are only
+> set up at the end of the probe. If the interrupt fires in that
+> window, mtk_cqdma_irq() dereferences a NULL cqdma->pc[i], or
+> schedules a tasklet whose function pointer is still NULL.
+>
+> Allocate all the PCs and initialize their tasklets first, then request
+> the interrupts in a second loop.
+>
+> The crash seen when the interrupt arrives during the window:
+>
+>  BUG: KASAN: null-ptr-deref in range [0x60-0x67]
+>  Call Trace:
+>   <IRQ>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock+0x31/0x40
+>   mtk_cqdma_irq+0xb0/0x1d0 [mtk_cqdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
 
-thanks for your patch!
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-First: look into what Andr=C3=A9 said: split up the patch it is way too big=
-.
-
-I have some overall comment as well:
-
-On Mon, Nov 30, 2026 at 3:21=E2=80=AFPM Shubham Paralikar
-<shubham.paralikar@mediatek.com> wrote:
-
-> MT8901 and MT8971 boot with ACPI firmware and both describe their
-> GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> SoC gets pin control, GPIOs or EINT interrupts.
-
-Is there a version of these SoC:s that do *not* have ACPI support
-so the drivers should actually have device tree bindings and
-.compatible fallbacks for that as well?
-
-Yours,
-Linus Walleij
+>  drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a stub platform device (hand-built OF node, virtual
+> IRQs, memmap register page). Injecting the interrupt right after the
+> first devm_request_irq() dereferences a NULL cqdma->pc[i] in
+> mtk_cqdma_irq() (3/3 runs); with this change applied the same
+> injection produces no warning and the driver registers. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
+>
+> diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+> index a7000608ddea..1c96879c0f20 100644
+> --- a/drivers/dma/mediatek/mtk-cqdma.c
+> +++ b/drivers/dma/mediatek/mtk-cqdma.c
+> @@ -824,6 +824,10 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
+>                         return err;
+>                 cqdma->pc[i]->irq = err;
+>
+> +               tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
+> +       }
+> +
+> +       for (i = 0; i < cqdma->dma_channels; ++i) {
+>                 err = devm_request_irq(&pdev->dev, cqdma->pc[i]->irq,
+>                                        mtk_cqdma_irq, 0, dev_name(&pdev->dev),
+>                                        cqdma);
+> @@ -868,10 +872,6 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
+>
+>         platform_set_drvdata(pdev, cqdma);
+>
+> -       /* initialize tasklet for each PC */
+> -       for (i = 0; i < cqdma->dma_channels; ++i)
+> -               tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
+> -
+>         dev_info(&pdev->dev, "MediaTek CQDMA driver registered\n");
+>
+>         return 0;
 
