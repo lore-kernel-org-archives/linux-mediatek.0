@@ -2,109 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879E5606A335
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 02:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E8F606A31A
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 02:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtkV6NUN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zhw4Jf8s;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AwGGuuqM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=; b=UtkV6NUNEGV0FO6c/hIdwDCMou
-	SvaRwsjlCtfV2n4RZzwFh+Ft7mWYBTwf5nQADo6NSeMzJXTJ/pWjQoXz/VFTD50BkygJH/Gg/+wKY
-	k5gA0rdqxPGHjVWoUiG9Q0wtltxyUasD2PMMEANapYe3DkAagVwf+auFX/T+XF9pVqeyUP4MNXh0E
-	jlroAS0hoZU4hpqjhaM6qAqqXnTrj5cCs/w+ngzSn7tFf9Xc/6UItKMq2TUlHVsxS+bexUBud9zm5
-	ByYnYTGCl9vK5ky0od+YRYcRPThQ2vCm0H/YekrVCzuhM/wH64vMUhCVmyZHi7eRccmMI2NhCCnu3
-	HXhCUmqw==;
+	bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=; b=Zhw4Jf8sGqdE6QmVyp/OYPles/
+	yvGZD/ZBdrJ/wK6PEhD5E6zwrTzfwboaaZA4Pzba+mrE+zu0+UQlmFotigd4c6eT8jP1iGPbDVxT3
+	ORLmd45J5LdlBa8IslsgLe83nc/jx9UeaCg+htJz2GXOOogDB3lSraQOZaqneKTrkj2NKkJyaNg86
+	pgapl0VsgmVVLHfOdurvlSCtkMnlEjTPeYVHDsxF6N3fMmmp0z/z1A+BM6n1pOJsXXPgVnMq/NzlX
+	oVtGbEv/yzOpFLuKpgsU77rDgCRXNJImWsCnJklhcJ1qJKq6SjB82TnkLfVIa2RTYf8DgYzyUtl5R
+	Gmcm/8xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbq8k-0000000H59J-16Po;
-	Fri, 11 Dec 2026 02:13:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbqEK-0000000H5R0-04qG;
+	Fri, 11 Dec 2026 02:19:28 +0000
+Received: from mgamail.intel.com ([192.198.163.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbq8i-0000000H58s-3LWH;
-	Fri, 11 Dec 2026 02:13:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E7C4B61103;
-	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796955219;
-	b=e9OnHlB/bCutsstnxxeeqYDUuNNZR5H1yMZLsLdPtPtw67iwhKhPvBYsdloHktYVBmpk
-	 LxlYn5pHIZiXbzmcQXQufwgpahpbd4ynt0d6nfhKVWhZEtic6NpY6dlsRZ/TwaLtXWHFS
-	 NuCTJgh63gQzP0mniSdK3cuk0uSxKa7gsj+P2ftcwnCdc4xFZn2WaQwbUQFgwyC2I0N4B
-	 RWW1DQySNbj2oP+PrbPv2TCWRLhYrND6RXDjCnktPVi6/MpE5SZe44adb7OIJ3zXctnZ9
-	 iiuEwHk1r+/RB/8F/Fu3JWPJK3tgkkovPwoKf09ZBPe3E/F1454t2z5vxTSAnwH0iKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796955219;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
-	b=GnuM9QsG0Pw4+EtUnre0X+4Bw2bbvYPXuex8IS1CWp/qPnqHD9gXwm9t4KZx2M3xdvaG
-	 NRj4LfTwVs852KNNd5u8ZrsVzOyqKwyJMWtC6TFkN2EjXmmPk9wJUSFoaq5CXy5owr1pg
-	 thOCm8yi9G4yZxteIfbtxdNd1G+GRRi1t65aARLS3VezTREE+m8GXC3FdUY3iCKpDwhSz
-	 /0daRQuDZKAJoO0xWoi1gdjfoCU1gwVufNvOB12PoCKQH7breK5P/Fh66SeVoSfY5jY2V
-	 CZxLYDXX134oOwiSJGrYGz1X0Ey2pUOS6skl4lPSBNiklaYHH+XBxoueQldCoQ8CHrQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 188841F0092B;
-	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796955219;
-	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=F0P5atp64NbP2x+csv69DvwjxMPGAVW80afm7bKhosA0bDP2SYsItevIMrq2ygcHY
-	 3iHAW67u3jsr/7aUC8CBJ/4EwF7YbrbA4uRbpiA4JWAsRF+KQZIJixqlnbYBFn1eV3
-	 WPbdgVEH/+PPQtRkyQfS07Ul3JWFDdcdxBepxZXUtzZkannf20KIcoU33lxdq7/SFS
-	 f+zKA+7thP40/KiHXBabsxj4yx2vOGN4kijrm7bE4mlqyFhfxDIW8dkjifdShzZap4
-	 QpzwrFZWDU/kbKSvmuyQWBwnL4yRoU9W+v/I6O/Tg1LLyNLLAA8I54aIkSiBR20Chi
-	 wNlq1VCJiQL7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A067252431;
-	Fri, 11 Dec 2026 02:13:38 +0000 (UTC)
-From: Hank Liou via B4 Relay <devnull+hank.liou.mediatek.com@kernel.org>
-Date: Fri, 11 Dec 2026 10:13:38 +0800
-Subject: [PATCH v2] drm/mediatek: dp: Order bridge detach before remove
- with a device link
+	id 1xbqEF-0000000H5QW-2BX1;
+	Fri, 11 Dec 2026 02:19:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796955564; x=1828491564;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=;
+  b=AwGGuuqMNpjul0Ktwc7rwnMMBfss+U1sg33YEQXJhp/xRgux3N+AbiPA
+   MU/+F/GwxumCK7MCPnpg2jXyFRh08sF7J9Rh7ZuHsoJEJvCrgb8PpX5Pf
+   D6DSSy96Cml990CzOZJVelBMq92igiQEKScRWDganyyId1Kc2smMu57N8
+   mPjevENzp/AtYEOjbZP1JUK6WsxtG+NpB9CFgNydxQ1LmduI2s6zP6x+5
+   gr3jgUqWzUrKhXFAHAfJYgsVQiZspmNVHRxM4fimy62cfnkUHtOTrvd3y
+   wV63r2gKTTiOFM/Qt9zxRzyZD+UfZpleVqs5+iwAnHuNmwI2PsUbmYhLk
+   w==;
+X-CSE-ConnectionGUID: Ww+se3uTSPC5UgVNag39AA==
+X-CSE-MsgGUID: B+Be5yDGSJmVQpePh9eXaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5988483"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5988483"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:19:20 -0800
+X-CSE-ConnectionGUID: P1v816XVTHC3bMBnT0kKWw==
+X-CSE-MsgGUID: cK7YcyVkThuIHdUv8ZwNKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15538219"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 18:19:17 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbqE6-0000000084N-3fQq;
+	Fri, 11 Dec 2026 02:19:14 +0000
+Date: Fri, 11 Dec 2026 10:18:55 +0800
+From: kernel test robot <lkp@intel.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	lgirdwood@gmail.com
+Cc: oe-kbuild-all@lists.linux.dev, broonie@kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI
+ PMIC Regulators
+Message-ID: <20261211100703.soZocjxc-lkp@intel.com>
+References: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
-X-B4-Tracking: v=1; b=H4sIAFFcG2sC/3XMQQ6CMBCF4auQWTumLbFUV97DsAA6tRNSwJY0G
- sLdrexd/i953waJIlOCW7VBpMyJ56mEOlUw+G56ErItDUooLaXSGNYR7YJ+scjxhRc3mF67RpE
- mKKclkuP3AT7a0p7TOsfP4Wf5W/9SWaJE0Rut66sRTa3ugSx3K43nYQ7Q7vv+BZQr7havAAAA
-X-Change-ID: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- CK Hu <ck.hu@mediatek.com>, Jitao Shi <jitao.shi@mediatek.com>, 
- dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Hank Liou <hank.liou@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796955217; l=2684;
- i=hank.liou@mediatek.com; s=20261126; h=from:subject:message-id;
- bh=VGRPbb0OLS0d/Psg8Uw6zSxehT+3JVjT3RiyQHtyzM8=;
- b=Ym0yIYb3QaRQ32vrQG73RpfubaSm+eL4p5YTBg8F/UxwPOvuA73+X9aoFBNiO/YJoOkU9xPiT
- 3jh9R4dyk+0CEEhBOc2UZoHHbdYUixGet/o8AnLUw70szBwX+VrtGA3
-X-Developer-Key: i=hank.liou@mediatek.com; a=ed25519;
- pk=oQN2zU+HMrJQgqX4bhL5CVRrBmac4amZ/53yK20L/6M=
-X-Endpoint-Received: by B4 Relay for hank.liou@mediatek.com/20261126 with
- auth_id=1646
-X-Original-From: Hank Liou <hank.liou@mediatek.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_181923_592022_F4031729 
+X-CRM114-Status: GOOD (  10.88  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,85 +91,67 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: hank.liou@mediatek.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hank Liou <hank.liou@mediatek.com>
+Hi AngeloGioacchino,
 
-mtk_dp_remove() cancels debounce_timer while the HPD IRQ that re-arms
-it stays enabled until devres frees it, so an HPD edge after the
-cancellation can re-arm the timer and let it fire after struct mtk_dp
-is freed.
+kernel test robot noticed the following build warnings:
 
-.detach already disables the HPD IRQ. Add a device link in .attach so
-the DRM device is unbound first and .detach runs before .remove, and
-cancel the timer in .detach once the IRQ is disabled.
+[auto build test WARNING on broonie-regulator/for-next]
+[also build test WARNING on linus/master v7.4-rc6 next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Fixes: 4652e95e7ea6 ("drm/mediatek: dp: Add hpd debounce")
-Signed-off-by: Hank Liou <hank.liou@mediatek.com>
----
-Make .detach run before .remove with a device link, and cancel the debounce timer in .detach.
+url:    https://github.com/intel-lab-lkp/linux/commits/AngeloGioacchino-Del-Regno/regulator-dt-bindings-Document-MediaTek-MT6373-PMIC-Regulators/20261210-111218
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-next
+patch link:    https://lore.kernel.org/r/20261210101219.9931-3-angelogioacchino.delregno%40collabora.com
+patch subject: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
+config: m68k-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/reproduce)
 
-Tested on an MT8188 Chromebook (Ciri) with a ChromeOS 6.1 backport:
-- unbinding the DP device runs .detach before .remove (checked with ftrace)
-- after .detach, replugging the monitor leaves the HPD interrupt count unchanged
-- suspend/resume (5 cycles) and monitor hotplug work as before
----
-Changes in v2:
-- Add a device link between the DRM device and mtk_dp in .attach so .detach runs before .remove.
-- Cancel the debounce timer in .detach after the HPD IRQ is disabled.
-- Drop the v1 change in mtk_dp_remove(), now covered by .detach.
-- Take the device link before the HPD IRQ is enabled in .attach, which keeps the error path simple.
-- Link to v1: https://lore.kernel.org/r/20261126-mtk-dp-hpd-irq-v1-1-0b8663980732@mediatek.com
----
- drivers/gpu/drm/mediatek/mtk_dp.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211100703.soZocjxc-lkp@intel.com/
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index 974c4fff6f..7730d91869 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -2329,6 +2329,17 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
- 		return ret;
- 	}
- 
-+	/*
-+	 * The DRM device uses this bridge until drm_encoder_cleanup() calls
-+	 * .detach. Make it a consumer so it is always unbound before us and
-+	 * .detach runs before .remove.
-+	 */
-+	if (!device_link_add(bridge->dev->dev, mtk_dp->dev,
-+			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
-+		ret = -EINVAL;
-+		goto err_aux_register;
-+	}
-+
- 	ret = mtk_dp_poweron(mtk_dp);
- 	if (ret)
- 		goto err_aux_register;
-@@ -2367,6 +2378,7 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
- 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP) {
- 		mtk_dp_hwirq_enable(mtk_dp, false);
- 		disable_irq(mtk_dp->irq);
-+		timer_delete_sync(&mtk_dp->debounce_timer);
- 	}
- 	mtk_dp->drm_dev = NULL;
- 	mtk_dp_poweroff(mtk_dp);
+All warnings (new ones prefixed by >>):
 
----
-base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
-change-id: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
+   drivers/regulator/mt6373-regulator.c: In function 'mt6373_buck_write_secure':
+>> drivers/regulator/mt6373-regulator.c:403:13: warning: unused variable 'key' [-Wunused-variable]
+     403 |         u16 key;
+         |             ^~~
 
-Best regards,
+
+vim +/key +403 drivers/regulator/mt6373-regulator.c
+
+   400	
+   401	static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
+   402	{
+ > 403		u16 key;
+   404		int ret;
+   405	
+   406		guard(mutex)(&mt6373_buck_top_lock);
+   407	
+   408		ret = mt6373_buck_unlock(map, true);
+   409		if (ret)
+   410			return ret;
+   411	
+   412		ret = regmap_update_bits(map, reg, mask, val);
+   413	
+   414		mt6373_buck_unlock(map, false);
+   415		return ret;
+   416	}
+   417	
+
 -- 
-Hank Liou <hank.liou@mediatek.com>
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
