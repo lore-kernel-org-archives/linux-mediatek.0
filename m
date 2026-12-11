@@ -2,108 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F2D606A329
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 18:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23358606A339
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 20:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oEBKvETF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8OkhLBC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sh5umhhc;
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=lobfSS+N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=; b=oEBKvETF8iQBmmbTbOw8d0ppF2
-	P7L97VtuQrTml9WRCZez1ZQLPxcV8lfPceIF8KjkwlRadxq+AxJfNPtapoGP/1+6q3+j/KKw5SJvk
-	iAMSjxqDPd6BdoS7LxnDyAJ3molcytQYGm/zh1ymJgLLJHnWurnU0ytdHTVR09S0RbLze3EG+jpGH
-	1rFA4BatQZnL2n/SITCkDT+Jm6RvhJ0JUVwkp3q5GbG7r082bw/L14H5lh9Kt3xbyrHbXORlMJiNE
-	wWsc0no/hp//5kMoDEoax1k13YPLm4C2TawpyXlvXSSblEUdfafkK7QI0VeaOOS2+/R45K79sD1hD
-	WRxJnHoA==;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=; b=Sh5umhhcsicAEcwwxk4S3cJPez
+	W09hdQ89nwQ80Jcojen+wrCw3xsip0quOC88t6WN1f8fVjLDV7Id6cqUYg4Mf2BEThtJeSIamjB89
+	zybZwOAX37f1svOloNYAki3NrAL4e9yunTagwYT5P0xXBWODTyov0+hfWofufnBBbBHI/I9oztqx8
+	tE+I91ffr87fPQiFgMnWsm5+4HKRZBh/cc2NqratA77gUK+G83mbkfxKExSlYTY1I4VV1Lzbz6wU9
+	oILykQ8GBq/ch2Ccu5vfn1v4ShAx9KnaO1bAt07gBY9Kqezh+dBuQJf+k/QqfslViqKSgHVoJaK9c
+	Sdg3eIFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Lj-00000001gXK-101S;
-	Fri, 11 Dec 2026 18:28:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xc7aP-00000001y2q-3YAr;
+	Fri, 11 Dec 2026 20:51:25 +0000
+Received: from dvalin.narfation.org ([213.160.73.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Ld-00000001gVV-44Bo;
-	Fri, 11 Dec 2026 18:28:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6A4D061FB4;
-	Fri, 11 Dec 2026 18:28:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797013681;
-	b=Ind2O3YknjzjaPiMLnfOCIIySKz7qRYtUa/vFi8OOGsehBmm9Q7Xpg5B2QEeAUq6CZh2
-	 rXq7LrTe5UrHp8fvEDn6QMjlJEG/xd+6Zcwf9bDZZQk5U3FdZy+dgGXaqr/Z3VfEkSVEl
-	 0OltGnyIydSRYPwFnPKDeWKzbY0D1r2r7TL+8NgZwNDuB3YVYoRE75NgvDY7BNjBn+A3a
-	 eCHcI9cOxtRbk7XSS3i/0Tx+aAWor1CRM2/d7AWeHkaa5vsUKtyKn3HigxPL96Bc1svnM
-	 b5K5jyeHbvbNsyO7B/hfkvENzfsmHSD2mactigS3qqkJJ4y8/7zGCzuR9cg+8uPBUMA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797013681;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=;
-	b=DrBe6D0Kj/88iANWLPxaNPxdWx1fS70pjPUMdk7UWNVAEM2XT4nHPKNyjV/ev8bFjBAu
-	 lATTJs0ouGIQtZTEeB43naZynRm8raFYXy4tGVBm7N3AHxPkO5S1p6K+XKtG1ye7v72GE
-	 LjFlbDavKv2qZrTHqRwppmt4OGs0OzsXDb5d/MPELbi9QiEnpI6OjSEF5noCWgETTfWu5
-	 VB4Nciy1sAgfvCn+2dgQJY6dpQkvUC0Az4Xrj8UfPQS63iIJfwhOvcAwg+qLVK8/FX0bm
-	 rdUiGslN4QLnppiLp7zTLzUe9Z7svANrU0rk8nU3ToA7a/amE6r7qF6aIGM1h25iQgQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D9BF1F01564;
-	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013681;
-	bh=6A6TKvhntpY06BAs3IsQmDyNdticMFszhKf2nTFgqO4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g8OkhLBC7woNE2/2dT6yilRCDVmQXdfyGI9+ybV0C90Lr9uaup7l7qfrfDP4O4C9E
-	 5dpVsMb+deIqcwIBWD2vqBGKfFiEgyKUKkK1hlXItMBaJWP9lVk+kUb4gNRpVxn9pB
-	 sOQy6L/mLAa/csCh1pD6ldupDFvnJrsNEyKeJxxlWZzzOdmWdW2M4voUSrtRNtytse
-	 mk5POKKY6VfMCiMqSpmw6yhZyE1wuYzCykCvOaOLXDFqvKmJ8mEPObuYrUcCN5UEbc
-	 149BukPwmlD5RJ1PB8TdhhgWwcOLC3XMSOlXbpun5WolAnyrWjSjg/Rg7os2yLz9nN
-	 IW5vUfRRiHo1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18355529A7;
-	Fri, 11 Dec 2026 18:28:00 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 13:28:01 -0500
-Subject: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
- before a PPE entry binds
+	id 1xc7aL-00000001y0T-0g7m;
+	Fri, 11 Dec 2026 20:51:23 +0000
+Received: by dvalin.narfation.org (Postfix) id 345601FE13;
+	Fri, 11 Dec 2026 20:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797022274;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=;
+	b=lobfSS+NGLFaWaT5Ef8apLBdTxznlWYSDZw0SOwMDg6lfV4M5KM8UJFYUWR15ZRkqqMr+y
+	2fuJ2bN8gqFgVvLSjW/oZc5KstoCvsRNas8aDcA3UsZx+sjMZJqy6FAERpffu3q6WDOpZt
+	2qDN2xT3obr9SefEQo+eSiwZxL09t8A=
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Cc: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, se@simonwunderlich.de,
+ Benjamin Koerner <bk@simonwunderlich.de>,
+ Harshal Gohel <hg@simonwunderlich.de>
+Subject: Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan / IQ
+ capture support
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+ <87bj6rsrtp.fsf@toke.dk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
-References: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
-In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797013679; l=2788;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=NcrsXhvSog3+56hYoDWL0T6Xg7zBTo08HOHV3OFcVMc=;
- b=XMZvMBKz2q63TMjBq2jf8cmgeZYL1IwAxJxOmibtba8I4SYf5KCLpD0r4eEwBTIbt6KrR3DJ2
- DaCrfxR1D13CraDrMrWhYuM3540BO2HyPsggKpNgTjQ2VooGada11yS
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; boundary="nextPart2333672.NgBsaNRSFp";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_125121_699496_6A53D9C7 
+X-CRM114-Status: GOOD (  26.29  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,80 +79,285 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: coderbri@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Brien Oberstein <coderbri@gmail.com>
+--nextPart2333672.NgBsaNRSFp
+Content-Type: multipart/mixed; boundary="nextPart2264199.OBFZWjSADL";
+ protected-headers="v1"
+Content-Transfer-Encoding: 7Bit
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+MIME-Version: 1.0
 
-__mtk_foe_entry_commit() writes the entry's body, then ib1, which binds
-it, and only then sets the MIB counting bit in its ib2. If the PPE reads
-the entry between the ib1 and ib2 writes, it forwards the flow's packets
-without counting them, and they are missing from the byte and packet
-counts the driver reports to the flowtable, and from there to conntrack.
-That lasts until the cache clear that ends the commit makes the PPE read
-the entry again, so only a few packets can be missed.
+This is a multi-part message in MIME format.
 
-Set the bit with the rest of the body, before the barrier that orders
-the body ahead of ib1, as MediaTek's own SDK driver does, so an entry is
-counted from the moment it binds.
+--nextPart2264199.OBFZWjSADL
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-The order also matters beyond this window. MediaTek's driver does not
-clear the PPE cache after binding a new entry, and a change that brings
-this driver in line with it would leave an entry read mid-commit
-uncounted for as long as the PPE keeps it cached. With the bit written
-first, no such entry exists.
+On Friday, 11 December 2026 17:30:26 CET Toke H=C3=B8iland-J=C3=B8rgensen w=
+rote:
+> Benjamin Koerner <bk@simonwunderlich.de> writes:
+>=20
+> > This patch has been tested on a board using the MT7988A SoC and MT7996
+> > Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+> > necessary). However, the patch should just work fine in the normal
+> > kernel tree.
+>=20
+> How did you test the affected ath drivers?
 
-The issue was found by an AI coding assistant (Claude) comparing this
-driver with MediaTek's SDK driver. It has not been triggered, and no
-reproducer was written: the window is a few stores long.
+The ath drivers only seem to have naming changes which don't affect the cod=
+e.=20
+Build test should be enough:
 
-Tested on MT7986 with OpenWrt's 6.12 kernel, where this patch has run
-with other fixes to this driver. Newly bound flows were counted as on a
-kernel without them: 20 flows at 20,000 packets a second each had
-101,800 to 102,200 packets counted 5 s after starting. Build-tested on
-net-next (arm64, W=1, no new warnings). In the generated code only
-__mtk_foe_entry_commit() changes, where the ib2 store now precedes the
-barrier and the ib1 store. No kernel selftest covers this hardware. The
-patch and this message were written with Claude.
 
-Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
-Signed-off-by: Brien Oberstein <coderbri@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_ppe.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+$ git clone https://github.com/nbd168/wireless mt76
+$ cd mt76
+$ git checkout -B patch-base 07b9638ec2cb817327f1ef13e1cb1e5e56de743d
+$ make allnoconfig
+$ cat >> .config << "EOF"
+CONFIG_DEBUG_FS=3Dy
+CONFIG_NET=3Dy
+CONFIG_NETDEVICES=3Dy
+CONFIG_WLAN=3Dy
+CONFIG_WLAN_VENDOR_ATH=3Dy
+CONFIG_CFG80211=3Dy
+CONFIG_CFG80211_DEBUGFS=3Dy
+CONFIG_MAC80211=3Dy
+CONFIG_MAC80211_DEBUGFS=3Dy
+CONFIG_RELAY=3Dy
+CONFIG_ATH10K=3Dy
+CONFIG_ATH10K_DEBUGFS=3Dy
+CONFIG_ATH10K_SPECTRAL=3Dy
+CONFIG_ATH11K=3Dy
+CONFIG_ATH11K_DEBUGFS=3Dy
+CONFIG_ATH11K_SPECTRAL=3Dy
+CONFIG_ATH9K=3Dy
+CONFIG_ATH9K_DEBUGFS=3Dy
+CONFIG_ATH9K_COMMON_SPECTRAL=3Dy
+EOF
+$ make olddefconfig
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ git checkout -B patch
+$ b4 shazam --single-message 20261211-spectrum-scan-v2-1-7026ec84466e@simon=
+wunderlich.de
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ ./scripts/objdiff diff patch-base patch
+# no output - no changes in .text, .data, .rodata, modinfo, ...
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index 962d8ab2b216..e803896f36d8 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -634,8 +634,6 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
+
+Since nothing was changed in the resulting binary, there are no behavior=20
+changes. If there would be something (like a swap of type and length in the=
+=20
+struct), then you would see a output like:
+
+$ ./scripts/objdiff diff patch-base patch
+[...]
+@@ -648,7 +648,7 @@
+ :      3d c0 00 00 00          cmp    $0xc0,%eax
+ :      0f 87 6e 03 00 00       ja     be1 <ath10k_spectral_process_fft+0x3=
+f1>
+ :      8b 75 08                mov    0x8(%ebp),%esi
+=2D:      c6 85 d4 fe ff ff 03    movb   $0x3,-0x12c(%ebp)
++:      c6 85 d6 fe ff ff 03    movb   $0x3,-0x12a(%ebp)
+ :      8b 17                   mov    (%edi),%edx
+ :      8b 47 04                mov    0x4(%edi),%eax
+ :      8d 4e 1a                lea    0x1a(%esi),%ecx
+@@ -660,7 +660,7 @@
+ :      0f b6 4b 09             movzbl 0x9(%ebx),%ecx
+ :      0f b7 f6                movzwl %si,%esi
+ :      89 b5 bc fe ff ff       mov    %esi,-0x144(%ebp)
+=2D:      66 89 b5 d5 fe ff ff    mov    %si,-0x12b(%ebp)
++:      66 89 b5 d4 fe ff ff    mov    %si,-0x12c(%ebp)
+ :      80 f9 28                cmp    $0x28,%cl
+ :      0f 84 a9 02 00 00       je     b58 <ath10k_spectral_process_fft+0x3=
+68>
+ :      80 f9 50                cmp    $0x50,%cl
+[...]
+
+
+
+Also something more esoteric (change in modinfo section): "Boots up in fact=
+ory=20
+test mode"  to "Boots up in factory test modf" would be visible:
+
+
+diff -Nurd .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis =
+=2Eobjdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis
+=2D-- .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis      =
+ 2026-12-11 21:15:19.378148618 +0100
++++ .objdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis       2=
+026-12-11 21:40:35.106739983 +0100
+@@ -3974,7 +3974,7 @@
+ :      74 65                   je     130 <__UNIQUE_ID_modinfo_563+0x3f>
+ :      73 74                   jae    141 <__UNIQUE_ID_modinfo_563+0x50>
+ :      20 6d 6f                and    %ch,0x6f(%ebp)
+=2D:      64 65 00                fs add %ah,%gs:0x74(%ecx)
++:      64 66 00                data16 add %ah,%fs:0x74(%ecx)
+=20
+ 000000d3 <__UNIQUE_ID_modinfo_564>:
+ :      61                      popa
+
+
+
+
+But it would have been nice when the spatch [1] would have been provided as=
+=20
+part of the commit message. Something simple like the attached one can be=20
+applied with
+
+spatch --sp-file spectrum_capture_tlv.cocci --in-place --include-headers \
+  --dir .
+
+
+Together with the actual manual changes, it is creating exactly the commit =
+you=20
+see here.
+
+Regards,
+	Sven
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="manual-changes.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="manual-changes.patch"
+
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 11 Dec 2026 21:24:30 +0100
+Subject: prepare move
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4d56a30eb0e7f03eea4d72fa61e2481df8e06a11..65e7307dff4a361ed7246d52f1612ea38fe961ea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
+ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	net/9p/
+ X:	net/batman-adv/
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb04c2dd1160b4c4f6b8184a7ac18fa..ae3bdb3b47ba7a38fa0f22da4f179ec2390be2ca 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -14,6 +14,8 @@
+  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  */
  
- 	hwe = mtk_foe_get_entry(ppe, hash);
- 	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
--	wmb();
--	hwe->ib1 = entry->ib1;
++#include <net/spectrum.h>
++
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
  
- 	if (ppe->accounting) {
- 		if (mtk_is_netsys_v2_or_greater(eth))
-@@ -645,6 +643,8 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
- 		*mtk_foe_entry_ib2(eth, hwe) |= val;
- 	}
+@@ -25,27 +27,6 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
  
-+	wmb();
-+	hwe->ib1 = entry->ib1;
- 	dma_wmb();
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+ 	struct fft_sample_tlv tlv;
  
- 	mtk_ppe_cache_clear(ppe);
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ef47d9aa119e7af5651d1b652c0985eae71a2c0
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: ISC */
++
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
 
--- 
-2.53.0
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="spectrum_capture_tlv.cocci"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="UTF-8"; name="spectrum_capture_tlv.cocci"
+
+@@
+@@
+- struct fft_sample_tlv
++ struct spectrum_capture_tlv
+
+--nextPart2264199.OBFZWjSADL--
+
+--nextPart2333672.NgBsaNRSFp
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxxiPgAKCRBND3cr0xT1
+y1GIAQCLRjDWXGDpIZ0+LMsrjjfgzvxHCyif9d5iTHfpMAqerQEAsACcAKYcLJl1
+/KiSFZzZejD4kSE/xkIT541TRVyLaQI=
+=v4m2
+-----END PGP SIGNATURE-----
+
+--nextPart2333672.NgBsaNRSFp--
+
 
 
 
