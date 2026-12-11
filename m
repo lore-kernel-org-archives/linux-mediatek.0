@@ -2,66 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88D3606A329
-	for <linux-mediatek@archiver.kernel.org>; Thu, 10 Dec 2026 22:07:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E694606A31D
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 00:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pUgi22HJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wG2JzKmi;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=m/uZoO0R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=; b=pUgi22HJ/40DiP1DPbM6a798V4
-	+RMyjEND5mTOfR+79I3r3jfLBh6sEkOvur8Eh9Rd5J3OHYiuEwE7dXtb6+iX1Pvr2BYoDbsUrxvwy
-	BMHDxMn39aJfNSQfNCxM0ZO5P7yrFcVB041+Ue2F9+jhqr8YtFyX0Z6bTy03n/xLwFc0EFO449ukB
-	U1EpcRfZjvOJAm9gBT5ghciniI5XDwPZYJ8eB8RZNkB1WyAalQAYBfhCCx3igSZ6wMHwh4qF0nYs9
-	jCE1BZuBUEKxMmiGMM3rq2OM85luUIi+8irMBbkoVMYoi+CMGIEBZpZRkc7mA8WFJepoeIGGpPX/7
-	uoGtgdzQ==;
+	bh=jD3x36dXTEi8VFhEpf+NKvCQgFl+FpUuIx+0CK2NkGA=; b=wG2JzKmiYsFRdDlAfuNZxB7ZLv
+	MWokJzPBJUMxtHb/KiXQYS7147ogK/ISKsgoYli6QZ/uC0A8zOfQXJ1M3OGyiWts5elDJxRdc1XEs
+	XbAMhU5bJqytS1K4mv7yA60bO1irSXrFGywhoGIZ8VeAV7HuFltmjl46WSBG9wmYo0fwH0QFx6E0W
+	43VYgxQoAUn9+iWSDg0IWstpCJ2Atulzd2mWFENaeif+Maz3+0Tqt5VXJbiyGMNNfcvMAGqdq0S5u
+	hQx4pVMc4fCYr/x1C+maFaYpdqmx1kP+GmW0TipK2yfGqRM9t1X7qi9uMnuoIJMcIn4777moHxSbQ
+	XdFhSKVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbmHx-0000000GlNG-0RYZ;
-	Thu, 10 Dec 2026 22:06:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbomp-0000000GwgX-03MU;
+	Fri, 11 Dec 2026 00:46:59 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbmHv-0000000GlN3-2uwX;
-	Thu, 10 Dec 2026 22:06:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9AF3160118;
-	Thu, 10 Dec 2026 22:06:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A541F0092B;
-	Thu, 10 Dec 2026 22:06:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940414;
-	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WdPyjhr0C8agDdyX9Kpswb9JyEpSK1oPGJMVRGEwNgLmsr7lBrhheByMlsR2e0CvO
-	 +VJEwObVVMbTQoTqRg3nZA05lVeGHEJJLW0tUrTBPZHy/4NzIligsgzUjaJfiOkBgg
-	 2BXxZ8UZ96oagBDKjfFf91ZfdXde+ZuDE13SfUJFkQTbBuVi3lqhU9uU0CNIcXuolb
-	 Rl3CCx+0k/HM5z5aSuItgLzWU1Jxv64jrEVg/FTSF6MUiTixo6GiXjhi1jgG8Drjxl
-	 urH7R2SZN6mHkoOLZ8XDuMtROKTF+TnTVxyYi5YII/joPuialR7XT1c1ltn/uee0vE
-	 f2ALrgJKn21rw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, kees@kernel.org,
- gustavoars@kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
- kernel@collabora.com
-Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp
- Interrupt Crossbar
-In-Reply-To: <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
-References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
- <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
-Date: Thu, 10 Dec 2026 23:06:51 +0100
-Message-ID: <87bj6shjt0.ffs@fw13>
+	id 1xboml-0000000GwgE-3ce6
+	for linux-mediatek@lists.infradead.org;
+	Fri, 11 Dec 2026 00:46:57 +0000
+X-UUID: 59283ec4f4fc11f1a170bf5142e12a73-20261210
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=jD3x36dXTEi8VFhEpf+NKvCQgFl+FpUuIx+0CK2NkGA=;
+	b=m/uZoO0RBPEy4bpWdRZf/nwacf/yNxUUrLt2Z8RWPbjxlK9v8f6nfNYRi/wCjca0C6a9DE1OkLBpw0U6NrVX9/pRDkJyF2lVRhFK4QxK5UMA3jJUDqjOLHr/S/bw9RS8wVxGrJ1jZc86lY3rTMYDDfrgwgYZN604FST0u2EC2jI=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:b0664f95-6b93-4053-a87a-ae53999ce779,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:48572dd4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 59283ec4f4fc11f1a170bf5142e12a73-20261210
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw02.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1843624977; Thu, 10 Dec 2026 17:46:48 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 08:46:46 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 08:46:46 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Evan-ym.Li@mediatek.com>, <jb.tsai@mediatek.com>,
+	Evan <evan-ym.li@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
+Subject: [PATCH] wifi: mt76: cancel CSA timer and work on interface removal
+Date: Fri, 11 Dec 2026 08:46:45 +0800
+Message-ID: <20261211004645.2080614-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_164655_950155_0B546060 
+X-CRM114-Status: UNSURE (   9.12  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,192 +86,65 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
-> +/**
-> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
-> + * @hw_src_id: Identifier of the routed Hardware Interrupt
-> + * @in_use:    Tracks whether this slot is used
-> + */
-> +struct irq_mtk_vdisp_slot {
-> +	u8 hw_src_id;
-> +	bool in_use;
-> +};
+From: Evan <evan-ym.li@mediatek.com>
 
-Please read and follow:
+Both drivers initialise the per-vif CSA timer and work in add_interface,
+but removal does not drain them. Channel-context unassignment only
+cancels them while csa_active is set, and the callback is disabled for
+firmware without CNM support. A pending timer or queued work can therefore
+outlive removal and access driver private data after mac80211 clears,
+reinitialises or frees it.
 
-       https://docs.kernel.org/process/maintainer-tip.html
+Synchronously delete the timer before cancelling its work in both
+interface removal paths. Do this before acquiring the device mutex
+because the work also takes it. Keep the existing CSA abort and
+channel-context cleanup for earlier cancellation.
 
-> +/**
-> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
-> + * @vdisp: Main driver structure
-> + *
-> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
-> + */
-> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < vdisp->num_slots; i++) {
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
+Co-developed-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Evan <evan-ym.li@mediatek.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt792x_core.c | 3 +++
+ 2 files changed, 6 insertions(+)
 
-        for (int i = 0; ....
-
-> +		if (!vdisp->slots[i].in_use)
-> +			return i;
-> +	}
-
-> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
-> +				      unsigned int nr_irqs, void *arg)
-> +{
-> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
-> +	struct device *dev = vdisp->dev;
-> +	struct irq_fwspec *fwspec = arg;
-> +	struct irq_fwspec parent_fwspec;
-> +	unsigned long hw_src_id;
-> +	unsigned int gic_irq;
-> +	unsigned int type;
-> +	int slot_idx, ret;
-> +
-> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
-> +	if (ret) {
-> +		dev_err(dev, "IRQ Translate failed\n");
-> +		return ret;
-> +	}
-> +
-> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
-> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
-> +		return -EINVAL;
-> +	}
-> +
-> +	scoped_guard(raw_spinlock, &vdisp->lock) {
-> +		/* Find a free slot in the crossbar... */
-> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
-> +		if (slot_idx < 0) {
-> +			dev_err(dev, "All IRQ slots are full!\n");
-> +			return slot_idx;
-> +		}
-
-That slot search does not require locking. The core code serializes all
-allocations through domain->root->mutex.
-
-> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
-> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
-> +
-> +		/* ...and finally keep track of what gets allocated. */
-> +		vdisp->slots[slot_idx].in_use = true;
-> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
-> +	}
-> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
-> +
-> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
-> +
-> +	/* Crossbar successfully set to route the interrupt, wire it up! */
-> +	parent_fwspec.fwnode = domain->parent->fwnode;
-> +	parent_fwspec.param_count = 3;
-> +	parent_fwspec.param[0] = GIC_SPI;
-> +	parent_fwspec.param[1] = gic_irq;
-> +	parent_fwspec.param[2] = type;
-> +
-> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
-> +					    &mtk_vdisp_irqchip, vdisp);
-
-Setting hw_src_id as the hw_irq number at this domain level is
-wrong. The source ID is provided by the caller, but the "hw_irq" at this
-domain level is the slot index which is used to set up the routing
-entry. That's what this domain is about, no?
-
-> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
-> +				      unsigned int virq, unsigned int nr_irqs)
-> +{
-> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
-> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
-> +	unsigned long hw_src_id = data->hwirq;
-> +	int i;
-> +
-> +	scoped_guard(raw_spinlock, &vdisp->lock) {
-> +		for (i = 0; i < vdisp->num_slots; i++) {
-> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
-> +				continue;
-
-If you use the slot ID above then you can spare this walk because you
-have the index ready.
-
-> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
-> +		bool anything_in_use = false;
-> +		u32 val = 0;
-> +		int j;
-> +
-> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
-> +		     j++, slot_idx++) {
-
-So this happily keeps going through num_regs even when the second
-condition is false. 
-
-> +			u8 src_id = 0;
-> +
-> +			if (mtk_vdisp->slots[slot_idx].in_use) {
-> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
-> +				anything_in_use = true;
-> +			}
-> +
-> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
-> +		}
-> +
-> +		if (anything_in_use)
-> +			writel(val, mtk_vdisp->base +
-> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
-
-That code makes my eyes bleed.
-
-> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
-> +				      const struct irq_mtk_vdisp_pdata *hwdata)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct irq_mtk_vdisp *vdisp;
-> +	struct irq_domain *domain;
-> +	unsigned int slot_num = 0;
-> +	int i, ret;
-> +
-> +	/*
-> +	 * Find the parent domain for creating the hierarchy later: this is
-> +	 * done before allocating the vdisp structure to avoid continuously
-> +	 * allocating and freeing, as that's practically the only thing that
-> +	 * is more likely to fail in here.
-> +	 */
-> +	domain = irq_find_host(parent);
-> +	if (!domain)
-> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
-
-Above you have a very elaborate 'anything_in_use' and here you use the
-most neutral name 'domain', which made me blink when looking at this:
-
-> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
-> +						    &irq_mtk_vdisp_domain_ops, vdisp);
-
-It's correct code, but intuitive is something different.
-
-> +	if (!vdisp->domain)
-> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
-> +
-> +	register_syscore(&irq_mtk_vdisp_syscore);
-> +
-> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
-> +	if (ret)
-> +		return ret;
-
-That ordering of register_syscore is clearly not intuitive either.
-
-Use devm_irq_domain_instantiate() and you can provide init()/exit()
-callbacks for the domain in irq_domain_info() and stick the syscore
-handling into them.
-
-Thanks,
-
-        tglx
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 387e0b898661..155c0cfe626b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -536,6 +536,9 @@ mt7925_remove_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
+ 
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
++
+ 	mt792x_mutex_acquire(dev);
+ 
+ 	if (dev->nan_vif == vif)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+index fc96ea5805c5..87ca1098d9d9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+@@ -325,6 +325,9 @@ void mt792x_remove_interface(struct ieee80211_hw *hw,
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
+ 
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
++
+ 	mt792x_mutex_acquire(dev);
+ 
+ 	mconf = mt792x_link_conf_to_mconf(&vif->bss_conf);
+-- 
+2.45.2
 
