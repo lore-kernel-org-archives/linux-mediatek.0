@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81358606A325
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 01:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904E2606A31A
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 01:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VdHdQ9dK;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syMUZM0T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CZ3BqxzG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ywvBFUId
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Vu9XKqDp0LP6uGK5xUuP361pu1vusz2m9ncOjKVpz3M=; b=VdHdQ9dKIjaPO8
-	w89wSpr281apKECtMZ7xMeCKs1U+c5+cDSirrdDIObYzPFfTMwlcVw85Qx5tJQ5pNWaxzflKv/CEx
-	CCHu6pBmwWXWOd6UYipz1BgNI/dtTr4PxvI1yhXkXcs/u89CnIrgkACJQHVIKXjyN8qHs5fYYUAnO
-	eIV5fk6nLvR8d7wwsTceFOw6B7Kdl0l7JJmk0WR0JJJRHJELA5Om+x8hw3+6psd4Mu1M15yVGMa8W
-	Q4FJcKgppqYjafmBdICh/KsLMu9KPCOu6S9N75bo9SmaxjjmCAQofEBbbXYIN69vbXBun7B666sgv
-	DbOtutB7LThX2j3R2rXA==;
+	List-Owner; bh=gP2gQeOEWaxoCh/aOR36DjBnwqsSV1hvbBV7wVxUwVQ=; b=CZ3BqxzGHNY536
+	A6Qt3a0LUwje2iUm39Ujj0Bj/5b/ufskV3j06mzUC3gRHU3KRudIGx7ma1JAIuJataqf5ZsvdLFau
+	xr4/p1f9qzUSs6wNloM24ezfEVLNQRgyIc0BKiFnh2aLi9BJlICG6P6rGMw7UmaYVS81FgTWNoItw
+	GXMko5SX3TziwEB4uZvL4+7Bz5Oxr0jbNe0wzZfB1vDV228JLdr899xeNtZ9tcdpFDmYKdDmTxM7a
+	E7mCpBjWoSNOomkNZlEHA/pixaEQnE4FQ0mH7ji2uIhUSupSkZjizcVGd88NcWrTHseFZ6ndHNx59
+	BMustT/xRml7dBwDPUIg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpln-0000000H2tn-0vIA;
-	Fri, 11 Dec 2026 01:49:59 +0000
+	id 1xbplp-0000000H2vG-1Dur;
+	Fri, 11 Dec 2026 01:50:01 +0000
 Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbplk-0000000H2s5-3S0z
+	id 1xbplm-0000000H2tN-3zIZ
 	for linux-mediatek@lists.infradead.org;
-	Fri, 11 Dec 2026 01:49:57 +0000
-Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-389abda70cbso278256eec.0
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 17:49:56 -0800 (PST)
+	Fri, 11 Dec 2026 01:50:00 +0000
+Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38747f42472so611606eec.0
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 17:49:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953796; x=1797558596; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796953798; x=1797558598; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vu9XKqDp0LP6uGK5xUuP361pu1vusz2m9ncOjKVpz3M=;
-        b=syMUZM0TP5HoIC65BCRSNYY51f9cAUraQ+p3M34mnWnQqp1C8O0lCQU3hkJdXgk7s7
-         66zpTwtpYsNcQWMWe0UA1nUcHK1EN40rwrIBt4GcO8QUbG01iMVYnXl6k+3BXq/G/wjo
-         0pOBY9TnnrFurfpdB33fN378QXcDK6XEWp4PwRx0RG1CeXPc+po8BH5PbxVx2JdZw51n
-         jqlf3KU7tTA+X02dz1Jd+ExE7PMiqCRKkrNIMGiyewuu20/cu1xHNEITN1bRytdgYK4S
-         rjgu+5fMrHUj3DlJltlFIH3gO9Sv8nKZm6/7s8tYarGts+Vc8/aVeQScq0DkyCKb+2lr
-         PMvQ==
+        bh=gP2gQeOEWaxoCh/aOR36DjBnwqsSV1hvbBV7wVxUwVQ=;
+        b=ywvBFUIdSH5mIZENhg/jnmz9kiCuHbiTuLGk/BPwTlxKhVgJZv+0h8TUwUBGetPTPp
+         0yVCYWzPljjNB3G+C4aYY0taMDmIjFvQH2Z0uufeS+CWGc7EMpXn637wpJaGv2fyrvVq
+         VBaPXcFCSk9nKFJ4nt0BctDpffK8JNsTEhiJ8RwkpqlTVeOzH4x+skhxQuJ00LxnT2jg
+         36tDAzahPcwm3RWcITOYy20S1O1rpqatR+a+SbuUrVqi3jhi6/BctZln14Z3HBAZh8k8
+         N8HBn2MSz7vf2HVZA+GkBsHJLTdbmnBPcwJSbtAEjkivUOPQUv5RYK4tr5JERQKqGEbA
+         InJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953796; x=1797558596;
+        d=1e100.net; s=20260707; t=1796953798; x=1797558598;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vu9XKqDp0LP6uGK5xUuP361pu1vusz2m9ncOjKVpz3M=;
-        b=g+ibUYH7VPbCHNDDcwNtv9l/fEdH1SJW3skodIzu+DdQASA01N5ZAaYchZHZbYXsXE
-         +qeDdS5Fbtee4i34gS7nPxTnSNME9Xi0EiqrhF1Tp3o6trwDVsc6f/2NTQrmfbyDaERO
-         uBltcL8Y3/wuZ+74DiJcmCHL03KaV6Btv2c6SQ3iHkl9qNoC760CrXdAq6X9nUArsxMa
-         +JOGJd8LbXdUo/UyE7MC2gzCekK5RbfvMe5u6L199ivcqgV1AmHjcLxrL1dPZGzDuipe
-         ka+A5F/pLjgFP65b43PNCWMW61iVn2PNxHHXCuF9g8Zh8dMioIYoZlzPyQoPtr1ACVui
-         88jA==
-X-Forwarded-Encrypted: i=1; AL+hErF30Hqw0fbsO9btln+x4Uue86fb9l19BVm5LP/HIduvSBZUqkKKd8GBS2jTWrcznxR9TgObR2Qoc1DsKZcGUg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGb0JmfAMornQRtrSpiEd0ayvYUuyryNr3ve9EZ8KGYlfpKfbPt
-	BIc9JeQK8uXxP7oMkgEWGvyd+OwKEa6xltLCvGCc/lPUPYLBtGkRPtsL
-X-Gm-Gg: AZFdTZdIb+MSdQFHDszb3sGN8Oc66pPBF3epas3q+GElypMDspKMc57tW5JtUo3F1Hy
-	CUJCqCX73aWLRuH7HTHttp2rMNj/gc1UqUWFMYg5dzQaM8QwZIgRfnfjctq/CM2Gyqc4nWONTiS
-	WAoNHlGzrB3VFyT2reoucEEUltBgejBo3uxKt9/l3BoqWIRnsDzbKWUJp34ntc1yRH5I5oqYa16
-	DxjNte3aAD+c2A9WVd2FFuSNkp80n0WqWmYL/ikZhoY0JA6ZzZKkJWYA20mgcp7P2DG7pOqwM1c
-	TjryBpORgoZpxZmQrl6xeWZBKz4nG79oTFl1rzDlXGsg/1ceL8peYq3E1F5Mt8Za/QyVupbNrpL
-	BalP4IA1KDffOZmlxVHxdwcYAB0hkaQ4XM7m64d4SeSUfoHHuUEXjzlkG7f1Qot1Q+NOQ069YZw
-	A6jbtAPVHqn5QL9VzXFoeTdE/vp4bfCjiKGliFTC0VZJUJv46QPrZpMZgiv1VSSAuirjr/6pFP4
-	fTawr6m6eok+tdRiD6kTIeD8BU218gfDM5+YOFGI8wE6X2xdoee4Zegu0Dd1l9AyZg3W2QgKSku
-	HvHSxUo1JLn//XUE5OcElXkrkjxrMeUFYHxE
-X-Received: by 2002:a05:693c:2d81:b0:386:9b9c:ef1b with SMTP id 5a478bee46e88-389e34ddb72mr986310eec.3.1796953795593;
-        Thu, 10 Dec 2026 17:49:55 -0800 (PST)
+        bh=gP2gQeOEWaxoCh/aOR36DjBnwqsSV1hvbBV7wVxUwVQ=;
+        b=AYkAD0vhP/J0TrrGGmtb8JMTrVpqi1Pm0iifQDM+52aOaSa74ZhcJNRpdvDfljMmPT
+         iZQoieQsfMytykJY6Y0hjL0RojVfsfeR8vBNTkCctroqNa5E6HEIDCPT7uOKMpAO+dN/
+         jvEmyO1eokgVg+9sOU4ICKaiDOaSF4RzO8HjL84A0qOXnJt1xcrQKG4svixqpgQU1uSy
+         bn3WfRyscyOlxTQSuLZK7gb8Z7jAjZ9VJy0nJoNmXEhPNzmxioLxe8G9BRSWPQFpxvue
+         U33tqrXQBK62w+9uAOuz+VM2vmmtMRO1y3Omyv7Rn4HXJqqiFPHV/xySM90hur6GRQyc
+         dVTw==
+X-Forwarded-Encrypted: i=1; AL+hErG/3StobsOrOcPP5V4VlgqTK7SDctHKwr+f75LRt4d2Ffg6t2DtOMzWVWu0JT/eROgSTA6gxhVhCK7kf1Qdng==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEYWi/9UyFC9WoqqVu/TanFMG5rUWnfFDxjdXXPoplUnDdTrXjl
+	qlyzOza+k8HEeqFeft2xilca/GYYVznMywBH6KwjzxFcC/dsbYc17plMS09tHHJF
+X-Gm-Gg: AZFdTZerIa8yD8ujeCqNeIuzEQm1yU6OMJVY6Z4GQBYYFDzMfpDJxDO5fBTCd1JzZJH
+	///dpAUO3oR9BQgAIn2b8rRQodMSk504I98R6Q8qxc8fwL8nRJGcJGvlnKmDkexzbpYwMwbwZVy
+	QOgtq5Ib6JbsPfsYnf2Zv4EsFBvX62jKuYjMd+UG5SPclt0q8mrza2SDwMsA2ZKnQEn4xl7+61U
+	B7kcd69VqLuJqt5hzFewxdgdNcx/9r1LrD6YQIfFKaVokW9haA1+eO99n7EmQ34SAeBBvymIiD8
+	BZ4K80wMrXbjtFavUbOoPJVAmIK09H0vcBBy7n559Kqk2sM+VF6DWQlrDany86rtbRkNJ/H3Bt1
+	Ire7iY20NKumWMS7ZSJzYBxyPkkJI1SuvAeCho70xtnTW0o8R6zNM/WT2Tg/m4uzfTAU8emy6Pw
+	nDOciTIPm5Ur2CVPnu+VoweQlvbEtSY8wv3BEYxQsLhEyeNtsNVQU5hkWuU3oG6fz47pChnKjkw
+	4NfU2wf/HlKLf+C3+e0JQZFdNj3mTnKPqqXTORdz9yeyQgdLorN0NEabn6aAc9XkmnLCvIzycRQ
+	Z2G6PpXUqhxaSuSfDciIAe88lqUsj2qQvUZi
+X-Received: by 2002:a05:7300:1894:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389e35db59dmr956889eec.13.1796953798247;
+        Thu, 10 Dec 2026 17:49:58 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460526sm808354eec.2.2026.12.10.17.49.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460526sm808354eec.2.2026.12.10.17.49.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:49:55 -0800 (PST)
+        Thu, 10 Dec 2026 17:49:58 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -81,9 +81,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH wireless 1/2] wifi: mt76: mt7996: synchronize HIF2 index and list removal
-Date: Thu, 10 Dec 2026 17:49:46 -0800
-Message-ID: <20261211014947.2958579-2-yyh94306@gmail.com>
+Subject: [PATCH wireless 2/2] wifi: mt76: mt7996: balance HIF2 device refs on probe/remove
+Date: Thu, 10 Dec 2026 17:49:47 -0800
+Message-ID: <20261211014947.2958579-3-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211014947.2958579-1-yyh94306@gmail.com>
 References: <20261211014947.2958579-1-yyh94306@gmail.com>
@@ -91,9 +91,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_174956_869399_DAB9632A 
-X-CRM114-Status: UNSURE (   9.08  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_174958_996979_BCF68056 
+X-CRM114-Status: GOOD (  13.19  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,61 +112,132 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hif_idx is incremented without holding hif_lock (and read back unsafely
-afterward) and mt7996_hif_remove() calls list_del(&hif->list) without
-holding hif_lock, racing against concurrent HIF2 probes and
-mt7996_pci_get_hif2() lookups.
+In mt7996_pci_probe(), errors between mt7996_pci_init_hif2() and IRQ
+setup jump to free_wed_or_irq_vector or free_device, skipping the
+put_device() under free_hif2 and leaking the secondary PCI device
+reference. In mt7996_pci_remove(), dropping the HIF2 device reference
+before mt7996_unregister_device() releases the reference while primary
+teardown is still running, and dereferencing dev->hif2->dev outside
+hif_lock relies on devm-managed secondary driver memory.
 
-Protect hif_idx allocation (capturing the local idx) and list removal
-with hif_lock.
+Record the referenced struct device pointer on dev->hif2_dev while
+holding hif_lock in mt7996_pci_get_hif2(), release it under free_device
+in probe so every error path after lookup drops the reference, and
+release the saved hif2_dev pointer after mt7996_unregister_device() in
+remove. The saved reference pins the secondary struct device through
+primary teardown.
 
 Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
- mt7996/pci.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ mt7996/mt7996.h |  1 +
+ mt7996/pci.c    | 27 +++++++++++----------------
+ 2 files changed, 12 insertions(+), 16 deletions(-)
 
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+index b11143fb..2f52dbe8 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+@@ -488,6 +488,7 @@ struct mt7996_dev {
+ 	struct mac_address radio_addrs[MT7996_MAX_RADIOS];
+ 
+ 	struct mt7996_hif *hif2;
++	struct device *hif2_dev;
+ 	struct mt7996_reg_desc reg;
+ 	u8 q_id[MT7996_MAX_QUEUE];
+ 	u32 q_int_mask[MT7996_MAX_QUEUE];
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/pci.c b/drivers/net/wireless/mediatek/mt76/mt7996/pci.c
-index a7c23b33..70343f5a 100644
+index 70343f5a..3c134f98 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7996/pci.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7996/pci.c
-@@ -64,8 +64,11 @@ static void mt7996_put_hif2(struct mt7996_hif *hif)
- static struct mt7996_hif *mt7996_pci_init_hif2(struct pci_dev *pdev)
+@@ -29,7 +29,8 @@ static const struct pci_device_id mt7996_hif_device_table[] = {
+ 	{ },
+ };
+ 
+-static struct mt7996_hif *mt7996_pci_get_hif2(u32 idx)
++static struct mt7996_hif *mt7996_pci_get_hif2(u32 idx,
++					      struct device **hif_dev)
+ {
+ 	struct mt7996_hif *hif;
+ 	u32 val;
+@@ -42,7 +43,7 @@ static struct mt7996_hif *mt7996_pci_get_hif2(u32 idx)
+ 		if (val != idx)
+ 			continue;
+ 
+-		get_device(hif->dev);
++		*hif_dev = get_device(hif->dev);
+ 		goto out;
+ 	}
+ 	hif = NULL;
+@@ -53,15 +54,8 @@ out:
+ 	return hif;
+ }
+ 
+-static void mt7996_put_hif2(struct mt7996_hif *hif)
+-{
+-	if (!hif)
+-		return;
+-
+-	put_device(hif->dev);
+-}
+-
+-static struct mt7996_hif *mt7996_pci_init_hif2(struct pci_dev *pdev)
++static struct mt7996_hif *mt7996_pci_init_hif2(struct pci_dev *pdev,
++					       struct device **hif_dev)
  {
  	struct pci_dev *tmp_pdev;
-+	u32 idx;
- 
--	hif_idx++;
-+	spin_lock_bh(&hif_lock);
-+	idx = ++hif_idx;
-+	spin_unlock_bh(&hif_lock);
- 
- 	tmp_pdev = pci_get_device(PCI_VENDOR_ID_MEDIATEK, MT7996_DEVICE_ID_2, NULL);
- 	if (!tmp_pdev)
-@@ -76,10 +79,10 @@ static struct mt7996_hif *mt7996_pci_init_hif2(struct pci_dev *pdev)
- 		return NULL;
- 	pci_dev_put(tmp_pdev);
- 
--	writel(hif_idx | MT_PCIE_RECOG_ID_SEM,
-+	writel(idx | MT_PCIE_RECOG_ID_SEM,
+ 	u32 idx;
+@@ -82,7 +76,7 @@ static struct mt7996_hif *mt7996_pci_init_hif2(struct pci_dev *pdev)
+ 	writel(idx | MT_PCIE_RECOG_ID_SEM,
  	       pcim_iomap_table(pdev)[0] + MT_PCIE_RECOG_ID);
  
--	return mt7996_pci_get_hif2(hif_idx);
-+	return mt7996_pci_get_hif2(idx);
+-	return mt7996_pci_get_hif2(idx);
++	return mt7996_pci_get_hif2(idx, hif_dev);
  }
  
  static int mt7996_pci_hif2_probe(struct pci_dev *pdev)
-@@ -233,7 +236,9 @@ static void mt7996_hif_remove(struct pci_dev *pdev)
- {
- 	struct mt7996_hif *hif = pci_get_drvdata(pdev);
+@@ -146,7 +140,7 @@ static int mt7996_pci_probe(struct pci_dev *pdev,
  
-+	spin_lock_bh(&hif_lock);
- 	list_del(&hif->list);
-+	spin_unlock_bh(&hif_lock);
+ 	mdev = &dev->mt76;
+ 	mt7996_wfsys_reset(dev);
+-	hif2 = mt7996_pci_init_hif2(pdev);
++	hif2 = mt7996_pci_init_hif2(pdev, &dev->hif2_dev);
+ 	dev->hif2 = hif2;
+ 
+ 	mt76_npu_init(mdev, pci_resource_start(pdev, 0),
+@@ -218,8 +212,6 @@ free_hif2_wed_irq_vector:
+ 			pci_free_irq_vectors(hif2_dev);
+ 	}
+ free_hif2:
+-	if (dev->hif2)
+-		put_device(dev->hif2->dev);
+ 	devm_free_irq(mdev->dev, irq, dev);
+ free_wed_or_irq_vector:
+ 	if (mtk_wed_device_active(&dev->mt76.mmio.wed))
+@@ -227,6 +219,7 @@ free_wed_or_irq_vector:
+ 	else
+ 		pci_free_irq_vectors(pdev);
+ free_device:
++	put_device(dev->hif2_dev);
+ 	mt76_free_device(&dev->mt76);
+ 
+ 	return ret;
+@@ -245,11 +238,13 @@ static void mt7996_pci_remove(struct pci_dev *pdev)
+ {
+ 	struct mt76_dev *mdev;
+ 	struct mt7996_dev *dev;
++	struct device *hif2_dev;
+ 
+ 	mdev = pci_get_drvdata(pdev);
+ 	dev = container_of(mdev, struct mt7996_dev, mt76);
+-	mt7996_put_hif2(dev->hif2);
++	hif2_dev = dev->hif2_dev;
+ 	mt7996_unregister_device(dev);
++	put_device(hif2_dev);
  }
  
- static void mt7996_pci_remove(struct pci_dev *pdev)
+ struct pci_driver mt7996_hif_driver = {
 -- 
 2.43.0
 
