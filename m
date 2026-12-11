@@ -2,65 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251A3606A33F
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 01:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879E5606A335
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 02:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=APVAdqnV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RV3Ed8/v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtkV6NUN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=; b=APVAdqnV4teGjs5MHs/VJkxQR3
-	BJogTLzDdl2pHRUYwKxlJ1R6oBV0h6vf8Tj6q/eyWlE5CIWPPaIhM8vgDfBrSpIETOnNR3o+IRiqd
-	B8Ft2Pyujq8seVsY5hWcveNNuDITVmuAY8W2YkaOmol5IBcVSGWPqyME37fx9kG8UEI1FYOxYTlqC
-	OG+LoS1kY4BgH69VsRnCcSGNaLOd96ZSxJUE65swcjI81YvIVwC6L5KaqSzhEVuweMM1SY9NEa5Is
-	kLsfFk+GLrB+KdF+mF2L88ceNkYz0lrvE132tjGQ9W9/N5kWUh0ZHSh5pwn3tHwzvru4X5oKpyVVB
-	ljGkdgWg==;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=; b=UtkV6NUNEGV0FO6c/hIdwDCMou
+	SvaRwsjlCtfV2n4RZzwFh+Ft7mWYBTwf5nQADo6NSeMzJXTJ/pWjQoXz/VFTD50BkygJH/Gg/+wKY
+	k5gA0rdqxPGHjVWoUiG9Q0wtltxyUasD2PMMEANapYe3DkAagVwf+auFX/T+XF9pVqeyUP4MNXh0E
+	jlroAS0hoZU4hpqjhaM6qAqqXnTrj5cCs/w+ngzSn7tFf9Xc/6UItKMq2TUlHVsxS+bexUBud9zm5
+	ByYnYTGCl9vK5ky0od+YRYcRPThQ2vCm0H/YekrVCzuhM/wH64vMUhCVmyZHi7eRccmMI2NhCCnu3
+	HXhCUmqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbppf-0000000H3mb-2moH;
-	Fri, 11 Dec 2026 01:53:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbq8k-0000000H59J-16Po;
+	Fri, 11 Dec 2026 02:13:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbppe-0000000H3mI-3h6K;
-	Fri, 11 Dec 2026 01:53:58 +0000
+	id 1xbq8i-0000000H58s-3LWH;
+	Fri, 11 Dec 2026 02:13:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4CEF843E8E;
-	Fri, 11 Dec 2026 01:53:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96FDC1F00A04;
-	Fri, 11 Dec 2026 01:53:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E7C4B61103;
+	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796955219;
+	b=e9OnHlB/bCutsstnxxeeqYDUuNNZR5H1yMZLsLdPtPtw67iwhKhPvBYsdloHktYVBmpk
+	 LxlYn5pHIZiXbzmcQXQufwgpahpbd4ynt0d6nfhKVWhZEtic6NpY6dlsRZ/TwaLtXWHFS
+	 NuCTJgh63gQzP0mniSdK3cuk0uSxKa7gsj+P2ftcwnCdc4xFZn2WaQwbUQFgwyC2I0N4B
+	 RWW1DQySNbj2oP+PrbPv2TCWRLhYrND6RXDjCnktPVi6/MpE5SZe44adb7OIJ3zXctnZ9
+	 iiuEwHk1r+/RB/8F/Fu3JWPJK3tgkkovPwoKf09ZBPe3E/F1454t2z5vxTSAnwH0iKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796955219;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
+	b=GnuM9QsG0Pw4+EtUnre0X+4Bw2bbvYPXuex8IS1CWp/qPnqHD9gXwm9t4KZx2M3xdvaG
+	 NRj4LfTwVs852KNNd5u8ZrsVzOyqKwyJMWtC6TFkN2EjXmmPk9wJUSFoaq5CXy5owr1pg
+	 thOCm8yi9G4yZxteIfbtxdNd1G+GRRi1t65aARLS3VezTREE+m8GXC3FdUY3iCKpDwhSz
+	 /0daRQuDZKAJoO0xWoi1gdjfoCU1gwVufNvOB12PoCKQH7breK5P/Fh66SeVoSfY5jY2V
+	 CZxLYDXX134oOwiSJGrYGz1X0Ey2pUOS6skl4lPSBNiklaYHH+XBxoueQldCoQ8CHrQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 188841F0092B;
+	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796954038;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RV3Ed8/vkQW9Y4a5fWjZcvD6MnatTNKOzgHnHAQbDAZWue1+bNTJSO7zI6eDDQMP2
-	 BuK/4KRmrpotZuIoYRrvfPT8mPp1F7tdoNk1XlufD0Lq7DsJXDbNdTWhkb0/tSiasI
-	 9wNbpHbNFdxKDxP2fCXn1kt3u51vb2/5Q3lxGxhilxP8a3UsFOyfrrOJ3ob7vg3DGc
-	 qAqVKw8alwDmpfVLNzKI73qUCSB4Emn1jbJAoA47qgxZhSleRaj82dvOtWGDOdRCSW
-	 u4igs9gYHYotO6DUKl94ricyzji4eAVA0hFh5APB6foESpWPAnP18sBDOWMxp4qeZg
-	 uc19xTt3FCDAg==
-From: netdev-bot+sinfo@kernel.org
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net 0/3] net: airoha: NPU/PPE IRQ, device-link, and stats
- lifetime fixes
-Date: Fri, 11 Dec 2026 01:53:57 +0000
-Message-ID: <179695403712.3307.4770971938304445127@kernel.org>
-In-Reply-To: <20261211014852.2956651-1-yyh94306@gmail.com>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796955219;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F0P5atp64NbP2x+csv69DvwjxMPGAVW80afm7bKhosA0bDP2SYsItevIMrq2ygcHY
+	 3iHAW67u3jsr/7aUC8CBJ/4EwF7YbrbA4uRbpiA4JWAsRF+KQZIJixqlnbYBFn1eV3
+	 WPbdgVEH/+PPQtRkyQfS07Ul3JWFDdcdxBepxZXUtzZkannf20KIcoU33lxdq7/SFS
+	 f+zKA+7thP40/KiHXBabsxj4yx2vOGN4kijrm7bE4mlqyFhfxDIW8dkjifdShzZap4
+	 QpzwrFZWDU/kbKSvmuyQWBwnL4yRoU9W+v/I6O/Tg1LLyNLLAA8I54aIkSiBR20Chi
+	 wNlq1VCJiQL7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A067252431;
+	Fri, 11 Dec 2026 02:13:38 +0000 (UTC)
+From: Hank Liou via B4 Relay <devnull+hank.liou.mediatek.com@kernel.org>
+Date: Fri, 11 Dec 2026 10:13:38 +0800
+Subject: [PATCH v2] drm/mediatek: dp: Order bridge detach before remove
+ with a device link
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIAFFcG2sC/3XMQQ6CMBCF4auQWTumLbFUV97DsAA6tRNSwJY0G
+ sLdrexd/i953waJIlOCW7VBpMyJ56mEOlUw+G56ErItDUooLaXSGNYR7YJ+scjxhRc3mF67RpE
+ mKKclkuP3AT7a0p7TOsfP4Wf5W/9SWaJE0Rut66sRTa3ugSx3K43nYQ7Q7vv+BZQr7havAAAA
+X-Change-ID: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ CK Hu <ck.hu@mediatek.com>, Jitao Shi <jitao.shi@mediatek.com>, 
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Hank Liou <hank.liou@mediatek.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796955217; l=2684;
+ i=hank.liou@mediatek.com; s=20261126; h=from:subject:message-id;
+ bh=VGRPbb0OLS0d/Psg8Uw6zSxehT+3JVjT3RiyQHtyzM8=;
+ b=Ym0yIYb3QaRQ32vrQG73RpfubaSm+eL4p5YTBg8F/UxwPOvuA73+X9aoFBNiO/YJoOkU9xPiT
+ 3jh9R4dyk+0CEEhBOc2UZoHHbdYUixGet/o8AnLUw70szBwX+VrtGA3
+X-Developer-Key: i=hank.liou@mediatek.com; a=ed25519;
+ pk=oQN2zU+HMrJQgqX4bhL5CVRrBmac4amZ/53yK20L/6M=
+X-Endpoint-Received: by B4 Relay for hank.liou@mediatek.com/20261126 with
+ auth_id=1646
+X-Original-From: Hank Liou <hank.liou@mediatek.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,34 +114,85 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: hank.liou@mediatek.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+From: Hank Liou <hank.liou@mediatek.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+mtk_dp_remove() cancels debounce_timer while the HPD IRQ that re-arms
+it stays enabled until devres frees it, so an HPD edge after the
+cancellation can re-arm the timer and let it fire after struct mtk_dp
+is freed.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+.detach already disables the HPD IRQ. Add a device link in .attach so
+the DRM device is unbound first and .detach runs before .remove, and
+cancel the timer in .detach once the IRQ is disabled.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Fixes: 4652e95e7ea6 ("drm/mediatek: dp: Add hpd debounce")
+Signed-off-by: Hank Liou <hank.liou@mediatek.com>
+---
+Make .detach run before .remove with a device link, and cancel the debounce timer in .detach.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Tested on an MT8188 Chromebook (Ciri) with a ChromeOS 6.1 backport:
+- unbinding the DP device runs .detach before .remove (checked with ftrace)
+- after .detach, replugging the monitor leaves the HPD interrupt count unchanged
+- suspend/resume (5 cycles) and monitor hotplug work as before
+---
+Changes in v2:
+- Add a device link between the DRM device and mtk_dp in .attach so .detach runs before .remove.
+- Cancel the debounce timer in .detach after the HPD IRQ is disabled.
+- Drop the v1 change in mtk_dp_remove(), now covered by .detach.
+- Take the device link before the HPD IRQ is enabled in .attach, which keeps the error path simple.
+- Link to v1: https://lore.kernel.org/r/20261126-mtk-dp-hpd-irq-v1-1-0b8663980732@mediatek.com
+---
+ drivers/gpu/drm/mediatek/mtk_dp.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
+index 974c4fff6f..7730d91869 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dp.c
++++ b/drivers/gpu/drm/mediatek/mtk_dp.c
+@@ -2329,6 +2329,17 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The DRM device uses this bridge until drm_encoder_cleanup() calls
++	 * .detach. Make it a consumer so it is always unbound before us and
++	 * .detach runs before .remove.
++	 */
++	if (!device_link_add(bridge->dev->dev, mtk_dp->dev,
++			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
++		ret = -EINVAL;
++		goto err_aux_register;
++	}
++
+ 	ret = mtk_dp_poweron(mtk_dp);
+ 	if (ret)
+ 		goto err_aux_register;
+@@ -2367,6 +2378,7 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
+ 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP) {
+ 		mtk_dp_hwirq_enable(mtk_dp, false);
+ 		disable_irq(mtk_dp->irq);
++		timer_delete_sync(&mtk_dp->debounce_timer);
+ 	}
+ 	mtk_dp->drm_dev = NULL;
+ 	mtk_dp_poweroff(mtk_dp);
+
+---
+base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
+change-id: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
+
+Best regards,
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Hank Liou <hank.liou@mediatek.com>
+
+
 
