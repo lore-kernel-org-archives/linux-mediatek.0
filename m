@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA791606A31A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 01:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4AB606A325
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 01:05:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iPRdA2R9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQJdKJhs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O9+7LQJM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cjgau0/n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=; b=iPRdA2R9AUFE5u
-	8Ul1st+/AVc9XaO2DlHRsMCoe8FM09FZgeR5wHx1e3pvAENWH9h3GA04Io24O/P9xxmldOS19pbC4
-	k1BPvEzUQInlw2lRO2nSj3GIP6JbEeigLo8ExmA3Tl6+Lxdu+1oL2eXh9YbYPHeHxsK5GYK498DmC
-	ChMuQXLIsWuUzWDaDrxfegXncDe0t1CNS4tFMnIBxkr9mwuRRwXPr0BKKLTaYroRHlFS5VX4UMNVv
-	oQN1F1dKkbDLpIt0kUug0/En9Xgw6ZaEJMfmKoQLPnXA1KiwtVpeBJx8I2jrksNToBYRrdQPxkrv4
-	hYP7xWEC6wwUyeIwLW2A==;
+	List-Owner; bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=; b=O9+7LQJM627mla
+	nvd6pkPvS87fU4T7UVOcigBO8Z1v3Py4zycmwOY5LWLHBUMidD9aGV/9RnQqmRkFMMQZeauhNlEDt
+	3IuobVmyB8RGbbhOs3Cx5Dx03qTU5W5rXAL6T5nf3wzIP5qKrvF3cfg040do3hEnrS5nVCgUymZBD
+	ob3qKSRVlXw0ZCNw1Voc6eRm59ujwTIIX2mZMImf1zD9aFEBpdlZKXGA2xnhsM5xQFuRvSvSSD2Xo
+	IoCinh/FS55Ghz/iwVxg16J/GttMlQaZvTI8dt7ty/NETC8ld82K7+Q5O3qBNEdeSrv2glo2EWOEw
+	SZJTYgETa1XhL0Tm4a5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp4s-0000000Gy1T-2Clp;
-	Fri, 11 Dec 2026 01:05:38 +0000
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
+	id 1xbp4w-0000000Gy4e-17wo;
+	Fri, 11 Dec 2026 01:05:42 +0000
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp4b-0000000GxfH-1GdR
+	id 1xbp4c-0000000Gxip-46TP
 	for linux-mediatek@lists.infradead.org;
-	Fri, 11 Dec 2026 01:05:22 +0000
-Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso317135a12.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 17:05:21 -0800 (PST)
+	Fri, 11 Dec 2026 01:05:25 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f1d18fbb98so2312965ad.3
+        for <linux-mediatek@lists.infradead.org>; Thu, 10 Dec 2026 17:05:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951121; x=1797555921; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796951122; x=1797555922; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=;
-        b=iQJdKJhs6CpkbEiw4UOpB6Q0tAUZi9tOOnVnvvfpDcL5F7NG49gv+ou1QfPqsy6fyi
-         M11gA8JQ0KPApMs/+Vrsy9YJaXZqBwkRxj7rLf8oaBpza6YS9KE2QwHXcqiTl2xudDEv
-         ulJD6riyTXLRlnzO8g7BAdqKSwUPW77mE16NAiw+IhMG01azmQPIe3B+fMX6IThXWzU1
-         rTvKXdGmIOQVFeX9n21pHKtkSSBLcEJvaO8d4B7+cEzL4wFGnqZvfb6ZJkWOi3KOXUgw
-         l8tElzBZZu5p+WpjKz09wXjjGaUm3a3W04Z8zqhF9QJNhB06g9fO3/z9h9FaSfATj/+s
-         mdyA==
+        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
+        b=Cjgau0/nKZrc7eBbRXuSM/+agfua460VLMHKLgX2EdWeK0zIa7qJLHdspu88v4b2+Q
+         auTJRI48LVC1+o7lwziJC0PxHbcsuyv04dd5yH9mUCjLUSxTNFAC2vipeefsegNHZ026
+         LcUinJk9PM7EgxTfw91v8kN0n9EJxAVm8H0oOkVsppwE1BfskuFgmVebcwOJKwgul4T+
+         xxFO6W6sFvjxu7R1SmPgKi9dOIy6NJ7Mf92ocqkxdasA29zwBn/SVEjNB7c+8iCbFSts
+         mZv8WdnuKd2BC0w8xN2tDkxsR/pJg6WmIGjWSyeS1tagdmO8necwEapTFhhNYcL6LDQf
+         zxYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951121; x=1797555921;
+        d=1e100.net; s=20260707; t=1796951122; x=1797555922;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dmMxO2UY8v9mefXjTfS8mbDx0ScaMn8NuaK1E6DGCW4=;
-        b=BCyoEPBRlUkL/PXnlyGFJzyR7Y4eeJzSmUImVGD/jyyt4OAStwMtAoBYIa3s2O8Gaa
-         /f4TPJMR+fbopUXTNL6/kqP5s/kgpYhfQKghcYNPvKTya9tEFnasRPUGYodQ9duXt65D
-         QtcGxPcMBeqsqphkCvsIDSIQA8dNL7MLtmQkKb8C+xCaSd0ADsYBNFWXdXh0YiOgZIbJ
-         VFRDZxp4jYkwELHNHAlkagLVmVovux2nlacdfo2yl1eUvweP3JJOVPfcP1g6A847xd3e
-         QB1pfjccF1rIqvZlrPkEseMarXknrJFO29WAKklPK/EHBHPo+qucHrt09RQCsOMwITXg
-         m+kw==
-X-Forwarded-Encrypted: i=1; AL+hErHrngxy/SVFmY8yVX3/D4gSG4lYlfDJLqUeL7E3c9RuWaxO8gbSYaiTLQuoaozHSVIav7Fswrb1iyp+hjPlPg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+0lO9H7SkV4R1MU84LAvr4dxMW8zroTPMn947mZ+ntB/EGwLE3
-	qtsB+7B9vdOhzqpGuuOASA5QtMuEAoo8/I4QeUUTjBKF0ZUgO2amLlpH
-X-Gm-Gg: AZFdTZctx/YVngmS+ZrT4D5DXYzvEBW8Som/J596SYwICx80uyas/iVlrgGPO3dTugx
-	PvxsxLnRrNEBp3EgPbjQG1OI2Decsm+RycwEAGMxAnZSktLDM6Ej7CVspLvX3f929KeyOoRPMQn
-	zuc9bSL7uOVoB/oh1+WSdQKCNwdazcs0foFot2JyW9MS3CV/B9QnHcTDy/b97OeNXTLRXHNsqn0
-	yAL5jkgbwCUlN02IRUh/awAgOPtAivCNVsxJmg4QOM0b+JU0Wx76gnQayBDK9QvPUb2ZruKmR6C
-	OaYXllECikbDkSNEb9ahwSX6/J21gHmAHL/odZhJv/WbfLYtROcq6dCBHiioDND3LXsTt30gGVn
-	nmV/6hEggd/di4uvGyp/OWpqIkLQ8LCK01ou38ahV5gykkB30tpoNR3nfNa5Y0IEF2jwuVUmekm
-	oV3PIYgZsl6d0TWXs5UNwNLIUB2ofD7Kc8/KOt4x/CwT7v6nOeEsY587INl2qrxBB8cHWKNv1CG
-	WDQXvKEbA2Eh1e2zY+/ro8/jAqStwggKQ41ZygT+APRmt2mziNCwBuulbj/Ccbi6ThOHmw/G5iK
-	4ap0NE7RSgcL7NhmJYpdfu9C0GRmrPnxrvKhvLNpJY8rl5UHN1lUOWDSljdp5TP4IMwrBhBq0k8
-	5F5zUj4JH4Lclt7NWMxfS3jzc6ldqRU1xFuQttB9KQBx3cFBte64LzPdCIJlBAJFNBQa/a0VwhD
-	xfh0DFox8FRvU4KJ0FUpFRkfOQM98aDllNaWPXhg==
-X-Received: by 2002:a05:6300:210f:b0:41e:acf5:af0 with SMTP id adf61e73a8af0-41f336c55f1mr910620637.67.1796951120648;
-        Thu, 10 Dec 2026 17:05:20 -0800 (PST)
+        bh=D+z526xZk8WkcERjOQU4RjC1FpKKv6pItXlae20clOM=;
+        b=TSYJ8fUPh5sybfxEq6adsTWOvrztwYqsPXh1R0TVHLSrQwrPAWZ/+X+dNtWNieZeX9
+         z8Q3hUZ/wFajfLnGzn2OidSBIG6uIQnC38JPZvCJasnqlvSEOA/J+9bnhZwBsoTmd3Pp
+         1rHs+4u/MTyKcsAvmLQDMb47kVRnwg0rpQ/gulHq4SkNNGjG7IjjcDYW2TdU34dwfdEo
+         onQ3mke3Ug/hzvPp+YD3YYtkkS2acmINzIuKC1itNTp+OIuzGpbDCvnUFNRAp2ahBaS6
+         nHEBNmMvZenVuig9k7YXOSoTV8deELu30b3bYM/T0jeETnqnal2sFYVDoLtvPpeRTPRL
+         hmmw==
+X-Forwarded-Encrypted: i=1; AL+hErG/xdIoTFexMauwON8F/Fuho2cGhSjeEqqt13Ocq/pLkUmzW0oTSEd/UqVRWJwMUB2N2+pAkMe4a3MHiEklEw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGkBNEgCEthnbrzCPaWkc2sciIDf8TMvPb/qDo0MJD1i17wtM+k
+	ajZlMFPggGlS32ORGHNKx4plQpIPQR4uQLoR6gE/J85EbhG0CyeUA2jB
+X-Gm-Gg: AZFdTZd/EtgODDYxXQ+zjH6s2lTEq2jooC1tqeqYJ+M7b6V3mm2Z7N7YxZCZ8uc3Uin
+	KlXgfLgrKXl7plXGOgk4PMuWIteTNVWoEVn5lEKV3zPWOEiK80oJR15+KmG+E9psoBC4eJMCxKM
+	gjw2zANl07VgYsDGHDI6pkgZuZgFQnBOO/zuDqfWS2UD/cd24kkwtqRQEwceXntoPIVWdXaqhbV
+	HkzzjLCmbr1P9bfGLn21fGc2cmsMWdKbZCgc1/eWU+/cpR8KBixdyhV2sVUzXZW3D1laaFlS6WH
+	F2l2f0pEvdjO4x3e8r0tiau0NJqHL2x/K1LqOtZEyi3COUo9cMDLGqkcbwjGoeojyYRNjGeP0gU
+	PjOc8+5HHLV9/IbrUtccoR4LENLwQDJqGryW+gRO/1FA9/qQB1cNQZsHxHRGYtgXKLg5NBEXC1H
+	Zf1tFybGIHGJNgWxLbNrveB9YGu4fFoN09kfpvfClzLihp8DUwURGMmsquhiRTnuN+MwhAibMiJ
+	Uye+AMOVPy1W7XprmtA2j9lPJLldc4l1hzyGjO5RYoGBIo31aYENqkZg4jmw7OM06x15b8UbCfz
+	gT/cOg63zbdIFIHHc9HZaCgtl5lCJMnyMIcO0q5Mbc/t8HVhNxmcQJsXmD7g50Yx2HCJ25J6xXs
+	Ns/D7fZdF28JqB3BKGvu3s9GJ6VDwxrzkIb8eTF3AHye4Qr+/CR7vaKgULyTqJcq3/pjMXV6ce4
+	CuH4xEarbhC2DicxZFcemDJeIyKhxz3O0+mT79SA==
+X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b8ba6d7c40mr811618a91.14.1796951121959;
+        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.19
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:20 -0800 (PST)
+        Thu, 10 Dec 2026 17:05:21 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v2 7/8] wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails
-Date: Thu, 10 Dec 2026 17:05:04 -0800
-Message-ID: <20261211010505.625785-8-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v2 8/8] wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
+Date: Thu, 10 Dec 2026 17:05:05 -0800
+Message-ID: <20261211010505.625785-9-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211010505.625785-1-rosenp@gmail.com>
 References: <20261211010505.625785-1-rosenp@gmail.com>
@@ -98,8 +98,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_170521_377143_9ABEDC98 
-X-CRM114-Status: GOOD (  15.33  )
+X-CRM114-CacheID: sfid-20261210_170523_875087_60419826 
+X-CRM114-Status: GOOD (  16.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,101 +119,62 @@ X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the hardware init fails on resume, mt76x2u and mt76x0u free their
-USB queues with mt76u_queues_deinit(). The device stays registered with
-mac80211 though, which resumes it next and transmits, and the tx worker
-then dereferences the freed URB pointers:
+On parts other than the MT7612U, mt76x2u_mcu_load_rom_patch() takes
+hardware semaphore 3 before checking whether the ROM patch is already
+applied. When it is, the function returns without releasing the
+semaphore, and so it does when the firmware request fails. The
+semaphore survives a warm reboot, so on the next probe the poll for it
+times out and the probe fails:
 
-  mt76x2u 3-10:1.0: error: MCU resp evt:9 seq:1-0
-  Oops: general protection fault, kernel NULL pointer dereference 0x88
-  RIP: 0010:mt76u_tx_queue_skb+0xbe/0x1f0 [mt76_usb]
-   mt76_txq_schedule_pending_wcid+0x207/0x2c0 [mt76]
-   mt76_txq_schedule_pending+0x146/0x1c0 [mt76]
-   mt76_tx_worker+0x27/0x180 [mt76]
+  mt76x2u 2-1:1.2: could not get hardware semaphore for ROM PATCH
+  mt76x2u: probe of 2-1:1.2 failed with error -110
 
-Keep the queues and set needs_binding on the interface
-instead, like usb-serial does when it can't reset_resume. The USB core
-then unbinds the driver right after resuming the interfaces, which
-frees the queues while unregistering, before mac80211 resumes the
-device, and probes it again in the PM complete phase. A reset queued
-from the resume callback would instead race with the resume of the
-wiphy device: the reset's unbind takes the RTNL lock and then, in
-device_del(), the wiphy device lock, which the PM core holds while
-wiphy_resume() waits for the RTNL lock. Treat a bus hang during the
-init as a failure too, so that a reset queued by the control request
-timeout handler finds the driver unbound.
+This matches the report: the first boot applies the patch, the first
+reboot finds it applied and leaks the semaphore, and every later boot
+fails until a power cycle.
 
-Tested on an MT7612U AP with a connected client by making the init fail
-during a pm_test=devices suspend cycle: the driver was unbound right
-after the failed resume, probed again in the complete phase, and the
-AP worked again, with no oops or warning. mt76x0u is not tested.
+Leave through the label that releases the semaphore, as the PCIe
+version in mt76x2/pci_mcu.c does.
 
-Fixes: 9b2fd48d36e2 ("mt76x2u: run device cleanup routine if resume fails")
-Fixes: e30a655ef138 ("mt76x0: move mt76x0_init_hardware in mt76x0_register_device")
-Link: https://github.com/openwrt/mt76/issues/1121
+Only build-tested: on the MT7612U the semaphore is not taken.
+
+Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
+Link: https://github.com/openwrt/mt76/issues/471
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x0/usb.c | 12 +++++++++++-
- drivers/net/wireless/mediatek/mt76/mt76x2/usb.c | 12 +++++++++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-index 8b7a5d883551..894c9ffc84e2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-@@ -329,12 +329,22 @@ static int __maybe_unused mt76x0_resume(struct usb_interface *usb_intf)
- 		goto err;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
+index 9102be1803b7..ceb8896a53a2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mcu.c
+@@ -59,8 +59,8 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
+ 	bool rom_protect = !is_mt7612(dev);
+ 	struct mt76x02_patch_header *hdr;
+ 	u32 val, patch_mask, patch_reg;
+-	const struct firmware *fw;
+-	int err;
++	const struct firmware *fw = NULL;
++	int err = 0;
  
- 	ret = mt76x0u_init_hardware(dev, false);
-+	if (!ret && atomic_read(&dev->mt76.bus_hung))
-+		ret = -EIO;
- 	if (ret)
- 		goto err;
+ 	if (rom_protect &&
+ 	    !mt76_poll_msec(dev, MT_MCU_SEMAPHORE_03, 1, 1, 600)) {
+@@ -79,12 +79,12 @@ static int mt76x2u_mcu_load_rom_patch(struct mt76x02_dev *dev)
  
- 	return 0;
- err:
--	mt76x0u_cleanup(dev);
-+	/* The device stays registered with mac80211, which resumes it
-+	 * next and sends frames, so the queues must not be freed here.
-+	 * Have the USB core unbind the driver instead, which frees them,
-+	 * before mac80211 resumes the device, and probe it again once the
-+	 * system has resumed.
-+	 */
-+	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
-+		ret);
-+	usb_intf->needs_binding = 1;
- 	return ret;
- }
+ 	if (rom_protect && (mt76_rr(dev, patch_reg) & patch_mask)) {
+ 		dev_info(dev->mt76.dev, "ROM patch already applied\n");
+-		return 0;
++		goto out;
+ 	}
  
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-index d92c6f3be983..0b6c410ba690 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-@@ -146,13 +146,23 @@ static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
- 		goto err;
- 
- 	err = mt76x2u_init_hardware(dev);
-+	if (!err && atomic_read(&dev->mt76.bus_hung))
-+		err = -EIO;
+ 	err = request_firmware(&fw, MT7662_ROM_PATCH, dev->mt76.dev);
  	if (err < 0)
- 		goto err;
+-		return err;
++		goto out;
  
- 	return 0;
- 
- err:
--	mt76x2u_cleanup(dev);
-+	/* The device stays registered with mac80211, which resumes it
-+	 * next and sends frames, so the queues must not be freed here.
-+	 * Have the USB core unbind the driver instead, which frees them,
-+	 * before mac80211 resumes the device, and probe it again once the
-+	 * system has resumed.
-+	 */
-+	dev_err(dev->mt76.dev, "resume failed (%d), probing the device again\n",
-+		err);
-+	intf->needs_binding = 1;
- 	return err;
- }
- 
+ 	if (!fw || !fw->data || fw->size <= sizeof(*hdr)) {
+ 		dev_err(dev->mt76.dev, "failed to load firmware\n");
 -- 
 2.56.1
 
