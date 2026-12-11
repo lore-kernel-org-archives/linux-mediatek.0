@@ -2,142 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD46606A336
-	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 09:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91058606A327
+	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 09:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2yDqOIQV;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=jS3bWHzs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SVjQGkcs;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=b86gD71q;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wd0dH6t/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=; b=2yDqOIQVNQVR5X
-	qauQWKhansIqUndxnjRTda0a75cz5CguLw4XiEOoBBxjiNN2QKx0BwPsV0RXrzMzsuFhIv5SDXq5u
-	LLEhmAvRDlD6N+gqH2cAwWdf4Eepq2t+hw7mJubDzGb6Zj4cgYg+v7qtW8lpmadNPgymFgCq7B0xB
-	81l5VSV23QKz9DL5is+Yv4h2qqOlVTCBQMS1V99QvgpTnhErPeobrlucZMLKYormSejkCPvXY7soV
-	bVDOp511+TtaNZx7oUO4S7WARBIbNpxWk6rTtiP8pVAkDpUknjrQGguwEpKNEQU5+xoJnkkNO5Dj+
-	3RbY3K2wMlj25kEkb79g==;
+	List-Owner; bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=; b=SVjQGkcs7BQ05j
+	g/8xuCblytIb64TZn0bhvCbTGL43GfC+HJcDZ5OSjfy2oDYUKxW2U+UcG3VCa+Uq4TdAXYpD4ki4G
+	gQWh3Ezv9xWG9ljYlgQz2aeLOyZ3Olt4BemK6YhQcMAnvpLkzdlehkF2RSPx0qYw1S+5gRlP4zrqk
+	CCK1Ekaa6UVfcmIQEsvRhbMKQYnwB4wPYhvBv2eRj4lgEgoLEbZNUI4BiXpafsvTHN+E+FXdPg+ef
+	P42b5KIvy0kQugdqaFGAmvzxQKFLwHdw7TJYpy9oY2hy9CMPWR1ZZ6Vm81i1fGgO341oMZ95mEsXR
+	tyexCNEVUq+qy4u4V0Pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwe5-000000009T0-0B79;
-	Fri, 11 Dec 2026 09:10:29 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xbwpH-00000000D40-1GIY;
+	Fri, 11 Dec 2026 09:22:03 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwe0-000000009QK-2eYU
+	id 1xbwpG-00000000D3K-0ryp
+	for linux-mediatek@bombadil.infradead.org;
+	Fri, 11 Dec 2026 09:22:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=; b=b86gD71qsLRCfkb1bhqzjiQCZ+
+	ROYIXKfa4Nyy+BdPwiZ0AhD0Mh5E4owJpKvYMMl9ApFcuZBFXqmKMDmp1LeVoIeSwdX55F0XfVBCg
+	OfFgb1LMc1v2fysmpnxGKyRPvKYWZCVOptZaR6MkWTTNAAlSecfX1fC16v1v/MsCYWDxtUmJcH/LW
+	jxCYEhq9UvMErFwjNzdQm0WTAo05JBBslPwTmMDRM0Xcn+vtd/djL50stss8b/cqD1UjtJ6nz+uTw
+	L4+C41bxIS8KldoqTmc77+s1D2jsIe944fDJ6bsJXuPOofqN1wRS0mBqd8boK7QusshhtT7CEgtta
+	W2pZ7eww==;
+Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbwpC-00000002Sps-374l
 	for linux-mediatek@lists.infradead.org;
-	Fri, 11 Dec 2026 09:10:27 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c55d67e5a29so65867866b.3
-        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 01:10:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796980222; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JfOWSn+gSQIE9MZSJ5xMitVfbKGmKjDZK7PS8KshXv2y8I15X7p8eRb0bB24vZ86ie
-         zo7j7oQB2UVsH4M+umAG6H1x3o4GdSagdup7mezzR6UPTIGcmOMR93zFpGCxvBuqfW9U
-         K922u17DZ78Eygh/M0WlUzpRsyLUNKkeuIz1NmZM4s+uIS4hBa36QqlCLCZTE8ViXwr2
-         AXC/OMQVVjm49b9JWlyObDhv6X6JSi9OiLop0t5FQrFk7fMMs7rfBSQdff7vgr9heHoh
-         QEJRPleweqHjmmu2WpVKDqPOW8pvE6PrMXKcQfdZ1Zbf74EMTJYDdXH8BgfFiYzxoq2/
-         i6cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        fh=yn0klhbNRvgRYU9v1t9DN1R6GzlkCvqwoN7o2Tw6F2I=;
-        b=DZ2erbzZVBTB3kGcYGTpMT6qpc6/D32CmY4b0Jzg5aQx8UZLFqM2jOOJCZaezhVTS1
-         Ht3B9cmJbSsUARggvCb+tUg5HHXLGKXVlT5Lk8vBzDzPJ5IhZjjQYRT2WwM6tmczvHwX
-         lfJEuEeLqd2mFpbQPdratoJNxH4K5Ntp6EWpp/VtxxM0du0rXrjfLVgbfDvv0+9cU6ax
-         vQODZMuZSEjO52vZymIjrtvcflJCt05Vp+3yEZZ/KNRHDDDZv6fFvULIE9Lt5ptdYY3j
-         U2YbWPrioCAi98ZrgYBsHZLMuJFiiBAoQM4DwOGwRYdjgm8+Yy4ewitWrKwkkHPEN+T1
-         r0Hw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Fri, 11 Dec 2026 09:22:00 +0000
+Received: by mail-pf1-x42e.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so301298b3a.2
+        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 01:21:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796980222; x=1797585022; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=jS3bWHzs/q2/zV8+9AKGRqqu3Fp2G/LUNyasBFElu1XXQG21kyGcFZ1YbjfP+VI8kn
-         AReW2caLfSNAVuRTDzn2SGJcHr3BM/xG8ORojIgnI2Ww3K4bvlxR1/y+e36YmeN1sWrn
-         rkfNgm9zC9tnXjy/mfJOioB8ST+XP4QJHP/JJZATozKfC6jLqMXTQ553ftdTjLPvZCkK
-         V3qV7IumPX5OL3ivsRFC+UoOIcb1UpsYQwR9O41Kf3qAAOhjpe5a3UjrPdKTuwIQQsJg
-         Pyy7wwyN0vkyvV7QVZSd+F1roQ19nL7J2mMaGM5wppDKX7IPHaBk6DDkDJsmXpOibpgL
-         13uA==
+        d=gmail.com; s=20260707; t=1796980915; x=1797585715; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=;
+        b=wd0dH6t/+Nnn1ExG1Jm/hfqKnNkUCRYUUciPdTP0o6gg9nxCoLj6zwnQlaO2un6+JH
+         jD8h80yF9GwNu8rnX8lVHCS+mh9QVVvIp08MXyt4xaYwFbQGrrY1YhihWa2jSeAXIm6M
+         FsuVpEUBkZogEtJA88nHQfJ8q+x4nluBe/HWqJ+Aa1wlhAeZIahY/B/mAL8xnJQRX2Ab
+         /hjmP9xPKU2sKrjQwwvgpw0cPudEP9odOIBuwSrzZG4xmf6jsKQBMDQ/BQHHZgfqfFS8
+         CIoQCo2oyvaBk5bbEPEIabyefEDognJLQAi3ZCxELR5zIdH4M+cW8aHFWM9+ffZ9Ioua
+         iQyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980222; x=1797585022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796980915; x=1797585715;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=bubr6cpCwgxPylejcNIhoAqF1f1DY8uTzxHYLjGjwEQSCbqjVmq7d/QBt7E50VZX2n
-         LOu/pYHNcDMQ9kphhvItXBE/urHSUXzXXjFszKvAk0DxwxMWBAwmwsNAUjMY6+PTjcYS
-         6gxiZqYPSGg21NgZCTZRpvd0A3wIzvVN2kJuZXZttxRh39ARIaWR6+HWMhGf4DqyL0M9
-         5I/jfEV9FWFZaVaCF5UurWrgJUuvX5yn1Lb2wGNubdmky+S/15iCEXj5jCycSn1ej8AM
-         4XOqAF3Szv89aNw9QSH+id6hL4a5Rmg7QIU1s2pT9jN0j6u1JSF+LnOGlNWUDpQO3+VP
-         5Gng==
-X-Forwarded-Encrypted: i=1; AL+hErE8u3xy+7N9t78RTYRHdoA7N7UWCAGdahJYkhHgYhgRUda7Xn1NvsoZYydMtghA9pqDjJprdBF/D3Yx7p5cJQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG/AsRASPBOl+IOg8n2HjyI/QhPhxluopoMPa/DgelvZG1O5hTk
-	xLubjbHvN3fs7XHEEU9O/vjF1RV/cet5E5s7MTQD3a9aHASg0quy/UII0WrOl8LGyhWnJQ+40I9
-	Sm8cQRB3nAFwIvLLQLErgecfXvEejBvGl1wBJTrX2fg==
-X-Gm-Gg: AZFdTZc2JC2Fe7GY0WEPiecM+uH5XNcBnDN1NhSorBA3NqceEpPYTMhqu10MESH2p0d
-	+IT2hqzg+RxFYLb2m8h4fC0U1leUK2pj6gWAvBJlC2WccCTJph1+rrD0tp4OlZzfiE/vr9oMgQM
-	VXCTFQuMtTAU3UE97OcNVU520fkHLK4PFazQfFKzvzgVw6L4z+xVdr4EoSVP6HsMU77ixbo+ome
-	1BN5txve52kZ7OkimvmTy2zb7hBP2XfKlu89eqKLnng/3IOBxMGZ+ucfucZyepq0Ia0UjEDAKuc
-	/0VK0nVfY+rDM4k0zL6bSCATsEk9TpPkOBKXTwZ7TEesmbNzhoPeWpkkFowPOEB91NdDX25gHeq
-	fzF55aY03ShSw2xxNl52IejfODtYvP+s7tK/l4WKaGnHVjG2h5wY4aM15lt8DqTUGsf6DKKVXP0
-	X4ZwGYIOxYZ5vz+Do=
-X-Received: by 2002:a17:907:1ca6:b0:c55:48e6:d65e with SMTP id
- a640c23a62f3a-c55d11832d2mr117359066b.34.1796980222192; Fri, 11 Dec 2026
- 01:10:22 -0800 (PST)
+        bh=n04k5CE2vpTyATnFwg3BwSC0KSoygt4zRiC4ZrSNveY=;
+        b=b5/KTFLsOvYA1wu46r8t8iZq9zugexK5gXnppv9F3VukIhxSb/67NllYkd3nYtUj/w
+         MbEmVjiFxSjqYgTCjDCnWmZ+1F1F1IZQeJXwd5WxuD5Kn8kF3YkT/3Ax6X+DmqhIvZEk
+         GgR6KlBvInuK7Nv6SB0wQVBBvQm5a8eobgXSbeINe+vllWWpZ/r0UfajPrfRZZeRXjS7
+         S8Pda/3c0pvwaDIFmMG3uqPGEbkrmE9bPjIgB0khlUpDGffjpVZkiYZvLfLCr8fUwvwW
+         MgDiiK1WjRz4L7pUFAKYT/Tsn97CARcJ0crOP3dd/NxFZyxQ83gy74OWiOsby22on0jw
+         5WfA==
+X-Forwarded-Encrypted: i=1; AL+hErGrOnuqlafFagN0BhS9b0B/Mg5kUus45MlKjOy9nHoWoPQA4CxTFeQc4w+hwle+J6hmb51uiyxFH+D9hiCF9Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGqFUVLnyFMjydY9ZQK5Nf5Y6NA2343rpm/JPOiweD07Azg7CnA
+	e6QJ/EeV2J8z8rFYF8hMFRpYDgwtfUEM98vQ3q/gAV1cPFAcZYbIx8A0
+X-Gm-Gg: AZFdTZfI9lnWPg3rHPzL9nYJj0SsSOrmXy/Upd2J7H3LI7x894718yWHHNu+mDTWTqQ
+	Ch/y4g2mEfUJvBPD/ktYRibs2nxpKn7Kw+uD9zybyId5C22fUpO/pXJkSBSbWHsxBcZPuu7NVvz
+	PQodcmEMwIThX5zL/uVyBFFcvKc6wttCzmze+azWHBIie0GzDpuRaDz0TTHfgVrdKDAJ1imPEK+
+	9jSKWWAAJEm5rDOFQ+hXAmrYNwCXCd2jW+XsId/ymfBRSgbhlXlJSKh7Wh8gCC7uDFYsncEKSHQ
+	QYsETonZJMVEtqtYmrwtGqyKzxoEPnFLPN/ZG1kr4podHNc/rOUdezDrJdfArxDvBmawx7SOrQs
+	1JcSqbz1cwdB4yC78Lu/CDK2whe/G+DOpugvtEVmfHiEGg5widUxaQmzW26FxZhOEGIQp6oOd4Z
+	s5LAUkYT1aN+MuiwNqw5T7ZmN36HMOay2Fr7reAv1KkuhdPTquLf9/arHW8iyKE/HmmTEpF6mP3
+	6CMLOBzwTgtq9raPrrIOeABBvmr6KOCiwfvbyO3B1U4bDLRi4f/QrHODps/+qm0bvXz/0ouQTgS
+	p36uvQknqNrCVGfDe794HOEfCzW87nSmEorG
+X-Received: by 2002:a05:6a00:4b4a:b0:8e0:6d07:f113 with SMTP id d2e1a72fcca58-8e7c8862644mr2505607b3a.56.1796980915094;
+        Fri, 11 Dec 2026 01:21:55 -0800 (PST)
+Received: from [192.168.33.222] ([2001:19f0:ac01:8bd:5400:4ff:fe0f:a5ed])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e8be0859casm124240b3a.27.2026.12.11.01.21.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:21:54 -0800 (PST)
+Message-ID: <9faf4fea-acce-4fb0-b8d7-03f11c6901c3@gmail.com>
+Date: Fri, 11 Dec 2026 17:21:50 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net> <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-In-Reply-To: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 13:10:14 +0400
-X-Gm-Features: Aa3M54rvlOczYqxT9M0pokKvRL9DK_2gin0uIv-Gh1W5u17n_U9v6LQKilQPzkE
-Message-ID: <CAKTNdwEZMaXtS+qdG7Z=XqERJvVWcaKaCX+inXMZ2gb2TfCNwQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform devices
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
-	Jia Wang <wangjia@ultrarisc.com>, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
-	linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 3/3] net: airoha: npu: release PPE statistics mapping
+ on deinit
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
+References: <20261211014852.2956651-1-yyh94306@gmail.com>
+ <20261211014852.2956651-4-yyh94306@gmail.com> <axu5cMW6a1Hm2N8n@lore-desk>
+From: yyh94306@gmail.com
+In-Reply-To: <axu5cMW6a1Hm2N8n@lore-desk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_011024_716819_90A7D57A 
-X-CRM114-Status: GOOD (  24.43  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_092159_277422_F08ECA39 
+X-CRM114-Status: GOOD (  15.57  )
+X-Spam-Score: 0.1 (/)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,68 +122,84 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+Hi Lorenzo,
 
-On Fri, Dec 11, 2026 at 12:49=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi Alexey,
->
-> On 12/10/26 09:42, Alexey Charkov wrote:
-> > Close a running interface on shutdown, so that the DMA stops before
-> > kexec hands its memory to the next kernel. Do it in a helper shared by
-> > the platform glue drivers, as none of them but dwmac-sun8i has a
-> > .shutdown callback and nothing else on the platform bus stops the
-> > controller: received frames otherwise keep landing in buffers the old
-> > kernel had posted, until the next kernel probes the device and resets
-> > it. Leave the PCI glue drivers alone, as the PCI core clears bus
-> > mastering ahead of kexec.
-> >
-> > Don't rely on userspace taking the interface down first, as kexec-tools
-> > does by default but not with --no-ifdown, nor an initramfs loader that
-> > issues the kexec syscalls itself: on an RK3576 board with the link up
-> > and LAN traffic flowing, the next kernel then fails to unpack its
-> > initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-> > frames sent after the handover found in its memory.
-> >
-> > Leave an interface armed for Wake-on-LAN alone on power-off, as closing
-> > it detaches the PHY and asserts its reset, while a running DMA is
-> > harmless once the power is cut.
-> >
-> > Hook the helper up in every platform glue driver, and call it from the
-> > dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
-> > leaves the DMA running.
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet =
-controllers.")
-> > Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
->
-> That's better, thanks.
->
-> However I think we should split that :
->
->  - Send to -net the new helper + rockchip using it, as it's the one
->    you've tested on.
->
->  - All the other glue conversions should go to net-next in a separate
->    patch (once this one is merged in net, then net merged into net-next).
->
->    We can't test on all these and having all of that in one
->    patch will make a potential revert break RK again.
+That ordering holds when unbinding the NPU supplier itself (since the
+device link unbinds airoha-eth first, and then npu->dev releases its
+devres).
 
-Sounds good, will do. There are also some valid suggestions from
-Sashiko, so I'll resend v3 for -net with those folded in, and then
-follow up with non-RK platforms separately.
+However, airoha-eth and airoha-npu are separate platform drivers/modules
+and airoha-eth implements .remove = airoha_remove(). If only airoha-eth
+is unbound/rebound (or rmmod/modprobe'd) while airoha-npu remains bound
+(for example, when NPU is built-in or still loaded/shared with WLAN):
+
+1. airoha_remove() -> airoha_ppe_deinit() -> airoha_npu_ppe_deinit()
+    runs and drops the NPU reference via airoha_npu_put(), but npu->dev
+    stays bound, so devres_release_all(npu->dev) does not run.
+2. On the next airoha-eth bind + TC flowtable offload setup (on EN7581
+    with CONFIG_NET_AIROHA_FLOW_STATS), airoha_npu_ppe_stats_setup()
+    calls devm_ioremap(npu->dev, ...) again and overwrites npu->stats,
+    leaking the previous mapping and devres entry on npu->dev until the
+    NPU device eventually detaches.
+
+Calling devm_iounmap(npu->dev, npu->stats) and clearing npu->stats in
+airoha_npu_ppe_deinit() balances the mapping lifetime for consumer-only
+unbind/rebind as well, while remaining safe on supplier unbind because
+devm_iounmap() removes the devres entry before devres_release_all() runs
+on npu->dev.
 
 Best regards,
-Alexey
+Yanghan Ye
+
+在 2026/12/11 16:50, Lorenzo Bianconi 写道:
+>> airoha_npu_ppe_stats_setup() maps the NPU PPE flow-statistics region
+>> with devm_ioremap() on npu->dev and stores the pointer in npu->stats,
+>> but airoha_npu_ppe_deinit() never unmaps it. Because the mapping is
+>> tied to npu->dev, tearing down and reprobing Ethernet while the NPU
+>> supplier stays bound leaves the old mapping behind.
+>>
+>> In airoha_ppe_deinit(), callers already clear eth->npu and wait for RCU
+>> readers before invoking airoha_npu_ppe_deinit(). Release npu->stats
+>> with devm_iounmap() and clear the pointer at the start of
+>> airoha_npu_ppe_deinit() before mailbox allocation can fail.
+>>
+>> Fixes: b81e0f2b58be ("net: airoha: Add FLOW_CLS_STATS callback support")
+>> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> I guess this is not necessary since the mapping will be released during npu
+> device unloading and airoha_npu_ppe_deinit() runs just before it, right?
+>
+> Regards,
+> Lorenzo
+>
+>> ---
+>>   drivers/net/ethernet/airoha/airoha_npu.c | 5 +++++
+>>   1 file changed, 5 insertions(+)
+>>
+>> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+>> index 2aea420bc..c3dd252b8 100644
+>> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+>> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+>> @@ -357,6 +357,11 @@ static int airoha_npu_ppe_deinit(struct airoha_npu *npu)
+>>   	struct ppe_mbox_data *ppe_data;
+>>   	int err;
+>>   
+>> +	if (npu->stats) {
+>> +		devm_iounmap(npu->dev, npu->stats);
+>> +		npu->stats = NULL;
+>> +	}
+>> +
+>>   	ppe_data = kzalloc_obj(*ppe_data);
+>>   	if (!ppe_data)
+>>   		return -ENOMEM;
+>> -- 
+>> 2.43.0
+>>
 
