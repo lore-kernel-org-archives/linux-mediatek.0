@@ -2,67 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4A5606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F0C606A6AC
 	for <linux-mediatek@archiver.kernel.org>; Fri, 11 Dec 2026 10:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IoEG9Obb;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kjwAaX4T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iqXXi5kR;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Wu/PxhYb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fJd6BUJQGomk2bXBHXqoCOW08XhU7e5pzNqYdllKSdw=; b=IoEG9ObbimwBbr2x4qEUbrteTT
-	7IlPSNdtl+hvOKJHeb9hQRF8gxhXg/+QbKe7BQYQzKgwXdCpwNSy7+TtwOug+IcQI6D9jLPLK31o9
-	16ApEYCxFT9VpiKoX2tju8ZZwlSd2bDZAmHpxyKjZ+XY+imSLeWQY6Ie39g7EyusX7LHv8TBsTv9u
-	+6fvZeBM7VhxeNKkSUPNaSKclqciTHkj+XZZtyLA1XWlgoFpe30xINmJUyuV7eugz2/Y00rxR5VVI
-	vxRwJx32MBvYwngw0ivUx38hEiJREeDL9yP4AJnw290p0u5C0LGJpOuks7Ow3QwRpNmZFrwwWSm77
-	yC1hGFUA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=iVEv7X9bL3UBWsahoF6kndRLYfOrL+HFr6m4RSV4VNw=; b=iqXXi5kRr0VESf
+	0E2JrO0CVOfppGtoRfnLQGAFX3+Bvbg1jfETLDmbynvrIJcsQdL25ZWIsLhKf6LRTRxLad0ZxoxH+
+	qgBV2vRQTAPdJPDQdGT/RtJ4FF4nweu/SKFanWpvTQlgPx9UoW5kgem0dfNONIbPku29kTL2j+orH
+	cbrvEh2GPBsnS201KvarkFwhl1Cz6ydgyXunDdtgPDQzJ0VThFTkXEoXKbNvQ71vl0Kkm5gSLzSwH
+	JxhzwxkWnM4qijDr7BD/aCc2ye72K2AKUZZp8yiEIfBL3FQrPeluzY6rL4gjtvVyiZ/SLK7j8pkiq
+	SJGdiGY3vJcDFkwU6lkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyAy-00000000Tg1-2d8N;
+	id 1xbyAy-00000000TgU-3hu9;
 	Fri, 11 Dec 2026 10:48:32 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyAv-00000000TdE-3Kab;
+	id 1xbyAw-00000000Tdm-1pMj;
 	Fri, 11 Dec 2026 10:48:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796986106;
-	bh=XPRF2e9Di+mgbnODIyqKd6p2z6jR+tBsde6Hv6150AU=;
-	h=From:Subject:Date:To:Cc:From;
-	b=kjwAaX4T+zNlr+fKRHcekcUyyaUmDjKVVe8e4+Be9xk0XPHbh6imwMOPT77udmWRz
-	 eyP3aeIh38Dlhc8EjcM1IpfuXS5peiOZgYTP7ArFYNPvxEBH+ORJEmTsahum+qzvIR
-	 weoz/ld3KYAowkZ5rvOYbxrcBeT1VUYyGyzVh5TLFegQdfXbocZr7A/xDZ4RAVOu03
-	 0BfmFrBU5TuV/NalgqDOFNizEHqpzEqHMgrLneBgU9Os6xj4EhfC2sZUMxapmTxUj/
-	 fv6LYQpQsyPy3OgQXKvWaXRliU3JF4OOD95mZ0eQZNolTsHydFP8K3Mn9E5pkLNkq5
-	 OpMUsJnBrHRuA==
+	s=mail; t=1796986108;
+	bh=d73f0k5yJXopuQbjVK+W0OLpNJk0iYX18BM4GNCkjFM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Wu/PxhYblEdwtCePRP0FWB4YaY3wuHEZdGTwGM+0TnJf4fwp1GngMFnUX0hIsZ4IW
+	 C2IQ+t65pbYddvENAPwq05v9qEMpXoo5nWwrea9dRETBZbWgu3DCwwZ8hjViBfd5Mk
+	 s90ZhbUjNSkJiCRHIHDWlVRwEmKhI3YuwPvI/hxx+HYx9b2Ax8od8NTsHahAQZXB+i
+	 BU6mHpluN+Wup1xJyX+D0BBChOCd8r2nGkwwCVruRTaRD4TIB/9jznFKx5iT5RB1+n
+	 gAYUcgyo/Tv6V7FvSwhuLEnP/mTg/xLcK9z4bDKOou/yj/eiw7dQ2bMGTTk3r2vIES
+	 SotnUcVkiWpLA==
 Received: from yukiji.home (unknown [100.64.0.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8EFEA17E0620;
-	Fri, 11 Dec 2026 11:48:25 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CFF3C17E0CF4;
+	Fri, 11 Dec 2026 11:48:27 +0100 (CET)
 From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Subject: [PATCH v4 0/3] Add support for the Mediatek Genio 520-EVK and
- 720-EVK boards
-Date: Fri, 11 Dec 2026 11:48:09 +0100
-Message-Id: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
+Date: Fri, 11 Dec 2026 11:48:12 +0100
+Subject: [PATCH v4 3/3] arm64: dts: mediatek: add Genio 520-EVK board
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WS22rDMAxAf6XkeQryLU7KGP2PMYYTK61pk3SxE
- 9qV/vucdGVsK3R70IMMOjqSfEo89Y58slyckp5G513XxkQ+LJJqY9o1gbMxTzhyxRjPwVgLDVl
- nAm1hTa3rQHEEHYPGLWDGMi60LrS0SYTse6rdYW7w/HLJe3obYp9weUxK4wmqrmlcWC5aOgSIv
- TLGGU71DXlvZovl4nGW4Kgwk0LplAlVMGDQhdfKhM0xPQyrq1oaiU83AZjHEIKJLNUaVax/j4N
- Oka7pfn00QwZNyFlegA1Quta6du1hMH2AcfKpKynQGswJ1arqdjtTdr35P/Hg95vjBUkqi1NbN
- KXUf0MyvCKniw2+BD/s993kKAChQiZQizqC2U/gdKeN86Hrj/O/GNl8qM/ti3tfIAoj2FoXsuR
- GoKHv/Bk/8isyQx2nv4fkEckKq6yRVBe5vIUUX8iCy7vIaQucKlXlmGltfyHP5/MHY/xjVh4DA
- AA=
-X-Change-ID: 20251128-add-mediatek-genio-520-720-evk-06162377974d
+Message-Id: <20261211-add-mediatek-genio-520-720-evk-v4-3-4f5a980f5f61@collabora.com>
+References: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
+In-Reply-To: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -71,19 +62,18 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: kernel@collabora.com, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986105; l=8944;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986105; l=3373;
  i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=XPRF2e9Di+mgbnODIyqKd6p2z6jR+tBsde6Hv6150AU=;
- b=ujz54YTJX6Ds0ROmgRvLf8JhwYwV25NwOL4evpRqFVm5CVe1NEJATiScrYVL802UKXN7g2aW/
- jJircadtgblBtL1Ra02HbhALZtNPA22khD82JoK/UhyG9xbLzYS/BT2
+ bh=d73f0k5yJXopuQbjVK+W0OLpNJk0iYX18BM4GNCkjFM=;
+ b=2LpL23j6ipsH5RYs1TrOEk7k6PdkSWNP+Q5ReybRv5pcjrIbsduCNbkt/RaNxojzINlxpHtcD
+ TQW4XEdJ/SqDsV8/Ie3jTHCmVwn+EujUvSAKvbsuzHm7tMQR7nn1+Bg
 X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
  pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_024830_013808_B3A1D5B2 
-X-CRM114-Status: GOOD (  21.98  )
+X-CRM114-CacheID: sfid-20261211_024830_648660_02DB45A8 
+X-CRM114-Status: GOOD (  13.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,28 +85,27 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series adds the support for the Mediatek Genio 520-EVK (based
-on MT8371 SoC) and Mediatek Genio 720-EVK (based on MT8391 SoC).
+Add devicetree for the basic hardware enablement of the Genio 520-EVK
+board, based on MT8371 SoC.
 
-MT8371 and MT8391 SoC are less powerful variants of MT8189 SoC
-with the following differences:
-  - Arm Cortex-A78 CPU core maximum frequency (2.2 Ghz for MT8371, 2.6
-    Ghz for MT8391, 3 Ghz for MT8189).
-  - Arm Mali G57 MC2 GPU core maximum frequency (880 Mhz for MT8371,
-    1.1 Ghz for MT8189 and MT8391)
-  - ISP engine number (1 for MT8371, 2 for MT8189 and MT8391)
-MT8371 and MT8391 SoC hardware register maps are identical to MT8189.
+MT8371 SoC is a variant of MT8189 SoC with the following differences:
+  - Arm Cortex-A78 CPU core maximum frequency (2.2 Ghz for MT8371, 3 Ghz
+  for MT8189).
+  - Arm Mali G57 MC2 GPU core maximum frequency (880 Mhz for MT8371, 1.1
+  Ghz for MT8189)
+  - one ISP engine instead of two
+MT8371 hardware register maps are identical to MT8189.
 
-The Genio 520/720-EVK boards have following features:
-  - MT8371 (or MT8391) SoC
+The Genio 520-EVK has following features:
+  - MT8371 SoC
   - MT6365 PMIC
   - MT6319 Buck IC
   - MT6375 Charger IC
@@ -148,152 +137,64 @@ The Genio 520/720-EVK boards have following features:
   - 40-Pin 2.54mm Pin Header x 1
   - CAN Bus x 1 (RS232 Connector)
 
-The series adds two include files for mt8189 (mt8189.dtsi) and common
-board definitions (mt8391-genio-common.dtsi) and a devicetree file for
-each board.
-In regard to the current MT8189 SoC upstream support and this series
-provides the following basic hardware enablement for:
-  - CPU
-  - system and base clocks (including fhctl support) 
-  - spmi and regulators
-  - power domain controller and all domains (excluding multimedia and
-    graphics related ones)
-  - UART 0/1/2/3 with DMA support
-  - eMMC and SD card
-  - watchdog
-  - timer
-  - efuse and socinfo
-  - auxadc
-  - PCIe controller and Wifi PCIe M.2 module
-  - Ethernet controller
-  - SPI controllers
-  - CAN
-  - USB controllers.  
-
-The series is based on linux-next next-20261210 tag, and the
-following patch series are currently required:
-- mt8189: Add pinmux macro header file [1]
-- dt-bindings: timer: mediatek,timer: Add compatible for MT8189 [2]
-- dt-bindings: serial: mediatek,uart: Add compatible for MT8189 SoC [3]
-- dt-bindings: phy: mediatek,xsphy: Add support for MT8189 SoC [4]
-- dt-bindings: usb: mediatek,mtk-xhci: Switch to ports for USB connections [5]
-- Add USB support for Mediatek MT8189 SoC [6]
-
-[1] https://lore.kernel.org/all/20251205064357.13591-1-ot_cathy.xu@mediatek.com/
-[2] https://lore.kernel.org/all/20250825033136.7705-1-zhanzhan.ge@mediatek.com/
-[3] https://lore.kernel.org/all/20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com/
-[4] https://lore.kernel.org/all/20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com/
-[5] https://lore.kernel.org/all/20260916075745.3549953-11-wenst@chromium.org/
-[6] https://lore.kernel.org/linux-mediatek/20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com/
-
-Note that MTK XHCI bindings fix [5] was not added as prerequisite.
-
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 ---
-Changes in v4:
-- Rebased onto next-20261210 tag
-- Removed from prerequisites system/base clock controller and MT8189
-  Ethernet GMAC series, now present on linux-next tree
-- Added MT8189 UART, XS-PHY dt-bindings, MT8189 USB support series as
-  new prerequisites.
-  Note that MTK XHCI bindings fix [5] was not added as prerequisite.
-  but is needed by series.
-- Removed "dt-bindings: serial: mediatek,uart: Add compatible for MT8189 SoC"
-  patch from the series, sent in a separate series
-- Patch 2:
-  - mt8189.dtsi:
-    - added all 6 SPI controllers support 
-    - added all XHCI, SSUSB, USB PHY support
-    - Added EL2 virtual timer interrupt and missing clock-frequency
-      property to system timer node
-    - Added watchdog label to allow node override
-    - Fixed various style issues
-  - mt8391-genio-common.dtsi: 
-    - Added OPTEE firmware node and reserved memory in mt8391-genio-common.dtsi
-    - Enabled CAN interface support on SPI 0.
-    - Enabled support for USB Type-C (port 0, 1 and 3) and internal ports (2
-      and 4). Note that USB Type-C port 0 is not enabled, as its fully
-      enablement requires MT6375 PMIC support, that is not yet available
-      in upstream.
-    - Fixed minor regulator related issues
-    - Fixed various style issues
-- Updated copyright dates in patch 2 and 3 
-- Link to v3: https://lore.kernel.org/r/20260924-add-mediatek-genio-520-720-evk-v3-0-2ec5c80677d4@collabora.com
+ arch/arm64/boot/dts/mediatek/Makefile              |  1 +
+ .../boot/dts/mediatek/mt8371-genio-520-evk.dts     | 32 ++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-Changes in v3:
-- Rebased on next-20260923 tag
-- Updated series prerequisites with most recent versions and add MT8189
-  Ethernet GMAC driver series as new one.
-- Added Reviewed-by trailers in patchs 1 and 2
-- Patch 3:
-  - Reordered device nodes by base address in mt8189.dtsi (C. Tsai)
-  - Fixed spmi address range in mt8189.dtsi (Sashiko)
-  - Add Ethernet nodes in mt8391-genio-common.dtsi and in mt8189.dtsi
-- Link to v2: https://lore.kernel.org/r/20260701-add-mediatek-genio-520-720-evk-v2-0-19d5da4ef984@collabora.com
+diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
+index 5c75ea1ef09a..e6a8109ffbaa 100644
+--- a/arch/arm64/boot/dts/mediatek/Makefile
++++ b/arch/arm64/boot/dts/mediatek/Makefile
+@@ -168,6 +168,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8365-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-genio-510-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-grinn-genio-510-sbc.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8370-tungsten-smarc.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt8371-genio-520-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8395-genio-1200-evk.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8395-genio-1200-evk-ufs.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8390-genio-700-evk.dtb
+diff --git a/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts b/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts
+new file mode 100644
+index 000000000000..88ab8c385ac1
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt8371-genio-520-evk.dts
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (c) 2025-2026 Collabora Ltd.
++ * Author: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
++ */
++/dts-v1/;
++
++#include "mt8189.dtsi"
++#include "mt8391-genio-common.dtsi"
++
++/*
++ * MT8371 SoC is a variant of the MT8189 with only one ISP engine
++ * and lower maximum frequency on the big cores and on the Mali GPU.
++ */
++
++/ {
++	model = "MediaTek Genio 520 EVK";
++	compatible = "mediatek,mt8371-evk", "mediatek,mt8371",
++		     "mediatek,mt8189";
++};
++
++&cpu6 {
++	cpu-supply = <&mt6319_sid6_vbuck1>;
++};
++
++&cpu7 {
++	cpu-supply = <&mt6319_sid6_vbuck1>;
++};
++
++&mt6319_sid6 {
++	status = "okay";
++};
 
-Changes in v2:
-- Added Acked-by trailers in patchs 1 and 2
-- Reworded patchs 2, 3 and 4 subjects to remove redundant parts
-- Patch 3:
-  - Moved aliases from mt8189.dtsi to mt8391-genio-common.dtsi
-  - Renamed fixed-clock names in mt8189.dtsi
-  - Removed the multimedia and graphics related clock controller nodes
-    and aligned remaining clock-controller compatibles to match the
-    latest mt8189 clock series revision ([1])
-  - Added missing aud_adc_ext fixed clock (used as parent in
-    clk-mt8189-vlpckgen.c)
-  - Removed _clk suffix from all clock controller aliases
-  - Added UART DMA controller node and use
-  - Added PCIE host controller node and use
-  - Added MT8189 powerdomain controller node and SoC power domain
-    definitions (excluding the multimedia and graphics related ones)
-  - Added ARM DSU PMU support with fail status to handle its optional
-    support in firmware/bootloaders.
-  - Added extra clocks in MMC0 and MMC1 nodes, that are now required
-    with latest mt8189 clock series revisions ([1] and [4])
-  - Replaced mt6359.dtsi include by mt6365.dtsi and added the supply
-    definitions and compatible related to this PMIC
-  - Added the MT6319 PMIC supply definitions
-  - Added the MT6319 PMIC definitions and aliases with two different
-    USID and enabled the expected one in Genio 720-EVK devicetree to
-    fix this PMIC not being properly detected on Genio 520-EVK in v1.
-  - Added the needed definitions, pinctrl and regulator to enable wifi
-    module support
-- Enabled the MT6319 PMIC with correct USID in Genio 520-EVK devicetree
-  in patch 4.
-- Link to v1: https://lore.kernel.org/r/20251203-add-mediatek-genio-520-720-evk-v1-0-df794b2a30ae@collabora.com
-
----
-Louis-Alexis Eyraud (3):
-      dt-bindings: arm: mediatek: add Mediatek Genio 520/720-EVK boards
-      arm64: dts: mediatek: add Genio 720-EVK board
-      arm64: dts: mediatek: add Genio 520-EVK board
-
- .../devicetree/bindings/arm/mediatek.yaml          |   10 +
- arch/arm64/boot/dts/mediatek/Makefile              |    2 +
- arch/arm64/boot/dts/mediatek/mt8189.dtsi           | 1338 ++++++++++++++++++++
- .../boot/dts/mediatek/mt8371-genio-520-evk.dts     |   32 +
- .../boot/dts/mediatek/mt8391-genio-720-evk.dts     |   27 +
- .../boot/dts/mediatek/mt8391-genio-common.dtsi     | 1123 ++++++++++++++++
- 6 files changed, 2532 insertions(+)
----
-base-commit: 9ee9806cc2bca9def4bc3d5c2871330c2ef82f74
-change-id: 20251128-add-mediatek-genio-520-720-evk-06162377974d
-prerequisite-message-id: <20251205064357.13591-1-ot_cathy.xu@mediatek.com>
-prerequisite-patch-id: 7f2d960cde2f0e0a307721150e83b7b05b9a60d7
-prerequisite-message-id: <20250825033136.7705-1-zhanzhan.ge@mediatek.com>
-prerequisite-patch-id: 7aeee7d452186b3bc1c11722b7ddb7dfbae7d396
-prerequisite-message-id: <20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com>
-prerequisite-patch-id: 29c372cf76fc379b8fbc48a1418ab7be81fc9a72
-prerequisite-message-id: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
-prerequisite-patch-id: 056bc0dad2858fc30824fcaf2bc55c71ecf4a22b
-prerequisite-message-id: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
-prerequisite-patch-id: aa6927c613f8d79a12d16b541882a8cadeaecb65
-prerequisite-patch-id: 0e1357ddfed311cefa45cc0f2aad1da344aa389f
-prerequisite-patch-id: 4333fae81e1192f999a2ab0df2ecf151202385c9
-prerequisite-patch-id: ee7ff7dddcc0e998860ee38cf2da94464efbd5b9
-
-Best regards,
 -- 
-Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+2.56.1
 
 
