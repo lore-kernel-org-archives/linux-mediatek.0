@@ -2,105 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0368E606A31D
-	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 04:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3C7606A31A
+	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 05:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4KbfV5/y;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WgYR95zK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kEAdJPjO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVsFkkQM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=; b=4KbfV5/yrB/qDq
-	wFqMucQZFbK0yEchd0eQGCGNn77uBTicSyGBNKGLSVo+vm2jbHxBTLpGWRCM23toTJU8g4gN+LxEV
-	KXpQaSjMIae/afDp9QOhsKeP9Z+Qu100w9/fZstYn1/VPm4h54kFouvndUBtHrKhkLo0JZD71fBwN
-	33NC/p0kbd2B0EYO/2kiAE3eRSx6YKCv1H8A0HobKcjdJclvNiUumjjxlJbswtCQ9VVS5f2AhSPa/
-	zRTLN7FsfqFGEqAujr5AWQpKsdT43DTy2cymbJzRAi2xWFI4eC3hB70P9zLb32g/RRACfuRXnDNfz
-	v4NVDkfmOZKNqxiydw2g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=; b=kEAdJPjOLLQ6jC3tFDXKssAvtR
+	HzAQiK9Risfl2q8vy8WmVp2KxATSsw5hhvIRuITGm6XQ2leyAk/Xuw3plDo+d1L15lF6HQ4m9RHJN
+	gC5npHO4qxDzkAgUzHlHnQjWepPn+ksnmfE4cmBYuaAdZ0sHorKjnuiwpPSyehIH2RA0FGUEKQqp8
+	or6h86BA5EC96dxGS/sldPyHHkD2mDmfB8T7P2/OvgGZv8mDLKvUYXZzHJnC4gyBTnY8V/XSC7yfR
+	zu8qc58e7TIXpQ4MyDUMHyYoV26PRiheMoUGq3/aDR7WZLiMJ2b3LDJ+SvoW8yu/rSEH2IV1OTf69
+	BP+h3+AQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcF9P-00000002VwK-2o6c;
-	Sat, 12 Dec 2026 04:56:03 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xcFZ5-00000002X5G-33Bt;
+	Sat, 12 Dec 2026 05:22:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcF9C-00000002VeI-0iB9
-	for linux-mediatek@lists.infradead.org;
-	Sat, 12 Dec 2026 04:55:51 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f020d0169eso7884105ad.0
-        for <linux-mediatek@lists.infradead.org>; Fri, 11 Dec 2026 20:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051349; x=1797656149; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=;
-        b=WgYR95zKFV0tByTjg61v9W45DaGcF7VHD8XxWSi2tXR/ediIFyjvptqliN5OP7RWKI
-         yet5X5npXgToeiDuuZCKpJfj1lXT6vMWE4oGVoKN8FpI9WGnOwfan7l/bdlRd73WP6Nc
-         58umhsCRgVBDbuzZyB2xjg69NFc2XEz+IlLZSK614oqM7IByeXz3skL4+RVKOpPFDjBe
-         0JFpG88hJtv+QVQdDTfURYAyNMTmzIJXCyrLTsTLc1oEsR5OHhp7lXvB2BQ1j+0Liv4Z
-         HimYGRP5an5MJmGzJBnVRNeoZQXE2MYsWg9R0zEHT5T2pT8LykK0SfI90pKpuEE4VdrE
-         hQuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051349; x=1797656149;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=;
-        b=QPgCtgr8B0I4VkLYGxxYdtJfWcxMwQxD2Rt8D1oXFvqK8iWgX9WSpr37b14/w9E51V
-         cTNdouZnSAyC2jKKqOyypkUTjRWSBGlaTICrOCyk/NJoNDztQEgMVUdw9VAzK1McYFd1
-         YEoceW3ET/S8VgaXtobnEQh3DhJ3pombPxFNpexmj479Sode8OQp3dEGWT+GJI4mUXK4
-         ZvF60ujmpeMpTbCNOkcSCVeL4BKOTsgl5kT6QPVU6jLbi+PiDcctBbgrnSoOXS7t+/oK
-         YwuWEfQ/qkSPx1R9RLgkgRwHO0fu7apm1S1k9b5w+j7TGBfK/CydF4A2wKnsSi3IiCpl
-         OiLA==
-X-Forwarded-Encrypted: i=1; AL+hErHa8AUrYwb40L+2VXkNJwjJ4j16TjNsCNQH8JoEsoMg1XnynsNZLARfBc40N5yrk/m1O1Ur7ZTn8Ekra7ixxg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG3A353OFVKDitQxWhQSLam+9dx9QM6sBMbRy7xl5WnlHfQbIyv
-	lOLeilEp9EMFfc69G9QEXmhlo9LTaskoRLd1LQUj3CfBXawo3VZFib9n
-X-Gm-Gg: AZFdTZcshnLUZceQUHj+agN3jrrLqvCCbDs3F9IdLcREhIEiCVgOPMLQQBxMIkR6s5o
-	GHljGqbBW36NTcFwlfggnWsVg4jod6urRof/GKW3DPS0nqJ4rP06W77Dt2+lZ1jC+wRTUFZn5ZY
-	6T7BBwaEsWWcF8o40GKnHkUpb+qbUg4vF67aPLiLw3kqF1OZOB/4B5Cwnv4SG8MtWYe4lNP7JY6
-	+dH5IuGc4AmKnp4U/Db/H9zoyMRPK/RJVzaw7M5Op3rsgcnBTDnIsvWCWMmINGh6pL5WVPLt7j3
-	cdx4xT+OukNOTcRga8nhW5n2aF6roYLxw6dzLYVodsU8lV0yCO3C3TZcqGEq8TE1sM93k4fsOeU
-	WG4IyUWKRS5EGWLVoemS+wHza+7LPnFADF5fTnBHggPUOxHR8Jvof/jFQDBZo3y06Lq8eemAFi2
-	m9Ef5hEBN5ZFzyH+KNgLbixzNLMEPeNovOs5gndu4P4u8BLhiw/ldEeApbF4BxgglnFFUsOn3r0
-	WQUIA1bC2a+0Zjv4gm2bB1hgRhv2bu9165QwwCBtWur2E9yMDb3Hfz9qZ4gbIcurfL42VvsV7U2
-	Qum2v1td4E8f5htKT7IUydlSEzkJAyAPJgpo10lRNShmuDGtkQJo6gucIq4G0sBxrsZhZE4sTtq
-	tZ9rY+tGOt0kJyoc0fQtKWQQK5jVPtDLO1T4y+OFbM1BHkFr1uifsTOlInuv1VgPbk/0Yzk1zs8
-	9lIeZDk4xJkLsieDaJfuYCoDjwRpw5rux73Cym6eVC6Xlz8fb4aLfpHGVDEew=
-X-Received: by 2002:a17:903:3890:b0:2f4:659:860c with SMTP id d9443c01a7336-2f4a92993f7mr101715ad.12.1797051349189;
-        Fri, 11 Dec 2026 20:55:49 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:48 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 10/10] wifi: mt76: mt76x02: do not send a CCMP PN of 0
-Date: Fri, 11 Dec 2026 20:55:27 -0800
-Message-ID: <20261212045527.1437149-11-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
-References: <20261212045527.1437149-1-rosenp@gmail.com>
+	id 1xcFZ3-00000002X4j-0RxM;
+	Sat, 12 Dec 2026 05:22:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 26BE5600E4;
+	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797052951;
+	b=qiNJBWm+FbU0CBPK5NDl9ILCjedhkaVsgs+T5HBnochnf0HnE+MiTmGgpylmY3YJ7WwA
+	 ndH5yYAnzChZgQWU2uew9gQrFv15OeAlr+GTry0Jh8bqQ9S82Bf1ctni7seIUiG2zzb2p
+	 p4NdUcGRqKV+iOJrt1CuJlpN4lxAVdymXvYzgEEICO2GJWlgRzIutpqyHBKX6RPehuHHL
+	 4OVQEHLSv607P/F3grYDQfA0ojx03ikJT1qu9KcbySXvTuR1lnAC0vof8o3RsR9c1il9t
+	 UHEQENVPYrfxxZmmUeEGqhA0I8HpZHfOJLE0tUQHSYEDD8WTCjdCLgtYKwqATXJN4Aw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797052951;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=;
+	b=kIdSNw52Rycf8hX6SJikXWPIlS90O/g4+GaboEe55XquYVm1kDwbEmqhZYTzbtfdNedk
+	 C8zqsJY9HCKAXW8TPfOo3dmMKOt8KeRl/xr5KbRw7yZb4+uvFX3ArcjJEDnNOgVTsiYWg
+	 IXKDz7vV7320rt/971vNzyfr5JLZklkjESkZ6N2wz2tiKH44Pm8GAaFOwJD7f5C1HJh5u
+	 YMpFU6jRY8aSsosPQa0w5pwuPZih9QhN3xRCmjmtYXtE1TenQi0ExjPr0h6yDMXrrsOCb
+	 hUYyskfVL5UO/PR0hfmlO2Ye7p8jFtvcWlS8OMQA+kWt1V8wnwiFDi/JIR+cgKisXGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B9981F00936;
+	Sat, 12 Dec 2026 05:22:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797052951;
+	bh=qBRJzlhoXFKLRXBkuz47V5CiLCpy+2wxyLsq0lyFAEM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BVsFkkQM16JQt+n1xLnk3obA6/5uSoTIeXJorOqOnNmFN5x4NAyCp6RRzg7GccT7M
+	 CxFh1Z4eEyTy3Vd55WKj5nf7ktjYJX43VxlJ/c2+/0FqxS9qaOD8almPfICwkc36JT
+	 N2funRHkHwJR1MoO10dVPuj0zYt/yPL/qx5d4TbQFMUlOQAdYJYqRiggDGIA+QE+8I
+	 XLeB3BMXl/Qw47VFaI/xwgG/f/wV91eqS1Yhxaf26KJGJNQh3AI6p40dV8kWsKjaOA
+	 JWGYrzjJB9KXgKfZaflm8LsjmE5QA2JJ6WOLW4+G97YyX+y9FB6vcHoLsOoRr/AEA4
+	 ClBt3aJcFyJcg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A61CF52C8C;
+	Sat, 12 Dec 2026 05:22:30 +0000 (UTC)
+From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
+Subject: [PATCH wireless-next v2 0/2] wifi: mt7601u: add Access Point (AP)
+ mode support
+Date: Sat, 12 Dec 2026 13:22:27 +0800
+Message-Id: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_205550_398956_2022C482 
-X-CRM114-Status: GOOD (  12.95  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOyw6CMBREf4Xctde0BUFd+R+GRR8XqZGWtAUxh
+ H8XcO1yMjlnZoZIwVKEazZDoNFG690axCED3Ur3ILRmzSCYKLlgZ+xSVTI+oOyx84ZQ81zK5tI
+ obQysVB+osdNuvMPbBnpRjOhoSlD/6jioJ+m0WTegtTH58NkfjHzH/o6NHBlWJ1UwVRpW6PzWB
+ 5+8O3YE9bIsX8AlGODPAAAA
+X-Change-ID: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>, 
+ Kalle Valo <kvalo@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Veltos-Core <veltoscore@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052949; l=2330;
+ i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
+ bh=63bVI53nKYtkCmMbfVP8IflAL5/v0uM7wn8xpoNyixE=;
+ b=5VXcuQeCsb1UWH/0i030+IxzxNgH0DU49YeDYAU8+OLDSmaWaZhsBSbJfJwiEsrh2BgMMwOrd
+ E/C6kM35FG8DaRfrEsoilwfuFvAty73CnVSRe1SIasO7+du9cNRe10o
+X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
+ pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
+X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
+ auth_id=1796
+X-Original-From: Veltos-Core <veltoscore@proton.me>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,56 +113,68 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: veltoscore@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt76x02_mac_wcid_set_key() seeds the WCID's hardware IV with the key's
-tx_pn, which is 0 for a new key. The hardware sends the IV it holds and
-increments it afterwards, so the first frame encrypted in hardware with
-a new key carries PN 0. A PN starts at 1, and a receiver that checks it
-drops PN 0 as a replay: mac80211 counts it as RX_DROP_U_REPLAY. The
-first unicast frame from an MT7612U AP after each association is lost,
-usually an ARP reply or the frame that answers one, and the station
-waits a second for the ARP retry. The software IV path takes
-atomic64_inc_return() and starts at 1 already.
+This series enables native single-interface mac80211 Access Point (AP)
+mode support for MediaTek/Ralink MT7601U USB Wi-Fi adapters.
 
-Seed the hardware with the PN after tx_pn. A restart, which reads the
-hardware IV back into tx_pn first, now skips one PN.
+Patch 1/2 fixes a long-standing bug in mt7601u_mac_config_tsf(), where
+the computed MT_BEACON_TIME_CFG register value was never written back
+to hardware when enabling the TSF timer, and selects STA sync mode
+(SYNC_MODE = 1) for the existing STA path.
 
-Tested with an MT7612U (mt76x2u) AP and a BCM4331 station, WPA2-PSK on
-channel 36: the first ping after association was lost or a second late
-in 8 of 8 reconnects before and answered at once in 6 of 6 after, and
-the AP's first unicast CCMP frame carries PN 1. WPA2, PMF, SAE and PTK
-and GTK rekeys pass with the MT7612U as AP and as station.
+Patch 2/2 implements single-VIF AP mode:
+- Exposes BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes.
+- Configures free-running AP TSF sync mode (SYNC_MODE = 3) and hardware
+  beacon TX in MT_BEACON_TIME_CFG.
+- Builds struct mt76_txwi and uploads 4-byte-aligned beacons to
+  MT_BEACON_BASE SRAM while suppressing redundant USB writes when the
+  beacon payload has not changed.
+- Periodically refreshes TIM beacons and drains bounded buffered
+  broadcast/multicast frames only while AP stations are associated,
+  with race-free work teardown and SRAM TXWI cleanup on disable.
 
-Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Tested on:
+- Hardware: 148f:7601 (ASIC 76010001, MAC 76010500, firmware mt7601u.bin)
+- Kernel: Linux 7.2 / 7.3 (x86_64), compiled cleanly with W=1
+- Userspace: hostapd (WPA2-PSK AES-CCMP) + dnsmasq
+- Clients: up to 4 simultaneous clients (Android, iOS, Windows) under
+  sustained multi-GB traffic
+
+Signed-off-by: Veltos-Core <veltoscore@proton.me>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x02_mac.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Document new struct mt7601u_dev fields in kernel-doc (mt7601u.h) to
+  resolve kdoc CI warnings.
+- Wrap two 81-column lines in mac.c and main.c to stay within 80 columns.
+- Include all get_maintainer.pl and blamed_fixes recipients in Cc.
+- Link to v1: https://patch.msgid.link/20261208-mt7601u-ap-mode-v1-0-75b40b6d04c3@proton.me
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-index de6c7be49ef1..63210b4f2f63 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-@@ -123,7 +123,8 @@ int mt76x02_mac_wcid_set_key(struct mt76x02_dev *dev, u8 idx,
- 		mt76_rmw_field(dev, MT_WCID_ATTR(idx), MT_WCID_ATTR_PAIRWISE,
- 			       !!(key->flags & IEEE80211_KEY_FLAG_PAIRWISE));
- 
--		pn = atomic64_read(&key->tx_pn);
-+		/* The hardware sends the IV it holds and then increments it */
-+		pn = atomic64_read(&key->tx_pn) + 1;
- 
- 		iv_data[3] = key->keyidx << 6;
- 		if (cipher >= MT76X02_CIPHER_TKIP) {
--- 
-2.56.1
+---
+Veltos-Core (2):
+      wifi: mt7601u: write MT_BEACON_TIME_CFG on TSF enable
+      wifi: mt7601u: add Access Point (AP) mode support
+
+ drivers/net/wireless/mediatek/mt7601u/init.c    |   4 +-
+ drivers/net/wireless/mediatek/mt7601u/mac.c     | 165 +++++++++++++++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/main.c    |  79 +++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/mt7601u.h |  25 +++-
+ 4 files changed, 262 insertions(+), 11 deletions(-)
+---
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+change-id: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+
+Best regards,
+--  
+Veltos-Core <veltoscore@proton.me>
+
 
 
