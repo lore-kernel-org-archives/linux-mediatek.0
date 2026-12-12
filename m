@@ -2,92 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB87606A684
-	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 10:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7842D606A32E
+	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 10:56:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JggBate0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=LL/bO4VI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=stp13209;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fse/1HPt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=; b=JggBate0lt2w0g
-	mtHovWEoWuDwr0seF0Z4oG1QZAJyqfxLoW5+sBfoU7y3D3hPDzWN3M5Rx+zCrlHI3YK2+oO3QwrnI
-	DLE5Iccx2bmjahBi14ZxlY7X6qUxrI63l2ndboCBFv5/Qt0CR8RmY331vmPEybQwtzqcIPlvWUAjU
-	JTpYnk/DxJIfQCVvrgX42bHinhZwPODOE3payHinPDKj7XLcOkFIrlLJup/c86eMmhR8lna5Zp7wX
-	wQ05huJGgIbSuAOvoXIeBGx/+uPOT5rgZnBFAvgpOi52jsdXKBnypYjRIxfOpiZeWsVNCsYihSOL1
-	S900NjIPMUiiV9jmVnxw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JaqlpKox7qjB72XET3aE0qMTystPMWLE2LwVk+v99qo=; b=stp13209fmByXpFt9qRZWJIUEl
+	2aHCzOGYRnGqN5K8omZkTP4TK/n1/tR5CAxB0FCnWBWOXlPmOIWoD+Rh0b8ImAktplIUhdmHFB/oj
+	lxvtqSUtA4uspd9xVfOnsqVJaUv0L/OeOFCz2fOJQ+LL4QsRq47ZvVxmbnWLnFkEA+f4qtSQgwrbP
+	HzKfoTq1XoTgBl7SYelZj2ple7JrJnr1Lyqox3mEyA0+4pmIltOjvriBOwTgwaS7YllyMWcOmQg68
+	JBVEdJk1+ZZqwP6Q3wbcUOWVLaZ+RoE13WP8bpNV8Aaxr+50/z5/j3uVnlT2CkwXiWtW99YJstiBs
+	oVdbCGZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKaO-00000002tNk-1Aqx;
-	Sat, 12 Dec 2026 10:44:16 +0000
-Received: from nbd.name ([46.4.11.11])
+	id 1xcKmP-00000002uCf-01ey;
+	Sat, 12 Dec 2026 10:56:41 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKaK-00000002tLe-0gLR;
-	Sat, 12 Dec 2026 10:44:13 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
-	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=; b=LL/bO4VIMNJw0ebcHWTHkcAz6+
-	hugUP/ZBEFyl7Y43Y2vhWW7vf2TM5+rPjfGUVDqtC29igodDDweFaF6f/l57kGqqXTxophIvkIKhS
-	hJrj+jNrPeZk1Cb8wEPnQubHtXm4vuxlQ8c+R+6XXdPWWOLniH99Zb2l/nHi9yCLILTU=;
-Received: from p54a43f01.dip0.t-ipconnect.de ([84.164.63.1] helo=nf.local)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <nbd@nbd.name>)
-	id 1xcKa2-001jCP-1G;
-	Sat, 12 Dec 2026 11:43:54 +0100
-Message-ID: <022782f8-ba17-44cf-af91-40de9c970adb@nbd.name>
-Date: Sat, 12 Dec 2026 11:43:53 +0100
+	id 1xcKmM-00000002uC8-0x0j;
+	Sat, 12 Dec 2026 10:56:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A82654182B;
+	Sat, 12 Dec 2026 10:56:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535F01F00936;
+	Sat, 12 Dec 2026 10:56:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797072997;
+	bh=JaqlpKox7qjB72XET3aE0qMTystPMWLE2LwVk+v99qo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fse/1HPtU2rtjzqIv4P5joJjcGwBRDK7eJc1rMMCLfs9W1JigpZWbwazGPSoNVA0t
+	 2UsoK14xuMtFxcSZVMWDwwU3d8Of+uyayjN/gZ31zccjQwpoL4o+RpB0IehfE3tuf0
+	 NVpHcsQbLN7sJdenh9ji+rQ01A2AXLpfOa/5CliMyiXJH7ILDfub3Nw+1C6vLhEt7H
+	 eXa31Y8yGkMYYhR7MpYaNhdO3ShwZP5sJw3yZIfsoCencLxfcQSGrJedRNreG0QMqQ
+	 usBZYHOe75iZwIYHJarZ688LUQYKGF7fiuiVbS8I6ac2dpIdLivZHD/oUbnkWaQ3Hf
+	 wncIWOwkhqZMQ==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id BC4BB378E7C9; Sat, 12 Dec 2026 10:56:31 +0000 (GMT)
+Date: Sat, 12 Dec 2026 10:56:31 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	leilk.liu@mediatek.com, me@adomerle.pw,
+	Roman Vivchar <rva333@protonmail.com>, devicetree@vger.kernel.org,
+	linux-spi@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] spi: dt-bindings: mediatek,spi-mt65xx: Add compatible
+ for MT6789
+Message-ID: <181b79a1-c0ab-47b2-8511-33e65c8ced0e@sirena.org.uk>
+References: <20261127030542.11696-1-iasnezhkov@gmail.com>
+ <20261201-futuristic-complex-koel-37ee1e@quoll>
+ <7OBf8-EX63pSAPtqHY5XnBUbcG6tlajPzw45yI-jcCFLyElAXEW_Q_htwmvm3IEcsqPdThsKP3EabLGgsLIO88SSCwdDVxzrNPLLgB3F-Cc=@protonmail.com>
+ <06979e95-93a6-41a9-b1e7-019fdb01d721@collabora.com>
+ <179703744063.99178.14380896636830179432@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] wifi: mt76: mt7603: add MT7603U USB support
-To: llamapersonaltv@gmail.com, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, Matthias Brugger
- <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-References: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
-Content-Language: en-US
-From: Felix Fietkau <nbd@nbd.name>
-Autocrypt: addr=nbd@nbd.name; keydata=
- xsDiBEah5CcRBADIY7pu4LIv3jBlyQ/2u87iIZGe6f0f8pyB4UjzfJNXhJb8JylYYRzIOSxh
- ExKsdLCnJqsG1PY1mqTtoG8sONpwsHr2oJ4itjcGHfn5NJSUGTbtbbxLro13tHkGFCoCr4Z5
- Pv+XRgiANSpYlIigiMbOkide6wbggQK32tC20QxUIwCg4k6dtV/4kwEeiOUfErq00TVqIiEE
- AKcUi4taOuh/PQWx/Ujjl/P1LfJXqLKRPa8PwD4j2yjoc9l+7LptSxJThL9KSu6gtXQjcoR2
- vCK0OeYJhgO4kYMI78h1TSaxmtImEAnjFPYJYVsxrhay92jisYc7z5R/76AaELfF6RCjjGeP
- wdalulG+erWju710Bif7E1yjYVWeA/9Wd1lsOmx6uwwYgNqoFtcAunDaMKi9xVQW18FsUusM
- TdRvTZLBpoUAy+MajAL+R73TwLq3LnKpIcCwftyQXK5pEDKq57OhxJVv1Q8XkA9Dn1SBOjNB
- l25vJDFAT9ntp9THeDD2fv15yk4EKpWhu4H00/YX8KkhFsrtUs69+vZQwc0cRmVsaXggRmll
- dGthdSA8bmJkQG5iZC5uYW1lPsJgBBMRAgAgBQJGoeQnAhsjBgsJCAcDAgQVAggDBBYCAwEC
- HgECF4AACgkQ130UHQKnbvXsvgCgjsAIIOsY7xZ8VcSm7NABpi91yTMAniMMmH7FRenEAYMa
- VrwYTIThkTlQzsFNBEah5FQQCACMIep/hTzgPZ9HbCTKm9xN4bZX0JjrqjFem1Nxf3MBM5vN
- CYGBn8F4sGIzPmLhl4xFeq3k5irVg/YvxSDbQN6NJv8o+tP6zsMeWX2JjtV0P4aDIN1pK2/w
- VxcicArw0VYdv2ZCarccFBgH2a6GjswqlCqVM3gNIMI8ikzenKcso8YErGGiKYeMEZLwHaxE
- Y7mTPuOTrWL8uWWRL5mVjhZEVvDez6em/OYvzBwbkhImrryF29e3Po2cfY2n7EKjjr3/141K
- DHBBdgXlPNfDwROnA5ugjjEBjwkwBQqPpDA7AYPvpHh5vLbZnVGu5CwG7NAsrb2isRmjYoqk
- wu++3117AAMFB/9S0Sj7qFFQcD4laADVsabTpNNpaV4wAgVTRHKV/kC9luItzwDnUcsZUPdQ
- f3MueRJ3jIHU0UmRBG3uQftqbZJj3ikhnfvyLmkCNe+/hXhPu9sGvXyi2D4vszICvc1KL4RD
- aLSrOsROx22eZ26KqcW4ny7+va2FnvjsZgI8h4sDmaLzKczVRIiLITiMpLFEU/VoSv0m1F4B
- FtRgoiyjFzigWG0MsTdAN6FJzGh4mWWGIlE7o5JraNhnTd+yTUIPtw3ym6l8P+gbvfoZida0
- TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
- GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
- cL98efvrjdstUfTCP2pfetyN
-In-Reply-To: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_024412_383467_4109D8CA 
-X-CRM114-Status: GOOD (  23.90  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Vz1t+j1SwNGKf/hc"
+Content-Disposition: inline
+In-Reply-To: <179703744063.99178.14380896636830179432@gmail.com>
+X-Cookie: snafu = Situation Normal All F%$*ed up
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,72 +79,51 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27.11.26 09:35, Murad Dadashev via B4 Relay wrote:
-> This series adds support for MT7603U USB 2.0 dongles (0e8d:7603) to the
-> mt7603 driver. It follows the layout of mt7615/mt7663u: the core code
-> moves into a new mt7603-common module, and the PCIe/SoC glue and the
-> new USB driver become separate modules on top of it.
-> 
-> Patches 1-7 prepare the shared code. Apart from the module split, the
-> changes that affect MT7603E and MT76x8 are:
-> 
-> - patch 4 only passes the TSSI enable flag to the firmware when the
->    eFuse has a TSSI slope. The tested dongle sets the flag without any
->    TSSI calibration, and the firmware stops transmitting in AP mode
->    when TSSI is enabled.
-> - patch 5 adds set_antenna with separate TX and RX masks. The tested
->    dongle loses about half of its two-stream frames on one TX chain;
->    "iw phy phyX set antenna 1 3" keeps both RX chains and uses one TX
->    stream.
-> 
-> Everything else that touches shared code only changes behaviour on
-> non-MMIO buses: register access over USB sleeps, so WTBL updates that
-> run in atomic context are deferred to work items, and PCIe-only setup
-> is skipped.
-> 
-> Patch 8 adds the MT7603 queue mapping to mt76-usb, patch 9 adds the
-> USB driver, and patch 10 adds AP mode, using an hrtimer computed from
-> the TSF instead of the pre-TBTT interrupt to refill the hardware beacon
-> and broadcast queues.
-> 
-> The device works with the existing mt7603_e2.bin firmware.
-> 
-> Tested on a 0e8d:7603 dongle on a Raspberry Pi 4, with the series
-> backported to 6.18:
-> - station mode with WPA2 on 2.4 GHz
-> - AP mode with hostapd and WPA2, about 56 Mbit/s in each direction
->    with a single client at MCS 7
-> 
-> MT7603E and MT76x8 are build tested only, as I do not have that
-> hardware.
-> 
-> Claude Code was used throughout development of this series, for parts
-> of the code and changelogs, and for debugging. I reviewed the patches
-> and tested them on real hardware as described above.
-Please fix the following issues and resubmit:
 
-- mt76/Makefile must use CONFIG_MT7603_COMMON.
-- The TSSI check reads 0x076, a 5 GHz field. It may also disable TSSI on 
-MT7603E and MT76x8.
-- set_antenna: chainmask must follow tx_ant. mt76 uses it only for the 
-TX power delta.
-- AP power save on USB:
-   - The deferred PS writes are not ordered against TX.
-   - Filtered frames never return to psq, because USB RX always passes 
-MT_RXQ_MAIN.
-- Work items must synchronise with teardown:
-   - pre_tbtt_work uses vif and wcid across sleeping I/O.
-   - rate_list leaks at disconnect.
-- mt7603u_tx_prepare_skb(): release the pktid on the pad error path.
+--Vz1t+j1SwNGKf/hc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thanks,
+On Sat, Dec 12, 2026 at 10:04:00AM +0900, Ilia Snezhkov wrote:
 
-- Felix
+> Gentle ping on this v4 binding patch. It has collected Krzysztof's
+> Acked-by along with Reviewed-by tags from Roman and AngeloGioacchino.
+> Please let me know if anything else is needed for spi/for-next.
+
+Please don't send content free pings and please allow a reasonable time
+for review.  People get busy, go on holiday, attend conferences and so=20
+on so unless there is some reason for urgency (like critical bug fixes)
+please allow at least a couple of weeks for review.  If there have been
+review comments then people may be waiting for those to be addressed.
+
+Sending content free pings adds to the mail volume (if they are seen at
+all) which is often the problem and since they can't be reviewed
+directly if something has gone wrong you'll have to resend the patches
+anyway, so sending again is generally a better approach though there are
+some other maintainers who like them - if in doubt look at how patches
+for the subsystem are normally handled.
+
+Please quote at least some context from the mail you are replying to so
+people can tell what you are talking about.
+
+--Vz1t+j1SwNGKf/hc
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0oXwAKCRAv73Ows9A4
+ie6dAQCVCV/r+mLxNC9QenR0KgmbbQ0oXbvqB81jtai+Ft5wmwEA6thBRZdtzCvy
+q12fmgm9lFWwYfqGXdfeCZAHgOdqLQU=
+=NQJa
+-----END PGP SIGNATURE-----
+
+--Vz1t+j1SwNGKf/hc--
 
