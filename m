@@ -2,72 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8243606A31A
-	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 12:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E805C606A32E
+	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 16:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWMttgap;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYguqjIA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CJ/u2Xdh;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FPQnMSIzzzsGGfyGPPeT9lXanhIVkcf5bomMiF9Vr7g=; b=uWMttgap3lfu4zyJwaTEslk2jJ
-	JSPw5dLCNvgfCqNSA8xmer7LKKU+7VQ7psnVOtdqjDYCOpQUFMdWL9meHjEeCGRw92Xm4yN85jtci
-	MerQ/jqISCRMhC5EXvJ4E56Zsru16POzP8pxyVeVP9L7hsAoX1Ed0EFvRHbX9cua7r7U/Vka3fvVM
-	dmvKEbxbNMQMMCqAvz0GwcpP+SWregHJx6dUFSfvP7Bz2Se6ZwEfk/vXCJkH77PE7P4OVpeY0MuHJ
-	UBSMq1pifh751yRj/7pJQhmyo1N4BwdIt3Rt1bQTDmyMMXyJ4TolsYDqEeIS0Jzxwm0IHMqxPxC/Y
-	XeyGcqmg==;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=; b=CJ/u2XdhD9AQPZv+EwHyBn7M+u
+	BkLpCYH7hw0SplfIQqQ+ztm/X/1WcOg5awV0msKOseJX+y3GNHyRKhdwhxN6wqxkreT0REbHudPBN
+	aZNFpCsh0DXa4ZONTB/+C84JS3tQ7oFv7tA2ayTqtuE0OA+6SzzJqPWCBdh7cdmkt/u3ZAVqz+5du
+	HXDgCnFzHuRsxIrmy8sZXdD6pnQlCcgkiK3CcyYifv5G+RuMTObNVMiBa9rpFBO1jnuWIY82HSCmJ
+	d3+42u2ua+OGdDL6FelRTSom2/bJa0qVx/AMowUB29HwG3376pT59WPfV5XQ454Beo3y1i2uOtaB1
+	tcpQaCnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMQR-000000033p7-1fJT;
-	Sat, 12 Dec 2026 12:42:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcPdi-00000003J02-26QO;
+	Sat, 12 Dec 2026 16:08:02 +0000
+Received: from mail-43166.protonmail.ch ([185.70.43.166])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMQP-000000033oF-2mNh;
-	Sat, 12 Dec 2026 12:42:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D8D0260D9A;
-	Sat, 12 Dec 2026 12:42:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69501F01562;
-	Sat, 12 Dec 2026 12:42:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797079324;
-	bh=FPQnMSIzzzsGGfyGPPeT9lXanhIVkcf5bomMiF9Vr7g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iYguqjIABEaVua8j+YBUzhmMvWjc/bZjItQzHUZrfdFr63IfvauRttj64YSarzhDB
-	 yMaaXAJ2lvcPjI80p4sLBc+BGeXyFDLXdjEjeIdPLKUi7avcCga0AG+/wSxPE9iOcM
-	 gNwrebjZl28Qf4piKjxPWgy4bEyOwpTwKPerHDza0G1wf3Cmq/FxkgVrcASiTTUvXi
-	 lYX2J0yMOLei9CKOj+oNNjklWW0xADzVvZtuVjBBkMOH+uN/htDAx7qmKU2nFlDswq
-	 Tc/KnB/y0nUnGAzGZ1EXfiF55xGV2gCc7+vdxURDyE3/TDgq6/8rg/ojV2XMQtIBKH
-	 zCEa70g+FJrXg==
-Date: Sat, 12 Dec 2026 20:41:59 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
-	Chen-Yu Tsai <wenst@chromium.org>, devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] platform/chrome: of_hw_prober: Support trackpad
- probing on Tarkin
-Message-ID: <ax1BF9-B6fAokrmX@tzungbi-laptop>
-References: <20261211133756.18950-1-sinha.aryan03@gmail.com>
- <20261211133756.18950-4-sinha.aryan03@gmail.com>
+	id 1xcPdf-00000003IzA-11GC
+	for linux-mediatek@lists.infradead.org;
+	Sat, 12 Dec 2026 16:08:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797091674; x=1797350874;
+	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=J428J+IrdVFeJNeoQy6dpAxY1kdVTCOGf4hRiHtbSKhVJmAPRhyh7xk2M88CmeqK3
+	 R9PzBhkkBS9v8b8Xhygfz6i/X7GfmXacm1dY61F0GY+arn7RDld2a1AC2ctGwuMOBV
+	 PW7AMjF0ftd/NlyIdbPz1eVo1HXkCdeqw4QgulwgNcPrw9e8MxeOt0pBLtdoCQTlZX
+	 wNgvNjyxF4at8YY7UZCpyB6P05NGedv5j0feNZwc+JOdSLTK1R+Hng9CvKbgs+pJFb
+	 dIkBCTvwSkGfDl6bfp8hVk97CE/lAjWcF6Rz0fB/9f+ubc87/EktVI62I9mkLN7bs9
+	 wgBf0Xz4FgcZg==
+Date: Sat, 12 Dec 2026 16:07:42 +0000
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+From: John <therealgraysky@proton.me>
+Cc: Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: [PATCH net-next] net: phy: mediatek: add LED polarity support for MT7988
+Message-ID: <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+Feedback-ID: 47473199:user:proton
+X-Pm-Message-ID: caaa4ff79fc4b1d8039db49cd92f237f4026fb6b
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211133756.18950-4-sinha.aryan03@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_080759_576429_F9C0D353 
+X-CRM114-Status: GOOD (  12.04  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,26 +66,92 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 07:07:43PM +0530, Aryan Sinha wrote:
-> Tarkin ships with either a Pixart or an Elan trackpad on the same bus.
-> Both are always powered and expose no reset or enable line, so the dumb
-> prober can pick whichever one answers, as it does on the Corsola boards.
-> 
-> [...]
+From: John Audia <therealgraysky@proton.me>
+The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
+time: LED0 from the bootstrap value of its pin and LED1 from a fixed
+mask. Boards whose LED wiring doesn't match end up with LEDs lit while
+the link is down, e.g. when a strap level is set by a resistor rather
+than by the LED on that pin. The generic DT "active-low" and
+"active-high" properties can't correct this, because the driver has
+no .led_polarity_set and of_phy_led() then fails the PHY probe.
 
-Applied to
+Add .led_polarity_set for MT7988. phylib calls it from of_phy_leds()
+after the driver probe, so a DT polarity overrides the probe-time
+value. LEDs without a polarity property are unchanged.
 
-    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
+On MT7988, MTK_PHY_LED_ON_POLARITY set means active-high. The
+bootstrap code sets it when the strap reads 0, i.e. when the LED pulls
+the pin to GND and must be driven high to light, and the Airoha
+EN8811H uses the same sense. AN7581 uses the opposite sense, so the
+two callbacks are kept separate.
 
-[3/3] platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
-      commit: f7f3a34dd8db7dbb19b2373f30a8704997a22a57
+Signed-off-by: John Audia <therealgraysky@proton.me>
+---
+ drivers/net/phy/mediatek/mtk-ge-soc.c | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-Thanks!
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediat=
+ek/mtk-ge-soc.c
+index 9ba2a812c52e..026ac20d5fe7 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -1329,6 +1329,36 @@ static int mt7988_phy_fix_leds_polarities(struct phy=
+_device *phydev)
+ =09return 0;
+ }
+=20
++/* On MT7988, MTK_PHY_LED_ON_POLARITY set means the LED is active-high,
++ * matching the bootstrap logic above. This is the opposite of the sense
++ * used by an7581_phy_led_polarity_set().
++ */
++static int mt7988_phy_led_polarity_set(struct phy_device *phydev, int inde=
+x,
++=09=09=09=09       unsigned long modes)
++{
++=09u16 val =3D 0;
++=09u32 mode;
++
++=09if (index >=3D MTK_PHY_MAX_LEDS)
++=09=09return -EINVAL;
++
++=09for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++=09=09switch (mode) {
++=09=09case PHY_LED_ACTIVE_HIGH:
++=09=09=09val =3D MTK_PHY_LED_ON_POLARITY;
++=09=09=09break;
++=09=09case PHY_LED_ACTIVE_LOW:
++=09=09=09break;
++=09=09default:
++=09=09=09return -EINVAL;
++=09=09}
++=09}
++
++=09return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++=09=09=09      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++=09=09=09      MTK_PHY_LED_ON_POLARITY, val);
++}
++
+ static int mt7988_phy_probe_shared(struct phy_device *phydev)
+ {
+ =09struct device_node *np =3D dev_of_node(&phydev->mdio.bus->dev);
+@@ -1525,6 +1555,7 @@ static struct phy_driver mtk_socphy_driver[] =3D {
+ =09=09.led_hw_is_supported =3D mt798x_phy_led_hw_is_supported,
+ =09=09.led_hw_control_set =3D mt798x_phy_led_hw_control_set,
+ =09=09.led_hw_control_get =3D mt798x_phy_led_hw_control_get,
++=09=09.led_polarity_set =3D mt7988_phy_led_polarity_set,
+ =09},
+ =09{
+ =09=09PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+--=20
+2.56.1
+
+
 
