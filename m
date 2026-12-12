@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DFE606A33E
-	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 04:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E8C606A329
+	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 04:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xb3MeQlb;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lOBKloMt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rmo0UD+s;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,58 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8/n4JK4vwHfHFmXDe1L+7MMRWEu7m4jAz8d3ULCDnJY=; b=xb3MeQlbeXVkL5TwQgPqCfMxGi
-	KYbW78z+sFyWUVKDRcR5/03NGCrIeAFW7SrXauWlMG092+ArrSVsh/Ky5+YEbATWdhkmJIpGbldzS
-	Oax6rxdoBoeL+UnQultgGVMI2DMQUY5MQVR0yxPGLitn3L4CeWibYTwO8/b0ZOOxf241UiCnpFB4x
-	Z4c6MgZB8oGOTdf1fhSJ5+qDLSWA0qJdLNRnXen3UibIIDe0KvMzjSqoh29AmNMSfwByOuzRXhMoC
-	t9Mnz+IG8NaKc0WgZaehbQAKYVVwR4ohBQEXN0I3Fs5mHo9mLpeHjYrLW5oOPeKX71WCAWjY6k9dG
-	qMHGgsNw==;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=; b=Rmo0UD+slsZxZjyHSDKmNsFUrg
+	YZghybN7dspH8muaSF3oR6yaG5LfW9QiSc/yGEIus5A4r9kWMy+7zqBbuGzYUvhe2IoVXG2E8Q4yJ
+	ZuHWShM8VfvP19UqCbQ/MHngIy1z65XImhScsL2PtaMxZ4wag5hmbRDHPUGy7QbIaHmTbs8/bhOim
+	YvvR5W+BbvGq9OU91WZ5DlUlE7J+ts1RUGUpnIdhgAB0tVCx1dECQehDtY8VatAAsAc503gi1R8zO
+	w/UFfECVYAmPYHS5y6jRYZ5p3dAjCHAuz/3kcbUAuUWRFfeDEbrQx5tikFRcz5UFU8Kh9WIrsb4h8
+	Cvp+i2cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEKD-00000002RzT-0O6d;
-	Sat, 12 Dec 2026 04:03:09 +0000
-Received: from m16.mail.163.com ([220.197.31.2])
+	id 1xcEv3-00000002Uck-3ybm;
+	Sat, 12 Dec 2026 04:41:13 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcEK9-00000002RxG-3Zqw;
-	Sat, 12 Dec 2026 04:03:07 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8/
-	n4JK4vwHfHFmXDe1L+7MMRWEu7m4jAz8d3ULCDnJY=; b=lOBKloMtj6MDHgWfy/
-	nVVgZ/efyPs2LRkhg1rk9RgtO/EGuWiempiJq7Dt7kiczCWdqKki8lwX2hxW5uyK
-	pJJUPH+pfAd9AMfIVbjnv2U2J4L3ZBKwvUZaAfG4Ya4zGhWTCSNC7FB893WHsagZ
-	IrawkEXs6EeDnFGmV4cyTDM6I=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgBHsYdhxxxr3816LQ--.59S2;
-	Sat, 12 Dec 2026 12:02:42 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Yong Wu <yong.wu@mediatek.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
+	id 1xcEv0-00000002UcD-4AaB;
+	Sat, 12 Dec 2026 04:41:12 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
+	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: iommu@lists.linux.dev,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] iommu/mediatek-v1: clear m4u_dom before freeing domain
-Date: Sat, 12 Dec 2026 12:02:40 +0800
-Message-ID: <20261212040240.44448-1-junlin_0118@163.com>
+Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
+Date: Sat, 12 Dec 2026 12:41:04 +0800
+Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PygvCgBHsYdhxxxr3816LQ--.59S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw1rJw4kXFykXFy5try7KFg_yoWrZr4kpF
-	WUGrsIvrWUtr18AF4DCr17u34FgFZ2yFy7Ww15Kws3Wry3KryDCanrXFyrGF9ayrWxCw47
-	Ars0kr9rur4jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jAHUDUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wLrf2scx2KFAgAA3Y
+X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_200306_402838_0F8AC1C4 
-X-CRM114-Status: GOOD (  13.90  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261211_204111_291251_F33F93C6 
+X-CRM114-Status: GOOD (  19.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,126 +75,159 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_iommu_v1_domain_free() frees the page table and domain without
-clearing data->m4u_dom or synchronizing with mtk_iommu_v1_isr(), leaving
-a dangling pointer for fault interrupts. It also dereferences dom->data
-for domains that were never finalized.
+mtk_mdp_probe() publishes /dev/videoN by calling
+mtk_mdp_register_m2m_device() before the VPU side is set up:
+mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+has not run.
 
-Attach publishes data->m4u_dom before finalisation succeeds, and resume
-dereferences it unconditionally.
+v4l2_device_register(), called just before the m2m registration, has
+already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+landing in this window therefore reaches mtk_mdp_vpu_register(), which
+takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+-- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+pointer loads from beyond the end of struct mtk_mdp_dev, into the
+zeroed tail of the surrounding devres allocation, and yields NULL,
+which vpu_ipi_register() dereferences:
 
-Publish m4u_dom only after finalisation, clear it and synchronize the IRQ
-before freeing the domain, and add NULL checks in the free, ISR, and
-resume paths.
+  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+  Call Trace:
+   <TASK>
+   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+   v4l2_open+0x11a/0x250
+   chrdev_open+0x159/0x370
+  </TASK>
 
-LLM assistance was used for code review.
-Compile-tested on x86_64; runtime testing was not performed due to lack
-of the required hardware.
+Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+platform_set_drvdata() before v4l2_device_register(), so the video
+device is only published with the VPU data in place;
+v4l2_device_register() then finds drvdata already set and leaves it
+alone.
 
-Fixes: b17336c55d89 ("iommu/mediatek: add support for mtk iommu generation one HW")
+The failure labels move with the code so that each error path undoes
+exactly what the completed steps took: vpu_get_plat_device() holds a
+reference to the VPU device (it looks the VPU up with
+of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+v4l2_device_register() now falls into a label that releases it with
+platform_device_put() before the workqueues are destroyed, and a
+failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+first -- it must not call mtk_mdp_unregister_m2m_device() because the
+former frees its own state on failure.
+
+Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/iommu/mtk_iommu_v1.c | 35 ++++++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+ .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
-index 66df5bb67..52572802e 100644
---- a/drivers/iommu/mtk_iommu_v1.c
-+++ b/drivers/iommu/mtk_iommu_v1.c
-@@ -204,7 +204,7 @@ static void mtk_iommu_v1_tlb_flush_range(struct mtk_iommu_v1_data *data,
- static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- {
- 	struct mtk_iommu_v1_data *data = dev_id;
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
-+	struct mtk_iommu_v1_domain *dom = READ_ONCE(data->m4u_dom);
- 	u32 int_state, regval, fault_iova, fault_pa;
- 	unsigned int fault_larb, fault_port;
- 
-@@ -222,8 +222,8 @@ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- 	 * MTK v1 iommu HW could not determine whether the fault is read or
- 	 * write fault, report as read fault.
- 	 */
--	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
--			IOMMU_FAULT_READ))
-+	if (!dom || report_iommu_fault(&dom->domain, data->dev, fault_iova,
-+				       IOMMU_FAULT_READ))
- 		dev_err_ratelimited(data->dev,
- 			"fault type=0x%x iova=0x%x pa=0x%x larb=%d port=%d\n",
- 			int_state, fault_iova, fault_pa,
-@@ -262,10 +262,9 @@ static void mtk_iommu_v1_config(struct mtk_iommu_v1_data *data,
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+device tree, so three test-only modules provide the environment: one
+registers the "mtk-mdp" platform device with a minimal device node, one
+fakes the VPU platform device, and one holds the probe for 1.5 s with a
+kretprobe right after vpu_wdt_reg_handler() returns, which is still
+before platform_set_drvdata().  The natural window is the two statements
+between video_register_device() and platform_set_drvdata(); it was not
+tested by itself -- all runs used the window widened to 1.5 s.  A
+userspace loop opened the published /dev/video2 in that window and
+produced the report above in 3/3 runs.  With the fix applied the same
+test gave no report in 1/1 run, and none of the 525 opens produced the
+driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+messages.  The patched run used a module built from this exact patch
+(default and W=1 builds, no warnings); the failure-path rollback was
+rechecked against the resources each completed step acquires.
+checkpatch --strict is clean.  The publish/set_drvdata order is
+unchanged on master 07aa4b02beee4a45, where the patch applies; the
+master file differs from the tested v7.3 file only in two
+devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+
+A reproducer is available privately on request.
+
+
+
+diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+index c065cdede7b0..2ae82f2c897f 100644
+--- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
++++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  	}
- }
+ 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
  
--static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data)
-+static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data,
-+					struct mtk_iommu_v1_domain *dom)
- {
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
+-	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
+-		ret = -EINVAL;
+-		goto err_dev_register;
+-	}
 -
- 	spin_lock_init(&dom->pgtlock);
+-	ret = mtk_mdp_register_m2m_device(mdp);
+-	if (ret) {
+-		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+-		goto err_m2m_register;
+-	}
+-
+ 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+ 	if (!mdp->vpu_dev) {
+ 		dev_err(&pdev->dev, "Failed to get vpu device\n");
+@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
- 	dom->pgt_va = dma_alloc_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
-@@ -298,9 +297,15 @@ static void mtk_iommu_v1_domain_free(struct iommu_domain *domain)
- 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
- 	struct mtk_iommu_v1_data *data = dom->data;
+ 	platform_set_drvdata(pdev, mdp);
  
--	dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
--			dom->pgt_va, dom->pgt_pa);
--	kfree(to_mtk_domain(domain));
-+	if (data) {
-+		if (READ_ONCE(data->m4u_dom) == dom) {
-+			WRITE_ONCE(data->m4u_dom, NULL);
-+			synchronize_irq(data->irq);
-+		}
-+		dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
-+				  dom->pgt_va, dom->pgt_pa);
++	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
++		ret = -EINVAL;
++		goto err_dev_register;
 +	}
-+	kfree(dom);
- }
- 
- static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
-@@ -318,12 +323,10 @@ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
- 		return 0;
- 
- 	if (!data->m4u_dom) {
--		data->m4u_dom = dom;
--		ret = mtk_iommu_v1_domain_finalise(data);
--		if (ret) {
--			data->m4u_dom = NULL;
-+		ret = mtk_iommu_v1_domain_finalise(data, dom);
-+		if (ret)
- 			return ret;
--		}
-+		WRITE_ONCE(data->m4u_dom, dom);
++
++	ret = mtk_mdp_register_m2m_device(mdp);
++	if (ret) {
++		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
++		goto err_v4l2_register;
++	}
++
+ 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
+-		goto err_reg_handler;
++		goto err_m2m_registered;
  	}
  
- 	mtk_iommu_v1_config(data, dev, true);
-@@ -748,10 +751,12 @@ static int __maybe_unused mtk_iommu_v1_suspend(struct device *dev)
- static int __maybe_unused mtk_iommu_v1_resume(struct device *dev)
- {
- 	struct mtk_iommu_v1_data *data = dev_get_drvdata(dev);
-+	struct mtk_iommu_v1_domain *dom = READ_ONCE(data->m4u_dom);
- 	struct mtk_iommu_v1_suspend_reg *reg = &data->reg;
- 	void __iomem *base = data->base;
+ 	pm_runtime_enable(dev);
+@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
--	writel_relaxed(data->m4u_dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
-+	if (dom)
-+		writel_relaxed(dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
- 	writel_relaxed(reg->standard_axi_mode,
- 		       base + REG_MMU_STANDARD_AXI_MODE);
- 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM);
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+ 	return 0;
+ 
+-err_reg_handler:
+-	platform_device_put(mdp->vpu_dev);
+-
+-err_vpu_get_dev:
++err_m2m_registered:
+ 	mtk_mdp_unregister_m2m_device(mdp);
+ 
+-err_m2m_register:
++err_v4l2_register:
+ 	v4l2_device_unregister(&mdp->v4l2_dev);
+ 
+ err_dev_register:
++err_reg_handler:
++	platform_device_put(mdp->vpu_dev);
++
++err_vpu_get_dev:
+ 	destroy_workqueue(mdp->wdt_wq);
+ 
+ err_alloc_wdt_wq:
 -- 
 2.43.0
 
