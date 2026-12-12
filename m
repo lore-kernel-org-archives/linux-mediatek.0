@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EF6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA34606A31D
 	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 05:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZX+3gmgG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzrv5SJL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lKvYeZXA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6U8Lw2d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=; b=ZX+3gmgG56Do+fwPk0wOpFXxGy
-	ZfjOqL3XocWuF39sjyybo74lM+TnOHYV3VGRw71VMiJEobfJuGdMNM00/G0Mk1OjtYjx+cuEkeHQ/
-	m6oVEdnCRpgVEkgmiwds1EwKutFyQ35kETcJPvx8yTfjdikI3cn5EiroByzeCajyJLtkczp+zma4B
-	vNl36fhwdE6sKdXI7KToaNVJ88U1eYocXEzCdNq7WzZXkIq+exWiYvOFiW68Te8cW1raKg6mIAR7T
-	Tv2J9Plfu7HdEjvfFpnVhQOI8XiEdfXIw6lt7MLBZjsdfv7GZd2kuwb2ErAb2/IegCWiU8UYUHFEP
-	oJMLl1jg==;
+	bh=Res6jZ71AXYeHplSoIowD2bvhtRy+LCbHqH8QvmIfZ0=; b=lKvYeZXA1ay0CIJvrf5eT7gIU5
+	u9cDLIe91i5IEeKzksTUlrQFKxqKTt/112AXYNzpE/UZWA1xospvgdxrME+zkUkLzPIFa+ZWqaDZx
+	Pi7uLsMkPQ4XMJLU9nvTHyEe3CiSfgJjse8LCFQ0oxsvzkmUIgJ+jRK/P7hHejEExjbc1wMN2FxwP
+	NdW9JGZeoM0yyUGGaYJPY6+hh6SVavOff5uDG6s84bwZDIJrfSJ9PO8KRWjpuFbof2wVZ1vHWOHeD
+	PS4QU0sGOLAFBAMpZdaB2rPIDJ7OJFyiLTbbIhaY+yn9IkozUW3KBkJR/bPl9kASDuX5VFlFOCZIA
+	f5yxeRhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcFZA-00000002X6m-3qmv;
-	Sat, 12 Dec 2026 05:22:40 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcFZB-00000002X7K-0cNG;
+	Sat, 12 Dec 2026 05:22:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcFZ3-00000002X4k-1FNI;
-	Sat, 12 Dec 2026 05:22:33 +0000
+	id 1xcFZ4-00000002X53-1a6z;
+	Sat, 12 Dec 2026 05:22:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C3E5C4083A;
-	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C0C7B6061E;
+	Sat, 12 Dec 2026 05:22:33 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797052952;
-	b=DL89vTLyFOK32nx+OoyvtI0kjVa3aJXW9j35sk5BMFbmWiACjl9Ibv+RL2EZwqJkuNN/
-	 MzKbVNlCtlPgyACmjJTrzaU6hvnV5gu9Y3hV7MOV4f4KLQPNttIIB2u4aPVAwwKZgWJ+J
-	 vgq8mhdM3iBjI1XDshs8j8HYxOYGBKa2/CO7wk9msZ68xBOlLW5wBRO2/O4TlocEG4m4r
-	 3saiGi/grjzLGB4BD+dJORYvnrACNLypLy/cfpZJYySMkUDIqpYcrNH9yJ3sTAvraRr7M
-	 eOxW0mIwvCPnAh4emsIYA8agdUbcT/qf0TPS2qrCw/2tonyMszo0BcRs7nlMEvEKDhA==
+	t=1797052953;
+	b=BL2kN04mO1WRuW5RUlBekchQ3scWWNPsJomBQnLdWpyypUvm8dbglhteA+/f4N04cm17
+	 kw6F9VV/FN2b8x+N/Z0WV07leXiEHX/OiAMhm+ToAtz3n6xUC2agzlFJ/uHFtpxmM5IrY
+	 m+eJQBVHvJme8aNu/eAWoBNCAIUhudUMdQFNVfWJPtxHNqXAVr1pt1usIxHXc3hQAG/FF
+	 s5DDWSDAwFaLBEo3EteweWoyGLdRzPOuLvhvpp7X9qCf2DZDv3MMdnaOY9twDOOINnlmK
+	 JPg22x0Vz4PwIeGsWh5GlGWSCxj1U1TUc8ctH9uRS72igkKNOAUMeDsobCGuUIp6z7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797052952;
+	c=relaxed/relaxed; t=1797052953;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=;
-	b=eDMylIo/mBnF6Kk1Z0N9ocfksplNZJs2TzXgMgHO8mysbCD8lVEfFXm1L1sRXjdKX5Yg
-	 4aAcKZ86z5B5697D/5PlP6EQ+sb6XCipsZ1JyhrdoWMsQ5e+N+uBB27Ew8vew4Ca2lQty
-	 ZU5CxtShfboExQAw/2EmigApwQt66l7yrDrqzw54a6EbEGefTGjURe0Yc4Nzsg60BCP+j
-	 epdwKG46yh25+VEq2UlXPu04iquMfIp8QAP3glDvSepn/J08yhL+xhosdp4EWefPxHOWG
-	 93MbPEGnMhgdcCfcK+TojVxh29mqa22g2yzmwcwgjov9ptSJdYrhZqg8RDDymdMWPwg==
+	bh=Res6jZ71AXYeHplSoIowD2bvhtRy+LCbHqH8QvmIfZ0=;
+	b=NZ0ov+vqWtVxmRrYzNXeYhV6xwhoaRNTSAD3x//SRKWh2tcaPwwlLpcAIUmqzXBDk+uk
+	 k64mzyX0VCDPlw3lGCjF4AGZ0bT7mnf3GNT75pg/XsMOhQwJmpgno1UTpmOY8Zpj8ZmCb
+	 vPzCbT2xLnYsdTE+gkzJpABZzniom8u62Pbb4oyu52If3wffF365Z99LhNYt+k3ZgMOjQ
+	 4rg7M66y3GQM2JtXdlObnegewuN7DzLyLBZYXLoFzfxXzK7wL1nSWybVPAEj2YxsQWV3p
+	 XorUfhJVdCdK4LMdCz8kunmcZpLBHPRUCQqdH/B9FD+MsNnhyAXhz1D6nZXEvz9TEcA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 184821F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 43ED91F00936;
 	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052952;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=;
+	s=k20260515; t=1797052953;
+	bh=Res6jZ71AXYeHplSoIowD2bvhtRy+LCbHqH8QvmIfZ0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Nzrv5SJL7dGfQAZbzm8tIRroW3jzsRPY4HsINla5+357qGDggv1Oc2gp+ttitYTR6
-	 dXt6D/E1K+wSaB5fLxeCwNp0Q13fNgvNG6f/gYxuCafpn9v9+TYS7xnBF7hpEtkhx7
-	 YHXr6Iapm59I8zbzlyBCGjjGi/pNUmJmF8IhbXuHzHnyr9Hd+wqtxyIdI/t/4MFrkl
-	 LIhSd/iam5EXn9BZ704TUUrU/3nSsyR8luvhv1bIvlEtoa4/2CZnLHosy9quaKAeVY
-	 laahFB3d98n/QK/Kb8nwElNiw35A5irL8rnhj38PNkYxeRjMgfOmoS6uEwRuBsFTyU
-	 2TOu6RlRKxsvg==
+	b=I6U8Lw2dwpLIIlCQoW55Y0YqAYS3+LkY0svMHCsqcn0JfHdBj3oROl7fZfvRMzn1+
+	 e3KheXAsokl47LZo+isgqvcW8kRa46Hrvae6THNp+HHMb21yu//5fxZ2IVkM4fOjgq
+	 bvCEj5v/89Fm6C1bn2Fq64NVgt26VgGtkCjIs2Za2M7udGBoJzN+JnqWvggnGjMS4C
+	 RfqUT42BgrgTvs8pxEXhT1V916UPBWX2bFuiwmdlhxJpj8kBIPlbfyJ/olgbRdyv1s
+	 Qsv0M6tHsyslqKQnwaZxLD+lLi1FqbZpkHkeFiWaFvqKxykVnArZLokoF1YmRll8SG
+	 +cT/XOhI7a+hA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 93CB252C70;
+	by lkml.kernel.org (Postfix) with ESMTP id BF8B052C90;
 	Sat, 12 Dec 2026 05:22:31 +0000 (UTC)
 From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Date: Sat, 12 Dec 2026 13:22:28 +0800
-Subject: [PATCH wireless-next v2 1/2] wifi: mt7601u: write
- MT_BEACON_TIME_CFG on TSF enable
+Date: Sat, 12 Dec 2026 13:22:29 +0800
+Subject: [PATCH wireless-next v2 2/2] wifi: mt7601u: add Access Point (AP)
+ mode support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-mt7601u-ap-mode-v2-1-32e4d22f832b@proton.me>
+Message-Id: <20261212-mt7601u-ap-mode-v2-2-32e4d22f832b@proton.me>
 References: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
 In-Reply-To: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
 To: Jakub Kicinski <kuba@kernel.org>
@@ -90,11 +90,11 @@ Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Veltos-Core <veltoscore@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052949; l=1287;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052949; l=16663;
  i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=bg02VXDFABtu3VrlCqOSLTqYRBHXExiM+L5EkCn8/m0=;
- b=Np1876hAhjDLJqG7vGyLzRr/rPt1CbmYfpOeAA0tHxQsp98h6ZCA9z4dgPQUESEvF0NLtEo03
- ij+3bux1ej+B3FTIZrYcYWXOuS/q+BAu6waSBtyOqhcyAQNwsDylaa0
+ bh=pVx66LwENVtvbvN4n9pMYWipa7vCRucb0CHgfM+0Oe8=;
+ b=ndqBDacqdpARy4fohQ5rM8fRxStPwh+JP0YIEMktWFFjWTpAjSTtqQzlaxsiYe/XVm6Wf2Xzp
+ 2NxW5tap+h2B5y58RwG7POP4z6+doby1Vzmps+aLA+9ofIX8RjCtpUP
 X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
  pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
 X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
@@ -122,36 +122,467 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Veltos-Core <veltoscore@proton.me>
 
-When enabling the TSF timer in mt7601u_mac_config_tsf(), the updated
-MT_BEACON_TIME_CFG value is computed in a local variable and never
-written back to hardware.
+Enable single-interface NL80211_IFTYPE_AP operation on MT7601U:
 
-Write the configured value to MT_BEACON_TIME_CFG and select STA
-infrastructure sync mode (SYNC_MODE = 1) rather than free-running
-AP mode (SYNC_MODE = 3) for the existing STA path.
+- Expose BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes.
+- Extend mt7601u_mac_config_tsf() to select free-running TSF sync mode
+  (SYNC_MODE = 3) for AP interfaces and clear BEACON_TX on disable.
+- Add mt7601u_mac_write_beacon() to build struct mt76_txwi (TS, NSEQ,
+  wcid 0xff) and copy 4-byte-aligned beacons into MT_BEACON_BASE SRAM,
+  skipping redundant USB writes when the beacon payload is unchanged.
+- Add mt7601u_mac_set_beacon_enable() and mt7601u_ap_beacon_work() to
+  enable/disable hardware beaconing, clear TXWI in SRAM on teardown,
+  refresh TIM beacons, and flush bounded buffered broadcast/multicast
+  frames while AP stations are associated.
+- Track associated AP station count so ap_beacon_work does not poll
+  over USB when idle, and ensure race-free work teardown in stop(),
+  remove_interface(), and bss_info_changed().
+- Guard mt7601u_rx_is_our_beacon() against an uninitialized zero
+  ap_bssid in AP mode.
 
-Fixes: c869f77d6abb ("add mt7601u driver")
+Tested on 148f:7601 (ASIC 76010001, MAC 76010500) with hostapd
+WPA2-CCMP and simultaneous Android and iOS clients.
+
 Signed-off-by: Veltos-Core <veltoscore@proton.me>
 ---
- drivers/net/wireless/mediatek/mt7601u/mac.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt7601u/init.c    |   4 +-
+ drivers/net/wireless/mediatek/mt7601u/mac.c     | 163 +++++++++++++++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/main.c    |  79 +++++++++++-
+ drivers/net/wireless/mediatek/mt7601u/mt7601u.h |  25 +++-
+ 4 files changed, 260 insertions(+), 11 deletions(-)
 
+diff --git a/drivers/net/wireless/mediatek/mt7601u/init.c b/drivers/net/wireless/mediatek/mt7601u/init.c
+index ebc45ed4e..ace025c75 100644
+--- a/drivers/net/wireless/mediatek/mt7601u/init.c
++++ b/drivers/net/wireless/mediatek/mt7601u/init.c
+@@ -607,7 +607,8 @@ int mt7601u_register_device(struct mt7601u_dev *dev)
+ 	SET_IEEE80211_PERM_ADDR(hw, dev->macaddr);
+ 
+ 	wiphy->features |= NL80211_FEATURE_ACTIVE_MONITOR;
+-	wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION);
++	wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION) |
++				 BIT(NL80211_IFTYPE_AP);
+ 	wiphy->flags |= WIPHY_FLAG_SUPPORTS_TDLS;
+ 
+ 	wiphy_ext_feature_set(wiphy, NL80211_EXT_FEATURE_CQM_RSSI_LIST);
+@@ -618,6 +619,7 @@ int mt7601u_register_device(struct mt7601u_dev *dev)
+ 
+ 	INIT_DELAYED_WORK(&dev->mac_work, mt7601u_mac_work);
+ 	INIT_DELAYED_WORK(&dev->stat_work, mt7601u_tx_stat);
++	INIT_DELAYED_WORK(&dev->ap_beacon_work, mt7601u_ap_beacon_work);
+ 
+ 	ret = ieee80211_register_hw(hw);
+ 	if (ret)
 diff --git a/drivers/net/wireless/mediatek/mt7601u/mac.c b/drivers/net/wireless/mediatek/mt7601u/mac.c
-index ca9cf628e..e88980024 100644
+index e88980024..dbaf8cb98 100644
 --- a/drivers/net/wireless/mediatek/mt7601u/mac.c
 +++ b/drivers/net/wireless/mediatek/mt7601u/mac.c
-@@ -280,8 +280,10 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "mt7601u.h"
++#include "mac.h"
+ #include "trace.h"
+ #include <linux/etherdevice.h>
+ 
+@@ -264,7 +265,8 @@ void mt7601u_mac_set_short_preamble(struct mt7601u_dev *dev, bool short_preamb)
+ 		mt76_clear(dev, MT_AUTO_RSP_CFG, MT_AUTO_RSP_PREAMB_SHORT);
+ }
+ 
+-void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
++void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, bool ap,
++			    int interval)
+ {
+ 	u32 val = mt7601u_rr(dev, MT_BEACON_TIME_CFG);
+ 
+@@ -273,6 +275,7 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
+ 		 MT_BEACON_TIME_CFG_TBTT_EN);
+ 
+ 	if (!enable) {
++		val &= ~MT_BEACON_TIME_CFG_BEACON_TX;
+ 		mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
+ 		return;
+ 	}
+@@ -280,12 +283,165 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
  	val &= ~MT_BEACON_TIME_CFG_INTVAL;
  	val |= FIELD_PREP(MT_BEACON_TIME_CFG_INTVAL, interval << 4) |
  		MT_BEACON_TIME_CFG_TIMER_EN |
--		MT_BEACON_TIME_CFG_SYNC_MODE |
-+		FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1) |
+-		FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1) |
  		MT_BEACON_TIME_CFG_TBTT_EN;
-+
-+	mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
++	if (ap)
++		val |= MT_BEACON_TIME_CFG_SYNC_MODE;
++	else
++		val |= FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1);
+ 
+ 	mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
  }
  
++void mt7601u_mac_write_beacon(struct mt7601u_dev *dev,
++			      struct ieee80211_vif *vif)
++{
++	struct mt76_vif *mvif = (struct mt76_vif *)vif->drv_priv;
++	struct ieee80211_tx_info *info;
++	struct mt76_txwi txwi = {};
++	struct sk_buff *skb;
++	u32 orig_reg, bcn_addr;
++	u16 rate_ctl;
++	int total_len;
++	u8 nss;
++
++	skb = ieee80211_beacon_get(dev->hw, vif, 0);
++	if (!skb)
++		return;
++
++	total_len = round_up(sizeof(txwi) + skb->len, 4);
++	if (total_len > MT7601U_BCN_SLOT_SIZE) {
++		dev_warn_once(dev->dev, "Beacon frame too large (%d bytes)\n",
++			      total_len);
++		dev_kfree_skb_any(skb);
++		return;
++	}
++
++	info = IEEE80211_SKB_CB(skb);
++	ieee80211_get_tx_rates(vif, NULL, skb, info->control.rates, 1);
++	if (info->control.rates[0].idx < 0 || !info->control.rates[0].count)
++		rate_ctl = 0;
++	else
++		rate_ctl = mt76_mac_tx_rate_val(dev, &info->control.rates[0],
++						&nss);
++
++	txwi.flags = cpu_to_le16(MT_TXWI_FLAGS_TS);
++	txwi.rate_ctl = cpu_to_le16(rate_ctl);
++	txwi.ack_ctl = MT_TXWI_ACK_CTL_NSEQ;
++	txwi.wcid = 0xff;
++	txwi.len_ctl = cpu_to_le16(FIELD_PREP(MT_TXWI_LEN_BYTE_CNT, skb->len));
++
++	if (total_len == dev->last_beacon_len &&
++	    !memcmp(&txwi, dev->last_beacon, sizeof(txwi)) &&
++	    !memcmp(skb->data, dev->last_beacon + sizeof(txwi), skb->len)) {
++		dev_kfree_skb_any(skb);
++		return;
++	}
++
++	memcpy(dev->last_beacon, &txwi, sizeof(txwi));
++	memcpy(dev->last_beacon + sizeof(txwi), skb->data, skb->len);
++	memset(dev->last_beacon + sizeof(txwi) + skb->len, 0,
++	       total_len - sizeof(txwi) - skb->len);
++	dev->last_beacon_len = total_len;
++	dev_kfree_skb_any(skb);
++
++	bcn_addr = dev->beacon_offsets[mvif->idx];
++	orig_reg = mt7601u_rr(dev, MT_BEACON_TIME_CFG);
++	if (orig_reg & MT_BEACON_TIME_CFG_BEACON_TX)
++		mt7601u_wr(dev, MT_BEACON_TIME_CFG,
++			   orig_reg & ~MT_BEACON_TIME_CFG_BEACON_TX);
++
++	mt7601u_wr_copy(dev, bcn_addr, dev->last_beacon, total_len);
++
++	if (orig_reg & MT_BEACON_TIME_CFG_BEACON_TX)
++		mt7601u_wr(dev, MT_BEACON_TIME_CFG, orig_reg);
++}
++
++static void mt7601u_mac_clear_beacon(struct mt7601u_dev *dev,
++				     struct ieee80211_vif *vif)
++{
++	struct mt76_vif *mvif = (struct mt76_vif *)vif->drv_priv;
++	u32 zero_txwi[sizeof(struct mt76_txwi) / sizeof(u32)] = {};
++
++	mt7601u_wr_copy(dev, dev->beacon_offsets[mvif->idx], zero_txwi,
++			sizeof(zero_txwi));
++}
++
++void mt7601u_mac_set_beacon_enable(struct mt7601u_dev *dev,
++				   struct ieee80211_vif *vif, bool enable)
++{
++	int interval = vif->bss_conf.beacon_int ?: 100;
++	u32 val;
++
++	if (enable) {
++		dev->ap_vif = vif;
++		dev->last_beacon_len = 0;
++		mt7601u_mac_write_beacon(dev, vif);
++
++		val = mt7601u_rr(dev, MT_BEACON_TIME_CFG);
++		val &= ~(MT_BEACON_TIME_CFG_INTVAL |
++			 MT_BEACON_TIME_CFG_TIMER_EN |
++			 MT_BEACON_TIME_CFG_SYNC_MODE |
++			 MT_BEACON_TIME_CFG_TBTT_EN |
++			 MT_BEACON_TIME_CFG_BEACON_TX);
++		val |= FIELD_PREP(MT_BEACON_TIME_CFG_INTVAL, interval << 4) |
++		       MT_BEACON_TIME_CFG_TIMER_EN |
++		       MT_BEACON_TIME_CFG_SYNC_MODE |
++		       MT_BEACON_TIME_CFG_TBTT_EN |
++		       MT_BEACON_TIME_CFG_BEACON_TX;
++		mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
++
++		dev->ap_beacon_enabled = true;
++		if (dev->ap_sta_count) {
++			unsigned long delay = msecs_to_jiffies(interval);
++
++			ieee80211_queue_delayed_work(dev->hw,
++						     &dev->ap_beacon_work,
++						     delay);
++		}
++	} else {
++		dev->ap_beacon_enabled = false;
++		dev->last_beacon_len = 0;
++		mt7601u_mac_config_tsf(dev, false, true, 0);
++		if (!test_bit(MT7601U_STATE_REMOVED, &dev->state))
++			mt7601u_mac_clear_beacon(dev, vif);
++	}
++}
++
++void mt7601u_ap_beacon_work(struct work_struct *work)
++{
++	struct mt7601u_dev *dev = container_of(work, struct mt7601u_dev,
++					       ap_beacon_work.work);
++	struct ieee80211_tx_control control = {};
++	struct sk_buff *skb;
++	int interval, nframes = 0;
++
++	mutex_lock(&dev->mutex);
++	if (!dev->ap_beacon_enabled || !dev->ap_vif ||
++	    test_bit(MT7601U_STATE_REMOVED, &dev->state)) {
++		mutex_unlock(&dev->mutex);
++		return;
++	}
++
++	mt7601u_mac_write_beacon(dev, dev->ap_vif);
++
++	while (nframes < MT7601U_MAX_BC_FRAMES &&
++	       (skb = ieee80211_get_buffered_bc(dev->hw, dev->ap_vif))) {
++		struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++
++		info->control.vif = dev->ap_vif;
++		info->flags |= IEEE80211_TX_CTL_ASSIGN_SEQ;
++		mt7601u_tx(dev->hw, &control, skb);
++		nframes++;
++	}
++
++	if (dev->ap_sta_count || nframes == MT7601U_MAX_BC_FRAMES) {
++		interval = dev->ap_vif->bss_conf.beacon_int ?: 100;
++		ieee80211_queue_delayed_work(dev->hw, &dev->ap_beacon_work,
++					     msecs_to_jiffies(interval));
++	}
++	mutex_unlock(&dev->mutex);
++}
++
  static void mt7601u_check_mac_err(struct mt7601u_dev *dev)
+ {
+ 	u32 val = mt7601u_rr(dev, 0x10f4);
+@@ -455,7 +611,8 @@ mt7601u_rx_is_our_beacon(struct mt7601u_dev *dev, u8 *data)
+ {
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)data;
+ 
+-	return ieee80211_is_beacon(hdr->frame_control) &&
++	return !is_zero_ether_addr(dev->ap_bssid) &&
++		ieee80211_is_beacon(hdr->frame_control) &&
+ 		ether_addr_equal(hdr->addr2, dev->ap_bssid);
+ }
+ 
+diff --git a/drivers/net/wireless/mediatek/mt7601u/main.c b/drivers/net/wireless/mediatek/mt7601u/main.c
+index 05ba43e19..a79a6c818 100644
+--- a/drivers/net/wireless/mediatek/mt7601u/main.c
++++ b/drivers/net/wireless/mediatek/mt7601u/main.c
+@@ -33,7 +33,15 @@ static void mt7601u_stop(struct ieee80211_hw *hw, bool suspend)
+ 	struct mt7601u_dev *dev = hw->priv;
+ 
+ 	mutex_lock(&dev->mutex);
++	dev->ap_beacon_enabled = false;
++	mutex_unlock(&dev->mutex);
+ 
++	cancel_delayed_work_sync(&dev->ap_beacon_work);
++
++	mutex_lock(&dev->mutex);
++
++	dev->ap_vif = NULL;
++	dev->ap_sta_count = 0;
+ 	cancel_delayed_work_sync(&dev->cal_work);
+ 	cancel_delayed_work_sync(&dev->mac_work);
+ 	mt7601u_mac_stop(dev);
+@@ -75,6 +83,21 @@ static void mt7601u_remove_interface(struct ieee80211_hw *hw,
+ 	struct mt76_vif *mvif = (struct mt76_vif *) vif->drv_priv;
+ 	unsigned int wcid = mvif->group_wcid.idx;
+ 
++	if (vif->type == NL80211_IFTYPE_AP) {
++		mutex_lock(&dev->mutex);
++		mt7601u_mac_set_beacon_enable(dev, vif, false);
++		mutex_unlock(&dev->mutex);
++
++		cancel_delayed_work_sync(&dev->ap_beacon_work);
++
++		mutex_lock(&dev->mutex);
++		if (dev->ap_vif == vif) {
++			dev->ap_vif = NULL;
++			dev->ap_sta_count = 0;
++		}
++		mutex_unlock(&dev->mutex);
++	}
++
+ 	dev->wcid_mask[wcid / BITS_PER_LONG] &= ~BIT(wcid % BITS_PER_LONG);
+ }
+ 
+@@ -135,10 +158,11 @@ mt7601u_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 			 struct ieee80211_bss_conf *info, u64 changed)
+ {
+ 	struct mt7601u_dev *dev = hw->priv;
++	bool stop_ap_work = false;
+ 
+ 	mutex_lock(&dev->mutex);
+ 
+-	if (changed & BSS_CHANGED_ASSOC)
++	if (changed & BSS_CHANGED_ASSOC && vif->type != NL80211_IFTYPE_AP)
+ 		mt7601u_phy_con_cal_onoff(dev, info);
+ 
+ 	if (changed & BSS_CHANGED_BSSID) {
+@@ -148,8 +172,9 @@ mt7601u_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 		 *	 on leave nor is any more appropriate event generated.
+ 		 *	 rt2x00 doesn't seem to be bothered though.
+ 		 */
+-		if (is_zero_ether_addr(info->bssid))
+-			mt7601u_mac_config_tsf(dev, false, 0);
++		if (vif->type != NL80211_IFTYPE_AP &&
++		    is_zero_ether_addr(info->bssid))
++			mt7601u_mac_config_tsf(dev, false, false, 0);
+ 	}
+ 
+ 	if (changed & BSS_CHANGED_BASIC_RATES) {
+@@ -160,8 +185,23 @@ mt7601u_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 		mt7601u_wr(dev, MT_LG_FBK_CFG1, 0x00002100);
+ 	}
+ 
+-	if (changed & BSS_CHANGED_BEACON_INT)
+-		mt7601u_mac_config_tsf(dev, true, info->beacon_int);
++	if (changed & BSS_CHANGED_BEACON_INT &&
++	    !(vif->type == NL80211_IFTYPE_AP &&
++	      (changed & BSS_CHANGED_BEACON_ENABLED)))
++		mt7601u_mac_config_tsf(dev, true,
++				       vif->type == NL80211_IFTYPE_AP,
++				       info->beacon_int);
++
++	if (vif->type == NL80211_IFTYPE_AP) {
++		if (changed & BSS_CHANGED_BEACON_ENABLED) {
++			mt7601u_mac_set_beacon_enable(dev, vif,
++						      info->enable_beacon);
++			if (!info->enable_beacon)
++				stop_ap_work = true;
++		} else if (changed & BSS_CHANGED_BEACON) {
++			mt7601u_mac_write_beacon(dev, vif);
++		}
++	}
+ 
+ 	if (changed & BSS_CHANGED_HT || changed & BSS_CHANGED_ERP_CTS_PROT)
+ 		mt7601u_mac_set_protection(dev, info->use_cts_prot,
+@@ -177,10 +217,19 @@ mt7601u_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 			       MT_BKOFF_SLOT_CFG_SLOTTIME, slottime);
+ 	}
+ 
+-	if (changed & BSS_CHANGED_ASSOC)
++	if (changed & BSS_CHANGED_ASSOC && vif->type != NL80211_IFTYPE_AP)
+ 		mt7601u_phy_recalibrate_after_assoc(dev);
+ 
+ 	mutex_unlock(&dev->mutex);
++
++	if (stop_ap_work) {
++		cancel_delayed_work_sync(&dev->ap_beacon_work);
++
++		mutex_lock(&dev->mutex);
++		if (!dev->ap_beacon_enabled && dev->ap_vif == vif)
++			dev->ap_vif = NULL;
++		mutex_unlock(&dev->mutex);
++	}
+ }
+ 
+ static int
+@@ -230,6 +279,18 @@ mt7601u_sta_add(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 	rcu_assign_pointer(dev->wcid[idx], &msta->wcid);
+ 	mt7601u_mac_set_ampdu_factor(dev);
+ 
++	if (vif->type == NL80211_IFTYPE_AP) {
++		dev->ap_sta_count++;
++		if (dev->ap_sta_count == 1 && dev->ap_beacon_enabled) {
++			int interval = vif->bss_conf.beacon_int ?: 100;
++			unsigned long delay = msecs_to_jiffies(interval);
++
++			ieee80211_queue_delayed_work(dev->hw,
++						     &dev->ap_beacon_work,
++						     delay);
++		}
++	}
++
+ out:
+ 	mutex_unlock(&dev->mutex);
+ 
+@@ -250,6 +311,12 @@ mt7601u_sta_remove(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 	dev->wcid_mask[idx / BITS_PER_LONG] &= ~BIT(idx % BITS_PER_LONG);
+ 	mt7601u_mac_wcid_setup(dev, idx, 0, NULL);
+ 	mt7601u_mac_set_ampdu_factor(dev);
++
++	if (vif->type == NL80211_IFTYPE_AP && dev->ap_sta_count) {
++		dev->ap_sta_count--;
++		if (!dev->ap_sta_count && dev->ap_beacon_enabled)
++			mt7601u_mac_write_beacon(dev, vif);
++	}
+ 	mutex_unlock(&dev->mutex);
+ 
+ 	return 0;
+diff --git a/drivers/net/wireless/mediatek/mt7601u/mt7601u.h b/drivers/net/wireless/mediatek/mt7601u/mt7601u.h
+index 118d43707..293075979 100644
+--- a/drivers/net/wireless/mediatek/mt7601u/mt7601u.h
++++ b/drivers/net/wireless/mediatek/mt7601u/mt7601u.h
+@@ -31,6 +31,8 @@
+ #define MT_USB_AGGR_TIMEOUT		0x80 /* * 33ns */
+ #define MT_RX_ORDER			3
+ #define MT_RX_URB_SIZE			(PAGE_SIZE << MT_RX_ORDER)
++#define MT7601U_BCN_SLOT_SIZE		512
++#define MT7601U_MAX_BC_FRAMES		8
+ 
+ struct mt7601u_dma_buf {
+ 	struct urb *urb;
+@@ -148,6 +150,14 @@ DECLARE_EWMA(rssi, 10, 4);
+  *			(accesses to RF and BBP).
+  * @hw_atomic_mutex:	ensures exclusive access to HW during critical
+  *			operations (power management, channel switch).
++ * @ap_beacon_work:	delayed work for AP TIM updates and buffered multicast
++ *			frame transmission.
++ * @ap_vif:		active AP interface, protected by @mutex.
++ * @ap_beacon_enabled:	whether hardware AP beaconing is currently active.
++ * @ap_sta_count:	number of associated stations on @ap_vif.
++ * @last_beacon:	cached TXWI and beacon payload for duplicate
++ *			suppression.
++ * @last_beacon_len:	byte length of @last_beacon, or 0 when invalid.
+  */
+ struct mt7601u_dev {
+ 	struct ieee80211_hw *hw;
+@@ -166,6 +176,13 @@ struct mt7601u_dev {
+ 
+ 	struct delayed_work cal_work;
+ 	struct delayed_work mac_work;
++	struct delayed_work ap_beacon_work;
++
++	struct ieee80211_vif *ap_vif;
++	bool ap_beacon_enabled;
++	unsigned int ap_sta_count;
++	u8 last_beacon[MT7601U_BCN_SLOT_SIZE] __aligned(4);
++	u16 last_beacon_len;
+ 
+ 	struct workqueue_struct *stat_wq;
+ 	struct delayed_work stat_work;
+@@ -359,7 +376,13 @@ void mt7601u_mac_work(struct work_struct *work);
+ void mt7601u_mac_set_protection(struct mt7601u_dev *dev, bool legacy_prot,
+ 				int ht_mode);
+ void mt7601u_mac_set_short_preamble(struct mt7601u_dev *dev, bool short_preamb);
+-void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval);
++void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, bool ap,
++			    int interval);
++void mt7601u_mac_write_beacon(struct mt7601u_dev *dev,
++			      struct ieee80211_vif *vif);
++void mt7601u_mac_set_beacon_enable(struct mt7601u_dev *dev,
++				   struct ieee80211_vif *vif, bool enable);
++void mt7601u_ap_beacon_work(struct work_struct *work);
+ void
+ mt7601u_mac_wcid_setup(struct mt7601u_dev *dev, u8 idx, u8 vif_idx, u8 *mac);
+ void mt7601u_mac_set_ampdu_factor(struct mt7601u_dev *dev);
 
 -- 
 2.56.1
