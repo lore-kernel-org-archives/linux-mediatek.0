@@ -2,60 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E805C606A32E
-	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 16:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2FF606A33F
+	for <linux-mediatek@archiver.kernel.org>; Sat, 12 Dec 2026 19:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CJ/u2Xdh;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=J428J+Ir
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MXeg1kM6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RloZYlYw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=; b=CJ/u2XdhD9AQPZv+EwHyBn7M+u
-	BkLpCYH7hw0SplfIQqQ+ztm/X/1WcOg5awV0msKOseJX+y3GNHyRKhdwhxN6wqxkreT0REbHudPBN
-	aZNFpCsh0DXa4ZONTB/+C84JS3tQ7oFv7tA2ayTqtuE0OA+6SzzJqPWCBdh7cdmkt/u3ZAVqz+5du
-	HXDgCnFzHuRsxIrmy8sZXdD6pnQlCcgkiK3CcyYifv5G+RuMTObNVMiBa9rpFBO1jnuWIY82HSCmJ
-	d3+42u2ua+OGdDL6FelRTSom2/bJa0qVx/AMowUB29HwG3376pT59WPfV5XQ454Beo3y1i2uOtaB1
-	tcpQaCnQ==;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=; b=MXeg1kM6UEwfvycSLxnReJLKhR
+	RnqsE2aggWzbV9dMGqwexx9iy9y7N1tWUmRkBaCkqi3j1Z6n9kIbc0TAD5Um1/aDXy9kZhEzhuYLw
+	Rx7rnDCH0b0K3VRO2IfXP5UDM6EcBC+NSGmg3UJRVxpnxas/sH2UOBSx7jk05U90AuTiXty5RXLEo
+	cxXQY0wgqe4Cjhv+w/WZU2PKoEXI+BVG0eLCOIkJZFz2aS30S/y1V1EgH827VHwCkoPVU4CKUiQ0O
+	dQD8qBFV79M4+zLfZEgx4nKoVrMJs3ulVuGEaaQxUb+ku9c9dA1f3WywsIZFJGDhZETwNH1zF8Fkv
+	QmjQ9A1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPdi-00000003J02-26QO;
-	Sat, 12 Dec 2026 16:08:02 +0000
-Received: from mail-43166.protonmail.ch ([185.70.43.166])
+	id 1xcSP3-00000003Ucz-2dqG;
+	Sat, 12 Dec 2026 19:05:05 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPdf-00000003IzA-11GC
-	for linux-mediatek@lists.infradead.org;
-	Sat, 12 Dec 2026 16:08:00 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797091674; x=1797350874;
-	bh=BQjG1YMU84atX3J7f5qMmQ6ITthv/EKtrQgSP5l9QJM=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=J428J+IrdVFeJNeoQy6dpAxY1kdVTCOGf4hRiHtbSKhVJmAPRhyh7xk2M88CmeqK3
-	 R9PzBhkkBS9v8b8Xhygfz6i/X7GfmXacm1dY61F0GY+arn7RDld2a1AC2ctGwuMOBV
-	 PW7AMjF0ftd/NlyIdbPz1eVo1HXkCdeqw4QgulwgNcPrw9e8MxeOt0pBLtdoCQTlZX
-	 wNgvNjyxF4at8YY7UZCpyB6P05NGedv5j0feNZwc+JOdSLTK1R+Hng9CvKbgs+pJFb
-	 dIkBCTvwSkGfDl6bfp8hVk97CE/lAjWcF6Rz0fB/9f+ubc87/EktVI62I9mkLN7bs9
-	 wgBf0Xz4FgcZg==
-Date: Sat, 12 Dec 2026 16:07:42 +0000
-To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-From: John <therealgraysky@proton.me>
-Cc: Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang <SkyLake.Huang@mediatek.com>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: [PATCH net-next] net: phy: mediatek: add LED polarity support for MT7988
-Message-ID: <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
-Feedback-ID: 47473199:user:proton
-X-Pm-Message-ID: caaa4ff79fc4b1d8039db49cd92f237f4026fb6b
+	id 1xcSP2-00000003UbZ-0Xrv;
+	Sat, 12 Dec 2026 19:05:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4856161D02;
+	Sat, 12 Dec 2026 19:05:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797102303;
+	b=CKVCABYSoWP8uFVGzm0ZB0efloolJhWn6z5W2AGbAAnj/4zK733HLLpG+2B1kbWZDFHJ
+	 GED5VUBlVl8/QVCdLgKcYd+td0Zol9G/ofsfXgHrw1gZeGHHHFd0Yi14w/wN7Z20jcTR9
+	 bRjQGxyFqPYl+7fhHp5nnBG+MuDtx5ETqiab8m6SoaJuWmQ0LQQ4RrwFkBO4sTmF4AiSS
+	 3QEdUVtTxgg9LAyvjlgdrDkyvOvlc1Gvhhe6dycB+jCxodfBapKMuWow5tzse4V9J60t+
+	 55znX8TK3ZNJeeR651xpISY3GHxKV+/pkwqKM+PoX5feT87OxAxEu4fKXYHombN1MZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797102303;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	b=Mim2n9O3HjMWrR8U759V8xDchRQ/QbFHv3uOSy2awsOl0iIgJyUyyX2I7Qo+rE/+ZiVV
+	 8V7jAncGC5/o4D8qedW69AWXBOpKqE0F3rldmc/SYzwUXJBypQCcFIfuBEPkU8uWN+it4
+	 TipdY+r9/12DRntv5valrpe1w/BtdYLocgC/eYdgngqvnfUWhTjScPGk7F580BBwD0xTA
+	 1naYrQ9/XrKpkUBdCppWQ9jMsdMZWnkr+5fsuZdbRLSHyMY4o4jBg1fLjEYOVX/jeThcb
+	 HP0CnD2Cd0dBPp7zEJ/2Wicrs2gTj9Cix1Kxoo6nHpLTfCqnvHA7SP9GYo8MfYgAJtg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5DDF01F00936;
+	Sat, 12 Dec 2026 19:05:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797102302;
+	bh=CzUHoPto054tPHZJ4uxoUSVUZ0rOd+66YW2iJUj6wXQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RloZYlYw6q4kb2XJEYK6BljvF7rCgPAS10Y8StqQLEgt67jxrUrOcyUOsDAgSJO/s
+	 sdAeBR8uPZaYsaGe52seict5VKsfOSX5yOeycXCe3DpB2FeRtBeJb5lBBUIYf0ElGJ
+	 ZHYZgU6h2OHQAAIJv4zEBEvn1nJ/iLZcezFYOqomVM9QlToNipJhXUPvw9kemGbT9z
+	 exma0GEmbzFYEzxzCMQ6aYckDKw0UJdh0pkWNlYRqWLP22SHnNW89I5ZcqQSSBxSVw
+	 DrG/M0plcfUqAlkRxmZf5oN+uRYTujFZIIgfor+SB9v0ciTVPzgx/ZSeey0hBTnXEq
+	 Pd8VMQe07AxvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8EFBB53025;
+	Sat, 12 Dec 2026 19:05:01 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 00:35:01 +0530
+Subject: [PATCH] spmi: mtk-pmif: Acknowledge RCS interrupts after their
+ nested handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_080759_576429_F9C0D353 
-X-CRM114-Status: GOOD (  12.04  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-spmi-rcs-ack-v1-1-33323d404e0b@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3USQct3igtxM3aLkYt3E5GwgNjS0NDQ0sUwyTVMCaiwoSk3LrAA
+ bGh0L4ReXJmWlJpeATFKqrQUAVKtSpHYAAAA=
+X-Change-ID: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797102300; l=3455;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=CGNEyS5XotlfOZsBnOXYeix6Vxee5WvNSAVSD6RuiY0=;
+ b=R/bKe5WrrmwMZaqYfCE1umAUTRmk2/9GQz3kQ2Ve4rFsjYm6iIopyBo8B6fA8ICueEq/Vo9gK
+ cys+pveZ85dBWhIo4sS2KERLSJx+3LRARDx2Ihj/FS/iM162EH3jjJA
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,93 +112,104 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: John Audia <therealgraysky@proton.me>
-The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
-time: LED0 from the bootstrap value of its pin and LED1 from a fixed
-mask. Boards whose LED wiring doesn't match end up with LEDs lit while
-the link is down, e.g. when a strap level is set by a resistor rather
-than by the LED on that pin. The generic DT "active-low" and
-"active-high" properties can't correct this, because the driver has
-no .led_polarity_set and of_phy_led() then fails the PHY probe.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add .led_polarity_set for MT7988. phylib calls it from of_phy_leds()
-after the driver probe, so a DT polarity overrides the probe-time
-value. LEDs without a polarity property are unchanged.
+Since the RCS interrupt was converted to a threaded handler dispatching
+to nested interrupts, the child interrupts are handled by
+handle_nested_irq(), which only runs the action of the child interrupt:
+it does not go through the irq_chip flow, so .irq_eoi() is never called.
 
-On MT7988, MTK_PHY_LED_ON_POLARITY set means active-high. The
-bootstrap code sets it when the strap reads 0, i.e. when the LED pulls
-the pin to GND and must be driven high to light, and the Airoha
-EN8811H uses the same sense. AN7581 uses the opposite sense, so the
-two callbacks are kept separate.
+That callback was what cleared the bank of the SID in the
+SPMI_SLV_x_EINT registers. The bank now stays set after the device
+driver has handled and cleared its own interrupt, and as the RCS
+interrupt is level triggered, it fires again immediately and forever.
+On the OnePlus Pad (MT6983), the interrupt of the MT6363 PMIC fired
+100000 times in the first four seconds of boot, until the spurious
+interrupt detector disabled it, taking the power key down with it.
 
-Signed-off-by: John Audia <therealgraysky@proton.me>
+Acknowledge the bank in the thread handler once the nested handler has
+returned, and drop the now unused .irq_eoi() callback.
+
+Fixes: b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to threaded nested handler")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/net/phy/mediatek/mtk-ge-soc.c | 31 +++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Tested on the OnePlus Pad (MT6983, MT6363 + MT6373 + MT6685 on the SPMI
+bus) on next-20261211, with the MediaTek SPMI PMIC MFD driver (v12) on
+top, converted to request its RCS interrupt as a threaded nested one: with
+this patch, the PMIC interrupts (power key, RTC alarm) work, including as
+wakeup sources from s2idle, and the storm is gone.
 
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediat=
-ek/mtk-ge-soc.c
-index 9ba2a812c52e..026ac20d5fe7 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -1329,6 +1329,36 @@ static int mt7988_phy_fix_leds_polarities(struct phy=
-_device *phydev)
- =09return 0;
+I used an LLM-based coding assistant to help debug this and write the
+patch; I reviewed and tested it on hardware.
+---
+ drivers/spmi/spmi-mtk-pmif.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 36329eec2bdd..7e22a44dd092 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -529,6 +529,13 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 			}
+ 
+ 			handle_nested_irq(virq);
++
++			/*
++			 * Nested handlers bypass the irq_chip flow, so there is no
++			 * .irq_eoi for them: acknowledge the bank here, after
++			 * the device driver acknowledged its own interrupt.
++			 */
++			mtk_spmi_writel(arb, pbus, bank_mask, i);
+ 			irq_handled = true;
+ 		}
+ 	}
+@@ -536,20 +543,6 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 	return irq_handled ? IRQ_HANDLED : IRQ_NONE;
  }
-=20
-+/* On MT7988, MTK_PHY_LED_ON_POLARITY set means the LED is active-high,
-+ * matching the bootstrap logic above. This is the opposite of the sense
-+ * used by an7581_phy_led_polarity_set().
-+ */
-+static int mt7988_phy_led_polarity_set(struct phy_device *phydev, int inde=
-x,
-+=09=09=09=09       unsigned long modes)
-+{
-+=09u16 val =3D 0;
-+=09u32 mode;
-+
-+=09if (index >=3D MTK_PHY_MAX_LEDS)
-+=09=09return -EINVAL;
-+
-+=09for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
-+=09=09switch (mode) {
-+=09=09case PHY_LED_ACTIVE_HIGH:
-+=09=09=09val =3D MTK_PHY_LED_ON_POLARITY;
-+=09=09=09break;
-+=09=09case PHY_LED_ACTIVE_LOW:
-+=09=09=09break;
-+=09=09default:
-+=09=09=09return -EINVAL;
-+=09=09}
-+=09}
-+
-+=09return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
-+=09=09=09      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
-+=09=09=09      MTK_PHY_LED_ON_POLARITY, val);
-+}
-+
- static int mt7988_phy_probe_shared(struct phy_device *phydev)
+ 
+-static void mtk_spmi_rcs_irq_eoi(struct irq_data *d)
+-{
+-	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+-	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
+-	irq_hw_number_t irq = irqd_to_hwirq(d);
+-	unsigned int reg, shift;
+-
+-	/* There are four interrupts (8 bits each) per register */
+-	reg = SPMI_SLV_3_0_EINT + d->hwirq / 4;
+-	shift = (irq % 4) * 8;
+-
+-	mtk_spmi_writel(arb, pbus, PMIF_RCS_IRQ_MASK << shift, reg);
+-}
+-
+ static void mtk_spmi_rcs_irq_enable(struct irq_data *d)
  {
- =09struct device_node *np =3D dev_of_node(&phydev->mdio.bus->dev);
-@@ -1525,6 +1555,7 @@ static struct phy_driver mtk_socphy_driver[] =3D {
- =09=09.led_hw_is_supported =3D mt798x_phy_led_hw_is_supported,
- =09=09.led_hw_control_set =3D mt798x_phy_led_hw_control_set,
- =09=09.led_hw_control_get =3D mt798x_phy_led_hw_control_get,
-+=09=09.led_polarity_set =3D mt7988_phy_led_polarity_set,
- =09},
- =09{
- =09=09PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
---=20
-2.56.1
+ 	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+@@ -575,7 +568,6 @@ static int mtk_spmi_rcs_irq_set_wake(struct irq_data *d, unsigned int on)
+ 
+ static const struct irq_chip mtk_spmi_rcs_irq_chip = {
+ 	.name			= "spmi_rcs",
+-	.irq_eoi		= mtk_spmi_rcs_irq_eoi,
+ 	.irq_enable		= mtk_spmi_rcs_irq_enable,
+ 	.irq_disable		= mtk_spmi_rcs_irq_disable,
+ 	.irq_set_wake		= mtk_spmi_rcs_irq_set_wake,
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
