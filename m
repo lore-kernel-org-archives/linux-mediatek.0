@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0C2606B55A
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71ACC606BBF2
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tMKwC2BD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hcx2Rq7C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NdjWNQ1W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=; b=tMKwC2BD96y+QvM/5arwRSQVQ0
-	2Q7flMT1aIMiVHAZ1ogrqY7QOryQQ0yqMMcLjo6HBiAzLpQNVznnz2x5KDdy8Jz24SNqtfGu+Oh6a
-	2MXO0NnbsaxvhUsafJk2M6zTNpBTyFaPO3NIAAqSbNAZgkAtxuCLUFLylFQNaiaP4bTX0TdpQqywK
-	ZzRrGS1H8PdSbve1k/v1GixB/2r2I1OEmm7sTxYNGwBDe6t3AJ5HbJaKmMApk0hHejTUy84knLYav
-	9M80C6dFrABt3JJPVT8srGz4ySMt0JGBmMDt22u2vwFQhoIkk2K3tyHI/UnGaRy43zglxhVW3sSed
-	sgg0EdSA==;
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=; b=NdjWNQ1Wi9WxlNUfecYP1ILUaL
+	7ep4msA0sA5p2m6b41tkvtePqb1lx6lzfTINQrY9XpsCRS6PnWPi7SBdJH0XYk2pcVdieAmM4cKdY
+	T21tk6MocygWH1atztwiHu8iA0dg8AERI7G7NXIIkkTtwpk1RXkNPeAiGe9B3pp3pudfIwkXxCn7E
+	sPFHOwLLCl34/qaBkRxRhmMcfVzLLQK3QaSA2hT5ay70mVFHjsAoDJCefsu24WYheuCzIIy6f9g12
+	nRCukt+XX/FkJGaTlzJa+vKKDy7misf3OGxBvmwiyjmB1C4JVX4thdtTUCGO1LlvUeb0Umt+hhYaz
+	FxAQS6Bg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2V-00000004Bfe-2g8g;
-	Sun, 13 Dec 2026 08:34:39 +0000
+	id 1xcf2Z-00000004BpG-3Pdi;
+	Sun, 13 Dec 2026 08:34:43 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1e-00000004AUs-2t08;
-	Sun, 13 Dec 2026 08:33:46 +0000
+	id 1xcf1e-00000004AVL-3zcQ;
+	Sun, 13 Dec 2026 08:33:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1E3FE60D60;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5B87761353;
 	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150825;
-	b=YPgLmproV3vyPGuyUDpkFhp1c5Vg3OA+p+X5cDLoMqMjkmuy+NFih6OCsgKmAw4953Oc
-	 ji3aHTP/Y+VRF7DT1OmztELOBA/TFqaBfJ81Nf7jCGhpccQl5uHkNVvKlJizDW7CiSyaN
-	 N23wRHHCrgdQcbfbnBx/Ow3PoExvwfOu3sGMSPdUm7pFewkdyADTe33NjUH29oTUTvEKk
-	 bgFbJ7oYplcGCryVu4Css8DIYMZE6YCcbGX6igDjEm1NmPx8fNdSNGKNFLUAtS1u9PUuj
-	 ZV0Tvdhz67AbGhyuG+95lQWrncFzhewmoRB0OrOVLaNcdNhs+OmH2gn0CMMQV3FA95A==
+	t=1797150826;
+	b=aw1nfH4JSgHyEKOFWdk//po4p5KDPqt9wHTPeyXD9UaMihtZGI2R8/tW8pYZyaSBI5mA
+	 zuN7x0NKuE5+aDdjoiUBGiq8o4mrNcoGIlooa0ABQu7QNwdpcv83MVNNswxcIMi6eT6Ad
+	 LMrpd3FH8/Kf+6OdJr3n+MKgCy3yMSA3qqqjUXQCqELP3IJXiHAGHM0ro1GFSeY9WKAOJ
+	 golD7NDzdvvoq/FpcHkrQmYC4aG8YvQaNwboR2zdrKP9Cv/z47jIrdTydZG87tH8AYhK5
+	 ++lPdY1oKOEAteI/ROslWwXBg5JNBySsBLV3KwQtgK3JpQeTtOFaMNz2FMzQIyhrq0w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150825;
+	c=relaxed/relaxed; t=1797150826;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=;
-	b=nw8XFLEwVUd434YzVj3O+SCxpp8DDDdzcHmg1G24A1V03TvyUUeaH/CkSK5gzAiy9WPz
-	 aHMfNxj63+/Ma3G5VucfU7pWyI21zwkvDwPkFL/pevgytMINJ+Oo8LTvjsePmNDppsnGp
-	 +J6BPLPhDyG0l7qi3B0ZiUDrljyeZvwc8RY3r6S7cUlbvxkq8jehgrvZrkn+zm/8yewVM
-	 UbLdf0/UKjlL6lCDcG5lPL9eYfSozgupAaN+/CJii67RnJcsibQzvO4mkyk2GRQRi9ctA
-	 F0U1c1DF8fqCs+pjgVl1IvhvinRXyNy+hAu700S2leZF6SwqJqTivwmPSXwVlXImwgw==
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	b=bMuuLLy9P+FXRTFkGoxJqRzJQqCbiaKgHSzpyvNx3Wp2N1ctxnsHy+Z6LrDhqv+otqnQ
+	 mzoIyuTRdHzmtmBI7C9rU9565BcFOunY2CQDsKt9gZVMyYSLHkFoLYnvjrn4VFLnTuNzw
+	 qI07bPQZK4aAYovB/B9fxiW+2zsMLaMp3BFkp59T9bRMeqO9aqLfrMbnvOQFmfSIgEk1s
+	 UdyL/ef+mP0BAaDrc1B3mJ3XFXGpVJoHvTekqFa126GXJs8mvciDXQn6hddKmxpaHmSne
+	 mYeK9c93P2fDIlB5R+X9mHXlMEG8VQI4+05rFueYbES2Fp8ci0BLrfwqantnv2pI62g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1DEB01F01573;
+	by smtp.kernel.org (Postfix) with ESMTPS id 50C951F0157E;
 	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150825;
-	bh=3T1rlYLf0J3i4z5wk+F5mc04jtpuhvFt1w/lpIUR8TE=;
+	s=k20260515; t=1797150826;
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hcx2Rq7CWXp4jSfJAtJYXaj9aT0g4hp2n4goNKFM3L4jNV0I8KjgyC5iPvWgrOdjU
-	 O5iS3K1Kdd+brI7ljpu7E22egQ14Pn+CPy9hdThy2SNGbehXdKRy8+Y82iiwYkRTMP
-	 4AHbjxkx2YFNXze2rfSDjZsbuLeCYNWHwHK29IqzCy2DSx8/0ZAwjVRMFge0MJ57tT
-	 c0vUQRk4v0RtUAhIDYhFOzBuB9HMZMZqxVch/Ij7RQzeNkl8otWQXrU7vJvI1RBNfq
-	 JG7UA/Es/K7cvXHIO1ru58wuc31L5ggj34R6M6BlJIFqgnawAatXC5WLwXvCN+s5PF
-	 SCv9jxHWnO+5g==
+	b=ZiCFerHczK+uQ0fPeKgKKsAgWhSpnb6ttLCK01dBnKFb+l0YVT9LcoYmjzEHuk3NN
+	 7velR4zY/6Ct/E2YqurjZegLWXpzl+2SS9dWsfX4Gb49Px/oR4+u6NAm8lAN7cd35A
+	 kSc3ytpEKKUuvJeM4REq2cw3a8HnRPxZoRjgQNN4j2bpHAYXLnkcawdKHqe0Yi5/qT
+	 MmX50/iLU1z0fhxCOpmiL9B7RY/LiTnrEUFHSK1VO2uopJFqptCmCRW3FToZ89vNax
+	 V0wQ9AwMKS9jfrrsIK2+In1SnFUpOnDas/Nlb3m23EKxB60Uz2ia0/5Kio2OyQr0Dt
+	 3EbIbVvYpICvw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F08B532DE;
+	by lkml.kernel.org (Postfix) with ESMTP id D2216532DA;
 	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:43 +0530
-Subject: [PATCH 1/6] dt-bindings: power: mediatek: Add MT6983 power
- controller
+Date: Sun, 13 Dec 2026 14:03:44 +0530
+Subject: [PATCH 2/6] pmdomain: mediatek: Support extra SRAM bank enable
+ bits
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-1-325880e0685d@yahoo.com>
+Message-Id: <20261213-aries-pmdomain-v1-2-325880e0685d@yahoo.com>
 References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -93,11 +93,11 @@ Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=4470;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2777;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=iPVNUyt2QFrZnHlKFL83VyHUBHx2Z4NcyJ7QanYlHOM=;
- b=V4IuC54psCIn+IhEBHNQcpQREFObGaQ3kTXgVI/gxv5WtLH0fr0yusWlqBlUfuS+eefgDsRs8
- FkMBIrP142EA6hAvLMEz6IiHXR/82I0wlRH4d55QUrRPh/MV8TQwtMZ
+ bh=il2XhknnyZYMk97rXTkDTYnw7j6WRODZgSH4Qy2xBg0=;
+ b=Lmn/FlpEhKGUHr+auxlSoUqVXKTkFHeLJkseIjtvqrERuwkQHN/l3dQoMvSyHsZf5Zab3Jppn
+ WHS6ow1NdjFBhaj9rKno/bVgzc4OvdW8cg4Je/pdXMvEfbXFe0/fg+R
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,114 +125,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the MT6983 (Dimensity 9000) SCPSYS syscon and its power controller,
-and the indices of the power domains currently described: modem,
-connectivity, the multimedia infrastructure, the two display domains,
-the audio DSP infrastructure and audio, the VCP multimedia processor,
-camera, and the two video decoder and two video encoder domains.
+The SRAM of the MT6983 VCP domain is split into banks, which have their
+own enable bits in a separate SPM register in addition to the usual
+SRAM_PDN bits of the domain.
 
-The power controller uses the bus protection registers of INFRACFG_AO,
-and those of VLPCFG for the VCP, audio DSP infrastructure and audio
-domains. VLPCFG is a plain syscon
-without a driver, so referencing it from access-controllers makes
-fw_devlink defer the power controller, and with it every consumer of a
-power domain, until the deferred probe timeout. Take it through a
-separate mediatek,vlpcfg phandle instead, which only MT6983 allows.
+Add an optional register offset and mask for them, set before the SRAM
+is powered on and cleared before it is powered off.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |  1 +
- .../bindings/power/mediatek,power-controller.yaml  | 22 ++++++++++++++++++++++
- include/dt-bindings/power/mediatek,mt6983-power.h  | 22 ++++++++++++++++++++++
- 3 files changed, 45 insertions(+)
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 15 +++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.h |  4 ++++
+ 2 files changed, 19 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-index 9f073d0c28ef..8bb8ffc4ecee 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-@@ -21,6 +21,7 @@ properties:
-       - enum:
-           - mediatek,mt6795-scpsys
-           - mediatek,mt6893-scpsys
-+          - mediatek,mt6983-scpsys
-           - mediatek,mt8167-scpsys
-           - mediatek,mt8173-scpsys
-           - mediatek,mt8183-scpsys
-diff --git a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-index d03e4a925163..cc07d6ad4e1f 100644
---- a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-+++ b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-@@ -27,6 +27,7 @@ properties:
-       - mediatek,mt6795-power-controller
-       - mediatek,mt6858-power-controller
-       - mediatek,mt6893-power-controller
-+      - mediatek,mt6983-power-controller
-       - mediatek,mt8167-power-controller
-       - mediatek,mt8173-power-controller
-       - mediatek,mt8183-power-controller
-@@ -59,6 +60,10 @@ properties:
-     minItems: 1
-     maxItems: 6
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 6ec77ed0dd66..29759aee5107 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -146,6 +146,13 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
+ 	unsigned int tmp;
+ 	int ret;
  
-+  mediatek,vlpcfg:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: The passive VLPCFG syscon contains the VCP bus protection registers.
++	if (pd->data->sram_bank_bits) {
++		ret = regmap_set_bits(scpsys->base, pd->data->sram_bank_offs,
++				      pd->data->sram_bank_bits);
++		if (ret)
++			return ret;
++	}
 +
- patternProperties:
-   "^power-domain@[0-9a-f]+$":
-     $ref: "#/$defs/power-domain-node"
-@@ -175,6 +180,23 @@ allOf:
-             - description: handle to IPE_SUB0 register block
-             - description: handle to VLPCFG register block
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
+ 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = pdn_ack;
+@@ -175,6 +182,14 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
+ 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
+ 	struct scpsys *scpsys = pd->scpsys;
+ 	unsigned int tmp;
++	int ret;
++
++	if (pd->data->sram_bank_bits) {
++		ret = regmap_clear_bits(scpsys->base, pd->data->sram_bank_offs,
++					pd->data->sram_bank_bits);
++		if (ret)
++			return ret;
++	}
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - mediatek,mt6983-power-controller
-+    then:
-+      properties:
-+        access-controllers:
-+          minItems: 1
-+          items:
-+            - description: handle to INFRACFG_AO register block
-+            - description: handle to VLPCFG register block
-+    else:
-+      properties:
-+        mediatek,vlpcfg: false
-+
-   - if:
-       properties:
-         compatible:
-diff --git a/include/dt-bindings/power/mediatek,mt6983-power.h b/include/dt-bindings/power/mediatek,mt6983-power.h
-new file mode 100644
-index 000000000000..4c4b39303cc2
---- /dev/null
-+++ b/include/dt-bindings/power/mediatek,mt6983-power.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+
-+#ifndef _DT_BINDINGS_POWER_MT6983_POWER_H
-+#define _DT_BINDINGS_POWER_MT6983_POWER_H
-+
-+/* SPM */
-+#define MT6983_POWER_DOMAIN_MD1			0
-+#define MT6983_POWER_DOMAIN_CONN		1
-+#define MT6983_POWER_DOMAIN_MM_INFRA		3
-+#define MT6983_POWER_DOMAIN_ADSP_INFRA		5
-+#define MT6983_POWER_DOMAIN_MM_PROC_DORMANT	6
-+#define MT6983_POWER_DOMAIN_DIS0		8
-+#define MT6983_POWER_DOMAIN_DIS1		9
-+#define MT6983_POWER_DOMAIN_CAM_VCORE		10
-+#define MT6983_POWER_DOMAIN_AUDIO		13
-+#define MT6983_POWER_DOMAIN_VDE0		15
-+#define MT6983_POWER_DOMAIN_VEN0		16
-+#define MT6983_POWER_DOMAIN_VDE1		18
-+#define MT6983_POWER_DOMAIN_VEN1		19
-+#define MT6983_POWER_DOMAIN_CAM_MAIN		21
-+
-+#endif /* _DT_BINDINGS_POWER_MT6983_POWER_H */
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_ISO)) {
+ 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_SRAM_CLKISO_BIT);
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+index 45da83e9d649..a6ea5b343bf7 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+@@ -160,6 +160,8 @@ enum scpsys_mtcmos_type {
+  * @ctl_offs: The offset for main power control register.
+  * @sram_pdn_bits: The mask for sram power control bits.
+  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
++ * @sram_bank_offs: Offset of the additional SRAM bank enable register.
++ * @sram_bank_bits: Active-high enable bits for additional SRAM banks.
+  * @ext_buck_iso_offs: The offset for external buck isolation
+  * @ext_buck_iso_mask: The mask for external buck isolation
+  * @caps: The flag for active wake-up action.
+@@ -173,6 +175,8 @@ struct scpsys_domain_data {
+ 	int ctl_offs;
+ 	u32 sram_pdn_bits;
+ 	u32 sram_pdn_ack_bits;
++	u32 sram_bank_offs;
++	u32 sram_bank_bits;
+ 	int ext_buck_iso_offs;
+ 	u32 ext_buck_iso_mask;
+ 	u16 caps;
 
 -- 
 2.56.1
