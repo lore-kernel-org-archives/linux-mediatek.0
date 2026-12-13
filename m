@@ -2,88 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FAB606A329
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 14:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009FC606A6B2
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 15:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CV9y7/yg;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCrgJs12
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kHecgzMc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nuz4rkHA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pNE+zJ02dQCi3AuPqK0JwtWPs1dsjUzwHV55Ta/0Em4=; b=CV9y7/yg8MTeDp0A7jJCLf1yHY
-	fPgbARcbu7J+D0cQF4QA3KC7pOZEmMNHR8vSsEn+/klgCmfTewiiV/Xl6bpn1/AYz0uwiigw3PDcf
-	kS+DI9bPZeFhDI8ClM7Ye4rTPpswE1A28VKgBCAGOYaZLcQkRG/VLfL/+AfH8LBZ7mbyqLtMSsttg
-	77ffOaga3HSf/Sx9x0ewJljwX9zB3aNCuYIKcjTpzLAHxdTD4ALggs2h/mDAStJ3MUOc2Yzc0FaIR
-	Yez4kHUJavzk/iaZ8uTAdzD8ZSxp4GJgCIpZ/cieA3LfkA+1THfOCVTtQX46R9x1WZznOKmPpXeX9
-	+9IT6UNQ==;
+	bh=+u4El5yorcyop4tUihT3AokARHMFpGk6CDVVOJ9apPc=; b=kHecgzMcLkobHR+r1Snzdb6ovz
+	mwPPCccPbiP9sb3HIl3pLNa4KfoeGoO+/c2maf1xfa9fNtQKarNKtgl4bpuaqDoc5+M265oHG3cHZ
+	5nF2g1iCGFSBhr9rogGxJmOYSiYF+eiOcj2RVAA6R9x8DUUKbxjbHRCrmZBwF1tNCBKrn0t/BUuYG
+	JjxZkuHqd7NUQS+FkRREPkJKc/rFtFSKNlwEa3F6gF+9nDZ5uiENfGFTuvwOLfDjg8hEgFT5ONlx6
+	XIFqm4Gs7KrfGdRelWa2QD/qrYVF9joPf+nPAfoqx4PnAR+ArLQS8SSltZnMX9bxklDf9ohItrrhu
+	uRLrtj8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckUT-000000056Fp-14hT;
-	Sun, 13 Dec 2026 14:23:53 +0000
-Received: from mgamail.intel.com ([192.198.163.4])
+	id 1xclT2-00000005DN7-1JaP;
+	Sun, 13 Dec 2026 15:26:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckUP-000000056Ey-18yg;
-	Sun, 13 Dec 2026 14:23:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171829; x=1828707829;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=eeZs9KcGu/aaRxSm/HQXiC1qe6aP+r0cDbt4lZcS/8I=;
-  b=ZCrgJs125QuN/t9y7NSMiZid2NLRdh75ewQcingnqCFD/FHcTy9QRFUd
-   kc7b/KYTquyhbpPfY95JziFzJy4Uds9F8am+XuJBFjaFSYofpYxt3OWe/
-   2YMjEWl5y/JnGEqXsnoNbvjrVsDVKdfNReVnWQHvnFYRaMXyk8PpcpfQq
-   cDgHpfyOp8WKXjLANJBSP1HaHBu1il8G25l5IDPP00TGDRmWCkLp6sqCw
-   zjmVABOxW3tZbZYD4aVoYUtokyiuC51VFYwt+YJvOM1g+kqpRGNDRn2vD
-   pC+VVE6unnsOveVR/+r+Tp4cQxry39W/O0jLqGRCq88tqyI+bO3xOdEjT
-   Q==;
-X-CSE-ConnectionGUID: 0EBlzv1SQbm8MDEiewZZgA==
-X-CSE-MsgGUID: H2ffLj4vTuWQRo98D4wX9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="957544"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="957544"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:49 -0800
-X-CSE-ConnectionGUID: lnszJY4NQFix2AtZM7NT3g==
-X-CSE-MsgGUID: zxYM8+fvQV6aIBhrw2nXjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16156963"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:23:45 -0800
-Date: Sun, 13 Dec 2026 16:23:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 4/4] iio: adc: mt6359-auxadc: Disconnect the VIN pull-up
- on errors
-Message-ID: <ax6qb45f0mSLkqOq@ashevche-desk.local>
-References: <20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com>
- <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
+	id 1xclT0-00000005DMC-3J3q;
+	Sun, 13 Dec 2026 15:26:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8946044977;
+	Sun, 13 Dec 2026 15:26:26 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797175586;
+	b=HNCPfEmcGjf5H/hQ0pVCXEVV7aojRVc6lJOgOSdtkhbUEnBVd3SonmtcRqRwdn1Rvthk
+	 utgTP9mMTRXdZklOJZ7lzatLoEQD2LvF3XiK9T+4FkHqmqU9tvhqwUKG2hAugu1qsB9gV
+	 WHrX38OfLjvUpHzAUiTXEutDqii97L9zV/OLV6kXDT+TbCF/tMjHX5aNXwz3Cu3hJ4K55
+	 6z08wb8Pb7xxO3R4SIBlAJwZrGVbB6M/PBmxPQ24DA2xcx4UAtGGwC+U/atG0XktO7wad
+	 K85Mi8qAxKLMi2HLNdbusgFJ9+XOVVV4MLIaHSQ+WWmlNFuxfMI1OXuxSBG56luxWjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797175586;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+u4El5yorcyop4tUihT3AokARHMFpGk6CDVVOJ9apPc=;
+	b=Ned5PFsQA5JZ60F/2u67yVtSMoReYd/CnfoqxDEowPfKp7E7w3wljguEI3/sa5SAszII
+	 EDsOP3S1RkbjP8atbBFuVYpRc5FMdxx0tNY3uyeK3gkryoYuNzMdDZqAbL63Ze5uhFPLw
+	 sDYuhGGbB1zZq/mQmTMbZceJkiH39bzy4t6TbX6wTLLGqxqdEzBxdL9WxaC7MaeLE5kad
+	 XI+yUrdU98eS53bdN68JLZW8tPsSfSmaEGrMLfX62eZtncrm7psLpcKh4/pEYLI52NWHT
+	 ZsFAMAB94JeUTx8VxQqi3gSrfiV2JCwilQ/A+QDXSF525kl47PVVHcwybuNO2ewX21w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 821F71F0156B;
+	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797175586;
+	bh=+u4El5yorcyop4tUihT3AokARHMFpGk6CDVVOJ9apPc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nuz4rkHA16wRVRRkm4RRI/VGymNZtClVEaAPu2kLxnpobSacwfnxV5Ri6lUdyMCpv
+	 vthU4Ene7857R4WLhR585UMBWlSM7vc4C0i+KQlFINQrQTSFk/0k7EL5ss/1wWRGg7
+	 IbtSZj0siZx9HBZQQ2usw7VJVUGa7j6jH9T+3I1wUXS+C9kcI83IwS8dqSR2Yhyqcm
+	 EkhVsq07CPc8pOKGbmALgKPf30L7ZSFBMFQy0oVbZ7h6y5asmjOMA9TOnwml3guFCV
+	 6vKWDz2UnSXrLrUr+OFqXxi0G5mb9trqDne/IUs8k0Llw1ltPonpc895zRvdfYkTJ8
+	 JUUm44vzWGi9w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 114CC53547;
+	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Date: Sun, 13 Dec 2026 15:26:11 +0000
+Subject: [PATCH 3/5] pmdomain: mediatek: Support separate SRAM control
+ registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-auxadc-fixes-v1-4-36cddec191d3@yahoo.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_062349_331028_DE480EEF 
-X-CRM114-Status: GOOD (  13.97  )
-X-Spam-Score: -3.4 (---)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-mt6797-power-domains-v1-3-2bb5854f6ed2@protonmail.ch>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
+In-Reply-To: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
+ linux-pm@vger.kernel.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797175583; l=4462;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=evnXeu7f81KSK/ba5vak3pGxIz4IPglR4csgUZSceOc=;
+ b=YWWMsFIJhQrQ7ZfT15HBbMQe2T+/wOCHRaCkG+V29zt66foQb/2ixtw0wLhvwAkWG0ngrUu7B
+ BalAbHlKm4iAgm5hUwZ2tBxW1ZMCMjDcbm3qfK+LK9gSO86qUOrJiqd
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,50 +112,120 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: bengris32@protonmail.ch
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 02:03:00PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> 
-> When a VIN conversion fails, the pull-up stays connected to the input,
-> loading what is connected to it. Disconnect it in all cases.
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-...
+On some SoCs, a power domain's SRAM power-down and ACK bits are not
+located in the main power control register.
 
-> -	/* If any sampling error occurred, the retrieved value is invalid */
-> -	if (ret)
-> -		return ret;
-> -
-> -	/* ...and deactivate the ADC GPIO if previously done */
-> +	/* Disconnect the pull-up even if the ADC did not complete. */
->  	if (desc->ext_sel_idx >= 0) {
->  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
->  
-> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> -					 MT6363_EXT_PURES_MASK, ext_sel);
-> -		if (ret)
-> -			return ret;
-> +		adc_stop_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> +						  MT6363_EXT_PURES_MASK, ext_sel);
-> +		if (adc_stop_err)
+For example, on MT6797, each MFG_COREx domain has its SRAM power-down
+bits in its own control register, while the ACK bits, along with the SRAM
+power-down bit for the main MFG domain reside in a shared MFG_SRAM_CON
+register.
 
-> +			return ret ?: adc_stop_err;
+Add optional register offsets for SRAM power-down and acknowledgment,
+falling back to the main power control register when unset.
 
-You don't need ternary, right?
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 16 ++++++++++------
+ drivers/pmdomain/mediatek/mtk-pm-domains.h |  6 ++++++
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
->  	}
->  
-> +	if (ret)
-> +		return ret;
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 6ec77ed0dd66..034c9c2e99c9 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -142,20 +142,22 @@ static int scpsys_sec_infra_power_on(bool on)
+ static int scpsys_sram_enable(struct scpsys_domain *pd)
+ {
+ 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
++	u32 pdn_offs = pd->data->sram_pdn_offs ?: pd->data->ctl_offs;
++	u32 pdn_ack_offs = pd->data->sram_pdn_ack_offs ?: pd->data->ctl_offs;
+ 	struct scpsys *scpsys = pd->scpsys;
+ 	unsigned int tmp;
+ 	int ret;
+ 
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
+-		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
++		regmap_set_bits(scpsys->base, pdn_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = pdn_ack;
+ 	} else {
+-		regmap_clear_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
++		regmap_clear_bits(scpsys->base, pdn_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = 0;
+ 	}
+ 
+ 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
+-	ret = regmap_read_poll_timeout(scpsys->base, pd->data->ctl_offs, tmp,
++	ret = regmap_read_poll_timeout(scpsys->base, pdn_ack_offs, tmp,
+ 				       (tmp & pdn_ack) == expected_ack,
+ 				       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
+ 	if (ret < 0)
+@@ -173,6 +175,8 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
+ static int scpsys_sram_disable(struct scpsys_domain *pd)
+ {
+ 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
++	u32 pdn_offs = pd->data->sram_pdn_offs ?: pd->data->ctl_offs;
++	u32 pdn_ack_offs = pd->data->sram_pdn_ack_offs ?: pd->data->ctl_offs;
+ 	struct scpsys *scpsys = pd->scpsys;
+ 	unsigned int tmp;
+ 
+@@ -183,15 +187,15 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
+ 	}
+ 
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
+-		regmap_clear_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
++		regmap_clear_bits(scpsys->base, pdn_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = 0;
+ 	} else {
+-		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
++		regmap_set_bits(scpsys->base, pdn_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = pdn_ack;
+ 	}
+ 
+ 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
+-	return regmap_read_poll_timeout(scpsys->base, pd->data->ctl_offs, tmp,
++	return regmap_read_poll_timeout(scpsys->base, pdn_ack_offs, tmp,
+ 					(tmp & pdn_ack) == expected_ack,
+ 					MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
+ }
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+index 45da83e9d649..5a384996138a 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+@@ -160,6 +160,10 @@ enum scpsys_mtcmos_type {
+  * @ctl_offs: The offset for main power control register.
+  * @sram_pdn_bits: The mask for sram power control bits.
+  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
++ * @sram_pdn_offs: The offset for the sram power control bits, if they are
++ *		   not in the main power control register.
++ * @sram_pdn_ack_offs: The offset for the sram power control acked bits, if
++ *		       they are not in the main power control register.
+  * @ext_buck_iso_offs: The offset for external buck isolation
+  * @ext_buck_iso_mask: The mask for external buck isolation
+  * @caps: The flag for active wake-up action.
+@@ -173,6 +177,8 @@ struct scpsys_domain_data {
+ 	int ctl_offs;
+ 	u32 sram_pdn_bits;
+ 	u32 sram_pdn_ack_bits;
++	int sram_pdn_offs;
++	int sram_pdn_ack_offs;
+ 	int ext_buck_iso_offs;
+ 	u32 ext_buck_iso_mask;
+ 	u16 caps;
 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.56.0
 
 
 
