@@ -2,71 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761FC606A329
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 06:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28112606A685
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQUqeIGx;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lVeE65h9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bUAS4z7z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BezpjV/OTSHQc53xa4uJd/qwe8qu59KhikglS+lZbnA=; b=OQUqeIGxgDS7BBoWVkHz9MBKFT
-	zEEOQXYKf32n1s3AnOun60KtAJXTI2sUpGjvxuizYrbxg0qzLPEQDbtvRpHq/UT/Age5R0zGNG+bR
-	BLMNnbSfv38uD/2ZvqZZeHK3eZAh0wSQfLY5H6/q+UboXTZr0ggeZTf+YTkPKkJxa/JEpBYQ1gnRn
-	OzPh+nHdHUGDHz/ZUHeNQZlZHtO+N7qKyuTRrEh2hBMu8falyvCPPinM4Pf11asY8Qsm12N68Vzd2
-	JK8cXsiFJARhpbRCcKmUnJC8w6R8NT84AtrI8EJAXC+I39M353ihlIxJZEnwrgItRxjLZGwlzSfL7
-	oYdb+iDw==;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=; b=bUAS4z7z1bgSi1pyePSWRMNsfR
+	RjoQmlavyO9nN06d0cqYtHAOswUFypiJOTRBp9Bwy3IwAnvwx2piHAwdFL10qNKww5QSg5EuaYnqX
+	l7d6+ghbdPi2/xFk/Bsv6SPQAIBoky6gyf+94CRyZ43h/88CsyJ9T5A4z3GyOxYOsxeXI/FLGC0uM
+	XRt8FGCb41vcvPaQ/d563M0w27dU1WcYVu57+V8xJ3MC/Lz8WxDEkEFvvEW1RQJHIK68RtCHk7gf5
+	m+2o4YCsSELaC9hHS/PMNxgNvVj9/2bmugQyxXFNP4zRl8MYpjL76N6WckgDsNLC68A5b1M5dfQ9X
+	JWFD6+pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xccea-00000004050-023l;
-	Sun, 13 Dec 2026 06:01:48 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xcf0m-0000000494W-3d7W;
+	Sun, 13 Dec 2026 08:32:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcceW-0000000404a-2u2M;
-	Sun, 13 Dec 2026 06:01:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Be
-	zpjV/OTSHQc53xa4uJd/qwe8qu59KhikglS+lZbnA=; b=lVeE65h9L3FdamYFbu
-	i2/QnySzC7I3ZTVwvonlIyNihJnDPfKPlJ/G+xMylnmf+hZg7e0Q+aCZjtahP7X8
-	/OrMDxkWQjUT14APsAkiiZNPacSIAiHkAxDj/vjAwVu5o2c4QEh/kZ9cIRkPE1JU
-	ALb+HGx3zwG6sMHz0rPp8LWjU=
-Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXhHiqNB5rt7ZRKQ--.41746S2;
-	Sun, 13 Dec 2026 14:01:15 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: tiffany.lin@mediatek.com,
-	andrew-ct.chen@mediatek.com,
-	yunfei.dong@mediatek.com,
-	mchehab@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] media: mediatek: vcodec: Fix VP8 working buffer leak on init failure
-Date: Sun, 13 Dec 2026 14:01:12 +0800
-Message-Id: <20261213060112.946974-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xcf0k-0000000493u-3kIQ;
+	Sun, 13 Dec 2026 08:32:51 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 30446446E8;
+	Sun, 13 Dec 2026 08:32:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150770;
+	b=cR/vLSnQGTn6Uww6vuXoxhEWnzi7QqLcd3eK9eRXFHZrWOtmwoktNGl95mVXEflM9m6s
+	 cCzteFAQYDyn5w4ySInH4u4aP0V+xZi9iGrNq2TV1HKMO2pOaIvrvwbGOwLB8Hc5XAyuj
+	 oY7eEfN3Ix46Lquere+/0dLnn5rkgAw4xEmxwwNTd2abwHIzsb5d0R1I+jJN4LmgA4cdO
+	 lTyAW7hRMh4yz/nz6qi1pnxGJdzVR/Z34qvMwr0AWCja0974nFATP6lIJSd/28mPepPJI
+	 ZbOwierCPiVw97dcwZicb04UAwPtEEVGlQTuMBJqdZfOcxqLoMFncrNxBCXKxTdhPEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150770;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	b=e6V17+eZlcSL9nMRw6+Jce5KlS1wS/tgkeo1YjrvJQQNawH1JmqkjPC6XzqqFNozqjeR
+	 jhk/1+pfIBW/nIPFovUw3yldkPPqrJqUrEPClAb1uz1X/KblYOHCxLRVFb16WPX5DX9fm
+	 k6/vZXSQ/f0MFY0RQIb7RVheoZFokb4SVP/vIiNiNb57QZaxt+6rG5hi13TY/e2BVjWxY
+	 ExWJB+VYwDU3zxE72HREjLTvHNh5oxoEXYxs0jqbFk/pPXXn/VrAMKGIhZ4GYBuZ4enlg
+	 fkDAPkRpxN+71513n4QtfCCJelpBcoUphcmyla2Y/lmwQhwGcSq/R9+G3fiiX06Mxig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 81E451F00936;
+	Sun, 13 Dec 2026 08:32:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150770;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Yz465NZ1PUtMBpOdflvXXNuEIhrDcgCkf9vE945yWeNhBGpPUPOJinIdSqVN80syV
+	 G6HKoWN+tw2iLky9RZhhbuV0KAQo4tCdBiFDoOTYCLHUVwHFB24Dg53rlmQrPcqTKm
+	 ksGy5quUUCG3Mbr6NxDihofZFKPi+zEaEZq8Tloz2DCSci+N7WISI/nPCHwWR8Bpoo
+	 DIaCsY9N8pkThDn+xWJQn6gAG3hi+vPGia0lkCa9xIRVMvK9rnjKIZpXzreGlI8zxu
+	 dVYVBWJ5mud7QxpfR5s7uENUmFls8oWZ18NLeV/mzzBLhoqkDSoh2Wla+X+NrufuyA
+	 xKuHFB4Le+xvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D374453277;
+	Sun, 13 Dec 2026 08:32:48 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:02:48 +0530
+Subject: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem
+ device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PCgvCgAXhHiqNB5rt7ZRKQ--.41746S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrurWxKFW5Zw1fXr1rAF1xuFg_yoW8JF1Dpr
-	s8KrW7uFWjyFsFvr48Jw48Cay5C3ySgFW8Ww1j9343AryYqF4xXryvya45CrZ7AFsa9a45
-	Zr1q9w17XrWavF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U88nwUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QuZOWseNKvI0wAA33
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_220145_728508_DDFBEAD6 
-X-CRM114-Status: UNSURE (   7.02  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.8 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRuXZqG5O8ilwYB0dttCEl7264/
+ NX3/S8I5JkCVMkFng4OvLgImSbQTa0bCbmPBiVUIZXMsH3naIcR3WHJopFaCy1MKfoc4mv1NPD
+ 5Fevmd9jNTN32ZuC+H53BtVFzAAAA
+X-Change-ID: 20261213-aries-mfg-nvmem-b155050b80d4
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150767; l=1605;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=yTFVyAgwDqf1IiMSwgKACLt8KvhMYXQJDOHnSIqc+38=;
+ b=h+r1s1/8nyg8DY5+DFuE2eQ3Jfvtyr/RrTnqcyh8cT8XSs5/QVqtF0tyo29AzNQxUlrTG5Sct
+ 3EVn+hvMjeHCHYmnbsEdGV9THZ4S8rbsMv9ZK0iRt6G92CHI9eByc0a
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,44 +112,60 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vdec_vp8_slice_alloc_working_buf() allocates four working buffers.
-If a later allocation fails, vdec_vp8_slice_init() frees the instance
-without freeing the buffers already allocated.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Call vdec_vp8_slice_free_working_buf() on the error path as done in
-vdec_vp8_slice_deinit().
+The nvmem device is registered with a size of 4 bytes, but its only cell,
+the shader present mask, is at offset 0xd8 of the shared memory. The
+nvmem core then refuses to read the cell with -ERANGE.
 
-Found it by a self-developed static analysis tool and compile-test passed.
+Make the nvmem device cover the shared memory, as its read callback
+already expects.
 
-Fixes: 7a7ae26fd458 ("media: mediatek: vcodec: support stateless VP8 decoding")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c      | 1 +
- 1 file changed, 1 insertion(+)
+The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
+so panthor's read of it fails with -ERANGE.
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-index 391e789a5a13..6d9b92a470f9 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c
-@@ -309,6 +309,7 @@ static int vdec_vp8_slice_init(struct mtk_vcodec_dec_ctx *ctx)
+Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+
+I used an LLM-based coding assistant to help write and split this patch.
+I reviewed every change and tested it on the OnePlus Pad.
+---
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..e6e4be81016c 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 	config.dev = dev;
+ 	config.read_only = true;
+ 	config.priv = mfg;
+-	config.size = 4;
++	config.size = mfg->shared_mem_size;
+ 	config.word_size = 4;
  
- error_deinit:
- 	vpu_dec_deinit(&inst->vpu);
-+	vdec_vp8_slice_free_working_buf(inst);
- error_free_inst:
- 	kfree(inst);
- 	return err;
--- 
-2.25.1
+ 	nvdev = devm_nvmem_register(dev, &config);
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
 
 
