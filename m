@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FA3606A31D
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 11:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27011606A329
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 11:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e8GAv42l;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqT9gUZs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GBVUylbQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nX4IeXT0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mwzGDZiSWQ1WXk59Gwa1HjJyDH/xbHVXILo0BltvwHc=; b=e8GAv42lKusymC22bvo+lVRaTw
-	8e57e/nSNf6vYd9V1XU/BqMwcO5Qv3ep3qSSrriyyuEX9ouZkafuPSXUigugbAru+/JSuMNOi9xUX
-	DxLxvI7cDqoxdDo0klIIwTaegYzpUh92YdLLXIPVL9qE6kOrG6GXaroUGeBygFIPHtqIFtcwdGBtx
-	Ud/YZoMfvrMVPWoUAKwet8r+ZEo+ePbQ1sam8UXoI6wlU/rvZhExr/Ck7jm1lpq2cm6tysNHP55ES
-	SKlysj5uAOGVb4EkXw7yyfGwwOeSJHdynLunMOIXUksa7LBLMa7836W/UzkzALOYUBBoqG4Ikmcex
-	MEOzJywQ==;
+	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=; b=GBVUylbQXPaMfchATHMlgpsk13
+	U7/D84mMne+DNWqegkVemF0mQOEDCyA0CKg8iNH+kpr/FFLY2TDgXfjgdwYXIEYc+dRXy/U+cQC62
+	eoJqQ1ZIge5Hr8MRATCHN7g76arBr7TGqMJmnMTPTgZkb7Tg5ZtlEihS1ufvp6Az1Xb1MIBFq+Dfh
+	DnK1F0K2ED3PJLNzmCGKY9NjDJqgCwTPBs/0Qw3obeenWYj2xO08plOE/+ldMB7PTIKYwdkRbvrpN
+	qUr6fqGj7r59/mAlwUEQbZm43BeTpNZZcydJOddJL1bCOpb0U9+NwA2hyUVkbC9/07EJYKJJGSBnA
+	YYzxjGaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xci5C-00000004mDm-2QHU;
-	Sun, 13 Dec 2026 11:49:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xci5N-00000004mK3-3XRy;
+	Sun, 13 Dec 2026 11:49:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xci4z-00000004m9R-1FCs;
-	Sun, 13 Dec 2026 11:49:25 +0000
+	id 1xci51-00000004m9i-0n2Y;
+	Sun, 13 Dec 2026 11:49:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AD0BF449E9;
-	Sun, 13 Dec 2026 11:49:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E901F01563;
-	Sun, 13 Dec 2026 11:49:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9EFAA60E93;
+	Sun, 13 Dec 2026 11:49:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A24A1F00936;
+	Sun, 13 Dec 2026 11:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162564;
-	bh=mwzGDZiSWQ1WXk59Gwa1HjJyDH/xbHVXILo0BltvwHc=;
+	s=k20260515; t=1797162566;
+	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BqT9gUZsY+DBMiAEx8cE3tilAsrze4hKMKeP2OsYZAsw7luESdOISAD0/oxlt2PMg
-	 X9iLLBP6ciTUWWfGW3czgtq9dj5pw1iGygOCo40MpPCDkuAT5J0F7mI+s8Jm+esKYR
-	 YV59mdUUq095dlD3s8hMltKi3FnmG23jrvcsP4zAztLoNaApktJ+lU7I8mVAZXaj0c
-	 nB7oSfwY/SFz/MMruChW6rIwDUhAMZGCGYQ8Kz6gfeqdVZTHfSQKwQbuYZIoLHmThr
-	 TNsSFK0vUqwYlzSyIjt6tTfnVIWJXsn1MJiiB93RpcFfDoYfk0Qeul6wu+Ay4xiZ2M
-	 OagFAJSOzFEqw==
-Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA interface
+	b=nX4IeXT0LQY9uApc6cOYomwihmDOXK94yKGjz/4jhm2vDdUqAqlS88+4XlwvjPR2U
+	 cL+l+glxrIqm9sIKHcpnFR0YL9AH14mdNcDhOIydiXiuNAtZoZsJnvaXSCdh5g7W+Q
+	 jgQkrlwrNX4CQ/xorMKorXSZ8QSKXqSQ/IF3S9tJVQDPEl0RfJgdtYKsXsMQ0S6e6d
+	 9yqIiYr2OW7wykQCu6LL5Bqi0X0ewboh3QTqoY9qCO08PSb3d48XsSnJCGu3HMpeFv
+	 CiECVVb39hBeBABOklM1V2fHNj8Xgwn1ruO0yME+7M+McBfYwlKoMCm0sYpkUa0nn2
+	 7RluWftrteHmQ==
+Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -55,10 +55,10 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Sun, 13 Dec 2026 11:49:22 +0000
-Message-ID: <179716256298.3136.3191402899847603442@kernel.org>
-In-Reply-To: <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>
-References: <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>
+Date: Sun, 13 Dec 2026 11:49:24 +0000
+Message-ID: <179716256474.3136.17620304443646719660@kernel.org>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
+References: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -92,228 +92,215 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] mtk_cldma_start_xfer()
-  (drivers/net/wwan/t9xx/pcie/mtk_cldma.c, line 807) calls…
-- [Low] The commit message does not describe user-visible behaviour of
-  the transaction layer and teardown code this patch adds.
-- [Low] The comment in mtk_cldma_rx_done_work()
-  (drivers/net/wwan/t9xx/pcie/mtk_cldma.c, line 304) says '-ENXIO means…
+- [Medium] The error-recovery paths unmask QUEUE_ERROR again without
+  clearing status latched while the source was masked.
+- [Low] mtk_fsm_startup_act() (drivers/net/wwan/t9xx/mtk_fsm.c) decides
+  READY from two fields that are not read as one snapshot.
+- [Low] Kept only because requires_validation is set; the baseline
+  decision is false.
 
 --
 
-net: wwan: t9xx: Add control DMA interface
+net: wwan: t9xx: Add FSM thread
 
-This adds the CLDMA driver for the t9xx control plane: GPD rings for TX
-and RX, a TRB service layer that feeds the rings, and a reset and re-arm
-path for queues that do not stop. Probe now attaches the transaction
-context to the control plane through mtk_pci_dev_init() and
-mtk_pci_dev_exit(). Bringing the queues up is left to later patches.
+This adds an FSM kthread that processes device and OS events for the t9xx
+WWAN driver in order. It also wires the HS1/HS2/HS3 runtime feature
+handshake into the FSM. CLDMA bring-up and teardown are now driven by FSM
+state transitions, and CLDMA interrupt handling with queue error recovery
+through err_work is added.
+
+> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
+> new file mode 100644
+> index 0000000000000..0b4119ccb6e39
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
+> @@ -0,0 +1,1037 @@
+
+[ ... ]
+
+> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
+> +				     u32 dev_state, struct mtk_md_fsm *fsm)
+> +{
+> +	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
+> +	int hs_id;
+> +
+> +	if (dev_cfg == DEV_CFG_MD_ONLY)
+> +		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
+> +	else
+> +		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
+> +
+> +	/* Only an IDLE reached from an earlier stage starts a new boot's
+> +	 * handshake round; another report within IDLE queues nothing.
+> +	 */
+> +	if ((fsm->last_dev_state & REGION_BITMASK) != DEV_STAGE_IDLE) {
+> +		WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
+
+[ ... ]
+
+> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
+> +{
+
+[ ... ]
+
+> +	/* A side's HS2 counts only while the boot count recorded with its
+> +	 * last HS1 is the current one.  The count is read once: if READY
+> +	 * is entered below, a boot counted after this read is handled as
+> +	 * one that follows READY.
+> +	 */
+> +	boot_seq = READ_ONCE(fsm->boot_seq);
+> +	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
+> +		if (fsm->hs_info[hs_id].boot_seq != boot_seq)
+> +			fsm->fsm_flag &= ~fsm->hs_info[hs_id].fsm_flag_hs2;
+> +	}
+> +	hs_done_flag = READ_ONCE(fsm->hs_done_flag);
+> +	if ((fsm->fsm_flag & hs_done_flag) == hs_done_flag) {
+> +		to_state = FSM_STATE_READY;
+> +		mtk_fsm_switch_state(fsm, to_state, NULL);
+> +	}
+
+[Severity: Low]
+Can READY be entered here with a boot_seq from one boot and an
+hs_done_flag from the next?
+
+mtk_fsm_idle_evt_handler() runs from mtk_mhccif_isr_work() on
+system_highpri_wq and holds only mhccif_lock. It stores hs_done_flag first
+and boot_seq second. mtk_fsm_startup_act() loads them in the opposite
+order, and no lock or barrier covers both.
+
+Suppose boot N needs both sides and MD's HS2 has just been handled:
+
+FSM thread                          MHCCIF work
+boot_seq = READ_ONCE(boot_seq)
+  /* N, no HS2 flag cleared */
+                                    /* IDLE of boot N+1, MD-only */
+                                    WRITE_ONCE(hs_done_flag, MD only)
+                                    WRITE_ONCE(boot_seq, N + 1)
+hs_done_flag = READ_ONCE(hs_done_flag)
+  /* MD-only mask */
+-> FSM_STATE_READY
+
+At that point fsm_flag already holds FSM_F_MD_HS_START and
+FSM_F_MD_HS2_DONE. READY is entered even though the SAP handshake of
+boot N never finished.
+
+After that, the HS1 of boot N+1 is refused because the state is neither ON
+nor BOOTUP. The modem then stays down until the device is rebound.
+
+The commit message says READY is decided "against a count read once
+there". In this case the count belongs to boot N and the requirement mask
+belongs to boot N+1. Would updating and reading both fields under one lock,
+or packing them into one word, close this?
 
 > diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> new file mode 100644
-> index 0000000000000..9843c9776a0e7
-> --- /dev/null
+> index 9843c9776a0e7..8e6e9d22d6422 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
 > +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
 
 [ ... ]
 
-> +static void mtk_cldma_rx_done_work(struct work_struct *work)
-> +{
-
-[ ... ]
-
-> +	ret = mtk_cldma_check_rx_req(drv_info, rxq);
-> +	if (!ret)
-> +		goto again;
-> +
-> +	/* -ENXIO means the queue has no start address programmed, which is
-> +	 * exactly what a restart installs, so consume need_restart first.
-> +	 * Only the resume below is skipped in that case.
-> +	 */
-> +	mutex_lock(&drv_info->rearm_lock);
-> +	if (!rxq->need_exit) {
-> +		if (atomic_xchg(&rxq->need_restart, 0)) {
-> +			if (!mtk_cldma_rxq_restart(drv_info, rxq)) {
-> +				atomic_set(&rxq->need_restart, 1);
-> +				mutex_unlock(&drv_info->rearm_lock);
-> +				goto again;
-> +			}
-> +		} else if (ret != -ENXIO) {
-> +			mtk_cldma_resume_queue(drv_info, DIR_RX, rxq->rxqno);
-> +		}
-> +	}
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +
-> +	if (ret == -ENXIO)
-> +		goto out;
+> @@ -461,20 +660,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
+>  		if (txq) {
+>  			spin_lock(&txq->ring_lock);
+>  			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
+> -			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
+> -						   req->gpd_dma_addr);
+> -			if (READ_ONCE(txq->tx_started)) {
+> -				/* An XFER_DONE may have been lost in the reset;
+> -				 * without this free_idx never advances.
+> +			if (txq->is_stopping) {
+> +				/* Its stop failed: it gets no start address
+> +				 * and is not started; its requests are kept.
+>  				 */
 
 [Severity: Low]
-Is the comment above accurate on either point?
+After an instance reset, does anything re-check a TX queue that a failed
+stop in mtk_cldma_err_tx_one() left with is_stopping set?
 
-mtk_cldma_check_rx_req() returns -ENXIO whenever
-mtk_cldma_get_rx_curr_addr() returns 0. That covers three cases.
+The reset comes from mtk_cldma_txq_free()/mtk_cldma_rxq_free() timing out
+on another queue, or from mtk_cldma_hw_recovery(). In
+mtk_cldma_rearm_queues() such a queue gets no start address and is not
+started. is_stopping stays set, and its HWO descriptors are not flushed.
 
-The first is that the queue has no start address.
+An RX queue with stop_failed set behaves the same way.
+mtk_cldma_rx_done_work() skips the restart that mtk_cldma_rearm_queues()
+requests:
 
-The second is that the high word of the cursor is still changing after
-RX_CURSOR_READS reads. In that case the queue is programmed and running:
+	if (!rxq->need_exit && !rxq->stop_failed) {
 
-drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c:mtk_cldma_get_rx_curr_addr() {
-    ...
-	do {
-		if (i++ == RX_CURSOR_READS)
-			return 0;
-    ...
-}
+The channel keeps returning -EPIPE until it is closed. Close stops the
+queue again and releases the ring.
 
-The third is that either half reads all-ones on link loss.
+This looks intentional. The commit message says a TX queue "keeps its
+requests and refuses new ones" and an RX queue is "neither restarted nor
+resumed until its channel is closed". mtk_cldma_dev_exit() also notes that
+the reset is "Not guaranteed to stop the engine".
 
-On -ENXIO, the goto out above also skips mtk_cldma_rx_check_again(). So
-more than the resume is skipped.
+Could mtk_cldma_stop_queue() be retried on these queues after the reset so
+they can recover? Or is staying down until close the intended behavior?
 
-In the unstable-cursor case, the worker has just re-armed GPDs but sends
-no RESUME. Suppose the engine stops on the unarmed GPD at that moment
-and the latched XFER_DONE does not run the worker again. Could RX on
-this queue then stall?
-
-The RX side also never starts recovery itself. mtk_cldma_hw_recovery()
-is only reached from the TX submit path.
-
-The comment and the code are unchanged at the end of the series.
-
-> +
-> +	if (mtk_cldma_rx_check_again(rxq))
-> +		goto again;
-> +	goto out;
+> +			} else {
 
 [ ... ]
 
-> +/* A zero TX start address means the block lost its configuration and the
-> + * start addresses of all its queues; every queue is re-armed, as after a
-> + * reset.
-> + */
-> +static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
+> @@ -957,15 +1326,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
+
+[ ... ]
+
+> +static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qno)
 > +{
-> +	u64 val;
+
+[ ... ]
+
+> +	spin_lock(&txq->ring_lock);
+> +	WRITE_ONCE(txq->tx_started, false);
+> +	spin_unlock(&txq->ring_lock);
+> +	mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
 > +
-> +	dev_err_ratelimited(drv_info->mdev->dev,
-> +			    "CLDMA%d lost its queue state, re-initializing\n",
-> +			    drv_info->hw_id);
-> +
-> +	mtk_cldma_rearm_queues(drv_info);
+> +	spin_lock(&txq->ring_lock);
+> +	txq->is_stopping = false;
+> +	spin_unlock(&txq->ring_lock);
+> +	mutex_unlock(&drv_info->rearm_lock);
+> +	/* handled: re-arm what the ISR left masked */
+> +	mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
+> +}
 
 [Severity: Medium]
-mtk_cldma_start_xfer() calls this when one TX queue's UL_START_ADDR
-reads 0. Nothing resets the instance or stops any queue before
-mtk_cldma_rearm_queues() runs.
+Can a QUEUE_ERROR that latched behind the mask fire as soon as it is
+unmasked here?
 
-The re-arm then does the following:
+mtk_cldma_isr() clears the queue's QUEUE_ERROR status and leaves it
+masked. Its comment says "a queue still in error would raise it again as
+soon as it is unmasked". The queue stays in error until the
+mtk_cldma_stop_queue() call in mtk_cldma_err_tx_one() returns. The comment
+in mtk_cldma_txq_alloc() states that "A masked source still latches its
+status".
 
-- rewrites the IP-global UL/SO configuration through
-  mtk_cldma_drv_init()
-- reprograms the start address of every published TX queue
-- issues UL_START on each queue with tx_started set and a device-owned
-  GPD, without reading UL_STATUS:
+mtk_cldma_txq_alloc() checks and clears that status before it unmasks.
+This path does not, so an error latched during the stop would run
+mtk_cldma_err_tx_one() a second time.
 
-	if (READ_ONCE(txq->tx_started))
-		mtk_cldma_start_queue(drv_info, DIR_TX, i);
+By then is_stopping is clear and rearm_lock has been dropped. The trb
+thread may already have gone through mtk_cldma_submit_tx() and
+mtk_cldma_start_xfer() and restarted the queue.
 
-- sets need_restart on every RX queue, so mtk_cldma_rxq_restart() later
-  writes SO_START_ADDR and issues SO_START without a stop.
+The second pass stops the queue again. mtk_cldma_txq_flush(..., -EPIPE)
+then fails every new request still marked HWO, although the device
+reported no error for them.
 
-mtk_cldma_rearm_queues() seems to assume that all queues are idle. In
-mtk_cldma_txq_free() and mtk_cldma_rxq_free(), that is only true after
-mtk_cldma_drv_reset().
+mtk_cldma_rxq_restart() has the same pattern:
 
-A zero start address on one queue may not mean the other queues have
-stopped. In that case, could a still-running TX queue get a new start
-address and a START on the GPD it is sending? The modem could then
-receive that control message twice, or the engine could behave in an
-undefined way.
+	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
+	/* the ISR left it masked if an error is what asked for the restart */
+	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
 
-For comparison, the t7xx driver uses the same zero-address check. It
-reprograms only the affected queue, and issues START or RESUME only
-when the queue status reads inactive.
+There a stale error would set need_restart, and a healthy queue would be
+stopped and restarted.
 
-At the end of the series, mtk_cldma_rxq_restart() calls
-mtk_cldma_stop_queue() first ("The engine may still be walking the
-ring"). The TX re-arm still issues START with no stop or status check.
-
-[ ... ]
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-> new file mode 100644
-> index 0000000000000..877417907bd23
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
+This depends on the hardware latch behavior described in the patch's own
+comments. Should both paths clear the latched QUEUE_ERROR status before
+unmasking, as the alloc paths do?
 
 [ ... ]
-
-> +int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb, bool force_send)
-> +{
-
-[ ... ]
-
-> +	if (trb->cmd == TRB_CMD_DISABLE) {
-> +		struct sk_buff *last_enable = NULL;
-> +		struct sk_buff_head *list;
-> +		struct sk_buff *iter;
-> +		unsigned long flags;
-> +
-> +		/* A disable may overtake queued data, so teardown does not
-> +		 * wait for a TX backlog, but it must never overtake a pending
-> +		 * ENABLE for the same queue: a DISABLE consumed before its
-> +		 * ENABLE closes nothing while the ENABLE then arms rings
-> +		 * nobody owns.
-> +		 */
-> +		list = &trans->trans_list[que->hif_id].skb_list[que->txqno];
-> +		spin_lock_irqsave(&list->lock, flags);
-> +		skb_queue_walk(list, iter) {
-> +			if (((struct trb *)iter->cb)->cmd == TRB_CMD_ENABLE)
-> +				last_enable = iter;
-> +		}
-> +		if (last_enable)
-> +			__skb_queue_after(list, last_enable, skb);
-> +		else
-> +			__skb_queue_head(list, skb);
-> +		spin_unlock_irqrestore(&list->lock, flags);
-
-[Severity: Low]
-This isn't a bug, but the commit message does not describe a few
-user-visible behaviours added here.
-
-A DISABLE is queued ahead of pending TX TRBs. Once it succeeds,
-mtk_ctrl_trb_handler() completes every following TRB with -EIO, up to
-the next ENABLE:
-
-	err = mtk_ch_status_check(trans, skb);
-	if (!err) {
-		kick = true;
-		if (trb->cmd == TRB_CMD_DISABLE)
-			mtk_ctrl_ch_flush(skb_list, true);
-	}
-
-So at close, writes the port layer has already accepted are discarded
-instead of sent.
-
-The usr_cnt counting in mtk_ch_status_check() relies on callers
-issuing a DISABLE after every ENABLE failure except -EBUSY. That rule
-is only stated in a code comment, and the callers arrive in later
-patches.
-
-After the reset, the second mtk_cldma_stop_queue() can also time out.
-mtk_cldma_txq_free() and mtk_cldma_rxq_free() then leak the ring and
-its mapped buffers, which are still a live DMA target:
-
-	dev_err(mdev->dev, "TX queue %u cannot be stopped, leaking its ring\n",
-		txqno);
-	return;
-
-The commit message describes the reset escalation but not this outcome.
-
-Could the changelog mention these? The later "net: wwan: t9xx: Add FSM
-thread" commit describes the leak. Nothing in the series describes the
-DISABLE ordering or the data drop.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-t9xx_driver_v1-v15-0-14d1ca382e75%40compal.com
