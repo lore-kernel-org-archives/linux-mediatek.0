@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436BB60716C3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8CD60716C5
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bfPSoFe3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ702zSi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=myT1LHSN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjI42kp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=; b=bfPSoFe35oQGUGvvIvfDsNUwZr
-	FteON/QeKJ9JCV3tTpJccGFIbZtyHpwn+zoUiw/iUOxGF6Y6WBdlAxZhC+Fmz9q1JLAitK8OeLDZq
-	omU4q/qXtEQDITAggX3ALEMNAhRRynoKw5znH+xrFVjs7tqOkYXy3Qim5RpEyps8RQMbwFemNdC4O
-	oZsdO/HfDGUztdqy133MXhTDlPEBzlAzdq1vQugXaoCZI63UbdFB19nSU1O0ES/M0Y+f4RQaVPcYg
-	7c6Q9jMs1Od0mPvW19Tk/l7AEEI6Z/5RoTU/af4836SUJmzb+fmaq/CsO6VZc+ghsRcTjrgKPAhFC
-	G53zV4tw==;
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=; b=myT1LHSNHAcP84H+whNqLl86ml
+	me2sxs/852grwx6XolWjBRgbnrNieFdIq3q6VThCmCQAjgSafXHZ3D5ad6hkQ9ZFtQ38Z9akq6+f6
+	Z8t6gVvmuLxY1tESqcc+to9LCNQJOn9y3iE4DUxRyvGHARZWwB73ro1TuBxjDW/7UeFIGh5Mb6m+l
+	z90AHOV6TWeS5r+gyXxvvQNyXyJjI2PAire9QnzBbZfhrHM3z/VFmDK6NCCrmlNvSaD1GPdStzFci
+	q9bAtDUfd226nJMsBvUKMV5E0q3sntWpmkPtg0K77pT+gJW9UrzOgK3nrNfxjgfp2Gr94g2xjO3Kj
+	6TOhJNog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf3M-00000004D2o-3JBZ;
+	id 1xcf3M-00000004D2v-3pqB;
 	Sun, 13 Dec 2026 08:35:32 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf1k-00000004Adz-3KZD;
-	Sun, 13 Dec 2026 08:33:52 +0000
+	id 1xcf1l-00000004Aek-0aLZ;
+	Sun, 13 Dec 2026 08:33:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 295E36132E;
+	by tor.source.kernel.org (Postfix) with ESMTP id 7D8E861411;
 	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150832;
-	b=CudHNj2KLs+L8cvtWLPNAQaLHrPCKmfkw1MMf7aFjOS4QQMqalL3UCvtFxp9KhUFMNy+
-	 ab650A+Bs78igp3EP2dSjwmZqcTszVwFeek8aafUBEgcuqJacon4MD36OD8AQpYVfvtJp
-	 W/kdENIG6NuEJPTtV2kuSI81PFwDsbkuHBtUi80xExvOJ/gZ2ZMYSg2R456b2gS0I0xJ/
-	 AvEdTsRXqEGZ1z4Qrzz3kfvUv6iBvmPApYkkYFRuwZ/V8fTXMSxdL9uDxu5Hc5cxpYUFh
-	 f0QXJTbw33bik48SrVmiYby54py+v40L+FhgtldJEgJ8LR1/bDnxNNAXkppRBClppiA==
+	b=tGHk2olvYLNEOJj/NtZL8eRCBMzoKbqZaFQhIp4tvrb5OS1MXXZt2dnQEG/QgkwU2dgJ
+	 FsR02tgaKkemcu354+IXC/rXc0i4BJdke6UJrsitwjY5nvJwV2ND+Zqydb11xBarC86ES
+	 lsuw67ahvHl28q65ZWHI3BSp1wBYxYXwSzHjtjQwL6YcXDmu7vGhRupKtqwKgLNix46AV
+	 RTgRGojwnlyCOR7s53oW/fQHAC/MRubwSycBCfmB9FvlOnqkSTSqSHgxvNTmsGpHDi9LX
+	 JdWyfzJekZIKkEbsAKoVRjAJomyabjqv3HUo44SHesTlYQlX4vZYhu1ia/nyGigRpVQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150832;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
-	b=DFxxz+RlrZTmnmDPlCjMTMUTnd9/QV0R9rxD7rPbYT4PAVmrORbj98Oo07A7U4EEIKoK
-	 sRIgqXL5rMO9aNwU5TcwTQ3yhXJy94ARvuH+LrJHu8U2trbM4wSbexicWxFjMBXl9hU+W
-	 4K9AtOKDyPfR/eQokYvYH1AYPtYVbIMqQWw99iC+UJrAU2PkRDQPAaCZid37PevGQS9xZ
-	 8kw9nDsB+oBY1C4qc9nQhWd1uswkGWxyhyFqb/facsLz1jTxGSj0+FZrAMIDxBSRwJrMv
-	 1xa+tLD8624AYiGEWpJGihAgpHHv7HgQzg5Zm2fePrO4FjYgAS0kqtjYzeQCfzruiAQ==
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
+	b=xRLh9awyGRFcgR4DZwTGbyOyj9+YPMSsidS3++8gZpkWo7cd0g4ug/3MxZREkmDDOdMw
+	 zXOWTGA4LCPyUBdjYECESwPYAegIAZfrjrXWYiuYefaJvrFrskvAdlAAngt/VIg0F/Kke
+	 8C9YWj2THk1lT7vrVTEz2fDGUUKlHYb3+KWHy4qQ8YOZnn5i70MpB0l6qWgYdv5AEtoQC
+	 ArXlJsI/6FimiSAKpRM2RdnxkapmSBXXYlazp+D98zwyOKq8RPttWJRElI1DzrheVAv4K
+	 XNPm4aUdY98VIX7VF/2NqHl9IZpK/mOIV7q5zkmVCeVPQyGZWyP8wjoo9cAcrf8SKMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 33EFF1F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id 63CF21F01565;
 	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150831;
-	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
+	s=k20260515; t=1797150832;
+	bh=+7lg34K8KZwYyFLmFxEMtsx9lx+yBWe4St+cTcajqoQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OQ702zSijrKMK3eCVtGkyTgOw40m04VaDB9ui4GkdLbKa02oGz72YsiHpYDxZ33kt
-	 QtlHMsKo8LTiYINImHnKn2DsTm4ujCUNq83OFKHOshsh6D953YSpOSfI2dc6zWcGCT
-	 68gIc7w4JuUXk9TeKG+Yxz9lSzR+ciMjmbWmM3MRChTc17eUJ1WaH/QswkyinreMeR
-	 /xq/sGVoA/il701nn0SxmtBFV4LE8LgWR/Rdydpz8dTFwU8lJA43NmlSSyOUOwmWkH
-	 8J/F+qvp1NrYyRShvG5LWA32o3G3QYuLhdbLLJr0RpE2NkUURVQ2MCVnXfz255KOpX
-	 rVGM0XsmXH08w==
+	b=axjI42kpJyPAzM5ysAprf1nWbxzRiKCX5SEqddxG1cGRLcYEAvJp1Zd8iU1RI/dFd
+	 GbznAy4J3OeMEjO/54dgeju/BXmss7pDyXjyhPjUqC5rI5SzSF4RQ7qoCG/Gf3Zoo5
+	 OFZnuvzbPhyHUxF/lJn28KQCiL4ADfNNvy1Clwo3MBluM0xETYDKCZN3pMFR63fsoE
+	 eRJEsGnHJh8p0dT9XbM2t+KNonw8W0XukI3bQdrEl6HeXpqAOmCJG0vG7gA8bZzqjv
+	 Fr0CZyu3WKgGcHKQLWq+oDZNcm8dxHyaDvzAqxMKXVL5cM7YddUv6mnl9cH24+PD9O
+	 +t1IWh1Lr2Ygg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B6179532ED;
+	by lkml.kernel.org (Postfix) with ESMTP id E56BF532FA;
 	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:50 +0530
-Subject: [PATCH 2/3] dt-bindings: spmi: mtk,spmi-mtk-pmif: Add MT6983 and
- the RCS interrupt
+Date: Sun, 13 Dec 2026 14:03:51 +0530
+Subject: [PATCH 3/3] spmi: mtk-pmif: Add MT6983 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-spmi-v1-2-1a034162f18d@yahoo.com>
+Message-Id: <20261213-aries-spmi-v1-3-1a034162f18d@yahoo.com>
 References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
 In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -94,11 +93,11 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1926;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1326;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=YIQGJ/5ZWAYevEtXZJ+GfmKwLOGKv1ZcFHX+o4GHJJ8=;
- b=P1x5Tl+1ZmR99ihT0dDGqcLuCOVGaPlsAiLHn0PXCZmmL/vnaZyMG6v8Rphr1oBtULuVL0TEk
- 9ATC5qBEMvFCChweDr6SMu3vpPNQylaTS2LE+64ZAieYmj1vSt7PUvg
+ bh=0RNf5p+og8BnxFITFNaRHqIeiBfg2fzsVUtBiMckJvE=;
+ b=Bw95VRwhH9W5DN7obXGb2wqOiQPSjlthX31Tr3ixkOqJ9AnN2yYqjjA8CgphGmvJICNJbPK7Z
+ uUGhCJ6hF2mC8Zl72mO+e2t3hLgmKvZ0XWYsmPizD4MvQJywkmWEw3S
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -126,72 +125,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 has a SPMI 2.0 controller compatible with the MT8195 one for
-its register layout, with in addition the Request Capable Slave (RCS)
-interrupt that the driver already supports: the slaves signal their
-interrupts through it, and the controller acts as an interrupt
-controller for them, with three cells (SID, interrupt number of the
-slave and sense type).
-
-Document the compatible, the RCS interrupt and the interrupt controller
-properties, and require them on MT6983.
+The MT6983 SPMI controller uses the MT8195 register layout, with the
+SoC channel 2 for the application processor like the MT6873. It is a
+SPMI 2.0 controller with the Request Capable Slave interrupt, which the
+PMICs on the bus (MT6363, MT6373 and MT6685) use for their interrupts.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/spmi/mtk,spmi-mtk-pmif.yaml           | 26 ++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/spmi/spmi-mtk-pmif.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
-index dc61d88008a9..8f61a3b7cd26 100644
---- a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
-+++ b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
-@@ -21,6 +21,7 @@ properties:
-     oneOf:
-       - enum:
-           - mediatek,mt6873-spmi
-+          - mediatek,mt6983-spmi
-           - mediatek,mt8195-spmi
-       - items:
-           - enum:
-@@ -37,6 +38,19 @@ properties:
-       - const: pmif
-       - const: spmimst
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 067dd468f8b5..697f505aaead 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -640,6 +640,13 @@ static const struct pmif_data mt6873_pmif_arb = {
+ 	.soc_chan = 2,
+ };
  
-+  interrupts:
-+    maxItems: 1
-+    description: Remote Control Slave (RCS) interrupt, only on SPMI 2.x controllers
++static const struct pmif_data mt6983_pmif_arb = {
++	.regs = mt8195_regs,
++	.spmimst_regs = mt8195_spmi_regs,
++	.soc_chan = 2,
++	.spmi_ver = 2,
++};
 +
-+  interrupt-names:
-+    items:
-+      - const: rcs
-+
-+  interrupt-controller: true
-+
-+  '#interrupt-cells':
-+    const: 3
-+
-   clocks:
-     minItems: 3
-     maxItems: 3
-@@ -60,6 +74,18 @@ required:
-   - clocks
-   - clock-names
- 
-+if:
-+  properties:
-+    compatible:
-+      contains:
-+        const: mediatek,mt6983-spmi
-+then:
-+  required:
-+    - interrupts
-+    - interrupt-names
-+    - interrupt-controller
-+    - '#interrupt-cells'
-+
- unevaluatedProperties: false
- 
- examples:
+ static const struct pmif_data mt8195_pmif_arb = {
+ 	.regs = mt8195_regs,
+ 	.spmimst_regs = mt8195_spmi_regs,
+@@ -859,6 +866,9 @@ static const struct of_device_id mtk_spmi_match_table[] = {
+ 	{
+ 		.compatible = "mediatek,mt6873-spmi",
+ 		.data = &mt6873_pmif_arb,
++	}, {
++		.compatible = "mediatek,mt6983-spmi",
++		.data = &mt6983_pmif_arb,
+ 	}, {
+ 		.compatible = "mediatek,mt8195-spmi",
+ 		.data = &mt8195_pmif_arb,
 
 -- 
 2.56.1
