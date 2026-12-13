@@ -2,110 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B450C606A32E
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 09:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D37606A689
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 09:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S8fD5blt;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Bf3g04qB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1VRYfcTZ;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=QGXDq/4b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=; b=S8fD5bltUiqFaW
-	aYeJ/CP/fadPmHRWWMBVcRBjUpUhuSS4ddehRk99Up8eP2XlO1of4+xNrez49+HKxQq19+ZIxZg/m
-	+Bkww5aWcIm1jPG4ea2vczd4tl9CMhjv68S3sgVNOxEzaq8RRsW9qVwY59xC9BM/CFlwEKLRTjI9G
-	KYe8EK2v2h44qMM+LxcZtX7Rc+vDAc/UXcl8riuYH7FfNpkmNL4PrrhYXLJqtz9twoyRzMhPAXbCt
-	CbAxvcjKWSTjzmoz/xrrJo3jkaJXUeOxco76M0IwSqluFY9dDGiC2hgLQ+phXQepSR0KMfrumPfW0
-	KHVeR9tYuLHyrVMSOPqQ==;
+	List-Owner; bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=; b=1VRYfcTZLYOLU1
+	pQtN8bPZrMcd3ILdMTyM2XYltqWA5j6HTqIvklcTCA/4r4sK/PxOxJHv4eBqBUnS3KWwQhq6ceVek
+	3r20Vkctx5efOKrZnFVsFTnL9TYnhbVzCuvdrsa4NBL0glrEibeYzLZvYOX0mBNxeOzlSfyErt2Un
+	CHjahsM/eNFLyGUkrywoUGTCnlGteKZQjc6h/7Dbk3kKMdJSJ+p3tREbceGnRuXnyX4WRuSKidZDL
+	y/u1WYSGEhJOTOmFeyavYDOVB2LoVLI3JsvrA/BWVVXf4ZgwGH7vFBxKl+Obg6XgQcN40bwRs6Zr4
+	XvVdn+rf/xRxmoU143lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcfxF-00000004RJn-1h3A;
+	id 1xcfxF-00000004RKz-3I0J;
 	Sun, 13 Dec 2026 09:33:17 +0000
-Received: from sonic303-20.consmr.mail.sg3.yahoo.com ([106.10.242.37])
+Received: from sonic314-21.consmr.mail.sg3.yahoo.com ([106.10.240.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcfx8-00000004RCw-2u2i
+	id 1xcfxC-00000004RGG-3xan
 	for linux-mediatek@lists.infradead.org;
-	Sun, 13 Dec 2026 09:33:12 +0000
+	Sun, 13 Dec 2026 09:33:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154387; bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=;
+ t=1797154390; bh=cm9AL7NuKECKMauqaj/Q1fP0KIz6xhA/0fKN5KgqNxg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=Bf3g04qBSkSyGPnmXy+WfxjUK3lEicDqlzCrj91XUtra/P6VJDRMw/6g0SpdqBItWL41JIUuDlS
- jYvVBGfzgOA5ii8FYXB3BaQcZpK971h8kFPx0Ip9exChvjbESKuxDdO8HjoCcGl/e1ZRpOhUTG/g6
- sqH3CvOxubkJ/s8B3uwNFXBLaRSzOiRoytylCiAxUiCgCZEWzEUSaW96Q24+gShj9MLpcaR3cl9jj
- +ZvyjwyYiD7F8mJWT/XzSwVt5dIAN9y7yGz8F0jTOSR1dHR6lz4VErvWiIYKQyqXl+UYWcDSr/c/S
- JkhIKfSnzI/YTTJKtb3VsktKHeSP3RUUu/WA==
+ b=QGXDq/4b2g4WIFc41Mr54pg2NYnIIdei19p4tYG4TF6RHdi1OOQ+R4z2hQWqihD7kVguvLtYNrz
+ a402Xqa1rJCjYvdh2SyGOnmRXNXzBZS+bC4N6iblmJPMI9sIrmhQqCX9cxL/bTbfZlFF04RO2tWqT
+ aq8rekdsGcU+DjGCrdtmNN0AowmH9UzIS/PZsagt10EKb5i0iMNCRRQWiOIIiNHSC82E2vg6OOB1K
+ jpqmxfXyJ3WNh7fii/Cu7InJ+Sxg3WBfdSIW9MN8aS0KwfZHiVe9eZFGeIObQ0i05MRfcTP7hgeCE
+ 1gLkvQDfBW/Qcma1euv73AAKVg/LZ70lt/yg==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797154387; bh=EM7Pjm/E6OLj8KRHNPSB4ihWctvcPK1HukiuXmjh6wy=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=WPNy74ZPcmB+U1whbwrb4EkWp6D
- lUUwC/9YMQ096Dmn19+YMOn5Et9rEiGht5YFdahyPEPxo3nBhRb+bKn9W8h/0o1+dri+p9iYm9j3d
- T3DgkseAgREops/RAzMoVyvZ3f9im49eHdW9f3Aw9cDfIL+pCzBWUuP4ZVNOK8LLYWLGrRfzzfSOu
- 78AkwBNiPbzRmWhnR5pyXnfKrkYUAEgvfORL8nk09VuWvujiOMv3xMMUVkrddmju9b1g8tlRS+K8d
- CtsO6iv6djQFb552ebUE/CorW/KLf7+ZMOUv/cIvHE0khnlIEJ8P4kcB7Puwl+tvCrcbPYNirmd+U
- RMA9qpw==
-X-YMail-OSG: .bVaiNUVM1mFR4C8DgZkTbjZuKuhvQh7O6p70UyaPSmn8WYe0bc5zBXn3WizuoF
- XGTUUOAP4EwoNexCWIRPD0ArYIBICbKRzOZCEZvZnHj5Ee0scDv4jfJlpdY2ymEiHs_wCl.wAYk8
- Dec5Z86C2MJDrOUTKhQcQEFGyuAvUqhtuQB0wyHwyFBEm0zYRsCb1KNtgTT7LlErG744I6_SAhyz
- xMXVKZmxrEI8oj50o8wYXX2kSJuNDs.lkyFv.PKKXPP7VoJipJonsjEebxV_VEe8YDKNtLozNq3x
- G88C64.Gp3U3AimdfEKHL0aBzVNHax8ln9EdreVzxvh.0VaFMEHK0DDZfkPKMyNKklm.rc4FgLzN
- K7EdgNMicgkVw03oSSYkSOd67lmYs.vw.ca1Td.AFAhhCMBk1lg.CUCCSDIOXIe2bycTMdVE31cq
- 7mLJ3yQTJqRRXM6bn1OCwdxYqmqYrHclac8U8hoAHQkKlQ.DxiWrIaOztNR6a2y3418QDb2CQhie
- IbMseR0vSOdbeH4xO89OcjNCxVXU9Mscz328jHEdiQIo8ekRf.Kvhm6Nyoq4wI7WHh0dpeARTqdl
- w.l3Xp9xCLwtMLA1K2BUAIfOfhr0QfNDGzdkSa9gG579T.YXJ4RLzKyMU5cn5CpRmgdC5yPxL5aZ
- zfEc_CgF0WaFAtpvOlLqSudBu7G5rhfMKFPsis9qleG.pt5F2VwH7L3r_wtcklqUDI7Wqk2NC7V0
- yJN819TjxLvqYTybONSS3gnnqOXFr1uzpSRDLNEGejA1pPIReE5m.dyyy3TwttiwQS9eLR9Q3DJq
- SiEFrsWAKo0HDZ6BZ4hjHTtMfJtzg0zWPlibl8KSfIw2cQwbh9gvpExNL_OgZYtEX0QpfFmSXFPL
- YAxDdZPDD_ehF..R0OfKPq1TZYjG2dpDrtFYKCYCLFE60hPIOqAMeAothj.Nro7OgfXC0cN1at1M
- h2Yppnov4PVhSZ.u0oB2j.KT9ZZLkQvEOJ79ojkFCCK0gs.fqjJjoCNqjEX0v0AbFi3WKZQ2oeal
- lKAx_tXu1OzCcSiG286YGXZ3tCRKwgpLAUl1qwV_BtloPp1gyObQF020oC2Dz2dh0zBBPahlZuvH
- gKiRE7ezI10Zkyb5WFGGtkwYRVtizhiImi6XKks5NjYvA.Bui01Wkvx0rMQgXiDiEBAetXvTZ52C
- 7hDgj1WubH9JAGnXInnydprO678jxi.2YvuILHNCjTTxqSBCsOy9J1PaeP7jvIyu_t97SKGdvzLu
- AEMH6gyqNF5v1d4iIwb_eodw8uSN9QxXMGMUf.DQ1jEG82a7_doaU3BgAE_lE3uYM2EwxeD0XxcO
- 3CajNvmXVxqurIbVyBmowCV27OwFkTDoK7s1iLNbsEZj3IXVneji7RMXSKVkx.OVXe7Ev9I.NcsX
- x_fHy8SKpwTcwLs2jnG0D6QlzE5GHuHWMzf2k_4bcHD4ig1qtC16Gql5w.VExcHLSia8iOv1bMtu
- AzgMwVQoJAh6vaGPbugM0vFi7XSkfI3Mrrv0VyPc0n.lGwmEcIbx7GO66dYxESQ0UXreHFa6zlg9
- e3D_YsNR.fLOmFptxe6XcX5zT_loiN_dF_mnhMp3j4mMrLfEiO95PLB6fCHzKvbgr27NvX.LLOGo
- 2DBk4t5lyhY4SEXpxvVGWImY_2dNnCnrU8aOgXEmWYv1p6vid3GUGYy5WwG9h7DQt4JC6B3._7kQ
- 5usMyLK2kntE1FiDvEjNCRyz25Hdl7lpUaGZtpadVwp9o5DO5ZhxrNKjzvBHF2BdRSazxN_CFnar
- oxPkxqpz_GSDmSTQPv1P44suCnDzbCCoacVvyPlkqS0cROeuhP4gGnbf8wXN6xkrxc7kfsb9Ioea
- c3mhBA3iDcrs5deVCwAkmRLwUJc7.qfiw25CShDzC.NQgQKp_xD4nsEUUE7keup7JdMb5Mba8ogb
- qNPdKBjxftAvrkvHF_BQpEBWX6D7Zr8OSXOsD9wl8pHkacwpiUrJ3I1mW7Vg_GaqATLFvUNYuNau
- AU19s.bty8RG0ZBhd.FDd7QCN9oB.6qkV5ieFMU3v6ZCVPDgEg7R7pyt43Q00GIurzwFdJIoHy7t
- Et0A_em8QM6_fbNu8zslzrd2vyjVKy45v62aKEChKJ7vaswirZ5T9_7DfrTlvw8Ch0hlIjRk5hXj
- y7mqJRxu3H4p_TzoDIvBO_fKhpahcdU5nmzW5cVQ7sKEgKSp_6qq5PGGxnVo4LKMSMcnTvWU4vug
- JPvQ_R_Jy5Og_cXWtSAjD5nN5fq68dNoD8E8TOZTPlXzp.gNA8LcCe1o9bAPk
+ t=1797154390; bh=jwggohjzecODWzpk73ooVoBdw3kYZ10syf47NYcRAOX=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jkrLYuXGyE1+/xcIp4to5/NySmb
+ DCXk8rCVhvrb/IKpwi9aVnE9LZlKprXocLdjXab1leN63ReNIIIZQOes/mvkdjJjMjpNCeArfoB/P
+ XGx2VSVJ1sQSqBCzmpbxwYCWwbi4LTUeVtpepKVtBdr6rDJzZ5nRb476FEeWyZN00kX1wRtLG7KDC
+ eL1pQ/bfLp1vNlAym6z4k6tv+bx0gUkyXVZOv8+6ZL2c5bJpjCt3jN6fsYpKkp8ih3ojUf6jO6mtx
+ 5w5whiwmZ3tNcCY/U5txBV4AlqUjI2j+XBhDxvJpwtE0YyXtMNdmz8fopXF3kRqpmNVKKW7W+3FHW
+ 0ogN00A==
+X-YMail-OSG: stVW9EoVM1mHGs1pHDcuacc0MDQK_C9DlqoxrzMc5uix5jGvaCqY2N4b1sDsaYS
+ FxDSInaZw4_kxHC_ks4U4f1tXICadEwU843I.ef.8ioarULnDhv1u_QnkHUCc0iWAKytaLjYd4zR
+ LPwSZpZa11wNBDMHqJhtHsp1INGoD7yp8loFcxJgh9M9TVFWlI8ysM1JJaobLmi1HgvLbqCj2j39
+ 45gVyn3GG4KOZU2NtVVPnpP.biKQJnHZYahbhXhazwkQoZBgUWsS2UltKugtitvAEX_LxHa7pn16
+ xpc6YPpGwZ0GKC7oWFGtJ0Vgbd411568ICXsQDri9y_YX2Gs93D_LwjcKYzjC8BBqYQkLTL45Acy
+ 3tsHrKxSeT5uE_KkycvD2S9Yrddd.iTkJEk_AMdUYa6KertkC6iBabLJnEDqIxT714XeuDvbQtKI
+ x_qf3JG5ltu6AGx5TERnrAa8ugR9McgNBCIyZ.njCyJWWMfHmHEqV8KgRLyL4SRc5RuP2bPnBKi3
+ x8CInsY6eBLwxtLOJMP59ibDCtDtnnt5gWC4IvI7i2ZI6cCIBzUCWrUA1Y44QCw73lE8XkUPW0fE
+ mRIEfFGu5on_othCvvICcNQySaDQp32K_IoY5oRoQ4NAIDhC8pNUaHoujxQuLnK2uQ9bTYzeJjjV
+ oJhViI2uoKStNnyAjX2KXZ529vq8LDviPgpxKs.QnYjgy9NXJO652nUMnU2gyyYCW8JcP0nf7U1j
+ wu6icoJWsqprojxJLkB9LiItPJSWhcUBq5HBWi8h287eLwbwdhvvHEL2dBgFr4mJ0y7gqJhW54Na
+ eg2tB6mkbCPTq0uOAeEFS1f2Ws4YDa7J_R83wpIpN1NAUTh5frmK6sHF6M5gC38Ug6XlGsz74ySv
+ RLZbZy1bC6XgkOmyXUuCZMqOMmrib8gfrJw8LOSLDCxHoRMQNVBLUN1ZmebB2yT7nUfs0SvtSNVz
+ uUl6ynVUxI0gtaZz36qBQSlCs7LTqpAppwjumiC96wl2rBf3FmWmu29W5SAX8UMU3j2.1Yh3FiTf
+ bnCW3OY9tTeen.JaHfkUSJDvQGffIlV62NjFfcGjkhmLfEFBvSOSNNMC6ai8O6TduRsMHPH_8QO2
+ C4Ago4iNKBaFCM264VxSet.TVGAWFdohHGjXXFzosKtB4LHiXWuUA.axfQsD7iYnBku8_n.RjBbC
+ .ixJzFnccp1G9sBp2Ym7Sc27.HY7SDiKBwTMVOh1kwVoiqMmZBJ4jbVMQ43KHFtz0T1XwYezvAzD
+ sY4Y1YTMTKeuodykOhYJbJ4Z82erRdSojru0vXZb_KRdMxED2KUOxVBBk3BUTXMJYwDoHbDsbPum
+ kgaFJOysodUno7Pfqe41ojUT41ifQTRI2NJpvn._ITo7BmRQ2aRCIJLhqO70xLnVJk8kmBHlQ9ym
+ dlGTwfk7AM05RDd2G4jlwfgGpr3C6UImYkG5eliuZTmZhwawikJtlF3NYxozvJmsDhqJhIpZwAsY
+ fJVogxENGI33txvmihVTQ_l88uIoO1YVy_noepnZ7J0OFylwuEZrD3gYWdHYHqTUVG8XDalPxNd6
+ 9i54AuGUi8pxjYWArvOw3DuiWZq7IF.jHgfpuIVaJKS3DstRDSDazzezYqmZWhRxw4Zry1HS2_B_
+ LRDw8VpO5OL8Le2ALCA6D3DxgFNOt9aonbTJO99SWirKOZWYtkmN2GaHk1wwo7StZ7O2r5_DREJC
+ fFWDbIdSWduXPC1jkpjtDCDqrwDeM8ASBYfvf0uDOdlCAkWXta_nH5epzTgPBkRN.98xRtxu888J
+ cTMtjGYfmfeGttqDpT1yNCMukfSBGwPYo_EIpacrnwEbIjD7R8QtCbfvVdCuyVuoXitL3FeerDs2
+ nmWrtpLsVLI7cl4lhvmKQC_JSE.u0svpx16IGqkc4uCKlCJoC0PM3l47lNLCsLNnJD_HF2nE5GeH
+ LHSOQeqZDz6hAakIqIJ5UMWwAZ1vX0ne134rCIiyY3EZVSDnvZwGoyEKkPVIAHnpVZ5LCuSUxAoN
+ SSaJKL_3_mHddrbRw7zihZ3D1_ciNzJCTycGM5yDS91D4xV.m7GbRM_2iwqdzt5X8mHILlkjDNY1
+ xLw1WwEK7ZmStFcyj_wZRp1QMHnxxW6TjpUtWSKXqdZNMGqM0GULH3fRlvvl58B1PPvoTI1VyPgm
+ J9esuT3.cc1pwwfDuYvLgqVwFISRob0nAqv1rS7hd0q3U8T2ILHZq148hktoZGO2LeKjiMxCtTd1
+ IJnLJR0QZoDumB0g2CKypT4FcYyomaDuYLgr9fdZOJu.Jhp1ejczfqdsSndh0zUc-
 X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 35fdf977-9fe9-4675-baa3-3f58fd7b001a
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:07 +0000
-Received: by hermes--production-sg3-5ff9d6888d-jg6lb (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8f35185d2881a39eb3cfccb160d08896;
-          Sun, 13 Dec 2026 09:33:02 +0000 (UTC)
+X-Sonic-ID: 6fd5b30a-9bd6-403b-94d9-cae8f9e244e0
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:10 +0000
+Received: by hermes--production-sg3-5ff9d6888d-cf5wf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID efc9050a4d651135436c58886ab7d880;
+          Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
+To: Linus Walleij <linusw@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-watchdog@vger.kernel.org,
+	Alexander Letuchiy <asalde.le1@gmail.com>,
+	Sean Wang <sean.wang@kernel.org>,
+	linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	phone-devel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
-Date: Sun, 13 Dec 2026 15:02:57 +0530
-Message-ID: <20261213093259.1123480-1-venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
+Date: Sun, 13 Dec 2026 15:03:02 +0530
+Message-ID: <20261213093305.1123493-1-venkat.yadlapati@yahoo.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
-References: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com> <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
+In-Reply-To: <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com> <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com> <DPr0baoT_dxupIABb9rM33mA4kCWRHUej7-HB30A1cXO9eltkuCwyHPPpED4T3stogsDjVxjudAxpYpq0jciLKjzrm0WSxtwX3StBJ7UfnU=@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_013310_916175_50E34123 
-X-CRM114-Status: UNSURE (   6.61  )
+X-CRM114-CacheID: sfid-20261213_013315_162585_F8A4C944 
+X-CRM114-Status: UNSURE (   9.43  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -128,18 +129,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Roman,
 
-On Sun, Dec 13, 2026 at 08:52 UTC, Roman Vivchar wrote:
-> It's almost certainly not compatible with mt6589. Does mt6983 happen
-> to share exactly the same reset bits? If no, either add reset support
-> or at the very least make it a standalone compatible.
+On Sun, Dec 13, 2026 at 09:02 UTC, Roman Vivchar wrote:
+>> +	PIN_FIELD_BASE(0, 7, 0, 0x0300, 0x10, 0, 4),
+>> +	PIN_FIELD_BASE(8, 15, 0, 0x0310, 0x10, 0, 4),
+> Why it can't be PIN_FIELD_BASE(0, 233, 0, 0x300, 0x10, 0, 4)?
 
-You're right, I don't know that it does. I took the mt6589 fallback
-from the vendor device tree, which uses it too, but I have no
-documentation of the MT6983 TOPRGU reset bits, and nothing on this
-board uses them.
+No reason, it can. The mode, dir, di and do registers are contiguous,
+so in v2 each becomes a single PIN_FIELD() entry, as in mt6895 and
+mt6878.
 
-I'll make it a standalone compatible in v2, as was done for MT6895,
-with the matching entry in mtk_wdt.c without reset data.
+> Is this a downstream driver? Please make sure to review downstream
+> drivers if you're sending them.
+
+Yes, the pin, function and EINT tables were converted from the
+MediaTek downstream driver, and I left them in the downstream layout.
+For v2 I'll go through the whole file rather than just converting it:
+merge the per-pin entries where the layout allows, and drop anything
+the upstream core doesn't use.
+
+> Take a look at mt6797 pinctrl (with recently merged changes). It has
+> more readable table.
+
+Thanks, I'll use that style: range initializers for the pull type
+table and pin-name comments on the IOCFG entries.
 
 Thanks,
 Venkat
