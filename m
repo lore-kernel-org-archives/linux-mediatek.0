@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8393606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ED9606A329
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 23:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d4SKIfEX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJrU5r8p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mp+Ioc3U;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5+yKqdA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TUdcyGc7qwDS7Ih1utCP9y5+5NnOkXetJWFrbs+gMiU=; b=d4SKIfEXwhpLSRhoDWFW7h270B
-	VhqdtKCBC/OrK0IXrFJmlX8qEbNxRXP3YerNsXgzojDNPBm4qgtCsaJY42XTNgZ+flWVctntRtLTU
-	7iN43p/22PZWgVu9XQSR5BsG4R8Sz92+h2h3eQhZMJllb2qqdbUMpz2qb2Bv4yP2FFVMOfEAKnvbP
-	cjfpbB7ZYbksDSuPDnFlxHVfGOSjOwA5pvoHRwTIMyrTxWvWTlacoTxD5Wzw0CselVFL0uq+fLM76
-	jMTy60Ye9h3Tm45zIc592ga8ndE3eeg1LiXsUNcUSvqafxKtAvyoTJ8Eec9mP16eHHa1wYHXJ1ZVJ
-	zBEfSr4g==;
+	bh=ucgdWLb2n0oZ61ufrTxa+Q2vruzCJGKCacsYEb70Fro=; b=Mp+Ioc3U8dv9C4KgCiPao4fqYQ
+	f0wv8aBpb8NkcXNI3CKBvsCrEdPeA3nWXKu7TB3orcs2Q4twsDKghaXNg7K6nF2udho+WgJNopJ4u
+	zfmYncURO2q3OsLUlm27Hp1nA3zmX2FzjMxh/uQPB5wjXfag1QdIw+k8FAuQ0UbGAQLDuKDp+BZ8B
+	KQAlqNRew0AuNjDnwzYD7sfQEjlSyVgsS+/tE44OmJrimAaPhbtSe8OnJrQn2LHaGGEpyJcEDJez2
+	gAayG6FIUWqE3VrU9sF7yYuDH/hFsMAAHc/k/OvjaGHFmvEsVaHFVANS6Uq51shN+MX9bkupJ9ttd
+	ktl+o9ww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xctFy-00000005s3f-16lq;
+	id 1xctFy-00000005s3M-0LhN;
 	Sun, 13 Dec 2026 23:45:30 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xctFR-00000005rd7-1AED;
+	id 1xctFQ-00000005rcn-3hiG;
 	Sun, 13 Dec 2026 23:44:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08843406CF;
-	Sun, 13 Dec 2026 23:44:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9345244559;
+	Sun, 13 Dec 2026 23:44:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797205496;
-	b=dG6yWzP0palcaIh8NTOxNSDYGOMVyAULRA1hwM5qBoZGxxzfgDB8X4UcYIOo3lFyWQa2
-	 S3he1HKsYT90EKhdo9OUppVhLOT42drK3Siq2ZJGqA4t6EUWy6cRpOm+EXQkNSfkqq/qD
-	 jE44m+igjL9PJKOlmP9lsLPoLr0kLNTwx3jZF0zyAwE8bDxo78JQiIQKjtPPzqYVfdQ6x
-	 gBGYO3txcj8K0UH2p9dcShh9Vhb+6wC2ovWStUq60cGNeaRF13MSkSdS32520iJ+FW2mW
-	 G/TZnOQiH+3Lvueb2BMhD7NBh60QvQuVIiXophGZIXIF8b0sRmo4rBOb46y3x1rhtQw==
+	b=A/TdCIOE/TP3VXQYhv6AWI5Bw+rgFEUB87Q08MbLj5iAqQmRfZpG5b3DRm8aSOd4mJV+
+	 6NnLlIHE2yC6CQ/sN3fDpV/ypUKQjgxWP4IJ7FKO4HJNjyGq2MH6oDSfYiA7HLddzYPb0
+	 t3hHN3pGLTtaA2oiyLibUePcxgpZSoboWqEIn4MXLtTDN8faTmlLNwe3Lnm4khQNROunk
+	 AGcUZYmdurWWB+UFsTxhVF+mNEWWq3hMz3QvV2XE1b5KhmWQw1VNmtj7vMbPnPKeJUj/S
+	 QBiwOL55lPxR/qYeIJW2V9NrwXHpVgVwDVOUhQnupvv9Bk/zYPpJGlPDNAH4XArBhbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797205496;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TUdcyGc7qwDS7Ih1utCP9y5+5NnOkXetJWFrbs+gMiU=;
-	b=OdmemqgbixNuzShBGowP1BwSh9g86I9ZEWziPjdYaSMgPYyNOYKxu8AV2FCClBd0BKwm
-	 4Xu7tvxwEu3phZH14CdLZYXXnFuiXoL/L87q/IZSSndQDRUK02bD4b0E+tgGjWoc/2l2B
-	 WRQM9OCFDPi9pYnpxSvNimye36ZLL3D4GgegGQzJVVthd7+GYObxxVsc1O1h3haONytxT
-	 7wUGcE9ciLT3nmwtw+LoT5f8yTtGj9e47luWgMi8jdIIfKIcPNJx69Gq85Slkv6xabyml
-	 6g0PMBW0aHlbPBNvjnBuLSjwMpbKzeQ7Qaxpn8yK8qT5d635xa3Bpt/UM1927BK0MLA==
+	bh=ucgdWLb2n0oZ61ufrTxa+Q2vruzCJGKCacsYEb70Fro=;
+	b=P6wNFrBJlPLnWGjqGcyE8SvocJ2iSZeskhRRnesiMnvRb3GJS3eFdYFzsk4xcaH8++Sw
+	 9v1hJiahEnsBNKrqnizw95FqZ2xwL7g/S9yfGXLQNFhZUseDtd+eHptTiuk+qlqB1Bi79
+	 ZbH0P7Vn1QQ+cZvXKbsyDoeZ1I8hQHI0kGZbwBM0XeS2GWI1sl22yTU/81ypNtn5NkT5A
+	 UvYFcYIpB2k4LOPVaDHKJ1XXsMOzPONt4YBRqrtJBw6ovH67F2wu/MJ9Iy0o28OocKAp0
+	 p5ENMS26N3SinV6DFHsGTR/YKIJefmPvccTbe+n7kspW55wRQB4c7a9uqimtfNCQzOA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9882B1F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D9851F01566;
 	Sun, 13 Dec 2026 23:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797205496;
-	bh=TUdcyGc7qwDS7Ih1utCP9y5+5NnOkXetJWFrbs+gMiU=;
+	bh=ucgdWLb2n0oZ61ufrTxa+Q2vruzCJGKCacsYEb70Fro=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DJrU5r8pOMHkDb1I8/VMb0D4cX3CBH1QXBO0xuylI0ohbWm9NG/uyQ+rwo/2HTGwa
-	 2+A50p8v2Z3v7nK6wyKPJ4fyZaa6Uw8Sh16hxWAmgMNM/wdBs+i65WBt82MrTBf6Ev
-	 jXN5z/Cjf+pqq0hcP7KoZqPHMauXTTyI8ZtnhzivMr3kQeQq+p13E9IswL7F9PBN/X
-	 DkSXrVeJEtFogKUC6USmFUHf6FWHHPiYADtTn0dg1otiA+ibiu13l66xZnm17NmjeO
-	 MRDn/kh+VxDzQLCZPJxl3yWKVvaMqRmmgrn187VZaKdYk5xv95qLh6ZFTROMPb4GRG
-	 qjQW+wSNRFKnw==
+	b=c5+yKqdAxFjPeo25noz4YelWUE5h05eJEFNl7Hrd11b8iAgARsvoTICLhpZr/Ho7p
+	 EOUFF2RMbLWvrxH9MLgIs3SJzxu29OytjEkATmcJWgRWAeAb/yrfKzjGcLaQZE0XBO
+	 HHTmufjxAYUeYz4SHMV7TWwdHcmXk3I8JygdGg8S+8yWv1UlFxroUtO0TX7O9MR5bM
+	 QkIZh0dQ1zOpj9Spt/slqR6mCLbPU3/uWdsandcfnedTz9otgD7m/r4M4qbl2l9o7T
+	 UfPJAsIcgadzlHuFJVZunZOhRnbC1PFluNMQUV7T8Q8gJb7xVed/79YpJf4Jd9T5EP
+	 giqYlLUNL1FeA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCE4F53796;
+	by lkml.kernel.org (Postfix) with ESMTP id 992D653792;
 	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:54 +0000
-Subject: [PATCH RFC net-next v5 5/8] net: dsa: mt7530: describe register
- and frame format differences in chip data
+Date: Sun, 13 Dec 2026 23:44:53 +0000
+Subject: [PATCH RFC net-next v5 4/8] dt-bindings: net: dsa:
+ mediatek,mt7530: add the MT7620 switch
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-5-04f79bebed10@gmail.com>
+Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-4-04f79bebed10@gmail.com>
 References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -103,11 +103,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=15030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=3813;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=zDzaLj9wSUjTITXgsE/LyV3XoAhaQYCEx8Ju6k2ay80=;
- b=gMlBXu8z0gA1oEoKQSvYWh/Mcv2GcHy+drAegiyPIs3FZpiBNNTAz+SPhF6XO8BOWZy3s5YMb
- WBA8yBHPK90AgmMNE1ISNEifbddfmJ4nV2gBU2HE3GryH1MondJok2b
+ bh=aOc2tC+GTSFIiQtFIne6Zz5TK6QUrYQsQJ/uPHBzdhI=;
+ b=Xv7zmlrBagXcpwRzH78ur4DmLtgrrU5KdvuFkDkvprq2urEEBlgCxT8TsQel4Q6wHCFybeEFw
+ sYuNfRgzWovBowwN53FuV+GTP54mrwc8RbHJXLFtNMBERkdW+5weY4M
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -128,402 +128,128 @@ Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-The driver hard-codes a few properties that are the same for every
-switch it supports today: the indirect PHY access and receive length
-registers, the maximum MTU, the frame length accepted in the shortest
-receive length mode, the tag protocol and its length, the VLAN egress
-mode of the CPU port and the speeds with LPI support.
+Describe the switch integrated in MT7620A/N: memory mapped, five 10/100
+PHYs on an internal MDIO bus, a link interrupt, separate switch and PHY
+resets, and a system controller phandle for the pin and PHY mode
+registers. The other compatibles keep their single "mcm" reset.
+Reject GPIO resets and GPIO or interrupt provider cells on the
+integrated switch.
 
-Move them into struct mt753x_info so that a family member which
-differs in these points can be described without model checks in the
-shared code. All existing entries get the values that were hard-coded,
-and EN7528 gets no LPI capabilities, which replaces the explicit model
-check in mt753x_phylink_get_caps().
-
-No functional change intended.
+OpenAI Codex (GPT-6) assisted with the implementation, tests and
+changelog in response to Sashiko review.
 
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/dsa/mt7530.c | 120 ++++++++++++++++++++++++++++++++++-------------
- drivers/net/dsa/mt7530.h |  18 ++++++-
- 2 files changed, 104 insertions(+), 34 deletions(-)
+ .../bindings/net/dsa/mediatek,mt7530.yaml          | 58 ++++++++++++++++++++--
+ 1 file changed, 53 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index d5a199293f78..f7f799ee2dc9 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -5,6 +5,7 @@
-  */
- #include <linux/etherdevice.h>
- #include <linux/if_bridge.h>
-+#include <linux/if_vlan.h>
- #include <linux/iopoll.h>
- #include <linux/mdio.h>
- #include <linux/mfd/syscon.h>
-@@ -490,7 +491,7 @@ mt7531_ind_c45_phy_read(struct mt7530_priv *priv, int port, int devad,
+diff --git a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+index 80cda7ec5cb6..43f2c9aa8376 100644
+--- a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+@@ -27,7 +27,8 @@ description: |
  
- 	mutex_lock(&priv->reg_mutex);
+   The MT7530 in MT7620AN, MT7620DA, MT7620DAN and MT7620NN SoCs has 10/100 PHYs
+   and the switch registers are directly mapped into SoC's memory map rather than
+-  using MDIO. The DSA driver currently doesn't support MT7620 variants.
++  using MDIO. They use DMA descriptor metadata for CPU port tagging and have
++  sixteen VLAN table slots, one reserved for VLAN-unaware bridging.
  
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -499,12 +500,12 @@ mt7531_ind_c45_phy_read(struct mt7530_priv *priv, int port, int devad,
+   There is only the standalone version of MT7531.
  
- 	reg = MT7531_MDIO_CL45_ADDR | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_DEV_ADDR(devad) | regnum;
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   reg | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -513,12 +514,12 @@ mt7531_ind_c45_phy_read(struct mt7530_priv *priv, int port, int devad,
- 
- 	reg = MT7531_MDIO_CL45_READ | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_DEV_ADDR(devad);
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   reg | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -541,7 +542,7 @@ mt7531_ind_c45_phy_write(struct mt7530_priv *priv, int port, int devad,
- 
- 	mutex_lock(&priv->reg_mutex);
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -550,12 +551,12 @@ mt7531_ind_c45_phy_write(struct mt7530_priv *priv, int port, int devad,
- 
- 	reg = MT7531_MDIO_CL45_ADDR | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_DEV_ADDR(devad) | regnum;
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   reg | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -564,12 +565,12 @@ mt7531_ind_c45_phy_write(struct mt7530_priv *priv, int port, int devad,
- 
- 	reg = MT7531_MDIO_CL45_WRITE | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_DEV_ADDR(devad) | data;
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   reg | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -590,7 +591,7 @@ mt7531_ind_c22_phy_read(struct mt7530_priv *priv, int port, int regnum)
- 
- 	mutex_lock(&priv->reg_mutex);
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -600,12 +601,12 @@ mt7531_ind_c22_phy_read(struct mt7530_priv *priv, int port, int regnum)
- 	val = MT7531_MDIO_CL22_READ | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_REG_ADDR(regnum);
- 
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   val | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, val,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, val,
- 				       !(val & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -628,7 +629,7 @@ mt7531_ind_c22_phy_write(struct mt7530_priv *priv, int port, int regnum,
- 
- 	mutex_lock(&priv->reg_mutex);
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, reg,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, reg,
- 				       !(reg & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -638,12 +639,12 @@ mt7531_ind_c22_phy_write(struct mt7530_priv *priv, int port, int regnum,
- 	reg = MT7531_MDIO_CL22_WRITE | MT7531_MDIO_PHY_ADDR(port) |
- 	      MT7531_MDIO_REG_ADDR(regnum) | data;
- 
--	ret = regmap_write(priv->regmap, MT7531_PHY_IAC,
-+	ret = regmap_write(priv->regmap, priv->info->phy_iac,
- 			   reg | MT7531_PHY_ACS_ST);
- 	if (ret < 0)
- 		goto out;
- 
--	ret = regmap_read_poll_timeout(priv->regmap, MT7531_PHY_IAC, reg,
-+	ret = regmap_read_poll_timeout(priv->regmap, priv->info->phy_iac, reg,
- 				       !(reg & MT7531_PHY_ACS_ST), 20, 100000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "poll timeout\n");
-@@ -1378,6 +1379,7 @@ static int
- mt7530_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
- {
- 	struct mt7530_priv *priv = ds->priv;
-+	u32 reg = priv->info->gmaccr;
- 	int length;
- 	u32 val;
- 
-@@ -1388,12 +1390,12 @@ mt7530_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
- 	if (!dsa_is_cpu_port(ds, port))
- 		return 0;
- 
--	regmap_read(priv->regmap, MT7530_GMACCR, &val);
-+	regmap_read(priv->regmap, reg, &val);
- 	val &= ~MAX_RX_PKT_LEN_MASK;
- 
--	/* RX length also includes Ethernet header, MTK tag, and FCS length */
--	length = new_mtu + ETH_HLEN + MTK_HDR_LEN + ETH_FCS_LEN;
--	if (length <= 1522) {
-+	/* Include the Ethernet header, any in-band CPU tag, and FCS. */
-+	length = new_mtu + ETH_HLEN + priv->info->tag_len + ETH_FCS_LEN;
-+	if (length <= priv->info->max_rx_pkt_len0) {
- 		val |= MAX_RX_PKT_LEN_1522;
- 	} else if (length <= 1536) {
- 		val |= MAX_RX_PKT_LEN_1536;
-@@ -1405,7 +1407,7 @@ mt7530_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
- 		val |= MAX_RX_PKT_LEN_JUMBO;
- 	}
- 
--	regmap_write(priv->regmap, MT7530_GMACCR, val);
-+	regmap_write(priv->regmap, reg, val);
- 
- 	return 0;
- }
-@@ -1413,7 +1415,9 @@ mt7530_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
- static int
- mt7530_port_max_mtu(struct dsa_switch *ds, int port)
- {
--	return MT7530_MAX_MTU;
-+	struct mt7530_priv *priv = ds->priv;
+@@ -76,6 +77,9 @@ description: |
+ properties:
+   compatible:
+     oneOf:
++      - description: Integrated MT7620 switch with five 10/100 PHYs
++        const: mediatek,mt7620-switch
 +
-+	return priv->info->max_mtu;
- }
+       - description:
+           Standalone MT7530 and multi-chip module MT7530 in MT7623AI SoC
+         const: mediatek,mt7530
+@@ -156,6 +160,12 @@ properties:
+       Used for MT7621AT, MT7621DAT, MT7621ST and MT7623AI SoCs which the MT7530
+       switch is a part of the multi-chip module.
  
- static void
-@@ -1890,15 +1894,11 @@ mt7530_hw_vlan_add(struct mt7530_priv *priv,
- 	      VLAN_VALID;
- 	regmap_write(priv->regmap, MT7530_VAWD1, val);
- 
--	/* Decide whether adding tag or not for those outgoing packets from the
--	 * port inside the VLAN.
--	 * CPU port is always taken as a tagged port for serving more than one
--	 * VLANs across and also being applied with egress type stack mode for
--	 * that VLAN tags would be appended after hardware special tag used as
--	 * DSA tag.
-+	/* CPU ports carry tagged VLANs. Switches with an in-band DSA tag
-+	 * use stack mode to insert the VLAN header after the special tag.
- 	 */
- 	if (dsa_port_is_cpu(dp))
--		val = MT7530_VLAN_EGRESS_STACK;
-+		val = priv->info->cpu_vlan_egress;
- 	else if (entry->untagged)
- 		val = MT7530_VLAN_EGRESS_UNTAG;
- 	else
-@@ -2115,7 +2115,9 @@ static enum dsa_tag_protocol
- mtk_get_tag_protocol(struct dsa_switch *ds, int port,
- 		     enum dsa_tag_protocol mp)
- {
--	return DSA_TAG_PROTO_MTK;
-+	struct mt7530_priv *priv = ds->priv;
++  mediatek,sysc:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      MT7620 system controller containing the integrated PHY and Ethernet
++      pin configuration registers.
 +
-+	return priv->info->tag_protocol;
- }
+   reset-gpios:
+     description: |
+       GPIO to reset the switch. Use this if mediatek,mcm is not used.
+@@ -165,13 +175,17 @@ properties:
+     maxItems: 1
  
- #ifdef CONFIG_GPIOLIB
-@@ -3106,15 +3108,14 @@ static void mt753x_phylink_get_caps(struct dsa_switch *ds, int port,
- 	 * phylink disables EEE on these PHYs and refuses to enable it from
- 	 * userspace.
- 	 */
--	if (priv->id != ID_EN7528 &&
--	    config->mac_capabilities & (MAC_100FD | MAC_1000FD)) {
-+	if (config->mac_capabilities & priv->info->lpi_capabilities) {
- 		u32 eeecr;
+   reset-names:
+-    const: mcm
++    oneOf:
++      - const: mcm
++      - items:
++          - const: esw
++          - const: ephy
  
- 		regmap_read(priv->regmap, MT753X_PMEEECR_P(port), &eeecr);
+   resets:
+     description:
+-      Phandle pointing to the system reset controller with line index for the
+-      ethsys.
+-    maxItems: 1
++      Reset lines for the switch and its integrated PHYs.
++    minItems: 1
++    maxItems: 2
  
- 		/* LPI above 1 Gbps is not supported */
- 		config->lpi_capabilities = config->mac_capabilities &
--					   (MAC_100FD | MAC_1000FD);
-+					   priv->info->lpi_capabilities;
- 		phy_interface_copy(config->lpi_interfaces,
- 				   config->supported_interfaces);
- 		__clear_bit(PHY_INTERFACE_MODE_2500BASEX,
-@@ -3453,6 +3454,13 @@ static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
- const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7621] = {
- 		.id = ID_MT7621,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7530_setup,
- 		.phy_read_c22 = mt7530_phy_read_c22,
-@@ -3464,6 +3472,13 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_MT7530] = {
- 		.id = ID_MT7530,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7530_setup,
- 		.phy_read_c22 = mt7530_phy_read_c22,
-@@ -3475,6 +3490,14 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_MT7531] = {
- 		.id = ID_MT7531,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.phy_iac = MT7531_PHY_IAC,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7531_setup,
- 		.phy_read_c22 = mt7531_ind_c22_phy_read,
-@@ -3486,6 +3509,14 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_MT7988] = {
- 		.id = ID_MT7988,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.phy_iac = MT7531_PHY_IAC,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7988_setup,
- 		.phy_read_c22 = mt7531_ind_c22_phy_read,
-@@ -3496,6 +3527,14 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_EN7581] = {
- 		.id = ID_EN7581,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.phy_iac = MT7531_PHY_IAC,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7988_setup,
- 		.phy_read_c22 = mt7531_ind_c22_phy_read,
-@@ -3506,6 +3545,14 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_AN7583] = {
- 		.id = ID_AN7583,
-+		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-+		.phy_iac = MT7531_PHY_IAC,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7988_setup,
- 		.phy_read_c22 = mt7531_ind_c22_phy_read,
-@@ -3516,6 +3563,13 @@ const struct mt753x_info mt753x_table[] = {
- 	},
- 	[ID_EN7528] = {
- 		.id = ID_EN7528,
-+		.phy_iac = MT7531_PHY_IAC,
-+		.gmaccr = MT7530_GMACCR,
-+		.max_mtu = MT7530_MAX_MTU,
-+		.max_rx_pkt_len0 = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK,
-+		.tag_len = MTK_HDR_LEN,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_STACK,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7988_setup,
- 		.phy_read_c22 = mt7531_ind_c22_phy_read,
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2bbbe617b52e..f326ca936f24 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -851,6 +851,14 @@ struct mt753x_pcs {
- /* struct mt753x_info -	This is the main data structure for holding the specific
-  *			part for each supported device
-  * @id:			Holding the identifier to a switch model
-+ * @phy_iac:		Indirect PHY access register
-+ * @gmaccr:		Global receive frame length register
-+ * @max_mtu:		Maximum supported IP MTU
-+ * @max_rx_pkt_len0:	Frame length threshold for RX length mode zero
-+ * @tag_protocol:	CPU port tagging protocol
-+ * @tag_len:		In-band CPU port tag length
-+ * @cpu_vlan_egress:	VLAN egress mode of the CPU port
-+ * @lpi_capabilities:	Speeds with supported transmit LPI
-  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
-  * @sw_setup:		Holding the handler to a device initialization
-  * @phy_read_c22:	Holding the way reading PHY port using C22
-@@ -863,7 +871,15 @@ struct mt753x_pcs {
-  */
- struct mt753x_info {
- 	enum mt753x_id id;
--
-+	u32 phy_iac;
-+	u32 gmaccr;
-+	unsigned int max_mtu;
-+	u16 max_rx_pkt_len0;
-+	enum dsa_tag_protocol tag_protocol;
-+	u8 tag_len;
-+	u8 cpu_vlan_egress;
-+
-+	unsigned long lpi_capabilities;
- 	const struct phylink_pcs_ops *pcs_ops;
+ patternProperties:
+   "^(ethernet-)?ports$":
+@@ -273,6 +287,40 @@ $defs:
  
- 	int (*sw_setup)(struct dsa_switch *ds);
+ allOf:
+   - $ref: dsa.yaml#/$defs/ethernet-ports
++  - if:
++      properties:
++        compatible:
++          const: mediatek,mt7620-switch
++    then:
++      $ref: "#/$defs/builtin-dsa-port"
++      properties:
++        resets:
++          items:
++            - description: Integrated Ethernet switch reset
++            - description: Embedded Ethernet PHY reset
++        reset-names:
++          items:
++            - const: esw
++            - const: ephy
++        "#gpio-cells": false
++        gpio-controller: false
++        "#interrupt-cells": false
++        interrupt-controller: false
++        reset-gpios: false
++        mediatek,mcm: false
++      required:
++        - interrupts
++        - resets
++        - reset-names
++        - mediatek,sysc
++        - mdio
++    else:
++      properties:
++        mediatek,sysc: false
++        resets:
++          maxItems: 1
++        reset-names:
++          const: mcm
+   - if:
+       required:
+         - mediatek,mcm
 
 -- 
 2.53.0
