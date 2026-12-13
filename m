@@ -2,72 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB60606A334
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 21:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ACD7606A31D
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 22:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Noigw4Jw;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=unH5g9IL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZutSufic;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u/v2RpLn/rSBFu7vKSqQ0mjIM7gGrcj2ptXMZc5IIRQ=; b=Noigw4JwKXX2RG
-	yB/7gfJoGSvW5bpE5OfAXhGC6GDePG2y5qNwyKDqKjFS/KujzFJcBptYKch7HICvVSpYLCYREmdsb
-	fdXWC4FxKL6WLPhG/KxykKfftZotpDEknLvWAlOw3U+4XQLqhtD1nfL8atPe5bol7LN/cl3R6ykDK
-	Bnmrz9LbpYVKLVLnwuJu9EcqujzmhYdgSoXtfjIDba7EWmNa2KtySV+0T3xQ6RIG+6/u2ADBeY55V
-	kSFv1LAZTVaM2p9Qh+RZiAdR2z6gVHsTiG3goCVx/tf0UrJDZLXr1pjyNiXIaZ8JTRmGEMJjH1S8V
-	ffferqcUEIjHB4loqJWw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=; b=ZutSuficuMRCGQSRUvhEZ0wmnC
+	6HMVIBxJMkLSHV6K5e4TBRjhxvs7Iu938kkLJDxMGRSDBhb0ja1zej8zZ78Ki6SmmPh48nGJjfW2y
+	s4y8KNbMmggCWRBnGqmNjKvhBw6JIx4NNxdPI2hxfL6OOZ4ro66NbkQMYNfV/f5XgfV3eofmbGdhf
+	gBnmOk12pysrxk0Ry0iAfS570nAkZPMKNXSgX08JIxOrJxB5ZysWoF0zIoW2uO+MRimFixHKJE7hc
+	3a9N2UI7DkDPKcIrSEHQwDlNOmTlaJRzk3TKgm1PsbGnC+DhgDAwymSgbN5JtnSBpcLrjJTpmRqWn
+	YVgh85fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcqye-00000005kBx-0igF;
-	Sun, 13 Dec 2026 21:19:28 +0000
-Received: from mail.toke.dk ([2a0c:4d80:42:2001::664])
+	id 1xcsEo-00000005oaw-0xDh;
+	Sun, 13 Dec 2026 22:40:14 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcqyZ-00000005kB1-1zFi;
-	Sun, 13 Dec 2026 21:19:26 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1797196753; bh=u/v2RpLn/rSBFu7vKSqQ0mjIM7gGrcj2ptXMZc5IIRQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=unH5g9ILCGaxbG+08jyQ/6fgmkKH7lq3U+vyxpUER8xIoG4yljVPbfT+AP4uKyMpP
-	 mR/9vrfpMaHniYdx7nXP7Vy0u29Dn+V+FUvbLDddJ34GDGQOhbDGeC3AkbjvRa0y4f
-	 UCsIzbPhZxNTOe2uPbvSpMk+L621IidDlpOiS7PkQZNOZnygl7REHbLOOJsADRQUY8
-	 wXsMsmMsP8DEml+2hFo+nn5h0z66NrnzDxKn4A7YFLVUAOXccxuUFNjBagXGjK9uan
-	 mHSW+0h04SB5Cs2jTDGtIOO/JxWct85u8Z72JilFSvazcKMVyf3nDq3TKYtTdth+2z
-	 8fn/dhSXod/Ng==
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-To: Sven Eckelmann <sven@narfation.org>
-Cc: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
- Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
- <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
- Johnson <jjohnson@kernel.org>, Loic Poulain
- <loic.poulain@oss.qualcomm.com>, Johannes Berg
- <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
- <bk@simonwunderlich.de>, Harshal Gohel <hg@simonwunderlich.de>
-Subject: Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan
- / IQ capture support
-In-Reply-To: <2085841.yKVeVyVuyW@sven-desktop>
-References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
- <87bj6rsrtp.fsf@toke.dk> <2085841.yKVeVyVuyW@sven-desktop>
-Date: Sun, 13 Dec 2026 22:19:13 +0100
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <875wwwswtq.fsf@toke.dk>
+	id 1xcsEk-00000005oa5-1eu9
+	for linux-mediatek@lists.infradead.org;
+	Sun, 13 Dec 2026 22:40:13 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 225E64E419A4;
+	Sun, 13 Dec 2026 22:40:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
+	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
+	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
+	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
+	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
+	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
+	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
+	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
+Date: Sun, 13 Dec 2026 23:39:58 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
+	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
+Message-ID: <20261213223958f0b42b34@mail.local>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_131923_983000_3E7F7861 
-X-CRM114-Status: UNSURE (   9.11  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261213_144010_761617_D378A281 
+X-CRM114-Status: GOOD (  30.46  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,37 +82,190 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sven Eckelmann <sven@narfation.org> writes:
+On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> The MT6685 RTC differs from the MT6397 family in a few ways:
+> - its year counter starts in 1968, as set by the vendor software that may
+>   share it, instead of 1900;
+> - the alarm status in BBPU must be reset before the next alarm can fire;
+> - in one-shot mode, the alarm enable is cleared before the alarm
+>   interrupt status latches, so the alarm never raises an interrupt.
+> 
+> Add SoC data for these.
+> 
+> No functional change for the existing PMICs.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
+>  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
+>  2 files changed, 51 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index 5bac0836f4fe..840617635640 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
+> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
+>  	return ret;
+>  }
+>  
+> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
+> +{
+> +	int ret;
+> +
+> +	if (!rtc->data->reset_alarm_status)
+> +		return 0;
+> +
+> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
+> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return mtk_rtc_write_trigger(rtc);
+> +}
+> +
+>  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
+>  {
+>  	struct mt6397_rtc *rtc = data;
+> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
+>  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
+>  				 irqen) == 0)
+>  			mtk_rtc_write_trigger(rtc);
+> +		mtk_rtc_reset_alarm_status(rtc);
+>  		mutex_unlock(&rtc->lock);
+>  
+>  		return IRQ_HANDLED;
+> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
+>  	tm->tm_mday = data[RTC_OFFSET_DOM];
+>  	tm->tm_wday = data[RTC_OFFSET_DOW];
+>  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
+> -	tm->tm_year = data[RTC_OFFSET_YEAR];
+> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
 
-> On Friday, 11 December 2026 17:30:26 CET Toke H=C3=B8iland-J=C3=B8rgensen=
- wrote:
->> Benjamin Koerner <bk@simonwunderlich.de> writes:
->>=20
->> > This patch has been tested on a board using the MT7988A SoC and MT7996
->> > Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
->> > necessary). However, the patch should just work fine in the normal
->> > kernel tree.
->>=20
->> How did you test the affected ath drivers?
->
-> The ath drivers only seem to have naming changes which don't affect the c=
-ode.=20
-> Build test should be enough:
-[..]
+No, use start-year in your device tree.
 
-> # no output - no changes in .text, .data, .rodata, modinfo, ...
+>  
+>  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
+>  exit:
+> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
+>  	data[RTC_OFFSET_DOM] = tm->tm_mday;
+>  	data[RTC_OFFSET_DOW] = tm->tm_wday;
+>  	data[RTC_OFFSET_MTH] = tm->tm_mon;
+> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
+> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
+>  
+>  	mutex_lock(&rtc->lock);
+>  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
+> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
+>  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
+>  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
+> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
+> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
+> +		      rtc->data->year_offset;
+>  
+>  	tm->tm_mon--;
+>  
+> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
+>  				(tm->tm_mon & RTC_AL_MTH_MASK));
+>  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+> -				(tm->tm_year & RTC_AL_YEA_MASK));
+> +				((tm->tm_year - rtc->data->year_offset) &
+> +				 RTC_AL_YEA_MASK));
+>  
+>  	if (alm->enabled) {
+>  		ret = regmap_bulk_write(rtc->regmap,
+> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+>  		ret = regmap_update_bits(rtc->regmap,
+>  					 rtc->addr_base + RTC_IRQ_EN,
+>  					 RTC_IRQ_EN_ONESHOT_AL,
+> -					 RTC_IRQ_EN_ONESHOT_AL);
+> +					 rtc->data->alarm_no_oneshot ?
+> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
+>  		if (ret < 0)
+>  			goto exit;
+>  	} else {
+> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+>  	rtc->regmap = mt6397_chip->regmap;
+>  	mutex_init(&rtc->lock);
+>  
+> +	ret = mtk_rtc_reset_alarm_status(rtc);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
+> +
+>  	platform_set_drvdata(pdev, rtc);
+>  
+>  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+>  	device_init_wakeup(&pdev->dev, true);
+>  
+>  	rtc->rtc_dev->ops = &mtk_rtc_ops;
+> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+> -	rtc->rtc_dev->set_start_time = true;
+> +	if (rtc->data->year_offset) {
+> +		/* 7 bit year counter starting in 1900 + year_offset */
+> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
+> +						   1, 1, 0, 0, 0);
+> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
+> +						   12, 31, 23, 59, 59);
+> +	} else {
+> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+> +		rtc->rtc_dev->set_start_time = true;
+> +	}
+>  
+>  	ret = devm_rtc_register_device(rtc->rtc_dev);
+>  	if (ret)
+> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
+> index 0f43ae61af52..019e473d6b09 100644
+> --- a/include/linux/mfd/mt6397/rtc.h
+> +++ b/include/linux/mfd/mt6397/rtc.h
+> @@ -15,6 +15,8 @@
+>  #include <linux/rtc.h>
+>  
+>  #define RTC_BBPU               0x0000
+> +#define RTC_BBPU_PWREN         BIT(0)
+> +#define RTC_BBPU_RESET_AL      BIT(3)
+>  #define RTC_BBPU_CBUSY         BIT(6)
+>  #define RTC_BBPU_KEY            (0x43 << 8)
+>  
+> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
+>  
+>  struct mtk_rtc_data {
+>  	u32                     wrtgr;
+> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
+> +	int                     year_offset;
+> +	/* The alarm status in BBPU must be reset before the next alarm */
+> +	bool                    reset_alarm_status;
+> +	/*
+> +	 * In one-shot mode the alarm enable is cleared before the alarm
+> +	 * interrupt status is latched, so no interrupt is ever raised
+> +	 */
+> +	bool                    alarm_no_oneshot;
+>  	/* Spare bytes, if not the ones of the alarm registers */
+>  	const struct mtk_rtc_spare *spares;
+>  	unsigned int            num_spares;
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
-Yeah, totally fine, but as you say, please include this in the commit
-message.
-
-pw-bot: cr
-
--Toke
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
