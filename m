@@ -2,62 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F18606A32C
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 11:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83968606A327
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 13:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nn5z1EAJ;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QfS61BTn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYX6caLU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=; b=nn5z1EAJTea96u
-	RBDoxeusozX+X0qTkPP+FO3DUv3ekpHiEYxy9iDnw3qEf52eGeZ+R6t3o5a9VFC/Utc+S3ohTn2vc
-	hz/ixD6plSbP1fjlQB56gQX8peb55NDB5NQ/3YNKs19aymT5mEjupAnx/UmtAEgG696o5WYWB14tK
-	unn5JQXAxDwDV6jBqz93R5v1DVmGnTxtz1vA11DABAB+BIkk0nqw6TenPwg4wxmvGUr6qmlTwy+kx
-	P3CP59PJCr+0/lViaZ7KnitI6igLV8Tem9hx/9jQvPK+yPboMBb7ZD5YbXrdRTqqZNGoT/nJRIjVf
-	VtesGyZo5fi/EulARsEg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=; b=QfS61BTnKraryFJzVfjK149GoD
+	oY0ERo12bA6vKh74c8heXp70/81zjAQdL8At9FgfbDsNVupVZxSfz8eSeZfm/pW1s0hkG2G552frU
+	FP0pdvK9OQOMCou8PCdY/kedgrplzyIPv31zdvzAWvVbDhESWXb2MNVtq8MlqqHGpf6JMPZE/SNk3
+	Y62iqIsylJBRwrKgdw2YjZBjlk+g0O7gxwC/myHh4UyVIyV3V1kr1lcHBtiWv8E6vwjWX5noMIHO9
+	v9Q5hftHLRXsZ6RTqAPVaySU0pM14ea9E2uR6PPFcX1+0nNwpnL+Vn93b0lNuPwjWQ86ahz9lSOPG
+	F9NxEgbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xci7u-00000004mhG-04aG;
-	Sun, 13 Dec 2026 11:52:26 +0000
-Received: from mail-43103.protonmail.ch ([185.70.43.103])
+	id 1xcjiz-0000000500o-0JKR;
+	Sun, 13 Dec 2026 13:34:49 +0000
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xci7r-00000004mfP-0XIy
+	id 1xcjiw-00000005007-47Yh
 	for linux-mediatek@lists.infradead.org;
-	Sun, 13 Dec 2026 11:52:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797162739; x=1797421939;
-	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zTHv+3LUvvOSepcmkpDKuKbW3Xm7pCYijabPO6adjaWk3qsxnBsiOnTaBs0YMlw2q
-	 HAuIABSmhjjWMOVTo3YMV5Q0xdLGVZGlY9A6N7HzFU5ILs84CZmiw35bBFtMWpWwfE
-	 mxzTnZSbWm3CYJyo6OOgEjA1VMmrLnArTEHWi2igz2ard3utarpOHlLqX/l0gbM7aC
-	 5CN3H399zbytQWOKK2xwzATuUHGMDD8zHOBlRBYQFDR4rbZhoLIXWU2zLF4VSutJMA
-	 QU+NwkMcHkVZWyORr+m4G5tGslLaSa5/6dwUI+jICXOaogSZVekIr6ccJwwjv40a56
-	 LL+AM7DBK601g==
-Date: Sun, 13 Dec 2026 11:52:13 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 11/11] usb: typec: tcpci: Add MediaTek MT6375 driver
-Message-ID: <N2RpiPqbcNrJKTTljHv8_9FgeisZFpuMkHlUr3RqG3VUpr1kes5V4nPeeYo5FbE_3V3I_14jsr_0lN2CtLhi1RSEjeBsmpqsIM1h5DIiPSs=@protonmail.com>
-In-Reply-To: <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com> <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5a2896280eb74e07cd5bbb19adf6c2b546b5d03c
+	Sun, 13 Dec 2026 13:34:48 +0000
+Received: by mail-pj1-x102a.google.com with SMTP id 98e67ed59e1d1-3b9052c9fb9so105526a91.3
+        for <linux-mediatek@lists.infradead.org>; Sun, 13 Dec 2026 05:34:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797168885; x=1797773685; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=;
+        b=dYX6caLUYR8pYH3Mhdc288YZqchvegL3zmzAFMDVuS66WVUGyXy/iYru4Bf8VwsHJ8
+         i4y33ZsNI6Llnp1P5xU8ZOLJ8r7X+aA54+GCQG8z3APFi26exrliNwrzObr3QyPYevjb
+         TPazpci5vhjTovQ8GGeHogndZrbVRqyqta6ez+cqQ92Ujc/AfcF3h0IhXmmK1WXEyOt0
+         Ng4D2k+zoi7RVXr5yPG55BISn0sEv1MiBrAWVuFLay+IjbON6paBaw4eSEoh5i3OQJuL
+         Bh+qvGBNG/Sg4uRwdGpmWJl3Gb5XHQiCU0YBkX1qK9yDDfXBrN9OH007GC/1SbOl1MGC
+         gt9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797168885; x=1797773685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Li59MARWt9BF9CJFQ4h8vFacZa07cVtN9bindH01Riw=;
+        b=LoNcs/yN3CDp6T087O5BeJrYFPR0o0mwnYPXsZXiaOUS7dYsyP0IrT4FKgMxB93Pv3
+         nC2Zv3Q990ZqOdDjobmc3rIW564vs0jlbIvYvLPACkHq+gVJDfuGSmphg0Qp3Eyi7JvW
+         pXAcIPgOQouBlQbO3TERD+QWkAB16nJpQoYA5Fn3zSLP0jpmvgaCyIKS06GZ9MoDbi/Z
+         Mk7dIH9UlfmHhVgY/y3s4bas7v32uvNBeXXkUvUcEgFFjJzuuLVMOlWSKWl8TfppgqLD
+         /Mc0agnxWIgH+WK+c8TjBbupd734eRFqH2ysWJwPCfyR12g0JVyMllIcoWQdnQGRiB4H
+         xVuA==
+X-Forwarded-Encrypted: i=1; AL+hErEyZG8QCfEBWzg9l9mTvNF0ger+bZGHUjW0ex31Eu7BEhPLO7Y1pMKQXEmHay5T/VWVdU54AH7B/CzfVgai/Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uELk1K6VcmpnLMwOic7SQYaex8Oj2eqtORCgsKobrEHYOpIYV8a
+	/jj5CskG770zPxU7KNdq3lcs6bHzWOAC7ndUYZ24lvstpGNxYyf7DoIKqoDViQ==
+X-Gm-Gg: AZFdTZdMOYRxsItSdzYtS8h3VsWHG8JjIopgXlIhZTAGZBG8L9aJcOv1RjIdVc5gVmr
+	vlrkxJp7Ds5PlFNHpaIKlYWnkdNthWyqdTJCYudokTm8BHqg09jUla+XpY8uBwPBLq4GLCqok26
+	G7cou/k1gofj2Ly6xkJXznihBh22bJClLaWBXOlMRxyotlV2UH04WNUB6FTJQaTyQuGiciIKizR
+	+c3fTQngTexLUPEu0TEzXSk3FoGi6qIZOO2xgfC03UwV3rQVknAZ88nNmdV2+WNtdkwdmTaJcS6
+	MnU5I4ckm+FYVNydrm9ve/WwyDOiEMfLgIjEBRsgqnUcFtMdsRf3yTNJPhEzuNh+1hQHT/EK+1j
+	lWUkozmvB1ZqF06C69ZT63Nx/alQ10NCsm+QTbXweIcRhfLxCUWoiNIAXHP+2lHNMkmQ7kpFkTc
+	Oy7ssX3knR9EcyLahiEQWJT/KIZsTEEauNdZz5etBhQPOMj/D+N3QzWHMYR3YuevKRf1Gv6uP5M
+	rW6jPkerHs3i/WTG9PUXTYp62TmKrQXaABvm+t9l3BY1+mT2g969/moafjBHVVPMNlrnKTDC3u+
+	qOlgLdWL9bu8cZaeaBNfpv1viH8NZoAbxpJnai8iCeepeABp0RDL4rvhKs1iZzMapMuc4oYIFFp
+	x/pDxXVi7cRh3rLuwpLeJeA==
+X-Received: by 2002:a17:90b:1d43:b0:3b8:b825:eaa6 with SMTP id 98e67ed59e1d1-3b8e05c199bmr3217113a91.23.1797168885486;
+        Sun, 13 Dec 2026 05:34:45 -0800 (PST)
+Received: from 192.168.0.11 ([2001:e68:5474:eac4:d039:4f6f:f988:cf5a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm11990117a91.0.2026.12.13.05.34.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 05:34:43 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Mattijs Korpershoek <mkorpershoek@baylibre.com>,
+	linux-input@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Dracen W <dracen1111@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Input: mtk-pmic-keys - fix MT6358 TOP_RST_MISC bit definitions
+Date: Sun, 13 Dec 2026 21:34:33 +0800
+Message-ID: <20261213133433.19460-1-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_035223_322739_F23C63FA 
-X-CRM114-Status: GOOD (  10.05  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261213_053447_024884_07175DA3 
+X-CRM114-Status: GOOD (  10.50  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,53 +105,69 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 13th, 2026 at 10:38 AM, Venkat Yadlapati via B4 Relay <=
-devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+On MT6358, the long-press reset control bits in MT6358_TOP_RST_MISC (0x14c)
+differ from MT6397:
+  - RG_HOMEKEY_RST_EN is BIT(8)
+  - RG_PWRKEY_RST_EN  is BIT(9)
+  - RG_PWRKEY_RST_TD  is GENMASK(13, 12)
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> Add a driver for the TCPCI compliant USB Type-C port controller of the
-> MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
-> register setup of the MediaTek downstream driver.
->=20
-> It also implements the BC1.2 detection of TCPM with the detector of the
-> MT6375, during which the USB2 PHY hands it the data lines.
->=20
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+mt6358_regs mistakenly reused the MT6397 bit definitions (BIT(5), BIT(6),
+GENMASK(9, 8)). As a result, programming the default timeout (0) into
+GENMASK(9, 8) inadvertently cleared the real RG_PWRKEY_RST_EN (BIT(9))
+and RG_HOMEKEY_RST_EN (BIT(8)) bits on every boot, disabling hardware
+long-press reset even when mediatek,long-press-mode was enabled.
 
-...
+Define and use the proper MT6358 TOP_RST_MISC bitmasks in mt6358_regs.
 
-> +=09/*
-> +=09 * Not "vbus": i2c-mt65xx looks up a "vbus" bus supply, and the regul=
-ator
-> +=09 * core also searches its child nodes, which would make the I2C bus w=
-ait
-> +=09 * for the regulator behind itself.
-> +=09 */
-> +=09priv->vbus =3D devm_regulator_get_optional(dev, "otg-vbus");
-> +=09if (IS_ERR(priv->vbus)) {
-> +=09=09if (PTR_ERR(priv->vbus) !=3D -ENODEV)
-> +=09=09=09return dev_err_probe(dev, PTR_ERR(priv->vbus),
-> +=09=09=09=09=09     "Failed to get the OTG regulator\n");
-> +=09} else {
-> +=09=09priv->tcpci_data.set_vbus =3D mt6375_tcpc_set_vbus;
-> +=09}
+Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dracen W <dracen1111@gmail.com>
+---
+ drivers/input/keyboard/mtk-pmic-keys.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-This is i2c driver bug, not something you should work around here.
+diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+index 6f14318f3..422a1f429 100644
+--- a/drivers/input/keyboard/mtk-pmic-keys.c
++++ b/drivers/input/keyboard/mtk-pmic-keys.c
+@@ -29,6 +29,10 @@
+ #define MTK_PMIC_MT6331_PWRKEY_RST	BIT(9)
+ #define MTK_PMIC_MT6331_HOMEKEY_RST	BIT(8)
+ 
++#define MTK_PMIC_MT6358_RST_DU_MASK	GENMASK(13, 12)
++#define MTK_PMIC_MT6358_PWRKEY_RST	BIT(9)
++#define MTK_PMIC_MT6358_HOMEKEY_RST	BIT(8)
++
+ #define MTK_PMIC_PWRKEY_INDEX	0
+ #define MTK_PMIC_HOMEKEY_INDEX	1
+ #define MTK_PMIC_MAX_KEY_COUNT	2
+@@ -110,13 +114,13 @@ static const struct mtk_pmic_regs mt6358_regs = {
+ 	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =
+ 		MTK_PMIC_KEYS_REGS(MT6358_TOPSTATUS,
+ 				   0x2, MT6358_PSC_TOP_INT_CON0, 0x5,
+-				   MTK_PMIC_PWRKEY_RST),
++				   MTK_PMIC_MT6358_PWRKEY_RST),
+ 	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =
+ 		MTK_PMIC_KEYS_REGS(MT6358_TOPSTATUS,
+ 				   0x8, MT6358_PSC_TOP_INT_CON0, 0xa,
+-				   MTK_PMIC_HOMEKEY_RST),
++				   MTK_PMIC_MT6358_HOMEKEY_RST),
+ 	.pmic_rst_reg = MT6358_TOP_RST_MISC,
+-	.rst_lprst_mask = MTK_PMIC_RST_DU_MASK,
++	.rst_lprst_mask = MTK_PMIC_MT6358_RST_DU_MASK,
+ 	.key_release_irq = true,
+ };
+ 
+-- 
+2.56.0
 
-You can apply my patch [1] to fix this behavior.
 
-[1] https://lore.kernel.org/linux-mediatek/20261121-6768-i2c-v1-1-98d51691f=
-d8d@protonmail.com/
-
-Best regards,
-Roman
 
