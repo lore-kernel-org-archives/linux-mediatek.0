@@ -2,88 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD8E606A31D
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3F0606A31D
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LBNXNMIT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbaHmw7G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IKO89jBY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc92SspH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eeTqG1lV2DTr7QWFaOevqRW7DhC+zlKKqax8nBmb/fI=; b=LBNXNMITFHMBdVKr8yqDQm+jot
-	bUeIG+d5OO3UalAddLjadBQlCiJURLOjQAbOoC4VXOwVhpKH/c/21ZZdrv3TlHU03WKHdxS3qU1lf
-	zdZcOuRuXQFyKsW6sLIGgJapSlgEpNCgNzBsLBL+iGPPDZ5ByeUnIvMOhqmw0LOFXAB3z7TmsYpS3
-	sec9VyCwaT+bIPXS90Q4zSmxxfZhO6voKTP16m0vPnz8EdC193LOJkODSAldzybPHqi1xCrC+wx2e
-	YqzEgsqS+gvnTuh33iiZJ1HXqTnjfmSNBtxlnqZcPFJW457vxZm60gL+8b1mWsX32BijA6QGJTIXa
-	Qia0r5Nw==;
+	bh=lAsIhF66M+ea1gQtifpSJFOo2lQQezVqyUiP7Q6WmB8=; b=IKO89jBYzLOJzU15Z1ZNKDORa/
+	Ju8W/vY3gOHaFZ6hxTwhb+4GA7nrG3QXqGzIPvaRtHSZsYJ8nUnD0NVkNbBCGSaIfL0bCgfRV7Bbv
+	ol/nzMczdyT77UqkvnH4hnUBsRr6N3qcrnrJ7qCzgG5usp1/LoEWcSFuANUpK4yPzpZ05EvTzB9db
+	OhWZI9vRDge+ol2MDs+cDoIsY9/gYdzbNiAAsTlo4fVnzn576T6seSqPVilrxef/3p1I/7glwu+VG
+	AC0OCtMOXg/QXrcloeAQVVt03GP2nQQ0P5ouFW/zF/+GetYBRxGn+rgmkv4WGUOZ09sIWikR5Cv5e
+	Vq5MskKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf5K-00000004FzG-3mhA;
-	Sun, 13 Dec 2026 08:37:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcf5b-00000004GHp-0TXN;
+	Sun, 13 Dec 2026 08:37:51 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2E-00000004BGr-2TqQ;
-	Sun, 13 Dec 2026 08:34:22 +0000
+	id 1xcf2F-00000004BID-0wm4;
+	Sun, 13 Dec 2026 08:34:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0685D61432;
+	by sea.source.kernel.org (Postfix) with ESMTP id D6AE44051B;
 	Sun, 13 Dec 2026 08:34:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150861;
-	b=TPt8BRvBTv/ai+ZJBgE2aUOPCTVkNHX306mgCcsGEQb8D0ZpKH2QeBrc0NtnVjVeOaDF
-	 pZUIcgrDvHfBZuhHxrOYesuvwoPGLc0QPziGdAla7mgUKABTZQr2nDvmHv284AcjNxIVc
-	 s18GAafxF/fhpnRnNke22B7tI34vOXc7rcYQ6g4eicSAoDpMSVwpeE8TBp8X7RMKkXadz
-	 rRmC+OuLH/AEEqL2SbHe/LRjafc109hTApop1XE36T5Wo1V9yWGevqxkeV6SotRscXyjH
-	 p3Q5lwWJWGl3h8MjPu7q3NLhThD9J00/juZRF5yQKFVQTIqJtV5YpW5xl1k45NZZ/YA==
+	t=1797150862;
+	b=ZJJLrcMkFAvwLfzdOJ1k9cOMZoOZA/VEl5b3plgyD9B0+Gu1wg0aZWtiy8zg+pd4ymYC
+	 4dG6naBrB3/OhRCV6D8EMzaMuKnUKKTx5qCmav9/Y2evV194lNrZtG2XFstqX5oj8jhMg
+	 pygmRefNhbRdPaCAT4eiAUAvT1ZuNKWaj/9C2zlFfFeqFZkS53xMWAbVVJzLjZEfhzUPG
+	 BXU1Mhj/55brqn5GPaz7Hx49Onmu6HaXx0C0QmrAGMIUOX3MyZ9vi7gmTDzYurRKhTg14
+	 qpOGURHY88VKhMIsR5ERM6VBQvc54a/cBHRqsyAi9m0RVmGFzR0fOl0da8ULRhgT6Kw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150861;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eeTqG1lV2DTr7QWFaOevqRW7DhC+zlKKqax8nBmb/fI=;
-	b=HmIWqlCOGwC7JfLdiKVD7HHJ85hQsYsbDN+sTi8m8snZQtPcvJCPFFFxKbKT0souVb2E
-	 Mdb8WEBj2ES0ood4LNUNQ3+QGEJw80y7rymScPw9mRAfRgAftgTBjXqHvJ5aBpmVpLHuj
-	 TVOnrZ45/iuGzrfx6DY1ls+wLUhDeZ96ZMYeIVAak3/0Ja/tGKxgGW5mrbd5Oc34wOQKH
-	 4550y/EYTI5Ylfvz4MzoYc7kPR7yXcIad6R+IkgU9qdFyDCfCpXZ+n7y5viU5f2c5ViPm
-	 NJo3FI/1t9RUW5cdC+cxFfm+GQyFtCO0dj0yMzFKAY9H/sR2z0qgGwIfdp2bK7/DIKQ==
+	c=relaxed/relaxed; t=1797150862;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lAsIhF66M+ea1gQtifpSJFOo2lQQezVqyUiP7Q6WmB8=;
+	b=Cflu+TaqMryKyEcdVki+xeb28roKT0tph182yKDaAUVgpMoK7Axh8+VpV+IXxAgDR5aE
+	 z860NUwf34zM8I5y46GkdmyM5WaCefva9mkc1qhnPXg3YlsOrX97mKy2BVbPaSl0Iirhu
+	 qLDdwpi4Er/ptLlfedk0/IWTUen77z5WE/rT1FhYbXgP+5rHmOccar3VZ9jCJHfZWMfLT
+	 j6f4MqgMhkPaVPIDs1lV0fpe6Nb+e0EB3G1y8056i19YeuEJ5TAhT7iaBtDqaYqaN+iv4
+	 tOIwaH9/IhAekR/m4wip/yHy2uNl4U+F+kw2F+v/RrSmdrCdMMCE5ow6jhBo5h/0RrQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 974391F01568;
-	Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 410EF1F01563;
+	Sun, 13 Dec 2026 08:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150861;
-	bh=eeTqG1lV2DTr7QWFaOevqRW7DhC+zlKKqax8nBmb/fI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dbaHmw7GxfcFmh2yqN6lZoHBGb/3P5ZVvcEYyHG7utiRpjdtHZGDozM5aPwngAgFu
-	 6omFLvzaG9vzgWGY4G1nXLCio75hjCnPtqoKYZm9/J0lg0zbrwltMxSv3s159TRHNF
-	 DS/Y0eM0qKFEABl9hf+kiagKNweFyJ3DqgV4fnr5an5w7NHxfMVM9AWWkdqhhCsACl
-	 CkydZhhJtdw5Kre3jdwjuqbtAwNrQFloYDC7+MznFbHQFqxdiIuHefxnWPW1pCpTtl
-	 K/M6rCM2OhQiV+MXwfCj+m3eRO88NKkcaV9IA3ieMpbPJKshkrRkgKZ5L7AmIo4pWG
-	 zcamRXwHlZTDw==
+	s=k20260515; t=1797150862;
+	bh=lAsIhF66M+ea1gQtifpSJFOo2lQQezVqyUiP7Q6WmB8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Rc92SspH+0XiHEu4vA6u3/hqRnh/vTCEKIQ998UfOwwb++FfCx8hXjOo5U9YdrXRE
+	 3edIYlTqdGM9xn3vC+pZj8pYaF2n+3mm4l+Xt/qL5nbwHtqgwvDQR4LDztMBw/9qd/
+	 O34rhW3iXMYGUmbQD3C22sVu2JMxQiTEB7pVUcq4ClubikUZyQeciRa4RBo4Z002oC
+	 SnEn0bKkdHsR7MefNyHRxVJPLGN1XqYrXBNh1cHLSO1jrgIlZweiBE+m8DwrcSdeS3
+	 aR6TJrWkAugXOHFeWS+wnjAAq5KXPZA6l0SPRToBiYwLBuYVLAY6k6bra7eag88XK+
+	 tSQ5pLnmpk11A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24E9053317;
+	by lkml.kernel.org (Postfix) with ESMTP id C2DF753357;
 	Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH 0/3] Input: mtk-pmic-keys - Add MT6363
-Date: Sun, 13 Dec 2026 14:04:18 +0530
-Message-Id: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
+Date: Sun, 13 Dec 2026 14:04:21 +0530
+Subject: [PATCH 3/3] Input: mtk-pmic-keys - Add MT6363
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM3QpAQBCG4VvRHNsy6y9uRQ5Yg6HQDiK5d4vDp
- 77vvUDIMgnk3gWWdhaeJwf0PTB9NXWkuHEGHegENYaqeudqpFMURnFmqA5SbCNwh8VSy8cXK8r
- fstUDmfUtwH0/TlIv124AAAA=
-X-Change-ID: 20261213-aries-keys-1459ceb071f4
+Message-Id: <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
+In-Reply-To: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -95,16 +92,17 @@ Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150858; l=1215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150858; l=2711;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=dA64/HK4rFzBgiPhEOkiEIVpa/BSsu/WL8E8eZEgWbQ=;
- b=1hDE/EtGnWfxNvzr7ZYKOnYsR3Jtn5CmQytMPlxuyYLnHgMS89JZk5yMfS6bNs7nkN4ro4Atw
- ZOeWMS1S6ULDVKOAKR2cF1zRc06nPzA6iPOByLzHMAoDNiJW90ZY/hP
+ bh=3JToCrNhfU7y8Uqz4e95JVke784i86SBmuf369Hdx9E=;
+ b=dkzRBa6DHVaM6/8IPpG0Iz1TjSPh6LlHRRTfw4wkjZEL0amppAz/zvDalsRq9ui+tJ5vOU4jL
+ xzureQL6xnBD8FfZVh+fM1GCbQTX2SBSqFuObbcRe5KICLBLkO8FTTY
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,36 +122,91 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the keys of the MT6363 SPMI PMIC (power and volume up on the OnePlus
-Pad), after telling press from release by their interrupt, which the
-slow SPMI status read can't do reliably.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6363 keys are a child of the MediaTek SPMI PMIC MFD, which isn't
-merged yet (AngeloGioacchino Del Regno's series, v12). These patches
-build and apply on their own.
-
-Tested on the OnePlus Pad, including power key wakeup from s2idle.
-
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+Add the keys of the MT6363 SPMI PMIC. Its parent is a plain regmap
+device rather than an MT6397 MFD. The long press reset is configured by
+the bootloader and left alone.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Venkat Yadlapati (3):
-      dt-bindings: input: mediatek,pmic-keys: Add MT6363
-      Input: mtk-pmic-keys - Tell press from release by the interrupt
-      Input: mtk-pmic-keys - Add MT6363
+ drivers/input/keyboard/mtk-pmic-keys.c | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
- .../bindings/input/mediatek,pmic-keys.yaml         | 28 +++++++++++++
- drivers/input/keyboard/mtk-pmic-keys.c             | 48 +++++++++++++++++++---
- 2 files changed, 70 insertions(+), 6 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-keys-1459ceb071f4
+diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+index 401e7143185e..a2541851cb19 100644
+--- a/drivers/input/keyboard/mtk-pmic-keys.c
++++ b/drivers/input/keyboard/mtk-pmic-keys.c
+@@ -56,6 +56,7 @@ struct mtk_pmic_regs {
+ 	u32 pmic_rst_reg;
+ 	u32 rst_lprst_mask; /* Long-press reset timeout bitmask */
+ 	bool key_release_irq;
++	bool parent_regmap; /* the parent is a plain regmap device, not an MT6397 MFD */
+ };
+ 
+ static const struct mtk_pmic_regs mt6397_regs = {
+@@ -134,6 +135,23 @@ static const struct mtk_pmic_regs mt6359_regs = {
+ 	.key_release_irq = true,
+ };
+ 
++/*
++ * MT6363 (SPMI): long-press reset is configured by the bootloader in
++ * STRUP_CON11/12 and left alone (pmic_rst_reg = 0).
++ */
++#define MT6363_TOPSTATUS		0x1e
++
++static const struct mtk_pmic_regs mt6363_regs = {
++	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =
++		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
++				   0x2, 0, 0, 0),
++	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =
++		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
++				   0x8, 0, 0, 0),
++	.key_release_irq = true,
++	.parent_regmap = true,
++};
++
+ struct mtk_pmic_keys_info {
+ 	struct mtk_pmic_keys *keys;
+ 	const struct mtk_pmic_keys_regs *regs;
+@@ -164,6 +182,9 @@ static void mtk_pmic_keys_lp_reset_setup(struct mtk_pmic_keys *keys,
+ 	u32 value, mask;
+ 	int error;
+ 
++	if (!regs->pmic_rst_reg)
++		return;
++
+ 	kregs_home = &regs->keys_regs[MTK_PMIC_HOMEKEY_INDEX];
+ 	kregs_pwr = &regs->keys_regs[MTK_PMIC_PWRKEY_INDEX];
+ 
+@@ -306,6 +327,9 @@ static DEFINE_SIMPLE_DEV_PM_OPS(mtk_pmic_keys_pm_ops, mtk_pmic_keys_suspend,
+ 
+ static const struct of_device_id of_mtk_pmic_keys_match_tbl[] = {
+ 	{
++		.compatible = "mediatek,mt6363-keys",
++		.data = &mt6363_regs,
++	}, {
+ 		.compatible = "mediatek,mt6397-keys",
+ 		.data = &mt6397_regs,
+ 	}, {
+@@ -348,8 +372,13 @@ static int mtk_pmic_keys_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	keys->dev = &pdev->dev;
+-	keys->regmap = pmic_chip->regmap;
+ 	mtk_pmic_regs = of_id->data;
++	if (mtk_pmic_regs->parent_regmap)
++		keys->regmap = dev_get_regmap(pdev->dev.parent, NULL);
++	else
++		keys->regmap = pmic_chip->regmap;
++	if (!keys->regmap)
++		return -ENODEV;
+ 
+ 	keys->input_dev = input_dev = devm_input_allocate_device(keys->dev);
+ 	if (!input_dev) {
 
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
 
