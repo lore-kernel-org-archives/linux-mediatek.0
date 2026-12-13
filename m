@@ -2,61 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB72606A31D
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 04:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A589606A338
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 04:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cwJ7CI6Y;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=eXkHr3dv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BILeF/56;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATpGkkes
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vjAFGQT+JRcTMTWxzToullVfF+hzT75NoM0KkqJZoGo=; b=cwJ7CI6Y/C8xEltEEEiXEGIDDQ
-	z+OXq5RYxfL2oS0kNxyIf6+hTNfXjxNDAEoNyUZe/QE54hVm+l9TS0R8lLnS7K4XArhYIIfcwf2yw
-	WJGGOKSG0qOkBm3v5T7MQcx9vsGWfejm0gUzUX/FZegHGwZ9g25h92rtTK8Lu1HPPTl3DWXPUkfQA
-	xUWf2VLuEMZtCU5+dL6HfPEumayDPfJZHjMwFUen5PZyxEVMO8Jw3Rxrft91zcFs40JZdEbMBKWR7
-	Gb9e4wvWOc2oPownQoAcJpA2tP8vmmarVkb8MsqZEIi64RA3p+IirGTWL1aOpYX+IguEaXUB/GpO4
-	T4OjOlWw==;
+	bh=z1UoMD8ubwr38mvs1HnQlfAk0sf6mhi6xHQw5Re6yBU=; b=BILeF/56JxN+Ehnbj5t3kTiWCJ
+	68TWNtW5Tbbt0PjGmut1+wCO2NxPlOL8nheWY/XINJJ61NFavHrZOx7vGIYIjTD8psO+y1syEsnBL
+	g9wBqTsnVD1b3cejdJS0EJyead998G/HUU0nHUFwaS3gEgaurUFPhHEjiXTkELlFrFqVXNGHM75GQ
+	1ChZGsxGZJS2RhRIJ2rgB97M5JgovduZifcwlELsmfd4P5QylxQee+cFjbMSs8enmUnvk7lM0j9dS
+	ZdyDoZwtrBWg0ictkL/fMERLq70E7h44a/yjGvrpF/U41N01B2p/EmBDTYb8fkMN3d+mbqtEKKcdM
+	gNyoEzig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcbZY-00000003y0t-3E7E;
-	Sun, 13 Dec 2026 04:52:32 +0000
-Received: from mail-4398.protonmail.ch ([185.70.43.98])
+	id 1xcbav-00000003y3Q-0K3a;
+	Sun, 13 Dec 2026 04:53:57 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcbZU-00000003y0V-3un1
-	for linux-mediatek@lists.infradead.org;
-	Sun, 13 Dec 2026 04:52:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1797137538; x=1797396738;
-	bh=vjAFGQT+JRcTMTWxzToullVfF+hzT75NoM0KkqJZoGo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=eXkHr3dvi/sRBz54cnMF+53sBL0GP33ozQcTS+YjjdWBY3Rv/qrhjVAVtQqR8/+W7
-	 gPbmgGURE7pSrVHr7yjGm6A5qkxps3kApmMz+4uNEXcuMCn9IINAE50reeotxxwLK8
-	 qsM06oS7fImilneh9NCU0Pkonk7RSCRsF1bThT9dh8Y3mLenlcFtxARr/eYlL5UYbX
-	 h8cf2LOaMtovPoeRe5MFhzwLXBBBDmnAgW4YPYKBv6bqdKZeqdU/Ez4tDUGFGikE3H
-	 +M5z9rIaT8QBnzT8SJ5ofKeNRuZHyuXYU8W1WaKYYikFHQByf6XCFm3cWdWpbqQpvZ
-	 u0l7xFczwufPw==
-Date: Sun, 13 Dec 2026 04:52:12 +0000
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: [PATCH] wifi: mt76: mt7915: synchronize station removal with polling
-Message-ID: <179713752576.2937128.6699460396531023766@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 201d813cece1490ea76f6a17009c9bb98062d2a5
+	id 1xcbat-00000003y3D-1ppY;
+	Sun, 13 Dec 2026 04:53:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AA0E741FC6;
+	Sun, 13 Dec 2026 04:53:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797137634;
+	b=trfyethmXP5I+JPxWiQDJvFsjatWQmsdCxn3K5pDDVN6NLuwqRQKY9CEH1jBopKA8+6E
+	 DHeWS7qJbi1SE1dw4ezYLoavH1BGehLtJe0ZsNUh/fUqGm/xSbMkOKWJsxIUHBSefRDUH
+	 Rf4hD+FGeZ25CjPx9WUklV4OghYA22IoE0RL6EcyKF2l4bfTZ+hzW31sEa1lwF3rkxptm
+	 UVniPUV5xxEZiH8pDCSYsVeBzF2QBVWyzh2b9e2hW4gqogRbRza42Wuu21X8sN441Bkl9
+	 +WpAe42aPy2Bq/U/636sODXB9MWoedQX7NUGKngFq2eLYKNKB7iim8NPy99YVfi9t6A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797137634;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z1UoMD8ubwr38mvs1HnQlfAk0sf6mhi6xHQw5Re6yBU=;
+	b=czuHZPOcauSIcK/0ny29B8NyZ2R3l9L+2Bs938mbhaIpbS1mraBAfbz7XGbX8Fjngro9
+	 4o/O+EHBxZqkvh87ZUNUW2AJEJyGXDHPV82k1g0AjSaWzh9wcByRl6/Jj3Gn1WPH3j7dB
+	 dxbKcwqNX0c2lehtElopp8qC4Yy/Q9pfrTuW/F2rRYTtZhU3FSlU/Z/XuzMWs/fjyqGG9
+	 A322kAKl7f69HTdP/t50icx7h9am/QktIcSeyKa7yN7gN7AnS2q5w4oV6++weO9nASm5r
+	 UPDH68BLV0kADrG0UyNV3nujzZMa4+/ejp+yb5s3fzsRot0mutdYhlZJR7U8cwFHwvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DEFF31F01565;
+	Sun, 13 Dec 2026 04:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797137634;
+	bh=z1UoMD8ubwr38mvs1HnQlfAk0sf6mhi6xHQw5Re6yBU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ATpGkkesYvd8KXm9h2CAatd2MjpbnvQqLwCahSZcuKnMiFPOCWI5Oo9F6PFhYiBaT
+	 p6n4hraRzjTaPnYrbYcjXohViutgT8n9JlyLtaKTgIbpskhm/qTWxSFHGe/yhiNYic
+	 MyU47WS+6OBphTWOih9b6Y84/1D61Vemnk2FTHbZaKwCYg36HSLvtWxuRLWTwkYyk3
+	 w7qUrch+B0JezyXA2gz36ywPB+P3t0uY8zJG0QkF0fYOPxR+f8ZId+9hfCPqTiyKRk
+	 rFW3E9lIb9ykty1xGs2MyeWRWwKkPMxgks4E1JiiPd2VyuySV7AOk96DY2FTivWFoG
+	 g6S0QhfpPQGsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3BDB0531FF;
+	Sun, 13 Dec 2026 04:53:53 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 10:23:53 +0530
+Subject: [PATCH v2] spmi: mtk-pmif: Acknowledge RCS interrupts in the
+ thread handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_205229_657051_959AEA5C 
-X-CRM114-Status: UNSURE (   7.65  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-spmi-rcs-ack-v2-1-0a761dabc0b8@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBBEf4Xs2TVsiyZ48j8Ih1KKrAZKukgkh
+ H+3xbuHObzkzcwG4gI7gVu2QXALC/sxgjplYHszPhxyGxlUrq6kSKNJOso0MAYraOwrhqgkKsr
+ m0kEsTsF1/DlGq/rH8m6ezs5pKRk9y+zDerwulLy/BwshodZa6bbIC5c399X03p+tH6De9/0LS
+ of00MYAAAA=
+X-Change-ID: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797137632; l=4025;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=nUhVR22M23WPxdW2pYYXS/OxysNm6paW9tT5Mzlz3wI=;
+ b=kpUkQVq9a99gc1RNZ41oR8z6vsuIAY9B0Vl1yllqGRMUYLfhYHo6EzU78VChjxsxCNrjadXuz
+ +nPZwWZuUVqA3rHK4KCQaK/ZlrCuRPGmarnCYj4OvTVJHMWvVbdkk5J
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,84 +115,113 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt7915_mac_sta_poll() moves pending stations from sta_poll_list to a
-private list. It removes each station from the private list before
-dropping sta_poll_lock and continues to access its driver-private data.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Station teardown can run after that list deletion. In that case,
-mt7915_mac_sta_remove() sees an empty poll_list and returns, allowing
-mac80211 to free the station while the poller still uses it.
+The RCS interrupt handler never acknowledges the bank of a slave whose
+interrupt it handles in the SPMI_SLV_x_EINT registers: the .irq_eoi()
+callback that does it is not called by handle_level_irq(), used for the
+child interrupts when the RCS interrupt was added, nor by
+handle_nested_irq(), used since it became a threaded nested one. The
+bank stays set after the device driver has handled and cleared its own
+interrupt, and as the RCS interrupt is level triggered, it fires again
+immediately and forever. On the OnePlus Pad (MT6983), the interrupt of
+the MT6363 PMIC fired 100000 times in the first four seconds of boot,
+until the spurious interrupt detector disabled it, taking the power key
+down with it.
 
-The synchronize_net() between the mac80211 station removal phases does
-not close this race because the poller can enter its RCU read-side
-critical section after that grace period.
+Acknowledge the bank in the thread handler, before calling the nested
+handler, so that a request the slave sends while it is being handled is
+latched again rather than lost, and drop the unused .irq_eoi() callback.
 
-Enter the RCU section before detaching the global poll list, and wait for
-pre-existing pollers in mt7915_mac_sta_remove() before returning.
-
-The issue was found by static analysis.
-
-This race was reproduced as:
-
-  BUG: KASAN: slab-use-after-free in mt7915_mac_sta_poll
-
-Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chips=
-ets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7915/mac.c  | 4 ++--
- drivers/net/wireless/mediatek/mt76/mt7915/main.c | 3 +++
- 2 files changed, 5 insertions(+), 2 deletions(-)
+Tested on the OnePlus Pad (MT6983, MT6363 + MT6373 + MT6685 on the SPMI
+bus) on next-20261211, with the MediaTek SPMI PMIC MFD driver (v12) on
+top, converted to request its RCS interrupt as a threaded nested one: with
+this patch, the PMIC interrupts (power key, RTC alarm) work, including as
+wakeup sources from s2idle, and the storm is gone.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/=
-wireless/mediatek/mt76/mt7915/mac.c
-index b3d4abf6a9edd..95c30f1a06ea9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-@@ -102,12 +102,12 @@ static void mt7915_mac_sta_poll(struct mt7915_dev *de=
-v)
- =09LIST_HEAD(sta_poll_list);
- =09int i;
-=20
-+=09rcu_read_lock();
-+
- =09spin_lock_bh(&dev->mt76.sta_poll_lock);
- =09list_splice_init(&dev->mt76.sta_poll_list, &sta_poll_list);
- =09spin_unlock_bh(&dev->mt76.sta_poll_lock);
-=20
--=09rcu_read_lock();
--
- =09while (true) {
- =09=09bool clear =3D false;
- =09=09u32 addr, val;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net=
-/wireless/mediatek/mt76/mt7915/main.c
-index a03d89aabe809..7d5b9bc9d8673 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-@@ -896,6 +896,9 @@ void mt7915_mac_sta_remove(struct mt76_dev *mdev, struc=
-t ieee80211_vif *vif,
- =09if (!list_empty(&msta->rc_list))
- =09=09list_del_init(&msta->rc_list);
- =09spin_unlock_bh(&mdev->sta_poll_lock);
-+
-+=09/* Wait for a poller that moved the station to its private list. */
-+=09synchronize_rcu();
+I used an LLM-based coding assistant to help debug this and write the
+patch; I reviewed and tested it on hardware.
+---
+Changes in v2:
+- Acknowledge the bank before calling the nested handler, not after it,
+  so that a request sent while it is handled isn't cleared with it
+  (as the vendor driver does).
+- .irq_eoi() was never called, not even before b05a50e2bd26: fix the
+  commit message and point Fixes: at ab1b3469fc28.
+- Link to v1: https://patch.msgid.link/20261213-aries-spmi-rcs-ack-v1-1-33323d404e0b@yahoo.com
+---
+ drivers/spmi/spmi-mtk-pmif.c | 23 ++++++++---------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+index 36329eec2bdd..1ef94ad1f58c 100644
+--- a/drivers/spmi/spmi-mtk-pmif.c
++++ b/drivers/spmi/spmi-mtk-pmif.c
+@@ -528,6 +528,14 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 				continue;
+ 			}
+ 
++			/*
++			 * Acknowledge the bank before the nested handler: an RCS
++			 * request the slave sends while it is handled is then
++			 * latched again, instead of being cleared with this one.
++			 * The interrupt is oneshot, so it stays masked until the
++			 * thread returns.
++			 */
++			mtk_spmi_writel(arb, pbus, bank_mask, i);
+ 			handle_nested_irq(virq);
+ 			irq_handled = true;
+ 		}
+@@ -536,20 +544,6 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
+ 	return irq_handled ? IRQ_HANDLED : IRQ_NONE;
  }
-=20
- static void mt7915_tx(struct ieee80211_hw *hw,
---=20
-2.43.0
+ 
+-static void mtk_spmi_rcs_irq_eoi(struct irq_data *d)
+-{
+-	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+-	struct pmif *arb = to_mtk_pmif(pbus->ctrl);
+-	irq_hw_number_t irq = irqd_to_hwirq(d);
+-	unsigned int reg, shift;
+-
+-	/* There are four interrupts (8 bits each) per register */
+-	reg = SPMI_SLV_3_0_EINT + d->hwirq / 4;
+-	shift = (irq % 4) * 8;
+-
+-	mtk_spmi_writel(arb, pbus, PMIF_RCS_IRQ_MASK << shift, reg);
+-}
+-
+ static void mtk_spmi_rcs_irq_enable(struct irq_data *d)
+ {
+ 	struct pmif_bus *pbus = irq_data_get_irq_chip_data(d);
+@@ -575,7 +569,6 @@ static int mtk_spmi_rcs_irq_set_wake(struct irq_data *d, unsigned int on)
+ 
+ static const struct irq_chip mtk_spmi_rcs_irq_chip = {
+ 	.name			= "spmi_rcs",
+-	.irq_eoi		= mtk_spmi_rcs_irq_eoi,
+ 	.irq_enable		= mtk_spmi_rcs_irq_enable,
+ 	.irq_disable		= mtk_spmi_rcs_irq_disable,
+ 	.irq_set_wake		= mtk_spmi_rcs_irq_set_wake,
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-spmi-rcs-ack-ac1191149b5f
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
