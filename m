@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A52606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3041606A686
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 00:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YyUffnb1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYVyOqtR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vpIm5n4N;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCj+uSDz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=; b=YyUffnb1X+1yI/aj+oP2HSktkY
-	L9U3DWaikJM/KhZKDbYjEW14S0NsclfD4E4omPLcPVIxyMmmTIamkMDhLGksPxhT7+ZIAbCYFa0Tq
-	Ns3kuFPkgin5nUh7qmso5ECWuFD9on+0ir1TwPIV2mv7z+NwDM2cHD6oLTjXC/pjA8mZif/ggePdM
-	Y0rnivM+VyKLZOxQ/D849TCIBQBBYXMC14XjWvAxF4g0Vb0Zvw+naRVRUWm3Yqm2gZong+/Vaj9ev
-	Jnj6Id5C0sGxL41k8CN+jiQLbHlR01b+Sq8xXM66xY+h3d59hhRyq0Ybj7hK4IlTwwzcwMwQHlUTS
-	eUmnxOmA==;
+	bh=nbjJfu6aPQacMECgqvfIJP62EMuKl3pwjSSMdcqT+g8=; b=vpIm5n4NegD3Rl0Jokw8YB2V3I
+	xdXIZre5z5VYv4v4m4r3ZKAJS9qPMjtOJxFJz9FzAhyxvEDSMmJALtELewBOfpqw0bn88FwVnwclC
+	Ltmw6NLgEJDZ0FyZXg+079rvT+aHIcPfDhhywAp6Middjiw7blellN4WkkQQkr8uDmD8fjsMy6aHa
+	x0XbtKmXwvZGpKgdndjSJazGjY3mEu4abrxUFHf6ciWeRWyngHHsp5zx3JXgnXvkiDKGCKyXkQh2+
+	4dvoyqO5bBCYFMhjQ2lj14F1R0fRbPcbybMbsMxoJ4yoMzV/1CVRAQN2l2hZn92yY0ggi9G7GS+hl
+	pInOQhAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXIF-00000003liR-0mbP;
+	id 1xcXIF-00000003ljS-1v6f;
 	Sun, 13 Dec 2026 00:18:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXI1-00000003lbq-43tf;
+	id 1xcXI2-00000003lbN-0Sfh;
 	Sun, 13 Dec 2026 00:18:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B27AE4380E;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1390D60A01;
 	Sun, 13 Dec 2026 00:18:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797121089;
-	b=A24nV9nh4zpPaFhhIjcfBRN1CBfa/jna7jgrdmgea5/87aj4u8aSXHlTw9etX6SQ1ATR
-	 U9cV2+SJUJdMlY8uA4LnJUmRCWlpaDSu9w9gvLBOkH1BoOPDPaJp6OpPwyJTlBUBjvbY/
-	 2SavMrpRNYNui9d+HsIy0ucQS9Zg9ufE6LHGwEBhLkET9B6NYhNLZyKUhKnS+M58oR0aS
-	 v1YhsAq9kYGAqimeWt0C8tKegnM7pTOC7ZCEKwzUtBxgKRDfaHcOW22LiaItJ/IEAmhSF
-	 vftDx6Mluiyxc87gmuP8NRJRwNbzD7rzQ68FbsQGJtM7Ry5JkOLcwzFrDV7SAuXtDLA==
+	t=1797121088;
+	b=Ae+pZlhyEt3mskr0i1aGZBQmTUM2zAti55syE/mfGujF7cetJXk8emS4qRwFg6EPjw4+
+	 K1wgbMoAOXpvdyl7DaxjrQaTaRilWBLjca0ckAZSEN5CxitWz9fl2havETph/4gQUVrax
+	 oab5EMSr1gu1uze9nqxDicNoUwMikrEKYIHYkgJL4GUmBz6h4YdFFFNIPI5InDtGO5VE1
+	 fWtiziBOD3i0Emq8+yxeVV5kmAFJhL+UZkN1Q8KpxliQzhcuvygOE7Yyy937czumQ6xV+
+	 RwWTvfM0U1td9ihy2tVvHtMf+R5gS9qAH93o82U2zQlnCY1TTHWclAKJezyB+QyRlGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797121089;
+	c=relaxed/relaxed; t=1797121088;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=;
-	b=doSGspICZpDScTPwin1LBpN8qi+ezsVACLL21AkpwVVDPsVYQ1ouF3Z/kvkTxvOPYf32
-	 vHlhWhHxk6VQ+df4535bY908oNORWXK9mFCXrtSnwoDUYoWLlvdJMrsthKCIdPYE+lNrh
-	 etD/5yhp/X50cdPAF09wiissvMfN1DJ3ivdfw+McUzNQN/1V8o/bUkdcv2AmtGJBkEWtg
-	 VrWGhziwvdcVWPoS5C7Ldqh0Ok9107l40yqlluYDHurf/yOy8wtTiOD52jgTkx3QJ3UBL
-	 XSCHcgLrJCpOPj+7vxSSyuhZXlnnifAQ3ta8um73+8zz4+xrmy68NyhSxfF+QvZk2Aw==
+	bh=nbjJfu6aPQacMECgqvfIJP62EMuKl3pwjSSMdcqT+g8=;
+	b=xsjVcFb2g3sfhxHLv0+WHrUlhWz2/Klj4K/hbIpeDf7Q+xuLUOxFPiZjU27lwtEcDsnK
+	 2JJItvHG83zjHdsAp+3uRfRg0dIFTUGGHOMWw2qL3kZ1trKjnA9XwuV2Axh4loW5kkSVw
+	 dL1f9TaKwkQxVsUGvaY2Fsf6Ja2j9FcQNtRjnJUDEY+BCvLR52Sz+xYFZDK9KEM7+GVWT
+	 TwIF+BcClg8eN5PyMqjt+bcUhiVFXvayVeHCft8QUqDAjb1NwCPcBt5kfqtUYj3fekyPU
+	 2/t0IMSLbQYWMDdip7f09qcJXaC/3QSlQZnLi9tc/hsSOpBkXkbS2Ps17C4MPSR+rmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C946B1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9045C1F01565;
 	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121089;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=;
+	s=k20260515; t=1797121088;
+	bh=nbjJfu6aPQacMECgqvfIJP62EMuKl3pwjSSMdcqT+g8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JYVyOqtRnxKBX71HU96rCzHKqOyq9lyTA1dk4AnrC78BB0h8EGMxvaNlJ4aIa37fh
-	 BGg15Bvu20gWNJaKu+pAa+JsqpH96xuKNk708dcdtFCKvupZW5UIl4FPmT8+AH8Ayp
-	 xkSaClJDekw1mouXezzB0NiXZz7addk8y8ZfHjtLsqA7I/cG7hR/EFXe/bFkF1B7Ku
-	 7qQ2WayZepB++nrtETg0c8oAYCDBwEvne9IMrdigPeYZk2dqgGql8vkyEK5N8Vohrk
-	 0B2K2uUkMB+4PyJ1TlnIbqZdc+tvT4FSfwoGkeZ3jaWpqqA2i7xKHbbKu7C55RqJOD
-	 t0s+cKzSd9NYA==
+	b=mCj+uSDzlRfZx486unYp9n7FdcBIqt+Z6+KWOnzmlxTuFxkDAvOHaeFuAR7m25ikD
+	 HjHJezNqBcijqeMQ/JspkHhGw0T9JjY2B8hs/vB6KF+JkVCsiTOxo8FzR14jxC7/F1
+	 TrwA1ZFw+cKZHSR0C1qVJazxiqzprXJHFfOPFY3qi5P6RQrH+WfoJ0dGto8wAflC6L
+	 c/s/uKmv/fqx4V2wWlHVwD4Kjz/yPh6OPT/rn6X9ho6bGu0jzqJPhWiVtsCMZsij2l
+	 B2A61i6pNkOTwatsBLIApXutJqFVCVxJbs1QlMiRMQARVpuuhUh97jbWnyDMJhi6X/
+	 v3TES7eqKkgBg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E47E5314B;
+	by lkml.kernel.org (Postfix) with ESMTP id 18B6953147;
 	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 00:17:59 +0000
-Subject: [PATCH RFC net-next v5 3/6] net: ethernet: mtk_eth_soc: unregister
- the MACs together on removal
+Date: Sun, 13 Dec 2026 00:17:58 +0000
+Subject: [PATCH RFC net-next v5 2/6] net: ethernet: mtk_wed: serialize
+ hardware lookup with teardown
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-ethernet-rfc-20261208-v5-3-a301d5ab45d2@gmail.com>
+Message-Id: <20261213-mt7620-ethernet-rfc-20261208-v5-2-a301d5ab45d2@gmail.com>
 References: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
 In-Reply-To: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -98,11 +98,11 @@ Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
  Nelson Chang <nelson.chang@mediatek.com>, Ho Jie Feng <hjf3108@gmail.com>, 
  Alex Guo <alexguo1023@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121085; l=6312;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121085; l=5290;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=pZ+P7zoBU2h4g86pI3TqAv1JjsacLM3piwhk8+bvSTk=;
- b=RrKiHqQ2uzhrjIizcJesY86V7LvaZ/1nUs11jHygqhIUrTjukZ9suXm4IM8NWJmwKT3kccvuS
- iQnfcBn8262APbMWJ4Sb+fPsFtHI/bFXoV2xPbWAbTJyjri8DyQLPIH
+ bh=2EZ5Axc02hIH/F5SeFkkf0jTk8OZrOmJS9bJzQysH7w=;
+ b=89/9p5rrbmHmwNa0bJGHoThvf8FWCxdwrVL7vEB5a6I6J5BzblGyy+h9wLKKfhnUWa9W7DH7i
+ 34Gmocw67pWCLTYTnDxIyQxqH7kMaXKiFNHH2PrZOrrvPD+Jm2HFhVl
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -130,188 +130,174 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-mtk_remove() calls mtk_stop() on every MAC, open or not, and then
-unregisters the net_devices, which runs ndo_stop once more for those
-that were up. A closed MAC gets a phylink_stop() and a dma_refcnt
-decrement that no open ever matched, and an open MAC is stopped twice.
-The hardware is also deinitialised and the NAPI instances deleted
-before the net_devices are unregistered, while the reset work and the
-interrupt handlers can still run.
+mtk_wed_attach() drops the RCU read lock before taking hw_lock.
+Waiting for an RCU grace period in mtk_wed_exit() therefore does
+not drain an attach walking the MACs in mtk_eth_set_dma_device().
+The flow callbacks also fetch the hardware pointer before locking.
 
-Unregister all registered MACs together, including on partial probe
-failure. The last close stops the shared DMA and releases outstanding
-TX buffers. Unregistering one MAC at a time could otherwise mask the
-shared IRQs in ndo_uninit and wait for device references before the
-last MAC has a chance to close.
+Remove the hardware under hw_lock and move the flow lookups under
+the same lock. Do not publish WED until the last fallible step in
+Ethernet probe has succeeded. Otherwise an attach can also see a
+partially constructed MAC or race with probe rollback.
 
-Disable and drain the monitor and reset work before taking RTNL.
-Release the IRQs before deleting NAPI, shut WED down before freeing
-the MACs and keep the clocks enabled through the last register access.
+Sashiko identified the teardown race in the previous RFC. Inspection
+with OpenAI Codex confirmed the RCU and mutex ordering above. This
+covers lookup and attach, not the lifetime of an already attached
+WLAN client. Compile-tested with WED enabled on arm64 and x86. No
+runtime reproduction, WED hardware test or kernel selftest was done.
 
-Found by code inspection with OpenAI Codex. Sashiko identified the
-multi-MAC ordering problem in the previous RFC. A host test of the
-unregister loop with a model of netif_close_many() checked that all
-running MACs close before the first uninit. With the full series on
-a ZBT WE826-T2 (MT7620A), I unbound the switch, unbound and rebound
-the FE with the interface up and down, and checked traffic after
-rebinding. No pre-fix hang was reproduced. No multi-MAC hardware
-test or kernel selftest was run.
-
-Fixes: 79e9a4143852 ("net: ethernet: mediatek: fix issue of driver removal with interface is up")
+Fixes: 804775dfc288 ("net: ethernet: mtk_eth_soc: add support for Wireless Ethernet Dispatch (WED)")
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 79 ++++++++++++++---------------
- 1 file changed, 37 insertions(+), 42 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 53 ++++++++++++++---------------
+ drivers/net/ethernet/mediatek/mtk_wed.c     | 11 +++---
+ 2 files changed, 33 insertions(+), 31 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index c68e64d2102c..6267e3b67f33 100644
+index 37c68311a7f4..c68e64d2102c 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -4516,6 +4516,8 @@ static int mtk_free_dev(struct mtk_eth *eth)
- 			unregister_netdevice_notifier(&mac->device_notifier);
- 		phylink_destroy(mac->phylink);
- 		free_netdev(eth->netdev[i]);
-+		eth->netdev[i] = NULL;
-+		eth->mac[i] = NULL;
+@@ -5253,30 +5253,9 @@ static int mtk_probe(struct platform_device *pdev)
+ 		}
  	}
  
- 	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
-@@ -4527,21 +4529,35 @@ static int mtk_free_dev(struct mtk_eth *eth)
- 	return 0;
- }
- 
--static int mtk_unreg_dev(struct mtk_eth *eth)
-+static void mtk_free_irqs(struct mtk_eth *eth)
- {
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SHARED_INT)) {
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_SHARED], eth);
-+	} else {
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX], eth);
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_RX], eth);
-+	}
-+}
-+
-+static void mtk_unreg_dev(struct mtk_eth *eth)
-+{
-+	LIST_HEAD(unreg_list);
- 	int i;
- 
--	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
--			continue;
-+	/* The monitor and TX watchdog can both queue a reset. */
-+	disable_delayed_work_sync(&eth->reset.monitor_work);
-+	disable_work_sync(&eth->pending_work);
- 
--		if (eth->netdev[i]->reg_state != NETREG_REGISTERED)
--			continue;
-+	/* Stop all users of the shared DMA before the first ndo_uninit. */
-+	rtnl_lock();
-+	for (i = 0; i < MTK_MAX_DEVS; i++) {
-+		struct net_device *dev = eth->netdev[i];
- 
--		unregister_netdev(eth->netdev[i]);
-+		if (dev && dev->reg_state == NETREG_REGISTERED)
-+			unregister_netdevice_queue(dev, &unreg_list);
- 	}
+-	if (eth->soc->offload_version) {
+-		for (i = 0;; i++) {
+-			struct device_node *np;
+-			phys_addr_t wdma_phy;
+-			u32 wdma_base;
 -
--	return 0;
-+	unregister_netdevice_many(&unreg_list);
-+	rtnl_unlock();
- }
- 
- static void mtk_sgmii_destroy(struct mtk_eth *eth)
-@@ -4552,17 +4568,6 @@ static void mtk_sgmii_destroy(struct mtk_eth *eth)
- 		mtk_pcs_lynxi_destroy(eth->sgmii_pcs[i]);
- }
- 
--static int mtk_cleanup(struct mtk_eth *eth)
--{
--	mtk_sgmii_destroy(eth);
--	mtk_unreg_dev(eth);
--	mtk_free_dev(eth);
--	cancel_work_sync(&eth->pending_work);
--	cancel_delayed_work_sync(&eth->reset.monitor_work);
+-			if (i >= ARRAY_SIZE(eth->soc->reg_map->wdma_base))
+-				break;
 -
--	return 0;
--}
+-			np = of_parse_phandle(pdev->dev.of_node,
+-					      "mediatek,wed", i);
+-			if (!np)
+-				break;
 -
- static int mtk_get_link_ksettings(struct net_device *ndev,
- 				  struct ethtool_link_ksettings *cmd)
- {
-@@ -5313,6 +5318,8 @@ static int mtk_probe(struct platform_device *pdev)
- 		err = devm_request_irq(eth->dev, eth->irq[MTK_FE_IRQ_RX],
- 				       mtk_handle_irq_rx, 0,
- 				       dev_name(eth->dev), eth);
-+		if (err)
-+			devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX], eth);
- 	}
+-			wdma_base = eth->soc->reg_map->wdma_base[i];
+-			wdma_phy = res ? res->start + wdma_base : 0;
+-			mtk_wed_add_hw(np, eth, eth->base + wdma_base,
+-				       wdma_phy, i);
+-		}
+-	}
+-
+ 	err = mtk_get_irqs(pdev, eth);
  	if (err)
- 		goto err_free_dev;
-@@ -5321,7 +5328,7 @@ static int mtk_probe(struct platform_device *pdev)
- 	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		err = mtk_mdio_init(eth);
- 		if (err)
--			goto err_free_dev;
-+			goto err_free_irqs;
+-		goto err_wed_exit;
++		goto err_destroy_sgmii;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(eth->clks); i++) {
+ 		eth->clks[i] = devm_clk_get(eth->dev,
+@@ -5284,13 +5263,13 @@ static int mtk_probe(struct platform_device *pdev)
+ 		if (IS_ERR(eth->clks[i])) {
+ 			if (PTR_ERR(eth->clks[i]) == -EPROBE_DEFER) {
+ 				err = -EPROBE_DEFER;
+-				goto err_wed_exit;
++				goto err_destroy_sgmii;
+ 			}
+ 			if (eth->soc->required_clks & BIT_ULL(i)) {
+ 				dev_err(&pdev->dev, "clock %s not found\n",
+ 					mtk_clks_source_name[i]);
+ 				err = -EINVAL;
+-				goto err_wed_exit;
++				goto err_destroy_sgmii;
+ 			}
+ 			eth->clks[i] = NULL;
+ 		}
+@@ -5301,7 +5280,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 
+ 	err = mtk_hw_init(eth, false);
+ 	if (err)
+-		goto err_wed_exit;
++		goto err_destroy_sgmii;
+ 
+ 	eth->hwlro = MTK_HAS_CAPS(eth->soc->caps, MTK_HWLRO);
+ 
+@@ -5396,6 +5375,28 @@ static int mtk_probe(struct platform_device *pdev)
+ 				   eth->netdev[i]->base_addr, eth->irq[MTK_FE_IRQ_SHARED]);
  	}
  
- 	if (eth->soc->offload_version) {
-@@ -5406,18 +5413,15 @@ static int mtk_probe(struct platform_device *pdev)
- err_unreg_netdev:
- 	mtk_unreg_dev(eth);
- err_deinit_ppe:
--	/* A netdev opened while probe was still registering can have queued
--	 * the frame-engine reset worker, which takes rtnl and drives the
--	 * hardware; cancel it before anything below is torn down.
--	 */
--	cancel_work_sync(&eth->pending_work);
-+	mtk_ppe_deinit(eth);
-+	mtk_mdio_cleanup(eth);
-+err_free_irqs:
-+	mtk_free_irqs(eth);
- 	if (eth->dummy_dev) {
- 		netif_napi_del(&eth->tx_napi);
- 		netif_napi_del(&eth->rx_napi);
- 		free_netdev(eth->dummy_dev);
- 	}
--	mtk_ppe_deinit(eth);
--	mtk_mdio_cleanup(eth);
++	/* WED attach can walk the MACs via mtk_eth_set_dma_device(). */
++	if (eth->soc->offload_version) {
++		for (i = 0;; i++) {
++			struct device_node *np;
++			phys_addr_t wdma_phy;
++			u32 wdma_base;
++
++			if (i >= ARRAY_SIZE(eth->soc->reg_map->wdma_base))
++				break;
++
++			np = of_parse_phandle(pdev->dev.of_node,
++					      "mediatek,wed", i);
++			if (!np)
++				break;
++
++			wdma_base = eth->soc->reg_map->wdma_base[i];
++			wdma_phy = res ? res->start + wdma_base : 0;
++			mtk_wed_add_hw(np, eth, eth->base + wdma_base,
++				       wdma_phy, i);
++		}
++	}
++
+ 	platform_set_drvdata(pdev, eth);
+ 	schedule_delayed_work(&eth->reset.monitor_work,
+ 			      MTK_DMA_MONITOR_TIMEOUT);
+@@ -5420,8 +5421,6 @@ static int mtk_probe(struct platform_device *pdev)
  err_free_dev:
  	mtk_free_dev(eth);
  	mtk_hw_deinit(eth);
-@@ -5430,26 +5434,17 @@ static int mtk_probe(struct platform_device *pdev)
- static void mtk_remove(struct platform_device *pdev)
+-err_wed_exit:
+-	mtk_wed_exit();
+ err_destroy_sgmii:
+ 	mtk_sgmii_destroy(eth);
+ 
+diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
+index 0f215dd3d2d4..880d57608b5d 100644
+--- a/drivers/net/ethernet/mediatek/mtk_wed.c
++++ b/drivers/net/ethernet/mediatek/mtk_wed.c
+@@ -2650,11 +2650,11 @@ mtk_wed_irq_set_mask(struct mtk_wed_device *dev, u32 mask)
+ 
+ int mtk_wed_flow_add(int index)
  {
- 	struct mtk_eth *eth = platform_get_drvdata(pdev);
--	struct mtk_mac *mac;
--	int i;
--
--	/* stop all devices to make sure that dma is properly shut down */
--	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
--			continue;
--		mtk_stop(eth->netdev[i]);
--		mac = netdev_priv(eth->netdev[i]);
--		phylink_disconnect_phy(mac->phylink);
--	}
+-	struct mtk_wed_hw *hw = hw_list[index];
++	struct mtk_wed_hw *hw;
+ 	int ret = 0;
  
-+	mtk_unreg_dev(eth);
- 	mtk_wed_exit();
--	mtk_hw_deinit(eth);
+ 	mutex_lock(&hw_lock);
 -
-+	mtk_free_irqs(eth);
- 	netif_napi_del(&eth->tx_napi);
- 	netif_napi_del(&eth->rx_napi);
--	mtk_cleanup(eth);
-+	mtk_free_dev(eth);
-+	mtk_sgmii_destroy(eth);
- 	free_netdev(eth->dummy_dev);
- 	mtk_mdio_cleanup(eth);
-+	mtk_hw_deinit(eth);
++	hw = hw_list[index];
+ 	if (!hw || !hw->wed_dev) {
+ 		ret = -ENODEV;
+ 		goto out;
+@@ -2681,10 +2681,10 @@ int mtk_wed_flow_add(int index)
+ 
+ void mtk_wed_flow_remove(int index)
+ {
+-	struct mtk_wed_hw *hw = hw_list[index];
++	struct mtk_wed_hw *hw;
+ 
+ 	mutex_lock(&hw_lock);
+-
++	hw = hw_list[index];
+ 	if (!hw || !hw->wed_dev)
+ 		goto out;
+ 
+@@ -2913,6 +2913,8 @@ void mtk_wed_exit(void)
+ 
+ 	synchronize_rcu();
+ 
++	/* attach drops its RCU read lock before looking up the hardware. */
++	mutex_lock(&hw_lock);
+ 	for (i = 0; i < ARRAY_SIZE(hw_list); i++) {
+ 		struct mtk_wed_hw *hw;
+ 
+@@ -2926,4 +2928,5 @@ void mtk_wed_exit(void)
+ 		of_node_put(hw->node);
+ 		kfree(hw);
+ 	}
++	mutex_unlock(&hw_lock);
  }
- 
- static const struct mtk_soc_data mt2701_data = {
 
 -- 
 2.53.0
