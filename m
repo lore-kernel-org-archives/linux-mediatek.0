@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE597606A32C
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AA1606A32D
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 16:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cAjf11Dk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAjgQugW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a5NPUP1u;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/FzUDgG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zGjNZFhodHqYgz/iFO065gmk2vCA8cCXUu0FnA3uTAU=; b=cAjf11DkL+P3lLLcii8X4/lVby
-	dZ7lBp/MOT0zjIjHlmXwu9zORN8ak5Tu6x4f/8IfMyOyRrqcFdYVjbEYqD106eTDcg+ybgQeqnnJ/
-	uQc77wN2oiezXrlEXX2rfJd86kjTF7ELkIJiRZYowzu16Jwsot0TGvkY5ZIyBBbLrL22riEsw+8Xq
-	q1PYA2aD6tIovpvltOYWDJu8z+Y/86rwK38RFUBv4H4MvtE3KQunCn910e4uJJj0fiS7QezJ8YvVN
-	keguYRZBsBrAeN69N7Iy535jydP5dQYUerNFcU1IA75cxg9uzvs3ecLN45WZVhEP69LeJY2eW68Gx
-	n7Vb9+8Q==;
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=; b=a5NPUP1uhWBo8PyosZTuhHRKl+
+	dXhRb99z1ijXnAxsa/at0vct8gqD8xVWXlqegwR02DNf4R0EAZNsrNH3C34fkPrjQzstT3A5ir3yK
+	BRZj+/IXzPkYG6TC3qi2HihBnFtkExSnrZX4NiyMAzJZxrKFhO9IaLMg1J6OOwcJAz1AYvqAJrrUG
+	j1jNod+0MmQ7KPTjUhmLZo/SIitXoL6nNWU6yA92Hdg4cLP+aIeVexJlR1Nj6NASQvYmj/GUEXCRf
+	/t1cBCG1hk0JWfZ//hCzROuwKHV6Ci2FAh7dehq2rlGAjIuYoLN4ftqcgLs+FBPkh5ozMkf1nPCOt
+	ZGEidHBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmnc-00000005NDx-2OHq;
+	id 1xcmnc-00000005NEB-3187;
 	Sun, 13 Dec 2026 16:51:48 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmr-00000005LzL-2Acj;
-	Sun, 13 Dec 2026 16:51:01 +0000
+	id 1xcmmq-00000005LwQ-2wa5;
+	Sun, 13 Dec 2026 16:51:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E063840BFD;
-	Sun, 13 Dec 2026 16:51:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5991F61E9D;
+	Sun, 13 Dec 2026 16:50:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180660;
-	b=021iAhqtOwTbJ/NYlHRfgMIF6DeUaHUhoDkrPQ+o5/dkXOfwUSIP7FIRhiFWCGNLgLev
-	 1eo4dXYo5Xp4gKQpemoUvAE31siTTW7hYIOJG6No7QkjrQMHaclFhYM9kt57vcSrXd1Pj
-	 ZAnqQVtWJfFNkfo8ZVivX2kEGNVQgd9iyM93f3Bm8ox88dV6ogD70jK5CMKFJ3yB/4YIH
-	 RfkKVK5PrqEszMaVCXnnjiHMTmg4m1rTRx98fuv91OpuHIzJi0hkzJOT8TgaAmZd6vmBk
-	 y/I9b22A1/+MH0S5CEfj6fcc7I16eHRdiASDqX+ME5Bbc+bxFqRFzlGv3sTGjoo2OQg==
+	t=1797180659;
+	b=s74LPyWUFHAyUVHJJf0U04wOil+cBPPC5Opj7pTpLCSBL69gs5A4ukZfsRjS8aKIZtg9
+	 abC6as+g8cFWE4gnyXnGuqajH3X0eRpNh2P2Tu6RNGd02pvSFhy62CNQ0yJMP4vWYnagQ
+	 ovdIBwmMNSfTmV+bTnVlIaEkBU4D7J81loLDuU9tVF9Zuk+0c6aXJXIUvdmXt748cYPKp
+	 rHBPeEfvvl0OoB848FVR9qlqVGAAwJvaKjhivKep/+68hyRznoKs5qzR50wapjLI93ZXL
+	 zZNDveWmcoTmV6HNesrWLTlW9Q65l8cBYpJP65GO2G9dK8wrrqY2xkttWV4uxBA5hwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180660;
+	c=relaxed/relaxed; t=1797180659;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zGjNZFhodHqYgz/iFO065gmk2vCA8cCXUu0FnA3uTAU=;
-	b=IIwkRdCcUOtaaDLytGQJ3SfkcF/rxm5A98PqUEv7d1QKVD2d+lihhxYSZ/3SaIo7gDLy
-	 1aDWkN6g3z5UkcO3a8ih1Sy1hmKSjMRUxsAseAKIwmDte9r9ybztzU/UrzE9vtknokCfb
-	 q/nwSpUYMbx7KAfQdNbSN7PhF5Re/IxMASiOkBHxrt3lLYHBkHzoQPIkkA5vxWMyZ4i4K
-	 w8QQtcKXYSDXaedIwDLKg2ulHeR8Ud4Md/cKp/k0FL++gUG9DKUQj/n8oadPNb5/kzW24
-	 rzDbke0smG3OkDPFMFgwouGN5dKAZpG/SJBLCU/OJmmLm/k0C7hUSINlllwXkVuDY0g==
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=;
+	b=PqGRXoClfGHo9swxh57wfqwencK5y+rT00FjayjlHd975tdOu8gyY0dJ9wOQ7Ss6ZqR4
+	 HDjatX8dCa83QhD3+hsWJOB3elVXNaBkrJXMgX9o17aiJ12vWyLMpu0ldtBexqELzeNfr
+	 S1pv78HE2OtZ4hF1/bg0srimMun36/RhXDVsn21rvhdyAseEQBVmu/3XDt+ZPNCI7pArW
+	 Xshw+qyYyhlAd2suUfJ+za42XUjgNwMgGHoX3vtFAfp4P7YgHSDKj1+hZ3we1TyujV2CB
+	 rG+U67zS8MkEbZnqU/8My/K2sGGT36ySbrrd6KxKWGh+xDc9BTfBg9LOZNOL5o2KF4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2F8541F0156F;
+	by smtp.kernel.org (Postfix) with ESMTPS id 00CAC1F0156D;
 	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180660;
-	bh=zGjNZFhodHqYgz/iFO065gmk2vCA8cCXUu0FnA3uTAU=;
+	s=k20260515; t=1797180659;
+	bh=Ij+ZEAE6uLRkDnUUg9MLGWHhR2IKFsV1pWarKpXfQhY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SAjgQugWUEY9q++HQNrCQjWmkkKs84fCs0rObVL3iCnskY234v4uXMQh4erjtzuJP
-	 cysy8FON8n0f64d050CS2uZuudJgxWMNt4Kkew3UUm5Book4TNbYTtVTnor1CrOeQh
-	 CA0mwGynK9so3Ig7C8M1tCesSqGhnHIk0LROO00kJ6GZtVdfD2mUOq5+O3zkoyJXl0
-	 +/ZQwxOiPGFaX1bx7jQ/WimjZMQF2cmPIuK2/wNgDkUN4mcQMm40Ry7gPMCB9xH+TE
-	 pEGjPKli5+yCMmEk0YgKjHRtFV9SF4tNKxRHG+mOJUc4xNHKKvmj6mAi8ePgAFD0t3
-	 Quh/cLj4mTO7w==
+	b=M/FzUDgG1k+OkWsiFjYsIhdvbY2p7bwGQrFJofimz5CfZVaAxMGQVVzU2cSSa5JTy
+	 zN0rRHybcP9EnfN8jy1FljPKZ3ahbh3rw89c0MGmCiRrKbifJoKOX5l/vGFQFQFo+O
+	 xyZaftXOI1PaFmq/U28LDiw7Qz/A08Muqh8PJa2Hve1h42/7DLyqoHDjr7cOrusJ2u
+	 4s5aKYm+tW+FPz87e5e9At3+zbwTXfT4HipFcuWElv5zVQs06N3VO5vkSexDrf08/R
+	 u+LSHiZTioy0ayzGox82416LZTqoO2dClpCcnLBKp/eYbDq3I8pi+dT7pVD75aMLzV
+	 /Utrt81IzoOLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B3FFA535D3;
+	by lkml.kernel.org (Postfix) with ESMTP id 7FE8B535CF;
 	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:55 +0530
-Subject: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Date: Sun, 13 Dec 2026 22:20:54 +0530
+Subject: [PATCH v2 03/12] dt-bindings: usb: Add MediaTek MT6375 Type-C port
+ controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-3-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -100,11 +101,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=6546;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=2244;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=zbmYLrpLocy9NJEVVa7olK1IT8MWhC71QiKqfBxidr4=;
- b=lmSJL/uW9dQH7lTatZBKtRL5szoB34hnbi7mu7lnKXbGo+QFFwr2/y+6GRGQ1IoVGy4K0OEqM
- pcpq82IAtb1CeWqCMNwz7FeXWgH9oNY+LFF9nNwrPzz4a/RMuAwYpSv
+ bh=GssE/gNRULLqLzsxE/ekZ0QCUEU70wib+Ins0H/qs1M=;
+ b=zo5CmcZxxLsFL1nrxjbcmmnLEPM4pNq3c4gK9v35dFCxyDN8ntV1U5w8yPHYHxCaoSgE4kpNc
+ H6AJ1Tmla/rAS/I8hGsUax6CFkxR8i03pdeW2zDq+2bI40mlZ9UvyTy
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -132,204 +133,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MediaTek MT6375 is an I2C power management IC for single cell
-battery devices, with a battery charger, a fuel gauge, a USB Type-C port
-controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
+Add the binding of the USB Type-C and Power Delivery port controller of
+the MediaTek MT6375 SubPMIC.
 
-Add its binding, with the ADC described inline as it has no properties
-of its own, and the header with the ADC channel numbers.
+Its BC1.2 charger detector shares the USB2 data lines with the USB PHY,
+which has to hand them over during the detection, so the PHY is
+referenced from the port controller.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
- include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
- 2 files changed, 173 insertions(+)
+ .../bindings/usb/mediatek,mt6375-tcpc.yaml         | 66 ++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+diff --git a/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
 new file mode 100644
-index 000000000000..fe35df90ac02
+index 000000000000..94a3acb35e7d
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
-@@ -0,0 +1,148 @@
++++ b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
+@@ -0,0 +1,66 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/mfd/mediatek,mt6375.yaml#
++$id: http://devicetree.org/schemas/usb/mediatek,mt6375-tcpc.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: MediaTek MT6375 SubPMIC
++title: MediaTek MT6375 USB Type-C port controller
 +
 +maintainers:
 +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +
 +description:
-+  The MT6375 is an I2C power management IC for single cell battery devices,
-+  with a switching battery charger and its USB OTG boost, a coulomb counter
-+  fuel gauge, a USB Type-C and Power Delivery port controller with BC1.2
-+  charger detection, and an ADC monitoring the system.
++  TCPCI compliant USB Type-C and Power Delivery port controller of the
++  MediaTek MT6375 SubPMIC, with a BC1.2 charger detector on the USB2 data
++  lines.
 +
 +properties:
 +  compatible:
-+    const: mediatek,mt6375
-+
-+  reg:
-+    maxItems: 1
++    const: mediatek,mt6375-tcpc
 +
 +  interrupts:
++    minItems: 1
++    items:
++      - description: Type-C and Power Delivery events
++      - description: BC1.2 charger detection done
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - const: pd
++      - const: bc12-done
++
++  phys:
 +    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  "#interrupt-cells":
-+    const: 1
-+
-+  wakeup-source: true
-+
-+  adc:
-+    type: object
-+    additionalProperties: false
 +    description:
-+      ADC monitoring the battery, charger input, system and USB Type-C
-+      voltages and currents, and the battery and die temperatures. The
-+      channel numbers are in dt-bindings/iio/adc/mediatek,mt6375-adc.h.
++      USB2 PHY, which hands the data lines over to the BC1.2 detector
++      during charger detection.
 +
-+    properties:
-+      compatible:
-+        const: mediatek,mt6375-adc
++  phy-names:
++    const: usb2
 +
-+      "#io-channel-cells":
-+        const: 1
-+
-+    required:
-+      - compatible
-+      - "#io-channel-cells"
-+
-+  charger:
++  connector:
 +    type: object
-+    $ref: /schemas/power/supply/mediatek,mt6375-charger.yaml#
++    $ref: /schemas/connector/usb-connector.yaml#
++    unevaluatedProperties: false
 +
-+  gauge:
-+    type: object
-+    $ref: /schemas/power/supply/mediatek,mt6375-gauge.yaml#
-+
-+  tcpc:
-+    type: object
-+    $ref: /schemas/usb/mediatek,mt6375-tcpc.yaml#
++dependentRequired:
++  phys: [ phy-names ]
 +
 +required:
 +  - compatible
-+  - reg
 +  - interrupts
-+  - interrupt-controller
-+  - "#interrupt-cells"
++  - interrupt-names
++  - connector
++
++if:
++  required:
++    - phys
++then:
++  properties:
++    interrupts:
++      minItems: 2
++    interrupt-names:
++      minItems: 2
 +
 +additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/iio/adc/mediatek,mt6375-adc.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    #include <dt-bindings/phy/phy.h>
-+    #include <dt-bindings/usb/pd.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pmic@34 {
-+            compatible = "mediatek,mt6375";
-+            reg = <0x34>;
-+            interrupts-extended = <&pio 66 IRQ_TYPE_LEVEL_LOW>;
-+            interrupt-controller;
-+            #interrupt-cells = <1>;
-+            wakeup-source;
-+
-+            mt6375_adc: adc {
-+                compatible = "mediatek,mt6375-adc";
-+                #io-channel-cells = <1>;
-+            };
-+
-+            charger {
-+                compatible = "mediatek,mt6375-charger";
-+                interrupts = <0>, <1>;
-+                interrupt-names = "pwr-rdy", "detach";
-+                monitored-battery = <&battery>;
-+
-+                mt6375_otg_vbus: usb-otg-vbus-regulator {
-+                    regulator-name = "usb-otg-vbus";
-+                    regulator-min-microvolt = <5000000>;
-+                    regulator-max-microvolt = <5000000>;
-+                    regulator-min-microamp = <500000>;
-+                    regulator-max-microamp = <500000>;
-+                };
-+            };
-+
-+            gauge {
-+                compatible = "mediatek,mt6375-gauge";
-+                io-channels = <&mt6375_adc MT6375_ADC_VBAT>,
-+                              <&mt6375_adc MT6375_ADC_BATON>,
-+                              <&mt6375_adc MT6375_ADC_BIF_VREF>;
-+                io-channel-names = "vbat", "baton", "bif-vref";
-+                monitored-battery = <&battery>;
-+                shunt-resistor-micro-ohms = <2000>;
-+                mediatek,thermistor-pullup-ohms = <12000>;
-+                mediatek,thermistor-parallel-ohms = <24000>;
-+                mediatek,thermistor-resistance-table =
-+                    <(-200) 68237>, <0 27219>, <250 10000>, <500 4161>;
-+            };
-+
-+            tcpc {
-+                compatible = "mediatek,mt6375-tcpc";
-+                interrupts = <120>, <31>;
-+                interrupt-names = "pd", "bc12-done";
-+                phys = <&u2port0 PHY_TYPE_USB2>;
-+                phy-names = "usb2";
-+
-+                connector {
-+                    compatible = "usb-c-connector";
-+                    label = "USB-C";
-+                    data-role = "dual";
-+                    power-role = "dual";
-+                    try-power-role = "sink";
-+                    source-pdos = <PDO_FIXED(5000, 500, PDO_FIXED_USB_COMM)>;
-+                    sink-pdos = <PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;
-+                    op-sink-microwatt = <10000000>;
-+                    vbus-supply = <&mt6375_otg_vbus>;
-+                };
-+            };
-+        };
-+    };
-diff --git a/include/dt-bindings/iio/adc/mediatek,mt6375-adc.h b/include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
-new file mode 100644
-index 000000000000..47c4690558d2
---- /dev/null
-+++ b/include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
-@@ -0,0 +1,25 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+
-+#ifndef _DT_BINDINGS_IIO_ADC_MEDIATEK_MT6375_ADC_H
-+#define _DT_BINDINGS_IIO_ADC_MEDIATEK_MT6375_ADC_H
-+
-+#define MT6375_ADC_VBATMON	0
-+#define MT6375_ADC_CHGVIN	1
-+#define MT6375_ADC_USBDP	2
-+#define MT6375_ADC_VSYS		3
-+#define MT6375_ADC_VBAT		4
-+#define MT6375_ADC_IBUS		5
-+#define MT6375_ADC_IBAT		6
-+#define MT6375_ADC_USBDM	7
-+#define MT6375_ADC_TEMPJC	8
-+#define MT6375_ADC_VREFTS	9
-+#define MT6375_ADC_TS		10
-+#define MT6375_ADC_PDVBUS	11
-+#define MT6375_ADC_CC1		12
-+#define MT6375_ADC_CC2		13
-+#define MT6375_ADC_SBU1		14
-+#define MT6375_ADC_SBU2		15
-+#define MT6375_ADC_BATON		17
-+#define MT6375_ADC_BIF_VREF	18
-+
-+#endif
 
 -- 
 2.56.1
