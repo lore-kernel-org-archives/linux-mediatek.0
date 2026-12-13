@@ -2,86 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00ECF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03724606A329
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sUxnisRH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ng+QnJNA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JtM4Rj4S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsHnOwr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=; b=sUxnisRH63hySdqU4fzVlG4Tty
-	gNDN0OQofBniEm52NGhy0gYSl5bN1d+LIT79k75vQipPgBmTTlnd6aNiUxvqk6jUQvMDMTupW5yH2
-	sYXVoimXpqTtk4/b1Xoa7gQlaEMKROooWRBqxpev7354Tw7uZfKjcqSATpKeFFSEU0OQxQur15TWP
-	1rZXS//zlaFjf8QiZgq/ucEKtNvGk5Vn3jYAhGYiMG5haDhYXw6vKGlX/xWSC+tFh6q8J13unx1Mp
-	lg7eqKxwOVGyOooiAwSY2VeFpq1WNj4ZftMnxdLwJzJ8KhGniFAE4Ww/JzND+NW7ADzYN7rXO3kec
-	qaxSaFAg==;
+	bh=/Sn6aGc7+vCzO0FLcpYKwQ6bZHKCyM06/AiA+BI65hQ=; b=JtM4Rj4SvCH6ENMpZRG6W1LYp0
+	O+JtW1wr7Q2AZyJmn2ohS0yjRJHQaKojTeAsNYqszNh9ZCXZTnHC+ibbagYhzpZnNHyT1t5TkTxY5
+	UHlHrAN6+Hq+7r79e0T+slY2BVNy6eZ9J2E05iCsRMuXwD7B/rwndoVNlSliDYmtLoyxpCMSxRm3B
+	QGUwmSBFY4TJTVo0Kp1CdzOG02TSr7wS3kayg54WyGzPgaeEPphvmJt4Unj2paUiq9tgVpVEZEK7F
+	HK2pv1ME2RmFWhyfl5FdeQCZrWGFxdvwSh+fHqjcbCPAALTJFm+czOBcjq+R7xc/rqyZBXm9nt46K
+	KjSMVdKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf79-00000004Iys-0n99;
-	Sun, 13 Dec 2026 08:39:27 +0000
+	id 1xcf78-00000004IwT-038J;
+	Sun, 13 Dec 2026 08:39:26 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2q-00000004CJQ-1kG6;
+	id 1xcf2q-00000004CJI-17yp;
 	Sun, 13 Dec 2026 08:35:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 20DFA450EC;
+	by sea.source.kernel.org (Postfix) with ESMTP id 045CC450DB;
 	Sun, 13 Dec 2026 08:35:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150900;
-	b=Vv/q9T42B/LdQdcKEn1f0GC/lD6KsDP/V1ihDOTONHT0VcnrD2PrQtDSH+UhUI7ndiIk
-	 xsBTWWfMNtpIk+M5xDASGaUkoYgJXq5+nP05uhvy7kKrSedhcwU8jEFlvzkvKelo53lLB
-	 Gks8JRwEyItNuOpKqI66fHAGboKUCtloIDAB4qhbT30pibzEIpdnzdvvKBxdKk+vRtHcL
-	 qD2LcjcPHTm6dS8A8xfWhdWY3X7LWdUKlg1UrNmEbwKYneA1JngvXgjBRbopiz1l9ng9N
-	 h6NKHEuXoZtCQtLY08Gi5CsEjJ92j8V/kSN0Nugl38hapEzD0VpIcI3xoxpTvKXd/yg==
+	t=1797150899;
+	b=xNFoKWrsIwl09KBzFlkV3W3tszmhYDI/p+AohvHD7WJYSx+QrxQtZwjHNCYMJt9F7nHB
+	 /AnTY6fr/JN6nDAS2VkfqKi1A+5J9jtKAGdcl3wqwLw4D/I/OkHnTnK6gBFrBYL2RpGbi
+	 mn5IF68PWuNll7jlSyDRPRs0yQe4ltR1Fm2x4jj/1ypXN3djEKhKXWtcLsOMOWIbAETgj
+	 miR7GmQTxiKQtU8zdBM5zuEmZd89HmLrORdN18unsfKb2oRv+uquv5UwmtIDwC+DxTzzL
+	 6XuJzIchqjHZNtLpcSjVzHlfpqf1DEmjdCuNkosh6JlgDU+dVYJpqjFwn9DuXsgxPlg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150900;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=;
-	b=BpDfim/8KVyPi0gGYkWqiDRj3tsBqH82UqGSkoJJsvh9xFMsYI1kpFmhE81W5zG6hF8q
-	 RRk1m7ifdFZXAxmt6nROjozB2Mvi/BABKilolTz4PwbeRugw0eUP6slZIaJLNyYEs/m4t
-	 +a3faeL2xupDdmFEnlhH37A6kJXWeoHnk7nj1OkKspcq3ElnyMyNL+eItrUnYUQxJbRQk
-	 hCBnqvfQcPJR41U0vtvVW6rl6Fo+1bJgqIfluPbhCR8Jtt3ps/wCWu2/YfNEIO3TW0Is0
-	 xUCW29HSwbHHpdM73kO3SCehmfJtTw4KcoFDgdUHabXEsD6RHiLmngqVzIX9Ck/WdMQ==
+	c=relaxed/relaxed; t=1797150899;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/Sn6aGc7+vCzO0FLcpYKwQ6bZHKCyM06/AiA+BI65hQ=;
+	b=nk5AWjjo0qhLcpnR3dTaKP3c1o2tzneZ2wyazBuP495qw6woYLYXIyD/G+x6Kn/JfmwM
+	 HaM35MwhMqNnyxKTdlH7L4skei2SDU4d0Nxc7vrKIrmRZLd4V9FPfu6ySkiJaeJzZOWRh
+	 ih9po4Y4CuTNgbbUNVOG/hBZt4ZH10fo6NHD6Mw/5xTMWDLSbrW62XLaLddJqZ+0KFeK9
+	 ORDQIntMcksasXrkvjvjbGjWHS6xXxocpwu9t3Go4ojej2x+gg5/+5edNavYRc5BNukON
+	 U02nr5HPjlLKHWDVxvv5aPcrStVSSpKv/pr9Hsior37iHpOBjmELU1Lio4L8kA4ghsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 314B71F01577;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150900;
-	bh=py4oT1SgTCwIZmY9nCOx8TrjzZrheRdb+9Jo8bOfSFA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ng+QnJNAi+IaI1Zp+yLHdt7x+xTOjTUX8kFqdnLTAxHNpjv+iLtE1ifIbeYma3aQe
-	 vn6UYx3466OYZsbL6REOmYmMmYf4+Y4lc2Kk35tNYM/Jcjm2sIVTUV36Tn9RFmWFxW
-	 GDKm45NFqlGZKpzA/zaZYspOoRYavAvOyQeLB9Pu5KkVSezPL+KZazL2N41QanQodR
-	 73kDUK5L5Gqcb66Z/6eu0LlzBQO4BnN26mIdtnPI2ivsSXehNtt7OX+jEFK8sPlWaY
-	 KelE09H1VAjCum3EE/U38Pzh3S77EfSMEXIiihw+ekN/wFiDonS0IzduD7s1ExA4G1
-	 z8NogtZHv59rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B270F533CC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5606F1F01806;
 	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150899;
+	bh=/Sn6aGc7+vCzO0FLcpYKwQ6bZHKCyM06/AiA+BI65hQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cpsHnOwrJuNtGSlQjQOpkUdD773Srg6y4KgjzRu3d3Whuqggifix5eXE07RCZSd2A
+	 xGY/FohsZOqzbuyd8SSSdEFuUvZTnoQ8ai595T3+CrW3NsAWM5NC02AJaMME6QQEDP
+	 +6FYzFsyX5QVmyrSnn/bRWMjNS/t1997kx8Zirgrnv62JkRcuuw5TBa3eJVF06PD0f
+	 W3SS1J8ZFDWm6LhpjvOW6l90EHeXz8jmn/a8QL28oJysb8SbRfj6abdka6Y1vB7iDh
+	 WWRpWfswrmDtlqgDI5RwZ++fQsd/cOUyTMmThtBXqaS07ZQn4RlDgrJECZvFVnC1Yn
+	 awj8I81gbwUzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D95B753317;
+	Sun, 13 Dec 2026 08:34:54 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:56 +0530
-Subject: [PATCH 4/6] dt-bindings: soc: mediatek: Add the MT6983 MCUPM
- timesync
+Subject: [PATCH 0/6] Add the MediaTek MT6983 SCP and its sensor hub
+Date: Sun, 13 Dec 2026 14:04:52 +0530
+Message-Id: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-4-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDXREdK4ilhUO2UskA4iEXdXL
+ F/y8y8QikwCTXZBpIOFlzlB5xm40c4DKfbJgAXWGnWp7JsrcasKPQaD3lZkakj9Ginw+b3a7rf
+ s/URuewdw3w/CIGhpbQAAAA==
+X-Change-ID: 20261213-aries-scp-fb2f82da5e86
 To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -96,17 +98,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=1699;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=1944;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=W1j/gLnUWsfGqteHmxHoJY5GJ6LDypHMp71X/CDLBAM=;
- b=6HLaoSotwyUNdYXhY0WQaH2g90UQlKleX3B0409C+uoTt1v1CGoxy13Z6lcqYkNenFaXZzEct
- s2D1k7yGZmWAmdpVSvHp07R/HFDlfZRTfr95Q1IiDgHOWfCPZveCQg3
+ bh=wDtfvQqulKvLcnJ47KHaobdnmrF6wdWo0Xs2jIEYqb8=;
+ b=vqTK2gLSnU/t8ux1w66yhsbM7obZizxAdpO86dBOdK3Sr0bkAUTJhwCDb6Pd+wr/UpNMFjHet
+ ZQYJIZHlRWAAMQSNWNVfFhFfzBvgvDll0RzT4cpMtv6tC935oFq3c5y
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,62 +127,46 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+The sensors of MediaTek phone SoCs are read by the firmware of the System
+Companion Processor. Add the MT6983 SCP (tinysys firmware), the MCUPM
+timer synchronization its CPU idle needs, and an IIO driver for the
+sensor hub.
 
-The CPU power management microcontroller (MCUPM) of the MT6983
-(Dimensity 9000) needs the kernel timer reference, in a shared SRAM
-area, before CPU idle is used.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../mediatek/mediatek,mt6983-mcupm-timesync.yaml   | 36 ++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+Venkat Yadlapati (6):
+      dt-bindings: mailbox: mediatek,mt8196-vcp-mbox: Add MT6983
+      dt-bindings: soc: mediatek: Add the MT6983 tinysys SCP
+      soc: mediatek: Add the MT6983 tinysys SCP driver
+      dt-bindings: soc: mediatek: Add the MT6983 MCUPM timesync
+      soc: mediatek: Add the MT6983 MCUPM timesync
+      iio: common: Add the MediaTek SCP sensor hub
 
-diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
-new file mode 100644
-index 000000000000..ea89fba181b8
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 CPU power management microcontroller timer mailbox
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+description:
-+  The MT6983 CPU power management microcontroller uses a dedicated mailbox
-+  window to correlate the ARM architectural counter with the host kernel's
-+  timer reference. The firmware waits for the first reference during CPU idle
-+  initialization.
-+
-+properties:
-+  compatible:
-+    const: mediatek,mt6983-mcupm-timesync
-+
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    mcupm@c0afdb0 {
-+        compatible = "mediatek,mt6983-mcupm-timesync";
-+        reg = <0x0c0afdb0 0x10>;
-+    };
+ .../bindings/mailbox/mediatek,mt8196-vcp-mbox.yaml |   11 +-
+ .../mediatek/mediatek,mt6983-mcupm-timesync.yaml   |   36 +
+ .../soc/mediatek/mediatek,tinysys-scp.yaml         |   87 ++
+ MAINTAINERS                                        |   16 +
+ drivers/iio/common/Kconfig                         |    1 +
+ drivers/iio/common/Makefile                        |    1 +
+ drivers/iio/common/mtk_scp_sensorhub/Kconfig       |   15 +
+ drivers/iio/common/mtk_scp_sensorhub/Makefile      |    1 +
+ .../common/mtk_scp_sensorhub/mtk_scp_sensorhub.c   | 1048 ++++++++++++++++++++
+ drivers/soc/mediatek/Kconfig                       |   20 +
+ drivers/soc/mediatek/Makefile                      |    2 +
+ drivers/soc/mediatek/mtk-mcupm-timesync.c          |  132 +++
+ drivers/soc/mediatek/mtk-tinysys-scp.c             |  502 ++++++++++
+ include/linux/soc/mediatek/mtk-tinysys-scp.h       |   49 +
+ 14 files changed, 1918 insertions(+), 3 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-scp-fb2f82da5e86
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
