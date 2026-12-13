@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962BA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54030606A330
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sjE6hKQV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMhwcMe2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ArOhAkGM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU+3aeiu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,90 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=x1Au6nQlbI4AbFTG7AjouECClUUh4oH8I4ENsc4upGA=; b=sjE6hKQVZyrZR67i/29Esvam9Z
-	GO1WpVVwA7Z0vqjYOpdvCmUPbzxKS070Xy+wjfExlCKCopg61/l9uZ9SODV95BgdxLSlFPYzUsmsv
-	+1mgxjl8gzNSwtX4C6E3Kkmg62CS4nLJUgl5+TmznG4s3OfjFYvUDA+hV8k3CiFXF0YQX2LA4Qqv2
-	CrcHAoVJ8P+YnVHxW7jSRKDyyycgRSUkVceotnOrVipoWx+Jm/Iyo6JQNgSTTqjvNlEzmID/5Ybw0
-	hDVqN6F2D0jPoYClsg8GdO3o0xL5GvOZwPpa1vvKNtJ7QT1mKBdVpVFF3GrS6qMKjlE8J9GlTVeXK
-	pyLHd2WQ==;
+	bh=vpaOaJFv87ntTCVZc6f4AUPYyPDEdZYpr2JC6x7TIRU=; b=ArOhAkGM8QrN3HY3fYa8J64ecc
+	/+yDRAE633NBIFOX0Y/6IWBU+/D8LTem5FyBQKV99FQDpz5d2YpjGgbLwrJx/Aa1AsikBzMPxbNSA
+	Vf/anSWUruEWgAVe3vxFCGnFrlcK5sejVeptPB/2hkgD8mOrTHufYq0toNZ2Nyv+Jw8SCvBfawxo/
+	WBDk+TJD6sgtd4VSESKECIKuzFimusf+IMBGdiQGrDs7lt5NzvGAFRQ0OawM2IrBNq6ZGDAkDJfy3
+	4IBDg5dJNYVlSKwvYbQhH4fIkkWVDJMF9fTVgr3xi5/isNfdC/ZfNcztj4aBDMDD3nxD+5jHDVlLt
+	8bfNFhow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf4x-00000004FLg-05wi;
-	Sun, 13 Dec 2026 08:37:11 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcf4v-00000004FIy-2FDl;
+	Sun, 13 Dec 2026 08:37:09 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf29-00000004B8A-0vhi;
-	Sun, 13 Dec 2026 08:34:17 +0000
+	id 1xcf27-00000004B46-0QFP;
+	Sun, 13 Dec 2026 08:34:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E3C2E45056;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 69AFC61470;
+	Sun, 13 Dec 2026 08:34:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150856;
-	b=PUJ2+hzeENSi2cSlBHGIGHQCtZHetQxOu2+Yu+eA9skEfUYvhRhSVRjmn0NwmJrlBpIO
-	 EXhyt7PSi1f84XMNsnOURui9I0WmWTaVdm0CPskEy0P1kMo8EEqU2f5CDM5TT6l7kKVHM
-	 FFRkJLcZ4VFD6noC/H613ZAoTnlcdP92yEAIDhMwdS4FLv9zX5nX7qgoQxQiNbDA9e/Hu
-	 CWU1Ksq9Emtjsap7yjeWlmBYdJ6JeTI2SI+Qu8YZIQ8fe2b+KgFGN7rVucbQuzdY1q3jb
-	 Wgp0cJksj0PtRC6nbuF9HdBIEIxWtDCQZHyM2QCWfN3ViR0ZxUc9WOr8la5UYRVxmhw==
+	t=1797150854;
+	b=miofkd48/wxdhyCJaOZBKKAoidFIoJvBQ1lPiHUSOt+dkBPbeK4FeITNOY+7hRKD89Ol
+	 /2u35bBRDbV1qdBs4pYiCHziwsukvYuqEafvHZYi5XwpzqHKgWXcfOtaos8jGfhN41MVC
+	 gHU5XdFRicHZ2VZmcPXuAlpqNCawAmpIKtipwEIEoXhtvYc+5XIQYpIce/GZuJp3pL3XQ
+	 QeWQsTrhSeKapou+vk4nYQ1rqw967GghYjVNB4ZJ9C3nCEA9FeVyRvFyYHx6wSVUpeVNu
+	 TOmgW14VByJVi31Z8ruQMIudfRu57cXy9ryoQmfE/CVEKr2ycMccIkQEYXy+d1pBpSg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150856;
+	c=relaxed/relaxed; t=1797150854;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x1Au6nQlbI4AbFTG7AjouECClUUh4oH8I4ENsc4upGA=;
-	b=hDx7673f3NP2a8wMhNYBRpqYNqKjrx8qeQuMHafWBl6tDPRdPjOrBYAgx3CiKxceG43l
-	 /NZ2/ubQLbuWUZeJ9WDJg6bpcdqcHBPJrjKk1bnQ8FQGzMDoa/b5x0qYE+g5PRmKuw7Ea
-	 LQd/kun8AjUGErEoscoRSfwoORLniiJk9N1Rd8O05+AuZIfVNUvG0cOdqDnWSK10m80V7
-	 5zGNWD8nNGVSXV3GcqxQLPn6DnonWYGUFycCzpihwUgRyRlOrmf7A9EqgsKO5yXFwDUrp
-	 z+ym/zZ831JeWE3x5jtyNvOK8tMjQPKv4i/pNT10VSdnt1pEE2B5IGtgcJx2HlMSJAA==
+	bh=vpaOaJFv87ntTCVZc6f4AUPYyPDEdZYpr2JC6x7TIRU=;
+	b=lVTFyykH9RsbM5lVaLi2xn/XEipPq0uS/w7oF+zQnpfDNkStIKBTvwbMM342zE51lNbq
+	 vEARY5MD3WrV4ptuEZSMmGryN5Fsf5VhjUSsxUFNIhFpKfVvHtRPD9IX6Sxr3L00dxFhp
+	 2cGbpj/wNDtgpvneO4/kGUEkFul7HaPmC7AyW2nP3IQ7nRUHAv1Y0AXrQqXHppGzMINcZ
+	 QU8GgBAN2P28aKYAOWJbLe4z+hgQ5IM1PJM6PyrZvuKSxfSisnXKuG6d7m5JZOn0McHHh
+	 QagQ6aDwOk6AeqXgIWyz4A5Um3+fvXHpSxeG0e8hNbfulBXxlbV5W9wwZbGQE3yl8xQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 35AE21F01566;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF1321F0156D;
+	Sun, 13 Dec 2026 08:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150856;
-	bh=x1Au6nQlbI4AbFTG7AjouECClUUh4oH8I4ENsc4upGA=;
+	s=k20260515; t=1797150854;
+	bh=vpaOaJFv87ntTCVZc6f4AUPYyPDEdZYpr2JC6x7TIRU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bMhwcMe22Tj1dUQ4jBQFe6zWPd3MGFhZCqngxzT6tXOv9HUCnrU6/QsyNYDrGoEQV
-	 y1YNn2Z0eChTTLW+EHaTh/BDIDP4ukZ7YCx7EDYkNQWOHfy7kDlb73zzo4vkjyjvxw
-	 FacSUw4SENrQyx7kkBfiSxH2vy3TG9MhOaJHtFwBF6lv35cK7Ofnfh/IjzKhafFGB7
-	 eVq4doqzSjRQ7UFk6fqZmLGvh0L5TPu1AHuW1DMkh8iHbs+zSE/cnCR3n2wYIyAeH3
-	 WL2zuvEIRw70sEEIJmJSAyq30QZr2/NSFAxs0u8mYv9Atc9u4ki2l77Gdg48jRv573
-	 clDOSWtzeDaJw==
+	b=jU+3aeiuyjdeB8IdH2eKzAvD0UDK/JM2h5P19hpK1FaTx10Ga3CaB/9OpTfGzqGU7
+	 zMrxq8g2IKpCTLVG7S1UpoxcJQyk4OnUf1/oy16ReoG+WFZMnbrdsojcr9A/Q9EKm3
+	 0BU2mOEOCmEsQAXFV2smCUmR6xmJN55UHK/YQK+136EoqiqeXeuJ8ggGBGsodX0CgG
+	 h0g6/n4HpLBAV6XYQAlffU52o0EEhAWVClu1qiaQ7aiKqAXhuHoXT2TXeFGmJy/+Qj
+	 DdJ7wOkyGZK9C1h8bD+pgg/Q6j4R7U+jn/yktYbQERShZs1JQMWx3RaDRfRcbKucic
+	 9qIV11vF+cQWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B683753341;
-	Sun, 13 Dec 2026 08:34:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7BE135333D;
+	Sun, 13 Dec 2026 08:34:11 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:15 +0530
-Subject: [PATCH 1/4] dt-bindings: rtc: Add MediaTek MT6685 RTC
+Date: Sun, 13 Dec 2026 14:04:12 +0530
+Subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-rtc-v1-1-f47b95696e4f@yahoo.com>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-In-Reply-To: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
+Message-Id: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Eddie Huang <eddie.huang@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Lee Jones <lee@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=1355;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150849; l=20936;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Nc7d5a0LDhmoKZSsY+dwTYVsA2CbiaJu5K+9s1Tw9k8=;
- b=ZfzlKe4bw6o4/X3YljEg0Pt5mFZGMFiDSnwVB9236+txxDSCImmt7auyxVVVrZl90lNQwG+54
- pW41OPpNAfwCQYLKSo+8wNGKHcLy3gbA8W81aAB+d0R0kCSvplT49lr
+ bh=NZzFmesIiPHMYM4NJpX8LyUmo2GCw/lcXLDrsfchesk=;
+ b=lvRe7Y/9ij+BFOr0tLomvp3m1ptIHFMYrCQuPyrLUqniZh2rk1lB6Oja67udLzkE6pddiREPD
+ mhI6JvINqiDBEbTzBCl39ffqAASqZVHKt/3WUQ3UObYQdHhE8eTHxxW
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -125,55 +125,585 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the RTC of the MT6685 SPMI PMIC, a child of the PMIC node. Two of its
-battery backed bytes are exposed as nvmem cells.
+Add the display and MDP IOMMUs of the MediaTek MT6983 (Dimensity 9000).
+
+On this SoC the secure world owns part of the IOMMU setup:
+
+ - a firmware call initialises the secure bank before the normal one is
+   used, as the VCP firmware loader relies on it;
+ - when the firmware reports the "type 2" hypervisor MMU mode, it
+   mirrors the multimedia page tables, so the driver has to tell it about
+   each range it maps or unmaps, and the page table walk is coherent;
+ - the four VCP ports, connected without a LARB, use fixed IOVA
+   apertures, which have to be registered with the firmware, or shared
+   with it when it doesn't mirror the tables.
+
+The IOMMUs also use the synchronous TLB invalidation of newer SoCs,
+whose completion has to be polled for full flushes too, and the flush
+skips IOMMUs that are runtime suspended.
+
+The firmware call IDs come from the MediaTek downstream driver.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/rtc/mediatek,mt6685-rtc.yaml          | 35 ++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ drivers/iommu/mtk_iommu.c | 295 +++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 277 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/rtc/mediatek,mt6685-rtc.yaml b/Documentation/devicetree/bindings/rtc/mediatek,mt6685-rtc.yaml
-new file mode 100644
-index 000000000000..b02bc6099018
---- /dev/null
-+++ b/Documentation/devicetree/bindings/rtc/mediatek,mt6685-rtc.yaml
-@@ -0,0 +1,35 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rtc/mediatek,mt6685-rtc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
+index 0e039593e520..0b66579d9cf8 100644
+--- a/drivers/iommu/mtk_iommu.c
++++ b/drivers/iommu/mtk_iommu.c
+@@ -33,6 +33,7 @@
+ #include <asm/barrier.h>
+ #include <soc/mediatek/smi.h>
+ 
++#include <dt-bindings/memory/mediatek,mt6983-memory-port.h>
+ #include <dt-bindings/memory/mtk-memory-port.h>
+ 
+ #define REG_MMU_PT_BASE_ADDR			0x000
+@@ -60,6 +61,7 @@
+ #define F_MMU_WR_THROT_DIS_MASK			(BIT(5) | BIT(21))
+ 
+ #define REG_MMU_CTRL_REG			0x110
++#define F_MMU_SYNC_INVLDT_EN			BIT(3)
+ #define F_MMU_TF_PROT_TO_PROGRAM_ADDR		(2 << 4)
+ #define F_MMU_PREFETCH_RT_REPLACE_MOD		BIT(4)
+ #define F_MMU_TF_PROT_TO_PROGRAM_ADDR_MT8173	(2 << 5)
+@@ -149,6 +151,18 @@
+ #define INT_ID_PORT_WIDTH_6		BIT(19)
+ #define CFG_IFA_MASTER_IN_ATF		BIT(20)
+ #define DL_WITH_MULTI_LARB		BIT(21)
++#define HAS_HYP_MMU_TYPE2		BIT(22)
++#define TLB_SYNC_EN			BIT(23)
 +
-+title: MediaTek MT6685 RTC
++#define MTK_HYP_MMU_SHARE_IOVA		0xbb00ffa2
++#define MTK_HYP_MMU_UNSHARE_IOVA		0xbb00ffa3
++#define MTK_HYP_MMU_TYPE2_QUERY		0xbb00ffa4
++#define MTK_HYP_MMU_TYPE2_REGISTER	0xbb00ffa5
++#define MTK_HYP_MMU_TYPE2_SYNC		0xbb00ffa7
++#define MTK_HYP_MMU_MM_TABLE		0
++#define MTK_IOMMU_ATF_INIT_BANK4		(4 << 8)
++#define MTK_IOMMU_ATF_MDP_ID		BIT(16)
++#define MT6983_VDEC_REGION		5
+ 
+ #define MTK_IOMMU_HAS_FLAG_MASK(pdata, _x, mask)	\
+ 				((((pdata)->flags) & (mask)) == (_x))
+@@ -169,6 +183,8 @@ enum mtk_iommu_plat {
+ 	M4U_MT2712,
+ 	M4U_MT6779,
+ 	M4U_MT6795,
++	M4U_MT6983,
++	M4U_MT6983_MDP,
+ 	M4U_MT8167,
+ 	M4U_MT8173,
+ 	M4U_MT8183,
+@@ -260,10 +276,12 @@ struct mtk_iommu_data {
+ 	struct mtk_iommu_suspend_reg	reg;
+ 	struct iommu_group		*m4u_group[MTK_IOMMU_GROUP_MAX];
+ 	bool                            enable_4GB;
++	bool				hyp_mmu_type2;
+ 
+ 	struct iommu_device		iommu;
+ 	const struct mtk_iommu_plat_data *plat_data;
+ 	struct device			*smicomm_dev;
++	bool				has_larb_components;
+ 
+ 	struct mtk_iommu_bank_data	*bank;
+ 	struct mtk_iommu_domain		*share_dom;
+@@ -387,18 +405,36 @@ static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
+ 	return container_of(dom, struct mtk_iommu_domain, domain);
+ }
+ 
++static int mtk_iommu_tlb_sync(void __iomem *base)
++{
++	u32 status;
++	int ret;
 +
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++	ret = readl_poll_timeout_atomic(base + REG_MMU_CPE_DONE, status, status, 10, 1000);
++	writel_relaxed(0, base + REG_MMU_CPE_DONE);
 +
-+description:
-+  The RTC of the MT6685 PMIC, a child of the PMIC node. Its spare bytes are
-+  exposed as nvmem cells.
++	return ret;
++}
 +
-+allOf:
-+  - $ref: rtc.yaml#
-+  - $ref: /schemas/nvmem/nvmem.yaml#
+ static void mtk_iommu_tlb_flush_all(struct mtk_iommu_data *data)
+ {
+ 	/* Tlb flush all always is in bank0. */
+ 	struct mtk_iommu_bank_data *bank = &data->bank[0];
+ 	void __iomem *base = bank->base;
+ 	unsigned long flags;
++	int ret = 0;
+ 
+ 	spin_lock_irqsave(&bank->tlb_lock, flags);
+ 	writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0, base + data->plat_data->inv_sel_reg);
+ 	writel_relaxed(F_ALL_INVLD, base + REG_MMU_INVALIDATE);
+ 	wmb(); /* Make sure the tlb flush all done */
++	if (MTK_IOMMU_HAS_FLAG(data->plat_data, TLB_SYNC_EN) &&
++	    (readl_relaxed(base + REG_MMU_CTRL_REG) & F_MMU_SYNC_INVLDT_EN))
++		ret = mtk_iommu_tlb_sync(base);
+ 	spin_unlock_irqrestore(&bank->tlb_lock, flags);
 +
-+properties:
-+  compatible:
-+    const: mediatek,mt6685-rtc
++	if (ret)
++		dev_warn_ratelimited(data->dev, "Full TLB flush timed out\n");
+ }
+ 
+ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
+@@ -411,7 +447,6 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
+ 	unsigned long flags;
+ 	void __iomem *base;
+ 	int ret;
+-	u32 tmp;
+ 
+ 	for_each_m4u(data, head) {
+ 		/*
+@@ -448,12 +483,7 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
+ 			       base + REG_MMU_INVLD_END_A);
+ 		writel_relaxed(F_MMU_INV_RANGE, base + REG_MMU_INVALIDATE);
+ 
+-		/* tlb sync */
+-		ret = readl_poll_timeout_atomic(base + REG_MMU_CPE_DONE,
+-						tmp, tmp != 0, 10, 1000);
+-
+-		/* Clear the CPE status */
+-		writel_relaxed(0, base + REG_MMU_CPE_DONE);
++		ret = mtk_iommu_tlb_sync(base);
+ 		spin_unlock_irqrestore(&curbank->tlb_lock, flags);
+ 
+ 		if (ret) {
+@@ -562,6 +592,19 @@ static unsigned int mtk_iommu_get_bank_id(struct device *dev,
+ 	return bankid; /* default is 0 */
+ }
+ 
++static bool mtk_iommu_is_mt6983(const struct mtk_iommu_plat_data *data)
++{
++	return data->m4u_plat == M4U_MT6983 || data->m4u_plat == M4U_MT6983_MDP;
++}
 +
-+  reg:
-+    maxItems: 1
++static bool mtk_iommu_is_mt6983_vcp_port(const struct mtk_iommu_plat_data *data,
++					 u32 id)
++{
++	/* The VCP has four ports on MDP M4U without an AP-controlled larb. */
++	return data->m4u_plat == M4U_MT6983_MDP &&
++	       id >= M4U_PORT_L33_VIDEO_UP_512MB1 && id <= M4U_PORT_L33_VIDEO_UP_256MB2;
++}
 +
-+  interrupts:
-+    maxItems: 1
+ static int mtk_iommu_get_iova_region_id(struct device *dev,
+ 					const struct mtk_iommu_plat_data *plat_data)
+ {
+@@ -574,6 +617,14 @@ static int mtk_iommu_get_iova_region_id(struct device *dev,
+ 		return 0;
+ 
+ 	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
++	if (mtk_iommu_is_mt6983(plat_data)) {
++		if (mtk_iommu_is_mt6983_vcp_port(plat_data, fwspec->ids[0]))
++			return 1 + MTK_M4U_TO_PORT(fwspec->ids[0]);
++		if (larbid == 4 || larbid == 5)
++			return MT6983_VDEC_REGION;
++		return 0;
++	}
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
+ 	for (i = 0; i < fwspec->num_ids; i++)
+ 		portidmsk |= BIT(MTK_M4U_TO_PORT(fwspec->ids[i]));
+ 
+@@ -608,6 +659,9 @@ static int mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
+ 	}
+ 
+ 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
++		if (mtk_iommu_is_mt6983_vcp_port(data->plat_data, fwspec->ids[0]))
++			return 0;
 +
-+unevaluatedProperties: false
+ 		/* All ports should be in the same larb. just use 0 here */
+ 		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+ 		larb_mmu = &data->larb_imu[larbid];
+@@ -651,12 +705,35 @@ static int mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
+ 	return ret;
+ }
+ 
++static int mtk_iommu_register_vcp_apertures(struct mtk_iommu_data *data)
++{
++	const struct mtk_iommu_plat_data *plat = data->plat_data;
++	struct arm_smccc_res res;
++	unsigned int i;
++
++	/* The four VCP ports use apertures 1 through 4. */
++	for (i = 1; i < MT6983_VDEC_REGION; i++) {
++		const struct mtk_iommu_iova_region *region = &plat->iova_region[i];
++
++		arm_smccc_smc(MTK_HYP_MMU_TYPE2_REGISTER,
++			      region->iova_base >> PAGE_SHIFT, region->size >> PAGE_SHIFT,
++			      MTK_HYP_MMU_MM_TABLE, 0, 0, 0, 0, &res);
++		if (res.a0)
++			return dev_err_probe(data->dev, -EIO,
++					     "could not register VCP aperture %u: %#lx\n",
++					     i, res.a0);
++	}
++
++	return 0;
++}
++
+ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
+ 				     struct mtk_iommu_data *data,
+ 				     unsigned int region_id)
+ {
+ 	struct mtk_iommu_domain	*share_dom = data->share_dom;
+ 	const struct mtk_iommu_iova_region *region;
++	int ret;
+ 
+ 	/* Share pgtable when 2 MM IOMMU share the pgtable or one IOMMU use multiple iova ranges */
+ 	if (share_dom) {
+@@ -683,6 +760,13 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
+ 	else
+ 		dom->cfg.oas = 35;
+ 
++	if (mtk_iommu_is_mt6983(data->plat_data) && data->hyp_mmu_type2) {
++		ret = mtk_iommu_register_vcp_apertures(data);
++		if (ret)
++			return ret;
++		dom->cfg.coherent_walk = true;
++	}
++
+ 	dom->iop = alloc_io_pgtable_ops(ARM_V7S, &dom->cfg, data);
+ 	if (!dom->iop) {
+ 		dev_err(data->dev, "Failed to alloc io pgtable\n");
+@@ -813,9 +897,10 @@ static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,
+ 			 int prot, gfp_t gfp, size_t *mapped)
+ {
+ 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
++	struct mtk_iommu_data *data = dom->bank->parent_data;
+ 
+ 	/* The "4GB mode" M4U physically can not use the lower remap of Dram. */
+-	if (dom->bank->parent_data->enable_4GB)
++	if (data->enable_4GB)
+ 		paddr |= BIT_ULL(32);
+ 
+ 	/* Synchronize with the tlb_lock */
+@@ -835,9 +920,71 @@ static size_t mtk_iommu_unmap(struct iommu_domain *domain,
+ static void mtk_iommu_flush_iotlb_all(struct iommu_domain *domain)
+ {
+ 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
++	struct mtk_iommu_data *data;
++	bool check_pm_status;
++
++	if (!dom->bank)
++		return;
++
++	data = dom->bank->parent_data;
++	check_pm_status = MTK_IOMMU_HAS_FLAG(data->plat_data, TLB_SYNC_EN);
++	if (check_pm_status && pm_runtime_get_if_in_use(data->dev) <= 0)
++		return;
++
++	mtk_iommu_tlb_flush_all(data);
++	if (check_pm_status)
++		pm_runtime_put(data->dev);
++}
++
++static bool mtk_iommu_vcp_aperture_contains(struct mtk_iommu_data *data,
++					    unsigned long iova, size_t size)
++{
++	const struct mtk_iommu_plat_data *plat = data->plat_data;
++	unsigned int i;
++
++	if (plat->m4u_plat != M4U_MT6983_MDP)
++		return false;
++
++	for (i = 1; i < MT6983_VDEC_REGION; i++) {
++		const struct mtk_iommu_iova_region *region = &plat->iova_region[i];
++
++		if (iova >= region->iova_base && size <= region->size &&
++		    iova - region->iova_base <= region->size - size)
++			return true;
++	}
++
++	return false;
++}
++
++static int mtk_iommu_hyp_sync(struct mtk_iommu_data *data, unsigned long iova,
++			      size_t size, bool mapped)
++{
++	struct arm_smccc_res res;
++	u32 op;
++
++	if (!size)
++		return 0;
+ 
+-	if (dom->bank)
+-		mtk_iommu_tlb_flush_all(dom->bank->parent_data);
++	if (data->hyp_mmu_type2) {
++		/* Publish page-table writes before the firmware mirrors them. */
++		wmb();
++		arm_smccc_smc(MTK_HYP_MMU_TYPE2_SYNC, MTK_IOMMU_TLB_ADDR(iova),
++			      MTK_IOMMU_TLB_ADDR(iova + size - 1), MTK_HYP_MMU_MM_TABLE,
++			      0, 0, 0, 0, &res);
++	} else if (mtk_iommu_vcp_aperture_contains(data, iova, size)) {
++		op = mapped ? MTK_HYP_MMU_SHARE_IOVA : MTK_HYP_MMU_UNSHARE_IOVA;
++		arm_smccc_smc(op, lower_32_bits(iova), upper_32_bits(iova),
++			      size, 0, 0, 0, 0, &res);
++	} else {
++		return 0;
++	}
++
++	if (res.a0) {
++		dev_err_ratelimited(data->dev, "firmware page-table sync failed: %#lx\n",
++				    res.a0);
++		return -EIO;
++	}
++	return 0;
+ }
+ 
+ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
+@@ -846,6 +993,10 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
+ 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+ 	size_t length = gather->end - gather->start + 1;
+ 
++	if (gather->start > gather->end)
++		return;
++
++	mtk_iommu_hyp_sync(dom->bank->parent_data, gather->start, length, false);
+ 	mtk_iommu_tlb_flush_range_sync(gather->start, length, dom->bank);
+ }
+ 
+@@ -853,7 +1004,12 @@ static int mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
+ 			      size_t size)
+ {
+ 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
++	struct mtk_iommu_data *data = dom->bank->parent_data;
++	int ret;
+ 
++	ret = mtk_iommu_hyp_sync(data, iova, size, true);
++	if (ret)
++		return ret;
+ 	mtk_iommu_tlb_flush_range_sync(iova, size, dom->bank);
+ 	return 0;
+ }
+@@ -885,6 +1041,15 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
+ 	if (!MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM))
+ 		return &data->iommu;
+ 
++	if (mtk_iommu_is_mt6983_vcp_port(data->plat_data, fwspec->ids[0])) {
++		if (fwspec->num_ids != 1)
++			return ERR_PTR(-EINVAL);
++
++		link = device_link_add(dev, data->smicomm_dev,
++				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
++		return link ? &data->iommu : ERR_PTR(-ENODEV);
++	}
++
+ 	/*
+ 	 * Link the consumer device with the smi-larb device(supplier).
+ 	 * w/DL_WITH_MULTI_LARB: the master may connect with multi larbs,
+@@ -899,6 +1064,8 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
+ 	larbid_msk |= BIT(larbid);
+ 
+ 	for (i = 1; i < fwspec->num_ids; i++) {
++		if (mtk_iommu_is_mt6983_vcp_port(data->plat_data, fwspec->ids[i]))
++			return ERR_PTR(-EINVAL);
+ 		larbidx = MTK_M4U_TO_LARB(fwspec->ids[i]);
+ 		if (MTK_IOMMU_HAS_FLAG(data->plat_data, DL_WITH_MULTI_LARB)) {
+ 			larbid_msk |= BIT(larbidx);
+@@ -945,6 +1112,11 @@ static void mtk_iommu_release_device(struct device *dev)
+ 	if (!MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM))
+ 		return;
+ 
++	if (mtk_iommu_is_mt6983_vcp_port(data->plat_data, fwspec->ids[0])) {
++		device_link_remove(dev, data->smicomm_dev);
++		return;
++	}
++
+ 	for (i = 0; i < fwspec->num_ids; i++) {
+ 		larbid = MTK_M4U_TO_LARB(fwspec->ids[i]);
+ 		larbid_msk |= BIT(larbid);
+@@ -982,7 +1154,7 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
+ 	if (!data)
+ 		return ERR_PTR(-ENODEV);
+ 
+-	groupid = mtk_iommu_get_group_id(dev, data->plat_data);
++	groupid = mtk_iommu_get_group_id(dev, c_data->plat_data);
+ 	if (groupid < 0)
+ 		return ERR_PTR(groupid);
+ 
+@@ -1090,7 +1262,10 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int ban
+ 			 F_MMU_TF_PROT_TO_PROGRAM_ADDR_MT8173;
+ 	} else {
+ 		regval = readl_relaxed(bank0->base + REG_MMU_CTRL_REG);
+-		regval |= F_MMU_TF_PROT_TO_PROGRAM_ADDR;
++		if (MTK_IOMMU_HAS_FLAG(data->plat_data, TLB_SYNC_EN))
++			regval |= F_MMU_SYNC_INVLDT_EN;
++		else
++			regval |= F_MMU_TF_PROT_TO_PROGRAM_ADDR;
+ 	}
+ 	writel_relaxed(regval, bank0->base + REG_MMU_CTRL_REG);
+ 
+@@ -1152,6 +1327,21 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int ban
+ 			 upper_32_bits(data->protect_base);
+ 	writel_relaxed(regval, bankx->base + REG_MMU_IVRP_PADDR);
+ 
++	if (mtk_iommu_is_mt6983(data->plat_data)) {
++		struct arm_smccc_res res;
++		unsigned long cmd = MTK_IOMMU_ATF_INIT_BANK4;
++
++		if (data->plat_data->m4u_plat == M4U_MT6983_MDP)
++			cmd |= MTK_IOMMU_ATF_MDP_ID;
++
++		/* The VCP bootloader uses the firmware-managed multimedia bank. */
++		arm_smccc_smc(MTK_SIP_KERNEL_IOMMU_CONTROL, cmd,
++			      0, 0, 0, 0, 0, 0, &res);
++		if (res.a0)
++			return dev_err_probe(data->dev, -EIO,
++					     "initializing secure bank: %#lx\n", res.a0);
++	}
++
+ 	if (devm_request_irq(bankx->parent_dev, bankx->irq, mtk_iommu_isr, 0,
+ 			     dev_name(bankx->parent_dev), (void *)bankx)) {
+ 		writel_relaxed(0, bankx->base + REG_MMU_PT_BASE_ADDR);
+@@ -1176,9 +1366,11 @@ static int mtk_iommu_mm_dts_parse(struct device *dev, struct component_match **m
+ 	int i, larb_nr, ret;
+ 
+ 	larb_nr = of_count_phandle_with_args(dev->of_node, "mediatek,larbs", NULL);
++	if (larb_nr == -ENOENT && data->plat_data->m4u_plat == M4U_MT6983_MDP)
++		larb_nr = 0;
+ 	if (larb_nr < 0)
+ 		return larb_nr;
+-	if (larb_nr == 0 || larb_nr > MTK_LARB_NR_MAX)
++	if (larb_nr > MTK_LARB_NR_MAX)
+ 		return -EINVAL;
+ 
+ 	for (i = 0; i < larb_nr; i++) {
+@@ -1258,6 +1450,9 @@ static int mtk_iommu_mm_dts_parse(struct device *dev, struct component_match **m
+ 		component_match_add(dev, match, component_compare_dev, &plarbdev->dev);
+ 	}
+ 
++	if (!frst_avail_smicomm_node && data->plat_data->m4u_plat == M4U_MT6983_MDP)
++		frst_avail_smicomm_node = of_parse_phandle(dev->of_node, "mediatek,smi", 0);
++
+ 	if (!frst_avail_smicomm_node) {
+ 		ret = -EINVAL;
+ 		goto err_larbdev_put;
+@@ -1270,6 +1465,11 @@ static int mtk_iommu_mm_dts_parse(struct device *dev, struct component_match **m
+ 		ret = -ENODEV;
+ 		goto err_larbdev_put;
+ 	}
++	if (data->plat_data->m4u_plat == M4U_MT6983_MDP && !pcommdev->dev.driver) {
++		platform_device_put(pcommdev);
++		ret = -EPROBE_DEFER;
++		goto err_larbdev_put;
++	}
+ 	data->smicomm_dev = &pcommdev->dev;
+ 
+ 	link = device_link_add(data->smicomm_dev, dev,
+@@ -1312,6 +1512,15 @@ static int mtk_iommu_probe(struct platform_device *pdev)
+ 	data->dev = dev;
+ 	data->plat_data = of_device_get_match_data(dev);
+ 
++	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_HYP_MMU_TYPE2)) {
++		struct arm_smccc_res res;
++
++		arm_smccc_smc(MTK_HYP_MMU_TYPE2_QUERY, 0, 0, 0, 0, 0, 0, 0, &res);
++		data->hyp_mmu_type2 = res.a0 == 1;
++		if (data->plat_data->m4u_plat == M4U_MT6983_MDP)
++			dev_dbg(dev, "MDP IOMMU firmware mode %#lx\n", res.a0);
++	}
++
+ 	/* Protect memory. HW will access here while translation fault.*/
+ 	protect = devm_kcalloc(dev, 2, MTK_PROTECT_PA_ALIGN, GFP_KERNEL);
+ 	if (!protect)
+@@ -1437,10 +1646,11 @@ static int mtk_iommu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto out_sysfs_remove;
+ 
+-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
++	if (match) {
+ 		ret = component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
+ 		if (ret)
+ 			goto out_device_unregister;
++		data->has_larb_components = true;
+ 	}
+ 	return ret;
+ 
+@@ -1474,7 +1684,8 @@ static void mtk_iommu_remove(struct platform_device *pdev)
+ 
+ 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
+ 		device_link_remove(data->smicomm_dev, &pdev->dev);
+-		component_master_del(&pdev->dev, &mtk_iommu_com_ops);
++		if (data->has_larb_components)
++			component_master_del(&pdev->dev, &mtk_iommu_com_ops);
+ 
+ 		for (i = 0; i < MTK_LARB_NR_MAX; i++)
+ 			put_device(data->larb_imu[i].dev);
+@@ -1528,10 +1739,11 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
+ 	}
+ 
+ 	/*
+-	 * Uppon first resume, only enable the clk and return, since the values of the
+-	 * registers are not yet set.
++	 * Skip register restore on the first resume. On MT6983, a zero
++	 * write-length register is a valid saved value after bank 0 is set up.
+ 	 */
+-	if (!reg->wr_len_ctrl)
++	if (MTK_IOMMU_HAS_FLAG(data->plat_data, TLB_SYNC_EN) ?
++	    !data->bank[0].m4u_dom : !reg->wr_len_ctrl)
+ 		return 0;
+ 
+ 	base = data->bank[i].base;
+@@ -1856,6 +2068,51 @@ static const unsigned int mt8195_larb_region_msk[MT8192_MULTI_REGION_NR_MAX][MTK
+ 	[5] = {[18] = BIT(2) | BIT(3)},       /* Only larb18 port2/3 */
+ };
+ 
++static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
++	{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
++	{ .iova_base = 0x110000000ULL, .size = SZ_512M },
++	{ .iova_base = 0x130000000ULL, .size = SZ_512M },
++	{ .iova_base = 0x150000000ULL, .size = SZ_256M },
++	{ .iova_base = 0x160000000ULL, .size = SZ_256M },
++	[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
++};
++
++static const struct mtk_iommu_plat_data mt6983_data_disp = {
++	.m4u_plat	= M4U_MT6983,
++	.flags		= HAS_BCLK | HAS_SUB_COMM_3BITS | OUT_ORDER_WR_EN |
++			  IOVA_34_EN | MTK_IOMMU_TYPE_MM | HAS_HYP_MMU_TYPE2 |
++			  TLB_SYNC_EN | SHARE_PGTABLE,
++	.hw_list	= &m4ulist,
++	.inv_sel_reg	= REG_MMU_INV_SEL_GEN2,
++	.banks_num	= 1,
++	.banks_enable	= { true },
++	.iova_region	= mt6983_mm_iova_regions,
++	.iova_region_nr	= ARRAY_SIZE(mt6983_mm_iova_regions),
++	.larbid_remap	= { [6] = { 13, 25, 27, 29 } },
++};
++
++static const struct mtk_iommu_plat_data mt6983_data_mdp = {
++	.m4u_plat	= M4U_MT6983_MDP,
++	.flags		= HAS_BCLK | HAS_SUB_COMM_3BITS | OUT_ORDER_WR_EN |
++			  IOVA_34_EN | MTK_IOMMU_TYPE_MM | HAS_HYP_MMU_TYPE2 |
++			  TLB_SYNC_EN | SHARE_PGTABLE,
++	.hw_list	= &m4ulist,
++	.inv_sel_reg	= REG_MMU_INV_SEL_GEN2,
++	.banks_num	= 1,
++	.banks_enable	= { true },
++	.iova_region	= mt6983_mm_iova_regions,
++	.iova_region_nr	= ARRAY_SIZE(mt6983_mm_iova_regions),
++	.larbid_remap	= {
++		[1] = { 20 },
++		[2] = { 3 },
++		[3] = { 4 },
++		[4] = { 8 },
++		[5] = { 22, 12, 15, 18 },
++		[6] = { 14, 26, 16, 17 },
++		[7] = { 28, 19 },
++	},
++};
++
+ static const struct mtk_iommu_plat_data mt8195_data_vdo = {
+ 	.m4u_plat	= M4U_MT8195,
+ 	.flags          = HAS_BCLK | HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN |
+@@ -1919,6 +2176,8 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
+ 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
+ 	{ .compatible = "mediatek,mt8195-iommu-infra", .data = &mt8195_data_infra},
+ 	{ .compatible = "mediatek,mt8195-iommu-vdo",   .data = &mt8195_data_vdo},
++	{ .compatible = "mediatek,mt6983-disp-iommu", .data = &mt6983_data_disp},
++	{ .compatible = "mediatek,mt6983-mdp-iommu", .data = &mt6983_data_mdp},
+ 	{ .compatible = "mediatek,mt8195-iommu-vpp",   .data = &mt8195_data_vpp},
+ 	{ .compatible = "mediatek,mt8365-m4u", .data = &mt8365_data},
+ 	{}
 
 -- 
 2.56.1
