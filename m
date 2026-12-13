@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1878606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFCE606A6A3
 	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 13:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K60z1xhA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J55yIkum
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MHfkN3WO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHka521f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=; b=K60z1xhAS9YLTDuKiDT6bZrjEr
-	D/HvJu/S/q1uNu7yXAFL3K0qMamXbJT6DOsiNXa9Wc007eRqRuDfzt3GKlf4a2PfnrcsMWvERPy1Q
-	hM1135njT0pbuWhY5brj1Du1rI2VnSUuQFOt0wKdpmK4w2VAbzd69y1dDr6K/H5XMmivWVIFaBpj8
-	IeXetG155ioPAQ3BGwM4f/oU6S5/4bUhLvWix4kUpGTZxWNo0xNBaeiVX3BYIqrvbQ8iaOlCw/WZ7
-	6EUwzi/vPGsnzM/wasYk7EzHnxdQyutsFYncIZTNZaguqdLE7aopAQKNbKgq92uLsUUzcRIg7Azjn
-	frzqvmag==;
+	bh=Dl2YwMZVEuFt1io3sNF1993582h1erZG5FlSqokjWQ4=; b=MHfkN3WOSrKs+0krCZbISX+o1b
+	NSZpXX2+EhVeixh8FolCn8rs4F7ds8Km1LKPtTVrKd9wZpWY/YEayULnCIpcBU9ilPSCHPCxYMgx3
+	H/H11B9+BWeQh3g3cXOPGFpdU+x2wlUCmxhRXfn32MTYOwNTAprRbAcUNUwY4Ff6xiOGfAXxKnOOf
+	OC8NwstZeKeRNw07hVIYVDJqMx1kMSBeHOhgLAbrTDGV1Mge5lD11MOA3fSllsfWByYzh4kK8d9nV
+	LSz94dazu9vIz+86DCBMnSo61DbSTCctXcA5A4tPZMH4f9cr+7fxfPw36aTdjGLlITunYqDWrrOKN
+	8L+QAkHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjwe-000000051GQ-26L9;
+	id 1xcjwe-000000051GY-2cLD;
 	Sun, 13 Dec 2026 13:48:56 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjwc-000000051Eo-3IE6;
+	id 1xcjwc-000000051En-3IEW;
 	Sun, 13 Dec 2026 13:48:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 286BA611C4;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1189F60E82;
 	Sun, 13 Dec 2026 13:48:54 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797169733;
-	b=aViJ17JroN5qAgP/uBeSgKZB1qBi4TxgVhwS32nL58BLEjdcgr5QmQnMEZs/wurzW4lN
-	 DwnVVA6s7787GtNnFg7uIep1rMAMTpovBrbdHTDnYvz3e3lb2A6pmoNkfkcTRZybMjdxA
-	 c1HjhxnjCUXmInpaQd0TAUWZbY02h5Ohn4v8erz0TVRz3lCNzIJlpr8aLBaiNUJ61VkdG
-	 G3HO+1NTZVMZEEX4c+1XKy1J6yNRRoF4uwlMh4JqU0GmRc19iMs4uysaEjjq8eky0NARr
-	 NNB6FS9n3ySh8VRKBg6dW1eSOLkXW6sqV8bPVW1FwJB5rINaKOzlTESG1DbAXcNYAPQ==
+	b=r+98O1B/CFk9UfOAbpxhk151+ubN2R0xLU1Puu+g3AYh5h38djZ2+oege67jQFmOzYsf
+	 kUufxpJedbxag0rb1RO8CB+B5jkttISrzMo8vGTpNbCwxlnSC4qKkwBccS+w/iFiRKf4u
+	 ROjcN6wyJFLR6K0NKePLFncLlEH0nYG8WggO1CL8EcHABNWQO12/tIsNosSMnVCa3GjMf
+	 dOjuFVVgas7Y0ju7kns5AaEfiIbm5h+FysBjLPtKzAvP2StN8bxTzOKcoIfbGD7fYUUhh
+	 x0EugDfYuaIr/stRQd7vV36d0a26CELrDrEHRGmC0QuR8R8iAbpxW8nSDkcOYCPEUlQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797169733;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
-	b=qSo42ME877C3Ff1IfDlQ2bY4+yYc9BeT1EO++Y/jPmcKiuMOqZQME1oe+AH3aqc3lrNR
-	 gaOxYoXumRfn7GvP+DqoGxF055WVoLQXUF5GKfWVkTGs+efq+q1i5poJkoiTUx4jDKni2
-	 vWfT7YWK1PwdTTC6hmnBKOQRlQht246bUKF0Iz/f2+IZqgWCSQAtsnEhdf8pVFkkuppI8
-	 VlZHwoJwpyKAGAG7kN/DYCUXygHLgAzVtjq7wIBFl2o155UQpqrdjcr27uLkTqQQ+52rX
-	 XpI8c/Eme1Wg2OPaVoDHkfApcRUATj56qY28fWweT44z57Twr8uVxncvmL8H198XcPQ==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Dl2YwMZVEuFt1io3sNF1993582h1erZG5FlSqokjWQ4=;
+	b=FHc5497U6cbo0PUDfz0SQzWFZrJNbOOrl09KQjn7b8Eua9dYB/GB9WGrq6A6GrzN8GBE
+	 MMTt50IWeNTM7DugK5PjOFScmBUnh6kfwohnzFU1OeX9RRr37zQTqhuTYqRlMkrZ5Ywje
+	 Xr4BjJw8YGPajNqoc1zMOKtDKQpA7N1gU/uad9ZFPPsvkLoDbCiDUuCNnQVjoHuOHwQa3
+	 ampTfgbSl7fL/Fi3kWjjRjLUz+Y0d+xf1ZWCPm2ndF7aCkIJspXD8Q1ASx26NanNR5o3b
+	 bHM+S8fcrZsV4AZkXM7XNdPwXZK9X2wZtq+0EMp3qVDbapIkEAGE0pTsjwtbzcAiwiQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 49F861F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BE231F01562;
 	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797169733;
-	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=J55yIkumzNOvKD0TCSKaelfUuyafrAHkLfc+SAAqhYHzt6xQMOkYT3oZLdDt9TxLk
-	 Qn1AX4idflk2rdItCfYvKn6oSpQYBHaRTLrUMlJQOQ1ceoEeTRpYUN6FnDNb1pLrMV
-	 OgUw28wQliOG2sgscnAoHeV46j9SgeG3NF9zlV3sKQCTCBuEjCLXOy/iWS1ejzJsO2
-	 g/QwQsHR3HvEu2eBwP8n2dl5gFUzM/ikaqn9CSMat8NCBjNyMQX4TwVnv/oySFBbca
-	 ilyB0+CVX211hFiBM2B1mfB5eXCIKirn0XigJ3SSLVBRum90e9zMvoOc8wyi/AaBre
-	 Sb6ct4QL/A9Hw==
+	bh=Dl2YwMZVEuFt1io3sNF1993582h1erZG5FlSqokjWQ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VHka521fQ0ihizPokiyIidlfw+yJ848UN/GWcXvsk9IQ6hb0CP02Ujj7q3G1OQ09i
+	 hF/2TyQQJN3awZj5Pzp1w8pt+6HDBFS2P/2ZJzdixuopz99zdlYA3nIx0TyhJa7RxD
+	 5OsKk/ggxIc9gGZPfM7HlV8LI88wR6u7wg4QGEkc1SaPeUCjfwHfWraxqleJH66VkE
+	 7vfl4aeZMXUImS3Dcc0B8iMA9CUwOJZcXAgrrj3iz2Q9MbKIj3pcfr0TK8G6jyP/ZY
+	 64F3vwiMpUWFY+F2+4uFxAJJKnaG2o98d3Stry1bn5oINt16Z1XBTrKZzCWdWIfr8R
+	 QGWFASfyArTLA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCCE9534D3;
+	by lkml.kernel.org (Postfix) with ESMTP id 61AAE534D7;
 	Sun, 13 Dec 2026 13:48:52 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 13 Dec 2026 08:48:52 -0500
-Subject: [PATCH wireless 1/6] wifi: mt76: usb: do not mark the end of an
- empty RX sg list
+Subject: [PATCH wireless 0/6] wifi: mt76: usb: keep RX alive when a buffer
+ or a submit fails
+Date: Sun, 13 Dec 2026 08:48:51 -0500
+Message-Id: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-disp-dc649372-v1-1-3dd14fffb92b@proton.me>
-References: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
-In-Reply-To: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtJGlrjr4gHk6y6IrVkqy2U/
+ rtRj8Mws0K5CCsOzYrCb1F5DhXsrkG6nYcrk+TKcMZ11tmWoqcsOlJOnQ9t7yiYuPfGRzahR83
+ GwhdZfssjZin8YFWc/kZf8c5p+h6xbR/iwznOfgAAAA==
+X-Change-ID: 20261213-b4-disp-dc649372-90b8404be097
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
  Lorenzo Bianconi <lorenzo@kernel.org>
 Cc: Peter Chiu <chui-hao.chiu@mediatek.com>, 
@@ -92,17 +95,16 @@ Cc: Peter Chiu <chui-hao.chiu@mediatek.com>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=2251;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=3525;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=eCawb6S1lp5l1kAjqVSSgxHbe2V1IC6kHbQt1PZ0BQI=;
- b=kkoxa12SQLEoIk0tbBkCTNVQE4k6mnLGWSyPGP330nmsuYP/AwJkRY4o0pMl6ZMA1CcrOxJjx
- y38oyyNnFa2DpF4za6B8RDoZhkeDrD0NbjCydWy9fi7TE6FlpKMIyH5
+ bh=+KC4uhlIpRvRCasG6/tOdGAWU1Gknrez8BFuAPELUoU=;
+ b=p3vCNbqopG4gvWK/lGNb2BK9M1FmBrM7y/so2yhkidCL7VFht5z+oyrwlyZqJffNMNvu7cnlZ
+ AgPDwoSFMWtCo7why+aWzO6nMgq2x7qP62HABrvfa3+wUt4zjE+fcKp
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,67 +116,85 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On 11 Dec an MT7921AU adapter took down the machine it was in (v7.3.7,
+disable_usb_sg=1). The log has "rx urb mismatch", an MCU timeout 3.4 s
+later and the chip reset. 2.6 s after that there is a DMAR fault on the
+xHCI and a NULL pointer read in the mt76-usb RX path, in the NAPI
+thread.
 
-mt76u_fill_rx_sg() ends by marking the last entry of the sg list. When
-the first allocation fails, the list is empty: sg_init_marker() is
-called with a count of 0 and, since the count is unsigned, marks entry
-UINT_MAX. On 64-bit that is a write far outside the URB. On 32-bit the
-index wraps to the entry before the list, which is the end of the same
-struct urb. It happens when the RX URBs are allocated at probe and when
-a URB of the main RX queue is refilled.
+The log fits a single failed RX buffer allocation: the URB is left
+without a buffer and is not submitted again, the queue dies when the
+ring gets back to that URB's slot, and the reset then submits the URB
+with a NULL buffer. The software model below goes through the same
+steps. 2/6 fixes that. Reading and testing around it turned up four
+more defects in the same code, and 4/6 adds a timer for one of them:
 
-Skip the marker when the list is empty. The function still returns
--ENOMEM, and probe then fails with that error.
+  1/6  an OOB write when the first buffer of a scatter-gather URB
+       cannot be allocated
+  2/6  the lost URB above
+  3/6  the same dead queue when usb_submit_urb() refuses a URB
+  4/6  a timer, so that a URB put back by 3/6 does not wait for the
+       next completion
+  5/6  with scatter-gather on mt7663u, mt7921u and mt7925u, a frame
+       longer than its transfer is handed up with what the buffers
+       held before
+  6/6  since v6.19 the USB RX buffers come from below 4 GiB only
 
-Fixes: b40b15e1521f ("mt76: add usb support to mt76 layer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+The zone limit that 6/6 removes may be why an atomic allocation failed
+on that machine while it had memory free. I did not prove it.
+
+Tested on a software model of the MT7921U (raw_gadget on dummy_hcd)
+under KASAN, on wireless-next cf8d283d5db6. Test-only hooks in mt76-usb
+fail chosen buffer allocations, return an error in place of chosen
+usb_submit_urb() calls, or keep the pages of received frames.
+fail_page_alloc and failslab cover the allocator's own paths, and a
+test module uses up ZONE_DMA32 and ZONE_DMA for 6/6. Each patch says
+below its --- line what was seen before and after it. With every mt76
+driver built as a module (139 objects, x86_64), the directory compiles
+with W=1 and passes sparse (C=2) without a warning, before and after.
+
+The series is based on wireless 08d0d57c8b4e, where usb.c differs from
+the tested tree only in mt76u_stop_tx(). On that commit, the six apply
+and the mt76 directory compiles with W=1 without a warning
+(138 objects). Nothing was run on that commit.
+
+Not tested: a real adapter under these failures; mt7925u, mt7663u,
+mt76x0u and mt76x2u, which share this code and were only read; a host
+controller that maps its buffers (dummy_hcd does not).
+
+6/6 does not apply without 2/6, and 4/6 builds on 3/6. 4/6 adds a line
+to mt76u_resume_rx() where "wifi: mt76: usb: re-enable the rx worker
+when resuming fails" (v2, 31 Oct) changes a declaration. The two
+conflict in that hunk whichever goes first; the resolution keeps both
+changes.
+
 ---
-Test setup as in the cover letter. With scatter-gather on and one page
-allocation of the first fill made to fail (fail_page_alloc with a stack
-filter on mt76u_alloc_queues(), then again with a test hook):
+Bryam Vargas (6):
+      wifi: mt76: usb: do not mark the end of an empty RX sg list
+      wifi: mt76: usb: do not lose an RX URB when no buffer can be allocated
+      wifi: mt76: usb: do not go past an RX URB that was not submitted
+      wifi: mt76: usb: retry a refused RX submit from a timer
+      wifi: mt76: usb: do not hand up more than what was received
+      wifi: mt76: usb: do not limit the RX buffers to ZONE_DMA32
 
-  before: probe ends in a page fault with the instruction pointer in
-          mt76u_refill_rx() (mt76u_fill_rx_sg() is inlined there).
-          With the hook the fault address was checked: it is the KASAN
-          shadow of urb->sg + 0xffffffff * 32
-  after:  probe fails with -ENOMEM and prints nothing else
-
-Before the patch, the same fault happens at run time, when the first
-buffer of a refill cannot be allocated. Without scatter-gather, the
-function is not used and probe fails with -ENOMEM before and after.
-
-The 32-bit case is from reading the code; nothing 32-bit was run.
+ drivers/net/wireless/mediatek/mt76/mt76.h |   1 +
+ drivers/net/wireless/mediatek/mt76/usb.c  | 174 ++++++++++++++++++++++++------
+ 2 files changed, 143 insertions(+), 32 deletions(-)
 ---
- drivers/net/wireless/mediatek/mt76/usb.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+change-id: 20261213-b4-disp-dc649372-90b8404be097
 
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index f6464315e374..5da342d21a42 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -361,7 +361,8 @@ mt76u_fill_rx_sg(struct mt76_dev *dev, struct mt76_queue *q, struct urb *urb,
- 
- 	urb->num_sgs = max_t(int, i, urb->num_sgs);
- 	urb->transfer_buffer_length = urb->num_sgs * q->buf_size;
--	sg_init_marker(urb->sg, urb->num_sgs);
-+	if (urb->num_sgs)
-+		sg_init_marker(urb->sg, urb->num_sgs);
- 
- 	return i ? : -ENOMEM;
- }
-
--- 
-2.56.1
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
 
