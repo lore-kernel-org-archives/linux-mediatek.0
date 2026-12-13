@@ -2,108 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8766C606A32E
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 16:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C86606A32F
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 16:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pcNxWDMt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpB15zds
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C2skR/XK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4cY567t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=; b=pcNxWDMtmQrP0AcWFxkysqpjcF
-	11lZ51yGtYzu9oy+GZEjTlHUpG84FEhID3QuOO4lM1doSfPB5kBfc0+SUN8PoNwXv6vkauKTTsRCn
-	+PA0DZ122BScVJhKD+TW6yPy2EK5hCNlptLR4BW/PBh9gSS92uT39U22TO+RK2eMAb9Sn2VFPvgEo
-	Z36751jkblUNdfYaxmXf4wrX/dhWs/oy3Y8iQfFfs5j4CKSk4YvkzBIt0tDozb9+to6f3nD44GcYY
-	glrm0aZ6qOrcv5boYCi0Lrp0Qct4jUDMLoWiu6EYuH2TBHOt5MRaaHcBJppQK58/HV/ubKUDHp0He
-	Pdbsmjmw==;
+	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=; b=C2skR/XKjXzQRCHlZ0yBnWLvmY
+	cmvFz0BhQz0YRPWcq+PQDyvLWKRr6U10SfwEaOXvIjGv4H003/kvXl8MKWCUXbUJ3b0DwOdu3oAAq
+	LW6bijufH7u+crFnh47dRA5uN/NoUBHDWAEulckX4KixlbJ5VDU4eZZc5oirQLzjzwzpnifSzHx5y
+	3gFJ4JW2e8RsSEbRI1/esHm5qXK6/PxG8e5X9KtSdBO1P99kyIbsnLe1tzYm/OPLo6IXZZE5Hlia+
+	vF3G4Jh5GcVZIErUKRSi5Vz58iEt8N3d8SzRg+4mP92/WHBXsKPh6kBqkP7OP5LusMlhJq8L6WfYn
+	w8pHmV8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmh-00000005LdZ-3Hpj;
-	Sun, 13 Dec 2026 16:50:51 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcmmi-00000005Lfm-3cpa;
+	Sun, 13 Dec 2026 16:50:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmmY-00000005LRL-1wlq;
-	Sun, 13 Dec 2026 16:50:42 +0000
+	id 1xcmmc-00000005LVv-3Uur;
+	Sun, 13 Dec 2026 16:50:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E431861D7C;
-	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 947B3400A0;
+	Sun, 13 Dec 2026 16:50:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180641;
-	b=glZnSeE3pSw11FUuWH5VGFqOBPHRzXV0/mr+9VT1+a7h2/kyKMxZ5kbgbCH7kt4aByBY
-	 IMn3eERKlX46AMc0qzN5y//IDftm1RC8vJKVypYEZUroy99uuFRteS/BvFeYt+piYTLbc
-	 fg1erCb0AAkHZJF1B5xMr/r5XM9HLkZd7FHM9ZfGJhaHr09sz1HMZgBKrIf3zx2eR2z1S
-	 LozGnidlHgvG+ds7lhkxLU7zLd0b3fBYDBHTEMX9fHRyf3UU/iljOAYe6q+6uPxDu91Lb
-	 7XAQ5P95Bm2sdS6ySYZHjszPl6VLf6GfwkBNf6PunsyPF8zbGrBJzTLODYFwbUuGRAQ==
+	t=1797180646;
+	b=QqYFPzYARo3c0obEpDNN1CnuInqZ76ga4WHLM+KzZuEn3yvFAPoMTDy0I+RJ2GJyw0cM
+	 YsTe/mzR4wKCo0vSQbOfC9VSJRBNlK7A1ttS/tmAjIYAV0+7G8Miplw6YB4ccpElLWTrl
+	 d7hmFiMjGlJUFZGsYky9d/vASbvC/fJGvziJ1LdZChCFWn2OPzc5h51VLLla8JZOXv7S9
+	 6AieRtWwgK+wWJWk2Kmnek0uTKGTP1vmkUCmfaI/+nDVv+9q7PAL5JG7QyCTWUsrWCFl5
+	 aVcCi2dijjxn0GzTV6OLnjY9131xa/QIGFTlGiOQaZpPEMwdVPQysyZkz7tbil7yYeg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180641;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=;
-	b=IgQFBYl4OhhP21qc0q3MZuFge7lfS0ksvfx5TdI3ojnrxyPI5jJHE3A7eTQhL2mu8xBt
-	 3CryXxMAex12dsHQa9TmHe3Uo+N4tISriBNMKiFA6FljvXr9wCCRg8PuK76vTxwNGjZK2
-	 eLNFStra5ysMN98humuq5Aq1QNx0mzrl9K5oB4JIbrUOaW+wwTa66W1JBNgPgOH6nEOzt
-	 hDwGcJFJX56q+i3VhpSqU8BS0DfyrtxSLm9BXGxP+tYYey/9pVvYYb+WmYpJcUI4uurXk
-	 vG/DxlXcNQtWLw6mCtRSqsuFC20c2y+Cj+T4d5yUpICXjC7sgNhyPi0Wguf09LoAdfg==
+	c=relaxed/relaxed; t=1797180646;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=;
+	b=2x6tRZIXaqiHwiBMdeW5B1scA04ydWyvfFzi7Q2qL1bSwDUj/yHEuwy1TAvJRhL0mfd0
+	 30H8ch3VJC34bwbzJ2vzYPopVLGuJh8fzHRZgAOwkb+UsHvZ6tIyZmEraw9bnu/eSeYmg
+	 PxeGPVCAk845NnlRlJa1/572qCMGVLCISrqPctENjzccBm+db5eu2CEQS/t0eaTMLv0hg
+	 N6zrwgrWPitSoj4eRweySLm3u2DRegqVKjriDNjJZo18fzpSXuYnzkmkrx/EnttDBGFl1
+	 rECnkUvr3KoZbMAg/Mo2g3QujR3TvdlfyjuiZxln4cir5S3RSzfgyF4uvDL6n0X4ogA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BCE91F00936;
-	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7890C1F01805;
+	Sun, 13 Dec 2026 16:50:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180641;
-	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PpB15zds7N+AxDXZCzvEKaIPCV6+ooZNraYaaBSgI/LEJpdkLWL6uuptyLwjk1Fiv
-	 MMeS124Qt6p/T86XZYwqFYpx72APKOg++JE5ioL6Ea456wdx9msz+pcoHG11Gf/wC/
-	 PtQwq2kROq2sbkGwNybV+Mwu4nmR9CCZN+eWnUbv2lI2+FhR5xk6nCiXGeTevEZceo
-	 t8SgB7mV/nTNAAmSQ+EUi433VyiTm/a73+8QcMLkp7CYxH0AMMmDbJJ8RjO4LuXJN3
-	 qQGHX1jsVZ2XlARFfmDpJzvEAUHKI4qQdgg5vJtqxLq6r1cF6hBT8tgsKLS4PWGOyM
-	 NvjPh2R0R0A/A==
+	s=k20260515; t=1797180646;
+	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Q4cY567tF5oRFujNhko26aX04Txh49PPoSChbVT3GSje4zdQEr9E1nePRDEqg+Vda
+	 QwP1x5521eXqXiM9k+u1kAKdOTJPvE3zB0QVt1y7MHFVcUmiHpV6DnK+oeUFFzyU5h
+	 WQ3nf5sLjdt5tftrnDdOjXjJZaUtYFbSE/rvD+0XEbBTS+Gji8RfI7mRTEKE9Z+DEA
+	 tK7vhgmyXr79L3BLEHLWrGPN4lah4l7nyL855CjnKpWXQ3sue9N1NoHp5xt819iMte
+	 D7IbvutaqGNXhd6lQpnzkoKBDYWuz2/pAM2mauiVHNM30pXKGQ6fXM/gD4b2xRaJki
+	 a3OP5tifFm5xQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A194353597;
-	Sun, 13 Dec 2026 16:50:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id ED79853596;
+	Sun, 13 Dec 2026 16:50:43 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:39 +0530
-Subject: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add
- MT6983
+Subject: [PATCH v2 0/5] iio: adc: mt6359-auxadc: VIN, temperature and
+ descriptor fixes
+Date: Sun, 13 Dec 2026 22:20:42 +0530
+Message-Id: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
-In-Reply-To: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBBEf4Xs2RraaqOe/A/Doe4utiZS0gKBE
+ P7dFu8eX+bNzAqJo+cEt2qFyJNPPnQZ1KECdLZ7sfCUGVStjFRSC1t0YcfZEorWzxmoZYt0Pl0
+ MacjFPvIe5N6j+XEan2/GoSwVw/k0hLjsr5Ms3t+DSYpaaINEjPIqSd8X60I4YvhAs23bF9tgZ
+ 4XGAAAA
+X-Change-ID: 20261213-aries-auxadc-fixes-dfeacd5486d3
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
+ Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180638; l=2398;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180642; l=1928;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=dLMpS197RHE2vWcaqg6CuUnvaMVg/1cLEAMgDDi8ifw=;
- b=T5BNqVFPdTQofK/cCLiON2Rd9jhUbLagYmKf7cqE2tpyLk8rxif8PVVSotl1gFjJYf7sMduO7
- G5VluRxrFaLCHL64Pa7eB2MzWdt28JbAivCbanvZ7q2ooj1z7MkZhJl
+ bh=yZJTN6n82+0binMWGKiJ1XdiUwiasG17M8+RvkViXKY=;
+ b=a1NLM6G8fa2L9E2+FHX0J2r3Oa9ovMfbZUPgwpE0SFhB9yhRTgUgn+U+2OxOBZ+0XywxZvMSz
+ jXmXCBqjRzPA+FP4xKaEPniwKYNxpUlW3G5f/sUmzVt7PUqVG89EM9e
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,78 +127,46 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Fixes for the MT6357, MT6363 and MT6373 AUXADC support, found while
+reading the board NTCs of the OnePlus Pad (MediaTek MT6983):
+- the MT6357 dcxo_v channel has no descriptor, so reading it writes to
+  register index 0 and a scale read divides by zero;
+- the VIN input select register is missing from the MT6363 and MT6373
+  register tables, so reading a VIN channel indexes past them;
+- the VIN result is read from the wrong register;
+- the MT6373 buck temperatures are read at the MT6363 offsets;
+- the VIN pull-up stays connected when a conversion fails.
 
-The MT6983 (Dimensity 9000) pin controller has the same register layout
-as the MT6895 one: the same thirteen IO configuration groups and five
-EINT blocks, with the same names, and the same pin configuration
-properties.
-
-Add its compatible to the MT6895 binding. The MT6983 has fewer GPIOs,
-234 plus 11 virtual EINT pins, so limit its gpio-line-names to 245.
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml   | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Changes in v2:
+- New patch 1/5: reject channels without a descriptor (Sashiko).
+- 2/5: the commit message describes the out of bounds read (Sashiko).
+- 5/5: keep the pull-up result in its own variable instead of reusing
+  adc_stop_err, and check the conversion error first, then the pull-up
+  one, after the block (Andy). Add a Fixes tag.
+- Link to v1: https://patch.msgid.link/20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-index e3ecfffc084e..01bbb23ddc74 100644
---- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
-@@ -4,17 +4,19 @@
- $id: http://devicetree.org/schemas/pinctrl/mediatek,mt6895-pinctrl.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: MediaTek MT6895 Pin Controller
-+title: MediaTek MT6895 and MT6983 Pin Controller
- 
- maintainers:
-   - Alexander Letuchiy <asalde.le1@gmail.com>
- 
- description:
--  The MediaTek MT6895 Pin controller is used to control SoC pins.
-+  The MediaTek MT6895 and MT6983 Pin controllers are used to control SoC pins.
- 
- properties:
-   compatible:
--    const: mediatek,mt6895-pinctrl
-+    enum:
-+      - mediatek,mt6895-pinctrl
-+      - mediatek,mt6983-pinctrl
- 
-   reg:
-     items:
-@@ -108,7 +110,8 @@ patternProperties:
-             description:
-               Integer array, represents gpio pin number and mux setting.
-               Supported pin number and mux are defined as macros in
--              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h for this SoC.
-+              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h and
-+              arch/arm64/boot/dts/mediatek/mt6983-pinfunc.h.
- 
-           drive-strength:
-             enum: [2, 4, 6, 8, 10, 12, 14, 16]
-@@ -168,6 +171,16 @@ required:
-   - '#gpio-cells'
-   - gpio-ranges
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: mediatek,mt6983-pinctrl
-+    then:
-+      properties:
-+        gpio-line-names:
-+          maxItems: 245
-+
- additionalProperties: false
- 
- examples:
+---
+Venkat Yadlapati (5):
+      iio: adc: mt6359-auxadc: Reject channels without a descriptor
+      iio: adc: mt6359-auxadc: Fix the MT6363 VIN input select register
+      iio: adc: mt6359-auxadc: Fix the MT6363 and MT6373 VIN result register
+      iio: adc: mt6359-auxadc: Fix the MT6373 buck temperature registers
+      iio: adc: mt6359-auxadc: Disconnect the VIN pull-up on errors
 
--- 
-2.56.1
+ drivers/iio/adc/mt6359-auxadc.c | 55 ++++++++++++++++++++++-------------------
+ 1 file changed, 30 insertions(+), 25 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-auxadc-fixes-dfeacd5486d3
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
 
