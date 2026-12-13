@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD6F606A32C
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5440A606A329
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:38:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YIpAZ1xr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuCn1dZb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j41t4Jpu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRtXwK6K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,97 +14,102 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SWYcZ5fLLbhODWkPymw40BdYjrzgIzifPch9XQPX+ys=; b=YIpAZ1xrpC+USMyAUsEo24GXLD
-	wGbOqR3Fr8ncNzFr5jNbuZS9WuqTX96qb7xCD9DomurRYhgq59e4EvZpDZqHm95ef5lXOlhs2gDOQ
-	7zXPPS27z9c+RFZU5cZON1dz/H+adqt9jmPYb1tjxNYsH+WmkUSB9aCat1qa8xIfp4+8RCFyAfD92
-	6wd/O2ze6QH/CY3ImSYW+n+agaz//kEskHoALWK3tqsEru4yOj8q/KXxIoxIJNGvPVtAo4wV1PnHj
-	DQ0kvMlzelOsKRiIjP3Ru8JioYrDVF0WIts50rdjZSE9Dg0KS7PRdY9+7ZtF/yvTa9HzNgLwNfRor
-	1l/s6ctQ==;
+	bh=wlDKzYv3c0KICmO+nEyMO2tY6SNP6YZFp+KI+aEg1ZQ=; b=j41t4JpuD5AfhjP08Qxe0CAkh6
+	OQuuO6CZ8zgt8MaIBD9tcpy9JY0bS8+GShrbf+uD0U1q2+xq3Uhkeipl6eHo9swUjJGeRMuI3VWnT
+	VZWX9BFVLZE26R/7+aIXW4NCXtfTg0GypUwF7defOQtLUGXUEF0WTt4g+HZRdN+Se3nB4bfBTLVBd
+	1B8FsRtHEDf8tK5xxC2SvF2YZd/YRMfvofpgGR3xeFmTA0ltisUTFnHKZrNYEaVLYLkZ8iAUKIysB
+	+ODAPMhw+zdv/67/OREkGIKPyls//bQqtfoMTurbLvSt6sgMfyfqka2+MU1YL1HU/l1jKXECBXtUQ
+	4tTcK9/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf6O-00000004HIt-3K6d;
-	Sun, 13 Dec 2026 08:38:40 +0000
+	id 1xcf6T-00000004HTb-2ux9;
+	Sun, 13 Dec 2026 08:38:45 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf2c-00000004Buu-2KVD;
-	Sun, 13 Dec 2026 08:34:46 +0000
+	id 1xcf2d-00000004Buu-42Rx;
+	Sun, 13 Dec 2026 08:34:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F1CF444EF3;
-	Sun, 13 Dec 2026 08:34:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DDDCE450AD;
+	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150885;
-	b=M7FUzQhlnjCQzBCLG/5hGgD2byksY36g29nLKFc1Nmusvc4DbAg/bdEF3QvNcm91dItd
-	 /of4XoLtEmAYlDWBnLb7tdqjhBKfkCcrqTiH+d1MRxtVGvj6WNIfADPL/pF48HKGKw92B
-	 NYyX7PlddP/Da3LgMRRscDAktjwlsm3Ga9smJJDB1fHvvBQHgEUaPDbN/sp6sg2zOWTCL
-	 2y/AF+kUXUD77hOUbmO6/r6NOlGT/Damuc/vTPsBwLk3nPZc96kLrDzAYtI1M80QIdB8k
-	 tK5EBosPRetkV6sC88UtirynP3KPMZYvDV7shnk588NzTKZNVb+vN2cTcg6SwWGU94w==
+	t=1797150887;
+	b=BPwzypZxtEK/Tg11PaboZezQGjqQMB+jRsLDob9zsVNcUorooKDHltODXEoTOZtYRGds
+	 Bp5uh0Y3nFA93YwrVpGw2kNqGO/quOzhQoCtcSIwOP9Jd437dIUs/6DYkjVyz3LPxlfjC
+	 dsBeksJMDftNlqFiDnwtDS5rNVnGCSy7QEh04m9yZvUIBocPL1Lz20bIArYpY9/vGQ8ab
+	 z8pOOeoa7yRw7604460ibIZzFlS8FRfq7yZogqFOwwxF3Y6/27OBHNrsJ8m5PP1n8qydi
+	 9SDphY2ieiYQGPJfHqFAF/CJo7oGWx0oGlkxcO6NncNyaxkedtw+/4VRNyvo4WLj8fQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150885;
+	c=relaxed/relaxed; t=1797150887;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SWYcZ5fLLbhODWkPymw40BdYjrzgIzifPch9XQPX+ys=;
-	b=nxIi1HKLtZRi7wCE98lS7T9laNijsrf8vBH0LeJxgtw1j/iglfOERaTdc1vQ+6UkGadG
-	 a6bKx/pFdT2764945bPZYNYp9gbBHvsuRzwwBtrIGh8sOOWDCRSR7VDbEs6FBjhFBoDYT
-	 GMlyvt+iOOIQ0NZQoLeYlEnHMtKRKS+LfVh+t+5Y+avuXA1vFpMBZ+9LmKuwcWvIOCb2a
-	 SNwas5BnCzF5aEb6LBe/sX1ALS2OlvEE6QMTw4wbQihxXHbbYFBqSiubnrQ2lQyx9zxBl
-	 Ajnfhl9lNuWgrFd+q7PmIbsMXSiZJN/xFasYWshkJeIW7AYP+G/3xjjARYAbopU0QBg==
+	bh=wlDKzYv3c0KICmO+nEyMO2tY6SNP6YZFp+KI+aEg1ZQ=;
+	b=Yum180m5hSI+c4+3b8n1QyCIpOCV2q8IGroZN0lZ284/4o5SY12Th0nuP2zl35/8IAUK
+	 UupPOgc0EKGZ7J6QFgbFI1D8SgVGWHApA21xXt0o3957CP7mtQZHFctnKeySziaXWL5DM
+	 Rtad6+PCI6+T+DGc/QIQVali6fOVPDMhySVT6bIg8I9UzziyLwCHKFcOVUIWFEqIucM9x
+	 8BwwsCBEBWZ24AN/laKx8TEPW8BCzJOP0YDZnvsUOkQMljiBZeF5IYHkkEJF2xIcTBf4S
+	 pQ3ZZxAenQhBYB/3LDvrWkZvoF6dZk9VTb00GbptwSZJ7kf/mEzsM0uMaAg+UJs48zQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 31E191F01574;
-	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 850F41F01579;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150885;
-	bh=SWYcZ5fLLbhODWkPymw40BdYjrzgIzifPch9XQPX+ys=;
+	s=k20260515; t=1797150887;
+	bh=wlDKzYv3c0KICmO+nEyMO2tY6SNP6YZFp+KI+aEg1ZQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QuCn1dZbRNJz/G5DFcEgEfD2mNJ2rpeMleX7iBPriUV7xKXj/JWAQJ+ftIFU5Ths0
-	 EtoCCr82vyam+bpwDEy0F+WD4aCsyuv5DXh+UABAMcyDHUrIXWGa6TMp+vcFjPoLbk
-	 NtnhmjvInnC85i9XlVlraEVWiejSdRy7e057B3S9GDIzuA0G3NQEz8LSsq2Cqodxns
-	 T0M3ArL7RLnVYMgSstrTFUG6+KFDF5auUTQAuEE1KdAcfGn+i3XOKzwzpCaz/gzah2
-	 71Ti20trHO5bEv0+LdAhXQ8SD2bsUBH3yW1NiRtPaX1s57ghtt+1egxNkpPkmvc87V
-	 OMbBc+HnR0Pqg==
+	b=ZRtXwK6KdkqvZZZfTabDziJpibsiVF9sfM4N6lDUiZQuvWsq6r2fUUF4iPi2CGwwz
+	 hFzz0jBwizTAYPiuEkGGzg36EvcHNphhB1QGSGUdgZeSzAuaZvNXfBRfT4pS2vdRib
+	 VWg52NVioBEeEf1uAuOEm4DaQ3cdDB1tZEd17Byoa0OR7XOZbaruvsBeLzrm5DWCmQ
+	 5YmfJEnCoyCOeVUPZPvHdUaHPGkFg0XO4djyoPParQTcerHIhLjHYZfBLSjxD8DSRK
+	 wRiPj5x+MhGPXEcELQ1YUZlEx5X/3R0wxVkVPuhSQoDvMeoS9vrBDEESXO2kNwnmgb
+	 5HViTWkIdIFBA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7677053373;
-	Sun, 13 Dec 2026 08:34:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0DF6B53387;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:30 +0530
-Subject: [PATCH 07/11] power: supply: Add MediaTek MT6375 charger
+Date: Sun, 13 Dec 2026 14:04:39 +0530
+Subject: [PATCH 2/6] dt-bindings: mailbox: mediatek,mt8196-gpueb-mbox: Add
+ MT6983
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v1-7-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-2-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=16715;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=1331;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=frVILxkxdSAykLv41tVxpjYVxv66jyqLRLgrTvYdm8g=;
- b=wBZAyOl3tXXQXO7CgQRN+2ZTjResQOctGPo8iudJlm9luYi/JVG/nXFuaH/EKivbhcgIcUGWs
- mBJOWglvD78BvAs+vA7z/wbBEOwSlHFufNDkgYbyWqITUYGYZjmrUcz
+ bh=5ASExfkyyU9+oyiq0PyO6dBVKP6iorWII4vND0Jpe9g=;
+ b=iqYa90i8GjzUwenFK/s2JPY4vw0VGh+zV8drvy7ViuOeVsnQ1SxMlfHOnHrl/4i5zgsz+i5xj
+ R0pbMP0oqlDB5hjQTvHXprOQbMG918N48LuwTnxFB5xSoTsaFsciRAu
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -132,539 +137,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the switching battery charger of the MediaTek MT6375
-SubPMIC.
-
-It reports whether the charger input is powered, sets the charge voltage
-and current from the monitored battery, and the input current limit from
-the USB Type-C power supply of the TCPM port, so that it follows what
-the source or the BC1.2 detection allows. It also provides the USB OTG
-VBUS boost as a regulator.
+Add the GPUEB mailbox of the MT6983 (Dimensity 9000). The GPUEB is
+never powered down on this SoC, and its mailbox has no clock to manage: only
+require the clock on MT8196.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                           |   1 +
- drivers/power/supply/Kconfig          |   9 +
- drivers/power/supply/Makefile         |   1 +
- drivers/power/supply/mt6375-charger.c | 466 ++++++++++++++++++++++++++++++++++
- 4 files changed, 477 insertions(+)
+ .../bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml      | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c22e6cb934cf..023c005daba2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17369,6 +17369,7 @@ F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
- F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
- F:	drivers/iio/adc/mt6375-adc.c
- F:	drivers/mfd/mt6375.c
-+F:	drivers/power/supply/mt6375-charger.*
- F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
+diff --git a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
+index ab5b780cb83a..a36780a769d8 100644
+--- a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
++++ b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-gpueb-mbox.yaml
+@@ -12,6 +12,7 @@ maintainers:
+ properties:
+   compatible:
+     enum:
++      - mediatek,mt6983-gpueb-mbox
+       - mediatek,mt8196-gpueb-mbox
  
- MEDIATEK MT6397 PMIC AUXADC DRIVER
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index 4e2e862f8a49..c72f44e6d5b3 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -770,6 +770,15 @@ config CHARGER_MT6360
- 	  Average Input Current Regulation, Battery Temperature Sensing,
- 	  Over-Temperature Protection, DPDM Detection for BC1.2.
+   reg:
+@@ -41,10 +42,22 @@ required:
+   - compatible
+   - reg
+   - reg-names
+-  - clocks
+   - interrupts
+   - "#mbox-cells"
  
-+config CHARGER_MT6375
-+	tristate "MediaTek MT6375 charger"
-+	depends on MFD_MT6375 && REGULATOR
-+	help
-+	  Say Y or M here to support the battery charger of the MediaTek
-+	  MT6375 SubPMIC. It reports the charger input, applies the charge
-+	  current and voltage limits of the battery and the USB port, and
-+	  provides the USB OTG VBUS boost regulator.
-+
- config CHARGER_MT6370
- 	tristate "MediaTek MT6370 Charger Driver"
- 	depends on MFD_MT6370
-diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index a28b3ffe5b4c..00859ea40a6e 100644
---- a/drivers/power/supply/Makefile
-+++ b/drivers/power/supply/Makefile
-@@ -100,6 +100,7 @@ obj-$(CONFIG_CHARGER_MAX8998)	+= max8998_charger.o
- obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
- obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
- obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
-+obj-$(CONFIG_CHARGER_MT6375)	+= mt6375-charger.o
- obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
- obj-$(CONFIG_BATTERY_PM8916_BMS_VM)	+= pm8916_bms_vm.o
- obj-$(CONFIG_CHARGER_PM8916_LBC)	+= pm8916_lbc.o
-diff --git a/drivers/power/supply/mt6375-charger.c b/drivers/power/supply/mt6375-charger.c
-new file mode 100644
-index 000000000000..c0d8fe2f0097
---- /dev/null
-+++ b/drivers/power/supply/mt6375-charger.c
-@@ -0,0 +1,466 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT6375 battery charger
-+ *
-+ * Reports the USB input, sets the charge voltage and current from the
-+ * monitored battery and the input current limit from what the Type-C port
-+ * advertises (through the TCPM power supply), and provides the OTG VBUS boost
-+ * regulator. The charger watchdog is
-+ * left disabled, as the bootloader leaves it.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/power_supply.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/string.h>
-+#include <linux/regulator/driver.h>
-+
-+#define MT6375_REG_TM_PAS_CODE1	0x107
-+#define MT6375_REG_CHG_TOP1	0x120
-+#define MT6375_OTG_EN_MASK	BIT(2)
-+#define MT6375_REG_CHG_TOP2	0x121
-+#define MT6375_REG_CHG_AICR	0x122
-+#define MT6375_AICR_MASK	GENMASK(6, 0)
-+#define MT6375_AICR_DEFAULT_UA	500000
-+#define MT6375_REG_CHG_VCHG	0x125
-+#define MT6375_CV_MASK		GENMASK(6, 0)
-+#define MT6375_REG_CHG_ICHG	0x126
-+#define MT6375_ICHG_MASK	GENMASK(5, 0)
-+#define MT6375_REG_CHG_VSYS	0x129
-+#define MT6375_REG_OTG_V	0x131
-+#define MT6375_REG_OTG_C	0x132
-+#define MT6375_REG_CHG_DUMY0	0x135
-+#define MT6375_REG_CHG_HD_BUCK5	0x140
-+#define MT6375_REG_CHG_STAT0	0x1e0
-+#define MT6375_PWR_RDY_MASK	BIT(0)
-+
-+struct mt6375_chg {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct mutex lock;	/* input current limit and boost mode */
-+	struct power_supply *psy;
-+	int aicr_max_ua;
-+	int ichg_max_ua;
-+	int cv_max_uv;
-+	struct notifier_block psy_nb;
-+};
-+
-+/* AICR: 100 mA + 25 mA steps from selector 2; ICHG: 300 mA + 50 mA steps
-+ * from selector 6; CV: 3.9 V + 10 mV steps
-+ */
-+static int mt6375_chg_set_aicr(struct mt6375_chg *chg, int ua)
-+{
-+	unsigned int sel = clamp(ua, 100000, 3225000) / 25000 - 4 + 2;
-+
-+	return regmap_update_bits(chg->regmap, MT6375_REG_CHG_AICR,
-+				  MT6375_AICR_MASK, sel);
-+}
-+
-+static int mt6375_chg_get_aicr(struct mt6375_chg *chg, int *ua)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MT6375_REG_CHG_AICR, &val);
-+	if (ret)
-+		return ret;
-+	val &= MT6375_AICR_MASK;
-+	*ua = 100000 + (max(val, 2U) - 2) * 25000;
-+	return 0;
-+}
-+
-+static int mt6375_chg_set_ichg(struct mt6375_chg *chg, int ua)
-+{
-+	unsigned int sel = (clamp(ua, 300000, 3150000) - 300000) / 50000 + 6;
-+
-+	return regmap_update_bits(chg->regmap, MT6375_REG_CHG_ICHG,
-+				  MT6375_ICHG_MASK, sel);
-+}
-+
-+static int mt6375_chg_get_ichg(struct mt6375_chg *chg, int *ua)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MT6375_REG_CHG_ICHG, &val);
-+	if (ret)
-+		return ret;
-+	val &= MT6375_ICHG_MASK;
-+	*ua = 300000 + (max(val, 6U) - 6) * 50000;
-+	return 0;
-+}
-+
-+static int mt6375_chg_set_cv(struct mt6375_chg *chg, int uv)
-+{
-+	unsigned int sel = (clamp(uv, 3900000, 4710000) - 3900000) / 10000;
-+
-+	return regmap_update_bits(chg->regmap, MT6375_REG_CHG_VCHG,
-+				  MT6375_CV_MASK, sel);
-+}
-+
-+static int mt6375_chg_get_cv(struct mt6375_chg *chg, int *uv)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MT6375_REG_CHG_VCHG, &val);
-+	if (ret)
-+		return ret;
-+	*uv = 3900000 + (val & MT6375_CV_MASK) * 10000;
-+	return 0;
-+}
-+
-+/* Buck vs boost tuning of the power stage (hidden registers) */
-+static int mt6375_chg_set_boost(struct mt6375_chg *chg, bool boost)
-+{
-+	static const struct {
-+		u16 reg;
-+		u8 mask;
-+		u8 buck;
-+		u8 boost;
-+	} params[] = {
-+		{ MT6375_REG_CHG_TOP2,     0xc0, 0x40, 0x00 },	/* clock frequency */
-+		{ MT6375_REG_CHG_DUMY0,    0x03, 0x00, 0x03 },	/* comp clamp */
-+		{ MT6375_REG_CHG_HD_BUCK5, 0xc0, 0x40, 0xc0 },	/* ramp offset */
-+		{ MT6375_REG_CHG_VSYS,     0x80, 0x80, 0x00 },	/* bleed discharge */
-+	};
-+	int i, ret, ret2;
-+
-+	lockdep_assert_held(&chg->lock);
-+
-+	ret = regmap_write(chg->regmap, MT6375_REG_TM_PAS_CODE1, 0x69);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(params); i++) {
-+		ret = regmap_update_bits(chg->regmap, params[i].reg, params[i].mask,
-+					 boost ? params[i].boost : params[i].buck);
-+		if (ret)
-+			break;
-+	}
-+
-+	ret2 = regmap_write(chg->regmap, MT6375_REG_TM_PAS_CODE1, 0);
-+	return ret ?: ret2;
-+}
-+
-+static int mt6375_otg_enable(struct regulator_dev *rdev)
-+{
-+	struct mt6375_chg *chg = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	guard(mutex)(&chg->lock);
-+
-+	ret = mt6375_chg_set_boost(chg, true);
-+	if (!ret)
-+		ret = regulator_enable_regmap(rdev);
-+	if (ret)
-+		mt6375_chg_set_boost(chg, false);
-+
-+	return ret;
-+}
-+
-+static int mt6375_otg_disable(struct regulator_dev *rdev)
-+{
-+	struct mt6375_chg *chg = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	guard(mutex)(&chg->lock);
-+
-+	ret = regulator_disable_regmap(rdev);
-+	if (ret)
-+		return ret;
-+
-+	ret = mt6375_chg_set_boost(chg, false);
-+	if (ret)
-+		dev_err(chg->dev, "Failed to restore buck settings: %pe\n", ERR_PTR(ret));
-+
-+	return 0;
-+}
-+
-+static const struct regulator_ops mt6375_otg_ops = {
-+	.enable = mt6375_otg_enable,
-+	.disable = mt6375_otg_disable,
-+	.is_enabled = regulator_is_enabled_regmap,
-+	.list_voltage = regulator_list_voltage_linear,
-+	.set_voltage_sel = regulator_set_voltage_sel_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_current_limit = regulator_set_current_limit_regmap,
-+	.get_current_limit = regulator_get_current_limit_regmap,
-+};
-+
-+static const u32 mt6375_otg_cc_ua[] = {
-+	500000, 700000, 1100000, 1300000, 1800000, 2100000, 2400000,
-+};
-+
-+static const struct regulator_desc mt6375_otg_desc = {
-+	.name = "mt6375-otg-vbus",
-+	.of_match = "usb-otg-vbus-regulator",
-+	.regulators_node = NULL,
-+	.ops = &mt6375_otg_ops,
-+	.owner = THIS_MODULE,
-+	.type = REGULATOR_VOLTAGE,
-+	.min_uV = 4850000,
-+	.uV_step = 25000,
-+	.n_voltages = 47,
-+	.linear_min_sel = 20,
-+	.vsel_reg = MT6375_REG_OTG_V,
-+	.vsel_mask = 0x3f,
-+	.curr_table = mt6375_otg_cc_ua,
-+	.n_current_limits = ARRAY_SIZE(mt6375_otg_cc_ua),
-+	.csel_reg = MT6375_REG_OTG_C,
-+	.csel_mask = 0x07,
-+	.enable_reg = MT6375_REG_CHG_TOP1,
-+	.enable_mask = MT6375_OTG_EN_MASK,
-+};
-+
-+static int mt6375_chg_get_property(struct power_supply *psy,
-+				   enum power_supply_property psp,
-+				   union power_supply_propval *val)
-+{
-+	struct mt6375_chg *chg = power_supply_get_drvdata(psy);
-+	unsigned int stat0;
-+	int ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_ONLINE:
-+		ret = regmap_test_bits(chg->regmap, MT6375_REG_CHG_TOP1,
-+				       MT6375_OTG_EN_MASK);
-+		if (ret < 0)
-+			return ret;
-+		if (ret) {
-+			val->intval = 0;
-+			return 0;
-+		}
-+
-+		ret = regmap_read(chg->regmap, MT6375_REG_CHG_STAT0, &stat0);
-+		if (ret)
-+			return ret;
-+		val->intval = !!(stat0 & MT6375_PWR_RDY_MASK);
-+		return 0;
-+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
-+		return mt6375_chg_get_aicr(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
-+		return mt6375_chg_get_ichg(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
-+		val->intval = chg->ichg_max_ua;
-+		return 0;
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return mt6375_chg_get_cv(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
-+		val->intval = chg->cv_max_uv;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int mt6375_chg_set_property(struct power_supply *psy,
-+				   enum power_supply_property psp,
-+				   const union power_supply_propval *val)
-+{
-+	struct mt6375_chg *chg = power_supply_get_drvdata(psy);
-+
-+	guard(mutex)(&chg->lock);
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
-+		return mt6375_chg_set_aicr(chg, min(val->intval, chg->aicr_max_ua));
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
-+		return mt6375_chg_set_ichg(chg, min(val->intval, chg->ichg_max_ua));
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return mt6375_chg_set_cv(chg, min(val->intval, chg->cv_max_uv));
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int mt6375_chg_property_is_writeable(struct power_supply *psy,
-+					    enum power_supply_property psp)
-+{
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return 1;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+/*
-+ * Track the active sink current from the sibling TCPM port. The notifier
-+ * allows this driver to register the OTG regulator before TCPM probes.
-+ */
-+static int mt6375_chg_psy_notifier(struct notifier_block *nb,
-+				   unsigned long event, void *data)
-+{
-+	struct mt6375_chg *chg = container_of(nb, struct mt6375_chg, psy_nb);
-+	struct power_supply *psy = data;
-+	struct device *tcpc = psy->dev.parent;
-+	union power_supply_propval val;
-+	int ua = MT6375_AICR_DEFAULT_UA;
-+	int ret;
-+
-+	if (event != PSY_EVENT_PROP_CHANGED || !tcpc ||
-+	    tcpc->parent != chg->dev->parent ||
-+	    !strstarts(psy->desc->name, "tcpm-source-psy-"))
-+		return NOTIFY_DONE;
-+
-+	if (!power_supply_get_property(psy, POWER_SUPPLY_PROP_ONLINE, &val) &&
-+	    val.intval &&
-+	    !power_supply_get_property(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &val) &&
-+	    val.intval > 0)
-+		ua = val.intval;
-+
-+	scoped_guard(mutex, &chg->lock) {
-+		chg->aicr_max_ua = ua;
-+		ret = mt6375_chg_set_aicr(chg, ua);
-+	}
-+	if (ret)
-+		dev_err_ratelimited(chg->dev, "Failed to set input current: %pe\n", ERR_PTR(ret));
-+	else
-+		power_supply_changed(chg->psy);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static const enum power_supply_property mt6375_chg_props[] = {
-+	POWER_SUPPLY_PROP_ONLINE,
-+	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
-+};
-+
-+static const struct power_supply_desc mt6375_chg_desc = {
-+	.name = "mt6375-charger",
-+	.type = POWER_SUPPLY_TYPE_USB,
-+	.properties = mt6375_chg_props,
-+	.num_properties = ARRAY_SIZE(mt6375_chg_props),
-+	.get_property = mt6375_chg_get_property,
-+	.set_property = mt6375_chg_set_property,
-+	.property_is_writeable = mt6375_chg_property_is_writeable,
-+};
-+
-+static irqreturn_t mt6375_chg_power_irq(int irq, void *data)
-+{
-+	struct mt6375_chg *chg = data;
-+
-+	power_supply_changed(chg->psy);
-+	return IRQ_HANDLED;
-+}
-+
-+static void mt6375_chg_unreg_notifier(void *nb)
-+{
-+	power_supply_unreg_notifier(nb);
-+}
-+
-+static int mt6375_chg_probe(struct platform_device *pdev)
-+{
-+	static const char * const irq_names[] = { "pwr-rdy", "detach" };
-+	struct device *dev = &pdev->dev;
-+	struct power_supply_config psy_cfg = {};
-+	struct regulator_config reg_cfg = {};
-+	struct power_supply_battery_info *info;
-+	struct regulator_dev *rdev;
-+	struct mt6375_chg *chg;
-+	int i, irq, ret;
-+
-+	chg = devm_kzalloc(dev, sizeof(*chg), GFP_KERNEL);
-+	if (!chg)
-+		return -ENOMEM;
-+
-+	chg->dev = dev;
-+	chg->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!chg->regmap)
-+		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-+
-+	ret = devm_mutex_init(dev, &chg->lock);
-+	if (ret)
-+		return ret;
-+
-+	chg->aicr_max_ua = MT6375_AICR_DEFAULT_UA;
-+	ret = mt6375_chg_set_aicr(chg, chg->aicr_max_ua);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to set initial input current\n");
-+
-+	reg_cfg.dev = dev;
-+	reg_cfg.driver_data = chg;
-+	reg_cfg.regmap = chg->regmap;
-+	rdev = devm_regulator_register(dev, &mt6375_otg_desc, &reg_cfg);
-+	if (IS_ERR(rdev))
-+		return dev_err_probe(dev, PTR_ERR(rdev),
-+				     "Failed to register the OTG regulator\n");
-+
-+	psy_cfg.drv_data = chg;
-+	psy_cfg.fwnode = dev_fwnode(dev);
-+	chg->psy = devm_power_supply_register(dev, &mt6375_chg_desc, &psy_cfg);
-+	if (IS_ERR(chg->psy))
-+		return dev_err_probe(dev, PTR_ERR(chg->psy),
-+				     "Failed to register the power supply\n");
-+
-+	/* Charge settings from the monitored battery (as the vendor ones) */
-+	chg->ichg_max_ua = 2000000;
-+	chg->cv_max_uv = 4450000;
-+	ret = power_supply_get_battery_info(chg->psy, &info);
-+	if (!ret) {
-+		if (info->constant_charge_current_max_ua > 0)
-+			chg->ichg_max_ua = info->constant_charge_current_max_ua;
-+		if (info->constant_charge_voltage_max_uv > 0)
-+			chg->cv_max_uv = info->constant_charge_voltage_max_uv;
-+	}
-+	ret = mt6375_chg_set_cv(chg, chg->cv_max_uv);
-+	if (!ret)
-+		ret = mt6375_chg_set_ichg(chg, chg->ichg_max_ua);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to set charge parameters\n");
-+
-+	chg->psy_nb.notifier_call = mt6375_chg_psy_notifier;
-+	ret = power_supply_reg_notifier(&chg->psy_nb);
-+	if (ret)
-+		return ret;
-+	ret = devm_add_action_or_reset(dev, mt6375_chg_unreg_notifier, &chg->psy_nb);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
-+		irq = platform_get_irq_byname_optional(pdev, irq_names[i]);
-+		if (irq == -ENXIO)
-+			continue;
-+		if (irq < 0)
-+			return irq;
-+
-+		ret = devm_request_threaded_irq(dev, irq, NULL,
-+						mt6375_chg_power_irq,
-+						IRQF_ONESHOT, irq_names[i],
-+						chg);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id mt6375_chg_of_match[] = {
-+	{ .compatible = "mediatek,mt6375-charger" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mt6375_chg_of_match);
-+
-+static struct platform_driver mt6375_chg_driver = {
-+	.driver = {
-+		.name = "mt6375-charger",
-+		.of_match_table = mt6375_chg_of_match,
-+	},
-+	.probe = mt6375_chg_probe,
-+};
-+module_platform_driver(mt6375_chg_driver);
-+
-+MODULE_DESCRIPTION("MediaTek MT6375 charger driver");
-+MODULE_LICENSE("GPL");
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt8196-gpueb-mbox
++    then:
++      required:
++        - clocks
++    else:
++      properties:
++        clocks: false
++
+ additionalProperties: false
+ 
+ examples:
 
 -- 
 2.56.1
