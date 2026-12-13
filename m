@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9756D606A330
-	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6AB606A330
+	for <linux-mediatek@archiver.kernel.org>; Sun, 13 Dec 2026 08:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hvrBvlrJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZVtrDwx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FthoG4/7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozXSUom+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1ZZ53xmUA3CZxzkBi+QmvT2ahlTyur+4p07d5fFq7Hc=; b=hvrBvlrJ02jtpidTvzH5CWJ63h
-	Z8tBRTZEYoRnP9r257K2GZeEoAe2VR82PoRkdoq2kLbSPrxQ9zCoUInpeCPxAiKgvXCI08JXKRwhS
-	/v4Nl5x8cEnW6DhoRlP1MhyQaPGZrJ/Df4bW0KQL4ezIPcg2tHIZYv4FKZ+DSG5iTrPF/tpBiRUZ/
-	tDmzfxzoCPT13FOIisqPTgAtU3Vt85WCM6NkdyDD8TOG1d518kSYbQ+NvMnGRrif4CWO1D5g3vOXg
-	WaMSkp9MW+SR/xyNU7pIpN2Sw2wwxFOBgXhCIvJmIwxDKhK5VNJd6fQkAfKoL4eporGSh9zobhIY2
-	Vyhs5TVA==;
+	bh=rS7SghlqrDwA5c2a/UQOoqiBkzwkr7JIZv3U1xPUOkE=; b=FthoG4/7oeZUCKLjEa7X1SBbyC
+	qBAyAeyVPozKtB5GDCb/J385aq3Yg7kMdKgGOGMWXOZGUzDkbGx2Fh7p7NA9vruID1yvGqNP5GNE6
+	rNzVveeRzpjDDbFq1DPyKqYl0GR6NwXJOxQPecZzIR39nejeSIAgOwEaeHDCqwsxPG7lolFKgouwx
+	DfyVp7V79n6D/sdjAQLYFHIRUeo20kCrc8GTy33fL2pa1ueFbQC01SRb9Cy28D+Mew8GhlQkWYlob
+	pItGyMs9ILxg6NJC9Yd8T5XBmPOGfND35iTsweartWFf/wisgrjBnjC1q7rINbBeYM01Nu/qcGCyq
+	fgA3YvTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf4k-00000004F40-0o5g;
+	id 1xcf4k-00000004F59-2eUH;
 	Sun, 13 Dec 2026 08:36:58 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcf24-00000004B0G-2KAW;
-	Sun, 13 Dec 2026 08:34:12 +0000
+	id 1xcf25-00000004B13-05CR;
+	Sun, 13 Dec 2026 08:34:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E8814158F;
+	by sea.source.kernel.org (Postfix) with ESMTP id BAB5B4506B;
 	Sun, 13 Dec 2026 08:34:12 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797150852;
-	b=EgesWIDm2MMPIZRF9KBT9eDQI15sG0Tya8UhW5Qqyzpbuv1yIRun4u0Xq5TWdo2rENiI
-	 34Zqg1G8eu3tirTKljzT4v7OrEo5dXVRYFZ/lv/LegvqaBoLm4nWv4OImbfux9qo4bvpe
-	 CKYGGR95Bf237aZzkG4wMIehzbgnIuV4Pj3vIU56PK+E7liMkC4jKbaJ8Ml0GevqRYl7S
-	 TkBPlPYvwYpJpCvE1QOftWxzzSwSky9c0DLHfq+J5QqfykgxEp5804Dt9WnZYnRzRfkTv
-	 uh/8huAWF7xdzyQFwJTHqQ3JBW/Wjh8KeiLEM/UENqXseEoKTLEFDMVCWmE8ep9a0GQ==
+	b=aKgMPKGO1SYWo6zkCt+ibJq7pFlO5ktbI1O32fPwv/S8OcClzzD80UTItay33W2fR9/1
+	 4JfewLjAUFnMbFzMCBcw4Ulft7f5mkWBVur2msEZ7h6xa1LtV6u6Htd2YsRlQb82jg39x
+	 l7EvSa1sQl1OaAww5jYCar5ZiVtZFod8tsz8JT/wr/LR5idtRaUq3Qyo9/f0U6vRT54tK
+	 qYmRJNc8x2lHgIWa4jCzp+Hl4qXXrDiEGPT7HXyD59ZZTLLEG4rPQro86J+6FlgGzQjnI
+	 iNNrLBDhZY5Qtyn8v2Le6XlStOTX+1z/zdZEYZelYVRQwhfM/2zZZrCaWYRmqZnKX7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797150852;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ZZ53xmUA3CZxzkBi+QmvT2ahlTyur+4p07d5fFq7Hc=;
-	b=XhqqvNDBAaWBvdsC9Ahx3WaqY7FDJaeq+2NXWYMGFmpN+rSeZXLdNFnaUedDP5Ope7Ns
-	 NU0pRTMsOyshVj4GzBEG+m5l7g79ANnRr+vmlnZZVQFz7ON0TPVqTp5wDf+NJE0UrMXEY
-	 Kw0vLQkp/jCu6n4RwSnaacY9iE6aCzN795v+uVS4NvaAtvIkU83MHon1tCumHTbcqU/mw
-	 162VY+Nw3KfpoUoySeDrz1FYz+j58/F6sgjMh55xQeS/RM4tniekoLeXkRwMcc/9+WLcq
-	 t03IxzWQWd3Hoioql9oGgXcneJknQeImimrrNRsp0DPTzVVSjDq821ubx+x/9s3KxzA==
+	bh=rS7SghlqrDwA5c2a/UQOoqiBkzwkr7JIZv3U1xPUOkE=;
+	b=Mmz7z5CSF2JliLBIFKKTRs9Q1N8xf5Z7fl57+XK0Wv99DaGhuaC+fLfqXXEzXqVQpA3u
+	 IZL98BUJtbHRqg4euT813X14u0oiwTPzALr+l5GT6loaNVpDIihp960xauj3a0wE+pUg+
+	 MDpqweiOzjY/u4zqWwTpafUCkVrweymVh9qYSUJrxlg5zKv9LbmZsNeP3+SQfCMTkdJZl
+	 /fiDO6HEOSwRr+N+rhI6aTfN+DZBQyOfakUr0GqO/BZwCqmhrZyI+raW/NjzObqnvq0r0
+	 0EnNluWgz9Rf/oV78gXQQpH0G1V68v3lxwEP9H6TwiZyffF+c4+JTvHDsyFsLLY1cQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E63D1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id BD23E1F0180B;
 	Sun, 13 Dec 2026 08:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797150852;
-	bh=1ZZ53xmUA3CZxzkBi+QmvT2ahlTyur+4p07d5fFq7Hc=;
+	bh=rS7SghlqrDwA5c2a/UQOoqiBkzwkr7JIZv3U1xPUOkE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SZVtrDwxTxTcFnDJ/YQGx89Agssm5BYdxjV5i6J7LJvD6RQ6XlcU6X9MnTRKzw5U/
-	 FVA9+RKioJge3LqXnTG0MIyF0Pbk9+EzAdFXyagIoHQFdQf23VkwEwDJcmEPfZ3IgP
-	 C6LmED9um9hqU4qUby+UD6vDOnsGznAQAtdAsyeytWvYBLxQRDddP6hrMvTycDWL0a
-	 suVS61C8Hg00q0uJPEbWVyNC8OzPEwji0mBgwC2TdrdxA4/I8kWDkBtaRTrkd5BL63
-	 yvf2zTAdPcnSfZz9KFYpPSraa0h1UZ0+7FJoJV8d7fkUqAfA6Yg6rAZm9FeBBoNX7D
-	 vUNRbFEeBUiEA==
+	b=ozXSUom+EbZjzzLXL9WrLtKWrvtcd9Mmhcy/6sHcKQ8XPWOtU4CBjgW3vVb1padnA
+	 N/3TT93dPmewDW0r39pRw9T/dHgGkBSLS7NpVeavT6W+EHZkkCgQ6HJCvHNKosfTU2
+	 ux5eK+zzVpDCYEB6sNorlr1sT3d75tYpZ/Zedq6WF87yxNG3ZVa6oyboF5KT44wSDp
+	 Z3j+9wxPWvj1tQacfarIfRBkgLerYorjLFZEMBthgue4hNTpvipvQxFMxf6OmonB7l
+	 UGJJOKl4ogW65rFaPxh1NoYMjCNoDtKU4OcOj3IpwqfxfOmYq2Olb/zs4d8ecQxOhO
+	 s19/XrCtsnBEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE74E53331;
-	Sun, 13 Dec 2026 08:34:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4A29B53339;
+	Sun, 13 Dec 2026 08:34:11 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:09 +0530
-Subject: [PATCH 1/4] dt-bindings: memory: mediatek: smi: Add MT6983
+Date: Sun, 13 Dec 2026 14:04:11 +0530
+Subject: [PATCH 3/4] memory: mtk-smi: Add MT6983 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-iommu-v1-1-707362ad3b10@yahoo.com>
+Message-Id: <20261213-aries-iommu-v1-3-707362ad3b10@yahoo.com>
 References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
 In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
 To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -93,11 +93,11 @@ Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
  iommu@lists.linux.dev, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150849; l=4302;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150849; l=3697;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=nEGpPyWDNZFfhyPqCgzXm7UwTk3aFh1Sp1Xvra3/g+4=;
- b=XXhuWeiyv9BhsPTR1EhpPyp7d6f7tzApTAE/+lcM0zI7InLXhaH73e8wW+N4mZR0cOME4V1pk
- HqBA/YA1V/TDqLHanQAVqjfTmD9IdTanUTU7ATPFaXfp4pcmUsJmczq
+ bh=eeNS4x9/3OJdAJtH3F5UXK7/YajKiYrqtz9qfMytRXw=;
+ b=UKKoT7QsiedsodkY2zB6a3j03Wyl9IofdBi5IEsKJIVZlvjAwSy7G2kcNMReuwdYjZS6d+usQ
+ Dux0RSGXtOABe7YZtrdxNu2MrXd6eic2PVRUqDrWEhym1Mym4N2jvjg
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -118,133 +118,85 @@ Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the SMI local arbiters (LARBs) and common blocks of the MT6983
-(Dimensity 9000).
-
-The MT6983 has a main SMI common, the display and MDP ones, which select
-the IOMMU each LARB uses, and sub-commons like the MT8195 ones but
-without their clocks. The SMI commons are in always-on power domains,
-so they don't need one.
+Add the SMI data of the MT6983 (Dimensity 9000): the main, display and
+MDP commons, whose bus selection routes each LARB to the display or MDP
+IOMMU, the sub-commons, and the LARBs, with the outstanding transaction
+limits of some of them.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../memory-controllers/mediatek,smi-common.yaml    | 39 +++++++++++++++++++---
- .../memory-controllers/mediatek,smi-larb.yaml      |  1 +
- 2 files changed, 36 insertions(+), 4 deletions(-)
+ drivers/memory/mtk-smi.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-index a2544f5685fa..8d4b6fbb4d91 100644
---- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-+++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-@@ -51,6 +51,10 @@ properties:
-           - mediatek,mt6795-smi-common
-           - mediatek,mt6797-smi-common
-           - mediatek,mt6893-smi-common
-+          - mediatek,mt6983-smi-common
-+          - mediatek,mt6983-smi-common-disp
-+          - mediatek,mt6983-smi-common-mdp
-+          - mediatek,mt6983-smi-sub-common
-           - mediatek,mt8167-smi-common
-           - mediatek,mt8173-smi-common
-           - mediatek,mt8183-smi-common
-@@ -101,11 +105,23 @@ properties:
- required:
-   - compatible
-   - reg
--  - power-domains
-   - clocks
-   - clock-names
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 5b3c6ecb27ae..f006d4071170 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -604,6 +604,19 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt8192 = {
+ 	.ostd			    = mtk_smi_larb_mt8192_ostd,
+ };
  
- allOf:
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              enum:
-+                - mediatek,mt6983-smi-common
-+                - mediatek,mt6983-smi-common-disp
-+                - mediatek,mt6983-smi-common-mdp
-+    then:
-+      required:
-+        - power-domains
++static const u8 mtk_smi_larb_mt6983_ostd[MTK_LARB_NR_MAX][SMI_LARB_PORT_NR_MAX] = {
++	[4] = {0x40, 0x28, 0x11, 1, 1, 1, 1, 2, 2, 5, 1},
++	[5] = {1, 1, 5, 1, 1, 2, 0x17, 0xc, 0x24},
++	[13] = {2, 2, 10, 10, 10, 10, 1, 1, 2, 2, 2, 2, 10, 10,
++		2, 2, 2, 2, 2, 2, 2, 2, 1, 1},
++};
 +
-   - if:  # only for gen1 HW
-       properties:
-         compatible:
-@@ -128,12 +144,26 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - mediatek,mt6983-smi-sub-common
-               - mediatek,mt8188-smi-sub-common
-               - mediatek,mt8189-smi-sub-common
-               - mediatek,mt8195-smi-sub-common
-     then:
-       required:
-         - mediatek,smi
-+    else:
-+      properties:
-+        mediatek,smi: false
++static const struct mtk_smi_larb_gen mtk_smi_larb_mt6983 = {
++	.config_port = mtk_smi_larb_config_port_gen2_general,
++	.flags_general = MTK_SMI_FLAG_SW_FLAG,
++	.ostd = mtk_smi_larb_mt6983_ostd,
++};
 +
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - mediatek,mt8188-smi-sub-common
-+              - mediatek,mt8189-smi-sub-common
-+              - mediatek,mt8195-smi-sub-common
-+    then:
-       properties:
-         clocks:
-           minItems: 3
-@@ -143,15 +173,13 @@ allOf:
-             - const: apb
-             - const: smi
-             - const: gals0
--    else:
--      properties:
--        mediatek,smi: false
+ static const struct mtk_smi_larb_gen mtk_smi_larb_mt8195 = {
+ 	.config_port                = mtk_smi_larb_config_port_gen2_general,
+ 	.flags_general	            = MTK_SMI_FLAG_THRT_UPDATE | MTK_SMI_FLAG_SW_FLAG |
+@@ -617,6 +630,7 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
+ 	{.compatible = "mediatek,mt6779-smi-larb", .data = &mtk_smi_larb_mt6779},
+ 	{.compatible = "mediatek,mt6795-smi-larb", .data = &mtk_smi_larb_mt8173},
+ 	{.compatible = "mediatek,mt6893-smi-larb", .data = &mtk_smi_larb_mt6893},
++	{.compatible = "mediatek,mt6983-smi-larb", .data = &mtk_smi_larb_mt6983},
+ 	{.compatible = "mediatek,mt8167-smi-larb", .data = &mtk_smi_larb_mt8167},
+ 	{.compatible = "mediatek,mt8173-smi-larb", .data = &mtk_smi_larb_mt8173},
+ 	{.compatible = "mediatek,mt8183-smi-larb", .data = &mtk_smi_larb_mt8183},
+@@ -967,6 +981,18 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6893 = {
+ 		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
+ };
  
-   - if:  # for gen2 HW that have gals
-       properties:
-         compatible:
-           enum:
-             - mediatek,mt6779-smi-common
-+            - mediatek,mt6983-smi-sub-common
-             - mediatek,mt8183-smi-common
-             - mediatek,mt8186-smi-common
-             - mediatek,mt8192-smi-common
-@@ -178,6 +206,9 @@ allOf:
-             - mediatek,mt2712-smi-common
-             - mediatek,mt6795-smi-common
-             - mediatek,mt6797-smi-common
-+            - mediatek,mt6983-smi-common
-+            - mediatek,mt6983-smi-common-disp
-+            - mediatek,mt6983-smi-common-mdp
-             - mediatek,mt8167-smi-common
-             - mediatek,mt8173-smi-common
-             - mediatek,mt8189-smi-common
-diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-index fbccb1bea277..eb8b2d81e99d 100644
---- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-+++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-@@ -22,6 +22,7 @@ properties:
-           - mediatek,mt6779-smi-larb
-           - mediatek,mt6795-smi-larb
-           - mediatek,mt6893-smi-larb
-+          - mediatek,mt6983-smi-larb
-           - mediatek,mt8167-smi-larb
-           - mediatek,mt8173-smi-larb
-           - mediatek,mt8183-smi-larb
++static const struct mtk_smi_common_plat mtk_smi_common_mt6983_disp = {
++	.type	  = MTK_SMI_GEN2,
++	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(3) | F_MMU1_LARB(5),
++	.init     = mtk_smi_common_mt8195_init,
++};
++
++static const struct mtk_smi_common_plat mtk_smi_common_mt6983_mdp = {
++	.type	  = MTK_SMI_GEN2,
++	.bus_sel  = F_MMU1_LARB(0) | F_MMU1_LARB(1) | F_MMU1_LARB(5) | F_MMU1_LARB(7),
++	.init     = mtk_smi_common_mt8195_init,
++};
++
+ static const struct mtk_smi_common_plat mtk_smi_common_mt8183 = {
+ 	.type     = MTK_SMI_GEN2,
+ 	.has_gals = true,
+@@ -1047,6 +1073,10 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
+ 	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
+ 	{.compatible = "mediatek,mt6797-smi-common", .data = &mtk_smi_common_mt6797},
+ 	{.compatible = "mediatek,mt6893-smi-common", .data = &mtk_smi_common_mt6893},
++	{.compatible = "mediatek,mt6983-smi-common", .data = &mtk_smi_common_gen2},
++	{.compatible = "mediatek,mt6983-smi-common-disp", .data = &mtk_smi_common_mt6983_disp},
++	{.compatible = "mediatek,mt6983-smi-common-mdp", .data = &mtk_smi_common_mt6983_mdp},
++	{.compatible = "mediatek,mt6983-smi-sub-common", .data = &mtk_smi_sub_common_mt8195},
+ 	{.compatible = "mediatek,mt8167-smi-common", .data = &mtk_smi_common_gen2},
+ 	{.compatible = "mediatek,mt8173-smi-common", .data = &mtk_smi_common_gen2},
+ 	{.compatible = "mediatek,mt8183-smi-common", .data = &mtk_smi_common_mt8183},
 
 -- 
 2.56.1
