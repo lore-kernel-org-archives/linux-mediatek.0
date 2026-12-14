@@ -2,108 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBC2606A31D
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 22:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A782606A31F
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 22:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K9Cua2bs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWNlWmuR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=geHNdzJD;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaSvrmEF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=; b=K9Cua2bs2geDXRzn99XiFeMeIc
-	phBRY9tiDzhyNbF2QrCmmp2/3qd3PCrWbjeZAGeUDz2R/9P+lk3VINO5sD3HBEeBNYk6uE38Hdbso
-	xEn4sNmra7oI5a5C1QML6H72VM9KA+w3O3mqSCo2M88qseqwMUSWEa+gshpCvx75Pe9uHnrsjtwvM
-	jypZukpYqMa4BImazLDxUtYHim9H77eG2Xy/g+aV5+7oz4BsrVTWGTmqSX9g4KJDdS4xwXV62rp1t
-	thWe+B07tws6EwxZB8p85t6PA1wBYaRLpTDfBdDuslOmV9mJQkva+cKsZ1q7xc0TCo+VnG63Fyprx
-	TIPKCRWg==;
+	bh=2JV37ljody40dnjWPpbTyBTAiUspN3TqEj+rlMYcbU8=; b=geHNdzJDdA0oulEdl0ajd16g5w
+	UoHcXFjuPHvFqWX75MmTZzKWp9DVo0yFaGZUMVCyWMZ5smPcp7MQykpl/LO027czZca1sAvOuau/U
+	v9Li1SyvrRQDaAgNfJpUOv4Y8/q+WKnP/V2qErLA+zeZuH4zNJ428lenp0sbt2mzsViSC8CQnMcWF
+	p3wXmGkkvU+GZOQAZi/tdIIFN4I9vv/XIghYcMvqvQPXGyEPA4Atn8wc+SyaGWmMkTYDCC3Uh1jxj
+	9ioKL0B1XnkLbElnT1hQcKjovjsKosAXQHAl//t+rtNsQBydOgwndwml6icWcOO5J5rRldod2Z30h
+	usIqSMJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEoL-000000095Uw-2w1N;
-	Mon, 14 Dec 2026 22:46:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdEwt-00000009671-0K9L;
+	Mon, 14 Dec 2026 22:55:15 +0000
+Received: from mgamail.intel.com ([192.198.163.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEoJ-000000095UO-0lzf;
-	Mon, 14 Dec 2026 22:46:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5EED461D88;
-	Mon, 14 Dec 2026 22:46:22 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797288382;
-	b=p8V1QweTwer5K+gtSHw2jh55y6868p+Jzwscg/aeZe2ETuCqov+Y+2EhP81cbCM127/b
-	 NzzHyEfh+DtwzzhOUb7TQ5YfqfvAUDkzbzDyx/eUjwISUr1jcb2Qtjkszy2kEiWzcb7MF
-	 XZPg3VflkW13AIHNB3P/SoL0gCcnCbeTUQ0ulfNUuikzXZydmL6FmPRUgqXtV6ivqnjD0
-	 GdPp0PePYiKmNGpGvIxc9a033VTxJazCBCdXYbDAUzh4hOxkk6AcTVJmvsUv+3B9wmU4V
-	 s0PW5h/B79tEQ9uxBgl6sbRS8P4vtxj8bJC0cYYAZRZdwUQqLIIKJs2HYHZ9hm2P0Iw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797288382;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
-	b=jeXnbX9hk5alziv4Jfc0njR23ssXb7hLMKDm2npNlTaJDgUxtkQGXxWfWx2Gznk7gMHf
-	 JgWqs5i4YAJA77QQvesZVADwn0FdBkC7bIFD0UaleW9Ojkn6VCV95JVBmGrEULWhfLKn/
-	 D0p4vLT16S1j6WKl6QaaAaTJd1qpSjuF/8tCiBXXqXk6T6stAFPatfMpHCtzymbvfar+P
-	 87T1Aqvp7ksVQ6O2oa9CojgelQmf19UTpvl4i1NcsoesIJ3U625dqTfaz7jAw9YjrCaik
-	 jihmOcbd/MTZ9aPyMSmGjXr3VIyK7Wt6WTqHPGK9H+wHJAY6T5QwkOyWnS5Ypm7ewHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B40F1F00936;
-	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288382;
-	bh=i6fyJky9afdjweNt12rbXZCjPBMeU6d9m1E9fSJUjYI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oWNlWmuRvLNpw3U/r+/zc9xds7VhoytD/1cI9t+Wk8qqKlw4NUCXyk8FQB+0wfjoG
-	 VV1/grlDL41IEYFhq/SNPrycV3JVUyUiW+33gXiWCvJpPw+FJ8cKb7NzOfrApyhs6g
-	 XSsEYZ9olYodEOWhioz4om2zHfD6q41JOFA1nOoU1k8vWuWG+C98eZNKRyuzqrzk7j
-	 biKgehNHUUVChQEhkakTf77ayqQXDE2WCzzB3FvDcZSVh4/Zhbm5xYv/rFdHOG2gxB
-	 1WlJ0PKeaFuAm8LHIf8AChaCE5On+IFUmMOi1o6lOKRSupYQmDR+h6f4pRRSpPGssV
-	 Dvf9xj+Ygfwwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C74153D92;
-	Mon, 14 Dec 2026 22:46:21 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 01:46:20 +0300
-Subject: [PATCH] rtc: mt6397: Add alarm_irq_enable()
+	id 1xdEwp-0000000966Y-35aS;
+	Mon, 14 Dec 2026 22:55:13 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797288912; x=1828824912;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nNPkN20I6KhdfmrOqbhd1ZaSe40YMCSCWvJRLOvJ7z8=;
+  b=UaSvrmEFZY/AJm5Wx2dLMXQNGLybYG8aPm+Ae3wfzJw1VuHuXxyOBwza
+   5VPIt1cKIRGm8Bk2Ky7Q+laDk1Ky+dCRyDI6nGxnDYopyYD1qpHZzFXDn
+   YV9XpCMr4baWGaLh3Qc6ZSAhms5CDnWNCTg3EHJhjtFBRzQF+iWDzA1gr
+   F+GcA0xn1d7+hvSDVOBM/OegbIcHxRZRcSzj7ti0tL9GpeN7BppO0Dvit
+   /vxnlF39ZgvtRBhxMRkHzsmwjIr0aIdLfP6iI7Dm/5Mn9my+FmVGBvyor
+   uuKstMX3bbDcl5pl28//9s8ug0sjMm02zXLO8Q9DidniZB9ADM4IpgcfC
+   g==;
+X-CSE-ConnectionGUID: ioRjxzhFS7e6tfz2h9rJFw==
+X-CSE-MsgGUID: W2032HxLS6y8R9AIYWhY7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1093352"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="1093352"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 14:55:11 -0800
+X-CSE-ConnectionGUID: 0qT+6e6iRh2seTUc1BQ71g==
+X-CSE-MsgGUID: iYSSksGVS5i5cYBB5Mskiw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16590604"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 14:55:07 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdEwh-00000000Hsf-3Qxb;
+	Mon, 14 Dec 2026 22:55:03 +0000
+Date: Tue, 15 Dec 2026 06:54:13 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-media@vger.kernel.org, Fish Wu <fish.wu@mediatek.com>,
+	Bo Kong <bo.kong@mediatek.com>,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v7 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261215064327.1iuX85gV-lkp@intel.com>
+References: <20261209130227.1089985-3-justin.yeh@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-rtc-mt6397-alarm-off-v1-1-9e06fe9bb62a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTsJLbQGr2JclGGKYwTMtBoTw
- t2psnyL/1dIrMIJLtUKyh9JsswF5lQB3cM8MspQDLa23ljjUDPhlH3TnTE8g064xIiucX3o2Pm
- WCEr6Uo7y/W+vt8Pp3T+Y8u8F27YDJGvjvXgAAAA=
-X-Change-ID: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
-To: Eddie Huang <eddie.huang@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288380; l=2776;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=Ln0nRp769/FJS6tHA1bmtFzIW0sRvby85asT7bAM4s8=;
- b=L5TkBTtTemKvvvvzl0dLc5ZDYtPW4TPMGm5q3jhOq/9gnFt3pGaxOvWIM7M/w3KJ5nr9qxrlz
- BwPRXlT3GtKDKbCK4Dj3cjtBAcC/fRbnLkufA56YTP5q1j36QL5avKQ
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209130227.1089985-3-justin.yeh@mediatek.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_145511_844581_3D7C2BDC 
+X-CRM114-Status: GOOD (  10.60  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,94 +97,59 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: karpacho8@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+Hi Justin,
 
-The driver has no alarm_irq_enable() callback, so the RTC core cannot
-disable the alarm: writing 0 to wakealarm, the RTC_AIE_OFF ioctl and
-the removal of the last RTC timer all leave the alarm armed in the
-PMIC, and a cancelled alarm still fires.
+kernel test robot noticed the following build warnings:
 
-Add the callback. It sets or clears the one-shot alarm interrupt
-enable bits and commits them with the write trigger, as
-mtk_rtc_set_alarm() does.
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
 
-Fixes: fc2979118f3f ("rtc: mediatek: Add MT6397 RTC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
----
-Found on a Samsung Galaxy A13 (SM-A137F, MediaTek MT6768 with the
-MT6358 PMIC) while adding power-on alarm support for it, by reading the
-driver and the RTC core: rtc_alarm_disable() does nothing without this
-callback. With the patch, after a wakealarm is set and then cleared
-with `echo 0 > /sys/class/rtc/rtc0/wakealarm`, /proc/driver/rtc shows
-"alarm_IRQ: no".
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209130227.1089985-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v7 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215064327.1iuX85gV-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215064327.1iuX85gV-lkp@intel.com/reproduce)
 
-Tested on v7.3 on the phone. Rebased onto next-20261214, where it
-builds without new warnings with W=1 (arm64) and passes checkpatch
---strict.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215064327.1iuX85gV-lkp@intel.com/
 
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, checked the facts
-against the driver and the RTC core and wrote this message. I have
-read the code and I am responsible for it.
----
- drivers/rtc/rtc-mt6397.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+All warnings (new ones prefixed by >>):
 
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index ab402f9f8..9061b5505 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -238,11 +238,28 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	return ret;
- }
- 
-+static int mtk_rtc_alarm_irq_enable(struct device *dev, unsigned int enabled)
-+{
-+	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
-+	int ret;
-+
-+	mutex_lock(&rtc->lock);
-+	ret = regmap_update_bits(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
-+				 RTC_IRQ_EN_ONESHOT_AL,
-+				 enabled ? RTC_IRQ_EN_ONESHOT_AL : 0);
-+	if (!ret)
-+		ret = mtk_rtc_write_trigger(rtc);
-+	mutex_unlock(&rtc->lock);
-+
-+	return ret;
-+}
-+
- static const struct rtc_class_ops mtk_rtc_ops = {
- 	.read_time  = mtk_rtc_read_time,
- 	.set_time   = mtk_rtc_set_time,
- 	.read_alarm = mtk_rtc_read_alarm,
- 	.set_alarm  = mtk_rtc_set_alarm,
-+	.alarm_irq_enable = mtk_rtc_alarm_irq_enable,
- };
- 
- /*
-
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-rtc-mt6397-alarm-off-535ba9e564cc
-
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1256:23: warning: variable 'aie_debugfs_dump' set but not used [-Wunused-but-set-global]
+    1256 | static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+         |                       ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1256:42: warning: variable 'aie_debugfs_trigger' set but not used [-Wunused-but-set-global]
+    1256 | static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+         |                                          ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1257:3: warning: variable 'aie_debugfs_srcdata' set but not used [-Wunused-but-set-global]
+    1257 |         *aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+         |          ^
+>> drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:1257:25: warning: variable 'aie_debugfs_dstdata' set but not used [-Wunused-but-set-global]
+    1257 |         *aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+         |                                ^
+   4 warnings generated.
 
 
+vim +/aie_debugfs_dump +1256 drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+
+  1255	
+> 1256	static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
+> 1257		*aie_debugfs_srcdata, *aie_debugfs_dstdata, *aie_debugfs_root;
+  1258	#endif
+  1259	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
