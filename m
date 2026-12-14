@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7B7606AF29
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FBD606C497
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mF4TbLpV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5smvQ7p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oz1EFEdu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHY9ejUJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,51 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1SCrYoSif9bcAdQt2mv+uYALAj7KsVa0ZAKOVNP2pgY=; b=mF4TbLpVUCJn96oKlvv+tLqSED
-	/SWJpgBdtDrN2Ya2kT8frG/geJzaJJhbtVHrZ+Ai5H6qNjqO4RvrbDRtZtyGVZzx6BdpSTZ8RuQNx
-	9TAlTD1VJhR5zuS3rM4xbhfdPxhsM0iHce5pqIwierDK273/sdEdLBgvawUmR/s4FhUSQgczIodah
-	kGq3fyRRuajB6W+QZrBjyJNLh4HQlxVbBmzCq7/Vn7yDHHlMXkb4c+bUHWHIKuIykXeyRNrrwJqyh
-	tUwRM4OMm7X37jrdV9pOjxxXyZbrTJ9KHzC+PdJSFYxWLQ/lipqwKWkyhr5ftN0iMXObaBXw7yUXa
-	IkSuu5KA==;
+	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=; b=Oz1EFEduhY64ZxavPJSJKX7+GE
+	WSVtAszOMXjswC0DjTsJxFTjIPDOz6HJ7m56vwtwrF7uiqjiLrKIinvBfWUP+NJjynRyeCM6L5uff
+	PNIxpn8VJcphNztgqXhPHgEX9VqSoOTEBPUsH+/+TdR08RoP5bniiwmLoGUK+oBb2raAz/o8XJv/c
+	a/tjLagCBu0th+NiTRBjVG1BgEKQeM9jS0Sa39L3WEahV9l3k0HvDGVC9ezRB+Su6KacTownaTRAo
+	kEVSijiKisqVYV8puuoGPMdiOYUw+3p1X6by6LRoyk8wGOdgfq/IslrzxlLKU5rly22X3fmi9yO30
+	kOUbr6HQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22E-00000006nlY-1PwN;
-	Mon, 14 Dec 2026 09:07:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd22p-00000006oow-2Te5;
+	Mon, 14 Dec 2026 09:08:31 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22C-00000006nkV-1Rel
-	for linux-mediatek@lists.infradead.org;
-	Mon, 14 Dec 2026 09:07:52 +0000
+	id 1xd22S-00000006o11-3W1U;
+	Mon, 14 Dec 2026 09:08:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B93B24468F;
-	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6771F01568;
-	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A1C5453DD;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08B21F01823;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239271;
-	bh=1SCrYoSif9bcAdQt2mv+uYALAj7KsVa0ZAKOVNP2pgY=;
+	s=k20260515; t=1797239283;
+	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M5smvQ7pTgAxFMGm5Q7kI6xhuBMp69Im3/ipb8qd1+sNpZbyRuSuz16U14kByaQBe
-	 Bzf2sj0RNgBRCjeCFK/fNQhYpKO0kwIvFY2MlHbGmczi6ojUdci1luPq9ZbKu0uRds
-	 EgT4SOGrUaCV9DeLGMv+xXSECuYjV75Iqfo3tESvxS8RM+qaWyDjfv9xy3jh/2YahH
-	 06d42EcvjsZNAtcDDjVEoPia7dCQsLs9lenS16f5YFiy+47qPuq11T7zj8ZRxADmTw
-	 1ngcbU6P6NpzPn0g3PrBYRCrJUk/2bO8y3hn+pxXcrSmuoxvObbDu9Hyw3QuRSlGeu
-	 OYfoYThnzinbQ==
-Date: Mon, 14 Dec 2026 10:07:48 +0100
+	b=AHY9ejUJ9E0751Iyogk2Lb+6H+dfCX/k1vhITNTiI9msrwq3+cizs90pYiWHpCqXQ
+	 4gDpms1Ijrs5aviK0Ci+hVT7cu2njATcjg0GhOMhLX2bEQiElRkghDFeV6AJgXojMM
+	 dJ8wy2iQUzgk+EByMLDfHBJssXwZJ/XirqAXYYHeTDz5sQ7oEkKqq6gMHyaD5uT7ZP
+	 sng5dBtVWnC4hX51Fpa0ziaoZWzJ2qu827jWwuo3fwObfD6aoxWTuf1r70PVrOeaPH
+	 ACjNS/KbzLNBI5L+e4hadBemhNdW+t8gTQ21w+j2GxMmsPAxGBfZNpZj6z35YyC+6B
+	 l8yq3Im2roNew==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
-	stable@vger.kernel.org, netdev@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Subject: Re: [PATCH net] net: ethernet: mtk_wed: init queues before
- requesting IRQ
-Message-ID: <20261214-unbiased-majestic-puma-58d8c5@quoll>
-References: <20261214082942.2497652-1-yuanfuxie@stu.pku.edu.cn>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, Houlong Wei <houlong.wei@mediatek.com>, 
+	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, stable@vger.kernel.org, linux-media@vger.kernel.org, 
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>
+Subject: Re: [PATCH] media: mtk-mdp: set drvdata before registering video
+ device
+Message-ID: <20261214-overjoyed-olive-buffalo-f70e29@quoll>
+References: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082942.2497652-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,30 +80,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 14 Dec 2026 16:29:42 +0800, Yuanfu Xie wrote:
-> mtk_wed_wo_hardware_init() requests the level-triggered CCIF interrupt
-> before mtk_wed_wo_queue_alloc() fills in wo->q_rx.n_desc and the queue
-> buffers.  If an RX-channel interrupt is already pending when
-> devm_request_irq() returns, the tasklet runs mtk_wed_wo_dequeue(), which
-> computes (q->tail + 1) % q->n_desc with n_desc == 0 and dies with a
-> divide error.  Allocate the TX/RX queues before requesting the
-> interrupt.
+On Sat, 12 Dec 2026 12:41:04 +0800, Yuanfu Xie wrote:
+> mtk_mdp_probe() publishes /dev/videoN by calling
+> mtk_mdp_register_m2m_device() before the VPU side is set up:
+> mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+> has not run.
 > 
-> Found by static analysis; compile-tested only (no runtime test on
-> hardware).
+> v4l2_device_register(), called just before the m2m registration, has
+> already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+> it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+> landing in this window therefore reaches mtk_mdp_vpu_register(), which
+> takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+> -- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+> pointer loads from beyond the end of struct mtk_mdp_dev, into the
+> zeroed tail of the surrounding devres allocation, and yields NULL,
+> which vpu_ipi_register() dereferences:
 > 
-> Fixes: 799684448e3e ("net: ethernet: mtk_wed: introduce wed wo support")
+>   BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+>   Call Trace:
+>    <TASK>
+>    vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+>    mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+>    mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+>    v4l2_open+0x11a/0x250
+>    chrdev_open+0x159/0x370
+>   </TASK>
+> 
+> Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+> platform_set_drvdata() before v4l2_device_register(), so the video
+> device is only published with the VPU data in place;
+> v4l2_device_register() then finds drvdata already set and leaves it
+> alone.
+> 
+> The failure labels move with the code so that each error path undoes
+> exactly what the completed steps took: vpu_get_plat_device() holds a
+> reference to the VPU device (it looks the VPU up with
+> of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+> v4l2_device_register() now falls into a label that releases it with
+> platform_device_put() before the workqueues are destroyed, and a
+> failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+> first -- it must not call mtk_mdp_unregister_m2m_device() because the
+> former frees its own state on failure.
+> 
+> Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-> configurations: no new warnings.  The patch applies cleanly to
-> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the driver needs an
-> MT7988 device tree and the WED/WLAN attach path, which this test
-> environment cannot provide.
+>  .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+>  1 file changed, 20 insertions(+), 19 deletions(-)
 > 
->  drivers/net/ethernet/mediatek/mtk_wed_wo.c | 18 ++++++++----------
->  1 file changed, 8 insertions(+), 10 deletions(-)
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+> device tree, so three test-only modules provide the environment: one
+> registers the "mtk-mdp" platform device with a minimal device node, one
+> fakes the VPU platform device, and one holds the probe for 1.5 s with a
+> kretprobe right after vpu_wdt_reg_handler() returns, which is still
+> before platform_set_drvdata().  The natural window is the two statements
+> between video_register_device() and platform_set_drvdata(); it was not
+> tested by itself -- all runs used the window widened to 1.5 s.  A
+> userspace loop opened the published /dev/video2 in that window and
+> produced the report above in 3/3 runs.  With the fix applied the same
+> test gave no report in 1/1 run, and none of the 525 opens produced the
+> driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+> messages.  The patched run used a module built from this exact patch
+> (default and W=1 builds, no warnings); the failure-path rollback was
+> rechecked against the resources each completed step acquires.
+> checkpatch --strict is clean.  The publish/set_drvdata order is
+> unchanged on master 07aa4b02beee4a45, where the patch applies; the
+> master file differs from the tested v7.3 file only in two
+> devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+> 
+> A reproducer is available privately on request.
+> 
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
