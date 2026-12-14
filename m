@@ -2,63 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC151606A32F
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 11:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EBF606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 11:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X9hhD33O;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UnZ2dW2O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVZ0If3h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=; b=X9hhD33OAitQYy
-	nw8nGRXL99aCznfKQTRX9fAZFiwoMcpSd3UICZMOrn2ZfhOmWiF1gBFlaU88HBaGtQkXx00HIcLcL
-	CDHFcZ0Zqxg/KSA4YQ5Zl1tLzJvKxszb1VC71MZUSJpyUcHFscBAxsTyyh+ZFoztu33TIoZCn1fb4
-	2R3lr8n7a1mLmeinmyJUuJNy36w6dVn8H0ySKDUqavNGbn/GJqqi5atcIs/yL91vgxG/CjWzh8JTQ
-	MyeY6zliH1U4C2KtUBMEBOYKHID2XwVOQZxVzjvJi6JXztqtlHibaQjMyXmrrRnHOttj0nIuzdb5B
-	q6blMIFoRSgrfI4VCf7A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=; b=UnZ2dW2OjWHJO9yk3ME5Zvx8WM
+	sbc7tlBPuhMPvSbqFPzal5YEQ9orC9xEaQYUoT0jAevoX5qIoCbkGiEw9jnZQhOODLwHAOgczFuMx
+	nZAL2fuJ/Gv31KgXeWCEwSjBVyjqt/k+YODvyzLzOZDb4RaITfRLAe8SsN/p4s2sukCKogC1Ve0HT
+	f93Ls8NNDQZkVHLp6R7bo+3FBsVlRVs6SVgQUV56fTARqehtJGpDeYhUdsaZi5/81LbtXGysZEU0a
+	5Hsmly71nEISX4+V22t8bNzWou/I6aS5TNWGk4hNmaWs32bGYqVvB1S6oQvZTmmRbuTco/IE9F9KK
+	xPN/v9Iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Cj-00000007LY7-2bKQ;
-	Mon, 14 Dec 2026 11:26:53 +0000
-Received: from mail-24417.protonmail.ch ([109.224.244.17])
+	id 1xd4Pn-00000007NtN-2AOC;
+	Mon, 14 Dec 2026 11:40:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Ch-00000007LX8-1qWr
-	for linux-mediatek@lists.infradead.org;
-	Mon, 14 Dec 2026 11:26:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797247608; x=1797506808;
-	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dCj3ovKxjGHLJrtT387nENA5Nj3hwR7mANiyw7rZWjiKXqpJBGmM/JlmKwlK2iVW2
-	 UapF8VCzXu3ccjhvZiszedc2jB8i7hHLj2zRRGDNlm+k0pfdqtSIRlaNJAAu5seMSa
-	 tdMRXLEKU10Wj+qhb2+kf7AX+Qe8JxSG7LQqhrb0SpRCSGUHWg+EwgjT6Lm4OYVEpI
-	 gEFtMRHwzFBSRYK1emjvk3RZqocqPL6wp3ay5nhMtkPhq9xYVGpOcM1eThLnY8pBB7
-	 KScJTET61+gxoCavLSFo00Onu2aOGFJpq1BATp4k1uq/yjJTZkF1/FlxD2iVGMqEDo
-	 5qMCJfc5Zrh4g==
-Date: Mon, 14 Dec 2026 11:26:43 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: mediatek: mt6797: Switch to the new power domain binding
-Message-ID: <xSF10JLXrXxVNk-xtdmeRgfdSOBJRAYFH2Dbld9OTeUpzCyoImTNX-SIZ_nrBFxBwWShPJOTuP_LXORrN2W9OF7im2ds471idO5EjIKfBy4=@protonmail.com>
-In-Reply-To: <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: c81042f25cc911ef8b25b801b0275f889396d94d
+	id 1xd4Pk-00000007Nqi-3FV5;
+	Mon, 14 Dec 2026 11:40:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3BDFE620F4;
+	Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8180F1F00936;
+	Mon, 14 Dec 2026 11:40:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248419;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NVZ0If3hycUT9rqLBvgOLHaHfVLloh1uFjlqBe7lPSRQ2mmsWO9xcILM3Jx+ECEHU
+	 Rk+AAerGyRbA2Cp8Ydyif4zV6yuuwkkvgREi1dMh4b5Epsaw3hWqBsIIgOds7J0iHi
+	 amfQPa4Zk8XIhHIajckpoF3z5Of2hGTkVazPFdZmeSPiCmc530AWHvMv9McjHM7COv
+	 +SwvHbu4mNWcPJkqxCNul5NBhazFZZAH1fTAE9fXFg0JhVFzBRNbp3pa0R4Lo1zAn3
+	 WJzp3c+s0+y0E4Y2QsBOhVFlmMgEKEMSKQw4sImrPf3kz2XVtacTRFmhobdjE8LMzV
+	 jyUKB6E/vC58g==
+Date: Mon, 14 Dec 2026 11:40:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: venkat.yadlapati@yahoo.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Message-ID: <bcbf23f7-3da2-43f6-b0fc-535441217ceb@sirena.org.uk>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_032651_636643_A488EE98 
-X-CRM114-Status: UNSURE (   7.32  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.5 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3gi+vFJO46MIjYal"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
+X-Cookie: You buttered your bread, now lie in it.
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,31 +79,47 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 13th, 2026 at 5:26 PM, Ben Grisdale via B4 Relay <devnu=
-ll+bengris32.protonmail.ch@kernel.org> wrote:
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
+--3gi+vFJO46MIjYal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Sun, Dec 13, 2026 at 02:04:45PM +0530, Venkat Yadlapati via B4 Relay wro=
+te:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 >=20
-> Describe SCPSYS as a syscon with the SPM power controller as a child
-> node, so that the power domains are handled by the new mtk-pm-domains
-> driver. MM is the parent of the VDEC, VENC, ISP and MJC domains, as in
-> the legacy driver, and MFG_ASYNC is the parent of MFG, which is in turn
-> the parent of the four MFG cores.
->=20
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+> The AFE of the MT6983 (Dimensity 9000) is close to the MT8192 one. It
+> has no audiosys reset, its bus DCM isn't controlled in infracfg, and it
+> has no infracfg audio clocks.
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-Best regards,
-Roman
+--3gi+vFJO46MIjYal
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf1ZwACgkQJNaLcl1U
+h9Bbwgf/Yx7fX5vVxY9lzJ7W6ML+jkDIAE3Nb52vNpxN5nivmBdKXr6iGf7hyh51
+kUgbtpDnCswtKJrQ0nOihlh2IUUtkGLWNxH32n6V0eznXYNaqu8ratNkGQkE/grW
+oi4U8I0mZAFCcUGQ2tQ8HTRqPIfulMtDuTwVXO396L/eQ28ptdtYo6GE3CmzX5nb
+KZ0/gfmojxNa8pv81C+f0qmONU6zPywcRynY1+rvVUrcUUc63HrWLsi8zHI/iMHp
+Cbq2wQRr2cEyIf3kIRv5K6UHVckF++72l9h3vFTonLsj0d+mLadt68+7lmGofzBE
+bly2rs5wVOhq0zXW02jfk8bZp1TVDQ==
+=VVN8
+-----END PGP SIGNATURE-----
+
+--3gi+vFJO46MIjYal--
 
