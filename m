@@ -2,72 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D344606A331
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 13:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56BC606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 13:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0M6p1Nuh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBI1vfZl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GUue4mJp;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=; b=0M6p1NuhWwdF6bSGzZDBESSE6z
-	FLVInpQZ8ZpcvnErAFWjWqZPzlhIVviLVN51QqbZENqjOhaoj/gGblRgLAW01gIIUXvIQyyeLO1uK
-	zhDGtlMKB354UCHkbgHF2NMWJFJjNnOFhfk1YazOWk5aueMo9oRKCAkLLCds8bfqh46+XLXdK4LT+
-	zH6NZZq1B0Mb9AfEUQxiXfogDnrCfNXd9+f8DQPg32LqgqO9Wbag1T4atQngGLc2pMNCShVhmxtZB
-	MUJi91HUcYlylBsZaKUPL7t6b2WfRM/N4A1PJ1F7WFUrGsASLSvq1TTtTz7L0179M9u1wvaBMqcym
-	O0/yHiSQ==;
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; b=GUue4mJpB2romfSfmCQudow0Tt
+	MVp6ZaVb0pFf9pu+ek5p5vnWipZjluzhBfhWgreWueDFq1Mk0OfcNQC57mmsOKXsxdw7SktLTXD7s
+	VBl9Tt4kenoGEi0XxPpyRrezv/2u15nqOoK8NLFzuLLjqwa7Hvp9S88qWFKFgGO20/kz5wuW9Vn2Y
+	NITrRJncRkzxB4yy5SqrPUHurC+pr/HKcjl8ehq/L39vR/h2ZEezrHyp8ZiUIyn/vKRRPx0wqbxcB
+	uGyPKvMHOoIQEDC5B7a6OYDv/de0z+2ZwVBMs08ks1vNF0F1Ql9BDd+mYJHVClXuU04htrEle9NRt
+	LZU4FP4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5fh-00000007ZmZ-36IQ;
-	Mon, 14 Dec 2026 13:00:53 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd5pP-00000007bDc-1cvi;
+	Mon, 14 Dec 2026 13:10:55 +0000
+Received: from sender5-op-o10.zoho.com ([165.173.182.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5fg-00000007ZmB-2uG7;
-	Mon, 14 Dec 2026 13:00:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 155FA6190A;
-	Mon, 14 Dec 2026 13:00:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D2E1F00936;
-	Mon, 14 Dec 2026 13:00:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253251;
-	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBI1vfZli9VoXKCAo95zv8eovAukA9Kf6Tf1OcR5EQCsVy5Ov5+H3Yd1sXLZPwVrT
-	 mzWaiXRcXPnhFmagfSMyRgSxiMierOMxCp481BmdpZmMKtnyQF6CzZTnDTRf4bq9qk
-	 WGSUMM/OFO/sqZjkgHg1ecm9hgcQKXlbqZ+NyG7CKCTKHJrWGNwOzE//XQbyf3hRbf
-	 nGe/fmc0IsbrxByLgG/5TWT6l1IzZRXMe/f64EeeH432NrwpAc1Dm4sre04aH/k7S2
-	 iHenpPyz1eAI5yMk/qSK2zjaArNiJ/A2zylWeRRNV6AT4rsy035muD3PEklt5vuUsT
-	 2Iz9s18whvZOQ==
-Date: Mon, 14 Dec 2026 13:00:45 +0000
-From: Mark Brown <broonie@kernel.org>
-To: venkat.yadlapati@yahoo.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jiaxin Yu <jiaxin.yu@mediatek.com>,
-	Shane Chien <shane.chien@mediatek.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 00/11] ASoC: mediatek: Add MT6983 audio
-Message-ID: <140eab7e-5d69-468e-9216-a0c86bcd671e@sirena.org.uk>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+	id 1xd5pM-00000007bD5-33Cl;
+	Mon, 14 Dec 2026 13:10:54 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797253828; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=BMKBD9YRULbR+ROBc4UP9mFhqjjI5AR1MatXnX5BCQdmCqlZoRbfa3ztFF7o+HBzF2kE3E7nGeI1W7ynTkZDmFWML08QcqyGmJyPH119dO9nsWolA5KbEDHgHCC4pI5Ih8zEucUBlRPM2BgCM08Cr/EVP6dpGUu72miNPfmOWGk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797253828; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; 
+	b=mt/aCcTF6BMArpf9RLyZlinz9n1kxiI67ZzxPE007Idrqgd1TEdPYAanLWPqW5mw8o6ZxiO88bWD2dw3jhEX8HU0l5DmJmSqSncS+tD2FWyiI3v/7zidreFhZea2OpENrEOo8hji4Rp35Qw8CEr+/XtcitC2z5AANQ9fJgoXfgg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=fURYJyZyNcEqiylYmV/q5vMDAyveVzrrVpN6sEL/SBGV/P+e8juAtar6Vgw8r1JMzUgAvJJev6WnR1r+cCFXeyBcsxUG7HWEBKO5l1Q3pnbne6akGma7oOmS25qHc0Jhwf0p0MrcI+1XMriosAb8bDDPR3A9cqquSWRpZ1qG3xo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179725382182692.28022129855913;
+	Mon, 14 Dec 2026 05:10:21 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+ venkat.yadlapati@yahoo.com
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
+Date: Mon, 14 Dec 2026 14:10:14 +0100
+Message-ID: <qhn7ZEQzRCS9-5EpNT3AGA@collabora.com>
+In-Reply-To: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+ <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="VwPeQZtk5Wal3/fn"
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-X-Cookie: You buttered your bread, now lie in it.
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_051052_841546_84C92BDA 
+X-CRM114-Status: GOOD (  23.49  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,39 +88,115 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sunday, 13 December 2026 09:34:41 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
+> layout of its firmware. Its clock isn't controlled by the kernel, so make
+> the clock optional.
+> 
+> The GPU power domain waits for GPUEB replies in the noirq suspend and
+> resume phases: keep the interrupt enabled during suspend on MT6983.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
+>  1 file changed, 24 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
+> index cb5d830f760a..34d229ef5746 100644
+> --- a/drivers/mailbox/mtk-gpueb-mailbox.c
+> +++ b/drivers/mailbox/mtk-gpueb-mailbox.c
+> @@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
+>  };
+>  
+>  struct mtk_gpueb_mbox_variant {
+> +	bool irq_no_suspend;
+>  	const u8 num_channels;
+>  	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
+>  };
+> @@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
+>  static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+>  {
+>  	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
+> +	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
+>  	int ret;
+>  
+>  	atomic_set(&ch->rx_status, 0);
+> @@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+>  
+>  	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
+>  
+> +	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
+> +	if (ch->ebm->v->irq_no_suspend)
+> +		irq_flags |= IRQF_NO_SUSPEND;
+> +
+>  	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
+> -					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
+> +					mtk_gpueb_mbox_thread, irq_flags,
+>  					ch->full_name, ch);
+>  	if (ret) {
+>  		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
+> @@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
+>  	if (ebm->irq < 0)
+>  		return ebm->irq;
+>  
+> -	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
+> +	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
 
---VwPeQZtk5Wal3/fn
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+No, absolutely not.
 
-On Sun, Dec 13, 2026 at 02:04:44PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
-> TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
-> microphone through the MT6338 codec over MTKAIF.
+Let me explain your patch to you, since you're just nodding along to
+your LLM's output with none of the capacity to critically evaluate its
+output:
 
-This doesn't apply against current code, please check and resend.
+1. your clock tree definition is incomplete
+2. you depend on the clock either implicitly being on from before Linux
+   starts, or being turned on by a different user
+3. your move is then to make the clock optional for *all* users of this
+   driver
 
---VwPeQZtk5Wal3/fn
-Content-Type: application/pgp-signature; name="signature.asc"
+This is garbage, and I'm not even going to waste my time looking into
+the irq_no_suspend thing.
 
------BEGIN PGP SIGNATURE-----
+>  	if (IS_ERR(ebm->clk))
+>  		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
+>  				     "Failed to get 'eb' clock\n");
+> @@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
+>  	},
+>  };
+>  
+> +static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
+> +	.irq_no_suspend = true,
+> +	.num_channels = 8,
+> +	.channels = {
+> +		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
+> +		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
+> +		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
+> +		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
+> +		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
+> +		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
+> +		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
+> +		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
+> +	},
+> +};
+> +
+>  static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
+> +	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
+>  	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
+>  	{ /* Sentinel */ }
+>  };
+> 
+> 
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf6HwACgkQJNaLcl1U
-h9DbyQf+MnuP6JnvU1aUkFnDTAEQlstEc5eZEM83DvIdvoZNzB9q6rACPKJXebGj
-NfEX9JWpb71Csetcm16isiDLovjth1ycDWv3CutTyHvkkXwh6PI5m7Llih071Mun
-/lNb81zd0M9YljondvCiiTlU+7MEZ6+IskR0c5zHzL9B+TB6rsYl+bQnMkvIIHin
-J1fRGXbu1tqwp8pUOGBwaEK7FJT6mhctPzRRRrh1p0eBrGzcoKoMqH0v8SkVR1V8
-NtTGepex2ybuslwgZSPXc4mp+2mGxuNgp/0JbcVjpY/ARKN9IBPtDpL5lSBNB6Cn
-LJnO2z8YZUFf16Z8n1kWA/llonnZUA==
-=Cqc+
------END PGP SIGNATURE-----
 
---VwPeQZtk5Wal3/fn--
+
+
 
