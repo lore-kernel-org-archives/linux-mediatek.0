@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B52606A327
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B082B606A334
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nCcWKNQF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKiXM0f4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ayf6XkZ+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLJWcJwI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,57 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LX+bOD+1AfDxWTT3ZkQVMkb5kT2aBS+Uj6kxFO2UQ7U=; b=nCcWKNQFWKUWk+reXby1uagLHr
-	6nemSJ8g7PG6wfqQXySH1TuxWLDC39+GOvys7E1B8HhqMWInnSX5YZcDrG3uMzrdtY9C/z5r0+PXR
-	aFMaylpv2k/yrr02LG/VLbNTTM5E3rzYOuk6UQB4OJh2gz0okj2iIvpDNmU0ByIV0ZcM0NfCSDj3L
-	sDvMgmVran7BgqIooyFDnusmabHoHn5FKCfU0NBklQDxtVijvup2oVtaiU/rtqNLxJ5SB0y6fjIl3
-	YTJvf/X9O86O8aNNZiLCVsBPvFCkSsPUwN74Sk0QWYxTYDC+CT2Sxfm4oxmyupA8kihftjYC+ryqU
-	guJ6vsmw==;
+	bh=we3kxjakFKsdOZ3fF7zFjdR2G4oFLitoyaJUsWWk+nM=; b=ayf6XkZ+vxjFuFPMAOe+spADWg
+	dbiJe/mFikuWWIkf4HE6U3jGjnZHrDY7kxUQP9QFRf+ec/NKIe8SyEa4bk1IpCHRmITurb61l/gIM
+	jtghUU4Hqo2m6D+ZVnbh8S+9fTqXGr3WrRwW3DNPZfFAh5btczcNoeqYIT9rMVTAehAC+ZVtvdbAD
+	8z3bDm93YrppGiyoUwFpbN2OI7c+X8UBMWEVswwusOSxOwqEiyjqYcwWoHgmjCeBtz4DAs18TGjOV
+	6nAqpJ/bQ3lsTvnei7ZhBiB/wMbN1nI/qpLweBn0ztRpUO/GqCwBddT+GuwGzo/gy6kMNKVV9DSTG
+	Vi7Ilw+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2KT-00000006uCO-0AoB;
-	Mon, 14 Dec 2026 09:26:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd2M1-00000006umY-0g2T;
+	Mon, 14 Dec 2026 09:28:21 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2KR-00000006uBZ-32r4;
-	Mon, 14 Dec 2026 09:26:43 +0000
+	id 1xd2Lz-00000006umJ-1DtD;
+	Mon, 14 Dec 2026 09:28:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 58F2C4088D;
-	Mon, 14 Dec 2026 09:26:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741CC1F00936;
-	Mon, 14 Dec 2026 09:26:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CBC7743254;
+	Mon, 14 Dec 2026 09:28:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDDC21F01563;
+	Mon, 14 Dec 2026 09:28:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240403;
-	bh=LX+bOD+1AfDxWTT3ZkQVMkb5kT2aBS+Uj6kxFO2UQ7U=;
+	s=k20260515; t=1797240498;
+	bh=we3kxjakFKsdOZ3fF7zFjdR2G4oFLitoyaJUsWWk+nM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UKiXM0f4P9DdglOwN7KDEQt4IJrMs4Y93ybSwl1WJoV2akYPEWGGCX3xRdx8IIMPG
-	 x5+PSEmyhnjT9AJqqUVxwIn4H+EXxhRJcjefLdOYgNftsWkpA+rlBc7R6cnTbwkQRJ
-	 gNJ5iEhf7J3hdHYeA8hZiWrzYJ7UgXxqLRRBqsadvyt6VdafLVMH2LIA34qjKeUhg2
-	 gNnoXTC7SYhQdAgnpdhBpQieenA52JvngORn/7RFzZsHzJyfxDPZHXAVD5lmFX0cho
-	 leAZ7izcz6qEUtqSaZPnbjTIAhL3ofS0xY9vltFgbCtUsiSlCY9iqZ+uek9C1WDj4E
-	 5XItzaVxQcYUA==
-Date: Mon, 14 Dec 2026 10:26:39 +0100
+	b=dLJWcJwIRbl7BA1qZ2EjYBORftPVFLdrov/pN07KP6Uc3NUdGdiHA2e3+T9EMCzv+
+	 1MU913ruiKsPh9cxjbqFxOiTaEgVtAEck/X1NZ5NzvBZzkc5Yw7kdhxR4y37Bjo6u/
+	 leHZMUpf6L22DFFdqiqNsMU1jQ9pzC9FLnhOkYcOXRfIbgeDIgsygNDElvtZQ4MSB8
+	 uSbxQSIcvRVhw8XPQXwe5WYwUvrEZDCO2jhd0kYo4FZMUlC3x20J+qczVpTZ/q4uDX
+	 Vjhv79I29gHJn4XK0KZ/l40xmTrOfEXG9H6M9hPtojWdM8b5nS51pLHi6Z3Uf/17pc
+	 TXbPUKIR++QiA==
+Date: Mon, 14 Dec 2026 10:28:15 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
 	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sumit Semwal <sumits@kernel.org>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
-	Yunfei Dong <yunfei.dong@mediatek.com>, linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jiaxin Yu <jiaxin.yu@mediatek.com>, 
+	Shane Chien <shane.chien@mediatek.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 4/7] dt-bindings: soc: mediatek: Add the MT6983 VCP
-Message-ID: <20261214-indefinable-wealthy-kraken-cc0c19@quoll>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-4-29d691be3039@yahoo.com>
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 04/11] dt-bindings: sound: Add MediaTek MT6983 sound card
+Message-ID: <20261214-incredible-steadfast-bonobo-b9ac43@quoll>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-vcp-v1-4-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,16 +81,26 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 02:05:09PM +0530, Venkat Yadlapati wrote:
-> The Video Companion Processor of the MT6983 (Dimensity 9000) runs the
-> firmware that programs the video decoder and encoder engines, which
-> it references.
+On Sun, Dec 13, 2026 at 02:04:48PM +0530, Venkat Yadlapati wrote:
+> Add the sound card of MT6983 (Dimensity 9000) boards with speaker
+> amplifiers on the enhanced TDM output and analog microphones on an
+> MT6338 codec.
+
+Please use subject prefixes matching the subsystem. You can get them for
+example with 'git log --oneline -- DIRECTORY_OR_FILE' on the directory
+your patch is touching. For bindings, the preferred subjects are
+explained here:
+https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
+
+
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->  .../bindings/soc/mediatek/mediatek,mt6983-vcp.yaml | 99 ++++++++++++++++++++++
+>  .../bindings/sound/mediatek,mt6983-sound.yaml      | 108 +++++++++++++++++++++
+>  1 file changed, 108 insertions(+)
 
-Please read writing bindings and writing schema.
+Oddly this triggered bot's errors, but I don't see any suspicious code
+here, so to be sure: did you run dt_binding_check?
 
 Best regards,
 Krzysztof
