@@ -2,69 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C658606A32F
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 10:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5B7606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 10:39:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zfESid2u;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=giLjJi+Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MKfOT8uX;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=XoTXL/W/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zSCHVpaJfEbbCcg/VRf5NhUoqon4jWBpJ5fJ0hYKyWo=; b=zfESid2uGotk5y
-	Ye8fB+tirLU8niU7XaVYF/rm4xstuwrzWs99rtnvFzWj3foKLNarxvvycKGndL9a/e940K9QRTWm0
-	pn8m3YMcMFWjBW27k/gn0gVdBQwS1Fuic4rd7/GBXcjbcuh64gWJwBPHqbWeoWaFXhJqdzlEIN7eX
-	enU7l6rMmYURT4ZS+xFStO4EUk0JyDSsD/iZZwoKtEvkMjB6EbGa7mptkaoLFTyHj4Ua5ZPLE5j3a
-	rDw27vDASz5d7DquvIpwwJzvz/1dK3O36Qe6fJ/T+ICs72XgN00mkcLMIGFufLRyCWvwfusnbN5Wz
-	74S32eVauYKU8ig2KbQg==;
+	List-Owner; bh=wZS03zDfrtoB0y0GDeG2kTj+BZOvjX7vPpkXEUN/MO8=; b=MKfOT8uXnJC+Lh
+	s0ap3rsOZdfVWgy+KzYIqKuTDBFJOpRa0Ji84+QXwWuAe3w48WP+Nr+f+MnZ9sjnUXg7pWh6E6spt
+	Uxa3TYok4FqGt1weYa02tYYnLeh2vRFKKhtn7+9XfSGWhku3cxslZr7dpdTRJgu1314VBDtFQ1fmi
+	zcLoEsQTt4r3cqFbbTGAVHlQHdDpeoHx9jZ/QVDTehhBC+tFwZ5d0rqaIi4qRo76bvpp8qyHCvcGb
+	Ss8TvO246b+FiLhEVC2s+6pgL9p91hSbmmSGf2KTlUn0cqyASkzjmMuMysJ7kw4+wsq/Fwv7+BaUW
+	4Rd7GuC+Vumqc1bbgC8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd35R-000000074oH-388d;
-	Mon, 14 Dec 2026 10:15:17 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xd3T9-000000078Gb-46Gt;
+	Mon, 14 Dec 2026 10:39:47 +0000
+Received: from relay.yourmailgateway.de ([188.68.63.102])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd35O-000000074eI-00wD;
-	Mon, 14 Dec 2026 10:15:16 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797243309;
-	bh=gjoHxZE1zFj0qozTfEF6zlEtUkvUzlKSYHmM9zKlEy4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=giLjJi+Zgzc0P9RzsHI9Rp80zKFLpx/xoxxGiS/Oauzypq+ocT3UQpWvoCLP4jqLA
-	 VhqfO5tXSyBwYzyO4MJObvsRgNVtX9x89nLKaWmbG7FTIit+zFItHxYlNQkjcVBeZs
-	 jtFrW0nEiSgCYqm5P8cCEuRebZYDD8i8RWEVHnmeJ741743EiDAzxhr2UsWVBcmtBr
-	 bUcwcD5XW/by9qyGh1l7BGXzHyOOuAAH6z/ucOH7ObtOKXb/grB0irn3KcySVZYEDL
-	 hI4R8YqyhLVjjQ5mHvnOoseAXuR7eRqgzaeqgWCzjbkpPg7XX1TplUS7s0tho1xH6d
-	 E5seKEiXGD21w==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	id 1xd3T5-000000078FG-3Zbs
+	for linux-mediatek@lists.infradead.org;
+	Mon, 14 Dec 2026 10:39:46 +0000
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY3QBZz6Pn9;
+	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797244777;
+	bh=oux94pP++PsaU+xqeDo8/Y5ERNFYw9ZYiKBjVrACGP0=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=XoTXL/W/62Gw45XyQdSEn3CllJpwA/Pn+njYZYOhc6SNgPzr3K9+VdHLVCzjFhxAP
+	 rJRMP2Y0woQETZMorLxGtxJZbdEYC0AX4/1OgMLa3ybXIdVSdD+Dffr3VM2f+xjPCI
+	 GTIoHLcWzar6vP12Le0rSf7Y2O6vVFzc0Kq9nqiTif5ml5A95JL7XEHjyAa565RVJd
+	 SOy2PvPaaBQL76k3SGPjrMAOL2BPBbcsfO5SQ30fRESf33g3GDT/7yxSvWXBhbbyEB
+	 utvezON+6puwcVhWQqp26i8MLBUgASk1jWcUBmC7f/zdEutg+Lh/YcUIX2U2Hw0Ipw
+	 okO640UbOudGQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY2fldz4xxQ;
+	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9128117E034E;
-	Mon, 14 Dec 2026 11:15:09 +0100 (CET)
-Message-ID: <75d5a82e-4661-4856-aa45-347d32fe5f48@collabora.com>
-Date: Mon, 14 Dec 2026 11:15:08 +0100
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jnxWW5cy8z8svW;
+	Mon, 14 Dec 2026 11:39:35 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 12C855F8B0;
+	Mon, 14 Dec 2026 11:39:22 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
+Date: Mon, 14 Dec 2026 11:39:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 5/5] mfd: Add support for MediaTek SPMI PMICs and
- MT6363/73
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Lee Jones <lee@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-References: <20260511101355.122478-6-angelogioacchino.delregno@collabora.com>
- <20261212190545.1225832-1-venkat.yadlapati@yahoo.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261212190545.1225832-1-venkat.yadlapati@yahoo.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+ linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: "linux-mediatek@lists.infradead.org"
+ <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>,
+ Cristian Pacheco <cristianpacheco@fastmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>
+References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+ <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+ <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
+ <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
+Content-Language: de-DE, en-US
+In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179724476257.2734061.620820434127272437@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 12C855F8B0
+X-NC-CID: ZR9Uir+67Yg21c7RhkTymOhk1IEU951xyt7diybDqc+U5ZKlIRk=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_021514_232520_73B27583 
-X-CRM114-Status: GOOD (  43.78  )
+X-CRM114-CacheID: sfid-20261214_023944_634148_9091D9F2 
+X-CRM114-Status: GOOD (  21.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,142 +104,197 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/26 20:05, Venkat Yadlapati wrote:
-> Hi Angelo,
+On 12/4/26 15:22, Mario Limonciello wrote:
+> On 12/4/26 01:40, Thorsten Leemhuis wrote:
+>> On 12/2/26 21:46, Cristian Pacheco wrote:
+>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+>>>
+>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
+>>>> Thx for the report. In case there is no reply here soon, please report
+>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>> for a revert while describing the problem, as this from what I should
+>>>> not happen, as explained in
+>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
+>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
+>> Ohh, that must have changed recently, as I think the path I outlined
+>> worked a few months ago for two other reverts (or I'm confused). Anyway,
+>> no problem, in that case lets get Mario into the loop:
+>>
+>> Mario did some of the most recent commits, can tell us what the right
+>> approach is, or maybe even directly take care of the revert.
 > 
-> I have been running this patch on the OnePlus Pad (MT6983, with an
-> MT6363, an MT6373 and an MT6685 on the SPMI bus), currently on top of
-> next-20261211. As you mentioned v13 is ready locally, here is what I
-> needed on top of v12, besides what Sashiko already pointed out (the
-> double indexing of irq_grp, the alloc loop, the unmask register/bit
-> computation, the double free), in case some of it is still useful:
+> I didn't do any commits.
+
+Well, merges are listed in GitLab as commits, too.
+
+>  I accepted pull requests from the robot from
+> Mediatek requested firmware changes.
+> 
+> If a revert is needed and Mediatek agrees; send a PR with a revert.
+
+Well, a week went by and Mediatek afaics didn't even react from what I
+see in this thread and the recent comment from Cristian in the following
+draft with a revert (or am I missing something?):
+https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
+
+What now? Wait longer? Or revert to enforce our rules?
+
+Ciao, Thorsten
+
+
+>>> Two updates:
+>>>
+>>> 1. Culprit commit in linux-firmware
+>>>
+>>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+>>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
+>>>     20261019.
+>>>
+>>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+>>>     WiFi device"), versions 20261016232915a / 20261016233029, first
+>>>     shipped in tag 20261124.
+>>>
+>>>     The versions match exactly what the driver logs in the good and bad
+>>>     cases.
+>>>
+>>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
+>>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+>>>
+>>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/
+>>> updates
+>>>     (the driver logged Build Time 20261126112940a / 20261126113102):
+>>>
+>>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+>>>       tx packets 33 / tx retries 196 / tx failed 14
+>>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2
+>>> NSS 1)
+>>>       no DHCP lease
+>>>     5 GHz, 5785 MHz, signal -31 dBm:
+>>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+>>>       tx packets 27 / tx retries 85 / tx failed 0
+>>>
+>>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+>>>     still unusable.
+>>>
+>>>     For comparison, same kernel and AP with 3c11e660:
+>>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12
+>>> retries / 0 failed
+>>>
+>>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+>>> linux-firmware until a firmware that works with current mainline is
+>>> available? Alternatively, let me know if there is a driver change for
+>>> 7.3.x that the new firmware needs. I am happy to test patches or new
+>>> firmware builds.
+>>>
+>>> Thanks,
+>>> Cristian Pacheco
+>>>
+>>>
+>>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+>>>> On 12/1/26 04:09, Cristian wrote:>
+>>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>>>>> completes the 4-way handshake but never gets an IP (almost every TX
+>>>>> frame
+>>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>>>>> heavy retries. Downgrading only the firmware fixes it on the same
+>>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>>>>
+>>>> Thx for the report. In case there is no reply here soon, please report
+>>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>> for a revert while  describing the problem, as this from what I should
+>>>> not happen, as explained in
+>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>>
+>>>> Ciao, Thorsten
+>>>>> Hardware / software
+>>>>> -------------------
+>>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W
+>>>>> (1.15)
+>>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>>>>    Driver:    mt7925e
+>>>>>    Distro:    Arch Linux
+>>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
+>>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and
+>>>>> ch 85),
+>>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
+>>>>>
+>>>>> Firmware versions (as reported by the driver)
+>>>>> ---------------------------------------------
+>>>>>    linux-firmware 20261019 (good):
+>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
+>>>>>    linux-firmware 20261124 (bad):
+>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
+>>>>>
+>>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>>>>>
+>>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>>>>> -----------------------------------------------------------
+>>>>>    kernel           firmware   result
+>>>>>    7.3.5-arch1-1    20261019   OK
+>>>>>    7.3.5-arch1-1    20261124   BROKEN
+>>>>>    7.3.6-arch1-2    20261019   OK
+>>>>>    7.3.6-arch1-2    20261124   BROKEN
+>>>>>    6.18.65 (LTS)    20261124   OK
+>>>>>
+>>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>>>>    signal: -44 dBm
+>>>>>    tx packets: 21   tx retries: 210   tx failed: 15
+>>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>>>>    NetworkManager stuck in "getting IP configuration".
+>>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>>>>>
+>>>>> Broken case, 5 GHz (control, 5785 MHz):
+>>>>>    Association and DHCP succeed, but TX is degraded:
+>>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>>>>           tx packets 53 / tx retries 305 / tx failed 7
+>>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>>>>>
+>>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
+>>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>>>>    tx packets 45 / tx retries 29 / tx failed 0
+>>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>>>>>
+>>>>> Since the receive side works and only TX is affected, and since the
+>>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does
+>>>>> not,
+>>>>> this looks like an incompatibility between the 20261124 firmware
+>>>>> and the
+>>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>>>>>
+>>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>>>>> packet captures are available on request.
+>>>>>
+>>>>> #regzbot introduced: linux-firmware 20261019..20261124
+>>>>>
+>>>>> Thanks,
+>>>>> Cristian Pacheco
+>>
 > 
 
-I had to also do a partial rewrite of the interrupt handling code in the
-MFD part - which works just fine on the MediaTek Genio Pro 5100 (MT8894)
-board.
-
-> 1. Since b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to
->     threaded nested handler"), now in next, the RCS interrupt the PMIC
->     gets is a nested thread one, so irq_set_chained_handler_and_data()
->     on it installs a flow handler that never runs, and no PMIC interrupt
->     is delivered at all. Requesting it with
->     devm_request_threaded_irq(dev, pmic->irq, NULL, thread_fn,
->     IRQF_ONESHOT, ...), with the PMIC interrupts set up with
->     handle_simple_irq and irq_set_nested_thread(), and dispatched with
->     handle_nested_irq(), works.
-> 
->     With that, the RCS interrupt was stormed and then disabled by the
->     spurious interrupt detector: the PMIF driver no longer acknowledges
->     the RCS bank, as .irq_eoi() isn't called for nested interrupts. I
->     just sent a fix for that:
->     "spmi: mtk-pmif: Acknowledge RCS interrupts after their nested handler".
-> 
-
-That's not necessary if the device interrupts are correctly acknowledged,
-though, that may be still good to have, just to avoid storming in "strange"
-situations.
-
-Has to be done properly though.
-
-> 2. The irq_chip has IRQCHIP_SKIP_SET_WAKE, so enable_irq_wake() on a
->     PMIC interrupt (rtc-mt6397, mtk-pmic-keys) never reaches the RCS
->     interrupt, and neither the power key nor the RTC alarm can wake the
->     system up from s2idle. Forwarding .irq_set_wake to
->     irq_set_irq_wake(pmic->irq, on) fixes it.
-> 
-
-I already have this fixed in my v13 (which I haven't submitted yet), and anyway
-that has to be IRQCHIP_MASK_ON_SUSPEND as you want only the wakeup interrupts
-to wake...up the system.
-
-> 3. RCS_IRQ_DONE has to be written even when the interrupt group status
->     read returns 0 (the "very unlikely" early return), otherwise the PMIC
->     never raises another RCS interrupt. Writing it once at probe, after
->     requesting the interrupt, also helps with one the bootloader left
->     pending.
-> 
-
-I haven't seen this behavior on my board... maybe that's different on MT6983?
-
-> 4. On this device the bootloader leaves PMIC interrupts enabled that no
->     driver requests (the MT6363 PSC ones), which then fire forever.
->     Masking all the TOP_INT_CON registers and clearing the
->     TOP_INT_STATUS ones at probe, before requesting the interrupt, fixes
->     that.
-> 
-
-I don't remember (and didn't check) if this version does that already, but
-the next one does mention exactly that, and does mask and ack all of the
-interrupts at probe time.
-
-The bootloader on the Genio Pro board also leaves the interrupts unmasked,
-though a different set of, but still needs the same masking at probe like
-your smartphone platform - besides, it's just good practice to do so for
-any devices that can't be fully reset (for a reason or another).
-
-> 5. The MT6685 (here at SID 9, for the RTC and the clock buffers) has a
->     single interrupt group, at
-> 
-> 	#define MT6685_REG_SCK_TOP_INT_CON0	0x528
-> 	#define MT6685_REG_SCK_TOP_INT_STATUS0	0x534
-> 
->     and no RCS_IRQ_DONE register, so I made that register a per variant
->     field, zero when the PMIC has none, and added an mt6685 variant.
-
-Careful: are you really sure about that? ;-)
-
-> 
->     Your PMIF cover letter mentions MT6685 clock drivers you are working
->     on: are you also planning an MT6685 variant for this driver, and its
->     compatible in the binding? I'd rather not duplicate that. I need it
->     for the RTC (rtc-mt6397 with an MT6685 variant) and the 26 MHz audio
->     clock buffer output, which I'd send on top once this is merged.
-> 
-
-I have a clock driver and a RTC driver for MT6685 here.
-
-         GATE_SCKTOP(CLK_RTC_SEC_MCLK, "rtc_sec_mclk", "rtc_sec_32k", 0),
-         GATE_SCKTOP(CLK_RTC_EOSC32, "rtc_eosc32", "clk26m", 2),
-         GATE_SCKTOP(CLK_RTC_SEC_32K, "rtc_sec_32k", "clk26m", 3),
-         GATE_SCKTOP(CLK_RTC_MCLK, "rtc_mclk", "rtc_32k", 4),
-         GATE_SCKTOP(CLK_RTC_32K, "rtc_32k", "clk26m", 5),
-
-This is the list of clocks that I have implemented in the driver that I
-have locally, and I'm not entirely sure about what that audio clock that
-you're talking about is - I didn't really look for it yet, so perhaps I
-just didn't reach that point.
-
-> Happy to test v13 on this device, and to send any of the above as
-> patches on top of it instead if you prefer.
-> 
-
-It's always nice to have code tested on different SoCs, as that makes the
-final solution surely a bit more robust than otherwise.
-
-> I used an LLM-based coding assistant while debugging these on
-> the device.
-> 
-
-That's really visible. You should recheck what you got generated from the
-LLMs a bit more, and with a wider view - some of the patches aren't bad at
-all I admit, but some others are just about hacking your way around to get
-things to work.
-
-Maintainability of code is essential, otherwise it will all just explode
-one day.
-
-Btw, it's always nice to see the community upstreaming those devices and also
-finding "random" bugs around: keep it up!
-
-Cheers,
-Angelo
 
