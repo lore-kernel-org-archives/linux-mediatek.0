@@ -2,73 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F7B606A32E
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 13:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02E3606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 13:43:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eOqu8ZPM;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Mw3kyZBp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vI2v1136;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Uu+PXKX+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eUixVOrC8O6W4W95rypxGElf1QEbm9pG////kJlFhn4=; b=eOqu8ZPMLYD7F5
-	FIlSgAPFOhw4RBhAqYZgglaD3WttkGFEZQW2YSICT+1bC7VYx8MSkwDcGJlBwpyvohLJMcmWbrr0r
-	zBVdVGRWC3KuOmIH7SxjC1DVuVmBGt/Ue4xo8iyo1uVUPqLdnoDEMLJjAZgVtgfc2A4wjbLzdKZ29
-	fQnne2AO57ZnDPAn1edHqqiNcLq2FGUybK2JgQ3EpZkdCSW90MMGmwoeiLs7fFLwT/GXibA+zqo65
-	1dyI/sCiMWzuNzmbFZDqeaCEzwbo433FpJCU9R/a0MHfu3dHOOIZD1wSvNk8T9F5L58Xs7e9NG0tp
-	vFqdqtVcz0PZlRRoitQA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=9Qz7zq1XGncMej6r8tojs9CJeN/nD/si51SefZc/jmM=; b=vI2v1136SX8YlrFTP14NCrRury
+	AobC1eVtlFwu8MuVyYcMFyQKDssbf2I00ox3JacxRJJT3p2yee3MItYYG4FEHWfIDEXGw45+saVFq
+	wh7Blmr5d7TUcMJjgLfb0neFKkrEM0DHg0EvUnXUxoNbEmma2/S3llTa21Z3jaCNUJIlqHD7qmprv
+	xLVJQDK0e05gHRallBOuc2j61DCsaCHX4HLrU0oShqRg1/xnYEFyyAER+GXu5UEILo8nO3xJndqRt
+	Kj9iC41vPUArnZXLt6dCi3sPcb9qndJunX/XIgnxkGNapw7N0sz22RaHdLw+SVPNR07AMG1nNKgWb
+	18X/6hRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6F5-00000007hHL-2Zub;
-	Mon, 14 Dec 2026 13:37:27 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xd6LE-00000007ioj-2Zqo;
+	Mon, 14 Dec 2026 13:43:48 +0000
+Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6Ev-00000007h8v-0XE0;
-	Mon, 14 Dec 2026 13:37:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797255435;
-	bh=igle8YFHg5yzjwbuzdGXHoooVLNzYsGOmUvVFBSmeng=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Mw3kyZBpDyrGcXFTSSCjcHl2P1ZDuZOVZm1B5DO/kNVxVo85Vqf9rI72ZAPfTcpPA
-	 c/uPlBHGAaSIODvtMfWY3d3LzZAh8L0jhpQooMrQb8jE3sYmMrLXn1Q/vM/pgTnPni
-	 S2izndmNk/GakGH/JKO+aQZC9Xe3fCBRsJe1tLrqqHUGHykUDChMyz4e2KxE3Ora+r
-	 Eqs7lX0O6wRvIkBt7ti48WV8fxU4J6IF5+q9I7E6HV1SEFUwxzJSiZak6C1EziR4+o
-	 agkBXzuk7DvHRfdmLwa8XhRVvZlotLp9BlzbFGRtkt8JpWwOanSjbbaDVyBreR6Td8
-	 yW16gaZUcb04Q==
-Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D5E6417E0955;
-	Mon, 14 Dec 2026 14:37:14 +0100 (CET)
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: lgirdwood@gmail.com
-Cc: broonie@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH v14 2/2] regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
-Date: Mon, 14 Dec 2026 14:37:10 +0100
-Message-ID: <20261214133710.2161662-3-angelogioacchino.delregno@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
-References: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+	id 1xd6LB-00000007inB-04VS
+	for linux-mediatek@lists.infradead.org;
+	Mon, 14 Dec 2026 13:43:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RlU/nq6XRALNdoHe7sWbXxaKEnUl+b0QDScaJjeUBZklGwzELVp+qUXV6bgnV8LqEq50SP+2thlswAbitmI8rZNIi0AE82MGe+d5pnf05HIC+Lz9QNiZ7jFXgCRtK8SgRmhBtRNq1Ana3fAo8IKRiBtgMOtGx/0GnU/sROxNreBqcSo/16d5wYIJMwJgEtsPfOBRkGOTif50C9ZvvFXyRMX2rkDqTAMzY9IlmxjG6yENKEMY5hZVN6EAyEU1KIun7RHe8RVFBlKOM46vimPwh2rPO31RHvdTbrABBgl+7Lrikx0sPBXEioPxC/n8KiAQSNBCiiAruQTFSYJYRLp3cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9Qz7zq1XGncMej6r8tojs9CJeN/nD/si51SefZc/jmM=;
+ b=Hr3B7EaHrhM3KCiwX9TbpMNdj1cQ4nP6BSyzLto0cKt8I05CC/0MPSuFRGSlPwfwqWl0wryjuXpg62q6uNwkosw3Gue+kd0LfeG3SZ8fBSeDg8vIlVaaVCFUU58rh/qYl3EyKWxnXKJAyPI/Pd9DfcgnEAjG7QzHpmVrYEVYOqycQnXuaeajRLX6BjlXQAntgGPVIciFSzNUO37SyHvW+i/G3u6OCbsRtzbKGvDesKdJ3sOPlFactBYjSYiOaXnbD1qMMDcp6FlF3RFj9OEGeVbE5VL8OiTyJWEQzrAgaFpvTtPAzR2aBPsKFDbOnr3KeWLQGMlS4JqUUqpPzeOxaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9Qz7zq1XGncMej6r8tojs9CJeN/nD/si51SefZc/jmM=;
+ b=Uu+PXKX+7y4Ue6Pmidg3qLrWu4QwRyDFZCHplpfipDucOx40ZqRq9v8GiBUOTR2k6wNzV8bmBUOaod6iIheRPX6YQyBn4IE5dkVwKcaqGigQoe6lYD8G3xTuOhUt1pUG2DSlfJDg1jl9KAcUwtBkCJ5hLxhO5jwMjpfZAmstv+U=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
+ CH8PR12MB9792.namprd12.prod.outlook.com (2603:10b6:610:2b5::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
+ 2026 13:41:57 +0000
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.015; Mon, 14 Dec 2026
+ 13:41:57 +0000
+Message-ID: <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com>
+Date: Mon, 14 Dec 2026 07:41:54 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+ linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+Content-Language: en-US
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: "linux-mediatek@lists.infradead.org"
+ <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>,
+ Cristian Pacheco <cristianpacheco@fastmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>
+References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+ <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+ <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
+ <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
+ <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BN9PR03CA0683.namprd03.prod.outlook.com
+ (2603:10b6:408:10e::28) To DM4PR12MB5867.namprd12.prod.outlook.com
+ (2603:10b6:8:66::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|CH8PR12MB9792:EE_
+X-MS-Office365-Filtering-Correlation-Id: 38300f78-2dfc-4a3b-9d44-08df59e805ca
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|6133799003|56012099006|11063799006|5023799004|4143699003|13003099007;
+X-Microsoft-Antispam-Message-Info: ATZBazg5WjQxF2sTeGbkzB2+pwVY/7v0KDjxXcBAvJJnV10Fv44J7/w5TuuXMychTtta+QbpmnESuGD2xq6kGcWC8JO5WExDV/7Sak6GLQCspBiuPWBppawIPuEsK851vxN2+9VTpK/lZYLrEAHE7yiQouScdO8TDer37XArQ2aCRUgmWfhk2HURSelnSHWt8ANy2hLRjpyeBF3q+x2FzlS/DPhqPLjRYdYAajAFx9Ko808ncOsRICD9pvf3FxUxiRMybBiI6+osk9lGzsqReFcoNLS+O38jzabV8C/DRZEkHbgN+cBUMxgJiWCyC/HeaBhr6c5nYXcdaJ9vDrlezTeii6QJzn0I6y72wX5JZSr0vDqwDoKfuhZl2nzcThRkXJe2Ja9VasOCqZCNwxufqbxOO/9ECMwwTV9JxhCKffsNrVtxT5hlsOHYOKMqVST8BPHZP5A1yBlnohNvY8qk0wZSo9R6ufREnx1jLMExb6AuN91/C9A5s+zSVLgoXCiCH189QnpuQW++wZeL6na+r8aVJbq2SIerzW1kuJbY/uYVVL0Kd4IoCWnwWnrkbogmSPCLococl8IQgjWG0c+srJ1voISV27a7v2W974BBMmzgLjW97ONF+vnFBG6ze3yD0/vMiXPUH8aPYtBYUfDQM+GdzWbiZyOUXZvYgzJNLi0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dUplWUxzelhYallLdTJyZWpEVDRyNjdZMXJMbm8xMVdTL2s1VEVIbzR5N1hH?=
+ =?utf-8?B?bU5vbGRBcDVOd2QzZGUvWld3RFRTdzQxamhPWDloYUFjQVFaaFV6MzhjWmc5?=
+ =?utf-8?B?b2ZkS2I3TlJ3SHJmMGN0cXBMNzhhcVBYemJmODdVckN3eFJpSHQzK21GTFVj?=
+ =?utf-8?B?bjdQeEc2SE94Tkt5a3hweDdQbE1WODZsR2pXR2ErbUVoeFZYTHkvUjBkdHJr?=
+ =?utf-8?B?ZFh1NllpQzg0OFBEVVFDNGxvK296bGFMdFhFVzhnQ1FVT3daOFRLMGR6NmFD?=
+ =?utf-8?B?ZkdrRldCVGZ1VFMyN2dQUVdUeHdtSGpMRUVNVUwvNGFORjRjNUJLb2V6aDlj?=
+ =?utf-8?B?RVZ2b1lGYXZzaXlBOTZLZTE3VHN1LzdNb1NSQmpRRGVHRlBMdlczUWpkdGVs?=
+ =?utf-8?B?czZFNE5GWVo5N1BIWEdDUE5MZEI3cXNSMUJ1Rk0wb3JQeTFUSjlTVDYwaGtJ?=
+ =?utf-8?B?Z2xSR2FHa1dlM1huY2M0M01NcTB0V3VSZWo5SDNZUUIrb2hLTDZ2akEzTjNh?=
+ =?utf-8?B?L0EwR2pVRUFiT3JHOFM4ekJtaVYxVjBjenNLdEhJdENFejV4QmJZZzJ3bHU5?=
+ =?utf-8?B?Wkx0UGJxVk16U0NjckJOVjE4aVBDZ3B5b1V3LzE5U1UxcGFqN0hRakYwVXFH?=
+ =?utf-8?B?RWFVRkZYeVVidUQ4U1h0dEh4QXF5UXhzRDZlVlhsRkhoa3Zmd1BtZno3YVQw?=
+ =?utf-8?B?Rzh5NTBDUEVSSEprMTZtWTRaelZGdUl2ZitJdkpaWFhFYzJJSjdkSkcrQStv?=
+ =?utf-8?B?N2RpZGM2U3FPcjBCM3VZbVp2VnV4QXlTRG1FS2RsaTZweitTSHp1UitnVDI0?=
+ =?utf-8?B?VHdEVDJkSnBYNFRXeGpvVkRrTytqRy95b1UreUVqZ2lNeVdVbVRkUTZ2SXg4?=
+ =?utf-8?B?SWZrMmEvVktBbXYyb1hXTjhtWGgvV3JMazY5RDJyQ2M1RG5RaFJneGN4aTJr?=
+ =?utf-8?B?WGJ4dW85QjRZTjFJVWt6RTdobG1NRU84NUdWeldmczVOMjRzNDZBOHpHcHJU?=
+ =?utf-8?B?eHFMVzh0NnE0Z1B0UFc1azdxOGxLWjVKVVJCUU1JTVNwRnd0b2tDQ0E1SGNS?=
+ =?utf-8?B?ajRGN1pjck5RMVFaTWUzd2FMQ01jTng3LzAxU0xQVllpenRzdTZVSlRqSUs1?=
+ =?utf-8?B?Z0lpRmlnOENWOTZ4YWhkeW9MaDdhNEFGK3VKYjFOM00vWktMWGs4dWdVTUZ3?=
+ =?utf-8?B?cnVXU0phNjRjbmI5ZjlJQ05GVy9lZFdkQ2ZhTmZ1L2pGaTJYYllrMFlpemJG?=
+ =?utf-8?B?RjJIWkQ5S1Z6RW5UU2JwbGd5Ukh6ZW8wRkozRjhKMmV4bGl2dmppYTlsSWZz?=
+ =?utf-8?B?S3dNL2ljNWJtQkFTTVRqYzVDeStKZ0owMUFudkxzWjIrcDJvVUhPWmtXMnFY?=
+ =?utf-8?B?dFBQaUtmcWZsUUliM25CSmNBaVROMEtnOEZWMjJRT05hSW9GSFRPRVJ4bHRX?=
+ =?utf-8?B?VTAwcGdJNkg1dnhqZG5NbFNVbFpjWUlRWFFjZnNpOHNqWCs4cGErTWVyK2ND?=
+ =?utf-8?B?WDUzWVdoUDJjMFpKUDJzZ0JZVnpncWlkTlFMNDI2bHdYaUVRZVNFU3pIT20y?=
+ =?utf-8?B?U3pXeGZXQUN2aGZZMlB4bFl5RUptSS9rd3VoQmovZVV0YjhDeGFiZHZ0UFpr?=
+ =?utf-8?B?TWdUZ3Jsb2dVdHdtWEszbXROOFpXRGh2NVZJcHZ1N2RjWVpJVmZTRi9oSzZN?=
+ =?utf-8?B?VGwrc2ZBYWtIb0tLV085aEUwdllHRm9Vd2VNeG9zaHpSTEd0dG5QTmtMNCtR?=
+ =?utf-8?B?N0l6V1hOVzdZa2ZWTmQwNm45bkIrY1lCNTdsWVVYb1RxOG5BQkJIaS95QXY3?=
+ =?utf-8?B?M0dqY1JXdFB4TnJFMnFxZ01nWTdEK3p4YXoydlRPUDV1TTdqNEVPZzNNMWkv?=
+ =?utf-8?B?RUJ5MGViRHY3b2VJNVdnV0NyMzhNOUpOUGdzMmdUZk9yRTNqbFhCNUl0RjRr?=
+ =?utf-8?B?NkNyRFlURDdYS1JBa0EweUtjcUxJOVhCOVgrRlN5cE5SeXFQSXJKZGdncnRy?=
+ =?utf-8?B?MnB6cXpybmJYeUpYQlhuTmp4bUxZKzZ3QzkybmZTRjBnTC9sNk11NWdNN0xY?=
+ =?utf-8?B?TCtTMGhKdmdUSFQ1QW1nUTNCcmFpREhSMDVYYzBES00xcTVoa0N0OHlnWkpR?=
+ =?utf-8?B?WWFWSVpZdHB0ZEhKM0ZQdllINngwVk83Si9LYXBsT1oxc3pIdXR2RzNtcWYz?=
+ =?utf-8?B?K1k4cVhoMGhBbDBLV0dhMEpVL2xNK2JPR0N5cVI3MkhKQ2ZuTmZGVVJQQ1lh?=
+ =?utf-8?B?bE4vYkgzempqTk5mRHlBUG1WdGE5V2J6S2pNME5TR1pIVGlCdlJPdW45ajdC?=
+ =?utf-8?B?QStZRzBhcU1Gb1ZMdHJzMzVla1FVSmF4OE9hT01pQlFHM3c1YnF2QT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38300f78-2dfc-4a3b-9d44-08df59e805ca
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:41:57.6326
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 84VQkfantGP0FJw9n/+gnuw5d0UiFzyMGyQVU/cg8FzydJgrP+iQ1B+iSNTCFf9hMAjpKHU2ZyD12J7aDNt9dg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9792
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_053717_479467_C818454B 
-X-CRM114-Status: GOOD (  21.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_054345_215211_35B109B6 
+X-CRM114-Status: GOOD (  24.33  )
+X-Spam-Score: -3.7 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,996 +161,219 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a driver for the regulators found on the MediaTek MT6373 PMIC,
-fully controlled by SPMI interface.
-This PMIC regulates voltage with input range of 2.6-5.0V, and features
-10 buck converters and 21 LDOs.
 
-This PMIC is usually found on board designs using the MT6991 or
-MT8196 SoC, in combination with the MT6363 PMIC.
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
----
- drivers/regulator/Kconfig                  |  11 +
- drivers/regulator/Makefile                 |   1 +
- drivers/regulator/mt6373-regulator.c       | 762 +++++++++++++++++++++
- include/linux/regulator/mt6373-regulator.h | 155 +++++
- 4 files changed, 929 insertions(+)
- create mode 100644 drivers/regulator/mt6373-regulator.c
- create mode 100644 include/linux/regulator/mt6373-regulator.h
+On 12/14/26 04:39, Thorsten Leemhuis wrote:
+> On 12/4/26 15:22, Mario Limonciello wrote:
+>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
+>>> On 12/2/26 21:46, Cristian Pacheco wrote:
+>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+>>>>
+>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
+>>>>> Thx for the report. In case there is no reply here soon, please report
+>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>>> for a revert while describing the problem, as this from what I should
+>>>>> not happen, as explained in
+>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
+>>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
+>>> Ohh, that must have changed recently, as I think the path I outlined
+>>> worked a few months ago for two other reverts (or I'm confused). Anyway,
+>>> no problem, in that case lets get Mario into the loop:
+>>>
+>>> Mario did some of the most recent commits, can tell us what the right
+>>> approach is, or maybe even directly take care of the revert.
+>>
+>> I didn't do any commits.
+> 
+> Well, merges are listed in GitLab as commits, too.
 
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 390d109ad932..2f2ef02b4b28 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -1014,6 +1014,17 @@ config REGULATOR_MT6370
- 	  This driver supports the control for DisplayBias voltages and one
- 	  general purpose LDO which is commonly used to drive the vibrator.
- 
-+config REGULATOR_MT6373
-+	tristate "MT6373 SPMI PMIC regulator driver"
-+	depends on SPMI
-+	select REGMAP_SPMI
-+	select IRQ_DOMAIN
-+	help
-+	  Say Y here to enable support for buck and LDO regulators found in
-+	  the MediaTek MT6373 SPMI PMIC and its variants.
-+	  This driver supports the control of different power rails of device
-+	  through regulator interface.
-+
- config REGULATOR_MT6380
- 	tristate "MediaTek MT6380 PMIC"
- 	depends on MTK_PMIC_WRAP
-diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-index 9332c68a90f6..7914c6c388fa 100644
---- a/drivers/regulator/Makefile
-+++ b/drivers/regulator/Makefile
-@@ -119,6 +119,7 @@ obj-$(CONFIG_REGULATOR_MT6359)	+= mt6359-regulator.o
- obj-$(CONFIG_REGULATOR_MT6360) += mt6360-regulator.o
- obj-$(CONFIG_REGULATOR_MT6363) += mt6363-regulator.o
- obj-$(CONFIG_REGULATOR_MT6370) += mt6370-regulator.o
-+obj-$(CONFIG_REGULATOR_MT6373) += mt6373-regulator.o
- obj-$(CONFIG_REGULATOR_MT6380)	+= mt6380-regulator.o
- obj-$(CONFIG_REGULATOR_MT6397)	+= mt6397-regulator.o
- obj-$(CONFIG_REGULATOR_MTK_DVFSRC) += mtk-dvfsrc-regulator.o
-diff --git a/drivers/regulator/mt6373-regulator.c b/drivers/regulator/mt6373-regulator.c
-new file mode 100644
-index 000000000000..b116cb41af34
---- /dev/null
-+++ b/drivers/regulator/mt6373-regulator.c
-@@ -0,0 +1,762 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// Copyright (c) 2024 MediaTek Inc.
-+// Copyright (c) 2025 Collabora Ltd
-+//                    AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/err.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
-+#include <linux/irqdomain.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_irq.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/spmi.h>
-+
-+#include <linux/regulator/driver.h>
-+#include <linux/regulator/machine.h>
-+#include <linux/regulator/mt6373-regulator.h>
-+#include <linux/regulator/of_regulator.h>
-+
-+#define MT6373_REGULATOR_MODE_NORMAL	0
-+#define MT6373_REGULATOR_MODE_FCCM	1
-+#define MT6373_REGULATOR_MODE_LP	2
-+
-+#define EN_SET_OFFSET			0x1
-+#define EN_CLR_OFFSET			0x2
-+
-+#define OC_IRQ_ENABLE_DELAY_MS		10
-+
-+/* Unlock key for mode setting */
-+#define MT6373_BUCK_TOP_UNLOCK_KEY	0x5543
-+
-+enum {
-+	MT6373_ID_VBUCK0,
-+	MT6373_ID_VBUCK1,
-+	MT6373_ID_VBUCK2,
-+	MT6373_ID_VBUCK3,
-+	MT6373_ID_VBUCK4,
-+	MT6373_ID_VBUCK5,
-+	MT6373_ID_VBUCK6,
-+	MT6373_ID_VBUCK7,
-+	MT6373_ID_VBUCK8,
-+	MT6373_ID_VBUCK9,
-+	MT6373_ID_VANT18,
-+	MT6373_ID_VAUD18,
-+	MT6373_ID_VAUX18,
-+	MT6373_ID_VCN18IO,
-+	MT6373_ID_VCN33_1,
-+	MT6373_ID_VCN33_2,
-+	MT6373_ID_VCN33_3,
-+	MT6373_ID_VEFUSE,
-+	MT6373_ID_VFP,
-+	MT6373_ID_VIBR,
-+	MT6373_ID_VIO28,
-+	MT6373_ID_VMC,
-+	MT6373_ID_VMCH,
-+	MT6373_ID_VRF09_AIF,
-+	MT6373_ID_VRF12_AIF,
-+	MT6373_ID_VRF13_AIF,
-+	MT6373_ID_VRF18_AIF,
-+	MT6373_ID_VRFIO18_AIF,
-+	MT6373_ID_VSRAM_DIGRF_AIF,
-+	MT6373_ID_VTP,
-+	MT6373_ID_VUSB,
-+};
-+
-+/**
-+ * struct mt6373_regulator_info - MT6373 regulators information
-+ * @desc: Regulator description structure
-+ * @irq_desc: Regulator irq helper description structure
-+ * @lp_mode_reg: Low Power mode register (normal/idle)
-+ * @lp_mode_mask: Low Power mode regulator mask
-+ * @modeset_reg: AUTO/PWM mode register
-+ * @modeset_mask: AUTO/PWM regulator mask
-+ * @hwirq: PMIC-Internal HW Interrupt for overcurrent event
-+ * @virq: Mapped Interrupt for overcurrent event
-+ */
-+struct mt6373_regulator_info {
-+	struct regulator_desc desc;
-+	struct regulator_irq_desc irq_desc;
-+	u16 lp_mode_reg;
-+	u16 lp_mode_mask;
-+	u16 modeset_reg;
-+	u16 modeset_mask;
-+	u8 hwirq;
-+	int virq;
-+};
-+
-+#define MT6373_BUCK(match, vreg, min, max, step, en_reg, lp_reg,	\
-+		    mset_reg, ocp_intn)					\
-+[MT6373_ID_##vreg] = {							\
-+	.desc = {							\
-+		.name = match,						\
-+		.supply_name = "vsys-"match,				\
-+		.of_match = of_match_ptr(match),			\
-+		.ops = &mt6373_vreg_setclr_ops,				\
-+		.type = REGULATOR_VOLTAGE,				\
-+		.id = MT6373_ID_##vreg,					\
-+		.owner = THIS_MODULE,					\
-+		.n_voltages = (max - min) / step + 1,			\
-+		.min_uV = min,						\
-+		.uV_step = step,					\
-+		.enable_reg = en_reg,					\
-+		.enable_mask = BIT(MT6373_PMIC_RG_BUCK_##vreg##_EN_BIT),\
-+		.vsel_reg = MT6373_PMIC_RG_BUCK_##vreg##_VOSEL_ADDR,	\
-+		.vsel_mask = MT6373_PMIC_RG_BUCK_VOSEL_MASK,		\
-+		.of_map_mode = mt6373_map_mode,				\
-+	},								\
-+	.irq_desc = {							\
-+		.name = "mt6373-overcurr-"match,			\
-+		.map_event = regulator_irq_map_event_simple,		\
-+		.irq_off_ms = OC_IRQ_ENABLE_DELAY_MS,			\
-+		.skip_off = true,					\
-+	},								\
-+	.lp_mode_reg = lp_reg,						\
-+	.lp_mode_mask = BIT(MT6373_PMIC_RG_BUCK_##vreg##_LP_BIT),	\
-+	.modeset_reg = mset_reg,					\
-+	.modeset_mask = BIT(MT6373_PMIC_RG_##vreg##_FCCM_BIT),		\
-+	.hwirq = ocp_intn,						\
-+}
-+
-+
-+#define MT6373_LDO_L(match, vreg, in_sup, min, max, step, ocp_intn)	\
-+[MT6373_ID_##vreg] = {							\
-+	.desc = {							\
-+		.name = match,						\
-+		.supply_name = in_sup,					\
-+		.of_match = of_match_ptr(match),			\
-+		.ops = &mt6373_ldo_linear_ops,				\
-+		.type = REGULATOR_VOLTAGE,				\
-+		.id = MT6373_ID_##vreg,					\
-+		.owner = THIS_MODULE,					\
-+		.n_voltages = (max - min) / step + 1,			\
-+		.min_uV = min,						\
-+		.uV_step = step,					\
-+		.enable_reg = MT6373_PMIC_RG_LDO_##vreg##_ADDR,		\
-+		.enable_mask = BIT(0),					\
-+		.vsel_reg = MT6373_PMIC_RG_##vreg##_VOSEL_ADDR,		\
-+		.vsel_mask = MT6373_PMIC_RG_##vreg##_VOSEL_MASK,	\
-+		.of_map_mode = mt6373_map_mode,				\
-+	},								\
-+	.irq_desc = {							\
-+		.name = "mt6373-"match,					\
-+		.map_event = regulator_irq_map_event_simple,		\
-+		.irq_off_ms = OC_IRQ_ENABLE_DELAY_MS,			\
-+		.skip_off = true,					\
-+	},								\
-+	.lp_mode_reg = MT6373_PMIC_RG_LDO_##vreg##_ADDR,		\
-+	.lp_mode_mask = BIT(1),						\
-+	.hwirq = ocp_intn,						\
-+}
-+
-+#define MT6373_LDO_VT_OPS(match, vreg, in_sup, vops, vrnum, ocp_intn)	\
-+[MT6373_ID_##vreg] = {							\
-+	.desc = {							\
-+		.name = match,						\
-+		.supply_name = in_sup,					\
-+		.of_match = of_match_ptr(match),			\
-+		.ops = &vops,						\
-+		.type = REGULATOR_VOLTAGE,				\
-+		.id = MT6373_ID_##vreg,					\
-+		.owner = THIS_MODULE,					\
-+		.n_voltages = ARRAY_SIZE(ldo_volt_ranges##vrnum) * 11,	\
-+		.linear_ranges = ldo_volt_ranges##vrnum,		\
-+		.n_linear_ranges = ARRAY_SIZE(ldo_volt_ranges##vrnum),	\
-+		.linear_range_selectors_bitfield = ldos_cal_selectors,	\
-+		.enable_reg = MT6373_PMIC_RG_LDO_##vreg##_ADDR,		\
-+		.enable_mask = BIT(0),					\
-+		.vsel_reg = MT6373_PMIC_RG_##vreg##_VOCAL_ADDR,		\
-+		.vsel_mask = MT6373_PMIC_RG_LDO_VT_VOCALSEL_MASK,	\
-+		.vsel_range_reg = MT6373_PMIC_RG_##vreg##_VOSEL_ADDR,	\
-+		.vsel_range_mask = MT6373_PMIC_RG_LDO_VT_VOCALSEL_MASK,	\
-+		.of_map_mode = mt6373_map_mode,				\
-+	},								\
-+	.irq_desc = {							\
-+		.name = "mt6373-"match,					\
-+		.map_event = regulator_irq_map_event_simple,		\
-+		.irq_off_ms = OC_IRQ_ENABLE_DELAY_MS,			\
-+		.skip_off = true,					\
-+	},								\
-+	.lp_mode_reg = MT6373_PMIC_RG_LDO_##vreg##_ADDR,		\
-+	.lp_mode_mask = BIT(1),						\
-+	.hwirq = ocp_intn,						\
-+}
-+
-+#define MT6373_LDO_VT(match, vreg, inp, vrnum, ocp_intn)		\
-+	MT6373_LDO_VT_OPS(match, vreg, inp, mt6373_ldo_vtable_ops,	\
-+			  vrnum, ocp_intn)
-+
-+#define MT6373_LDO_EI(match, vreg, inp, vrnum, ocp_intn)		\
-+	MT6373_LDO_VT_OPS(match, vreg, inp, mt6373_vmch_eint_ops,	\
-+			  vrnum, ocp_intn)
-+
-+static DEFINE_MUTEX(mt6373_buck_top_lock);
-+
-+static const unsigned int ldos_cal_selectors[] = {
-+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
-+};
-+
-+static const struct linear_range ldo_volt_ranges1[] = {
-+	REGULATOR_LINEAR_RANGE(1200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1500000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3400000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3500000, 0, 10, 10000)
-+};
-+
-+static const struct linear_range ldo_volt_ranges2[] = {
-+	REGULATOR_LINEAR_RANGE(1800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2400000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2500000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2600000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3300000, 0, 10, 10000)
-+};
-+
-+static const struct linear_range ldo_volt_ranges3[] = {
-+	REGULATOR_LINEAR_RANGE(600000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1400000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1500000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1600000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2100000, 0, 10, 10000)
-+};
-+
-+static const struct linear_range ldo_volt_ranges4[] = {
-+	REGULATOR_LINEAR_RANGE(1200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1500000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2500000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2600000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2700000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2800000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(2900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3300000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3400000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(3500000, 0, 10, 10000)
-+};
-+
-+static const struct linear_range ldo_volt_ranges5[] = {
-+	REGULATOR_LINEAR_RANGE(900000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1000000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1100000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1200000, 0, 10, 10000),
-+	REGULATOR_LINEAR_RANGE(1300000, 0, 10, 10000),
-+};
-+
-+static int mt6373_vreg_enable_setclr(struct regulator_dev *rdev)
-+{
-+	return regmap_write(rdev->regmap, rdev->desc->enable_reg + EN_SET_OFFSET,
-+			    rdev->desc->enable_mask);
-+}
-+
-+static int mt6373_vreg_disable_setclr(struct regulator_dev *rdev)
-+{
-+	return regmap_write(rdev->regmap, rdev->desc->enable_reg + EN_CLR_OFFSET,
-+			    rdev->desc->enable_mask);
-+}
-+
-+static inline unsigned int mt6373_map_mode(unsigned int mode)
-+{
-+	switch (mode) {
-+	case MT6373_REGULATOR_MODE_NORMAL:
-+		return REGULATOR_MODE_NORMAL;
-+	case MT6373_REGULATOR_MODE_FCCM:
-+		return REGULATOR_MODE_FAST;
-+	case MT6373_REGULATOR_MODE_LP:
-+		return REGULATOR_MODE_IDLE;
-+	default:
-+		return REGULATOR_MODE_INVALID;
-+	}
-+}
-+
-+static int mt6373_vmch_eint_enable(struct regulator_dev *rdev)
-+{
-+	const struct regulator_desc *rdesc = rdev->desc;
-+	int ret;
-+
-+	/*
-+	 * Some early MT6373 PMIC revisions set the VMCH EINT polarity bit to
-+	 * zero (low) as register defaults and this is inconsistent with the
-+	 * default polarity of all of the other regulators supporting eint,
-+	 * which always set as one (high): since this is used internally for
-+	 * both detection and auto low power mode, and since this is always
-+	 * used for a (micro)SD slot as per datasheet recommendation, it is
-+	 * safe to force the EINT polarity high here for VMCH.
-+	 */
-+	ret = regmap_set_bits(rdev->regmap,
-+			      MT6373_PMIC_RG_LDO_VMCH_EINT_ADDR,
-+			      MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(rdev->regmap,
-+			      MT6373_PMIC_RG_LDO_VMCH_ADDR,
-+			      rdesc->enable_mask);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_set_bits(rdev->regmap, rdesc->enable_reg, rdesc->enable_mask);
-+}
-+
-+static int mt6373_vmch_eint_disable(struct regulator_dev *rdev)
-+{
-+	const struct regulator_desc *rdesc = rdev->desc;
-+	int ret;
-+
-+	ret = regmap_clear_bits(rdev->regmap,
-+				MT6373_PMIC_RG_LDO_VMCH_ADDR,
-+				rdesc->enable_mask);
-+	if (ret)
-+		return ret;
-+
-+	/* Wait for VMCH discharging */
-+	usleep_range(1500, 1600);
-+
-+	return regmap_clear_bits(rdev->regmap, rdesc->enable_reg, rdesc->enable_mask);
-+}
-+
-+static unsigned int mt6373_regulator_get_mode(struct regulator_dev *rdev)
-+{
-+	struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
-+	unsigned int val;
-+	int ret;
-+
-+	if (info->modeset_reg) {
-+		ret = regmap_read(rdev->regmap, info->modeset_reg, &val);
-+		if (ret) {
-+			dev_err(&rdev->dev, "Failed to get mt6373 mode: %d\n", ret);
-+			return ret;
-+		}
-+
-+		if (val & info->modeset_mask)
-+			return REGULATOR_MODE_FAST;
-+	} else {
-+		val = 0;
-+	};
-+
-+	ret = regmap_read(rdev->regmap, info->lp_mode_reg, &val);
-+	val &= info->lp_mode_mask;
-+	if (ret) {
-+		dev_err(&rdev->dev, "Failed to get lp mode: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (val)
-+		return REGULATOR_MODE_IDLE;
-+	else
-+		return REGULATOR_MODE_NORMAL;
-+}
-+
-+static int mt6373_buck_unlock(struct regmap *map, bool unlock)
-+{
-+	u16 buf = unlock ? MT6373_BUCK_TOP_UNLOCK_KEY : 0;
-+
-+	return regmap_bulk_write(map, MT6373_BUCK_TOP_KEY_PROT_LO, &buf, 2);
-+}
-+
-+static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
-+{
-+	int ret;
-+
-+	guard(mutex)(&mt6373_buck_top_lock);
-+
-+	ret = mt6373_buck_unlock(map, true);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(map, reg, mask, val);
-+
-+	mt6373_buck_unlock(map, false);
-+	return ret;
-+}
-+
-+static int mt6373_regulator_set_mode(struct regulator_dev *rdev,
-+				     unsigned int mode)
-+{
-+	struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
-+	struct regmap *regmap = rdev->regmap;
-+	int prev_mode, ret;
-+
-+	if (!info->modeset_reg && mode == REGULATOR_MODE_FAST)
-+		return -EOPNOTSUPP;
-+
-+	prev_mode = mt6373_regulator_get_mode(rdev);
-+	if (prev_mode < 0)
-+		return prev_mode;
-+
-+	switch (mode) {
-+	case REGULATOR_MODE_FAST:
-+		ret = mt6373_buck_write_secure(regmap, info->modeset_reg,
-+					       info->modeset_mask, info->modeset_mask);
-+		break;
-+	case REGULATOR_MODE_NORMAL:
-+		/*
-+		 * Switching to normal means clearing FAST and/or IDLE, which is
-+		 * always done at the end of this function.
-+		 */
-+		ret = 0;
-+		break;
-+	case REGULATOR_MODE_IDLE:
-+		ret = regmap_set_bits(regmap, info->lp_mode_reg, info->lp_mode_mask);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+	}
-+
-+	if (ret) {
-+		dev_err(&rdev->dev, "Failed to set mode %u: %d\n", mode, ret);
-+		return ret;
-+	}
-+
-+	switch (prev_mode) {
-+	case REGULATOR_MODE_IDLE:
-+		/* This can happen for IDLE->FAST and IDLE->NORMAL */
-+		ret = regmap_clear_bits(regmap, info->lp_mode_reg, info->lp_mode_mask);
-+		if (ret == 0)
-+			usleep_range(100, 200);
-+		break;
-+	case REGULATOR_MODE_FAST:
-+		/* ...and this can happen for FAST->IDLE and FAST->NORMAL */
-+		ret = mt6373_buck_write_secure(regmap, info->modeset_reg, info->modeset_mask, 0);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mt6373_set_ocp(struct regulator_dev *rdev, int lim, int severity, bool enable)
-+{
-+	struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
-+
-+	/* MT6373 supports only enabling protection and does not support limits */
-+	if (lim || severity != REGULATOR_SEVERITY_PROT || !enable)
-+		return -EOPNOTSUPP;
-+
-+	/* If there is no OCP interrupt, there's nothing to set */
-+	if (info->virq <= 0)
-+		return -EINVAL;
-+
-+	/* Enable IRQ so that the OCP event can be propagated */
-+	enable_irq(info->virq);
-+
-+	return 0;
-+}
-+
-+static const struct regulator_ops mt6373_vreg_setclr_ops = {
-+	.list_voltage = regulator_list_voltage_linear,
-+	.map_voltage = regulator_map_voltage_linear,
-+	.set_voltage_sel = regulator_set_voltage_sel_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_voltage_time_sel = regulator_set_voltage_time_sel,
-+	.enable = mt6373_vreg_enable_setclr,
-+	.disable = mt6373_vreg_disable_setclr,
-+	.is_enabled = regulator_is_enabled_regmap,
-+	.set_mode = mt6373_regulator_set_mode,
-+	.get_mode = mt6373_regulator_get_mode,
-+	.set_over_current_protection = mt6373_set_ocp,
-+};
-+
-+static const struct regulator_ops mt6373_ldo_linear_ops = {
-+	.list_voltage = regulator_list_voltage_linear,
-+	.map_voltage = regulator_map_voltage_linear,
-+	.set_voltage_sel = regulator_set_voltage_sel_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_voltage_time_sel = regulator_set_voltage_time_sel,
-+	.enable = regulator_enable_regmap,
-+	.disable = regulator_disable_regmap,
-+	.is_enabled = regulator_is_enabled_regmap,
-+	.set_mode = mt6373_regulator_set_mode,
-+	.get_mode = mt6373_regulator_get_mode,
-+	.set_over_current_protection = mt6373_set_ocp,
-+};
-+
-+static const struct regulator_ops mt6373_ldo_vtable_ops = {
-+	.list_voltage = regulator_list_voltage_pickable_linear_range,
-+	.map_voltage = regulator_map_voltage_pickable_linear_range,
-+	.set_voltage_sel = regulator_set_voltage_sel_pickable_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_pickable_regmap,
-+	.set_voltage_time_sel = regulator_set_voltage_time_sel,
-+	.enable = regulator_enable_regmap,
-+	.disable = regulator_disable_regmap,
-+	.is_enabled = regulator_is_enabled_regmap,
-+	.set_mode = mt6373_regulator_set_mode,
-+	.get_mode = mt6373_regulator_get_mode,
-+	.set_over_current_protection = mt6373_set_ocp,
-+};
-+
-+static const struct regulator_ops mt6373_vmch_eint_ops = {
-+	.list_voltage = regulator_list_voltage_pickable_linear_range,
-+	.map_voltage = regulator_map_voltage_pickable_linear_range,
-+	.set_voltage_sel = regulator_set_voltage_sel_pickable_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_pickable_regmap,
-+	.set_voltage_time_sel = regulator_set_voltage_time_sel,
-+	.enable = mt6373_vmch_eint_enable,
-+	.disable = mt6373_vmch_eint_disable,
-+	.is_enabled = regulator_is_enabled_regmap,
-+	.set_mode = mt6373_regulator_set_mode,
-+	.get_mode = mt6373_regulator_get_mode,
-+	.set_over_current_protection = mt6373_set_ocp,
-+};
-+
-+/* The array is indexed by id(MT6373_ID_XXX) */
-+static struct mt6373_regulator_info mt6373_regulators[] = {
-+	MT6373_BUCK("vbuck0", VBUCK0, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_FCCM_ADDR, 0),
-+	MT6373_BUCK("vbuck1", VBUCK1, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_FCCM_ADDR, 1),
-+	MT6373_BUCK("vbuck2", VBUCK2, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_FCCM_ADDR, 2),
-+	MT6373_BUCK("vbuck3", VBUCK3, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_FCCM_ADDR, 3),
-+	MT6373_BUCK("vbuck4", VBUCK4, 0, 0, 1, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_1_FCCM_ADDR, 4),
-+	MT6373_BUCK("vbuck5", VBUCK5, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_1_FCCM_ADDR, 5),
-+	MT6373_BUCK("vbuck6", VBUCK6, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_1_FCCM_ADDR, 6),
-+	MT6373_BUCK("vbuck7", VBUCK7, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK0_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK0_LP_ADDR, MT6373_PMIC_RG_BUCK0_1_FCCM_ADDR, 7),
-+	MT6373_BUCK("vbuck8", VBUCK8, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK1_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK1_LP_ADDR, MT6373_PMIC_RG_BUCK1_FCCM_ADDR, 8),
-+	MT6373_BUCK("vbuck9", VBUCK9, 0, 1193750, 6250, MT6373_PMIC_RG_BUCK1_EN_ADDR,
-+		    MT6373_PMIC_RG_BUCK1_LP_ADDR, MT6373_PMIC_RG_BUCK1_FCCM_ADDR, 9),
-+	MT6373_LDO_VT("vant18", VANT18, "vs1-ldo1", 3, 28),
-+	MT6373_LDO_VT("vaud18", VAUD18, "vs1-ldo1", 3, 16),
-+	MT6373_LDO_VT("vaux18", VAUX18, "vsys-ldo2", 2, 18),
-+	MT6373_LDO_VT("vcn18io", VCN18IO, "vs1-ldo1", 3, 25),
-+	MT6373_LDO_VT("vcn33-1", VCN33_1, "vsys-ldo1", 4, 22),
-+	MT6373_LDO_VT("vcn33-2", VCN33_2, "vsys-ldo1", 4, 23),
-+	MT6373_LDO_VT("vcn33-3", VCN33_3, "vsys-ldo2", 4, 24),
-+	MT6373_LDO_VT("vefuse", VEFUSE, "vsys-ldo2", 1, 31),
-+	MT6373_LDO_VT("vfp", VFP, "vsys-ldo2", 1, 36),
-+	MT6373_LDO_VT("vibr", VIBR, "vsys-ldo2", 1, 34),
-+	MT6373_LDO_VT("vio28", VIO28, "vsys-ldo2", 1, 35),
-+	MT6373_LDO_VT("vmc", VMC, "vsys-ldo1", 1, 33),
-+	MT6373_LDO_EI("vmch", VMCH, "vsys-ldo3", 4, 32),
-+	MT6373_LDO_VT("vrf09-aif", VRF09_AIF, "vs3-ldo1", 3, 26),
-+	MT6373_LDO_VT("vrf12-aif", VRF12_AIF, "vs2-ldo1", 5, 27),
-+	MT6373_LDO_VT("vrf13-aif", VRF13_AIF, "vs2-ldo1", 3, 19),
-+	MT6373_LDO_VT("vrf18-aif", VRF18_AIF, "vs1-ldo1", 3, 20),
-+	MT6373_LDO_VT("vrfio18-aif", VRFIO18_AIF, "vs1-ldo1", 3, 21),
-+	MT6373_LDO_L("vsram-digrf-aif", VSRAM_DIGRF_AIF, "vs3-ldo1", 400000, 1193750, 6250, 29),
-+	MT6373_LDO_VT("vtp", VTP, "vsys-ldo2", 1, 37),
-+	MT6373_LDO_VT("vusb", VUSB, "vsys-ldo2", 1, 17)
-+};
-+
-+static void mt6373_irq_remove(void *data)
-+{
-+	int *virq = data;
-+
-+	irq_dispose_mapping(*virq);
-+}
-+
-+static int mt6373_regulator_probe(struct platform_device *pdev)
-+{
-+	struct regmap_config mt6373_regmap_config = {
-+		.reg_bits = 16,
-+		.val_bits = 16,
-+		.max_register = 0x1f90,
-+		.fast_io = true,
-+	};
-+	struct device_node *interrupt_parent;
-+	struct regulator_config config = {};
-+	struct mt6373_regulator_info *info;
-+	struct device *dev = &pdev->dev;
-+	struct spmi_subdevice *sub_sdev;
-+	struct spmi_device *sparent;
-+	struct regulator_dev *rdev;
-+	struct irq_domain *domain;
-+	struct irq_fwspec fwspec;
-+	bool is_vbuck4_hw_ctrl;
-+	bool is_cw_variant;
-+	int i, ret;
-+	u32 val;
-+
-+	ret = device_property_read_u32(dev, "reg", &mt6373_regmap_config.reg_base);
-+	if (ret)
-+		return ret;
-+
-+	sparent = spmi_get_parent_spmi_device(dev);
-+	if (!sparent)
-+		return -ENODEV;
-+
-+	sub_sdev = devm_spmi_subdevice_alloc_and_add(dev, sparent);
-+	if (IS_ERR(sub_sdev))
-+		return PTR_ERR(sub_sdev);
-+
-+	config.regmap = devm_regmap_init_spmi_ext(&sub_sdev->sdev, &mt6373_regmap_config);
-+	if (IS_ERR(config.regmap))
-+		return dev_err_probe(dev, PTR_ERR(config.regmap),
-+				     "Cannot get regmap\n");
-+	config.dev = dev;
-+	dev_set_drvdata(dev, config.regmap);
-+
-+	interrupt_parent = of_irq_find_parent(dev->of_node);
-+	if (!interrupt_parent)
-+		return -EINVAL;
-+
-+	domain = irq_find_host(interrupt_parent);
-+	of_node_put(interrupt_parent);
-+	if (IS_ERR(domain))
-+		return PTR_ERR(domain);
-+
-+	fwspec.fwnode = domain->fwnode;
-+
-+	fwspec.param_count = 3;
-+	fwspec.param[0] = sparent->usid;
-+	fwspec.param[2] = IRQ_TYPE_LEVEL_HIGH;
-+
-+	/*
-+	 * The first read may fail if the bootloader sets sleep mode: wake up
-+	 * this PMIC with W/R on the SPMI bus and ignore the first result.
-+	 */
-+	regmap_read(config.regmap, MT6373_PLG_CFG_ELR1, &val);
-+
-+	/* Read PMIC variant information */
-+	ret = regmap_read(config.regmap, MT6373_PLG_CFG_ELR1, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot read ID register\n");
-+
-+	val = FIELD_GET(MT6373_ELR_VARIANT_MASK, val);
-+	is_cw_variant = (val == MT6373_ELR_VARIANT_MT6373CW);
-+
-+	/* Read Reserved-SW information */
-+	ret = regmap_read(config.regmap, MT6373_RG_RSV_SWREG_H, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot read RSV_SW register\n");
-+
-+	is_vbuck4_hw_ctrl = val & MT6373_RG_RSV_SWREG_VBUCK4_HW_CTRL;
-+
-+	for (i = 0; i < ARRAY_SIZE(mt6373_regulators); i++) {
-+		struct regulator_dev *rdev_arr[1];
-+		void *hrc;
-+
-+		info = &mt6373_regulators[i];
-+
-+		/* MT6373CW VBUCK4 constraints are different */
-+		if (info->desc.id == MT6373_ID_VBUCK4) {
-+			unsigned int vbuck4_max_uV;
-+
-+			/* VBUCK4 vreg software control not allowed in hw_ctrl mode */
-+			if (is_vbuck4_hw_ctrl)
-+				continue;
-+
-+			if (is_cw_variant) {
-+				info->desc.uV_step = 6250;
-+				vbuck4_max_uV = 1193750;
-+			} else {
-+				info->desc.uV_step = 13875;
-+				vbuck4_max_uV = 2650125;
-+			}
-+			info->desc.n_voltages = vbuck4_max_uV / info->desc.uV_step + 1;
-+		}
-+
-+		fwspec.param[1] = info->hwirq;
-+		info->virq = irq_create_fwspec_mapping(&fwspec);
-+		if (!info->virq)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Failed to map IRQ%d\n", info->hwirq);
-+
-+		ret = devm_add_action_or_reset(dev, mt6373_irq_remove, &info->virq);
-+		if (ret)
-+			return ret;
-+
-+		config.driver_data = info;
-+
-+		rdev = devm_regulator_register(dev, &info->desc, &config);
-+		if (IS_ERR(rdev))
-+			return dev_err_probe(dev, PTR_ERR(rdev),
-+					     "failed to register %s\n", info->desc.name);
-+
-+		info->irq_desc.data = info;
-+		rdev_arr[0] = rdev;
-+		hrc = devm_regulator_irq_helper(&pdev->dev, &info->irq_desc,
-+						info->virq, IRQF_NO_AUTOEN,
-+						REGULATOR_ERROR_OVER_CURRENT,
-+						NULL, rdev_arr, 1);
-+		if (IS_ERR(hrc))
-+			return dev_err_probe(dev, PTR_ERR(hrc),
-+					     "Failed to register OC ISR for %s\n",
-+					     info->desc.name);
-+	}
-+
-+	return 0;
-+}
-+
-+static void mt6373_regulator_shutdown(struct platform_device *pdev)
-+{
-+	struct regmap *regmap = dev_get_drvdata(&pdev->dev);
-+
-+	regmap_write(regmap, MT6373_TOP_CFG_ELR5, MT6373_TOP_CFG_ELR5_SHUTDOWN);
-+}
-+
-+static const struct of_device_id mt6373_regulator_match[] = {
-+	{ .compatible = "mediatek,mt6373-regulator" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, mt6373_regulator_match);
-+
-+static struct platform_driver mt6373_regulator_driver = {
-+	.driver = {
-+		.name = "mt6373-regulator",
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+		.of_match_table = mt6373_regulator_match,
-+	},
-+	.probe = mt6373_regulator_probe,
-+	.shutdown = mt6373_regulator_shutdown
-+};
-+module_platform_driver(mt6373_regulator_driver);
-+
-+MODULE_AUTHOR("AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>");
-+MODULE_DESCRIPTION("MediaTek MT6373 PMIC Regulator Driver");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("SPMI");
-diff --git a/include/linux/regulator/mt6373-regulator.h b/include/linux/regulator/mt6373-regulator.h
-new file mode 100644
-index 000000000000..e9f69acf17d4
---- /dev/null
-+++ b/include/linux/regulator/mt6373-regulator.h
-@@ -0,0 +1,155 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (c) 2024 MediaTek Inc.
-+ * Copyright (c) 2025 Collabora Ltd
-+ */
-+
-+#include <linux/bits.h>
-+
-+#ifndef __LINUX_REGULATOR_MT6373_H
-+#define __LINUX_REGULATOR_MT6373_H
-+
-+/* Register */
-+#define MT6373_TOP_CFG_ELR5			0x117
-+#define MT6373_TOP_CFG_ELR5_SHUTDOWN		BIT(0)
-+
-+#define MT6373_PMIC_RG_BUCK0_EN_ADDR		0x210
-+#define MT6373_PMIC_RG_BUCK_VBUCK0_EN_BIT	0
-+#define MT6373_PMIC_RG_BUCK_VBUCK1_EN_BIT	1
-+#define MT6373_PMIC_RG_BUCK_VBUCK2_EN_BIT	2
-+#define MT6373_PMIC_RG_BUCK_VBUCK3_EN_BIT	3
-+#define MT6373_PMIC_RG_BUCK_VBUCK4_EN_BIT	4
-+#define MT6373_PMIC_RG_BUCK_VBUCK5_EN_BIT	5
-+#define MT6373_PMIC_RG_BUCK_VBUCK6_EN_BIT	6
-+#define MT6373_PMIC_RG_BUCK_VBUCK7_EN_BIT	7
-+
-+#define MT6373_PMIC_RG_BUCK1_EN_ADDR		0x213
-+#define MT6373_PMIC_RG_BUCK_VBUCK8_EN_BIT	0
-+#define MT6373_PMIC_RG_BUCK_VBUCK9_EN_BIT	1
-+
-+#define MT6373_PMIC_RG_BUCK0_LP_ADDR		0x216
-+#define MT6373_PMIC_RG_BUCK_VBUCK0_LP_BIT	0
-+#define MT6373_PMIC_RG_BUCK_VBUCK1_LP_BIT	1
-+#define MT6373_PMIC_RG_BUCK_VBUCK2_LP_BIT	2
-+#define MT6373_PMIC_RG_BUCK_VBUCK3_LP_BIT	3
-+#define MT6373_PMIC_RG_BUCK_VBUCK4_LP_BIT	4
-+#define MT6373_PMIC_RG_BUCK_VBUCK5_LP_BIT	5
-+#define MT6373_PMIC_RG_BUCK_VBUCK6_LP_BIT	6
-+#define MT6373_PMIC_RG_BUCK_VBUCK7_LP_BIT	7
-+
-+#define MT6373_PMIC_RG_BUCK1_LP_ADDR		0x219
-+#define MT6373_PMIC_RG_BUCK_VBUCK8_LP_BIT	0
-+#define MT6373_PMIC_RG_BUCK_VBUCK9_LP_BIT	1
-+
-+#define MT6373_PMIC_RG_BUCK_VBUCK0_VOSEL_ADDR	0x21c
-+#define MT6373_PMIC_RG_BUCK_VBUCK1_VOSEL_ADDR	0x21d
-+#define MT6373_PMIC_RG_BUCK_VBUCK2_VOSEL_ADDR	0x21e
-+#define MT6373_PMIC_RG_BUCK_VBUCK3_VOSEL_ADDR	0x21f
-+#define MT6373_PMIC_RG_BUCK_VBUCK4_VOSEL_ADDR	0x220
-+#define MT6373_PMIC_RG_BUCK_VBUCK5_VOSEL_ADDR	0x221
-+#define MT6373_PMIC_RG_BUCK_VBUCK6_VOSEL_ADDR	0x222
-+#define MT6373_PMIC_RG_BUCK_VBUCK7_VOSEL_ADDR	0x223
-+#define MT6373_PMIC_RG_BUCK_VBUCK8_VOSEL_ADDR	0x224
-+#define MT6373_PMIC_RG_BUCK_VBUCK9_VOSEL_ADDR	0x225
-+#define MT6373_PMIC_RG_BUCK_VOSEL_MASK		GENMASK(8, 0)
-+
-+#define MT6373_PLG_CFG_ELR1			0x37b
-+#define MT6373_ELR_VARIANT_MASK			GENMASK(3, 2)
-+#define MT6373_ELR_VARIANT_MT6373CW		1
-+#define MT6373_RG_RSV_SWREG_H			0x9d9
-+#define MT6373_RG_RSV_SWREG_VBUCK4_HW_CTRL	BIT(0)
-+
-+#define MT6373_BUCK_TOP_KEY_PROT_LO		0x13fa
-+
-+#define MT6373_PMIC_RG_BUCK1_FCCM_ADDR		0x196d
-+#define MT6373_PMIC_RG_VBUCK8_FCCM_BIT		6
-+#define MT6373_PMIC_RG_VBUCK9_FCCM_BIT		7
-+
-+#define MT6373_PMIC_RG_BUCK0_FCCM_ADDR		0x1a02
-+#define MT6373_PMIC_RG_VBUCK0_FCCM_BIT		0
-+#define MT6373_PMIC_RG_VBUCK1_FCCM_BIT		1
-+#define MT6373_PMIC_RG_VBUCK2_FCCM_BIT		2
-+#define MT6373_PMIC_RG_VBUCK3_FCCM_BIT		3
-+
-+#define MT6373_PMIC_RG_BUCK0_1_FCCM_ADDR	0x1a82
-+#define MT6373_PMIC_RG_VBUCK4_FCCM_BIT		0
-+#define MT6373_PMIC_RG_VBUCK5_FCCM_BIT		1
-+#define MT6373_PMIC_RG_VBUCK6_FCCM_BIT		2
-+#define MT6373_PMIC_RG_VBUCK7_FCCM_BIT		3
-+
-+#define MT6373_PMIC_RG_VSRAM_DIGRF_AIF_VOSEL_ADDR 0x1b09
-+#define MT6373_PMIC_RG_VSRAM_DIGRF_AIF_VOSEL_MASK GENMASK(6, 0)
-+
-+#define MT6373_PMIC_RG_LDO_VAUD18_ADDR		0x1b57
-+#define MT6373_PMIC_RG_LDO_VUSB_ADDR		0x1b65
-+#define MT6373_PMIC_RG_LDO_VAUX18_ADDR		0x1b73
-+#define MT6373_PMIC_RG_LDO_VRF13_AIF_ADDR	0x1b81
-+#define MT6373_PMIC_RG_LDO_VRF18_AIF_ADDR	0x1b8f
-+#define MT6373_PMIC_RG_LDO_VRFIO18_AIF_ADDR	0x1b9d
-+#define MT6373_PMIC_RG_LDO_VCN33_1_ADDR		0x1bd7
-+#define MT6373_PMIC_RG_LDO_VCN33_2_ADDR		0x1be5
-+#define MT6373_PMIC_RG_LDO_VCN33_3_ADDR		0x1bf3
-+#define MT6373_PMIC_RG_LDO_VCN18IO_ADDR		0x1c01
-+#define MT6373_PMIC_RG_LDO_VRF09_AIF_ADDR	0x1c0f
-+#define MT6373_PMIC_RG_LDO_VRF12_AIF_ADDR	0x1c1d
-+#define MT6373_PMIC_RG_LDO_VANT18_ADDR		0x1c57
-+#define MT6373_PMIC_RG_LDO_VEFUSE_ADDR		0x1c73
-+#define MT6373_PMIC_RG_LDO_VMCH_ADDR		0x1c81
-+#define MT6373_PMIC_RG_LDO_VMCH_EINT_ADDR	0x1c8f
-+#define MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT	BIT(2)
-+#define MT6373_PMIC_RG_LDO_VMC_ADDR		0x1c90
-+#define MT6373_PMIC_RG_LDO_VIBR_ADDR		0x1c9e
-+#define MT6373_PMIC_RG_LDO_VIO28_ADDR		0x1cd7
-+#define MT6373_PMIC_RG_LDO_VFP_ADDR		0x1ce5
-+#define MT6373_PMIC_RG_LDO_VTP_ADDR		0x1cf3
-+#define MT6373_PMIC_RG_LDO_VSIM1_ADDR		0x1d01
-+#define MT6373_PMIC_RG_LDO_VSIM2_ADDR		0x1d10
-+#define MT6373_PMIC_RG_LDO_VSIM2_LP_ADDR	0x1d10
-+#define MT6373_PMIC_RG_LDO_VSRAM_DIGRF_AIF_ADDR	0x1d57
-+#define MT6373_PMIC_RG_VAUX18_VOCAL_ADDR	0x1dd8
-+#define MT6373_PMIC_RG_VAUX18_VOSEL_ADDR	0x1dd9
-+#define MT6373_PMIC_RG_VUSB_VOCAL_ADDR		0x1ddc
-+#define MT6373_PMIC_RG_VUSB_VOSEL_ADDR		0x1ddd
-+#define MT6373_PMIC_RG_VCN33_1_VOCAL_ADDR	0x1de0
-+#define MT6373_PMIC_RG_VCN33_1_VOSEL_ADDR	0x1de1
-+#define MT6373_PMIC_RG_VCN33_2_VOCAL_ADDR	0x1de4
-+#define MT6373_PMIC_RG_VCN33_2_VOSEL_ADDR	0x1de5
-+#define MT6373_PMIC_RG_VCN33_3_VOCAL_ADDR	0x1de8
-+#define MT6373_PMIC_RG_VCN33_3_VOSEL_ADDR	0x1de9
-+#define MT6373_PMIC_RG_VMCH_VOCAL_ADDR		0x1dec
-+#define MT6373_PMIC_RG_VMCH_VOSEL_ADDR		0x1ded
-+#define MT6373_PMIC_RG_VEFUSE_VOCAL_ADDR	0x1df0
-+#define MT6373_PMIC_RG_VEFUSE_VOSEL_ADDR	0x1df1
-+#define MT6373_PMIC_RG_VMC_VOCAL_ADDR		0x1df4
-+#define MT6373_PMIC_RG_VMC_VOSEL_ADDR		0x1df5
-+#define MT6373_PMIC_RG_VIBR_VOCAL_ADDR		0x1df8
-+#define MT6373_PMIC_RG_VIBR_VOSEL_ADDR		0x1df9
-+#define MT6373_PMIC_RG_VIO28_VOCAL_ADDR		0x1dfc
-+#define MT6373_PMIC_RG_VIO28_VOSEL_ADDR		0x1dfd
-+#define MT6373_PMIC_RG_VFP_VOCAL_ADDR		0x1e00
-+#define MT6373_PMIC_RG_VFP_VOSEL_ADDR		0x1e01
-+#define MT6373_PMIC_RG_VTP_VOCAL_ADDR		0x1e04
-+#define MT6373_PMIC_RG_VTP_VOSEL_ADDR		0x1e05
-+#define MT6373_PMIC_RG_VSIM1_VOCAL_ADDR		0x1e08
-+#define MT6373_PMIC_RG_VSIM1_VOSEL_ADDR		0x1e09
-+#define MT6373_PMIC_RG_VSIM2_VOCAL_ADDR		0x1e0c
-+#define MT6373_PMIC_RG_VSIM2_VOSEL_ADDR		0x1e0d
-+#define MT6373_PMIC_RG_VAUD18_VOCAL_ADDR	0x1e58
-+#define MT6373_PMIC_RG_VAUD18_VOSEL_ADDR	0x1e59
-+#define MT6373_PMIC_RG_VRF18_AIF_VOCAL_ADDR	0x1e5c
-+#define MT6373_PMIC_RG_VRF18_AIF_VOSEL_ADDR	0x1e5d
-+#define MT6373_PMIC_RG_VCN18IO_VOCAL_ADDR	0x1e60
-+#define MT6373_PMIC_RG_VCN18IO_VOSEL_ADDR	0x1e61
-+#define MT6373_PMIC_RG_VRFIO18_AIF_VOCAL_ADDR	0x1e64
-+#define MT6373_PMIC_RG_VRFIO18_AIF_VOSEL_ADDR	0x1e65
-+#define MT6373_PMIC_RG_VANT18_VOCAL_ADDR	0x1e68
-+#define MT6373_PMIC_RG_VANT18_VOSEL_ADDR	0x1e69
-+#define MT6373_PMIC_RG_VRF13_AIF_VOCAL_ADDR	0x1ed8
-+#define MT6373_PMIC_RG_VRF13_AIF_VOSEL_ADDR	0x1ed9
-+#define MT6373_PMIC_RG_VRF12_AIF_VOCAL_ADDR	0x1edc
-+#define MT6373_PMIC_RG_VRF12_AIF_VOSEL_ADDR	0x1edd
-+#define MT6373_PMIC_RG_VRF09_AIF_VOCAL_ADDR	0x1f58
-+#define MT6373_PMIC_RG_VRF09_AIF_VOSEL_ADDR	0x1f59
-+#define MT6373_PMIC_RG_LDO_VT_VOCALSEL_MASK	GENMASK(7, 0)
-+
-+#endif /* __LINUX_REGULATOR_MT6373_H */
--- 
-2.56.1
+I guess I figured those don't "count". They're just clicking a button in 
+the UI :P
+
+> 
+>>    I accepted pull requests from the robot from
+>> Mediatek requested firmware changes.
+>>
+>> If a revert is needed and Mediatek agrees; send a PR with a revert.
+> 
+> Well, a week went by and Mediatek afaics didn't even react from what I
+> see in this thread and the recent comment from Cristian in the following
+> draft with a revert (or am I missing something?):
+> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
+> 
+> What now? Wait longer? Or revert to enforce our rules?
+> 
+> Ciao, Thorsten
+
+Has anyone figured out why 6.18.y is OK and 7.3 isn't?
+
+I would think there is some related driver work to understand this means.
+
+I have no problem reverrting firmware in linux-firmware but we really 
+need the vendor's permission.  They might prefer to have a firmware 
+binary change.
+
+A) An ack on a mailing list is totally fine.
+B) A message on the revert MR.
+
+Just something we can link to.
+
+> 
+> 
+>>>> Two updates:
+>>>>
+>>>> 1. Culprit commit in linux-firmware
+>>>>
+>>>>      Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+>>>>      WiFi device"), versions 20260813113015a / 20260813113118, in tag
+>>>>      20261019.
+>>>>
+>>>>      First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+>>>>      WiFi device"), versions 20261016232915a / 20261016233029, first
+>>>>      shipped in tag 20261124.
+>>>>
+>>>>      The versions match exactly what the driver logs in the good and bad
+>>>>      cases.
+>>>>
+>>>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
+>>>>      20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+>>>>
+>>>>      Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/
+>>>> updates
+>>>>      (the driver logged Build Time 20261126112940a / 20261126113102):
+>>>>
+>>>>      6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+>>>>        tx packets 33 / tx retries 196 / tx failed 14
+>>>>        tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2
+>>>> NSS 1)
+>>>>        no DHCP lease
+>>>>      5 GHz, 5785 MHz, signal -31 dBm:
+>>>>        tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+>>>>        tx packets 27 / tx retries 85 / tx failed 0
+>>>>
+>>>>      The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+>>>>      still unusable.
+>>>>
+>>>>      For comparison, same kernel and AP with 3c11e660:
+>>>>        6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12
+>>>> retries / 0 failed
+>>>>
+>>>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+>>>> linux-firmware until a firmware that works with current mainline is
+>>>> available? Alternatively, let me know if there is a driver change for
+>>>> 7.3.x that the new firmware needs. I am happy to test patches or new
+>>>> firmware builds.
+>>>>
+>>>> Thanks,
+>>>> Cristian Pacheco
+>>>>
+>>>>
+>>>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+>>>>> On 12/1/26 04:09, Cristian wrote:>
+>>>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>>>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>>>>>> completes the 4-way handshake but never gets an IP (almost every TX
+>>>>>> frame
+>>>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>>>>>> heavy retries. Downgrading only the firmware fixes it on the same
+>>>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>>>>>
+>>>>> Thx for the report. In case there is no reply here soon, please report
+>>>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>>> for a revert while  describing the problem, as this from what I should
+>>>>> not happen, as explained in
+>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>>>
+>>>>> Ciao, Thorsten
+>>>>>> Hardware / software
+>>>>>> -------------------
+>>>>>>     Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W
+>>>>>> (1.15)
+>>>>>>     Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>>>>>                [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>>>>>     Driver:    mt7925e
+>>>>>>     Distro:    Arch Linux
+>>>>>>     Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>>>>>     Regdomain: MX (6 GHz LPI, 12 dBm)
+>>>>>>     AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and
+>>>>>> ch 85),
+>>>>>>                WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>>>>>                (WiFi 6E and WiFi 7) work fine on the same APs.
+>>>>>>
+>>>>>> Firmware versions (as reported by the driver)
+>>>>>> ---------------------------------------------
+>>>>>>     linux-firmware 20261019 (good):
+>>>>>>       HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>>>>>       WM Firmware Version: ____000000, Build Time: 20260813113118
+>>>>>>     linux-firmware 20261124 (bad):
+>>>>>>       HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>>>>>       WM Firmware Version: ____000000, Build Time: 20261016233029
+>>>>>>
+>>>>>>     Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>>>>>            mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>>>>>>
+>>>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>>>>>> -----------------------------------------------------------
+>>>>>>     kernel           firmware   result
+>>>>>>     7.3.5-arch1-1    20261019   OK
+>>>>>>     7.3.5-arch1-1    20261124   BROKEN
+>>>>>>     7.3.6-arch1-2    20261019   OK
+>>>>>>     7.3.6-arch1-2    20261124   BROKEN
+>>>>>>     6.18.65 (LTS)    20261124   OK
+>>>>>>
+>>>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>>>>>     signal: -44 dBm
+>>>>>>     tx packets: 21   tx retries: 210   tx failed: 15
+>>>>>>     tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>>>>>     NetworkManager stuck in "getting IP configuration".
+>>>>>>     Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>>>>>     zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>>>>>>
+>>>>>> Broken case, 5 GHz (control, 5785 MHz):
+>>>>>>     Association and DHCP succeed, but TX is degraded:
+>>>>>>     7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>>>>>            rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>>>>>            tx packets 53 / tx retries 305 / tx failed 7
+>>>>>>     7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>>>>>            tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>>>>>>
+>>>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>>>>>     tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>>>>>     tx failed: 0, ping to gateway 0% loss, ~3 ms
+>>>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>>>>>     tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>>>>>     tx packets 45 / tx retries 29 / tx failed 0
+>>>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>>>>>     tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>>>>>>
+>>>>>> Since the receive side works and only TX is affected, and since the
+>>>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does
+>>>>>> not,
+>>>>>> this looks like an incompatibility between the 20261124 firmware
+>>>>>> and the
+>>>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>>>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>>>>>>
+>>>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>>>>>> packet captures are available on request.
+>>>>>>
+>>>>>> #regzbot introduced: linux-firmware 20261019..20261124
+>>>>>>
+>>>>>> Thanks,
+>>>>>> Cristian Pacheco
+>>>
+>>
+> 
 
 
