@@ -2,69 +2,189 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DA606A31D
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 01:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E50606A327
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 01:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hYtOm5RJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWYiiVo9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MZJE33lT;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=TjLNMvP+;
+	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=DNcqbW8T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RsKdRnpaduubiOp71eHpd66lBXnKfeB+g+XL2MyZp3s=; b=hYtOm5RJgOxtI0
-	YQdrwEBrJ/XzppXGHxPYY9wZfygpEs73bDYTj7dQX3L5dKe2vuqkJB1UxAjeXx02oMQ37a6j1ULGn
-	hSkPMHNBMEEjeeipL2Z+MXDbMAi44RsLI4zDz/ttkrqsFjbUa6sQDaZJv59DDcWHNqw3lvTZWbX0u
-	/vTo+sWzEnT+6UG5A1zQhFb++OuCuv+lB2SpPy6aVLLyxz+lofwKLx9VilWbR/tdm4xeNeVdQw11c
-	Ke/r6oQFJ3RhXjjtrd8rfVcQex0Tc283fCboRiQZYKap63L5HZss4P+aTxiH4nIIEPzg3Iyc/ynT+
-	SagsBb2G8cPsEHQQ3x2g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3coeTEWnGF6AkMBy0/+SkLamCyAwonj5WetQRcVy7oM=; b=MZJE33lTp5bzJ1mQ7WDDCV9HVP
+	0UowLZkgTSJGbicWmv3jcCxjJ//W9/k6h4nJkcbMTYnYzemQPfHk8Vbckd2O1cQUM7DbZv1HrYrMz
+	vEIaxKD0vQ6XxjKUHwPGxAIdCnub1q8vEqwA5dsWPlZ2rN+r+xEMlIEj+7zWVXI++LGoGaytpMvho
+	T5GINALrpQctOAryQ/p0QcCxWJ/t1F47WuBpqmdHFfYVHxqEGhZOgBPHVn6As3wfCltMwmwcUQReD
+	SmcFxc/5Ctqx7S7rn8+7cbCkN9cuo+UXQkw75Qam1czlQ813r5SzDEpgd9epT3QeW8jhVFW+llUt2
+	fWTip87A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcv3l-00000005y2L-162P;
-	Mon, 14 Dec 2026 01:41:01 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcvHR-00000005yVR-1GH7;
+	Mon, 14 Dec 2026 01:55:09 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcv3g-00000005y1n-2RNh;
-	Mon, 14 Dec 2026 01:40:56 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8FCA260CEB;
-	Mon, 14 Dec 2026 01:40:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385161F00936;
-	Mon, 14 Dec 2026 01:40:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797212455;
-	bh=RsKdRnpaduubiOp71eHpd66lBXnKfeB+g+XL2MyZp3s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fWYiiVo9BP0ygvwTyLJHuSVqnMIRlZ89wWVrle/+LH/36YdQO4bL7Qox9k5VHKIgB
-	 6PFRU93iBmmVtZPK8AcD5xbv0uyK/eeYCqphH6ep2wiDmFo5e2ybJLFhkYqy3SC+23
-	 60KRAX0n7jswlEYpLDpQtuwyECdqnqik9fPAcrUIhLrUAZ60NgemldHm2rwHk7suQ/
-	 xCVp5XCGe0bitoIcN4ZBzkc/BYUeJBscDbbbu9P+h0dD51iWXH/f0X1VYEmVB2hqvY
-	 A52WVqdLIv1xEZ3VC6xRBo8BhdgMfsrQw2Ir076nsK5Y/EQhB2R6CpRKuCk1Zuxj+I
-	 ZfCM1E0/O6czg==
-Date: Mon, 14 Dec 2026 01:40:48 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Venkat Yadlapati via B4 Relay
- <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, Jassi Brar <jassisinghbrar@gmail.com>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jjian
- Zhou <Jjian.Zhou@mediatek.com>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/6] iio: common: Add the MediaTek SCP sensor hub
-Message-ID: <20261214014048.07284f94@jic23-hlaptop>
-In-Reply-To: <20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-	<20261213-aries-scp-v1-6-c971ecd4f07f@yahoo.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	id 1xcvHN-00000005yUu-3EXt;
+	Mon, 14 Dec 2026 01:55:07 +0000
+X-UUID: 5db92aa4f76111f1a36277631523a8d6-20261213
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=3coeTEWnGF6AkMBy0/+SkLamCyAwonj5WetQRcVy7oM=;
+	b=TjLNMvP+ytBp3Tk2uFz8pKt4VJXdIxLoHzFDTTuNCs08K7qcHnIH/uU5IwR/QSM/p3EYH1UDvz10HBOQDvgDi1pZWuRyh+VmhJhGaNniYq6sGLu8M8qe8al42NOyRbzABFpg/lbMjAgnAqdTkpmdgbUv1VAcF9R5D0EV+iQjMnc=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:1ec2b044-ab57-4540-9b3f-4ea63ebb58a0,IP:0,U
+	RL:12,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:12
+X-CID-META: VersionHash:d36851b,CLOUDID:8de35283-4dcf-44be-9fd3-f1267445767e,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:11|97|83|106|99|80|1,File:130|132
+	|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:
+	0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 5db92aa4f76111f1a36277631523a8d6-20261213
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
+	(envelope-from <ck.hu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1643097751; Sun, 13 Dec 2026 18:54:58 -0700
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 09:54:55 +0800
+Received: from SG2PR04CU010.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Mon, 14 Dec 2026 09:54:55 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kvk/pZk7h4ohgaYjtW9clqTZrrb64YuEXff5hjBjerjad+XG+IadSjirT3EqG3UT57fGsZq6I8lQi/spt6phxAC8bOgClKoenOO5B7rcL8UmgNMyEk0hxHsvE8zVmMX21pUHj7HUGVB4hccVd2VrwANlin59hC89s1tuRhAZI4O0txDtZ8WRA57y5sNN0PbBSjLKp1hc592+DlZ8/5oH5PkQ/lRNaybAFonFEMQv4OoX0F5725BreobfKUvNEuxkCdsOvNvAj9D3v76PST79T2nxPPkhMqLKhEgqIN1zCM14KN3Uw56cAeD4gchGs9Tdg/YalYuO+dq2CBBtRrW5zQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3coeTEWnGF6AkMBy0/+SkLamCyAwonj5WetQRcVy7oM=;
+ b=I4onWJSn1y6aqy0PNNt+3nS4fjt0wp0TIbpvSC3cjabvezbrGYVGzwyuI2pUA2ZcPg8W2p/TlAj3Mq8kVQV0Pi99oiu4nvyJrlJTG6Znl/Q3097bXQKgxS9j6vNHdypILokAhIzzKNSKtPJ7ls8Jcmg/+ivjxiFNBR9F6PcbFi5hlmaAiUZuIVyCe6rVy3Qdcgopctzi5h0YwX00kIKZf/we9QeZwWRkBCdMWtXJiOAiiOg8NGtDfjRmLQTH20I7JuiUGALDsuVPebs2YOQeJzNQxTZz+UqlNtc2o6brePrhr/0pTwPJ54CFSlei0/o21ydkihtypokbWaS3FbCLUA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3coeTEWnGF6AkMBy0/+SkLamCyAwonj5WetQRcVy7oM=;
+ b=DNcqbW8TLn2z7lFUTOztrtlW0xr6MBqtrVPrDjsPp0TGnfITb1WWOonPIAewqj5Jx1bLb/Ske+vlMHralfK8wPoUNshMJwg4W9RcrvtUMmYybH8g2FQRlxdsjDKFdJRtCELSKDhbMS+Um4+N5h72pSMKxco1PK715/cMxBnP/cU=
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
+ by TY2PPFAA908F62E.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 01:54:51 +0000
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 01:54:51 +0000
+From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
+CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
+	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
+	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
+	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
+	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
+	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
+	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
+Subject: Re: [PATCH v2 42/46] dt-bindings: display: mediatek: Introduce MT8196
+ 2D Sharpness Processor
+Thread-Topic: [PATCH v2 42/46] dt-bindings: display: mediatek: Introduce
+ MT8196 2D Sharpness Processor
+Thread-Index: AQHdE4Z1MuS9my/NrUaCRRv0+TQOsLdctSmA
+Date: Mon, 14 Dec 2026 01:54:51 +0000
+Message-ID: <dafcb8abc807f3664f24c9a160ea0131e4aac49c.camel@mediatek.com>
+References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
+	 <20260714114414.184512-43-angelogioacchino.delregno@collabora.com>
+In-Reply-To: <20260714114414.184512-43-angelogioacchino.delregno@collabora.com>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|TY2PPFAA908F62E:EE_
+x-ms-publictraffictype: Email
+client-request-id: 44b9ad34-4479-4f11-b92d-8bf61969bf24
+request-id: fb29ab47-24de-4470-b184-08df59853e07
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|42112799006|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223327099003|261009221227099003|261009220027099003|261009223027099003|261009221727099003|6133799003|3023799007|22082099003|18002099003|261102123227099003|261028144727099003|261026121527099003|261026135527099003|261026130827099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261022115727099003|10067099003;
+x-microsoft-antispam-message-info: XwIPA8EmKN1LTjt4l2Hdlv6LxzoGUHTq1e7uJ64GnJAa4yfSwShy+e8y/NrwOHB/9Rqi2QU90NftgayFJCn1Mr/gVWr5SlcOuMrUCW0ZznmxKBQxgevnzxF7a6qLJwdKJWAmf6oMEPKotzyXWl0mQt81S6wJIbhT22okvhGrNwpTEIy6B+fo7aFAF6FeUiaEKDXbYdMTv14XZtUYBfIuTOqLZu9Ne3TMzvDoXFPsZYLeEC6/vmj1DKgWEhOyw0XN8hHdushawzMphLFv4lOGOoziDwC5uOEOUraNtiTDPrzpmzw1qnQtZuBF93JXXaDl5TjwHDuhGK4qrkDEDhvGyS9kTR5LUcVIiui2E6J3+n68QTI3ApGf5AqZRh/R0wCXriDDPC/7Uce6+BKsCNAG5r3qmLQ69JQuI92cor6lKwacHPUAETlfcvAfNRAtQlWsDFpkjHG1mUFrkgeVZvvPx9nACCFpJUcEwn2iUQ28ZkFuiFciQEDoskpNw9iuUfGE3pilzPkcmVzXTIE81J8wYkQmUBpT/p+inpWE4kDa9guViEFztQzQTKZgYzwBEv8v8+6kELSA3UQcYNV68iCZSJj+1AkcF8IyMrick1Klazk=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(42112799006)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223327099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009221727099003)(6133799003)(3023799007)(22082099003)(18002099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026135527099003)(261026130827099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261022115727099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YnRBQ0VyczVKMXBaS0czMUg4NjhuemJoOFlaZWU5VWVKMmhLRWpiZHEyRFJ5?=
+ =?utf-8?B?bjRnSjR5Y2tCZDgyVy9RekU5aUlMRmt6bWlzOGJlV0VGSWswTlZkdmxwVk92?=
+ =?utf-8?B?M3VFMHNsMHlDUFZxU0hHbmExc3ZOaGFCeUxPbWVTbGdBZkp3RHpUSHhRKzRv?=
+ =?utf-8?B?b3hUMmNXditpRGdSOXZ0dFRUYUZIb2NtOUR5amRMTjUzYjhBdndUSng1ZUYv?=
+ =?utf-8?B?N2crZXo4Z1htVFZCWEFsd25HU2VnT253dXl6M3lMcGQ5Q3QrbUdrNCtaOFRx?=
+ =?utf-8?B?TnJMMXBJeE5wSWp2YlUyc3lmd3JYMWgwa25ZTkFvYjl3VjVZS1g0Q0FGQWdm?=
+ =?utf-8?B?dmVYNUhqQmttcTJSUWxiNlpINzl0OGJJTGR1eHk5VFk5Z21OU3pCb0hrcXM2?=
+ =?utf-8?B?V0dJZkExNWExVmNPR3g5VHZOMlhYSVRHVFh0WU51S3BGdFhLNkIwdmpuS3Jj?=
+ =?utf-8?B?QXJPNVJCQjd5V29nNzB0OXRUc2RwNHZ0NzlpeG15NXl1ZWdOM3hPZ2JpQUJ5?=
+ =?utf-8?B?aFFFNGhhclZvZDRxTzdONGpERG1yc3BSWHRtMkV3SjcxN25sSXBKTGlPOU9G?=
+ =?utf-8?B?VlZNNUJydlNQc25jdDc4a01XY1BxRWwyUjUxZng2ZnJKWGNnb29WMWUvemxR?=
+ =?utf-8?B?dnVHVzliVmVhaFNaNFVTdHFOYmdjWnlJMGdUY2J3V1Aralo1enVPMTVXRE5O?=
+ =?utf-8?B?NlVOM1liV1o0b2FsRCtXUFFYWlBkdUcwR3c2SEwxdkFDamxFZXZsNGVGS3Az?=
+ =?utf-8?B?RHVFS1dLamNONjkwWFVHR3pNdUNDZ0crQXpEZWR2MmdOc3Q2aDZYTnJ1RHEx?=
+ =?utf-8?B?M3VHT2M4dTRyVGU4S0ZNYkhEdUpaNndDK0ZOV3VhaUhMUm5lQk5HSjF0Vlda?=
+ =?utf-8?B?dG1MZDQxbHh2QnVUN2wxWGczUEpxcnhZS2FFY1dqTXRHbVNUczdsTSs3WWtu?=
+ =?utf-8?B?bzZMUkxwR1EvRTJJL1I1U3VURUlUQk5ZUjZ2TVlNbXcvR09Ma0FDNHYya0U0?=
+ =?utf-8?B?bmlKVWxVakg4Z1Y5bmdXd2FKbkx6cWpSZUpSZzdJWGNsbitybjhuZzY5UWw0?=
+ =?utf-8?B?ZTAyd2djaEtwVWNzZS8wdElEelVoNW9OTHc3UkQwSVFVZ3VNTGJyMWcxOS9t?=
+ =?utf-8?B?VjRlTmdTTnNQUGtOWmE0b29td244bW80Q2hDZTdnMjhpcE1SVVJ3SUc2aXFm?=
+ =?utf-8?B?Y0lHNFdzYkVsYTNESXUrUjdOVGt0V1p1aGY4ZjZaZ2QvaVZ6M0JVcHBvRy9J?=
+ =?utf-8?B?dGJHNjJZNUtHYmVmdkl2UzE0TWcyS1QxSVBYTHhEWXgrTklWcnpsUm9mSDBC?=
+ =?utf-8?B?NHYveHIwbUI1bHVHNmVSamk4VVZCSTcvUWNmdTBjTDlJNDIzL2hTeWhmVTFF?=
+ =?utf-8?B?bFhoQlZJSjRieThuNGg5S0llSVFyRHNRanRHbFFXUnUwVmtWZUpUbWt6UWNM?=
+ =?utf-8?B?V0dVMVhId0tlYjdjY2dpaVFhMmwrNEZOZFgrL0swZFZsemFpcTBkUUZicEpr?=
+ =?utf-8?B?RjNvc1drYUlJWjBSRjhON3RueXVBUFMxT2ExdlhDM1VNOFpnQTBpMDlNa3RJ?=
+ =?utf-8?B?cStvNmc4OCtDUzlLSVZHTFJaQ1BJMHkxQVM1Q3B5UFhiQlJPaHlYK1g1N1hN?=
+ =?utf-8?B?RVREV2ZnQnN5N3NiaEpIYkhDTTZBWHdNR3lxQ21tTUc0ZUprVWE2WmQ4U0li?=
+ =?utf-8?B?cWZOZXBkemlMZ01oZldRQWwzcnllUlk3Y1FtbXFpa094RC9kYXZmQU8yT1Nh?=
+ =?utf-8?B?WDFJcXdlbDBRbHhrZ2NoT0w5OTFsN0hSZFhxWnZtbjJ3ZVJPV0lvTGIrWE0y?=
+ =?utf-8?B?TmZuSHRZR2JVK1l1dW5oMHNUT0VJK05QQnVQOHdSYk5yZlhSNGlDSDNIMDBX?=
+ =?utf-8?B?TGNvMVJVYW9EK3BTbGhTSGNTRzNCUEo0T0JBdm93TmtSK2hPRHZQbmZUdkJr?=
+ =?utf-8?B?R2R5SWFReTNyakl4VmkwbTFRQXR3Z3gxRTBrc2x2NHNWV09rTzhjM3M3ODFa?=
+ =?utf-8?B?STRISjVIYU16THh1ZWRaemJPVDVldGk1dWFGZW9sck9kZmtCTUFqQVNLYWJD?=
+ =?utf-8?B?cU5qalhPNmx0d045SGxoUGxUeGFIV1I3ZEhzWnVheTNUcUliWXE3OERRMExt?=
+ =?utf-8?B?SE14TThYMHBLRDhINUJkdnFMek9CWkJ0ODFDSHIrNDJwOWxHeVQ1cURMWDY0?=
+ =?utf-8?B?MWRnV0JJWlpCVytpZW1TSHFnZVpSa1ZXbngyNWJMcGpaVXF2cDI4Q09ZUGFw?=
+ =?utf-8?B?aXd6R3p1LzNMSGFqU3FybUtTdGlJaVBUMmovazI1cEpyaG9tMEZmRlBLSS9r?=
+ =?utf-8?B?T3ZNWG10S2VVK0hvN1ZWQnJCVTZxUzNIQ3NpbThyRFVlM2VEOW45Zz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <814C72CCE31A0646B5B7D39E536BF30E@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked: MI8hllxWDWWsFaEzU+7B67tlBzFg2n0lwIM2Tmpl/3MpmWi3jF3cxf7IFJZMX+5tBrBzdr6iKNedI48NKctjpt0C8CU/kbdH4kcH+yBE1KsiAJLeU3IYnfx++WhiL6j8IBbrXBMVaPQaDAEG7+hxI5qfb1cFhqqHYSkiSq35QV8ds6LihDOqvv3mCoaXaOBaOY23a104TOhpGSLgtNc3v0pkWOCH/5ECK9XDC61T+YARYyHYlCJex+d3tSxgncQ19kO9Ub5AISuXpT539a422L+uDi5rEun9fUOUjY+wESvBZlFKEt8ZsdKjIsjxIspEiRLqoilyxez90xbbA2TPmQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fb29ab47-24de-4470-b184-08df59853e07
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 01:54:51.5854
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: O2+2m39yhfg4ErhwDSWKLPy/au9+gEDhpOUHgfE1lcKy3qq4N3Y30D+4zdd2kVt6ZnwY8iABLDiw8xsguL0TUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY2PPFAA908F62E
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_175505_847173_AB00CD23 
+X-CRM114-Status: GOOD (  14.00  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,886 +195,60 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 14:04:58 +0530
-Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
-
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> On MediaTek phone SoCs such as the MT6983 (Dimensity 9000), the sensors
-> are connected to the SCP, and its firmware reads them. The samples come
-> through rings in memory shared with the AP, and the sensors are
-> configured with IPI messages.
-> 
-> Add an IIO driver for the accelerometer, gyroscope, magnetometer, light,
-> pressure, proximity and color sensors the firmware reports, with their
-> mount matrices from the device tree.
-
-Any datasheets, or vendor driver references would be good to add
-as Datasheet / Link tags.
-
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  MAINTAINERS                                        |    6 +
->  drivers/iio/common/Kconfig                         |    1 +
->  drivers/iio/common/Makefile                        |    1 +
->  drivers/iio/common/mtk_scp_sensorhub/Kconfig       |   15 +
->  drivers/iio/common/mtk_scp_sensorhub/Makefile      |    1 +
->  .../common/mtk_scp_sensorhub/mtk_scp_sensorhub.c   | 1048 ++++++++++++++++++++
->  6 files changed, 1072 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 66693527f57c..250033b07168 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17462,6 +17462,12 @@ M:	Sean Wang <sean.wang@mediatek.com>
->  S:	Maintained
->  F:	drivers/char/hw_random/mtk-rng.c
->  
-> +MEDIATEK SCP SENSOR HUB DRIVER
-> +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> +L:	linux-iio@vger.kernel.org
-
-Drop the list entry. We've recently decided that the top level
-IIO one is good enough to fill in the list.  There is a patch on list
-removing all existing L entries. I'll pick it up soon.
-
-
-> +S:	Maintained
-> +F:	drivers/iio/common/mtk_scp_sensorhub/
-
-> diff --git a/drivers/iio/common/mtk_scp_sensorhub/Makefile b/drivers/iio/common/mtk_scp_sensorhub/Makefile
-> new file mode 100644
-> index 000000000000..be96667f6ebf
-> --- /dev/null
-> +++ b/drivers/iio/common/mtk_scp_sensorhub/Makefile
-> @@ -0,0 +1 @@
-> +obj-$(CONFIG_MTK_SCP_SENSORHUB) += mtk_scp_sensorhub.o
-> diff --git a/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
-> new file mode 100644
-> index 000000000000..c5814a6b1af5
-> --- /dev/null
-> +++ b/drivers/iio/common/mtk_scp_sensorhub/mtk_scp_sensorhub.c
-> @@ -0,0 +1,1048 @@
-
-> +
-> +/* Android sensor types */
-> +#define SHUB_TYPE_ACCEL		1
-> +#define SHUB_TYPE_MAGN		2
-> +#define SHUB_TYPE_GYRO		4
-> +#define SHUB_TYPE_LIGHT		5
-> +#define SHUB_TYPE_PRESSURE	6
-> +#define SHUB_TYPE_PROXIMITY	8
-
-Makes me wonder what is in the holes :)
-I assume other sensor types not present on this particular
-device.
-
-> +#define SHUB_TYPE_FRONT_CCT	95
-> +#define SHUB_TYPE_COUNT		(U8_MAX + 1)
-
-
-> +/* Placement of the shared buffers inside the scp_share carve-out */
-> +struct shub_layout {
-> +	u32 ofs[SHUB_SHM_NUM];
-> +	u32 size[SHUB_SHM_NUM];
-
-Can we name the various shared buffers so it is clear what each one is for?
-
-> +};
-> +
-> +static const struct shub_layout mt6983_layout = {
-> +	.ofs  = { 0x44a700, 0x706700, 0x716700, 0x717700, 0x719700, 0x719800 },
-> +	.size = { 0x100000, 0x10000,  0x1000,   0x2000,   0x100,    0x100 },
-> +};
-> +
-> +static const u32 shub_item_size[SHUB_SHM_NUM] = {
-> +	sizeof(struct shub_data), sizeof(struct shub_super_data),
-> +	sizeof(struct shub_info), sizeof(struct shub_debug),
-> +	sizeof(struct shub_cmd), sizeof(struct shub_cmd),
-> +};
-> +
-> +struct shub;
-> +
-> +struct shub_sensor {
-> +	struct shub *hub;
-> +	struct iio_dev *indio;
-
-See below. This wants to go away.
-
-> +	u8 type;
-> +	u32 gain;
-> +	char name[17];
-> +	char vendor[17];
-> +	struct mutex lock;	/* enable state */
-> +	bool buffer_on;
-> +	bool raw_on;
-> +	u32 period_us;
-> +	s32 last[6];
-> +	bool have_sample;
-> +	struct completion sample;
-> +	struct delayed_work idle_work;
-> +	struct iio_mount_matrix mount;
-> +};
-> +
-> +struct shub {
-> +	const struct shub_layout *layout;
-> +	struct device *dev;
-> +	struct mtk_tinysys_scp *scp;
-> +	void *shm;
-> +	phys_addr_t shm_phys;
-> +	resource_size_t shm_size;
-> +	struct shub_ring ring[SHUB_SHM_NUM];
-> +
-> +	struct mutex comm_lock;	/* one control transaction at a time */
-> +	u8 seq;
-
-I suspect someone will suggest you run pahole on this.
-It may not matter in practice, but nice to know if there are easy
-ways to save on size.
-
-> +	struct completion ack_done;
-> +	struct shub_ack ack;
-> +	struct completion ready_done;
-> +	struct completion list_done;
-> +	u32 list_wp;
-> +
-> +	struct notifier_block nb;
-> +	struct work_struct boot_work;
-> +	struct work_struct data_work;
-> +	DECLARE_KFIFO(wp_fifo, struct shub_data_pos, 64);
-
-Why that size?
-
-> +	spinlock_t fifo_lock;	/* WP FIFO and data_ready */
-> +	bool data_ready;
-> +	bool booted;
-> +
-> +	struct shub_sensor *sensor[SHUB_TYPE_COUNT];
-As below. I'd make this
-	struct iio_dev *sensor[];
-
-> +};
-> +
-> +static u8 shub_crc8(const u8 *p, unsigned int len)
-> +{
-> +	static const u8 tbl[32] = {
-> +		0x00, 0x5e, 0xbc, 0xe2, 0x61, 0x3f, 0xdd, 0x83,
-> +		0xc2, 0x9c, 0x7e, 0x20, 0xa3, 0xfd, 0x1f, 0x41,
-> +		0x00, 0x9d, 0x23, 0xbe, 0x46, 0xdb, 0x65, 0xf8,
-> +		0x8c, 0x11, 0xaf, 0x32, 0xca, 0x57, 0xe9, 0x74,
-> +	};
-> +	u8 crc = 0;
-> +
-> +	while (len--) {
-> +		crc ^= *p++;
-> +		crc = tbl[crc & 0xf] ^ tbl[16 + (crc >> 4)];
-> +	}
-> +	return crc;
-
-I got lazy and asked an LLM which crc table this is...
-Answer (which may be correct :) is:
-
-DECLARE_CRC8_TABLE(shub_crc8_table);
-
-/* once, e.g. in probe() or module init */
-crc8_populate_lsb(shub_crc8_table, 0x8c);
-
-/* call sites */
-crc = crc8(shub_crc8_table, buf, len, 0);
-
-It is pretty unusual to need to spin your own crc in the
-kernel!
-
-> +}
-> +
-> +static int shub_notify(struct shub *hub, u8 type, u8 cmd, s32 value,
-> +		       u8 length)
-> +{
-> +	struct shub_notify n = {
-> +		.sensor_type = type,
-> +		.command = cmd,
-> +		.length = length,
-> +		.value[0] = value,
-> +	};
-> +	int ret;
-> +
-> +	mutex_lock(&hub->comm_lock);
-guard() 
-> +	n.sequence = hub->seq;
-> +	n.crc8 = shub_crc8((u8 *)&n, 4);
-I'd be tempted to initialize whole thing here
-	n = (struct shub_notify) {
-	};
-
-Slightly more work under the lock, but cleaner code and I doubt the
-perf difference matters.
-
-> +	ret = mtk_tinysys_scp_ipi_send(hub->scp, MTK_SCP_IPI_OUT_SENSOR_NOTIFY,
-> +				       &n, sizeof(n));
-
-	if (ret)
-		return ret;
-
-	hub->sec++;
-
-	return 0;
-
-> +	if (!ret)
-> +		hub->seq++;
-> +	mutex_unlock(&hub->comm_lock);
-> +	return ret;
-> +}
-> +
-> +static int shub_ctrl(struct shub *hub, u8 type, u8 cmd, const void *data,
-> +		     u8 length)
-> +{
-> +	struct shub_ctrl c = {
-> +		.sensor_type = type,
-> +		.command = cmd,
-> +		.length = length,
-> +	};
-> +	int ret, retry;
-> +
-> +	if (length > sizeof(c.data))
-> +		return -EINVAL;
-> +	memcpy(c.data, data, length);
-> +
-> +	mutex_lock(&hub->comm_lock);
-
-guard();
-
-> +	for (retry = 0; retry < 3; retry++) {
-
-Why the retries?  Why this number?
-
-> +		c.sequence = hub->seq++;
-> +		c.crc8 = shub_crc8((u8 *)&c, 4);
-> +		reinit_completion(&hub->ack_done);
-> +		ret = mtk_tinysys_scp_ipi_send(hub->scp,
-> +					       MTK_SCP_IPI_OUT_SENSOR_CTRL,
-> +					       &c, 8 + length);
-
-Where did magic 8 come from?
-
-> +		if (ret)
-> +			continue;
-> +		if (!wait_for_completion_timeout(&hub->ack_done,
-> +						 msecs_to_jiffies(200))) {
-> +			ret = -ETIMEDOUT;
-> +			continue;
-> +		}
-> +		if (hub->ack.sequence != c.sequence ||
-> +		    hub->ack.sensor_type != type || hub->ack.command != cmd) {
-> +			ret = -EPROTO;
-> +			continue;
-> +		}
-> +		ret = hub->ack.ret_val < 0 ? -EREMOTEIO : 0;
-> +		break;
-> +	}
-> +	mutex_unlock(&hub->comm_lock);
-> +
-> +	if (ret)
-> +		dev_err(hub->dev, "ctrl type %u cmd %u failed: %d\n",
-> +			type, cmd, ret);
-> +	return ret;
-> +}
-> +
-> +static void shub_ring_init(struct shub *hub, struct shub_ring *r, u32 ofs,
-> +			   u32 size, u32 item_size)
-> +{
-> +	r->base = hub->shm + ofs;
-> +	r->phys = hub->shm_phys + ofs;
-> +	r->size = size;
-> +	r->item_size = item_size;
-> +	r->wp = 0;
-	*r = (struct shub_ring) {
-		.base = ...
-
-	};
-Avoids need to think about whether anything was left unintialized.
-
-> +	WRITE_ONCE(r->base->wp, 0);
-> +	WRITE_ONCE(r->base->rp, 0);
-> +	WRITE_ONCE(r->base->item_size, item_size);
-> +	WRITE_ONCE(r->base->buffer_size,
-> +		   (size - sizeof(*r->base)) / item_size * item_size);
-> +	/* Publish the empty ring before the SCP is told where it is */
-> +	wmb();
-> +}
-> +
-> +static bool shub_rings_configured(struct shub *hub)
-> +{
-> +	const struct shub_layout *layout = hub->layout;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < SHUB_SHM_NUM; i++) {
-
-	for (unsigned...
-
-> +		struct shub_shm_base *base = hub->shm + layout->ofs[i];
-> +		u32 item_size = shub_item_size[i];
-> +		u32 capacity = rounddown(layout->size[i] - sizeof(*base), item_size);
-> +
-> +		if (READ_ONCE(base->item_size) != item_size ||
-> +		    READ_ONCE(base->buffer_size) != capacity)
-> +			return false;
-> +	}
-> +	return true;
-> +}
-
-> +
-> +static void shub_report(struct shub *hub, const struct shub_data *d)
-> +{
-> +	struct shub_sensor *s;
-> +	struct {
-> +		s32 v[ARRAY_SIZE(d->value)];
-> +		aligned_s64 ts;
-> +	} scan = {};
-> +	int n;
-> +
-> +	if (d->action != SHUB_ACTION_DATA)
-> +		return;
-> +	s = hub->sensor[d->sensor_type];
-
-As below, this can be the iio_dev and then we get to s via
-s = iio_priv() on that.
-
-> +	if (!s)
-> +		return;
-> +
-> +	memcpy(s->last, d->value, sizeof(s->last));
-> +	WRITE_ONCE(s->have_sample, true);
-> +	complete_all(&s->sample);
-> +
-> +	if (READ_ONCE(s->buffer_on)) {
-
-I haven't look closely, but bit surprised you can't use
-iio_buffer_enabled(); rather than a local tracking of that.
-
-> +		n = s->indio->num_channels - 1;
-> +		memcpy(scan.v, d->value, n * sizeof(s32));
-> +		iio_push_to_buffers_with_ts(s->indio, &scan, sizeof(scan),
-> +					    iio_get_time_ns(s->indio));
-> +	}
-> +}
-
-
-> +
-> +static int shub_read_sample(struct shub_sensor *s, int index, int *val)
-> +{
-> +	int ret = 0;
-> +
-> +	mutex_lock(&s->lock);
-
-scope_guard() is perhaps useful her.
-
-> +	if (!s->raw_on && !s->buffer_on) {
-> +		WRITE_ONCE(s->have_sample, false);
-> +		ret = shub_sensor_set(s, true);
-> +		if (ret)
-> +			goto out;
-> +		s->raw_on = true;
-> +	}
-> +	s->raw_on = true;
-> +	mod_delayed_work(system_dfl_wq, &s->idle_work, msecs_to_jiffies(5000));
-> +	mutex_unlock(&s->lock);
-> +
-> +	if (!READ_ONCE(s->have_sample) &&
-> +	    !wait_for_completion_timeout(&s->sample, msecs_to_jiffies(1500)))
-> +		return -ETIMEDOUT;
-> +	*val = s->last[index];
-> +	return IIO_VAL_INT;
-> +out:
-> +	mutex_unlock(&s->lock);
-> +	return ret;
-> +}
-
-> +
-> +static int shub_write_raw(struct iio_dev *indio, struct iio_chan_spec const *ch,
-> +			  int val, int val2, long mask)
-> +{
-> +	struct shub_sensor *s = iio_priv(indio);
-> +	int ret = 0;
-> +
-> +	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val > 500)
-> +		return -EINVAL;
-> +
-> +	mutex_lock(&s->lock);
-> +	s->period_us = USEC_PER_SEC / val;
-> +	if (s->raw_on || s->buffer_on)
-> +		ret = shub_sensor_set(s, true);
-> +	mutex_unlock(&s->lock);
-
-Similar to cases below. Use guard and look for simplifications that
-become possible.
-
-> +	return ret;
-> +}
-> +
-> +static const struct iio_info shub_iio_info = {
-> +	.read_raw = shub_read_raw,
-> +	.write_raw = shub_write_raw,
-> +};
-> +
-> +static int shub_buffer_postenable(struct iio_dev *indio)
-> +{
-> +	struct shub_sensor *s = iio_priv(indio);
-> +	int ret = 0;
-> +
-> +	mutex_lock(&s->lock);
-> +	if (!s->raw_on)
-> +		ret = shub_sensor_set(s, true);
-> +	if (!ret)
-
-Handler errors out of line, not good values.
-
-> +		WRITE_ONCE(s->buffer_on, true);
-> +	mutex_unlock(&s->lock);
-Similar to below. Can be simplified once you have guard in place.
-> +	return ret;
-> +}
-> +
-> +static int shub_buffer_predisable(struct iio_dev *indio)
-> +{
-> +	struct shub_sensor *s = iio_priv(indio);
-> +	int ret = 0;
-> +
-> +	mutex_lock(&s->lock);
-
-guard()
-
-> +	WRITE_ONCE(s->buffer_on, false);
-	if (s->raw_on);
-		return 0;
-
-	return shub_sensor_set();
-> +	if (!s->raw_on)
-> +		ret = shub_sensor_set(s, false);
-> +	mutex_unlock(&s->lock);
-> +	return ret;
-> +}
-
-> +/*
-> + * Under-display light sensor: the firmware subtracts the panel's own light
-> + * given the backlight level and the colour of the pixels above the sensor
-> + * (vendor kernel: every 440 ms). Write "<brightness> <r> <g> <b>".
-
-If the firmware is subtracting it, can the firmware not get it directly?
-Feels very odd to route this via a custom userspace ABI.
-
-> + */
-> +struct shub_als_param {
-> +	s16 brightness;
-> +	u8 pad[2];
-> +	s16 rgb[3];
-> +	u8 pad2[2];
-> +} __packed;
-> +
-> +static ssize_t shub_write_display(struct iio_dev *indio, uintptr_t priv,
-> +				  const struct iio_chan_spec *chan,
-> +				  const char *buf, size_t len)
-> +{
-> +	struct shub_sensor *s = iio_priv(indio);
-> +	struct shub_als_param p = {};
-> +	int b, r, g, bl, ret;
-> +
-> +	if (sscanf(buf, "%d %d %d %d", &bl, &r, &g, &b) != 4)
-That doesn't seem like a very 'sysfs' style ABI. Which tends to
-be on thing per channel.
-
-Anyhow as asked below, need docs.
-
-> +		return -EINVAL;
-> +	p.brightness = bl;
-> +	p.rgb[0] = r;
-> +	p.rgb[1] = g;
-> +	p.rgb[2] = b;
-> +	ret = shub_ctrl(s->hub, s->type, SHUB_CTRL_SET_ALS_PARAM, &p,
-> +			sizeof(p));
-> +	return ret ?: len;
-> +}
-> +
-> +static const struct iio_chan_spec_ext_info shub_light_ext_info[] = {
-> +	{
-> +		.name = "display",
-This seems to be custom ABI.  Add an ABI doc so we can discuss whether
-it makes sense or if something else fits better.
-
-Documentation/ABI/testing/sysfs-bus-iio-mtk-scp if we have
-to do something custom. Key thing is custom ABI is somewhat
-useless to typical userspace so where possible we avoid it.
-
-> +		.shared = IIO_SEPARATE,
-> +		.write = shub_write_display,
-> +	},
-> +	{ }
-> +};
-> +
-> +#define SHUB_CHAN(_type, _mod, _idx) {					\
-> +	.type = _type,							\
-> +	.modified = (_mod) != 0,					\
-> +	.channel2 = _mod,						\
-> +	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-> +	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
-> +	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
-> +	.scan_index = _idx,						\
-> +	.ext_info = (_mod) ? shub_ext_info :				\
-> +		    (_type) == IIO_LIGHT ? shub_light_ext_info : NULL,	\
-> +	.scan_type = {							\
-> +		.sign = 's',						\
-> +		.realbits = 32,						\
-> +		.storagebits = 32,					\
-> +		.endianness = IIO_CPU,					\
-> +	},								\
-> +}
-> +
-> +#define SHUB_XYZ(_type) {						\
-> +	SHUB_CHAN(_type, IIO_MOD_X, 0),					\
-> +	SHUB_CHAN(_type, IIO_MOD_Y, 1),					\
-> +	SHUB_CHAN(_type, IIO_MOD_Z, 2),					\
-> +	IIO_CHAN_SOFT_TIMESTAMP(3),					\
-> +}
-> +
-> +static const struct iio_chan_spec shub_accel_chans[] = SHUB_XYZ(IIO_ACCEL);
-> +static const struct iio_chan_spec shub_gyro_chans[] = SHUB_XYZ(IIO_ANGL_VEL);
-> +static const struct iio_chan_spec shub_magn_chans[] = SHUB_XYZ(IIO_MAGN);
-> +static const struct iio_chan_spec shub_light_chans[] = {
-> +	SHUB_CHAN(IIO_LIGHT, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-> +};
-> +
-> +static const struct iio_chan_spec shub_pressure_chans[] = {
-> +	SHUB_CHAN(IIO_PRESSURE, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-
-Put these on separate lines, just so all the different sensors
-follow similar style.
-
-> +};
-> +
-> +static const struct iio_chan_spec shub_prox_chans[] = {
-> +	SHUB_CHAN(IIO_PROXIMITY, 0, 0), IIO_CHAN_SOFT_TIMESTAMP(1),
-> +};
-> +
-> +/* The TCS3408 color data contains red, green, blue, clear and wideband counts. */
-> +static const struct iio_chan_spec shub_color_chans[] = {
-> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_RED, 0),
-> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_GREEN, 1),
-> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BLUE, 2),
-> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_CLEAR, 3),
-> +	SHUB_CHAN(IIO_INTENSITY, IIO_MOD_LIGHT_BOTH, 4),
-> +	IIO_CHAN_SOFT_TIMESTAMP(5),
-> +};
-
-> +static int shub_add_sensor(struct shub *hub, const struct shub_info *info)
-> +{
-> +	struct iio_dev *indio;
-> +	struct shub_sensor *s;
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(shub_types); i++)
-> +		if (shub_types[i].type == info->sensor_type)
-> +			break;
-> +	if (i == ARRAY_SIZE(shub_types) || hub->sensor[info->sensor_type])
-
-The second condition seems unrelated to the loop. Lift it before it?
-
-> +		return 0;
-> +
-> +	indio = devm_iio_device_alloc(hub->dev, sizeof(*s));
-> +	if (!indio)
-> +		return -ENOMEM;
-> +
-> +	s = iio_priv(indio);
-> +	s->hub = hub;
-> +	s->indio = indio;
-That's normally an alarm bell. Generally we keep all references flowing
-from the iio_dev to the iio_priv() space and not the reverse.
-
-I think it just means making hub->sensors[] an array of the struct
-iio_dev objects rather than pointers deep inside them.
-
-
-> +	s->type = info->sensor_type;
-> +	s->gain = info->gain ?: 1;
-> +	s->period_us = shub_types[i].period_us;
-> +	strscpy(s->name, info->name, sizeof(s->name));
-> +	strscpy(s->vendor, info->vendor, sizeof(s->vendor));
-> +	mutex_init(&s->lock);
-> +	init_completion(&s->sample);
-> +	INIT_DELAYED_WORK(&s->idle_work, shub_idle_work);
-> +
-> +	/*
-> +	 * "<suffix>-mount-matrix" on the sensor hub node; the firmware reports
-> +	 * in the Android frame, which needs a rotation for Linux userspace.
-> +	 */
-> +	{
-> +		char prop[32];
-> +
-> +		snprintf(prop, sizeof(prop), "%s-mount-matrix",
-> +			 shub_types[i].suffix);
-> +		ret = device_property_read_string_array(hub->dev, prop,
-> +							s->mount.rotation,
-> +							ARRAY_SIZE(s->mount.rotation));
-> +		if (ret != ARRAY_SIZE(s->mount.rotation)) {
-> +			static const char * const id[] = {
-> +				"1", "0", "0", "0", "1", "0", "0", "0", "1" };
-> +
-> +			memcpy(s->mount.rotation, id, sizeof(id));
-> +		}
-> +	}
-> +
-> +	indio->name = devm_kasprintf(hub->dev, GFP_KERNEL, "scp-%s",
-> +				     shub_types[i].suffix);
-> +	indio->label = devm_kasprintf(hub->dev, GFP_KERNEL, "%s %s",
-> +				      s->vendor, s->name);
-
-Both those could fail, so need checking.
-
-> +	indio->info = &shub_iio_info;
-> +	indio->channels = shub_types[i].chans;
-> +	indio->num_channels = shub_types[i].num;
-> +	indio->modes = INDIO_DIRECT_MODE;
-> +	indio->available_scan_masks = shub_scan_masks[indio->num_channels - 1];
-> +
-> +	ret = devm_iio_kfifo_buffer_setup(hub->dev, indio, &shub_buffer_ops);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_iio_device_register(hub->dev, indio);
-> +	if (ret)
-> +		return ret;
-> +
-> +	hub->sensor[s->type] = s;
-> +	return 0;
-> +}
-> +
-> +static int shub_get_list(struct shub *hub)
-> +{
-> +	struct shub_info info;
-> +	int ret, n = 0;
-
-> +
-> +	WRITE_ONCE(hub->ring[SHUB_SHM_LIST].base->rp, 0);
-> +	reinit_completion(&hub->list_done);
-> +	ret = shub_notify(hub, 0, SHUB_NOTIFY_LIST, 0, 0);
-> +	if (ret)
-> +		return ret;
-> +	if (!wait_for_completion_timeout(&hub->list_done,
-> +					 msecs_to_jiffies(500)))
-> +		return -ETIMEDOUT;
-> +
-> +	hub->ring[SHUB_SHM_LIST].wp = hub->list_wp;
-
-Initialize n here. Makes it more obvious what it is for than doing it at the top.
-
-
-> +	while (shub_ring_read(&hub->ring[SHUB_SHM_LIST], &info, sizeof(info)) == sizeof(info)) {
-> +		if (!info.sensor_type || !info.gain)
-> +			continue;
-> +		info.name[15] = 0;
-> +		info.vendor[15] = 0;
-> +		dev_dbg(hub->dev, "sensor type %u: %s %s gain %u\n",
-> +			info.sensor_type, info.vendor, info.name, info.gain);
-> +		ret = shub_add_sensor(hub, &info);
-> +		if (ret)
-> +			dev_err(hub->dev, "type %u: %d\n", info.sensor_type, ret);
-
-Carry on anyway?  Add a comment on why.
-
-> +		n++;
-> +	}
-> +	return n;
-> +}
-
-> +static void shub_boot_work(struct work_struct *work)
-> +{
-> +	struct shub *hub = container_of(work, struct shub, boot_work);
-> +	const struct shub_layout *l = hub->layout;
-> +	unsigned long flags;
-> +	unsigned int i;
-> +	int ret, try;
-> +
-> +	/* The SCP can still send data notifications while the AP rebinds. */
-> +	spin_lock_irqsave(&hub->fifo_lock, flags);
-> +	hub->data_ready = false;
-> +	kfifo_reset(&hub->wp_fifo);
-> +	spin_unlock_irqrestore(&hub->fifo_lock, flags);
-> +	cancel_work_sync(&hub->data_work);
-> +
-> +	for (try = 0; try < 10; try++) {
-
-Add a comment on why this many retries, even if that is just say that
-tests show this works.
-
-	for (unsigned int try = 0;...
-
-> +		reinit_completion(&hub->ready_done);
-> +		ret = shub_notify(hub, 0, SHUB_NOTIFY_READY, 0, 0);
-> +		if (!ret && wait_for_completion_timeout(&hub->ready_done,
-> +							msecs_to_jiffies(500)))
-> +			break;
-> +		ret = ret ?: -ETIMEDOUT;
-> +	}
-> +	if (ret && !(ret == -ETIMEDOUT && shub_rings_configured(hub))) {
-> +		dev_err(hub->dev, "no ready reply from sensor hub: %d\n", ret);
-> +		return;
-> +	}
-> +	if (ret)
-> +		dev_dbg(hub->dev, "reconnecting to the running sensor hub\n");
-> +
-> +	for (i = 0; i < SHUB_SHM_NUM; i++)
-
-	as above.
-
-> +		shub_ring_init(hub, &hub->ring[i], l->ofs[i], l->size[i],
-> +			       shub_item_size[i]);
-> +
-> +	ret = shub_send_shm_config(hub);
-> +	if (ret)
-> +		return;
-> +
-> +	if (!hub->booted) {
-> +		ret = shub_get_list(hub);
-> +		if (ret < 0) {
-> +			dev_err(hub->dev, "sensor list: %d\n", ret);
-> +			return;
-> +		}
-> +		dev_dbg(hub->dev, "%d sensors\n", ret);
-> +		hub->booted = true;
-> +	}
-> +
-> +	spin_lock_irqsave(&hub->fifo_lock, flags);
-> +	hub->data_ready = true;
-> +	spin_unlock_irqrestore(&hub->fifo_lock, flags);
-> +}
-
-> +
-> +static int shub_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	const struct shub_layout *l = device_get_match_data(dev);
-> +	struct resource res;
-> +	struct shub *hub;
-> +	int ret;
-> +
-> +	hub = devm_kzalloc(dev, sizeof(*hub), GFP_KERNEL);
-
-devm_kzalloc_obj();
-
-> +	if (!hub)
-> +		return -ENOMEM;
-> +	hub->dev = dev;
-> +	hub->layout = l;
-> +
-> +	hub->scp = mtk_tinysys_scp_get(dev);
-> +	if (IS_ERR(hub->scp))
-> +		return dev_err_probe(dev, PTR_ERR(hub->scp), "no SCP\n");
-> +
-> +	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "no memory-region\n");
-> +	hub->shm_phys = res.start;
-> +	hub->shm_size = resource_size(&res);
-> +	if (hub->shm_size < l->ofs[SHUB_SHM_NUM - 1] + l->size[SHUB_SHM_NUM - 1])
-> +		return dev_err_probe(dev, -EINVAL, "memory-region too small\n");
-
-Use a little more white space to help readability. I'd put a blank line here.
-
-> +	hub->shm = devm_memremap(dev, res.start, hub->shm_size, MEMREMAP_WC);
-> +	if (IS_ERR(hub->shm))
-> +		return PTR_ERR(hub->shm);
-> +
-> +	mutex_init(&hub->comm_lock);
-	ret = devm_mutex_init(dev, &hub->comm_lock);
-
-If the lifetime matches. I haven't figured that out yet.
-
-> +	init_completion(&hub->ack_done);
-> +	init_completion(&hub->ready_done);
-> +	init_completion(&hub->list_done);
-> +	spin_lock_init(&hub->fifo_lock);
-> +	INIT_KFIFO(hub->wp_fifo);
-> +	INIT_WORK(&hub->boot_work, shub_boot_work);
-> +	INIT_WORK(&hub->data_work, shub_data_work);
-> +	platform_set_drvdata(pdev, hub);
-> +
-> +	ret = mtk_tinysys_scp_ipi_register(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL,
-> +					   shub_handle_ack, hub);
-> +	if (ret)
-> +		return ret;
-> +	ret = mtk_tinysys_scp_ipi_register(hub->scp,
-> +					   MTK_SCP_IPI_IN_SENSOR_NOTIFY,
-> +					   shub_handle_notify, hub);
-> +	if (ret)
-> +		goto unregister_ctrl;
-> +
-> +	hub->nb.notifier_call = shub_scp_event;
-> +	ret = mtk_tinysys_scp_register_notifier(hub->scp, &hub->nb);
-> +	if (!ret)
-> +		return 0;
-
-Keep the error path as the out of line one.
-
-	if (ret)
-		goto unregister...
-	
-	return 0;
-
-unregister_...
-
-> +
-> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
-> +unregister_ctrl:
-> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
-> +	cancel_work_sync(&hub->data_work);
-> +	return ret;
-> +}
-> +
-> +static void shub_remove(struct platform_device *pdev)
-> +{
-> +	struct shub *hub = platform_get_drvdata(pdev);
-> +	unsigned int i;
-> +
-> +	mtk_tinysys_scp_unregister_notifier(hub->scp, &hub->nb);
-> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_NOTIFY);
-> +	mtk_tinysys_scp_ipi_unregister(hub->scp, MTK_SCP_IPI_IN_SENSOR_CTRL);
-> +	cancel_work_sync(&hub->boot_work);
-> +	cancel_work_sync(&hub->data_work);
-> +	for (i = 0; i < SHUB_TYPE_COUNT; i++)
-> +		if (hub->sensor[i])
-> +			cancel_delayed_work_sync(&hub->sensor[i]->idle_work);
-	for (unsigned int i = 0;
-
-	
-> +}
-> +
-> +static const struct of_device_id shub_of_match[] = {
-> +	{ .compatible = "mediatek,mt6983-scp-sensorhub", .data = &mt6983_layout },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, shub_of_match);
-> +
-> +static struct platform_driver shub_driver = {
-> +	.probe = shub_probe,
-> +	.remove = shub_remove,
-> +	.driver = {
-> +		.name = "mtk-scp-sensorhub",
-> +		.of_match_table = shub_of_match,
-> +	},
-> +};
-> +module_platform_driver(shub_driver);
-> +
-> +MODULE_DESCRIPTION("MediaTek SCP sensor hub IIO driver");
-> +MODULE_LICENSE("GPL");
-> 
-
+T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
+ZWdubyB3cm90ZToNCj4gQWRkIGRvY3VtZW50YXRpb24gZm9yIHRoZSBUd28tRGltZW5zaW9uIFNo
+YXJwbmVzcyBQcm9jZXNzb3IsIG9yDQo+ICJURFNIUCIsIGZvdW5kIGluIG1hbnkgTWVkaWFUZWsg
+U29DcyBpbmNsdWRpbmcgTVQ4MTk2IGFuZCBpdHMNCj4gdmFyaWFudHMuDQo+IA0KPiBTaWduZWQt
+b2ZmLWJ5OiBBbmdlbG9HaW9hY2NoaW5vIERlbCBSZWdubyA8YW5nZWxvZ2lvYWNjaGluby5kZWxy
+ZWdub0Bjb2xsYWJvcmEuY29tPg0KPiAtLS0NCj4gIC4uLi9tZWRpYXRlay9tZWRpYXRlayxtdDgx
+OTYtdGRzaHAueWFtbCAgICAgICB8IDk4ICsrKysrKysrKysrKysrKysrKysNCj4gIDEgZmlsZSBj
+aGFuZ2VkLCA5OCBpbnNlcnRpb25zKCspDQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgRG9jdW1lbnRh
+dGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Rpc3BsYXkvbWVkaWF0ZWsvbWVkaWF0ZWssbXQ4MTk2
+LXRkc2hwLnlhbWwNCj4gDQo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUv
+YmluZGluZ3MvZGlzcGxheS9tZWRpYXRlay9tZWRpYXRlayxtdDgxOTYtdGRzaHAueWFtbCBiL0Rv
+Y3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9kaXNwbGF5L21lZGlhdGVrL21lZGlhdGVr
+LG10ODE5Ni10ZHNocC55YW1sDQo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0DQo+IGluZGV4IDAwMDAw
+MDAwMDAwMC4uY2NkNmE4NDQzNDQzDQo+IC0tLSAvZGV2L251bGwNCj4gKysrIGIvRG9jdW1lbnRh
+dGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Rpc3BsYXkvbWVkaWF0ZWsvbWVkaWF0ZWssbXQ4MTk2
+LXRkc2hwLnlhbWwNCj4gQEAgLTAsMCArMSw5OCBAQA0KPiArIyBTUERYLUxpY2Vuc2UtSWRlbnRp
+ZmllcjogKEdQTC0yLjAtb25seSBPUiBCU0QtMi1DbGF1c2UpDQo+ICslWUFNTCAxLjINCj4gKy0t
+LQ0KPiArJGlkOiBodHRwczovL3VybGRlZmVuc2UuY29tL3YzL19faHR0cDovL2RldmljZXRyZWUu
+b3JnL3NjaGVtYXMvZGlzcGxheS9tZWRpYXRlay9tZWRpYXRlayxtdDgxOTYtdGRzaHAueWFtbCpf
+XztJdyEhQ1RSTktBOXdNZzBBUmJ3IW1mU0o3RktYS254blFpSnJJeUdBbnZqeUpfNFVMMTdJSkk4
+NVZiQTFvNFoyX20xdk94Y2tfZlM0SkNXcDhrQ1NOa19GRkttM3pMLVBFb0E0WWFlLUQ1ZFdYYnl1
+JCANCj4gKyRzY2hlbWE6IGh0dHBzOi8vdXJsZGVmZW5zZS5jb20vdjMvX19odHRwOi8vZGV2aWNl
+dHJlZS5vcmcvbWV0YS1zY2hlbWFzL2NvcmUueWFtbCpfXztJdyEhQ1RSTktBOXdNZzBBUmJ3IW1m
+U0o3RktYS254blFpSnJJeUdBbnZqeUpfNFVMMTdJSkk4NVZiQTFvNFoyX20xdk94Y2tfZlM0SkNX
+cDhrQ1NOa19GRkttM3pMLVBFb0E0WWFlLUQyOWVwdFhlJCANCj4gKw0KPiArdGl0bGU6IE1lZGlh
+VGVrIERpc3BsYXkgVHdvLURpbWVuc2lvbiBTaGFycG5lc3MgUHJvY2Vzc29yIChURFNIUCkNCj4g
+Kw0KPiArbWFpbnRhaW5lcnM6DQo+ICsgIC0gQW5nZWxvR2lvYWNjaGlubyBEZWwgUmVnbm8gPGFu
+Z2Vsb2dpb2FjY2hpbm8uZGVscmVnbm9AY29sbGFib3JhLmNvbT4NCj4gKw0KPiArZGVzY3JpcHRp
+b246DQo+ICsgIFRoZSBNZWRpYVRlayAyRCBTaGFycG5lc3MgUHJvY2Vzc29yIChURFNIUCkgaXMg
+cmVzcG9uc2libGUgZm9yIHBlcmZvcm1pbmcNCj4gKyAgaW1hZ2Ugc2hhcnBuZXNzIGFkanVzdG1l
+bnRzL2VuaGFuY2VtZW50cyBpbiBhIGRpc3BsYXkgcGlwZWxpbmUuDQo+ICsgIFRoaXMgaGFyZHdh
+cmUgYmxvY2sgc3VwcG9ydHMgYWRqdXN0aW5nIHRoZSBsdW1hIGFuZCBjb250b3VyIDJkIGhpc3Rv
+Z3JhbXMsDQo+ICsgIGZyZXF1ZW5jeSB3ZWlnaHRpbmcsIGx1bWEtY2hyb21hIGdhaW4gYW5kIG90
+aGVycywgd2l0aCBhZGFwdGl2ZSB3ZWlnaHRzLg0KPiArDQo+ICtwcm9wZXJ0aWVzOg0KPiArICBj
+b21wYXRpYmxlOg0KPiArICAgIGNvbnN0OiBtZWRpYXRlayxtdDgxOTYtZGlzcC10ZHNocA0KPiAr
+DQo+ICsgIHJlZzoNCj4gKyAgICBtYXhJdGVtczogMQ0KPiArDQo+ICsgIGNsb2NrczoNCj4gKyAg
+ICBtYXhJdGVtczogMQ0KPiArDQo+ICsgIHBvd2VyLWRvbWFpbnM6DQo+ICsgICAgbWF4SXRlbXM6
+IDENCj4gKw0KPiArICBwb3J0czoNCj4gKyAgICAkcmVmOiAvc2NoZW1hcy9ncmFwaC55YW1sIy9w
+cm9wZXJ0aWVzL3BvcnRzDQo+ICsNCj4gKyAgICBwcm9wZXJ0aWVzOg0KPiArICAgICAgcG9ydEAw
+Og0KPiArICAgICAgICAkcmVmOiAvc2NoZW1hcy9ncmFwaC55YW1sIy9wcm9wZXJ0aWVzL3BvcnQN
+Cg0KQWRkIGRlc2NyaXB0aW9uLg0KDQo+ICsNCj4gKyAgICAgIHBvcnRAMToNCj4gKyAgICAgICAg
+JHJlZjogL3NjaGVtYXMvZ3JhcGgueWFtbCMvcHJvcGVydGllcy9wb3J0DQo+ICsNCj4gKyAgICBy
+ZXF1aXJlZDoNCj4gKyAgICAgIC0gcG9ydEAwDQo+ICsgICAgICAtIHBvcnRAMQ0KPiArDQo+ICsg
+IHRyaWdnZXItc291cmNlczoNCj4gKyAgICBtYXhJdGVtczogMQ0KPiArDQo+ICtyZXF1aXJlZDoN
+Cj4gKyAgLSBjb21wYXRpYmxlDQo+ICsgIC0gcmVnDQo+ICsgIC0gY2xvY2tzDQo+ICsgIC0gY2xv
+Y2stbmFtZXMNCg0KY2xvY2stbmFtZXMgaXMgcmVxdWlyZWQgYnV0IG5vdCBpbiBwcm9wZXJ0aWVz
+Lg0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArICAtIHBvcnRzDQo+ICsNCj4gK2FkZGl0aW9uYWxQcm9w
+ZXJ0aWVzOiBmYWxzZQ0KPiArDQoNCg==
 
