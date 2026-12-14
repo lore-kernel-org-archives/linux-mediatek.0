@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5C2606A331
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 07:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4550A606A32D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 07:50:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=shI9YBlW;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LOOndUg+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VMV9y6HI;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nW4n+YIK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,93 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=; b=shI9YBlWP8RAYki6b3zCQ/b59x
-	khZALL4KNjOShYqoFT3vjI6ene1nR5O6fo/eMl4C4I6Bb2yRFEOnoCvFdgiBH+RfvwnXvdhYMnLL2
-	zXHomYpqu0AHEKb+mELcE4VcrvtbEpGABQ2eVBjfodcHg6fCTmWP6ymxQodmXauSk7HjtGadjb1+Q
-	s9Ooj1M7EpBOXPIIBJN4LPTNqDskBEuoSQrE+axHrupf+UrRmHJM1Gn3SAajKcytx2lolwqhiFDpo
-	lDB/C1Ellmkw2mYVsEHuZPLWaUNZas8WXMuZp+eY8PDjfHZF1I9L8a4DCrRcTbycSnMcoAhjwmq6v
-	WN7d/yCA==;
+	bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=; b=VMV9y6HILF7cmplTSMH2kFdR9A
+	Bf7e4Opvx6mk6DR5McyTFi5KNkAIwI9M1/wZTeMT3QgbUgVa/A10HjJGVG/x5v9whHBKqj14hMA8m
+	ulbu30kZjdmAByTVnEARD3D28z7pD7G4AAtcpyFh22sTs5EfUjHUnEo3KyMr28+p4+CzZ1PNfgl5y
+	S5PMi+puq47zWKXeFJKFMl6O+nfgklrsUZOxZE9vIklHlB5bGvHshKBUZ35GCYrtqVLEAAbsx5jZr
+	8hcI+TvRGUvWjWDi9fBXr4eMaNqPhTPOFW2QzKenLOJmeFrynHTX1ZXwMp0+VWZBJYBKom7MLMYAj
+	hFGNv7eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0o1-00000006Yw0-17uu;
-	Mon, 14 Dec 2026 07:49:09 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xd0pA-00000006ZK6-3yKI;
+	Mon, 14 Dec 2026 07:50:20 +0000
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0ny-00000006YtM-1Fuk
+	id 1xd0p7-00000006ZIC-02Pp
 	for linux-mediatek@lists.infradead.org;
-	Mon, 14 Dec 2026 07:49:08 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1748586f8f.1
-        for <linux-mediatek@lists.infradead.org>; Sun, 13 Dec 2026 23:49:05 -0800 (PST)
+	Mon, 14 Dec 2026 07:50:18 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso21317445e9.2
+        for <linux-mediatek@lists.infradead.org>; Sun, 13 Dec 2026 23:50:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797234544; x=1797839344; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797234615; x=1797839415; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=;
-        b=LOOndUg+xXK47rsEwO05ddmpFugycQ4QTUu8fVTKdxUcG+XW9QgrFg5jYMlCl+hNDl
-         7rbh/dlYgz2OTTLIZ4DMLaDiGpYE+IzrTC+9qLPwXgU4ixX2fjdXKhN3IrjXQGDh4qyC
-         OZmEtF80qjpa1zIhQcGeqWgeo4MyzNTPXVTfC6mGGouyUUcDUqt48eNxDKuP9/HJ5UEu
-         ag6pQ+SGxW+oBs556YhSWD1Iytvfd7AxxXYH8qTUcVJ5Ey4Pn/BkvenBz/FlLO9D1Fa9
-         Yrh1k+00VQxDqTjLJyaFxiAF/uk0yBBPAt3K5fTjBTLoe5TnAejcRxa4yYlP2I86tQs1
-         SExg==
+        bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=;
+        b=nW4n+YIKkVRXIT8f6ATbp0BhMhK5K0/xL0mdRRFJmxt78qs2XNn/qpd2B/f1Gw8tH7
+         TA8xRPnbqaV5ljKQKDbSWX1o9KOHvFWfXz1D2DjfePf29n9Xs31Tr4Lb5FKJGJ/CUJnv
+         ngbnw+JdPvAJpeQLVlf+sbCr3JZI8kCw9i8GUiAOZS0c4mKl8MGL3ZImZN4NysCPTABE
+         e6NpNKJxWZw/7GdGoYb6QhQ89XBCwwY5qcMNvBoQz+6dCZQXKz2SVoGHSfbzespkdgoG
+         EkiXx93Teju3M5YE+wHlnyooDXzKt+SFxjFpK/Pwi4Kis6bG8ksRXPRRsy69JteVQ1ny
+         tyKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234544; x=1797839344;
+        d=1e100.net; s=20260707; t=1797234615; x=1797839415;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=;
-        b=yku8MSdqB1MYaPYdbdsm9W1gxuTsogKGTI/ZH3C3KUVapQ2DtaN9Zf9/+9DP7iQdLo
-         ePp6oRQCHifdyC2Yi+vs8oMkk1HpVx0QwefbQtNFLRz9ifwN28SVteOiEt/WYYDhxWVG
-         bBAuHHlDmMITK6D2XwqSUyKVvASbwGxneOp6MDkyJWaXV22yI23Wtyck68+Wx0tCYjaI
-         BokBHZGhMsi0AE4pznDxVJAItR6OIiPLF/23fzDBHIvAVd0c0w/e2N1MqSt8X1YmdAC7
-         GmzklkiGJsS166IDyx3rd1b8uYOTPz1kA+YEb26M2MhnOU7LhAkEkucV4lOLIKIPIoYy
-         X0tg==
-X-Forwarded-Encrypted: i=1; AL+hErEeikYRpULWooJ0WJ65bBqVy6mQnH22T9woFU6Gu03uJQAF4x5ezat0zLizWC+CvY/C9iX22kaXYQaO7lj7BQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFuEGnkKOQ71YMm0Cm+h8G2s7isaOt98YxB5/UQB/DfjXGhNAPD
-	n/tNvsXLr0/agU5Jrf/tcu/N0wiY6YuCIQUExXah+d8Prdwcvvk3/enyMmwvlw70xEY=
-X-Gm-Gg: AZFdTZeYI/CkL+heSQadDt+ZVjO6ahNdIYPbB6FQRPmSOTrWjL9OhSxWIjFD1c8Q6Jc
-	TAvjU/nh4NoRhX1uU0o3SAi+HHvgf8N7l4Qs8bLcrlxeXjUvDfjVvqMLnkExK/v3OxZUvvwbiQT
-	PxL5UY6H9qJ5aWAz6nhcBJfHJXqZ3NBg7BTeWhLTdsItVhprUeyxAZTaDD5PC+jX/6BCzH71uhO
-	llSEXFXWwHDzvqKtaxM3t8NQBO1uGrIcBxCS08tLzhX4AV1iYIq1Rs4Qfj4OExec/ROhif7mZBP
-	xyPBgHjkFQE4ldcxhutUOmnfG589I9XUZ+mw+K4LKYKRUq8v1CvneqIAYnYLT3WRmhIcAxTXXTs
-	5d5pCHX5WQps9LvhfkGK8GF7YJ8+LDCGsre/F3StMiIYlicfX+iVaiV2ABQasyLX8ppOkLhuwz/
-	GJ56nZ43xoYQ0i3mu0Z853OPBx3ytCB0hwJW24qjS71rCf2AKHguS6bCOLrbs+G+2gD1pmCHkPg
-	hIN2QFTnX+w+sap1Dnmm4yg/r0TRsri9ya2ELnbDnUH8ka7JiLGofe8dQaVnCi5joIC1uhI1aut
-	RJy3acdRFyBHlCFbe1HokZaabN9/8vLWb/ZOvavHoy9BpfaTqSn+R+bqIKIZzjVt1FTD4OIyfVv
-	kddpgJkjVR9eerelDYiX3W9+FGeFyGOBTLm+Ttw==
-X-Received: by 2002:a05:6000:40c8:b0:4e7:4fad:79fe with SMTP id ffacd0b85a97d-4e74fad7d0bmr2582296f8f.1.1797234544163;
-        Sun, 13 Dec 2026 23:49:04 -0800 (PST)
+        bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=;
+        b=JhSYU0FFZOTKhjruF5zrKHibkKxtanFOwlxxvp2/bfttJiyTPjyqTef3mjxcIYfqeg
+         +stc/J77jgobWk/qD7ztt+oxPnWlZQYsQnDtQrj+THHdlDl6SxqGmLUhezETt9VnDpEQ
+         jIx62B5WJPcMv/o4BarxLeFNRPOd1po3/uqQhtDBRLdZjfpIUP3cXZgiRlxEqRnBuTm9
+         Nv6yE9yxk3dtlpu3T1zuyTuobe8a1cwmKh6oC8TWYryzpYTX8+heTznPlTDBmLHyaTWw
+         i2yOUjYaiTZSX7jlyc4zKrSsCY/Dx7fvOkHyHHmwoYwwFJW9kvDi9uqRQWeuS7Hg4VaG
+         eG2A==
+X-Forwarded-Encrypted: i=1; AL+hErG5Lvrcj304PeXW5tnDMwlp3e1nFw2jQRyuN7fxgqIfc7TnS8TtvU7usfU3RhO/5pqS+CusG+mFfCclcytKRA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9BAEtRzWJxncQEMud7mMMWM4cyDydQS7gcLiKhfygrjRL9RvK8
+	Pq68YsyNeeO0zSfM1pIniv8pYeljL2bMlWehiaDYVRY3lI1lKu9l1x5USuihzMxS538=
+X-Gm-Gg: AZFdTZcxj8qppw1chuFsMsSTsRtAx/T/x+tBrH3o6sjq4A3/15PNhF5xcCmkeakXzxz
+	BIU/1DenE7gb0CEdFyoVQYvgPfoEw0kfy95KfhCGCpGIdPppCLbzKJNWTNmw1N5LbT4PYBH+9Yd
+	ter/N9uA8v9vL7Q85ASb7uPgMNUwTiRea6iESMqBk/v5ot2BQY7ZxrAScTvVH9lsfcilHDhzz5w
+	+v4Y/csQOdnGXm+MPLWe6jK8rXIeIbslUHg0PyNfsKam0Rc4BCbLjIiybzDMWyDDjmSP+kUoLvL
+	T4Q3nSIlewMq+zSMoPksFhzSjBMUIbpghOTfSIA44zRvf4n+gkU26nvslA3pY4Ea35OZjMRxyiX
+	HhRRgmBJG3aN5NoBu0rsA+S3pOyhB60Z2gP97nrYaEDg7ayA9T6CHJsWAp/dMIEorjUSj1o0QwF
+	Xz9dH0wde+fwVA9TMgijMyFH3BvMyYdyBs16fulAVl3GH+FrkojBVYii+Uft1QwOWXn3MrdBAUK
+	44401lcWl8xEKjRnoU6V69a72K9+pNMwbL0uA6SKCE4gJMINpMzKXHqDu+hLM47WpYPEqOx8j1B
+	9T9KX3cKx/bYMIqucKmDDkKUlR27PAW5a/VmwSg7cSvy9za/+a/WExsEYMNBDRr+6fnf87qG+zy
+	C7i/AoL7JLeUeXL9Ez9438ygeOiIm9yLlTSv6iw==
+X-Received: by 2002:a05:600c:e548:20b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bc39f8ebdbmr44643465e9.30.1797234614863;
+        Sun, 13 Dec 2026 23:50:14 -0800 (PST)
 Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm8193528f8f.28.2026.12.13.23.49.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm247573985e9.14.2026.12.13.23.50.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:49:03 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:49:01 +0100
+        Sun, 13 Dec 2026 23:50:14 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:50:12 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, 
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Eugen Hristev <ehristev@kernel.org>, Chun-Jie Chen <chun-jie.chen@mediatek.com>, 
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
- controllers
-Message-ID: <ax-fCPykuf7e4RJK@monoceros>
-References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
- <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jjian Zhou <Jjian.Zhou@mediatek.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
+Message-ID: <ax-feuhKmIGi6P5O@monoceros>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+ <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2afcedp45ecf4wqz"
+	protocol="application/pgp-signature"; boundary="xfzwolfmk46w6trt"
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
+In-Reply-To: <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_234906_356367_4E71DE44 
-X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-CacheID: sfid-20261213_235017_280193_680B35F3 
+X-CRM114-Status: UNSURE (   8.12  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -121,41 +119,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---2afcedp45ecf4wqz
+--xfzwolfmk46w6trt
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
-Subject: Re: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
- controllers
+Subject: Re: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
 MIME-Version: 1.0
 
-On Sun, Dec 13, 2026 at 02:03:40PM +0530, Venkat Yadlapati wrote:
+On Sun, Dec 13, 2026 at 02:04:57PM +0530, Venkat Yadlapati wrote:
 > +#include <linux/mod_devicetable.h>
-> [...]
 > +#include <linux/platform_device.h>
 
-Please don't include <linux/mod_devicetable.h>.
-<linux/platform_device.h> already provides of_device_id (which is the
-only *_device_id you're using), so you can just drop
-<linux/mod_devicetable.h>. This is needed twice in this patch and also
-in patch #2.
+Same as for your clk series here: Please don't include
+<linux/mod_devicetable.h>, <linux/platform_device.h> already gives you
+of_device_id.
 
 Best regards
 Uwe
 
---2afcedp45ecf4wqz
+--xfzwolfmk46w6trt
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfn2oACgkQj4D7WH0S
-/k4x1gf/SNq2nflZwi/gYdjGZChIn4yLgY7x0NXisbgMijPkTSSYYMBEd5tZEPTP
-pOeYn3ze34fgWSXAI29KoktVEs8P0pVlkbpQMfrmwm72INa7swRbMcqh/GY9xlfI
-1q23NXvqskCBA5W+SlVoo+tG/f/4y/l9kbLTyqY4hxAV7B702j6sb8CDpl2LKXOv
-Ar/pr4sHJt4zS+oX9KiWfKuyhUwt8vjhDGG9MgFxBeMZbvpvCfqOGv8f8tpHFQOr
-enA+FeU3PZuMC5PK/GfL3DudxafZmuVcewfoAxVv/D71gFpkWLM4S5xTkIs8w58a
-FEtnvCMJLaHGRB4chduOwcJFuZVBZw==
-=F0Hv
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfn7EACgkQj4D7WH0S
+/k6HjQf/QK/RWKTqwSeuEaHulwR1NwhY2yIydR03UjPQ5oUN2+/67KISvMGCCtzt
+wBQwjUzzOZ0gJ59zcNwop9nGNiUM2ck5HWcQlpdmoZMf2LFrX22Wf7dYEWhmjbeq
+QB8hs2j+rqyfB71YFokQ3TvY1wYs0BzevpBM3LF7kuiY8qEMRUaGZn4dly606nGv
+5p/rK9cnjk92Xmu1FpMoIJg+MDXfFS/I8z6wmzwws12QTv46XTrmz5aM5uAwtR2G
+PnBtIpQ52B1ri02YnTAzFMci1mdO3G7tJdkYgSYQWb21stvQTWSghGvC3FQ7W63A
+lxY1MPSJizcQj2GudrLXqhmmwRVaxw==
+=bvda
 -----END PGP SIGNATURE-----
 
---2afcedp45ecf4wqz--
+--xfzwolfmk46w6trt--
 
