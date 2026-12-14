@@ -2,88 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2241606A327
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 15:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3049D606A31D
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 16:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bCog9Acc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MLVkvWxG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FnGi05wP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1JFZPmP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0odIshNZeHJZg26wmUna1Yjlo5/r2CRf63fPbXl+oNI=; b=bCog9Accex11ujDZrcUH8d5eC9
-	ziwCrLprtR09te6jEuHNGhgp2B4bW9hvbJAe9a+lAiaOrt0p4CTfCXedRPkSNXxtMr/+stzY62DwD
-	mOhH+9hi2R6rHxADawxF46ahSCRFdDd8o8CNu+YsfBN7+gv0ACI2MqRQ6UvwCKLUsILEEZUszdC4+
-	lLwOfLhl99pg8chMEEPj9AJOV6dCjVrAPcs12uvsD2Sn/QHGzOfWFMElkuzsI6vC+Yp5OhJ6AchBs
-	XlaoUhtvdkqSc4DlAOCQnpFFRPrgyU7zQRICasbVZhj1icawdeMkemtWpBNr4t9WJYgYgujtyVgEO
-	giQPnPeA==;
+	bh=zFKyCXoK0BYdfn1eTVB0AqrbFQA6ouAzqvaLXlys8+A=; b=FnGi05wPSp3DXmi4+noBK0U94h
+	2DC2V6GaLUjLuVkju9D9WsJ4A/kv6PAKaZyqO65z6kjZJrrnjVjLSHwE8OwfwYUbl9DkftSt0j65t
+	NvgaQrhNAtphwaTCYbb9uwMYZ7KAp9+p+LbKbPsn25KSmFu1So5vaNoRaJcGDVW2UVwrBZehKOtQR
+	1wQHN1GPQtJNHhPBXAf1hKbsW2CkgdS0nkLkFgUmqolRgUKLHIiGvFz4ky+oLeVsnFJZKIrp5qFP7
+	rR29XLI5V4mT423G2UBzBHfx21aCG8KDsHGyjuTKGVRwCvJLflneA+YFNFfz3CZbYDyJ29/wjn5c5
+	FRgKOGmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8MW-0000000877q-23gR;
-	Mon, 14 Dec 2026 15:53:16 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xd9Ld-00000008IJU-3WnZ;
+	Mon, 14 Dec 2026 16:56:25 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8MS-0000000877H-2w3v;
-	Mon, 14 Dec 2026 15:53:14 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=0odIshNZeHJZg26wmUna1Yjlo5/r2CRf63fPbXl+oNI=; b=MLVkvWxGhNts9bjIv//moRXop3
-	pyaaBLbBhQJF1VbaoFZ6aJxZbvbilOqVPJIYeBRz6mMKartDYhwmBozlG5bb0bXP5Q3FQtNPc8fun
-	4YtE1JlAQGixk03eDuJtMNlPU9LkvcD3TeZKcjYcX9YF6W2MdYGMenxuQMrFLKsX9rWQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xd8M1-00577S-NW; Mon, 14 Dec 2026 16:52:45 +0100
-Date: Mon, 14 Dec 2026 16:52:45 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
-Message-ID: <ad2a077c-693b-400e-8f58-8b7879a9d1aa@lunn.ch>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
- <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
- <CAKb52UR1XUjj8W00o4tF8RvX=nkYpdCTL=NvT7KjHe=2CzZ9dg@mail.gmail.com>
+	id 1xd9Lc-00000008II5-0zJ5;
+	Mon, 14 Dec 2026 16:56:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A8417622D7;
+	Mon, 14 Dec 2026 16:56:23 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797267383;
+	b=wyYlk26slti+ggh/Hof9b2dXnzEDUD1a/1Nkq0eUScP98Z6H0+FKPtwJ2LRtXmGfQeMA
+	 Llh1+ynpoa7utKCpoo/s+oo3G2gFNh8vaICQNCC8zd+UWe06skwD1YIzfhiaK2vsU5y3K
+	 NVnNm3/CD313TQsmIR5daNZRyDQrFmHVGbrSWY3HQ+BQHJEpPk4TWIF2/SgFHjaJspB/N
+	 4v3jvAqEODQxGk2lkpnZyGEmJmLpG5BkiQha4TX0C+9bEhIiVsLGVcsNOjGziMWmCNn2h
+	 bLmN14mxNexRj/ckvxu/TvpfBarBPDieDTm04J8gP63vgSH3e9BFmxyXE5TShdF27/g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797267383;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zFKyCXoK0BYdfn1eTVB0AqrbFQA6ouAzqvaLXlys8+A=;
+	b=BT3l8x2jzRYpfvPi+U4Kocj/mJeSslPEIzsTdUZTLqVgSCGDsLvPMuclil9ZKHg1//Y+
+	 zD0MgdOHAkZ5bwu52djDtt9VZMWPWodX40vJoeWhg8kJxe6K7JnCap+efqPhOQsjFy7ms
+	 wPuUJ+quVZAV1o0Vd3BgT1XJB4ulzlI9UIO+MZgGqHdsg25g/9uvC3GQfKRmC2E8kxEBv
+	 IIoWo3OvKcTboTgpHEvTpRALlNYG13OyNzSKTr+63+1DwWbuaX2lyz34wKN7FGohpImsq
+	 UY+/VXKtTkcqWBdt8FGevwmviySQEDW+6VbLd4RMLeGXk3A0fOFvn1vlUPeXsVjY6XQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 60EB51F01566;
+	Mon, 14 Dec 2026 16:56:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267383;
+	bh=zFKyCXoK0BYdfn1eTVB0AqrbFQA6ouAzqvaLXlys8+A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=b1JFZPmPVO3mvhQoVunDD9ZBwE3ggv2bNcD0ff06XlVeNT7EfnfaC6O5vxeJl3StR
+	 UAeQHbPcZAqKez+sy47Ce67JxeMW65OVZfT+ZNuL2oFgOhqrubQlLn3+eEuDyRL8DO
+	 5na6YnHMPMMAU1yaCPZ4RTeOExK41DnP95nut5nDEAzwTsWJVu/0JhAG9nO/q1yJvq
+	 vmsgUXjWNTkDxx9SpiHe3MTZs0BmDMNGoWuuEL1NHeN9fUKVMr5DK99JpZEMgjnwg5
+	 +1OMS0Owlbgk+OS+SYSxO6r0ExuJsPM+n5L6S6bs6gU7pmUPOKc5SW3bHyTh4SHuPf
+	 k6KmM9LYgHysQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E334C53C65;
+	Mon, 14 Dec 2026 16:56:21 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 11:56:22 -0500
+Subject: [PATCH mt76 2/2] wifi: mt76: usb: back off the RX retry timer and
+ run only the refused queue
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAKb52UR1XUjj8W00o4tF8RvX=nkYpdCTL=NvT7KjHe=2CzZ9dg@mail.gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_075312_743484_5176DF84 
-X-CRM114-Status: UNSURE (   6.37  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-disp-1d84e865-v1-2-268c582a7712@proton.me>
+References: <20261214-b4-disp-1d84e865-v1-0-268c582a7712@proton.me>
+In-Reply-To: <20261214-b4-disp-1d84e865-v1-0-268c582a7712@proton.me>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Quan Zhou <quan.zhou@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
+ Leon Yen <leon.yen@mediatek.com>, Cheng Wen <wencheng@xidian.edu.cn>, 
+ linux-wireless@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Peter Chiu <chui-hao.chiu@mediatek.com>, Hao Zhang <hao.zhang@mediatek.com>, 
+ Bin Yu <byu@xidian.edu.cn>, linux-mediatek@lists.infradead.org, 
+ YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+ Deren Wu <deren.wu@mediatek.com>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267381; l=7117;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=DWC8guIYQD4D6nVa3+/b8EDPpsUjXZe30+JuhAQeHXs=;
+ b=QoVptpxhC1HPuoAAv2HDmmU4ZnOcQVNiQ8PiYKypoksEj/zB1vWjWVo/3aNi1cXccOqIpR85a
+ zaqqWT4HpuKD1ONp+dFrcL4dVYOgtrSLQnVVjVUJrg9znqrz5pXcBhD
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,19 +116,183 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Yes. I added the retry logic in v5 after Sashiko's review of v4.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-I will ask around, see if we can bias the LLM to see these sorts of
-bus errors as fatal, no recovery possible, because this keeps coming
-up again and again.
+The RX retry timer runs both RX queues each time it fires, and it is
+armed again for the next tick as long as the submit is refused. A
+submit can be refused on the MCU queue before the main queue is set up,
+and the timer then polls the main queue before its lock is initialized.
+While the error lasts, the timer causes a refused submit and a wake-up
+of the rx worker every other tick.
 
-      Andrew
+Keep a bit per queue and run only the queue that had the refused
+submit. Double the delay each time the queue's first submit after a run
+of the timer is refused, up to HZ / 8. A submit refused while that
+queue's retry is still pending does not make the wait longer. Start
+over from the next tick when a submit goes through and when
+mt76u_resume_rx() sets the timer up again. Once the error is gone, a
+queue with no URB in flight waits at most about an eighth of a second
+for its retry.
+
+Fixes: 9812070fea25 ("wifi: mt76: usb: retry a refused RX submit from a timer")
+Cc: stable@vger.kernel.org # 7.3.x
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Test setup as in the cover letter, HZ=1000. "Before" is mt76
+0519add28b3a, "after" is 1/2 and this patch.
+
+An error that does not go away (-EAGAIN), held for 10 s. Frames arrive
+at 100 a second, so the first refusals come from completions, until no
+URB is left in flight; after that only the timer retries:
+
+                             before    after
+  refused submits            4702      210
+  wake-ups of the rx worker  4572      0
+  NAPI thread CPU time       18.1 ms   2.8 ms
+
+Before, the timer runs every other tick: a timer armed for the next
+tick runs one tick after that. Neither gives a stall warning. In both,
+every frame the device had sent is delivered when the error ends. With
+the backoff taken out, the count of refused submits is 5171. With the
+bit per queue taken out, the rx worker is woken 87 times.
+
+Early in such a run (the error here is -ENOMEM), the poll of each
+completion still has its submit refused. 60 ms after the first
+refusal, there were 11 refusals and the delay was 32 ticks. A test
+build that doubles the delay on every refusal has it at HZ / 8 after
+52 ms and 10 refusals. When the error ends, all 128 URBs are in flight
+again and every frame sent is delivered, in both.
+
+A submit refused on the MCU queue before the main queue is set up:
+before, the timer schedules the main queue's NAPI at that point;
+after, it does not, and the MCU queue has its 128 URBs in flight 200 ms
+after probe.
+
+Stop and resume while every submit is refused: there are 9 refusals in
+the first 0.27 s, as the delay goes from 1 tick to HZ / 8. The queue is
+not run again after mt76u_stop_rx() returns; the count is the same
+about 300 ms later. After mt76u_resume_rx(), the timer works again.
+The backoff starts over at the resume: after 1 s of refusals, a stop
+and a resume, a frame arrives and the next three submits are refused.
+Within about 50 ms of that frame, all 128 URBs are in flight again.
+
+What the backoff costs: with 300 submits refused in a row, the model's
+300 frames take 22 s from the first send to the end of the last one.
+With no URB in flight, each run of the timer tries one submit, and by
+then the runs are about HZ / 8 apart. All 300 frames are delivered and
+there is no chip reset. Only the "after" kernel ran this case.
+
+The Fixes: tag names the commit as it is in the mt76 tree, and the
+stable tag is copied from that commit.
+---
+ drivers/net/wireless/mediatek/mt76/mt76.h |  2 ++
+ drivers/net/wireless/mediatek/mt76/usb.c  | 34 ++++++++++++++++++++++++++-----
+ 2 files changed, 31 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
+index 117149052371..d373b12f1262 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76.h
+@@ -713,6 +713,8 @@ struct mt76_usb {
+ 	struct mt76_worker status_worker;
+ 	struct mt76_worker rx_worker;
+ 	struct timer_list rx_retry;
++	unsigned long rx_retry_mask;	/* the queues the timer has to run */
++	unsigned long rx_retry_delay[__MT_RXQ_MAX];	/* in jiffies */
+ 	struct mutex rx_mutex;	/* RX stop and resume; protects rx_stopped */
+ 	bool rx_stopped;
+ 
+diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
+index 8701433196ef..273596263954 100644
+--- a/drivers/net/wireless/mediatek/mt76/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/usb.c
+@@ -10,6 +10,7 @@
+ 
+ #define MT_VEND_REQ_MAX_RETRY	10
+ #define MT_VEND_REQ_TOUT_MS	300
++#define MT76U_RX_RETRY_MAX	(HZ / 8)
+ 
+ static bool disable_usb_sg;
+ module_param_named(disable_usb_sg, disable_usb_sg, bool, 0644);
+@@ -694,13 +695,18 @@ mt76u_submit_rx_buf(struct mt76_dev *dev, enum mt76_rxq_id qid,
+ 	return usb_submit_urb(urb, GFP_ATOMIC);
+ }
+ 
++/* Run only the queue that had a submit refused: the other one may not be set
++ * up yet, and it has nothing to do.
++ */
+ static void mt76u_rx_retry(struct timer_list *t)
+ {
+ 	struct mt76_usb *usb = timer_container_of(usb, t, rx_retry);
+ 	struct mt76_dev *dev = container_of(usb, struct mt76_dev, usb);
+ 
+-	napi_schedule(&dev->napi[MT_RXQ_MAIN]);
+-	mt76_worker_schedule(&usb->rx_worker);
++	if (test_and_clear_bit(MT_RXQ_MAIN, &usb->rx_retry_mask))
++		napi_schedule(&dev->napi[MT_RXQ_MAIN]);
++	if (test_and_clear_bit(MT_RXQ_MCU, &usb->rx_retry_mask))
++		mt76_worker_schedule(&usb->rx_worker);
+ }
+ 
+ /* q->head waits for a URB that was not submitted, so it has to go out before
+@@ -726,8 +732,23 @@ mt76u_requeue_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
+ 	q->queued++;
+ 	spin_unlock_irqrestore(&q->lock, flags);
+ 
+-	if (err == -ENOMEM || err == -EAGAIN)
+-		mod_timer(&dev->usb.rx_retry, jiffies + 1);
++	if (err == -ENOMEM || err == -EAGAIN) {
++		int qid = q - &dev->q_rx[MT_RXQ_MAIN];
++		unsigned long delay = dev->usb.rx_retry_delay[qid];
++
++		/* The next tick, then twice as long each time the first submit
++		 * after a run of the timer is refused. A submit refused while
++		 * the timer is still pending for this queue does not make the
++		 * wait longer.
++		 */
++		if (!test_and_set_bit(qid, &dev->usb.rx_retry_mask) || !delay) {
++			delay = clamp_t(unsigned long, 2 * delay, 1,
++					MT76U_RX_RETRY_MAX);
++			dev->usb.rx_retry_delay[qid] = delay;
++		}
++
++		timer_reduce(&dev->usb.rx_retry, jiffies + delay);
++	}
+ }
+ 
+ static void
+@@ -747,6 +768,7 @@ mt76u_process_rx_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ 			mt76u_requeue_rx_entry(dev, q, urb, err);
+ 			break;
+ 		}
++		dev->usb.rx_retry_delay[qid] = 0;
+ 	}
+ }
+ 
+@@ -922,7 +944,9 @@ int mt76u_resume_rx(struct mt76_dev *dev)
+ 	 */
+ 	__mt76u_stop_rx(dev);
+ 
+-	/* The timer is shut down here */
++	/* The timer is shut down here; the backoff starts over too */
++	dev->usb.rx_retry_mask = 0;
++	memset(dev->usb.rx_retry_delay, 0, sizeof(dev->usb.rx_retry_delay));
+ 	timer_setup(&dev->usb.rx_retry, mt76u_rx_retry, 0);
+ 
+ 	/* Unpoison every queue first, so that a failed submit leaves the
+
+-- 
+2.56.1
+
+
 
