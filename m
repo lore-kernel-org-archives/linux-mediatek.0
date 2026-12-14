@@ -2,105 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D3D606A32E
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 03:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E011606A327
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 04:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2f4htplm;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ckpvxbvw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HjV08/NZ;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NC/NIpXv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=olR8Ug2udPDUCBTP5WwFZFMDW9DOt4CFcRT7ji36C28=; b=2f4htplmlJPFLR
-	AJBY7ypamk30j45aD7Jm5KcrejoU4n76rYhQAXiB/X03TFBZLQqfNBJfctUUYXgPEUc+uo2IOSMyv
-	VgDTGB6YbnZxERXYTn7pX4OZ2G+SB5nLj8jS9mihINdAhE77Tz5bC29AWjphRQg+f/s8M8GH1RyOf
-	guphShMcDNoHtuxzammkGKFyM0fmKx7cL0q/XvpRIy517jz0ole3M5ZxSDF00yHMxuyBgyksTjPGv
-	jBfowkq+lrnW7LfFDg1cK4H68W2Nt3z5Mb+Bv/BAreGLsyrLJOnFEJypjPgnnoUEzvBbg7CaboiEd
-	RqxsP9sTJwbBUqeNet+w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=; b=HjV08/NZdbpGsHtu0ntGIiUzJn
+	bwskrv67lw5gNhDrZbJbfE3sbTfuAqfDK+LJMFuC3H9IzyglNjw9RBjQh+FKqwb6fAP4g4eeUq0UC
+	fTO49SjTNYDuZz15zgXdGIHXbsbPMHVDQHkD1F3ddu8s8Mka0RvyvuYsV72GkeJcylJHA2dP4PJDs
+	baikcazk5TpvG5ITBk6i5tOhN7aumKvaaiSfyMMX58BFJTTSYC71TRNQxUnZS/wb4a13KY2uV+6jH
+	VMP/yA4GLFAlAA5x0KTNEMVtEYpzVFBCCl7OqRfeR9oHmN9+mLZzLoArBTFa3osARF1cV4gbCDUKy
+	yg5gNTag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwiM-000000067Qo-28N5;
-	Mon, 14 Dec 2026 03:27:02 +0000
-Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c])
+	id 1xcxrw-00000006CxL-1E15;
+	Mon, 14 Dec 2026 04:41:00 +0000
+Received: from mgamail.intel.com ([198.175.65.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwiK-000000067Q4-30II
-	for linux-mediatek@lists.infradead.org;
-	Mon, 14 Dec 2026 03:27:01 +0000
-Received: by mail-qv1-xf2c.google.com with SMTP id 6a1803df08f44-921df8ee95bso31312716d6.3
-        for <linux-mediatek@lists.infradead.org>; Sun, 13 Dec 2026 19:26:59 -0800 (PST)
+	id 1xcxrs-00000006Cwv-3wTl;
+	Mon, 14 Dec 2026 04:40:58 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797218819; x=1797823619; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=olR8Ug2udPDUCBTP5WwFZFMDW9DOt4CFcRT7ji36C28=;
-        b=ckpvxbvwHonboUfv4yF/csZ7LpfTUrMQzzHS2XIs/u8a0xZHlnw+mIoaMc7f3LrM6D
-         9HmBsXou4ugHOSQmOBP7YSEpfwcimkw8ckBTj5kdXp1ExzrVtd1PfVulqCYA96Uj/Lq7
-         x4DgpYaroD0GIx6bzX1iLpxpDvEbMIvREGzVOBRW1zHL1lsWAWAwgy8aEOGmAsWFUDg7
-         wZIV66XRdd+1ugLhca5WNgYBVsA9ppESf5lVT3RD/Pt3wEvrVA2QGfw//V5+T9S4Nuj4
-         ZwohboHw6rWBENrCDS/mpvZFq++y+q4G4TP/BEMqlSb8UCk8WlKSP2WmWge62gSoj97J
-         MA2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218819; x=1797823619;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=olR8Ug2udPDUCBTP5WwFZFMDW9DOt4CFcRT7ji36C28=;
-        b=JHK9FvqLA15aoJpedU+V6hfewAT4WXNzP7RFDtCGmvzpAGejPfljQ0E0DI1JFr3ySP
-         F7NEIp+WBSJq0H6JnD5erDP99TSg+50232xGWyE+fZTsVwDaJJa50/jHX3uD5VsY/MCF
-         Artdym+bQh96B7Z2EyVVfiGTB/eju0g7UpP5gg/MUjRAWHp8IMBO05SDyMkT/v2b8JGe
-         bb3pD1g3p55dmm1FuoGbJh55bTiAehIDLS4RAPAFfaYJvI02hkmOYpC+m+BBRIm7/emS
-         QtXVFktY5TYxE043Rm9JBE13Btv4UpuanKgiHV6fPQyS69S1d/iFAPeXNFjpn4kcPm8f
-         8sgA==
-X-Forwarded-Encrypted: i=1; AL+hErHaoqeAq+bCgMBy5OMljKNM6HKZnUhVomYNKFXBUIJJElQYaZzvq3a6H9OZa1RRQQaRc6GxSrUg1QD9N+uIsA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHG6u4n1tZ7xxR6YAcli4/MKpiBPkMGTR6/cz8da1HuWNsh8s4M
-	UyzaPB6LpaSpsyb08qseli0jnOF84QBfctuJANBNOLenMtlAlG8obejS
-X-Gm-Gg: AZFdTZfJoE0dzDwbYolri7XH5rF6eJ5NKFCF3ayOE9OxTBFsWZfke9b8XaDSM5vYsyI
-	biT95U3LVRDFU/1q+ak9BnLAKTn9DkOyIAmtDdyA9OjE8khR7QeyaVjN3Ako/8PjLJT/7m25ceD
-	qw9XOIihAG25ezylvm/7gjJj80XqJFpc1cceglB8Bg2y+R0KHwxgJntA7b9sfOGiVd6p7BdtAWD
-	MgVsPDnsQuoG2t6RN0RMBMiZfzEaurkczgxGs7xjmvgpeT+Io5c7Fa7ixFaCaexzi1YTz+/Cmdt
-	EkmnltVhvMT6g10kRi8GYOHY50uYctF1IZO+t2wB5HtRAg0BXn0hSZs0MX6CuTAD1wCNC2Xk7ym
-	md6saHvm8Mw/aPViF8nGNVYVAJBc+hY+KmWWEyzEfD8CA8vxr7cKEysDTdr4uPX/PDJMZCHSR05
-	mzeY4ZC8GOzMDtkqSnTi8AYbLfduvz0VX2e9KEe4EpSwnDnCf+PQ1donze+pqQSWuvM2WRdJBF4
-	tx7qsSqHZIWcQeH9BymsFBUjB/kiRXiToX600RaH9gAfQ1s8zKbdmpCgj51E1GHFXKRL3YnfPsM
-	F7hvatAP/JpFSTzWeSa/7bsc2s22nZ9SmWa9Hl/pta3GgAEhkYf13ofZyf3/dRfvohAJRDDsMJW
-	+zS+NO0VnDIjeFSrccGNeabN/3LqmlwySxkQT6tvs0ClDMC91X4AEqeSJk7iKSOTNBzwFjJFGDg
-	==
-X-Received: by 2002:ad4:5f8c:0:b0:921:bc70:229b with SMTP id 6a1803df08f44-923fc19eb87mr109979436d6.14.1797218818908;
-        Sun, 13 Dec 2026 19:26:58 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c9b61fsm26270716d6.41.2026.12.13.19.26.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 19:26:58 -0800 (PST)
-Message-ID: <59899d31-c6bc-4243-a40d-3702081bf75c@gmail.com>
-Date: Sun, 13 Dec 2026 22:26:57 -0500
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797223257; x=1828759257;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
+  b=NC/NIpXvrMj4ef/mhvnMf06ouAWatabiwqcld2cWk5zAiczqzhH6URIy
+   tuV4VbyHAL75oSvfxe0vStjlji0WSCIXexqgkC05+2uSIziGy6N9OEDVa
+   bzdzkXNnL9PXQUFT73U+1FGqWlW9qOZBLLkTkwxBGHb1mSQniFS1MMZQF
+   ICpTZGbCVRyT2pvvGH6XFJ6T/xfdZh5WzwmaDG/eO9oXAc2jHessgtHoJ
+   Ynhq41swdoYJEY/U6i1wnD0szgOmGJdvFW/OfykA7nONWPP9Xr+OUkraj
+   DAAtkeyLTG6tVd4vDC9hOnkd7zzfCIH0z6VvJc975M0c4deC9mZkSEg1/
+   w==;
+X-CSE-ConnectionGUID: 98iWjc1yTHW3pGpaJIXLfw==
+X-CSE-MsgGUID: KPekBKaMQ0S2RI+Fomeqjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6149120"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6149120"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 20:40:56 -0800
+X-CSE-ConnectionGUID: IJvSZt9KRsKJITqy53idhw==
+X-CSE-MsgGUID: dghu0cKBRrqgLM8tSO0Z2g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16668436"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 13 Dec 2026 20:40:52 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcxrk-00000000G0d-3qxp;
+	Mon, 14 Dec 2026 04:40:48 +0000
+Date: Mon, 14 Dec 2026 12:40:44 +0800
+From: kernel test robot <lkp@intel.com>
+To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
+	Yong Wu <yong.wu@mediatek.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	phone-devel@vger.kernel.org,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+Message-ID: <20261214123133.gn4E7eZ1-lkp@intel.com>
+References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] spmi: mtk-pmif: Acknowledge RCS interrupts in the
- thread handler
-To: venkat.yadlapati@yahoo.com, Stephen Boyd <sboyd@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- =?UTF-8?B?TsOtY29sYXMgRi4gUi4gQS4gUHJhZG8=?= <nfraprado@collabora.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- phone-devel@vger.kernel.org
-References: <20261213-aries-spmi-rcs-ack-v2-1-0a761dabc0b8@yahoo.com>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <20261213-aries-spmi-rcs-ack-v2-1-0a761dabc0b8@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_192700_767395_E23E9FA7 
-X-CRM114-Status: GOOD (  19.23  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261213_204057_046996_8610CA9E 
+X-CRM114-Status: GOOD (  11.77  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,57 +96,62 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Venkat,
 
-Thanks for sharing the patch, I used a similar variant for porting
-Moto Pad (2026) to mainline and yours work on my device as well.
+kernel test robot noticed the following build warnings:
 
-On 12/12/26 11:53 PM, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> The RCS interrupt handler never acknowledges the bank of a slave whose
-> interrupt it handles in the SPMI_SLV_x_EINT registers: the .irq_eoi()
-> callback that does it is not called by handle_level_irq(), used for the
-> child interrupts when the RCS interrupt was added, nor by
-> handle_nested_irq(), used since it became a threaded nested one. The
-> bank stays set after the device driver has handled and cleared its own
-> interrupt, and as the RCS interrupt is level triggered, it fires again
-> immediately and forever. On the OnePlus Pad (MT6983), the interrupt of
-> the MT6363 PMIC fired 100000 times in the first four seconds of boot,
-> until the spurious interrupt detector disabled it, taking the power key
-> down with it.
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
 
-[...]
+url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
+patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-> index 36329eec2bdd..1ef94ad1f58c 100644
-> --- a/drivers/spmi/spmi-mtk-pmif.c
-> +++ b/drivers/spmi/spmi-mtk-pmif.c
-> @@ -528,6 +528,14 @@ static irqreturn_t mtk_spmi_irq_thread(int irq, void *data)
->  				continue;
->  			}
->  
-> +			/*
-> +			 * Acknowledge the bank before the nested handler: an RCS
-> +			 * request the slave sends while it is handled is then
-> +			 * latched again, instead of being cleared with this one.
-> +			 * The interrupt is oneshot, so it stays masked until the
-> +			 * thread returns.
-> +			 */
-> +			mtk_spmi_writel(arb, pbus, bank_mask, i);
-[...]
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214123133.gn4E7eZ1-lkp@intel.com/
 
-The comment is a bit long, I wonder if this would read better:
-/* Ack before handling to avoid losing subsequent interrupts */
+All warnings (new ones prefixed by >>):
 
-Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Moto Pad 2026 MT6835 + MT6377
+>> drivers/iommu/mtk_iommu.c:2073:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '4563402752' to '268435456' [-Woverflow]
+    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2074:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5100273664' to '805306368' [-Woverflow]
+    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2075:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5637144576' to '1342177280' [-Woverflow]
+    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
+         |                        ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2076:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5905580032' to '1610612736' [-Woverflow]
+    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
+         |                        ^~~~~~~~~~~~~~
+
+
+vim +2073 drivers/iommu/mtk_iommu.c
+
+  2070	
+  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
+  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
+> 2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
+  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
+  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
+  2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
+  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
+  2078	};
+  2079	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
