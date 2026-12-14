@@ -2,98 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5B7606A31D
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 10:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAFD606A33F
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 10:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MKfOT8uX;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=XoTXL/W/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xzOhctJc;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUk5Iox6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wZS03zDfrtoB0y0GDeG2kTj+BZOvjX7vPpkXEUN/MO8=; b=MKfOT8uXnJC+Lh
-	s0ap3rsOZdfVWgy+KzYIqKuTDBFJOpRa0Ji84+QXwWuAe3w48WP+Nr+f+MnZ9sjnUXg7pWh6E6spt
-	Uxa3TYok4FqGt1weYa02tYYnLeh2vRFKKhtn7+9XfSGWhku3cxslZr7dpdTRJgu1314VBDtFQ1fmi
-	zcLoEsQTt4r3cqFbbTGAVHlQHdDpeoHx9jZ/QVDTehhBC+tFwZ5d0rqaIi4qRo76bvpp8qyHCvcGb
-	Ss8TvO246b+FiLhEVC2s+6pgL9p91hSbmmSGf2KTlUn0cqyASkzjmMuMysJ7kw4+wsq/Fwv7+BaUW
-	4Rd7GuC+Vumqc1bbgC8g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=p4KPuI8xBKQkTGU8QOB1VHK5D96Kv5ffEoWXalptxVg=; b=xzOhctJcCkP/FmjKU9H9uFAbx2
+	SukLb9sTk67ljnMsJbWi1Iw+tTg3Dlo32blxAbsqOYPkMFswrnqP0HlNNQH/42yKpN459qzfbfIuS
+	2mYRzy1irZ5WT9feRCkr6HDZhMf610pvyhdcvxfvIWzHDnGdKJViXJLfggOGZ1XMX9J7yT9JVwh5+
+	QDl3lNY0kcz1EXGEtIc5SjXS27zvfV5YkaV1tbJEtloPd2RVGrNQ77nO0yU0E0heNA+6EP+nvoQx3
+	rkDcXvOhpgEYaEZr/OPJpjXhGa/1cLntZhysvL2PZDVMayxknz2bAkU8yEmeHwQxdTHDHNlt9cRRm
+	reGpGj1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3T9-000000078Gb-46Gt;
-	Mon, 14 Dec 2026 10:39:47 +0000
-Received: from relay.yourmailgateway.de ([188.68.63.102])
+	id 1xd3Xg-000000079Kc-3mft;
+	Mon, 14 Dec 2026 10:44:28 +0000
+Received: from mgamail.intel.com ([198.175.65.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3T5-000000078FG-3Zbs
-	for linux-mediatek@lists.infradead.org;
-	Mon, 14 Dec 2026 10:39:46 +0000
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY3QBZz6Pn9;
-	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797244777;
-	bh=oux94pP++PsaU+xqeDo8/Y5ERNFYw9ZYiKBjVrACGP0=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
-	b=XoTXL/W/62Gw45XyQdSEn3CllJpwA/Pn+njYZYOhc6SNgPzr3K9+VdHLVCzjFhxAP
-	 rJRMP2Y0woQETZMorLxGtxJZbdEYC0AX4/1OgMLa3ybXIdVSdD+Dffr3VM2f+xjPCI
-	 GTIoHLcWzar6vP12Le0rSf7Y2O6vVFzc0Kq9nqiTif5ml5A95JL7XEHjyAa565RVJd
-	 SOy2PvPaaBQL76k3SGPjrMAOL2BPBbcsfO5SQ30fRESf33g3GDT/7yxSvWXBhbbyEB
-	 utvezON+6puwcVhWQqp26i8MLBUgASk1jWcUBmC7f/zdEutg+Lh/YcUIX2U2Hw0Ipw
-	 okO640UbOudGQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY2fldz4xxQ;
-	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jnxWW5cy8z8svW;
-	Mon, 14 Dec 2026 11:39:35 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 12C855F8B0;
-	Mon, 14 Dec 2026 11:39:22 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
-Date: Mon, 14 Dec 2026 11:39:21 +0100
+	id 1xd3Xe-000000079JU-0lMp;
+	Mon, 14 Dec 2026 10:44:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797245066; x=1828781066;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=p4KPuI8xBKQkTGU8QOB1VHK5D96Kv5ffEoWXalptxVg=;
+  b=FUk5Iox61RU4kMaq/eqUSymKt3A7hgOVIuFTyR4+k0Xe363Jxksp9r/6
+   ZEANOApCvsTS+9/s/v2obKBNPu3UQpYuvnI2M6CRdcdtn1zFU+qH4o8N7
+   AiqnY641MTYBUsCXrBjEOFuijedswIsWkdA14QGjIHq+LP92cp/H9b/CR
+   vYZvOX61C3aq/Cx3cQUeVSl7cdNF6G6sr2E+289931tu2buX1UuZZVmo9
+   y+USFOJYlCLgQhXKEEVlIbhGGQjvMjFPjoonbMoBwSflJPkp7KxdAPdjh
+   vQeagzO3iSsZ9EoODBo8MrDTR6TCvpS8fF7UMMk8PoL/K2LBpRmGEkCSj
+   w==;
+X-CSE-ConnectionGUID: KShaTfcMSJOzFpxBMwYv+Q==
+X-CSE-MsgGUID: CpNltOnsTzypilx1V45W6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6179091"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6179091"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:44:25 -0800
+X-CSE-ConnectionGUID: a8CQSxroQveT7nScxI9RVA==
+X-CSE-MsgGUID: x+p1yGdJTI+lbEKojV+6dQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="17060386"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:44:22 -0800
+Date: Mon, 14 Dec 2026 12:44:19 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 5/5] iio: adc: mt6359-auxadc: Disconnect the VIN
+ pull-up on errors
+Message-ID: <ax_Ig2Hp0V7mCj9b@ashevche-desk.local>
+References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
+ <20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- Cristian Pacheco <cristianpacheco@fastmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
- <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
- <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Content-Language: de-DE, en-US
-In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179724476257.2734061.620820434127272437@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 12C855F8B0
-X-NC-CID: ZR9Uir+67Yg21c7RhkTymOhk1IEU951xyt7diybDqc+U5ZKlIRk=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_023944_634148_9091D9F2 
-X-CRM114-Status: GOOD (  21.16  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_024426_265519_53BD47C3 
+X-CRM114-Status: GOOD (  15.49  )
+X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,197 +94,53 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 15:22, Mario Limonciello wrote:
-> On 12/4/26 01:40, Thorsten Leemhuis wrote:
->> On 12/2/26 21:46, Cristian Pacheco wrote:
->>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
->>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
->>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
->>>
->>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>> Thanks, Thorsten. Issues appear to be disabled on that project: there
->>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
->> Ohh, that must have changed recently, as I think the path I outlined
->> worked a few months ago for two other reverts (or I'm confused). Anyway,
->> no problem, in that case lets get Mario into the loop:
->>
->> Mario did some of the most recent commits, can tell us what the right
->> approach is, or maybe even directly take care of the revert.
+On Sun, Dec 13, 2026 at 10:20:47PM +0530, Venkat Yadlapati via B4 Relay wrote:
 > 
-> I didn't do any commits.
+> When a VIN conversion fails, the pull-up stays connected to the input,
+> loading what is connected to it. Disconnect it in all cases.
 
-Well, merges are listed in GitLab as commits, too.
+...
 
->  I accepted pull requests from the robot from
-> Mediatek requested firmware changes.
-> 
-> If a revert is needed and Mediatek agrees; send a PR with a revert.
+> -	/* If any sampling error occurred, the retrieved value is invalid */
 
-Well, a week went by and Mediatek afaics didn't even react from what I
-see in this thread and the recent comment from Cristian in the following
-draft with a revert (or am I missing something?):
-https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
+So, this comment is still valid even if you move the code down, right?
 
-What now? Wait longer? Or revert to enforce our rules?
+> -	if (ret)
+> -		return ret;
+> -
+> -	/* ...and deactivate the ADC GPIO if previously done */
+> +	/* Disconnect the pull-up even if the ADC did not complete. */
+>  	if (desc->ext_sel_idx >= 0) {
+>  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
+>  
+> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
+> -					 MT6363_EXT_PURES_MASK, ext_sel);
+> -		if (ret)
+> -			return ret;
+> +		pullup_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
+> +						MT6363_EXT_PURES_MASK, ext_sel);
+>  	}
+>  
+> +	if (ret)
+> +		return ret;
 
-Ciao, Thorsten
+Now the below piece needs a comment as well. In particular, how, if ever, the
+caller can distinguish error codes from above failure and pull-up restoration
+failure? And how is it supposed to recover (if ever) from the ambiguous states?
 
+> +	if (pullup_err)
+> +		return pullup_err;
 
->>> Two updates:
->>>
->>> 1. Culprit commit in linux-firmware
->>>
->>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
->>>     20261019.
->>>
->>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
->>>     WiFi device"), versions 20261016232915a / 20261016233029, first
->>>     shipped in tag 20261124.
->>>
->>>     The versions match exactly what the driver logs in the good and bad
->>>     cases.
->>>
->>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
->>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
->>>
->>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/
->>> updates
->>>     (the driver logged Build Time 20261126112940a / 20261126113102):
->>>
->>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
->>>       tx packets 33 / tx retries 196 / tx failed 14
->>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2
->>> NSS 1)
->>>       no DHCP lease
->>>     5 GHz, 5785 MHz, signal -31 dBm:
->>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
->>>       tx packets 27 / tx retries 85 / tx failed 0
->>>
->>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
->>>     still unusable.
->>>
->>>     For comparison, same kernel and AP with 3c11e660:
->>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12
->>> retries / 0 failed
->>>
->>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
->>> linux-firmware until a firmware that works with current mainline is
->>> available? Alternatively, let me know if there is a driver change for
->>> 7.3.x that the new firmware needs. I am happy to test patches or new
->>> firmware builds.
->>>
->>> Thanks,
->>> Cristian Pacheco
->>>
->>>
->>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
->>>> On 12/1/26 04:09, Cristian wrote:>
->>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
->>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
->>>>> completes the 4-way handshake but never gets an IP (almost every TX
->>>>> frame
->>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
->>>>> heavy retries. Downgrading only the firmware fixes it on the same
->>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
->>>>
->>>> Thx for the report. In case there is no reply here soon, please report
->>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>> for a revert while  describing the problem, as this from what I should
->>>> not happen, as explained in
->>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>>
->>>> Ciao, Thorsten
->>>>> Hardware / software
->>>>> -------------------
->>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W
->>>>> (1.15)
->>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->>>>>    Driver:    mt7925e
->>>>>    Distro:    Arch Linux
->>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
->>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and
->>>>> ch 85),
->>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
->>>>>
->>>>> Firmware versions (as reported by the driver)
->>>>> ---------------------------------------------
->>>>>    linux-firmware 20261019 (good):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
->>>>>    linux-firmware 20261124 (bad):
->>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
->>>>>
->>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
->>>>>
->>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
->>>>> -----------------------------------------------------------
->>>>>    kernel           firmware   result
->>>>>    7.3.5-arch1-1    20261019   OK
->>>>>    7.3.5-arch1-1    20261124   BROKEN
->>>>>    7.3.6-arch1-2    20261019   OK
->>>>>    7.3.6-arch1-2    20261124   BROKEN
->>>>>    6.18.65 (LTS)    20261124   OK
->>>>>
->>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->>>>>    signal: -44 dBm
->>>>>    tx packets: 21   tx retries: 210   tx failed: 15
->>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->>>>>    NetworkManager stuck in "getting IP configuration".
->>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
->>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
->>>>>
->>>>> Broken case, 5 GHz (control, 5785 MHz):
->>>>>    Association and DHCP succeed, but TX is degraded:
->>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->>>>>           tx packets 53 / tx retries 305 / tx failed 7
->>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
->>>>>
->>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
->>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->>>>>    tx packets 45 / tx retries 29 / tx failed 0
->>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
->>>>>
->>>>> Since the receive side works and only TX is affected, and since the
->>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does
->>>>> not,
->>>>> this looks like an incompatibility between the 20261124 firmware
->>>>> and the
->>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
->>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
->>>>>
->>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
->>>>> packet captures are available on request.
->>>>>
->>>>> #regzbot introduced: linux-firmware 20261019..20261124
->>>>>
->>>>> Thanks,
->>>>> Cristian Pacheco
->>
-> 
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
 
