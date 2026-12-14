@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890B7606DEF8
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6BA606F0CB
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 09:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E1KBv70b;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YMQUZ02V;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSFf1052
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,51 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=; b=E1KBv70bYWPFqfiMDUh/IOqHqX
-	WRO9V1QlrUy/0GtBH+fEoWT2xajNbPKdAoideOtjzv1JnQFvuabdGc559qrm+ZzS7LPDQIrA6188w
-	8Pz+6ZJ3CAC8MY1XAEl/DAuOa4fpiKFBslSdzmu8UdVPsfoX0doLeZNDUNa7aSMO7sUnLKaG20kdT
-	nLp4FhToQbEmJjasUnYzQHAf19dawA2wHgINqHWQWaVINg7MxW3clnYoQNpaTtixsBo870RQrpFjZ
-	Va/nUshy6CINrNPLJMVwCHW6ab/pfhES0xEsFeMSVyB685bQSY5+HTld+59Lknzy0lyQnzHz5CrXN
-	2R2XOkzg==;
+	bh=xSZ4jzS1av0AmjVswYtAJsR0RndB2oMDV12aqydsOOQ=; b=YMQUZ02VZvK8wtLhBnt8pKpvW3
+	cAyFhTn6bM1NwMzbLRWhxbdQBlwbB2FPrjfirnCWPFR206ZSrjf+fgZ9cgGAaY0aiJdB+WZwb0ReG
+	erhggcvpRx3Dqq7hHWf7e7kWbei5ReoFwg9NRWYCs8TgBaDp4rmbwR7SJt7rza4Lub3hHo3cPPa+I
+	f9qFMKq2Xh1amIrDtGGt5ShCkI1aCdJUTQe4AFPe4jwnqgBjDeXt6EGlzsU84YxZjLfHz0rr2r1gl
+	WFOQvoUfH6WdKQK6LJIN+0106MTppiEt68I2Cw8s93Vlr7awqRwQ+G+IRxqlI1DhUDGLovx4bG0su
+	qxcXq5LA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd23L-00000006pmN-2TS6;
-	Mon, 14 Dec 2026 09:09:03 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd23O-00000006pt6-41NJ;
+	Mon, 14 Dec 2026 09:09:07 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22R-00000006o3N-2sCk;
+	id 1xd22R-00000006o3M-2eow;
 	Mon, 14 Dec 2026 09:08:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E8D27452A3;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2870B1F02828;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1518861F61;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBCA1F01D7A;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
+	s=k20260515; t=1797239286;
+	bh=xSZ4jzS1av0AmjVswYtAJsR0RndB2oMDV12aqydsOOQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=napr3eWk8gAaDWBwIDnUphGir/ghqX84/7JzFvA99mr8uP1twBjuTaHViQAluk+2y
-	 E0L5A+czr3p47bWDvsbbfnkJaL35al3FSOFiacqgTs1jomcTsa6kU0g6AGtteZmiG0
-	 EYc9/92g1sIEKRlDZRxbziU+rathCua6VPTFcPXHR4IDqecFo4nT9POvbQKYos80R2
-	 B2lfrIcn0ZVrcTzna3NQch+gqwzmyArTn7jyWQwGr0/suVmRAkbFBJ2yV8ocTbo8Hm
-	 r/xjyyy42q6pqKlW0jp+H2I31fFu9VNWhSDUdrMsPEz3c15R6CMRjs3dUUTvgRI5H+
-	 5zej/TP6RNS2g==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=KSFf1052WCHI4N2ma9EONeFYRaJnGArGlmdo+ecbl5TFoO5/R8vU6g6DBm0j0h60S
+	 /zEWVCftnof3y8EP1MkihCYOTWOAPB5aVa2mALZf1kK900bddbphmSbDmM/pGb8t9z
+	 DCYvKv4AzkZp2hRwqdCEBXmacJYWToYwRonLR3z679giOqSGZh9FzZtfeH+u6uNOVn
+	 N1xryluR/Ysm2LpWUvMFALYpEMuiuK/znWEUAmDfvsbbHTs0el3KBgvKs3KmtYODIu
+	 8rxTzscHHK1hvN+DJeBwcU78oRPVJC7IPnMHBpehW2+UX/2m+9tmkxkcDDAHiRRtpl
+	 RV1sbKMkCLoQw==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: sre@kernel.org, linux-kernel@vger.kernel.org, 
-	andy.shevchenko@gmail.com, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
-	matthias.bgg@gmail.com, linux-mediatek@lists.infradead.org, 
-	angelogioacchino.delregno@collabora.com, stable@vger.kernel.org, chiaen_wu@richtek.com
-Subject: Re: [PATCH] power: supply: mt6370-charger: Init attach_lock before
- registering psy
-Message-ID: <20261214-russet-oriole-from-saturn-64ced2@quoll>
-References: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-mediatek@lists.infradead.org, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH] dmaengine: mtk-cqdma: initialize channels before
+ enabling interrupts
+Message-ID: <20261214-whimsical-super-chimera-cfdfde@quoll>
+References: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,74 +73,51 @@ Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 15:41:12 +0800, Yuanfu Xie wrote:
-> mt6370_chg_probe() calls mt6370_chg_init_psy(), which registers the
-> power supply device, before devm_mutex_init() initializes
-> priv->attach_lock. Once devm_power_supply_register() returns, the psy
-> device is visible in /sys/class/power_supply/ and psy->use_cnt > 0, so
-> a read of the "online" attribute reaches mt6370_chg_get_online(), which
-> executes mutex_lock(&priv->attach_lock) on a mutex that is still all
-> zeroes from the devm_kzalloc_obj() allocation. With CONFIG_DEBUG_MUTEXES
-> this triggers DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
-> __mutex_lock(). On a kernel without the debug options the read is
-> silently unlocked, and a write to "online" (root-writable) in the same
-> window calls queue_work(priv->wq, ...) while priv->wq is still NULL.
+On Fri, 11 Dec 2026 21:26:07 +0800, Yuanfu Xie wrote:
+> mtk_cqdma_probe() requests the IRQ of each PC inside the channel
+> allocation loop. When the first devm_request_irq() returns, the
+> remaining PCs have not been allocated yet and the tasklets are only
+> set up at the end of the probe. If the interrupt fires in that
+> window, mtk_cqdma_irq() dereferences a NULL cqdma->pc[i], or
+> schedules a tasklet whose function pointer is still NULL.
 > 
-> The warning below is from a Linux 7.4.0-rc6 QEMU guest with
-> CONFIG_DEBUG_MUTEXES=y, CONFIG_PROVE_LOCKING=y and KASAN, with the
-> driver built unchanged as a module and the device created by a stub
-> platform device; a helper module held the window open for 1 s by
-> pausing the return of devm_power_supply_register() while an
-> unprivileged read of the "online" attribute landed inside it:
+> Allocate all the PCs and initialize their tasklets first, then request
+> the interrupts in a second loop.
 > 
->  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: cat/87
+> The crash seen when the interrupt arrives during the window:
+> 
+>  BUG: KASAN: null-ptr-deref in range [0x60-0x67]
 >  Call Trace:
->   <TASK>
->   mt6370_chg_get_property+0xbc/0x500 [mt6370_charger]
->   ? __power_supply_get_property.part.0+0x87/0x260
->   power_supply_get_property+0x78/0xc0
->   power_supply_format_property+0x165/0x570
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   </TASK>
+>   <IRQ>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock+0x31/0x40
+>   mtk_cqdma_irq+0xb0/0x1d0 [mtk_cqdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
 > 
-> Move the psy registration after the attach_lock, workqueue and delayed
-> work initialization so that the lock and the workqueue are ready before
-> the device becomes visible. Registering the psy last would also make
-> devres unregister it first on the failure and unbind paths, while
-> devm_work_autocancel() cancels bc12_work later, and bc12_work calls
-> power_supply_changed(priv->psy). Add a devm action after the psy
-> registration that cancels bc12_work, so the work is quiesced before the
-> psy is unregistered. The moved block only depends on priv, and on the
-> failure exits between the old and the new position the psy has not been
-> registered yet, so no other error path changes.
-> 
-> Fixes: 233cb8a47d65 ("power: supply: mt6370: Add MediaTek MT6370 charger driver")
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/power/supply/mt6370-charger.c | 19 +++++++++++++++----
->  1 file changed, 15 insertions(+), 4 deletions(-)
+>  drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> Tested on a Linux 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES=y,
-> CONFIG_PROVE_LOCKING=y and KASAN, with the driver built unchanged as a
-> module and the device created by a stub platform device. Reading the
-> "online" attribute inside the window after devm_power_supply_register()
-> returned produced the warning shown above in 4/4 runs without this
-> patch; with this patch applied, the same run produced no warning 1/1.
-> These runs used a kprobe_widen helper module to hold the window open
-> for 1 s; the natural window is the few instructions between
-> devm_power_supply_register() returning and devm_mutex_init(), and the
-> unwidened case was not demonstrated. On torvalds/master this patch was
-> only applied with git am and checked with checkpatch.pl --strict.
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a stub platform device (hand-built OF node, virtual
+> IRQs, memmap register page). Injecting the interrupt right after the
+> first devm_request_irq() dereferences a NULL cqdma->pc[i] in
+> mtk_cqdma_irq() (3/3 runs); with this change applied the same
+> injection produces no warning and the driver registers. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
 > 
 
 You sent multiple independent patches, to multiple independent
