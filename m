@@ -2,72 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF98D606A329
-	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 12:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D344606A331
+	for <linux-mediatek@archiver.kernel.org>; Mon, 14 Dec 2026 13:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P6xBCvlX;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aCbbVtMc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0M6p1Nuh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBI1vfZl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bSfiWHKvU0s/tTaLeeRDQC1YGn1V2tqTrG1vuwoyMgg=; b=P6xBCvlXRfc70a
-	jlHzDMfCKd//zpAUHWpqB1c4HgR4RDiA0ZEmjPa6UEzKXDxqAoNgCAqG4kmcjQ8JyPbgHsowI41W4
-	nxfKuMawCePa7Qiam/FBdSbUHRFRQ0ShYPpNfa2YUoKF8qec1GaQpJZTY49KI5Vf6zVegoMqfimtH
-	wlFdASThoABXd3rzq6At3roZapA6OWf8LrUlaW8h7s6LaI9Sq0ISeC/FJIUAegkz0z0AEdcC5/TRd
-	Y7DhUwSumjWcwgNCp9LTBRuR09CF0PjOv1BDWX20pR2bx23cwtWdFrm8kv4L888WSZsGImbAPiv7g
-	dT+sH4iG7sFb7waDIe3w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=; b=0M6p1NuhWwdF6bSGzZDBESSE6z
+	FLVInpQZ8ZpcvnErAFWjWqZPzlhIVviLVN51QqbZENqjOhaoj/gGblRgLAW01gIIUXvIQyyeLO1uK
+	zhDGtlMKB354UCHkbgHF2NMWJFJjNnOFhfk1YazOWk5aueMo9oRKCAkLLCds8bfqh46+XLXdK4LT+
+	zH6NZZq1B0Mb9AfEUQxiXfogDnrCfNXd9+f8DQPg32LqgqO9Wbag1T4atQngGLc2pMNCShVhmxtZB
+	MUJi91HUcYlylBsZaKUPL7t6b2WfRM/N4A1PJ1F7WFUrGsASLSvq1TTtTz7L0179M9u1wvaBMqcym
+	O0/yHiSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5Zv-00000007Xf8-1DL6;
-	Mon, 14 Dec 2026 12:54:55 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xd5fh-00000007ZmZ-36IQ;
+	Mon, 14 Dec 2026 13:00:53 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5Zs-00000007XeP-1IPn;
-	Mon, 14 Dec 2026 12:54:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797252889;
-	bh=JoRaBq9a95phrnboD8rtOMU4ySink3Tk95tmc/r4oME=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=aCbbVtMcKArFTFQoMX3gzN2kQr7V/WbKZCgBfAM+lZCfO4n1B+Lv2hht6hbLbXYRS
-	 lZ9gL80BKhYii8zUa9X/pFlMcnhz3jHdhMwr66OtACEeD24l/9JjaItStGkDXfG2n3
-	 eRRv2nasGzmS0uJNEq0OOWPHIgsiiL3ebewTFTUrkLGNpctKBtdC92wpkeF2D9r4gv
-	 JOkShIw/9HYOIrNXm1vuxAsRCvsmkLhaG2ULnjw7ppOdzhhjgwXCRy89SpTmM1/oYD
-	 3WXQNOZvGOTiDulcC1KQ45Yn+ouO/TQrxp4vghjanL9OwwA7AH6AAAu3gUX7h4qlA0
-	 Ugczmi9tApIFQ==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 632DE17E04C7;
-	Mon, 14 Dec 2026 13:54:49 +0100 (CET)
-Message-ID: <baa6f2ca-42ce-4356-b2cc-b446045fd7cf@collabora.com>
-Date: Mon, 14 Dec 2026 13:54:48 +0100
+	id 1xd5fg-00000007ZmB-2uG7;
+	Mon, 14 Dec 2026 13:00:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 155FA6190A;
+	Mon, 14 Dec 2026 13:00:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D2E1F00936;
+	Mon, 14 Dec 2026 13:00:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253251;
+	bh=WCtF7+QIKMX/OEfjJ/EI9t1yJ9/PUIRL963QkuSgMtE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YBI1vfZli9VoXKCAo95zv8eovAukA9Kf6Tf1OcR5EQCsVy5Ov5+H3Yd1sXLZPwVrT
+	 mzWaiXRcXPnhFmagfSMyRgSxiMierOMxCp481BmdpZmMKtnyQF6CzZTnDTRf4bq9qk
+	 WGSUMM/OFO/sqZjkgHg1ecm9hgcQKXlbqZ+NyG7CKCTKHJrWGNwOzE//XQbyf3hRbf
+	 nGe/fmc0IsbrxByLgG/5TWT6l1IzZRXMe/f64EeeH432NrwpAc1Dm4sre04aH/k7S2
+	 iHenpPyz1eAI5yMk/qSK2zjaArNiJ/A2zylWeRRNV6AT4rsy035muD3PEklt5vuUsT
+	 2Iz9s18whvZOQ==
+Date: Mon, 14 Dec 2026 13:00:45 +0000
+From: Mark Brown <broonie@kernel.org>
+To: venkat.yadlapati@yahoo.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 00/11] ASoC: mediatek: Add MT6983 audio
+Message-ID: <140eab7e-5d69-468e-9216-a0c86bcd671e@sirena.org.uk>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI
- PMIC Regulators
-To: Mark Brown <broonie@kernel.org>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, matthias.bgg@gmail.com, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-References: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
- <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
- <179691144690.176092.17471848872421729253.b4-review@b4>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <179691144690.176092.17471848872421729253.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_045452_534678_BC94F5E4 
-X-CRM114-Status: GOOD (  24.07  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="VwPeQZtk5Wal3/fn"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+X-Cookie: You buttered your bread, now lie in it.
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,127 +78,39 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 15:04, Mark Brown wrote:
->> Add a driver for the regulators found on the MediaTek MT6373 PMIC,
->> fully controlled by SPMI interface.
->> This PMIC regulates voltage with input range of 2.6-5.0V, and features
->> 10 buck converters and 21 LDOs.
->>
->> This PMIC is usually found on board designs using the MT6991 or
->> MT8196 SoC, in combination with the MT6363 PMIC.
->>
->> Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
->> ---
->>   drivers/regulator/Kconfig                  |  10 +
->>   drivers/regulator/Makefile                 |   1 +
->>   drivers/regulator/mt6373-regulator.c       | 759 +++++++++++++++++++++
->>   include/linux/regulator/mt6373-regulator.h | 155 +++++
->>   4 files changed, 925 insertions(+)
->>   create mode 100644 drivers/regulator/mt6373-regulator.c
->>   create mode 100644 include/linux/regulator/mt6373-regulator.h
->>
->> diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
->> index 390d109ad932..b5eef6aab6ef 100644
->> --- a/drivers/regulator/Kconfig
->> +++ b/drivers/regulator/Kconfig
->> @@ -1014,6 +1014,16 @@ config REGULATOR_MT6370
->>   	  This driver supports the control for DisplayBias voltages and one
->>   	  general purpose LDO which is commonly used to drive the vibrator.
->>   
->> +config REGULATOR_MT6373
->> +	tristate "MT6373 SPMI PMIC regulator driver"
->> +	depends on SPMI
->> +	select REGMAP_SPMI
-> 
-> You also need IRQ_DOMIN for irq_create_fwspec_mapping() and
-> irq_find_host().
 
-Whoops. Right.
+--VwPeQZtk5Wal3/fn
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> 
->> +static inline unsigned int mt6373_map_mode(unsigned int mode)
->> +{
->> +	switch (mode) {
->> +	case MT6373_REGULATOR_MODE_NORMAL:
->> +		return REGULATOR_MODE_NORMAL;
->> +	case MT6373_REGULATOR_MODE_FCCM:
->> +		return REGULATOR_MODE_FAST;
->> +	case MT6373_REGULATOR_MODE_LP:
->> +		return REGULATOR_MODE_IDLE;
->> +	case MT6373_REGULATOR_MODE_ULP:
->> +		return REGULATOR_MODE_STANDBY;
-> 
-> set_mode() doesn't implement _STANDBY?
-> 
+On Sun, Dec 13, 2026 at 02:04:44PM +0530, Venkat Yadlapati via B4 Relay wrote:
+> Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
+> TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
+> microphone through the MT6338 codec over MTKAIF.
 
-I forgot to remove it, thanks - initial plan was to support that but then I
-realized that I don't actually have enough information to confidently enable
-support for that, so... removed in v14 - both here and in bindings.
+This doesn't apply against current code, please check and resend.
 
->> +static int mt6373_vmch_eint_enable(struct regulator_dev *rdev)
->> +{
->> +	const struct regulator_desc *rdesc = rdev->desc;
->> +	int ret;
->> +
->> +	/* Handle pulldown/pullup here as this needs to be set before power enable */
->> +	ret = regmap_update_bits(rdev->regmap,
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_ADDR,
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT,
->> +				 rdev->constraints->pull_down ?
->> +				 MT6373_PMIC_RG_LDO_VMCH_EINT_POL_BIT : 0);
-> 
-> This looks like it's setting an interrupt polarity - why is that keyed
-> off a pull down?
-> 
+--VwPeQZtk5Wal3/fn
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Because I genuinely thought that this was controlling regulator pull down, but
-thanks for spotting that because, upon further inspection, that register write
-was here to fixup a wrong register default value.
+-----BEGIN PGP SIGNATURE-----
 
-Besides, this regulator being documented in the datasheet as the one for vmmc
-that also controls detection (internally to the pmic) and being used as such in
-all of the smartphones, chromebook and genio boards makes it safe to apply the
-correct default polarity bit unconditionally - and I'll do just that.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf6HwACgkQJNaLcl1U
+h9DbyQf+MnuP6JnvU1aUkFnDTAEQlstEc5eZEM83DvIdvoZNzB9q6rACPKJXebGj
+NfEX9JWpb71Csetcm16isiDLovjth1ycDWv3CutTyHvkkXwh6PI5m7Llih071Mun
+/lNb81zd0M9YljondvCiiTlU+7MEZ6+IskR0c5zHzL9B+TB6rsYl+bQnMkvIIHin
+J1fRGXbu1tqwp8pUOGBwaEK7FJT6mhctPzRRRrh1p0eBrGzcoKoMqH0v8SkVR1V8
+NtTGepex2ybuslwgZSPXc4mp+2mGxuNgp/0JbcVjpY/ARKN9IBPtDpL5lSBNB6Cn
+LJnO2z8YZUFf16Z8n1kWA/llonnZUA==
+=Cqc+
+-----END PGP SIGNATURE-----
 
-Sorry about the overlook.
-
->> +static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
->> +{
->> +	u16 key;
-> 
-> This isn't used, it should warn and fail to build.
-> 
-
-Yeah, locally it doesn't fail to build - but I missed that, fixed for v14.
-
->> +static int mt6373_set_ocp(struct regulator_dev *rdev, int lim, int severity, bool enable)
->> +{
->> +	struct mt6373_regulator_info *info = rdev_get_drvdata(rdev);
->> +
->> +	/* MT6373 supports only enabling protection and does not support limits */
->> +	if (lim || severity != REGULATOR_SEVERITY_PROT || !enable)
->> +		return -EINVAL;
-> 
-> -EOPNOTSUPP
-> 
->> +static const struct of_device_id mt6373_regulator_match[] = {
->> +	{ .compatible = "mediatek,mt6373-regulator" },
->> +	{ /* sentinel */ }
->> +};
-> 
-> MODULE_DEVICE_TABLE()
-> 
-
-Both also fixed for v14.
-
-Thanks,
-Angelo
+--VwPeQZtk5Wal3/fn--
 
