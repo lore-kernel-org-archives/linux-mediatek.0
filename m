@@ -2,105 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0743F606A322
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 15:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88C6606A32E
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H19HEqh2;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZkL8r1eT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FfgtiBWw;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=eex1Ta2e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=; b=H19HEqh2xVeZJKwoCxJwrAiXHv
-	iu7rb7QfBGHnM7vABxuUYutr6GpR5nIQiD3I+AktMjTTxonLqUjqbAqmflUYVR3xbi9BrQuMQW5lK
-	0wCkeMvebcqW6Ut5jAqXQGYrjyjopoK7QJYe0TBqf+b2sw3/EPydqqx25Jpy0A461wwxiYLelOqwG
-	kLNKwu/0pC4LIcTN+qmhIY032S2KMdxhHo/AT47mXTKILGX1rmAcbCMBAuKGu8R6ckTkZqARfLYO7
-	O3MocnHwxP4P+BuP8/42WmPzFqeE1gLD7xRCospOZBtSm2g2FZm45LSMcQue0iBHGOVkhvw14xzfC
-	EgThkEUA==;
+	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=; b=FfgtiBWwbnDA5dSoOooic139NC
+	6WlubYLA30gHH4Cn/ISCNaATkV6w6oIcA3rDPbqXf5OkKAQ3lTRJj4OP4+/n27Pkm6sJv/e0rXBfK
+	5ExVbc37uRiPzjstryu+/r9oaK2fAzESWzXxqmZZNk/P+96St20qF9vU33B4Pca92OABvSRC4g6cO
+	gMePld9KE2OuFq4GoMO342xk4q79/OhjpNgwKGTOes11VINsmuz77cGhbF7YCSvmkrGL+JmZfTug3
+	D3Ve0CY1sPHhPLbrfSyAqwOq78HqF2u7UJzV4jtpodMAS6DDRsERrwfYZElb3Q8HOcFPoV8TqzqHT
+	7/3EGchQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUJS-0000000B0A1-2jKD;
-	Tue, 15 Dec 2026 15:19:34 +0000
-Received: from mgamail.intel.com ([192.198.163.16])
+	id 1xdUx7-0000000B64S-2YO2;
+	Tue, 15 Dec 2026 16:00:33 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUJO-0000000B08d-0Ll4;
-	Tue, 15 Dec 2026 15:19:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797347970; x=1828883970;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=;
-  b=ZkL8r1eTWnQ4tdPXFW2rIKz6q10nqkCHfPfEt2iRaQY56QQPta40/npk
-   QckRMLft3/LDG/Y5gGmYjSQ+PdviofpndGKfXwAwb4KiZQq3ui7+JOMyh
-   q4RGAJ0C6G5ksT9VU/yH0f79nXl8VhNN4oYhOz8suCecf1kw8FLpyNECc
-   p6+Nrf3ODq92hzUXTys1/HsjB8KToHTfWURkdGgq3Kval3IQbAtBSDK//
-   yZqyXSJHaA5lB+NsCjmwzF5JQYnzOMKQKuiHY/bqM0tj7nVgsldtbyTej
-   CX5JPnGGRR0fZS1Z6qGQAf+jF/wCQXlRXMFbK5/RRGVe5GG49EZ5IiP/6
-   A==;
-X-CSE-ConnectionGUID: WR+wYkXOT3SR/qfRgxRSMw==
-X-CSE-MsgGUID: GRvsgBZ8SrWLzL2VIirIRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6423130"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6423130"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:19:28 -0800
-X-CSE-ConnectionGUID: 4yi4oK0GT1asGlzOrFXSCA==
-X-CSE-MsgGUID: yoTsSfShQwi/9PUKS+HqtA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16945710"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 07:19:21 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdUJB-00000000JGt-2kNh;
-	Tue, 15 Dec 2026 15:19:17 +0000
-Date: Tue, 15 Dec 2026 23:18:28 +0800
-From: kernel test robot <lkp@intel.com>
-To: Geert Uytterhoeven <geert@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	David Lechner <david@lechnology.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
+	id 1xdUwc-0000000B5oj-2Jij;
+	Tue, 15 Dec 2026 16:00:16 +0000
+Received: from localhost.localdomain (unknown [58.250.109.66])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076ef6d;
+	Tue, 15 Dec 2026 23:59:55 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Michal Simek <monstr@monstr.eu>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Wolfram Sang <wsa-dev@sang-engineering.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev()
- callback
-Message-ID: <20261215231242.4MT4KdDa-lkp@intel.com>
-References: <20261211100733.562390-1-geert@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH] media: mediatek: vpu: validate IPI id and length in vpu_ipi_handler()
+Date: Tue, 15 Dec 2026 23:59:55 +0800
+Message-ID: <20261215155955.95845-1-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211100733.562390-1-geert@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa27a6e8d8603a1kunmb34798781f28f3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0xJVkNJT0IYGEodHUJCT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=eex1Ta2eJYbg/FlKXhk6jzIjd22QkI+eQYHHgmAU98ZLWpqoX0lhHL7BJ/diixOajzYC3mo72Gt/2bpvRM17pa0ri+6rTLGGGQrMoP5povtjn4vYJb5of+23sN1dOeSPbR+AxMeCGZUAA+rtpu7HLqj7fdBlCjVDdD3ApI14GIo=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_071930_303928_127EAD86 
-X-CRM114-Status: GOOD (  11.76  )
-X-Spam-Score: -5.9 (-----)
+X-CRM114-CacheID: sfid-20261215_080005_149254_5C4BB3F6 
+X-CRM114-Status: GOOD (  10.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,42 +76,67 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Geert,
+In vpu_ipi_handler(), rcv_obj->id is read from VPU DTCM into a signed
+s32 variable and checked only against the upper bound (id < IPI_VPU_MAX).
+If the VPU firmware writes a value with bit 31 set (negative as s32),
+the check passes and ipi_desc[id].handler is indexed out of bounds
+before the start of the array, causing an out-of-bounds read and
+potentially an indirect function call through out-of-bounds memory.
 
-kernel test robot noticed the following build warnings:
+Additionally, readl(&rcv_obj->len) is passed directly to the registered
+IPI handler without verifying that it fits within the local
+SHARE_BUF_SIZE buffer.
 
-[auto build test WARNING on next-20261210]
-[cannot apply to geert-renesas-drivers/renesas-clk clk/clk-next geert-renesas-devel/next rockchip/for-next xilinx-xlnx/master rafael-pm/linux-next rafael-pm/bleeding-edge linus/master v7.4-rc6 v7.4-rc5 v7.4-rc4 v7.4-rc7]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Use u32 for id and reject messages whose length exceeds sizeof(data).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Geert-Uytterhoeven/pmdomain-Pass-genpdspec-to-attach_dev-callback/20261211-110733
-base:   next-20261210
-patch link:    https://lore.kernel.org/r/20261211100733.562390-1-geert%40kernel.org
-patch subject: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev() callback
-config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/reproduce)
+Fixes: 3003a180ef6b ("[media] VPU: mediatek: support Mediatek VPU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/media/platform/mediatek/vpu/mtk_vpu.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215231242.4MT4KdDa-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/pmdomain/xilinx/zynqmp-pm-domains.c:154 function parameter 'genpdspec' not described in 'zynqmp_gpd_attach_dev'
-
+diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.c b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
+index 5db903c28..447236b30 100644
+--- a/drivers/media/platform/mediatek/vpu/mtk_vpu.c
++++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
+@@ -745,18 +745,23 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
+ 	struct share_obj __iomem *rcv_obj = vpu->recv_buf;
+ 	struct vpu_ipi_desc *ipi_desc = vpu->ipi_desc;
+ 	unsigned char data[SHARE_BUF_SIZE];
+-	s32 id = readl(&rcv_obj->id);
++	u32 id = readl(&rcv_obj->id);
++	u32 len = readl(&rcv_obj->len);
++
++	if (len > sizeof(data)) {
++		dev_err(vpu->dev, "ipi message too long: %u\n", len);
++		return;
++	}
+ 
+ 	memcpy_fromio(data, rcv_obj->share_buf, sizeof(data));
+ 	if (id < IPI_VPU_MAX && ipi_desc[id].handler) {
+-		ipi_desc[id].handler(data, readl(&rcv_obj->len),
+-				     ipi_desc[id].priv);
++		ipi_desc[id].handler(data, len, ipi_desc[id].priv);
+ 		if (id > IPI_VPU_INIT) {
+ 			vpu->ipi_id_ack[id] = true;
+ 			wake_up(&vpu->ack_wq);
+ 		}
+ 	} else {
+-		dev_err(vpu->dev, "No such ipi id = %d\n", id);
++		dev_err(vpu->dev, "No such ipi id = %u\n", id);
+ 	}
+ }
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.34.1
+
 
