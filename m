@@ -2,70 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72A3606A31D
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 03:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D55606A31F
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 03:21:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vmw2sABl;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yCExVxsB;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OuEQE2J0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:From:Subject
+	:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:Cc:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zxucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=vmw2sABlh4QjNJUeQLASVoY/te
-	i88fxMSTwaCBByVGrjbCFFL6hQqvnpQ8m5lLOl+BIrUEaz6e3erNedcJ7PyxkDsWeAyo+CzCgU4jU
-	vIb+0/hZ6DykIOwDwEH3vAoazbSd2GL+/mleDYLvQFjgSLe4Uy4LC9B2iq8BwlCU4AWGdqU6FTLT8
-	NIwT+qqdSCEj9BKZ8+Gy6P8JHonOdqK+nP0VJESm6R+S2yrA/2BU6+eCTSZ84uqC+lGyslTUtqXaY
-	E4C5ALAyYphNm1+lGm+omRzomlSvdWA04hpuBE+XqIhdMcLnALGuyDvwUvuvLtRT25BlTlVtMKz1p
-	9eo7CYxA==;
+	bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=; b=yCExVxsBYb+LDnMnF9+FvwOUdS
+	XZgZKJodZlBf9/+XyB8GyvKibCJCxBzmrdv8xD2Zuloc67VkHIKc+88RURLTHf5dvzRwImPPRHZDZ
+	lqNR74CUaXQbJ/kmrRO56S7duShRabBaEUiGNGXJ2UljS8j3fyOC6hT4SCIeJIvf5xS06LJdq6IOF
+	mwLm7YbMQz7T6qhrDarz69oiK3KFTjCm9U24rVHTottaC+lLiHlaPUWnsXdHgFrTbttJeJITxCA7o
+	Wx4gGVjn1zgJWopZJ1Sp/zeMnsIqWy99WvhhPGX9k6sk3ra6cWXR0tZwWpAsE+9YzP8lE7VPdn+D0
+	jkMywLdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIvC-00000009VcN-1yUJ;
-	Tue, 15 Dec 2026 03:09:46 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xdJ68-00000009WRy-317T;
+	Tue, 15 Dec 2026 03:21:04 +0000
+Received: from mail-qv1-xf48.google.com ([2607:f8b0:4864:20::f48])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIv8-00000009VbV-3DsT;
-	Tue, 15 Dec 2026 03:09:44 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zx
-	ucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=Bb3huaHzkOhbGXb1p8
-	G5g8F2TNRleVjDG2vXvF4ceMXfD5ridRoWkbhv7/M5TSuHUNJ6MLyFoC6g84fP0g
-	TPjFZ/Plcmq2MMCv2mOwGKgG8EpDfCV4bMLvrGqCniyEko70zNJpIh8E7CiIiVr1
-	a4CgYGHc8+baoN7KAspOTB/6E=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3V6FbryBrWWIZPw--.43074S2;
-	Tue, 15 Dec 2026 11:09:16 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Yong Wu <yong.wu@mediatek.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: iommu@lists.linux.dev,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iommu/mediatek-v1: clear m4u_dom before freeing domain
-Date: Tue, 15 Dec 2026 11:09:15 +0800
-Message-ID: <20261215030915.276361-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xdJ66-00000009WQT-13xU
+	for linux-mediatek@lists.infradead.org;
+	Tue, 15 Dec 2026 03:21:03 +0000
+Received: by mail-qv1-xf48.google.com with SMTP id 6a1803df08f44-923e8c7d8ebso3119026d6.1
+        for <linux-mediatek@lists.infradead.org>; Mon, 14 Dec 2026 19:21:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797304860; x=1797909660; darn=lists.infradead.org;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=;
+        b=OuEQE2J0ESKJ9KyJMCjVF82+2WniBtAh1belei0ZyFzmRtb1nOXO2TURf/Q+ztY4Ls
+         kQUgXJZG0tJX4ziEmBXz9PrUALwllKleTzA3yIMu9opcQIc3u9kIw5DOLYYAIp5LamyX
+         2LsyAquATUTugxm+VSyDv2EBnKcm+wSmD4Ow8cs09dN79HVc/N1oFRKF0HHZ5HeGEexG
+         B3+8d+H1QY+encVSMKJvEiic3RWRu7S7GgFumegvZEePAJgzfFXoBHGbQQ2MixAZ7CtG
+         k44L/MYkRm6uTxFHWjL4Ds/z7/9/tKmLTJSU/stsDwkHp9H8kfnO4A5k3MgjFjrC50QZ
+         MsJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797304860; x=1797909660;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=;
+        b=QiOgnnUw5K76y9R3YYRKLTvO1q8IkZLwEnvLf/lJJlzJDZfKQBBILdtYGqFczfFg6o
+         z9Pt825MCDnhEw48ZLfW92Z/6K8gCO8P61NPqRRPlzxg/Aey8UjR4AQjv8+4Rlh7asX6
+         DWRFLo35dvx8DMi63jIv7a/nIxD5PxLGISRkbVW3iP2yyYvB5SsVVm6fnPoggFIoTC87
+         37i9CL5fsr8Dxo/JVX8q8H5VXjDKCCnNbizXrsw+FOaIydQwfoIZzOxHnuRDqkDOB09M
+         Ljiz77a5UlrAKoCryjA0CHqYY3fTHUH4NINjYxuKaRKBQHWFaU8KDjJ1Q48KFno5Ya8K
+         XABQ==
+X-Forwarded-Encrypted: i=1; AL+hErGX3gXlO9vz53Hk09x6jW0fDIQ7ZVhMBAB/jSfofnD8mZ99q94PwSn2euDQDaYpfz2yLSDh9P8r5tPu7WA8bw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ThZyGn785numtsF2NTUyHTCdLq09JeeSpUt2tpyFeOqJlZZpR
+	MB8IE4R7xIbFmBn9kK2DdIWJpyjFaBz7+nQxQHkMTRxaauL6RAXBFIoIoxvjtXdO8kWH4waF5LS
+	sI50wS46hEA==
+X-Received: from qkf15.prod.google.com ([2002:a05:620a:a20f:b0:94a:efd:c4d7])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2984:b0:94c:b1d0:3be9
+ with SMTP id af79cd13be357-94cb1d03e36mr67151785a.32.1797304859926; Mon, 14
+ Dec 2026 19:20:59 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:20:59 -0500
+In-Reply-To: <20261207013537.329845-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3V6FbryBrWWIZPw--.43074S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWUGF1DAw17uF1xArW3GFg_yoWxJF13pF
-	WUGFsxtr4UJr18AFnrur47u34Fqrs2vFy7Ww15Kan3Wry3KryqkanrAFyFkFyIyrWxCw42
-	qr45CrZxur1jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jACztUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9x3leWsgr10jNwAA3b
+Mime-Version: 1.0
+References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+Message-ID: <willemb.16d57a3650fc6@google.com>
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
+From: Willem de Bruijn <willemb@google.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_190943_178689_8BEDA5E7 
-X-CRM114-Status: GOOD (  18.80  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261214_192102_302568_A8FE8C06 
+X-CRM114-Status: GOOD (  26.66  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,173 +95,116 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_iommu_v1_domain_free() frees the page table and domain without
-clearing data->m4u_dom or synchronizing with mtk_iommu_v1_isr(), leaving
-a dangling pointer for fault interrupts.  It also dereferences
-dom->data for domains that were never finalized.  In addition,
-mtk_iommu_v1_attach_device() modifies and publishes data->m4u_dom
-without serialization across client devices sharing the IOMMU, and
-mtk_iommu_v1_resume() dereferences data->m4u_dom unconditionally.
+Christian Marangi wrote:
+> This small series adds calibration support for Airoha AN7581 and
+> AN7583 integrated PHYs.
+> 
+> The calibration logic is quite big so I decided to split
+> the driver from the mediatek one to keep things organized.
+> 
+> Minor change were needed and just additional symbol to use what
+> is common between mediatek and airoha PHYs.
+> 
+> I followed the naming pattern of mtk by calling the new source
+> airoha-ge-soc and related config.
+> 
+> The calibration use lots of static table and software calibration
+> at runtime instead of using efuse to calibrate.
+> 
+> There is one pecularity where some register and calibration needs
+> to be done on port0 first and then with the related port.
+> 
+> This is O.K. as port0 presence is mandatory for the functionality
+> of the integrated switch and it's assumed to be always present
+> on the MDIO bus.
+> 
+> MAINTAINERS is updated to reflect the changed code.
+> 
+> (this was tested from a long time and also verified by Airoha for
+> correct order of calibration)
+> 
+> Changes v7:
+> - Readd missing patch for __mtk_tr_write
+> - Better handle EEE
+> - Better handle master-slave config
+> - Better handle locking on trasformer selection
+> 
+> Changes v6:
+> - Fix deadlock with phy_package
+> - Lock the bus when using the MMD package OPs
+> - Better clear and handle cross PHY register
+> - Fix non negative offset in calib table
+> - Add imply for Airoha SoC DSA driver
+> - Fix wrong documentation description for function
+> 
+> Changes v5:
+> - Add review tag
+> - Add additional helper for phy package
+> - Use __phy_package helper instead of phydev_p0
+> - Better use lock and unlock for phy package
+> - Configure base address for the phy package
+> 
+> Changes v4:
+> - Fix typo in Kconfig
+> - Prevent out-of-bounds for zcal_ctrl
+> - Protect concurrent rext_sw_calib_done
+> - Validate port 0 presence for calibration
+> - Correctly set shared local variable
+> - Use phy_package_init_once for shared tables
+> - Better handle early exit restore
+> - Better handle phy_select_page
+> 
+> Changes v3:
+> - Address comments from sashiko bot
+> - Apply review and suggested changes from Airoha
+> - Rebase on top of net-next
+> 
+> Changes v2:
+> - Split header register patch from cal_cycle part
+> - Fix missing EXPORT_SYMBOL_GPL
+> 
+> Christian Marangi (7):
+>   net: phy: mediatek: export __mtk_tr_write
+>   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+>     header
+>   net: phy: add additional helper for PHY package
+>   net: phy: mediatek: split Airoha code to dedicated source
+>   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+>   net: phy: mediatek: add calibration logic for AN7581
+>   net: phy: mediatek: add calibration logic for AN7583
+> 
+>  MAINTAINERS                              |    9 +
+>  drivers/net/dsa/Kconfig                  |    1 +
+>  drivers/net/phy/mediatek/Kconfig         |   23 +-
+>  drivers/net/phy/mediatek/Makefile        |    1 +
+>  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+>  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+>  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+>  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+>  drivers/net/phy/mediatek/mtk.h           |   16 +
+>  drivers/net/phy/phy_package.c            |   59 +
+>  drivers/net/phy/phylib.h                 |   78 +
+>  11 files changed, 2686 insertions(+), 531 deletions(-)
+>  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+>  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> 
+> -- 
+> 2.55.0
+> 
 
-Add a mutex in struct mtk_iommu_v1_data to serialize
-mtk_iommu_v1_domain_finalise(), domain publication via
-smp_store_release(), resume register restore, and clearing of
-data->m4u_dom in mtk_iommu_v1_domain_free().  Call synchronize_irq()
-after clearing data->m4u_dom before freeing the page table and domain,
-and guard the ISR and free paths against NULL pointers.
+Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+drivers/net/phy/phy_package.c (missing return value descriptions), which
+failed the kdoc and contest gate checks, and repost as v8.
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Also, you have 22 outstanding patches on net-next, above the limit of 15.
 
-Fixes: b17336c55d89 ("iommu/mediatek: add support for mtk iommu generation one HW")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v1 -> v2:
-- Add mutex data->lock in struct mtk_iommu_v1_data to serialize
-  mtk_iommu_v1_domain_finalise(), data->m4u_dom publication via
-  smp_store_release(), resume restore, and teardown clearing.
-- Pair smp_load_acquire(&data->m4u_dom) in mtk_iommu_v1_isr() with
-  smp_store_release() in attach.
-
-v1: https://lore.kernel.org/r/20261212040240.44448-1-junlin_0118@163.com
- drivers/iommu/mtk_iommu_v1.c | 49 +++++++++++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
-index 66df5bb67..6dd374a50 100644
---- a/drivers/iommu/mtk_iommu_v1.c
-+++ b/drivers/iommu/mtk_iommu_v1.c
-@@ -19,6 +19,7 @@
- #include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/of_platform.h>
-@@ -109,6 +110,8 @@ struct mtk_iommu_v1_data {
- 	struct device			*dev;
- 	struct clk			*bclk;
- 	phys_addr_t			protect_base; /* protect memory base */
-+	/* Serializes m4u_dom finalisation, resume, and teardown */
-+	struct mutex			lock;
- 	struct mtk_iommu_v1_domain	*m4u_dom;
- 
- 	struct iommu_device		iommu;
-@@ -204,7 +207,8 @@ static void mtk_iommu_v1_tlb_flush_range(struct mtk_iommu_v1_data *data,
- static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- {
- 	struct mtk_iommu_v1_data *data = dev_id;
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
-+	/* Pairs with smp_store_release() in mtk_iommu_v1_attach_device() */
-+	struct mtk_iommu_v1_domain *dom = smp_load_acquire(&data->m4u_dom);
- 	u32 int_state, regval, fault_iova, fault_pa;
- 	unsigned int fault_larb, fault_port;
- 
-@@ -222,8 +226,8 @@ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- 	 * MTK v1 iommu HW could not determine whether the fault is read or
- 	 * write fault, report as read fault.
- 	 */
--	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
--			IOMMU_FAULT_READ))
-+	if (!dom || report_iommu_fault(&dom->domain, data->dev, fault_iova,
-+				       IOMMU_FAULT_READ))
- 		dev_err_ratelimited(data->dev,
- 			"fault type=0x%x iova=0x%x pa=0x%x larb=%d port=%d\n",
- 			int_state, fault_iova, fault_pa,
-@@ -262,9 +266,9 @@ static void mtk_iommu_v1_config(struct mtk_iommu_v1_data *data,
- 	}
- }
- 
--static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data)
-+static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data,
-+					struct mtk_iommu_v1_domain *dom)
- {
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
- 
- 	spin_lock_init(&dom->pgtlock);
- 
-@@ -298,9 +302,22 @@ static void mtk_iommu_v1_domain_free(struct iommu_domain *domain)
- 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
- 	struct mtk_iommu_v1_data *data = dom->data;
- 
--	dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
--			dom->pgt_va, dom->pgt_pa);
--	kfree(to_mtk_domain(domain));
-+	if (data) {
-+		bool need_sync = false;
-+
-+		mutex_lock(&data->lock);
-+		if (data->m4u_dom == dom) {
-+			WRITE_ONCE(data->m4u_dom, NULL);
-+			need_sync = true;
-+		}
-+		mutex_unlock(&data->lock);
-+
-+		if (need_sync)
-+			synchronize_irq(data->irq);
-+		dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
-+				  dom->pgt_va, dom->pgt_pa);
-+	}
-+	kfree(dom);
- }
- 
- static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
-@@ -317,14 +334,17 @@ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
- 	if (mtk_mapping->domain != domain)
- 		return 0;
- 
-+	mutex_lock(&data->lock);
- 	if (!data->m4u_dom) {
--		data->m4u_dom = dom;
--		ret = mtk_iommu_v1_domain_finalise(data);
-+		ret = mtk_iommu_v1_domain_finalise(data, dom);
- 		if (ret) {
--			data->m4u_dom = NULL;
-+			mutex_unlock(&data->lock);
- 			return ret;
- 		}
-+		/* Publish domain after pgt_va/pgt_pa init for ISR readers */
-+		smp_store_release(&data->m4u_dom, dom);
- 	}
-+	mutex_unlock(&data->lock);
- 
- 	mtk_iommu_v1_config(data, dev, true);
- 	return 0;
-@@ -620,6 +640,7 @@ static int mtk_iommu_v1_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	data->dev = dev;
-+	mutex_init(&data->lock);
- 
- 	/* Protect memory. HW will access here while translation fault.*/
- 	protect = devm_kcalloc(dev, 2, MTK_PROTECT_PA_ALIGN,
-@@ -751,7 +772,11 @@ static int __maybe_unused mtk_iommu_v1_resume(struct device *dev)
- 	struct mtk_iommu_v1_suspend_reg *reg = &data->reg;
- 	void __iomem *base = data->base;
- 
--	writel_relaxed(data->m4u_dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
-+	mutex_lock(&data->lock);
-+	if (data->m4u_dom)
-+		writel_relaxed(data->m4u_dom->pgt_pa,
-+			       base + REG_MMU_PT_BASE_ADDR);
-+	mutex_unlock(&data->lock);
- 	writel_relaxed(reg->standard_axi_mode,
- 		       base + REG_MMU_STANDARD_AXI_MODE);
- 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM);
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+pw-bot: cr
 
