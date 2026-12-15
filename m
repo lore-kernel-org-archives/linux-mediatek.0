@@ -2,118 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04051606A321
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 18:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CE1606A321
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 19:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0niUjWMs;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0xEbgLu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cFJo9BVg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVDhJtaQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=; b=0niUjWMsB08/Aj
-	vVrphEtsuqZBthg+IuIHRSBBq8X1tWTLlHPo/XZWDEeuO0xiaxLJIPdamikQOGzartx6P4EeegFyr
-	E2YCEoxEnuRv41Dar3498DJ3z3cxxIPy9HqRETt5M7P5s37K1WLJW/srGGNF+68hge7N+u2XQrQ8Z
-	LEIqGndzh8qAtBXBL1NTka+CLGTXqfHJ3q9qzc0wI5uewLkMSQMz09GZzT/JjEq+Q7l7Zz/w58ll8
-	NWCFZWE7DQLFbt3Hxg9vTCSwEx0AnrDtondhsgaQMoUpsB8Od4lCBv8jJZJL9RUPktIBCcGglYrZG
-	sRzHbcsI8sFTVspIhZmQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GMBHfQVtj9vDmC+B4xGXT7D01tAjvdOeHq5F4TmbE3U=; b=cFJo9BVgVaz2w2veIGSwCCmJNS
+	WW66aXkinESumHgTC4e1Ia6UPjQBxAyfNXGUeOmH82W0JTP1DvQAPKjshC3f1dfXiYKlRc8xR/UuW
+	L9F70EuAUh8KiK+zxreAVo+nF1GgcsDO9uTaaWCCgwF7E7zPJ1hQsiUCdYA/Y0J3VndO30sW6/bGG
+	uU6SByd8p+h32ytKYKR1TeKri6rm/nC4uSfLObgJdxffiV5iwNG3uN0MY0d7UZgkVn0V0rnoGnuZK
+	pu2fnYLnYuXPRA6XoXkMWMtOYWoyBJzoq1LxWd159aYHzqfg7GnHxH0FfPPvvN4nbz1K9gkVWr8UM
+	Dk3/pQkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWyh-0000000BM3v-2Be4;
-	Tue, 15 Dec 2026 18:10:19 +0000
-Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
+	id 1xdYb6-0000000BW5y-3Voi;
+	Tue, 15 Dec 2026 19:54:04 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWye-0000000BM3H-2maI
-	for linux-mediatek@lists.infradead.org;
-	Tue, 15 Dec 2026 18:10:17 +0000
-Received: by mail-qk1-x732.google.com with SMTP id af79cd13be357-94c71ef500aso78059385a.2
-        for <linux-mediatek@lists.infradead.org>; Tue, 15 Dec 2026 10:10:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797358215; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dfkSbK+G0dOybLdnWoZiAoheaZTCITE2NQI6vjE1ftGf/OcmmwZ+Da/DvvYKJmSSLq
-         Kys0dL0I0rN97rjKksSP1S3qertSoD1qT2lrnxUJgbEoBxWrGSFz9/hJHSdHb0Zb3DDg
-         Gy1D5HxdB1aiC2Tz8qJ6cc5Fx6ZVISfDfvEEQiPUOurDPp0jpPsvGrZ2ibnmNt8KwUus
-         NmcLSD01kr70OyNFSd7e71vbImh6aRg87Tq9gHqlxjqtGD9WomD4CJqnCpbM7RNdGgZL
-         Tii17XDyHpjv+zjX2kpEwD0W9w/stSdNZW5puLL6Pi0kv/7r/0bnPM5+p0siwj1DCxs6
-         BH1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
-        fh=JcWExelOpGT11/H7MrYOf0c768mZCxzBpFeRFQwNvsc=;
-        b=Ob6FYEY8YNoIOZhbAr9isPsLlPMaoHtt31gh+XvbUfqtgXdibuGnNmP9DXpyoUUiSU
-         K8LCLY6kBGyHPdM0mXSAv1QuBK7JPPr61CEjnFwStU4LIj2jI1wh9rzeBf7n76Bs0ULj
-         nEfPXEdZHTA1JiLzyrpMiiouT9yyvr9I2pTFHK9L8IUsUtOEZcoXC+opGBWjPMJjAqN8
-         pJfVdcvw55dvfQwTXXF+d5BZAJLqqyPUqa79LX7WEcEKG/8RLjADMh1oWygKamkaNPAa
-         UwSvZ1BwX/5gs2KuyhgD+CvbCBqlh9DL4kwumxdZtTXHIc2YI+LHx6Ir9ytbRhWkfdg+
-         UnIg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358215; x=1797963015; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
-        b=t0xEbgLu5ogi4CDoSCW8ethmTwjJHTXqtL+gXnA/OUZYkwtBBAfp67dbj3q3mFpUV5
-         GEidEt51ee6e+Lk0FRtdCYmxsYDGSyxMmmXT7kCkqi3Gk2gHDYO3SNKE421LYHmND/qG
-         Hwpr2wTelRYrdDm2g6up7e48yftgHHAvU+l5fp2qpIB2TEUCHfs8+eK1I8R4+cAmDmyk
-         2f2QbPZo5zlr4JB6ECLmn+ofDYo1ISHPlgVgPxXOgYDAGzXF7Jc3BH8vmWnpBWcFpMm1
-         XpAbsCHF7RO3Vt38QPzaT5e4nwWOuWm3BDc9FIZ3aSgaWh7kDlesenKe15twOEhZtHEd
-         Wenw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358215; x=1797963015;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QPYB6z0PRn87296GUwGvXTeeBsaDtu8TUEIk3OwO8ds=;
-        b=u9zL8LbxnntoNOYziTk6+m9a09KnotXznWSvLIjTB4U+QzO47goFHKtWLu+dVSbBRX
-         02gBqxB0zVOUB+AuTSqx30VXER6aWvE963i02ogjYdN4bZT1NJ1l0XTNnPdHA+lCfCEs
-         35ksAPca1tq1pAWIMg/O4ESqpVvXN/o0KGMiGIGtzUe9oirMJECE3OzFseNli90nZokq
-         0l41KEzG9sfZYevzzozL3S9UPaT6cCUWo2uGxXgsKHG3RiS9bO4LKbwFmJW6EuVJ6hrY
-         QmOLX17W2nJYbPxhfnInSbiXM+P5R30AqUjgVSOD5+8kawegibNiXHvlxuBh6syhFVCz
-         EiSg==
-X-Forwarded-Encrypted: i=1; AL+hErGlJ5EjdDIy2Cda1diC1Tviifq/6VcHxextgoGKWCZeWsAfxASon93E+B2BuoX87g9Cyn7TT8zbYHS0dBQmwQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlB/BxVeQSFfjsx3fU40pZdiiWWvmpM3oQfdwY+VWrA793qf5t
-	7uF0M3/USLBJW6E66RjatbGfw82fy6inXzPvny/eW4n0Zf8jycs/PZ2+tmUvajWXFQmF4txVFOm
-	4JnwLTxU27vIrsC23jr3H4LHMD9gOsSc=
-X-Gm-Gg: AZFdTZfRsZ/DP0vZTmPXUsuErxOGc6UrWrf02kudg7GgRIUXux6UDLHsPrv/V5Tqy+l
-	HVlXJuE3V41vonM4FBqhjtJDkwANELoWEvjmgJOXhxyoWn+WNb7ovUY24/l2gcYTN6UBPPTKozY
-	bnBQYvfWicsVXcw4eQN9SgzMC+3Ih8ra7zLorB8g2v6lqCwzl28vx3n5Mp8PoRa6z8f3/dyEVeD
-	nda18ossZMqebHA0gWsR3asSpd3gHY3uh9Njg+7NWe72MUFs5RoclSz82SXFt8I/QcRY5bCDGnt
-	MifNKdFZ/mf9uPfrdES7+gg+J0Yv5YwiGvvZ2VYJTgdlisT+LjV96DSNaLbUSYMDZQ4vMJ798GJ
-	l7rrlWTPqnPUdNyxZuGX1zfeP83onY8hInB31w506SrlSdzjpMdY1PB0=
-X-Received: by 2002:a05:620a:4505:b0:943:e946:8c6d with SMTP id
- af79cd13be357-94b00314657mr2031829385a.72.1797358215157; Tue, 15 Dec 2026
- 10:10:15 -0800 (PST)
+	id 1xdYb5-0000000BW5e-17P3;
+	Tue, 15 Dec 2026 19:54:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B4B84414AF;
+	Tue, 15 Dec 2026 19:54:02 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797364442;
+	b=LvQXM3pHUqiJJJV0F7qeT9+Zo4/V+u+GQgujguLP1GdtE8nd/zcKHr0qdnVslYGHhLXh
+	 d/+pqXEHFjl5Ba57q8ZkKMU9L778mjxAs1pmCYnJ7YHkY7gohTgl4lCypbvIKSaT5k15I
+	 XGomtICpShENvWbKLehuJsDMOVecZRl8dFBTocmcl0QkgvyQnPZerPbGDuHO8O0QiKs75
+	 iVf8uJ70d8WD3d7NqJPwo6UJj89HvTVURNyPISvSUel9M7DnNDxiWykc8AZox86QLmE9r
+	 pCJeBEuFWaEN9xZeoVvHIoQC/4ipUflJcdm/cX3iryic4D+qzLhJjiN5hQnNzkqs/nw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797364442;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GMBHfQVtj9vDmC+B4xGXT7D01tAjvdOeHq5F4TmbE3U=;
+	b=etjwVjvY41rB0MmUFAeuABKJNLX1ndjias2ucB8yPOB8IsFGae5+IJ///nj4kWVeiutR
+	 qol9VzGvKJ7iU6GnOL2pVhqcj0uB5wO6qZLLAYI6XHFIaYTdvszh9CV2ArLxTPw/1jyL1
+	 5zwOrLUBKLVvbQhFFQJS6jPWAWG89mamb1oKCLQlXuUPtInWXWILgrcrsMGIYrouINV3A
+	 DBLfQOSUZPe4fOg/c1/eBYqJhl2xAUGhSg4m5lBZ2dBYpo2UyxUv44e9yT1adgw7VqsV5
+	 vrZisSEIpe5HavddEDMFTX6IN7BrzwEhCLh8nT+MDTIyUBp/V2fxYPZjClPdVG+ArEA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 04DD01F01565;
+	Tue, 15 Dec 2026 19:54:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797364442;
+	bh=GMBHfQVtj9vDmC+B4xGXT7D01tAjvdOeHq5F4TmbE3U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oVDhJtaQRug9LVbKFnuhKXX9J9q7VRabDBWEPhuqmUvwWr0YRY+j9uvYraY5o6Fj9
+	 QIBIiidvLMOWwbZt/BifX7eOAiqnzuq4LtfSP+9hona1rqeDtP4RFGc6YoTmboRAtq
+	 GwrEkvlyW+Nk1m3ipSgp/wG3I6uV2mL2CJ8aqkc1kF6NEpKDdxOzDbZ+6m/iImmGWa
+	 X76GEWrJSn4UodCFOiEeG5BA7zCTa6Leya5oXHYzxW2UJg70phRz1hPVob9BltciUZ
+	 vZFBtigihja+dSLzNtXFzyysV5FoEuMeAZHido8j+LIJ6ftqN0yUpxaJk7WXrWvFOI
+	 MihXbQccgS6TA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 862E75430E;
+	Tue, 15 Dec 2026 19:54:01 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 21:54:00 +0200
+Subject: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261129014745.3375923-15-akkun11.open@gmail.com> <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
-In-Reply-To: <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Wed, 16 Dec 2026 03:10:05 +0900
-X-Gm-Features: Aa3M54phskGHR5hJ_avnYX5sRs-bHJn9FGUUcVOW9WtTwIlpHwXb2bECodjWnyI
-Message-ID: <CAKr_iV67e_dtOh3KG4XWSKCPqoqyE3bWqaq0PyvZgEOsBf3KGg@mail.gmail.com>
-Subject: Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs
- after common probe migration
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: angelogioacchino.delregno@collabora.com, bmasney+clk@redhat.com, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, jbrunet+clk@baylibre.com, 
-	krzk+dt@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com, 
-	miles.chen@mediatek.com, robh@kernel.org, sboyd@kernel.org, 
-	wenst@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_101016_702805_B1FEBEFA 
-X-CRM114-Status: UNSURE (   8.92  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NTXTNTcyPd3Nxk3UQLw0RjMyPLZEMTUyWg8oKi1LTMCrBR0bEQfnF
+ pUlZqcglIv1JtLQC31Z6VbAAAAA==
+X-Change-ID: 20261215-6572-mmc-a81a3629c145
+To: Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Wenbin Mei <wenbin.mei@mediatek.com>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797364440; l=1736;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=+cmjTcDbGU2bKD29312zZqi20hNeMFNPfFpX6uSOwtQ=;
+ b=S83mlRdbAVZkF2XqVeY+gCEUhsPieiz34THkcaQnhx9W3o6WHVGDEBKjFTC+yAArsRaxVucCj
+ yguX05yJ8FJCu3cmj7RwFU0FKsRyAD9TsQPFAcYsu3GjEUy2fxmfCO7
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,31 +114,75 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: rva333@protonmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 6:56=E2=80=AFAM Ryan Brue <ryanbrue.dev@gmail.com> w=
-rote:
->
-> On Sun, Nov 29, 2026 at 10:47:26AM +0900, Akari Tsuyukusa wrote:
->  > Migrating the MT8173 infracfg clock driver to the common probe/remove
->  > helpers stopped using CLK_*_NR for onecell data allocation, causing
->  > a out-of-bounds registration due to an missing dummy slot for ID 0.
->
-> Tested on MT8173 (Amazon Fire HD 10 2017): v7.4-rc5 with board patches
-> and the mtk-clk-for-v7.5 tag merged in, KASAN on, two boots each way.
+From: Roman Vivchar <rva333@protonmail.com>
 
-> Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # MT8173, amazon-suez
+Add compatible string for the mt6572 MMC that is compatible with the
+mt8135 IP, but doesn't have a source_cg clock input.
 
-Thank you very much!
-I've added your Tested-by tag to my tree for v2.
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+This change was tested on Lenovo A369i and a few other devices. eMMC
+successfully reached HS200 mode, while microSD also correctly
+initialized in SDR104.
+---
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+index f2687a1f4812..129a332c93b4 100644
+--- a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
++++ b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+@@ -30,6 +30,9 @@ properties:
+           - mediatek,mt8189-mmc
+           - mediatek,mt8196-mmc
+           - mediatek,mt8516-mmc
++      - items:
++          - const: mediatek,mt6572-mmc
++          - const: mediatek,mt8135-mmc
+       - items:
+           - const: mediatek,mt7623-mmc
+           - const: mediatek,mt2701-mmc
+@@ -257,6 +260,22 @@ allOf:
+         reg:
+           maxItems: 1
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6572-mmc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: source clock
++            - description: HCLK which used for host
++        clock-names:
++          items:
++            - const: source
++            - const: hclk
++
+   - if:
+       properties:
+         compatible:
+
+---
+base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
+change-id: 20261215-6572-mmc-a81a3629c145
 
 Best regards,
-Akari
+--  
+Roman Vivchar <rva333@protonmail.com>
+
+
 
