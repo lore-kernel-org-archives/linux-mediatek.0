@@ -2,73 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383DC606A324
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B89606A33F
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iiSenS+y;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/A/Qxpz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hWLt5dj/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YSnR6uCFAB9VvqkBH/EGhfzewN53yYHndv88o9pClys=; b=iiSenS+y8OGjgT
-	mOQXeKuTUa0MSCfwCEJQkRVa5w6/kXP4jIvVpekOi6xv3aU+1Fb98jnx/yRYb1nKAOhio9SHXokCb
-	7nWE0Ph3ShE3n6SQioIqJ8RkuBw4cgbIZ1Y4hYJZwZRVcvo8gJ2mqoPVQBLF2WGYxDjZkk8QAgKfQ
-	Q75mQ19DUmhmZ/qctCq56ZCHPVdTMSbO0t4oJ/g47E1TYwiwr58afbSNbLoLOw2Mc81S/qq1sJMs5
-	WJnKMD4VCOkXMX1TS6LqvIPudhamERwwlIWexdN3tWrnVeuTl3DuLzwG+cNyZ8M4trTpLXvEDjQ8y
-	VL8bIVb0ov5xffzyhO0A==;
+	List-Owner; bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=; b=hWLt5dj/voaqEG
+	Xh7JQihwoPcM0Aiz1W4/GaVBInP3tGLnemJ07D8e66rG31/KW49LtkjqDwVp2jNbtOndrjIY71D4C
+	D4Dz0GMujWdvc7+YJe9hV0py+6bpqukTAtoUS8/FgePAxEIaMt6rbKuYtduKggZmYAWsu0cx3Z6kA
+	LbSkPlZvLNulT/jCTMnPNzoe63cUpUDBc0sHV00VDfdRWvql9GPbF84RrxL6wumoTh7aJNtyJ4poN
+	t1ARn+W8BHQUN3ywtY53XJJ8qRaWAv8FlYOljc6n5Dhw3yIrnSI2jHTLRXDFXaNZFXTHpk5U6B6hd
+	eFrY9RcB+zi3TrS03FwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmLJ-0000000DPCm-2Ea9;
-	Wed, 16 Dec 2026 10:34:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdmLu-0000000DPQs-1jv0;
+	Wed, 16 Dec 2026 10:35:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmL9-0000000DPAZ-1veT;
-	Wed, 16 Dec 2026 10:34:39 +0000
+	id 1xdmLo-0000000DPNj-2NQ2;
+	Wed, 16 Dec 2026 10:35:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 800B562744;
-	Wed, 16 Dec 2026 10:34:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1321F00936;
-	Wed, 16 Dec 2026 10:34:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C779462751;
+	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
+	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417270;
-	bh=YSnR6uCFAB9VvqkBH/EGhfzewN53yYHndv88o9pClys=;
+	s=k20260515; t=1797417311;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=b/A/QxpztcUc1pC+9v9jFsrMJXOJtiS+gWRxHcX6fuO6uW4Nchw1jAMJz83qMzODb
-	 qoeUmRLLK7AqV2MahzGNGKZCdaTHqzkHe3nM9Sm1CIYWqZ9lASNbX8S53u9NIUa5UK
-	 CMkb5gpe6mI+njkHRwTd3MrtzkLCprBgeAUaJRFtG+PdCqW6F/CKuH61QzfSac/xc0
-	 YRxDdOo78fwiIHul+DcBWOBrHsA8ZU4VGjVsXsf0dlDXcaL4qvyc6sILr71Z+r8Bwa
-	 JP8UoDHt6EVSxnPAV9fY75yuFYkl2UtxE6Ujg2vYqdcMqWLajEjanu5LwMHUVm9VUR
-	 8doQMN0jCx4Kw==
+	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
+	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
+	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
+	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
+	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
+	 aL4/D1DVfXGig==
 From: Mark Brown <broonie@kernel.org>
-To: Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-Subject: Re: [PATCH 0/4] ASoC: Do not leak allocations across card rebind
-Message-Id: <179734528388.5619.17744450962983987120.b4-ty@b4>
-Date: Tue, 15 Dec 2026 14:34:43 +0000
+ Leilk Liu <leilk.liu@mediatek.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:27:25 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1804; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EeeGF8gIltfPAu+LM+gg0UOSALEO8UWZ8NFCBt7SxIw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMg1ZkrzZ0vV5HH49f30pTPbVy7L4pPNBxz0vcJ9Iv
- +TY0WfbUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgImsKmFk6Lu3JeFf7exu5uQ3
- 7HMXp10Rqapl0c5fHc+k2LzzdO5jOYb/CdkpjbFdB3Y90//Iw8Tzb9XigztnGXWvfb9nYdjFwnV
- LeAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
+ SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
+ 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
+ kAgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -89,30 +88,17 @@ X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 23:11:56 +0400, Arina Kharlamova wrote:
-> ASoC: Do not leak allocations across card rebind
-> 
-> These drivers allocate memory or get a supply with devm in a
-> callback that runs on every card bind, so each bind adds to what
-> stays allocated until the device itself is unbound. Move the
-> allocation to the device probe, or release it in the matching remove.
-> 
-> [...]
+On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
+> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/4] ASoC: adau7002: Allocate private data in platform probe
-      https://git.kernel.org/broonie/sound/c/1b3b667b0aa3
-[2/4] ASoC: codecs: mt6358: Fix Avdd supply leak across card bind/unbind
-      https://git.kernel.org/broonie/sound/c/82dd26795dfe
-[3/4] ASoC: codecs: twl6040: Allocate private data in the platform probe
-      https://git.kernel.org/broonie/sound/c/99dcc6779d2b
-[4/4] ASoC: ux500: Do not allocate the DMA data on every DAI probe
-      https://git.kernel.org/broonie/sound/c/6198cae2959f
+[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+      https://git.kernel.org/broonie/spi/c/7abc43161585
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
