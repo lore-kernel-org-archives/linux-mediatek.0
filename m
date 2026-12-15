@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647D0606A334
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 12:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB27606A322
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q7LNEm7B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9BYojIg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RArQYhvu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwL6ensv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,95 +14,99 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=; b=Q7LNEm7BF/dwIxyOh3uo2aOVsV
-	Rpe2im0SD/9ZIYvxaeKNfJuYSt+P6YR8G0wQULW406G7yPkKmprtMIkI8BaVDVAwmfUS42My5THEb
-	wt9YxUjP3sqlwapgoF1sLDvjVuQWfRfFbVXOoqinTjV42qLosDEFx5bEA0Q1H/Gj+uC6Jmc5PmN0S
-	w2O+scVd1NFbEyAXq52O+OFewkqQxfsxxzGnqiHzw4L1KJuFqKFLTCG20cbuSYjt2w2BR/5vcr1nx
-	m583gSnEiAD7H7j6j+CvAaSIAB/cEwY/ZVlqs6HW6SWUPjVl9dJJO6ZOT/CBfONdqRsHPO+utthc3
-	zI3DRGiA==;
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=; b=RArQYhvuFTrxyJr4cmSl24YLYP
+	cozpZu/ubhdJe+/fEkoYeGCVaDSzykHtXyPRralvE2S9z/GMNN1j/0JePdUMW0X8vN+7rEiMB/gCp
+	hRUuIFOfPy23HcCknXmhlt2lgosU2S2rp+km1GAeUSesmA1fiZzp17EWmOc/lbdOqGSNI1sjrls95
+	AxJBEL2Z6mtTRPbEqn0qxV0koGO0Ck+p/hxL9jgV6RbZ39H+5TcMrMtACyUsLwTD937KnuSQG7vSi
+	2aFiuo5NWZZiPG3IlzIHnOD97j0tsv2vTwFDc4/wz3i13ufBsvq35AzjXLaVkhmTYGYqLxXXThQZZ
+	zdA6p1rQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRwt-0000000AXhf-01dh;
-	Tue, 15 Dec 2026 12:48:07 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdST0-0000000AbpV-0Fr1;
+	Tue, 15 Dec 2026 13:21:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRwr-0000000AXhR-1CTJ;
-	Tue, 15 Dec 2026 12:48:05 +0000
+	id 1xdSSo-0000000Abmn-1XOr;
+	Tue, 15 Dec 2026 13:21:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4919660A7C;
-	Tue, 15 Dec 2026 12:48:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 918856243E;
+	Tue, 15 Dec 2026 13:21:05 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797338884;
-	b=E3rBTwiGiD+XBFHETWU4qPqxJWDHbz/4fhKIEW7GVVwnMhkY2WBiUcvTbIlUoz3kyoGY
-	 fU1hfZ6rBmTSpoFNAh8HO6qV8xB3hgqyiqaMLOl87rzEm2J9WJPxocQs6O3Qd8X+j5EQg
-	 u44t0tWtZHkMOaRuisnpmSUbz2qmzOkX3plY4ZcbipqM+p2hVv6lJ0Nd5a3l7RA7Lsc6r
-	 SS7STLiKcLtWd0qo3Q/BmhGDcGvEByIiF5tUzPtAx8mpGhtb+QJXJDn1S+zaSgPtDUxhK
-	 nWX1N3ePjW0aYmG6GydviYMzvRmKd+EmjTXQE2o55BAdqfVji5cQ/pTXLb2ngh58eJg==
+	t=1797340865;
+	b=1kA8hGlGpFfTvVhxUTqE0Uvvye6jVqbqLnwbx/Xan5U9r+5THFn7pGJ5Zm7lkfKS0T0M
+	 C8LCKUftuWs8AU9fMyDJNYOTo4SXgiFTBBOHlJNquTYdah7HpbZeLYnJdvjKDJ192KTQQ
+	 e1Q+ocnI9mqt6TT5uNsSGWcMPqdm/hREcULcA41EUtqluurOr85JgXP9Xdi93cELtuyru
+	 TIRS1gsdto9HC2zmSWGumJpixy8/9HREJXbU0oplsnVgk7717jksXJqc5/+fuX0LH3pZY
+	 +5NrUVxV0P6CDFBtZWbiz9SNKILLb9Ea5hXcrUgK25/v2c45hy16PDTuwRX1ggwQPYw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797338884;
+	c=relaxed/relaxed; t=1797340865;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=;
-	b=vJqGwTm2yaSBzv0NYbpowTEpZ7arWOOflZgCfLj+86T5D8jm0jFystTpKZIpZ2s5F7L8
-	 v7+7RNQTRbF/dCS6TKJFnHoTFBW5syErpjNizYURlw17WrkiNM+LustETxNUqBZcPvUTT
-	 5xXuM9YvoyFZVr4S3i2JdfaXEhZeuriCyKCOlMCMAVuztR0s9QLvwplGcHTfCeA1b0xTW
-	 Zg/Fj8T8s/dk/wW8Qjgi0QkPic6RpLjkMkMf0snxfx+QzEFMVCIMW4e0OnvTdlMioZWh6
-	 R3/6hHZk9pSyKfGMl44a5cIorXP7pbukOOFjig7B/GBUeD22FJYKBe/qd4GTenPaHGg==
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
+	b=InxGXZD4GhNA7qZR8wwx4arzqeKteCB8OBriSRf5u97jm2hYW8+cech8V4fgtzIDQZpQ
+	 9FaYLhvmMpwrNjnDhnFFA6efEte59v23O0KGmpLB/uH2VlMdszjiH9lA0jCdzCwWtMAgN
+	 15s1LMN3HfvYcg+6358m9zmxyMdX9MAa9xtccyVDFJUkSV1wX01DinT9RpbVMtYUpgtxX
+	 R/HzvKJ4IJtEixNlEuGmEp8/aKhzcH0MV9QA6WVZKQkGapE96oi+UazlRx4jhkACa3UOx
+	 qVpmY5WAzFX1wzlDJTs2h+UYga03vo78OZsQr/DAUhIAj69TRalY9Q7sIUF2gXw4MRg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89E4F1F00936;
-	Tue, 15 Dec 2026 12:48:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 725DB1F01565;
+	Tue, 15 Dec 2026 13:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338883;
-	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=;
+	s=k20260515; t=1797340865;
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=i9BYojIgjSRgxNKsiBEr5AO52Xn850YVzGFOomPYmvdCP9c5ZQznfEqRaglOD/ukk
-	 rw0cCiOqBl656J0nT2NwjpGqMN/hBdGqshnxsku513Mbgk3i07s0ZoIII4sPGIX8Dw
-	 TbES7GzV5l6NxvPILEneMm++ertwvEAn9niW8tFaFafyAPH3EAs2/ThcDbjABOMWOy
-	 sLInL/k+DJvJaPPjskOOK+e2zUDF3zBnJCQ4o82wbpyB4qqjHzDw5qAinfJlodG1RF
-	 uskA9tY3EkOKHC4Bw9tRcBwhrKbfuX5DW1nddFw2emHPblGetJttRR1pbQSabSJaFf
-	 N80heHU2yOvbg==
+	b=iwL6ensvDkunWxlo0Zajz+a5DOz9lSBb3Q4Bn9+cHzAbpVJ86zw1ZrXD6T775te5d
+	 LnpSRWJeB58ZammIlYqNawzUIxSrY/zB9Qnk0iJAA03QdEZvfP7f2lio7K5xTD08En
+	 4BzEFTOyuTzggBu/8l1KWEvtfmveXMrK1QxS2O++exa8mFulC5wjhnLUir716fMIcU
+	 GEG7ObKUZEdFoQyX6EL10BykxyuOuA03B/8KXmSLOAbOJbn98nE5zGn6m+WVOI+Qyn
+	 Yk3y+1KxI+aSLq8k6Hyz0Oxibz05ffSRDvoy1XqiPkoSkdafnqiiMy2pLaV0MwGiqG
+	 RhtA1wDP2EqAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1FC2354133;
-	Tue, 15 Dec 2026 12:48:03 +0000 (UTC)
-From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 21:48:03 +0900
-Subject: [PATCH] rtc: mt2712: Fix year read back from 2028 onwards
+	by lkml.kernel.org (Postfix) with ESMTP id BFD4C54160;
+	Tue, 15 Dec 2026 13:21:02 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 13:20:57 +0000
+Subject: [PATCH net] net: dsa: mt7530: refresh port isolation when joining
+ a bridge
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-rtc-mt2712-year-v1-1-358af570a67d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1iK4OBqxgXMHS0JvykMxoI4
- e4OuvwW720QxVQiNMUGJh+NOo0ZdCrAP9vxIah9NvCZK2JyaMnjkPhKjKu0hqGsXH0JNTkWyNV
- sEnT5HW/3v+O7e4lPxwb2/Qu4ulk2cwAAAA==
-X-Change-ID: 20261215-rtc-mt2712-year-f46593f9152e
-To: Eddie Huang <eddie.huang@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+Message-Id: <20261215-mt7530-isolation-v1-1-d7a116ad41fc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBSE4VeRWTeQRLz1VYoLNSd6ShtLTiwF8
+ d2b1uV8A/8OocgkuBY7Ir1ZeA15mEuBVyTPn/93Q6CE/kTZxjtNKTOQZVqGMJNi9wOrbW2sqdQ
+ zNVWpFcv6GFJuKt2ZlrT3rhsdjuMLKNQ1g3kAAAA=
+X-Change-ID: 20261215-mt7530-isolation-0918e0ffd9bd
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Minase Ray <nemu1.2500.o.o@gmail.com>
+Cc: =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Wojciech Drewek <wojciech.drewek@intel.com>, 
+ Matthias Schiffer <mschiffer@universe-factory.net>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338883; l=2098;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=T8YIw63+X8kE3bIiN0sy6tlaU7k4p/a2Qg9O4+h/z6o=;
- b=Ag2/b805JB+97pWhv5HAyFpGPSh7u8RKfCGVNjf2PB+TYdZiqAGAbKRCTziQpEPfwaVy+pKwx
- Ax7be1SIftzAoaJvVebVm/uTBsZyyGx3/bpV9m5oFg0/l0EayrBQJOE
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
-X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
- auth_id=1884
-X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340862; l=3059;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=wNZZZO2g1KDAfScL5vBs2tgEUMETMT8dvfOnl4X3FH4=;
+ b=a9gQUQxLJTDnrH0VeeglLZVoahEgidgnahUR5DbhJFF2Yq0vdNoHY+mBW+yz26y2lNI/VsHPL
+ cjQbpY+7nSPD/JjINejdynTt6jVS+iPugb/Y1E+gZ1d1Gz8SfXOlBoU
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,7 +117,7 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: nemu1.2500.o.o@gmail.com
+Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -123,63 +127,81 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-The year registers hold the number of years since 2000 in 7 bits. Both
-readers add 100 before applying the mask instead of after it, so the sum
-wraps once the register value reaches 28.
+After two isolated ports leave a bridge, their cached isolation
+flags survive. Enslaving them again with default bridge port flags
+still leaves each peer out of the other's forwarding matrix. DSA
+does not include BR_ISOLATED in the flags it inherits or clears.
 
-For 2028 to 2097, tm_year ends up between 0 and 69. rtc_valid_tm()
-rejects that, so the time cannot be read. For 2098 to 2127, tm_year ends
-up between 70 and 99, and a wrong date from 1970 to 1999 is returned as
-valid.
+Read the bridge port flag on join before computing membership. This
+also handles a port that is already isolated when offload starts.
+Clear the cached flag on leave and update it under reg_mutex together
+with the port matrix.
 
-Mask the register value first and add the offset afterwards.
+I found this while reviewing the MT7620 DSA RFC with OpenAI Codex
+(GPT-6), which also helped implement and test the fix. In a local
+KUnit test in QEMU I attached two netdevs to a Linux bridge, called
+the driver callbacks to isolate both, detached them and rejoined
+with isolation off. With an in-memory regmap, both masks contained
+only the CPU port before the fix. With the fix they also included
+the peer, even after cycling port enablement.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
+I tested the same transitions on a WE826-T2 with the MT7620 RFC
+stack. I did not run networking selftests or test a discrete MT7530
+or MT7531.
 
-Fixes: 64823360a829 ("rtc: add support for the MediaTek MT2712 RTC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+Fixes: 3d49ee2127c2 ("net: dsa: mt7530: add support for bridge port isolation")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- drivers/rtc/rtc-mt2712.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/dsa/mt7530.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/rtc/rtc-mt2712.c b/drivers/rtc/rtc-mt2712.c
-index 2dbd51a00..85021a843 100644
---- a/drivers/rtc/rtc-mt2712.c
-+++ b/drivers/rtc/rtc-mt2712.c
-@@ -148,8 +148,8 @@ static void __mt2712_rtc_read_time(struct mt2712_rtc *mt2712_rtc,
- 			& MT2712_DOM_MASK;
- 	tm->tm_mon  = (mt2712_readl(mt2712_rtc, MT2712_TC_MTH) - 1)
- 			& MT2712_MTH_MASK;
--	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_TC_YEA) + 100)
--			& MT2712_YEA_MASK;
-+	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_TC_YEA)
-+			& MT2712_YEA_MASK) + 100;
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index d5a199293f78..9cc3032bc5fa 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -1539,9 +1539,8 @@ mt7530_port_bridge_flags(struct dsa_switch *ds, int port,
+ 		struct dsa_port *dp = dsa_to_port(ds, port);
+ 		struct net_device *bridge_dev = dsa_port_bridge_dev_get(dp);
  
- 	*sec = mt2712_readl(mt2712_rtc, MT2712_TC_SEC) & MT2712_SEC_MASK;
- }
-@@ -205,8 +205,8 @@ static int mt2712_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	tm->tm_mday = mt2712_readl(mt2712_rtc, MT2712_AL_DOM) & MT2712_DOM_MASK;
- 	tm->tm_mon  = (mt2712_readl(mt2712_rtc, MT2712_AL_MTH) - 1)
- 		      & MT2712_MTH_MASK;
--	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_AL_YEA) + 100)
--		      & MT2712_YEA_MASK;
-+	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_AL_YEA)
-+		      & MT2712_YEA_MASK) + 100;
+-		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
+-
+ 		mutex_lock(&priv->reg_mutex);
++		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
+ 		mt7530_update_port_member(priv, port, bridge_dev, true);
+ 		mutex_unlock(&priv->reg_mutex);
+ 	}
+@@ -1554,10 +1553,13 @@ mt7530_port_bridge_join(struct dsa_switch *ds, int port,
+ 			struct dsa_bridge bridge, bool *tx_fwd_offload,
+ 			struct netlink_ext_ack *extack)
+ {
++	struct dsa_port *dp = dsa_to_port(ds, port);
++	struct net_device *brport = dsa_port_to_bridge_port(dp);
+ 	struct mt7530_priv *priv = ds->priv;
  
- 	return 0;
- }
+ 	mutex_lock(&priv->reg_mutex);
+ 
++	priv->ports[port].isolated = br_port_flag_is_set(brport, BR_ISOLATED);
+ 	mt7530_update_port_member(priv, port, bridge.dev, true);
+ 
+ 	/* Set to fallback mode for independent VLAN learning */
+@@ -1712,6 +1714,7 @@ mt7530_port_bridge_leave(struct dsa_switch *ds, int port,
+ 	mutex_lock(&priv->reg_mutex);
+ 
+ 	mt7530_update_port_member(priv, port, bridge.dev, false);
++	priv->ports[port].isolated = false;
+ 
+ 	/* When a port is removed from the bridge, the port would be set up
+ 	 * back to the default as is at initial boot which is a VLAN-unaware
 
 ---
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-rtc-mt2712-year-f46593f9152e
+base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
+change-id: 20261215-mt7530-isolation-0918e0ffd9bd
 
 Best regards,
 --  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+Gleb Pesin <dormancygrace@gmail.com>
 
 
 
