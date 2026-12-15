@@ -2,116 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92771606A32C
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 02:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72A3606A31D
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 03:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ExcSwxPI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTtBWAsw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vmw2sABl;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ogcRCtC/EkKM1e5Yh2mzeC7RqK0crycGgjcwPTyFlCQ=; b=ExcSwxPIyb1H23
-	2mzpcEV73O9RZgRRzczfM3hwOBx2KQBH53f3JkG6eh8Mh5QG9ma7w/mFAqKYADB+vFFyKteMAxiLS
-	uzfHpC9/4TTXLVs75Hu1ACJVtdLIQbYJoEe7tMV9JGnv62O3ICnMPBOIVVMMVCB8eJscauP3Nr9vX
-	Ek83c/R2KKIuGvLyZoKP323FLmGMxBNZukbMFLhlnH9JIgSDzEuqDzsnydzKl0MRYHX/mRsQ0jzRy
-	MtVWO1n7I1gak5i0A7gtNlMeLuPDk7k2KmNlGoMT/zhjHQnCMjq1Syr6E5ECLK/k5q+twq6RolONy
-	b7+TqzuDpYIbnbwytTEQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=zxucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=vmw2sABlh4QjNJUeQLASVoY/te
+	i88fxMSTwaCBByVGrjbCFFL6hQqvnpQ8m5lLOl+BIrUEaz6e3erNedcJ7PyxkDsWeAyo+CzCgU4jU
+	vIb+0/hZ6DykIOwDwEH3vAoazbSd2GL+/mleDYLvQFjgSLe4Uy4LC9B2iq8BwlCU4AWGdqU6FTLT8
+	NIwT+qqdSCEj9BKZ8+Gy6P8JHonOdqK+nP0VJESm6R+S2yrA/2BU6+eCTSZ84uqC+lGyslTUtqXaY
+	E4C5ALAyYphNm1+lGm+omRzomlSvdWA04hpuBE+XqIhdMcLnALGuyDvwUvuvLtRT25BlTlVtMKz1p
+	9eo7CYxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRP-00000009SOn-0AeG;
-	Tue, 15 Dec 2026 02:38:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdIvC-00000009VcN-1yUJ;
+	Tue, 15 Dec 2026 03:09:46 +0000
+Received: from m16.mail.163.com ([220.197.31.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRM-00000009SOP-2cSC;
-	Tue, 15 Dec 2026 02:38:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 069276132B;
-	Tue, 15 Dec 2026 02:38:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C4E1F01564;
-	Tue, 15 Dec 2026 02:38:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302335;
-	bh=ogcRCtC/EkKM1e5Yh2mzeC7RqK0crycGgjcwPTyFlCQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RTtBWAsw1aWzXdZqOxW3B46srz0mZVpP87TfL1zFcRrKqI7bF7fNNIkNIUG0UZpUu
-	 9ZIg3FXkQvXJCmw7qCYaS5PM+2jSphlWXJOnML4AM0CdMKnNG66+aoXoZlZoNl2Qo3
-	 NilOERrsMAP5qWX3HtAJsQ67xmXM7x7zX1KDfRlT/Eu76MfT10bqHgNM7aPN2Vftxf
-	 vddpJAXcioT5Kjg4tCmkJ6HKBiMWKSsgUJ792WYVolKbr5S53mHvepWNb7MPgj32h2
-	 aYRrmrM/8u3hPbY+maxkt0+xjvQCSIj8PSvfTE2BB4swhPgT7VckNy3i9FLtE4Iuus
-	 BC6L0DdraJtBQ==
-Message-ID: <a6e5eefc-478c-4524-95b5-6d07bcebf9a5@kernel.org>
-Date: Tue, 15 Dec 2026 03:38:46 +0100
+	id 1xdIv8-00000009VbV-3DsT;
+	Tue, 15 Dec 2026 03:09:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zx
+	ucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=Bb3huaHzkOhbGXb1p8
+	G5g8F2TNRleVjDG2vXvF4ceMXfD5ridRoWkbhv7/M5TSuHUNJ6MLyFoC6g84fP0g
+	TPjFZ/Plcmq2MMCv2mOwGKgG8EpDfCV4bMLvrGqCniyEko70zNJpIh8E7CiIiVr1
+	a4CgYGHc8+baoN7KAspOTB/6E=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3V6FbryBrWWIZPw--.43074S2;
+	Tue, 15 Dec 2026 11:09:16 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Yong Wu <yong.wu@mediatek.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: iommu@lists.linux.dev,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] iommu/mediatek-v1: clear m4u_dom before freeing domain
+Date: Tue, 15 Dec 2026 11:09:15 +0800
+Message-ID: <20261215030915.276361-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/7] soc: mediatek: Add the MT6983 VCP driver
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
- Tiffany Lin <tiffany.lin@mediatek.com>,
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
- Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3V6FbryBrWWIZPw--.43074S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWUGF1DAw17uF1xArW3GFg_yoWxJF13pF
+	WUGFsxtr4UJr18AFnrur47u34Fqrs2vFy7Ww15Kan3Wry3KryqkanrAFyFkFyIyrWxCw42
+	qr45CrZxur1jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jACztUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9x3leWsgr10jNwAA3b
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_190943_178689_8BEDA5E7 
+X-CRM114-Status: GOOD (  18.80  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,212 +76,173 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/2026 09:35, Venkat Yadlapati wrote:
-> Add a driver for the Video Companion Processor of the MT6983 (Dimensity
-> 9000). The firmware is started through the secure monitor, and the
-> driver provides its video decoder and encoder IPI services, over the VCP
-> mailboxes and shared memory, to the V4L2 drivers. It also powers the
-> decoder and encoder engines, and handles their interrupts for the
-> firmware.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  MAINTAINERS                              |    8 +
->  drivers/soc/mediatek/Kconfig             |   10 +
->  drivers/soc/mediatek/Makefile            |    1 +
->  drivers/soc/mediatek/mtk-vcp.c           | 2862 ++++++++++++++++++++++++++++++
->  include/linux/soc/mediatek/mtk-vcp.h     |  120 ++
->  include/linux/soc/mediatek/mtk_sip_svc.h |    4 +
->  6 files changed, 3005 insertions(+)
+mtk_iommu_v1_domain_free() frees the page table and domain without
+clearing data->m4u_dom or synchronizing with mtk_iommu_v1_isr(), leaving
+a dangling pointer for fault interrupts.  It also dereferences
+dom->data for domains that were never finalized.  In addition,
+mtk_iommu_v1_attach_device() modifies and publishes data->m4u_dom
+without serialization across client devices sharing the IOMMU, and
+mtk_iommu_v1_resume() dereferences data->m4u_dom unconditionally.
 
-You stuck SoC patches in the middle of media patches. Don't. Why would
-media driver (patch 6 and 7) depend on this? It cannot, as soc goes
-different tree. If answer is in soc header, then this does not look
-right. Why media code needs some interfaces from soc? Soc should not
-expose interfaces to other systems, except some standard SoC-related
-comunication channel, like MMIO access wrappers. Nothing in commit msg
-explains that. Actually, commit msg CLEARLY says mailboxes which
-obviously are not in the drivers/soc/!
+Add a mutex in struct mtk_iommu_v1_data to serialize
+mtk_iommu_v1_domain_finalise(), domain publication via
+smp_store_release(), resume register restore, and clearing of
+data->m4u_dom in mtk_iommu_v1_domain_free().  Call synchronize_irq()
+after clearing data->m4u_dom before freeing the page table and domain,
+and guard the ISR and free paths against NULL pointers.
 
-Do not mix independent subsystems.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-This CANNOT be merged via media tree.
+Fixes: b17336c55d89 ("iommu/mediatek: add support for mtk iommu generation one HW")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- Add mutex data->lock in struct mtk_iommu_v1_data to serialize
+  mtk_iommu_v1_domain_finalise(), data->m4u_dom publication via
+  smp_store_release(), resume restore, and teardown clearing.
+- Pair smp_load_acquire(&data->m4u_dom) in mtk_iommu_v1_isr() with
+  smp_store_release() in attach.
 
-> +static struct platform_driver * const mtk_vcp_drivers[] = {
-> +	&mtk_vcp_vdec_engine_driver,
-> +	&mtk_vcp_venc_engine_driver,
-> +	&mtk_vcp_driver,
-> +};
-> +
-> +static int __init mtk_vcp_init(void)
-> +{
-> +	return platform_register_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
-> +}
-> +module_init(mtk_vcp_init);
-> +
-> +static void __exit mtk_vcp_exit(void)
-> +{
-> +	platform_unregister_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
-> +}
-> +module_exit(mtk_vcp_exit);
+v1: https://lore.kernel.org/r/20261212040240.44448-1-junlin_0118@163.com
+ drivers/iommu/mtk_iommu_v1.c | 49 +++++++++++++++++++++++++++---------
+ 1 file changed, 37 insertions(+), 12 deletions(-)
 
-Please do not come with own way of registering drivers. Why would a SoC
-driver register some other drivers instead of their own initcalls?
+diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
+index 66df5bb67..6dd374a50 100644
+--- a/drivers/iommu/mtk_iommu_v1.c
++++ b/drivers/iommu/mtk_iommu_v1.c
+@@ -19,6 +19,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/of_platform.h>
+@@ -109,6 +110,8 @@ struct mtk_iommu_v1_data {
+ 	struct device			*dev;
+ 	struct clk			*bclk;
+ 	phys_addr_t			protect_base; /* protect memory base */
++	/* Serializes m4u_dom finalisation, resume, and teardown */
++	struct mutex			lock;
+ 	struct mtk_iommu_v1_domain	*m4u_dom;
+ 
+ 	struct iommu_device		iommu;
+@@ -204,7 +207,8 @@ static void mtk_iommu_v1_tlb_flush_range(struct mtk_iommu_v1_data *data,
+ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
+ {
+ 	struct mtk_iommu_v1_data *data = dev_id;
+-	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
++	/* Pairs with smp_store_release() in mtk_iommu_v1_attach_device() */
++	struct mtk_iommu_v1_domain *dom = smp_load_acquire(&data->m4u_dom);
+ 	u32 int_state, regval, fault_iova, fault_pa;
+ 	unsigned int fault_larb, fault_port;
+ 
+@@ -222,8 +226,8 @@ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
+ 	 * MTK v1 iommu HW could not determine whether the fault is read or
+ 	 * write fault, report as read fault.
+ 	 */
+-	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
+-			IOMMU_FAULT_READ))
++	if (!dom || report_iommu_fault(&dom->domain, data->dev, fault_iova,
++				       IOMMU_FAULT_READ))
+ 		dev_err_ratelimited(data->dev,
+ 			"fault type=0x%x iova=0x%x pa=0x%x larb=%d port=%d\n",
+ 			int_state, fault_iova, fault_pa,
+@@ -262,9 +266,9 @@ static void mtk_iommu_v1_config(struct mtk_iommu_v1_data *data,
+ 	}
+ }
+ 
+-static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data)
++static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data,
++					struct mtk_iommu_v1_domain *dom)
+ {
+-	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
+ 
+ 	spin_lock_init(&dom->pgtlock);
+ 
+@@ -298,9 +302,22 @@ static void mtk_iommu_v1_domain_free(struct iommu_domain *domain)
+ 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
+ 	struct mtk_iommu_v1_data *data = dom->data;
+ 
+-	dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
+-			dom->pgt_va, dom->pgt_pa);
+-	kfree(to_mtk_domain(domain));
++	if (data) {
++		bool need_sync = false;
++
++		mutex_lock(&data->lock);
++		if (data->m4u_dom == dom) {
++			WRITE_ONCE(data->m4u_dom, NULL);
++			need_sync = true;
++		}
++		mutex_unlock(&data->lock);
++
++		if (need_sync)
++			synchronize_irq(data->irq);
++		dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
++				  dom->pgt_va, dom->pgt_pa);
++	}
++	kfree(dom);
+ }
+ 
+ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
+@@ -317,14 +334,17 @@ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
+ 	if (mtk_mapping->domain != domain)
+ 		return 0;
+ 
++	mutex_lock(&data->lock);
+ 	if (!data->m4u_dom) {
+-		data->m4u_dom = dom;
+-		ret = mtk_iommu_v1_domain_finalise(data);
++		ret = mtk_iommu_v1_domain_finalise(data, dom);
+ 		if (ret) {
+-			data->m4u_dom = NULL;
++			mutex_unlock(&data->lock);
+ 			return ret;
+ 		}
++		/* Publish domain after pgt_va/pgt_pa init for ISR readers */
++		smp_store_release(&data->m4u_dom, dom);
+ 	}
++	mutex_unlock(&data->lock);
+ 
+ 	mtk_iommu_v1_config(data, dev, true);
+ 	return 0;
+@@ -620,6 +640,7 @@ static int mtk_iommu_v1_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	data->dev = dev;
++	mutex_init(&data->lock);
+ 
+ 	/* Protect memory. HW will access here while translation fault.*/
+ 	protect = devm_kcalloc(dev, 2, MTK_PROTECT_PA_ALIGN,
+@@ -751,7 +772,11 @@ static int __maybe_unused mtk_iommu_v1_resume(struct device *dev)
+ 	struct mtk_iommu_v1_suspend_reg *reg = &data->reg;
+ 	void __iomem *base = data->base;
+ 
+-	writel_relaxed(data->m4u_dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
++	mutex_lock(&data->lock);
++	if (data->m4u_dom)
++		writel_relaxed(data->m4u_dom->pgt_pa,
++			       base + REG_MMU_PT_BASE_ADDR);
++	mutex_unlock(&data->lock);
+ 	writel_relaxed(reg->standard_axi_mode,
+ 		       base + REG_MMU_STANDARD_AXI_MODE);
+ 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM);
 
-> +
-> +MODULE_DESCRIPTION("MediaTek MT6983 Video Control Processor");
-> +MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("DMA_BUF");
-> diff --git a/include/linux/soc/mediatek/mtk-vcp.h b/include/linux/soc/mediatek/mtk-vcp.h
-> new file mode 100644
-> index 000000000000..5ec58be968f5
-> --- /dev/null
-> +++ b/include/linux/soc/mediatek/mtk-vcp.h
-> @@ -0,0 +1,120 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +#ifndef __LINUX_SOC_MEDIATEK_MTK_VCP_H
-> +#define __LINUX_SOC_MEDIATEK_MTK_VCP_H
-> +
-> +#include <linux/bits.h>
-> +#include <linux/types.h>
-> +#include <linux/videodev2.h>
-> +
-> +struct device;
-> +struct dma_buf;
-> +struct mtk_vcp_vdec_session;
-> +struct mtk_vcp_venc_session;
-> +
-> +#define MTK_VCP_VDEC_DEVICE_NAME	"mtk-vcp-vdec"
-> +#define MTK_VCP_VENC_DEVICE_NAME	"mtk-vcp-venc"
-> +#define MTK_VCP_VDEC_MAX_BUFFERS	32
-> +
-> +#define MTK_VCP_VDEC_RES_CHANGE		BIT(0)
-> +#define MTK_VCP_VDEC_NEED_HEADER	BIT(3)
-> +#define MTK_VCP_VDEC_NEED_BUFFER	BIT(4)
-> +#define MTK_VCP_VDEC_CROP_CHANGE	BIT(5)
-> +#define MTK_VCP_VDEC_NO_OUTPUT		BIT(6)
-> +
-> +struct mtk_vcp_vdec_picture {
-> +	u32 width;
-> +	u32 height;
-> +	u32 stride;
-> +	u32 buffer_height;
-> +	u32 size;
-> +	u32 min_buffers;
-> +	struct v4l2_rect crop;
-> +	u32 colorspace;
-> +	u32 ycbcr_enc;
-> +	u32 xfer_func;
-> +	u32 quantization;
-> +};
-> +
-> +struct mtk_vcp_vdec_packet_info {
-> +	dma_addr_t dma;
-> +	u32 length;
-> +	u32 capacity;
-> +	u32 flags;
-> +	u32 queued_frames;
-> +	u32 index;
-> +	u64 token;
-> +	u64 timestamp;
-> +	bool header;
-> +};
-> +
-> +struct mtk_vcp_vdec_result {
-> +	u32 changes;
-> +	u32 error_map;
-> +	bool latency_started;
-> +};
-> +
-> +enum mtk_vcp_vdec_event_type {
-> +	MTK_VCP_VDEC_STREAM_FREE,
-> +	MTK_VCP_VDEC_FRAME_DISPLAY,
-> +	MTK_VCP_VDEC_FRAME_FREE,
-> +};
-> +
-> +struct mtk_vcp_vdec_ops {
-> +	void (*wake)(void *data);
-> +	void (*picture_done)(void *data);
-> +	struct dma_buf *(*pin_buffer)(void *data, bool capture, u32 index);
-> +	void (*buffer)(void *data, enum mtk_vcp_vdec_event_type type,
-> +		       u64 token, u64 timestamp, u32 flags);
-> +};
-> +
-> +/* The caller serializes all session operations. The wake callback runs in IRQ context. */
-> +struct mtk_vcp_vdec_session *
-> +mtk_vcp_vdec_open(struct device *dev, u32 fourcc,
-> +		  const struct mtk_vcp_vdec_ops *ops, void *data);
-> +void mtk_vcp_vdec_close(struct mtk_vcp_vdec_session *session);
-> +int mtk_vcp_vdec_process(struct mtk_vcp_vdec_session *session);
-> +int mtk_vcp_vdec_configure(struct mtk_vcp_vdec_session *session, u32 width, u32 height);
-> +int mtk_vcp_vdec_frame_count(struct mtk_vcp_vdec_session *session, u32 count);
-> +int mtk_vcp_vdec_push_stream(struct mtk_vcp_vdec_session *session,
-> +			     const struct mtk_vcp_vdec_packet_info *packet,
-> +			     struct mtk_vcp_vdec_result *result);
-> +int mtk_vcp_vdec_picture(struct mtk_vcp_vdec_session *session,
-> +			 struct mtk_vcp_vdec_picture *picture);
-> +void mtk_vcp_vdec_color(struct mtk_vcp_vdec_picture *picture, u32 primaries,
-> +			u32 transfer, u32 matrix, bool full_range);
-> +int mtk_vcp_vdec_push_frame(struct mtk_vcp_vdec_session *session,
-> +			    dma_addr_t dma, u64 token, u32 index);
-> +int mtk_vcp_vdec_flush(struct mtk_vcp_vdec_session *session, bool drain);
-> +struct device *mtk_vcp_vdec_get_core(struct device *dev);
-> +
-> +struct mtk_vcp_venc_settings {
-> +	u32 format;
-> +	u32 width;
-> +	u32 height;
-> +	u32 buffer_width;
-> +	u32 buffer_height;
-> +	u32 bitrate;
-> +	u32 framerate;
-> +	u32 gop_size;
-> +	u32 intra_period;
-> +	u32 profile;
-> +	u32 level;
-> +};
-> +
-> +struct device *mtk_vcp_venc_get_dma_dev(struct device *dev);
-> +struct mtk_vcp_venc_session *mtk_vcp_venc_open(struct device *dev);
-> +void mtk_vcp_venc_close(struct mtk_vcp_venc_session *session);
-> +int mtk_vcp_venc_setup(struct mtk_vcp_venc_session *session,
-> +		       const struct mtk_vcp_venc_settings *settings);
-> +int mtk_vcp_venc_update(struct mtk_vcp_venc_session *session, u32 id, u32 value,
-> +			bool has_value);
-> +int mtk_vcp_venc_encode(struct mtk_vcp_venc_session *session, const dma_addr_t *input,
-> +			const u32 *sizes, unsigned int planes, dma_addr_t output,
-> +			u32 capacity, u32 *bytes, bool *keyframe);
-> +/* The caller serializes session operations. The header is valid until the
-> + * next header command, session reset or close.
-> + */
-> +int mtk_vcp_venc_encode_header(struct mtk_vcp_venc_session *session, const void **header,
-> +			       u32 *bytes);
-> +
-> +#endif
-> diff --git a/include/linux/soc/mediatek/mtk_sip_svc.h b/include/linux/soc/mediatek/mtk_sip_svc.h
-> index 6c95a29b79fa..73f071b1a028 100644
-> --- a/include/linux/soc/mediatek/mtk_sip_svc.h
-> +++ b/include/linux/soc/mediatek/mtk_sip_svc.h
-> @@ -31,4 +31,8 @@
->  /* IOMMU related SMC call */
->  #define MTK_SIP_KERNEL_IOMMU_CONTROL	MTK_SIP_SMC_CMD(0x514)
->  
-> +/* Video Control Processor */
-> +#define MTK_SIP_TINYSYS_VCP_CONTROL	MTK_SIP_SMC_CMD(0x52c)
-> +#define MTK_SIP_KERNEL_DAPC_MMUP_CONTROL	MTK_SIP_SMC_CMD(0x52e)
-> +
->  #endif
-> 
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-
-Best regards,
-Krzysztof
 
