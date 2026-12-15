@@ -2,112 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB27606A322
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B581606A692
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RArQYhvu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwL6ensv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u/kW9tOI;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=c2iOGfHg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=; b=RArQYhvuFTrxyJr4cmSl24YLYP
-	cozpZu/ubhdJe+/fEkoYeGCVaDSzykHtXyPRralvE2S9z/GMNN1j/0JePdUMW0X8vN+7rEiMB/gCp
-	hRUuIFOfPy23HcCknXmhlt2lgosU2S2rp+km1GAeUSesmA1fiZzp17EWmOc/lbdOqGSNI1sjrls95
-	AxJBEL2Z6mtTRPbEqn0qxV0koGO0Ck+p/hxL9jgV6RbZ39H+5TcMrMtACyUsLwTD937KnuSQG7vSi
-	2aFiuo5NWZZiPG3IlzIHnOD97j0tsv2vTwFDc4/wz3i13ufBsvq35AzjXLaVkhmTYGYqLxXXThQZZ
-	zdA6p1rQ==;
+	bh=5tS/0M81he9LBfkHKTbuM2xGyFaKvZWfijSM5HpB8HQ=; b=u/kW9tOIcmygqC3yEUkZ5SRgPw
+	8a03fJJjlwYMV5dCUY/hiK+Vele6wOTwbezTvK+a6SS+5GjsGkeF6rb+RiYU/eGpb7JVwFtlASIET
+	YuLKTMnHVPJvhNie+px2CepV7veozT/HeMhZ9Ty1fvk0/1GrQXv3dlli9dQZ+XPDdM2MQefFuhN4A
+	YdjxV4sUTmK3qO4UcB9tC5QxrLJtjBHrh0OPIBU9XlOs2S1gckCwXVw9z3PLG0ywFjdKY41x2SkwK
+	C45bgMD8dScPfzXQX7sitgy11pBX3yrwUO7Mc30g5xtZEU10OxibS65h8bo8jigLAwjYRDBvcsXTI
+	jxCteQZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdST0-0000000AbpV-0Fr1;
-	Tue, 15 Dec 2026 13:21:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdTy6-0000000AudH-39xo;
+	Tue, 15 Dec 2026 14:57:30 +0000
+Received: from [216.200.240.184] (helo=mailgw01.mediatek.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSSo-0000000Abmn-1XOr;
-	Tue, 15 Dec 2026 13:21:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 918856243E;
-	Tue, 15 Dec 2026 13:21:05 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797340865;
-	b=1kA8hGlGpFfTvVhxUTqE0Uvvye6jVqbqLnwbx/Xan5U9r+5THFn7pGJ5Zm7lkfKS0T0M
-	 C8LCKUftuWs8AU9fMyDJNYOTo4SXgiFTBBOHlJNquTYdah7HpbZeLYnJdvjKDJ192KTQQ
-	 e1Q+ocnI9mqt6TT5uNsSGWcMPqdm/hREcULcA41EUtqluurOr85JgXP9Xdi93cELtuyru
-	 TIRS1gsdto9HC2zmSWGumJpixy8/9HREJXbU0oplsnVgk7717jksXJqc5/+fuX0LH3pZY
-	 +5NrUVxV0P6CDFBtZWbiz9SNKILLb9Ea5hXcrUgK25/v2c45hy16PDTuwRX1ggwQPYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797340865;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
-	b=InxGXZD4GhNA7qZR8wwx4arzqeKteCB8OBriSRf5u97jm2hYW8+cech8V4fgtzIDQZpQ
-	 9FaYLhvmMpwrNjnDhnFFA6efEte59v23O0KGmpLB/uH2VlMdszjiH9lA0jCdzCwWtMAgN
-	 15s1LMN3HfvYcg+6358m9zmxyMdX9MAa9xtccyVDFJUkSV1wX01DinT9RpbVMtYUpgtxX
-	 R/HzvKJ4IJtEixNlEuGmEp8/aKhzcH0MV9QA6WVZKQkGapE96oi+UazlRx4jhkACa3UOx
-	 qVpmY5WAzFX1wzlDJTs2h+UYga03vo78OZsQr/DAUhIAj69TRalY9Q7sIUF2gXw4MRg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 725DB1F01565;
-	Tue, 15 Dec 2026 13:21:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340865;
-	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iwL6ensvDkunWxlo0Zajz+a5DOz9lSBb3Q4Bn9+cHzAbpVJ86zw1ZrXD6T775te5d
-	 LnpSRWJeB58ZammIlYqNawzUIxSrY/zB9Qnk0iJAA03QdEZvfP7f2lio7K5xTD08En
-	 4BzEFTOyuTzggBu/8l1KWEvtfmveXMrK1QxS2O++exa8mFulC5wjhnLUir716fMIcU
-	 GEG7ObKUZEdFoQyX6EL10BykxyuOuA03B/8KXmSLOAbOJbn98nE5zGn6m+WVOI+Qyn
-	 Yk3y+1KxI+aSLq8k6Hyz0Oxibz05ffSRDvoy1XqiPkoSkdafnqiiMy2pLaV0MwGiqG
-	 RhtA1wDP2EqAA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BFD4C54160;
-	Tue, 15 Dec 2026 13:21:02 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 13:20:57 +0000
-Subject: [PATCH net] net: dsa: mt7530: refresh port isolation when joining
- a bridge
+	id 1xdTy4-0000000AubL-1BUt;
+	Tue, 15 Dec 2026 14:57:29 +0000
+X-UUID: d541755ef89711f1a36277631523a8d6-20261215
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=5tS/0M81he9LBfkHKTbuM2xGyFaKvZWfijSM5HpB8HQ=;
+	b=c2iOGfHgLGDhicDH6zipQWZBYYjkVDIIGsN7lcP5uzLH+SAOKxmsoUnBriCv6c42QlCNyHTcdz4x4yTmSIPrU2gQVPkh5Jr8qmTP81ToZn31ABSJtKKx3YLq1YtTF4r6akl/Xyixahq2Oq1OxTIA3ZN0Y/E8GjbOe5P2QYjyO9A=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:44d699b3-d6b7-4772-ae92-517dd419692e,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:759dd665-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: d541755ef89711f1a36277631523a8d6-20261215
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <emery.hsin@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1407521511; Tue, 15 Dec 2026 07:57:22 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 22:57:20 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:20 +0800
+From: Emery Hsin <emery.hsin@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
+	<Quan.Zhou@mediatek.com>, <linux-wireless@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <matthias.bgg@gmail.com>,
+	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
+	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
+ Hsin <emery.hsin@mediatek.com>
+Subject: [PATCH v2 00/22] wifi: mt76: mt7925: add MLO hybrid and EMLSR support
+Date: Tue, 15 Dec 2026 22:56:49 +0800
+Message-ID: <20261215145712.635341-1-emery.hsin@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mt7530-isolation-v1-1-d7a116ad41fc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBSE4VeRWTeQRLz1VYoLNSd6ShtLTiwF8
- d2b1uV8A/8OocgkuBY7Ir1ZeA15mEuBVyTPn/93Q6CE/kTZxjtNKTOQZVqGMJNi9wOrbW2sqdQ
- zNVWpFcv6GFJuKt2ZlrT3rhsdjuMLKNQ1g3kAAAA=
-X-Change-ID: 20261215-mt7530-isolation-0918e0ffd9bd
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- Wojciech Drewek <wojciech.drewek@intel.com>, 
- Matthias Schiffer <mschiffer@universe-factory.net>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340862; l=3059;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=wNZZZO2g1KDAfScL5vBs2tgEUMETMT8dvfOnl4X3FH4=;
- b=a9gQUQxLJTDnrH0VeeglLZVoahEgidgnahUR5DbhJFF2Yq0vdNoHY+mBW+yz26y2lNI/VsHPL
- cjQbpY+7nSPD/JjINejdynTt6jVS+iPugb/Y1E+gZ1d1Gz8SfXOlBoU
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_065728_334260_542EAB55 
+X-CRM114-Status: GOOD (  16.27  )
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,91 +86,142 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+This series adds station-mode multi-link operation to the mt7925 driver:
+three-link hybrid MLO (one link per band) and EMLSR for APs on a vendor
+OUI allowlist. Hybrid MLO and EMLSR are gated by the chip capabilities
+the firmware reports.
 
-After two isolated ports leave a bridge, their cached isolation
-flags survive. Enslaving them again with default bridge port flags
-still leaves each peer out of the other's forwarding matrix. DSA
-does not include BR_ISOLATED in the flags it inherits or clears.
+Patches 1-7 fix the basic rate sent in the STA phy TLV, with a Fixes
+tag, then prepare the series with no functional change: named constants
+for chip_cap, the DBDC band and the HT secondary channel offset, a link
+STA wcid unwind helper, and a gated mt792x_mcu_set_dev_active() also
+used by mt7921.
 
-Read the bridge port flag on join before computing membership. This
-also handles a port that is already isolated when offload starts.
-Clear the cached flag on leave and update it under reg_mutex together
-with the port matrix.
+Patch 8 deactivates the DEV and BSS on disconnect and reactivates the
+DEV before a reconnect, scan, WoWLAN net-detect or off-channel
+operation. This covers the MLO to legacy switch fixed by commit
+8f9e5807671e ("wifi: mt76: mt7925: restore the legacy BSS after MLO
+teardown") and replaces its BSS re-add.
 
-I found this while reviewing the MT7620 DSA RFC with OpenAI Codex
-(GPT-6), which also helped implement and test the fix. In a local
-KUnit test in QEMU I attached two netdevs to a Linux bridge, called
-the driver callbacks to isolate both, detached them and rejoined
-with isolation off. With an in-memory regmap, both masks contained
-only the CPU port before the fix. With the fix they also included
-the peer, even after cycling port enablement.
+Patches 9-17 add the firmware interfaces the link setup needs (the
+third-link band limit, the EMLSR OUI allowlist and a multi-link
+remain-on-channel) and keep the MLD consistent as links are added.
+Patch 12 keeps the pending link parameter of commit dd3f17ef69ed
+("wifi: mt76: mt7925: keep MLD membership consistent during link add"),
+and patch 17 removes it once all links are published before any
+STA_REC.
 
-I tested the same transitions on a WE826-T2 with the MT7620 RFC
-stack. I did not run networking selftests or test a discrete MT7530
-or MT7531.
+Patches 18-22 send only the SEC TLV when the first key is set, apply
+the link state the firmware reports, bring up all links at
+authorization with one MLO ROC and install the existing keys on them,
+remap hybrid MLO TX to the primary link OMAC, and add a hm_alg_ctrl
+debugfs file to override the firmware link plan. As the links now stay
+until the station is removed, patch 20 also reworks parts of commits
+c3ce743bf8ab, 03f88ac6ea48, 870e1e1b10c6 and 361e79eeecd2; see its
+commit message.
 
-Fixes: 3d49ee2127c2 ("net: dsa: mt7530: add support for bridge port isolation")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/dsa/mt7530.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Support for an ML reconfiguration or an advertised TID-to-link mapping
+of the AP MLD is left to a later series. Until then, a link removed by
+the AP stays set up until the station is removed.
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index d5a199293f78..9cc3032bc5fa 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -1539,9 +1539,8 @@ mt7530_port_bridge_flags(struct dsa_switch *ds, int port,
- 		struct dsa_port *dp = dsa_to_port(ds, port);
- 		struct net_device *bridge_dev = dsa_port_bridge_dev_get(dp);
- 
--		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
--
- 		mutex_lock(&priv->reg_mutex);
-+		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
- 		mt7530_update_port_member(priv, port, bridge_dev, true);
- 		mutex_unlock(&priv->reg_mutex);
- 	}
-@@ -1554,10 +1553,13 @@ mt7530_port_bridge_join(struct dsa_switch *ds, int port,
- 			struct dsa_bridge bridge, bool *tx_fwd_offload,
- 			struct netlink_ext_ack *extack)
- {
-+	struct dsa_port *dp = dsa_to_port(ds, port);
-+	struct net_device *brport = dsa_port_to_bridge_port(dp);
- 	struct mt7530_priv *priv = ds->priv;
- 
- 	mutex_lock(&priv->reg_mutex);
- 
-+	priv->ports[port].isolated = br_port_flag_is_set(brport, BR_ISOLATED);
- 	mt7530_update_port_member(priv, port, bridge.dev, true);
- 
- 	/* Set to fallback mode for independent VLAN learning */
-@@ -1712,6 +1714,7 @@ mt7530_port_bridge_leave(struct dsa_switch *ds, int port,
- 	mutex_lock(&priv->reg_mutex);
- 
- 	mt7530_update_port_member(priv, port, bridge.dev, false);
-+	priv->ports[port].isolated = false;
- 
- 	/* When a port is removed from the bridge, the port would be set up
- 	 * back to the default as is at initial boot which is a VLAN-unaware
+The series is based on mt76 commit 0519add28b3a ("wifi: mt76: mt7921:
+add pci restore for hibernate").
 
----
-base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
-change-id: 20261215-mt7530-isolation-0918e0ffd9bd
+v1: https://lore.kernel.org/linux-wireless/20261110031244.369014-1-emery.hsin@mediatek.com/
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+Changes in v2 (v1 patch numbers in brackets):
+- Rebase onto 0519add28b3a, and use the shared mt792x_chandef_to_cw()
+  in patch 11.
+- Drop the sub-link memory leak fix [2], already fixed by commit
+  d0c6b6533647 ("wifi: mt76: mt7925: free the vif links when all links
+  go").
+- Squash [9]+[10] into patch 8, [20]+[21] into patch 18,
+  [22]+[23]+[24] into patch 20 and [26]+[27] into patch 21, so that
+  every patch builds and works on its own.
+- Patch 12 [14] keeps the pending link parameter until patch 17 [19],
+  so every patch sends a complete MLD record.
+- Patch 16 [18] raises the added links to the associated state itself,
+  and its commit message is fixed.
+- Patch 1: a NAN vif takes its basic rates from the NAN PHY setting
+  instead of dereferencing a missing channel, and the Fixes tag names
+  479146078a21.
+- Patch 8: mt7927 keeps its fixed band, and the WoWLAN net-detect scan
+  reactivates the DEV as well.
+- Patch 11: a remain-on-channel takeover reports the end to mac80211
+  only for a remain-on-channel that mac80211 requested.
+- Patch 12: the links are no longer sorted by BSS index, so the
+  secondary link can no longer be the primary link itself.
+- Patch 13: a new link takes the lowest firmware link index that no
+  remaining link uses.
+- Patch 20:
+  - Fix a double free of the WTBL index on the error path of the
+    primary re-add.
+  - Skip the BIGTK (keyidx > 5) in the key re-install.
+  - Skip the link setup for a TDLS peer, and its keys in the re-install.
+  - Set up the links only on the first authorization.
+  - Keep a link that the AP removed while inactive set up until the
+    station is removed, and tear it down then.
+  - Drop .can_activate_links(), and send STA_REC_MLD_OFF with the
+    STA_REC removal of every link again.
 
+Emery Hsin (22):
+  wifi: mt76: mt7925: fix the basic rate sent in the STA phy TLV
+  wifi: mt76: mt792x: turn chip_cap bits into an enum of bit positions
+  wifi: mt76: mt792x: use named constants for the DBDC band
+  wifi: mt76: use named constants for the HT secondary channel offset
+  wifi: mt76: mt7925: factor out mt7925_mac_link_sta_free_wcid()
+  wifi: mt76: mt792x: add a gated mt792x_mcu_set_dev_active() helper
+  wifi: mt76: mt792x: route DEV (de)activation through
+    mt792x_mcu_set_dev_active()
+  wifi: mt76: mt7925: deactivate the DEV on disconnect, reactivate on
+    demand
+  wifi: mt76: mt7925: parse the FW hybrid-MLO third-link band limit
+  wifi: mt76: mt7925: gate EMLSR by AP vendor OUI allowlist
+  wifi: mt76: mt7925: support multi-link hybrid/EMLSR remain-on-channel
+  wifi: mt76: mt7925: describe the whole MLD in the STA/BSS MLD TLVs
+  wifi: mt76: mt7925: assign a per-MLD firmware link index
+  wifi: mt76: mt7925: share the primary OMAC across MLO links
+  wifi: mt76: mt7925: carry the STA decap offload to later links
+  wifi: mt76: mt7925: split link sta add into alloc and commit phases
+  wifi: mt76: mt7925: publish every link before sending any STA_REC
+  wifi: mt76: mt7925: send only the SEC TLV when the first key is set
+  wifi: mt76: mt7925: apply FW-reported MLO link state
+  wifi: mt76: mt7925: bring up all MLO links on authorization
+  wifi: mt76: mt7925: remap hybrid-MLO TX to the primary link OMAC
+  wifi: mt76: mt7925: add hm_alg_ctrl debugfs to override the MLO link
+    plan
+
+ .../wireless/mediatek/mt76/mt76_connac_mcu.c  |    4 +-
+ .../wireless/mediatek/mt76/mt76_connac_mcu.h  |    2 +
+ .../net/wireless/mediatek/mt76/mt7921/mac.c   |    7 +-
+ .../net/wireless/mediatek/mt76/mt7921/main.c  |    9 +-
+ .../net/wireless/mediatek/mt76/mt7921/mcu.c   |   10 +-
+ .../net/wireless/mediatek/mt76/mt7921/pci.c   |    2 +-
+ .../net/wireless/mediatek/mt76/mt7921/regd.c  |    4 +-
+ .../net/wireless/mediatek/mt76/mt7921/regd.h  |    2 +-
+ .../wireless/mediatek/mt76/mt7925/debugfs.c   |   39 +
+ .../net/wireless/mediatek/mt76/mt7925/mac.c   |   25 +-
+ .../net/wireless/mediatek/mt76/mt7925/main.c  | 1093 +++++++++++------
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   |  644 +++++++---
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   |   25 +-
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |   58 +-
+ .../net/wireless/mediatek/mt76/mt7925/pci.c   |    4 +-
+ .../net/wireless/mediatek/mt76/mt7925/regd.c  |    4 +-
+ .../net/wireless/mediatek/mt76/mt7925/regd.h  |    2 +-
+ drivers/net/wireless/mediatek/mt76/mt792x.h   |   61 +-
+ .../net/wireless/mediatek/mt76/mt792x_core.c  |   23 +-
+ 19 files changed, 1467 insertions(+), 551 deletions(-)
+
+-- 
+2.45.2
 
 
