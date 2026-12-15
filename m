@@ -2,70 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3888C606A33A
-	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 04:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41611606A31F
+	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 05:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xs6BbSEr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2HSnJvl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O+mHfMgL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRpvzH5g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2RgZvrDRrh/HcgGtv9Vy2e3M0F/8r7RauMQXoa26VPo=; b=xs6BbSErN+PcDa
-	0RIizcrlHWOpux8FAnZqehuxxLn4He1bCnZfgHhRBX9AwQZC01suqiQJhpTPlrjuMYaNDs/FYqAS8
-	GSG+goAmG5IEsNcDsAcV+PIG77e5EaeW0D8U6lw5fzBgrNRvIpGni6zzB662xt3Bd5Eft5KG5+VnD
-	uUC/7JHn9DjJoK4LbQvgbrwiHsoOC+xI2fK0DB+rd7HN/tQmq+qM2Vzdh0DyhEBjg8uvdoBZqXHew
-	+GhQ8NUwMWgoDn2rJNVVWbKdfjLVtvkRYx3EkGoEk9M0xxpL7nOrT+VBdhnaPL4fMSi10T4FahKvO
-	Hc3TjUcf2d1Jw8oPF7/A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=M6u1o88fl20OZYlD8iE0R2Nk9ArBkXF/OJ9AtWVomtg=; b=O+mHfMgLO2JqeXRTa+XcFvrpUB
+	uomSsEm9+31IO3Qe8WVF19L7ZEY2OpvivYnGhBHcm9hSlmAKkO5vpDT9EcCUbLZThXjAV++sZ0NcF
+	dinrw81YRkrZtiE8ZAtyH8SgpZSSeH3pC3/+6DeuYYnyXJU9YZHHdm17rytk+v9/9BCHeLL+Z/ciY
+	8x7qn/lCLC9SE8d7ysrrTC4PQK3M24xjtCc6CGRU96khm7XuhokHUHfuR4mabRnuJabvIKhHuBfu3
+	GbQJfA0qE507ZE+3NqTvgJunSw/ejjArXjvfh1P8Q/yzBgHsDYa1Es2WL6qPeUMrP9sl87EAnlRhx
+	ehZrfo5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJvY-00000009aAN-34X0;
-	Tue, 15 Dec 2026 04:14:12 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdKjZ-00000009ciQ-0Sll;
+	Tue, 15 Dec 2026 05:05:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdJvX-00000009aAG-2DqH
-	for linux-mediatek@lists.infradead.org;
-	Tue, 15 Dec 2026 04:14:11 +0000
+	id 1xdKjY-00000009chc-0e9B;
+	Tue, 15 Dec 2026 05:05:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E3F9942278;
-	Tue, 15 Dec 2026 04:14:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FCB1F01566;
-	Tue, 15 Dec 2026 04:14:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BFF140B0B;
+	Tue, 15 Dec 2026 05:05:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC561F01564;
+	Tue, 15 Dec 2026 05:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308050;
-	bh=2RgZvrDRrh/HcgGtv9Vy2e3M0F/8r7RauMQXoa26VPo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D2HSnJvluzb6P4rF6A3XZEvk//vyT7OJ6Azlgr0sIOl87eY8xZGGRPcikjpkhmmDN
-	 p5f4EgThOAPSjR8c3cJcyTavEKRD33tFjXlAYHALVh2BdGEg/NOt5+Fgm5l/8peWE1
-	 x6K8MiWoSH3JwOYwqN/31vPu/4c5dDOXdKZxzMKpA+bY1zv7yuKMZcJKiKm+GhvunQ
-	 jgA9GDrwDFAtVvKKed19YlkJjeYZ+XjsvaPA9Q5KwGsnniDbVn9mFzkoatAbXR8+2k
-	 PQQ/miEWLVYbdCYL2lSuzBgDWsNuh7cRKH7F8z3DSqUdSTyWiU72hGGc89jCnIzp8G
-	 Z0qiz1oPtXgUw==
-From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: peter.wang@mediatek.com,
-	stanley.chu@mediatek.com,
-	James.Bottomley@HansenPartnership.com,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	louisalexis.eyraud@collabora.com,
-	linux-scsi@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] scsi: ufs: mediatek: pre-UniPro-1.8 adapt and clock scaling fixes
-Date: Mon, 14 Dec 2026 23:13:50 -0500
-Message-ID: <179730176523.1442515.10431805620374420417.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130103406.96018-1-iasnezhkov@gmail.com>
-References: <20261130103406.96018-1-iasnezhkov@gmail.com>
+	s=k20260515; t=1797311151;
+	bh=M6u1o88fl20OZYlD8iE0R2Nk9ArBkXF/OJ9AtWVomtg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fRpvzH5gHr+rvgASutvXceVCl/uYeeK2nA40YWep/tL8OXT8VLL1q6hTcqVjaAIgF
+	 a+Bbnlg75/XDoZyDAKRn3sk8Zk38GsHCeBHvxcYxFyupuIqSSFe5A3KVMS2gDiKTaJ
+	 y6oDC75mJ/qAeYmzKwv1ISjcfC89XDHd1EeE2VJcsMBrH+aU4RKxbTOeHlWeE1GKmK
+	 sI2X5MsTE8K38UieveISnu9Sgu+qmMqZN7PwIR8/RNmQzBf1Q5qB1ssr55oSybNGbT
+	 9nO+H+4hu/37cPC5C/TA7Y/sluU05dRDqkJQ+CLmHQzVMknxL5RMkzzh1V5o+SMUNL
+	 Neqzdfx3md+gg==
+Date: Tue, 15 Dec 2026 06:05:47 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>, 
+	Rob Herring <robh@kernel.org>, Mathias Nyman <mathias.nyman@intel.com>, 
+	devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Chunfeng Yun <chunfeng.yun@mediatek.com>, kernel@collabora.com, Matthias Brugger <matthias.bgg@gmail.com>, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-arm-kernel@lists.infradead.org, 
+	Conor Dooley <conor+dt@kernel.org>, linux-usb@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH v3 2/4] dt-bindings: usb: mtu3: add support for MT8189 SoC
+Message-ID: <20261215-hulking-dainty-kakapo-fbcad8@quoll>
+References: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
+ <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,39 +73,33 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 10:34:06 +0000, Ilia Snezhkov wrote:
 
-> This series fixes three bugs in the MediaTek UFS host driver:
+On Thu, 10 Dec 2026 11:03:50 +0100, Louis-Alexis Eyraud wrote:
+> Of the five USB controllers present on the MediaTek MT8189 SoC, only
+> one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
 > 
-> 1. Skip ufshcd_dme_configure_adapt() when host->hw_ver.major < 3 so
->    pre-UniPro-1.8 hosts do not fail DME-SET on PA_TXHSADAPTTYPE (0x15d4)
->    on every power-mode change.
-> 2. Allow _ufs_mtk_clk_scale() to switch ufs_sel when the optional
->    ufs_fde clock is absent, matching ufs_mtk_is_clk_scale_ready() and
->    removing the need for dummy identical ufs_fde_min_src/ufs_fde_max_src
->    DT entries.
-> 3. Round clki->max_freq and clki->min_freq with clk_round_rate() during
->    ufs_mtk_init_clocks() so PLL-derived clocks whose rounded rate
->    differs from the nominal DT frequency can scale back up in
->    ufshcd_devfreq_target().
+> Add compatible and wakeup control for it on MT8189 SoC.
 > 
-> [...]
+> Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+> ---
+>  Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
 
-Applied to 7.5/scsi-queue, thanks!
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-[1/3] scsi: ufs: mediatek: skip PA_TXHSADAPTTYPE on pre-UniPro-1.8 hosts
-      https://git.kernel.org/mkp/scsi/c/9a1067d18319
-[2/3] scsi: ufs: mediatek: allow clock scaling when ufs_fde is absent
-      https://git.kernel.org/mkp/scsi/c/0f1689a9631c
+Best regards,
+Krzysztof
 
--- 
-Martin K. Petersen
+
+
+
 
