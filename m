@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF162606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC6C606A33F
 	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j3jJaU+S;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Wcw7TFwh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b3D5sop8;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qQWEhFxO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zRHGnzaftdr1DSXbNHMyWYmHnuKgzBnsvzyqz09rqtA=; b=j3jJaU+SwfxlL3mVBx2D95yvRW
-	xwE0Ow3tOWQbCWs2v1wKgTQlYh9WvuG3w++eh0M5JbYSLmOhNxZ+SKznBydJGYlgvz4P4TLTb9l2Z
-	pv0IK/3xZM2VZS7xB/py2dRMDcUrtHu5pQpFBTIrjeN+qnq45CTrOZZdX+kSC9GFbtytQZogj5kkL
-	FThv2wt6tVUdP2J+Q1HAmU+DOz7Rayjo+7WoA3NdUZkt25EWsk5Mw4tZmFjVtMnZt0lXyy8sRs/Do
-	KfCKL3Y9Ca9gStvRZafTBCvTQvHcVoEjp+iLKBUx0YBYIQFnkpGo1C4V2Vf4UU2Jm1JobxaMpOFUE
-	AGhbQokg==;
+	bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=; b=b3D5sop8elQU0YNgdebJN/Dutd
+	6mKCexmUexmsXGxkITZvmjds1Ky7wxWwezpg8AvMGJRzOfgUarBGpriNnueZuGoe0ho2tYe43d11k
+	9G80X3yijLRF5ZzaOWcBA38AUQeRpajqyuYeYgYEtpUwLu7lrfungf3frBeAYsxKOk/KjKT/TdsQV
+	EdIRa2ovd95T6yWdOiq23SnJxmUNWlbkvh1rnibs1EFfD9ULUAq2f5Nl79ZsdgSkbQ2N4JzYJtReb
+	xh+EqHaYcg0Ryooq11Dq+/RkDiLVJKJaH5M6MWfZ7t4XAnV9APBagNy2f4KFUXdrFiLROuaH0LCjC
+	u9JvIwYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTyS-0000000Av0f-1p9t;
+	id 1xdTyS-0000000Av0w-2FHx;
 	Tue, 15 Dec 2026 14:57:52 +0000
-Received: from [216.200.240.184] (helo=mailgw01.mediatek.com)
+Received: from [216.200.240.185] (helo=mailgw02.mediatek.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTyE-0000000Aubt-2GMk;
+	id 1xdTyE-0000000Auc3-3bU9;
 	Tue, 15 Dec 2026 14:57:40 +0000
-X-UUID: d67c0826f89711f1a36277631523a8d6-20261215
+X-UUID: d5567436f89711f1a170bf5142e12a73-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=zRHGnzaftdr1DSXbNHMyWYmHnuKgzBnsvzyqz09rqtA=;
-	b=Wcw7TFwhr5cnuQMC5g/WlYrNMZKuZmrog4i77quVWDuluq3Xpf7dvW0qml6AYY7VOVCQyc0P1ObRT9FvI9PTEuzn9WT7doaCIiPYWVyKOuDYmtZXMKz7JsrljtD2x6BsU2eXk8hscP4hoASnbHSH+SzLvOZd5v4DNi6+AskSWdU=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=;
+	b=qQWEhFxOozwD0qj9wnJooaCE649s6CoBapFnKbyyfzJpVFLafB5vr7Ky/5cx4U6Cv0MNH6WCC1P0Y1ePZ9uRPzKd+aF1Pe9wEUo56Y1F5E+iqUBkMyIGlEfCy7be2gr4cK+BYKPN6nimqDWTP6iD3YVUVpGtcQFqDMEZhSpJQWs=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:63da0635-e547-4045-ac6c-d84f9677a402,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:75a16c61-e52a-4d43-8027-182a4e5edaa2,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:87a3d4cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-META: VersionHash:d36851b,CLOUDID:919dd665-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d67c0826f89711f1a36277631523a8d6-20261215
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
+X-UUID: d5567436f89711f1a170bf5142e12a73-20261215
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 556914646; Tue, 15 Dec 2026 07:57:24 -0700
+	with ESMTP id 687992785; Tue, 15 Dec 2026 07:57:22 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 22:57:22 +0800
+ 15.2.2562.56; Tue, 15 Dec 2026 22:57:20 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:22 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:20 +0800
 From: Emery Hsin <emery.hsin@mediatek.com>
 To: <nbd@nbd.name>, <lorenzo@kernel.org>
 CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
@@ -65,9 +64,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 14/22] wifi: mt76: mt7925: share the primary OMAC across MLO links
-Date: Tue, 15 Dec 2026 22:57:03 +0800
-Message-ID: <20261215145712.635341-15-emery.hsin@mediatek.com>
+Subject: [PATCH v2 01/22] wifi: mt76: mt7925: fix the basic rate sent in the STA phy TLV
+Date: Tue, 15 Dec 2026 22:56:50 +0800
+Message-ID: <20261215145712.635341-2-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -77,8 +76,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_065739_230380_240F1121 
-X-CRM114-Status: GOOD (  11.47  )
+X-CRM114-CacheID: sfid-20261215_065739_234394_D845994D 
+X-CRM114-Status: GOOD (  15.84  )
 X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,80 +97,87 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Previously every MLD link used OMAC 0, which can clash with another
-interface. Make each link reuse the primary link OMAC instead; only a
-3-link hybrid MLD gives every link its own OMAC so each band's own MAC
-is programmed independently.
+phy->basic_rate took link_conf->basic_rates, indexes into the mac80211
+rate table of the band, but the firmware reads its own rate set and pinned
+the MMPDU rate to CCK 1M on 5/6 GHz. Convert the BSS basic rates to the
+firmware rate set; a NAN vif gets them from the NAN PHY setting instead.
 
-Fixes: 0cb349d742d1 ("wifi: mt76: mt7925: update mt7925_mac_link_bss_add for MLO")
+Fixes: 479146078a21 ("wifi: mt76: mt7925: fix connect to 80211b mode fail in 2Ghz band")
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../net/wireless/mediatek/mt76/mt7925/main.c    | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 40 ++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 3611b7e23db2..5485777c2199 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -390,7 +390,7 @@ static void mt7925_mac_link_bss_unwind(struct mt792x_dev *dev,
- static int mt7925_mac_link_bss_add(struct mt792x_dev *dev,
- 				   struct ieee80211_bss_conf *link_conf,
- 				   struct mt792x_link_sta *mlink,
--				   u8 link_idx)
-+				   bool share_omac, u8 link_idx)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+index 96a03f5fcb93..a8c6540dd16c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+@@ -2255,18 +2255,45 @@ mt7925_mcu_sta_amsdu_tlv(struct sk_buff *skb,
+ 	}
+ }
+ 
++/* Convert the basic rates of a BSS, indexes into the mac80211 rate table of
++ * the band, to the firmware rate set. fw_rates[] lists the rates of the
++ * firmware rate set bits in order, in units of 100 kbps.
++ */
++static u16
++mt7925_mcu_basic_rate_set(struct ieee80211_supported_band *sband,
++			  u32 basic_rates)
++{
++	static const u16 fw_rates[] = {
++		10, 20, 55, 110, 220, 330,		/* CCK */
++		60, 90, 120, 180, 240, 360, 480, 540,	/* OFDM */
++	};
++	unsigned long basic = basic_rates;
++	u16 rate_set = 0;
++	int i, j;
++
++	for_each_set_bit(i, &basic, sband->n_bitrates)
++		for (j = 0; j < ARRAY_SIZE(fw_rates); j++)
++			if (sband->bitrates[i].bitrate == fw_rates[j])
++				rate_set |= BIT(j);
++
++	return rate_set;
++}
++
+ static void
+ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 		       struct ieee80211_vif *vif,
+ 		       struct ieee80211_link_sta *link_sta)
  {
- 	struct mt792x_bss_conf *mconf = mt792x_link_conf_to_mconf(link_conf);
- 	struct ieee80211_vif *vif = link_conf->vif;
-@@ -409,8 +409,11 @@ static int mt7925_mac_link_bss_add(struct mt792x_dev *dev,
- 		}
- 	}
- 
--	mconf->mt76.omac_idx = ieee80211_vif_is_mld(vif) ?
--			       0 : mconf->mt76.idx;
-+	/* Links share the primary OMAC except in 3-link hybrid mode. */
-+	if (share_omac)
-+		mconf->mt76.omac_idx = mvif->bss_conf.mt76.idx;
-+	else
-+		mconf->mt76.omac_idx = mconf->mt76.idx;
- 	mconf->mt76.band_idx = MT792x_BAND_AUTO;
- 
- 	mconf->absent = false;
-@@ -506,7 +509,8 @@ mt7925_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	mvif->deflink_id = IEEE80211_LINK_UNSPECIFIED;
- 	mvif->mlo_pm_state = MT792x_MLO_LINK_DISASSOC;
- 
--	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink, 0);
-+	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink,
-+				      true, 0);
- 	if (ret < 0) {
- 		struct mt76_wcid *wcid = &mvif->sta.deflink.wcid;
- 
-@@ -2729,6 +2733,7 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	unsigned long keep = old_links & ~rem;
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct wiphy *wiphy = mvif->phy->mt76->hw->wiphy;
  	struct ieee80211_bss_conf *link_conf;
- 	unsigned int link_id;
-+	bool share_omac;
- 	u8 link_idx;
- 	int err;
+ 	struct cfg80211_chan_def *chandef;
+ 	struct mt792x_bss_conf *mconf;
+ 	struct sta_rec_phy *phy;
++	enum nl80211_band band;
+ 	struct tlv *tlv;
+ 	u8 af = 0, mm = 0;
++	u16 basic_rate;
  
-@@ -2784,6 +2789,7 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			used_idx |= BIT(mconf->mt76.link_idx);
+ 	link_conf = mt792x_vif_to_bss_conf(vif, link_sta->link_id);
+ 	mconf = mt792x_vif_to_link(mvif, link_sta->link_id);
+@@ -2287,7 +2314,18 @@ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 							    link_sta);
  	}
  
-+	share_omac = !mt7925_mlo_is_3_links_hybrid(phy, new_links);
- 	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		mconf = mconfs[link_id];
- 		mlink = mlinks[link_id];
-@@ -2795,7 +2801,8 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 		link_idx = ffz(used_idx);
- 		used_idx |= BIT(link_idx);
- 
--		err = mt7925_mac_link_bss_add(dev, link_conf, mlink, link_idx);
-+		err = mt7925_mac_link_bss_add(dev, link_conf, mlink,
-+					      share_omac, link_idx);
- 		if (err < 0)
- 			goto free;
- 
+-	phy->basic_rate = cpu_to_le16((u16)link_conf->basic_rates);
++	/* A NAN vif has no channel or BSS basic rates; its basic rates are set
++	 * by mt7925_nan_update_phy_setting(), so leave the field at 0 here.
++	 */
++	if (!mt7925_vif_is_nan(vif)) {
++		band = chandef->chan->band;
++		basic_rate = mt7925_mcu_basic_rate_set(wiphy->bands[band],
++						       link_conf->basic_rates);
++		if (!basic_rate)
++			basic_rate = band == NL80211_BAND_2GHZ ?
++				     HR_DSSS_ERP_BASIC_RATE : OFDM_BASIC_RATE;
++		phy->basic_rate = cpu_to_le16(basic_rate);
++	}
+ 	if (link_sta->ht_cap.ht_supported) {
+ 		af = link_sta->ht_cap.ampdu_factor;
+ 		mm = link_sta->ht_cap.ampdu_density;
 -- 
 2.45.2
 
