@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32840606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3388606A326
 	for <linux-mediatek@archiver.kernel.org>; Tue, 15 Dec 2026 09:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pwl0zhuh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEsHcPA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bpciJck+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7pU9sUq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=; b=Pwl0zhuhWnAZVEsZFy74azG0iR
-	Wv2uNaQbv46cvtZJg64SqiIW1z+r1lkvaNuL1E5CJhZhOsNu7lR2wnvcUFI6N9yjOkhWKeZox0epZ
-	16xM7O+4E+e6dKif4DO01DeMrl52g8mdy1yhwO3PQRyUHsDCbFTuBnKXbStQWtfxa7ij98wo3rvJI
-	lNv/NTPZDnMWWo4zKSXz9UQ87/eBnjfgT9/XYIpEiroxKtw3e62Holt5YkAR9Q9pDsB5vnN+fGK5s
-	P3NYvqZ1fcs4Xok+zpuufMgIWvYUzq5V4MUsC1NXTZ5pjNC4636V3i19QcO3GXNO6m0oM2Sc771IX
-	C6BxJsWw==;
+	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=; b=bpciJck+F9yVA6ul/QxFONVUDA
+	byRPoZcspLXMTdNKzHXrWpPpMNplKDa1IJ70yVSlLW2bKJrttvLEnrlbJouwh5eIZhc/JRbvE38Vp
+	xXS6bmDlYMDd6EZMWT+XfM6RasJm/Fljg72UCHtj+74+vpQSgl1N3XZ//M/L+pnDWyXoc0SDRrBHo
+	YGuDG99jgC2Keh/VwLvdBeRz+psyqkR0yTct5Hzpi2upLwtAdnyw7EzwTID6YsiNpdwfhBglbazxV
+	ZQSSN5TjiU3IcUKA85ptKjAxn7rCe5SDEqjmP7oAf1mp4NRCoQaPGFsFMnSKdMeP/C+5BVgBQJhT9
+	F68/+N5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOYl-00000009yks-3WUO;
-	Tue, 15 Dec 2026 09:10:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdOYm-00000009ym2-14vy;
+	Tue, 15 Dec 2026 09:11:00 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOYf-00000009yiB-1MnC;
+	id 1xdOYf-00000009yiG-3V2D;
 	Tue, 15 Dec 2026 09:10:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A51A3432E6;
-	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2D6BF42155;
+	Tue, 15 Dec 2026 09:10:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797325852;
-	b=YQ8j6AFLJN8Q7Ndyoy3aiBdK2c1H7Gusrmc42jZ+VhMD1qjFoLWwcnXuoLQn6tUC/vWn
-	 wNcS8VACezSlgvwL/sN2bA4eUBEAEjHrk+Uq3QS9UsseK7l/FhuLEijw6vBuU5n2Iqi3r
-	 SJVzODd+kWS5Mt+XbIkaL+E24bysDTSHP2wDleGUq+4XMCSHlwnCQVlZ9AB8BGAtR62n8
-	 1GoI5iQdW3H/qSiskr8scCT+2Km5TDNbPiaXMEAt4AxmPmThNJ3ZETTtM/vqt0D1d9iHW
-	 nSmxGIt9aAWDVu4fjxUE7aYSE2hTmBhhbmx9a4LmphbBHTkSf5yslsF5itysOtVLObA==
+	t=1797325853;
+	b=miSb8knd+lNbXg3eYzH2z+JUdxM+ThcZwS+eNRHkCShVhS3JXraFaNlNCAJm7tbsA2np
+	 gAFudJFT/LWBDuOeeWEGlVaRw/kFxma9mWXHkyXDi/2eCHNv+6/SDmj3OVelrcXi7jyLC
+	 MO+kDNTG1nV4BZOH1pGPyZCCeI9Xm+rpzOLWSF2BB6Cu5R6aB+9CQT/lbzo1BlfFIeCl0
+	 F9d2nae7X2Nh+RmLh047NiRDl9EU5m+CPGv5QkEIdUR/+0lsU9qZdcuEmUwjkyAwBwbk0
+	 PpIQdAP7jUgagcllKXlVMtTkRGZ1rzN7LgzRpL5zjBI4OcGdKrWSPkFDY/k7Izl2FXQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797325852;
+	c=relaxed/relaxed; t=1797325853;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
-	b=wn+pxBGOCj+qryUCSAmFgzhrE+J0mS85tJFtKEUimcwLwBHMKeQIxkjgSt6XHBjCAZA9
-	 8JVgZiujry9bQInYsL8pP2jPW7m5txlCteHH6nTavWgh7cStDmRt+Hj9CMWAiQrBfPgOy
-	 HzndkNGuDbRYtg2JPnbpBIBCloMRpzVEb1qsw3X+63jlmax+TWbbtuEh6zOjYoFu9/CGc
-	 L24uywpbRrHowbhTPL9Ue6DulvbwyPIpMBPcIBYR7UYyBk39uq7+RcoSxsRujTv0NQrxB
-	 eXaIL76BHB/WaRkHh/bLwm/WYfTfsE2NIc3mvP3+asvA1/0LYLp4TSHaqmuaWNWXi1g==
+	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=;
+	b=w7YvlkWTVGNWb1HcOLHZsEyW3qGVqBZUeDWER8vPvp81ztVp3Gg130OY9E+0Imm69nu8
+	 wl6nMpIcsMOs1JeklLjdL8xcR3vmzxZG+rawwaiHyhzpEtY3mzeV4Brk4YUGtZoKKt69h
+	 WraNiS0l3E9NRhO+UNtY7LLu/eKd8CvxH5mwUJWvXAg7AIkICn+yAQZduPMRfRkWCR45Q
+	 OwOOVtblaRfLGavc7YT1kGSHQ5CuM7qVCu5eqdJRQvo4inEfJmlK7Lop/cU7EOFlJbUFm
+	 069GLoba85bh2b82jYzZQDI22iaErahVm3Ta1kkyliCfw2/PcS8hxGnnGCE8vG8xOYw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0366F1F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 37A341F01567;
 	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797325852;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
+	s=k20260515; t=1797325853;
+	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GVEsHcPAQvN7Vxu9ONgfa/ay2GBikq3FJqQ/nCFH6FPmq3aO9FykgIWw1LWm+Gk9S
-	 HV644hDLbbysUs3mUSDHs4e7/IQ7rTC6OKUHrIXGwx1EIYzGCrThC59+cQVphfflZX
-	 CyjtlLtvUnyewZxv0wRDfaylseDGGuX+NWHraFjVu7iUGe8oD2nbwKcb9hW5q6fxI+
-	 ligYXjGSvV8SzxzvjMfxOUlFSP4BMmF0ReztC0luu2zikiSLHR4V6HSCXXZGH8KhEJ
-	 NhpbTLNg6IHwC54rImsmuUD3mZsRMDRnqKdNLxARzoQkmSo28ssO5GRo2WBDyY2qPv
-	 XeySsRQVYhTFQ==
+	b=N7pU9sUqYD2Nn8f160MyBLgDfUSK3nyPkVHIO5ky1Th3pSngaunD0NL9gDwhZ3gcF
+	 v/VwWmugo5QYOEypgKqjio/DiJlGUE/35XlhS2d/YIE5hkCK4FrA/xLiiRhQtgNfMn
+	 9QQRrYS/ahVmOcTismu0DQLsjR6t0Y7yJgd2DcbyUWwnE1m1KHa2A3E//j6cWIpY+u
+	 LNo98yzmrn2E41pBJxqnsPQQe+iIH+Bx2NLtwCFBHXDJcdjmTVD91Mf0b6mZ4DhGRc
+	 aU425RJttkNpFeIfSLhnZIdUrhGRHHBghDqNr0GwdSxVamvKg250EgwF3cMGn1lOSc
+	 lgTO9itHx3RSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 817785405A;
+	by lkml.kernel.org (Postfix) with ESMTP id B415854074;
 	Tue, 15 Dec 2026 09:10:51 +0000 (UTC)
 From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 12:10:48 +0300
-Subject: [PATCH 1/2] drm/mediatek: ovl: Disable the interrupt at probe
+Date: Tue, 15 Dec 2026 12:10:49 +0300
+Subject: [PATCH 2/2] drm/mediatek: Wait for the mutex driver to bind
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
+Message-Id: <20261215-mtk-drm-probe-order-v1-2-67d5723e5fba@gmail.com>
 References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
 In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
 To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
@@ -90,11 +90,11 @@ Cc: Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
  Karp Arabachyan <karpacho8@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1936;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1420;
  i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=3LS+vOkmZg0bRQ6qKfdLa5CRjSrcCITN4J2SQ8vyTKg=;
- b=D6oVpjBmhgK+jVvYvaDOIw4nHfI0hz/t1sTQpB3EPuvLRiVCTIqRoRmnbGburTm89eNZqqf2v
- Po5Nra/+BG+AB4IEq8WU5DUmDlsri1gqd//uJhY4hAUwxB2fGJbDyey
+ bh=yrXrOFRkaFXCmZ5y0L+BTxDlq7KMm03jhJZoBouSoeg=;
+ b=+mxbjC6VsPZX5a0vgsAEMtzKe2kOt6scg86bhoHRVW9Nnt5EaFkv4w/q0e3Pr/gut6Imz/qlY
+ LjQTW+IE/HTBWEnmYLxxV+SOGgC9YG68ZMnKCRfI0OBIfXJVWVLxEzY
 X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
  pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
 X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
@@ -122,48 +122,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Karp Arabachyan <karpacho8@gmail.com>
 
-mtk_crtc_create() registers mtk_crtc_ddp_irq() as the vblank callback
-of its components before it initializes the crtc, and the crtc gets
-its state only later, at the mode config reset. From then on the OVL
-interrupt handler calls the callback whenever the frame done interrupt
-fires, but the OVL driver leaves the interrupt as it found it until
-vblank is first enabled.
+mtk_drm_bind() looks the mutex up by its device node and goes on as
+soon as the device exists. The mutex is not a component, so its driver
+may not have bound yet: it may be still to come in the probe order or
+have deferred its own probe. mtk_crtc_create() then calls
+mtk_mutex_get() on it, which dereferences the driver data the mutex
+driver has not set yet.
 
-A bootloader that keeps a splash screen up may leave the interrupt
-enabled, as the one of the Samsung Galaxy A13 (MT6768) does. A frame
-done interrupt during the bind then reaches mtk_crtc_ddp_irq() before
-the crtc is initialized, which dereferences crtc->dev while it is
-still NULL.
+Defer the bind until the mutex driver is bound, as it is already
+deferred until the mutex device exists.
 
-Disable and clear the interrupt at probe, as the RDMA driver does.
-mtk_ovl_enable_vblank() enables it when DRM turns vblank on.
-
-Fixes: b74d921b900b ("drm/mediatek: Add vblank register/unregister callback functions")
+Fixes: e1e4f7fea375 ("soc / drm: mediatek: Move mtk mutex driver to soc folder")
 Cc: stable@vger.kernel.org
 Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
 ---
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index efa19d02c..eab5013b2 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -637,6 +637,14 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
- 	priv->data = of_device_get_match_data(dev);
- 	platform_set_drvdata(pdev, priv);
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index b2bceab41..26417856c 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -639,6 +639,14 @@ static int mtk_drm_bind(struct device *dev)
+ 		return -EPROBE_DEFER;
+ 	}
  
-+	/*
-+	 * Disable and clear pending interrupts: the vblank callback is
-+	 * registered when the crtc is created, before it has a state, and a
-+	 * bootloader showing a splash screen may have left the interrupt on.
-+	 */
-+	writel(0x0, priv->regs + DISP_REG_OVL_INTEN);
-+	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
++	/* The mutex is not a component: its driver may not be bound yet */
++	if (!device_is_bound(&pdev->dev)) {
++		dev_dbg(dev, "Waiting for disp-mutex driver %pOF\n",
++			private->mutex_node);
++		put_device(&pdev->dev);
++		return -EPROBE_DEFER;
++	}
 +
- 	ret = devm_request_irq(dev, irq, mtk_disp_ovl_irq_handler,
- 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
- 	if (ret < 0)
+ 	private->mutex_dev = &pdev->dev;
+ 	private->mtk_drm_bound = true;
+ 	private->dev = dev;
 
 -- 
 2.53.0
