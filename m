@@ -2,106 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A20B606A31D
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 17:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6501E606A322
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 17:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XR+2J320;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qXo5EUMX;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KV3EhK9Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=; b=XR+2J320wHqsSvIjL4aosbDsI1
-	ScpY+llIB1XdXDTpYagjAP3AaaAGqUruwCKcD4rpWYvR5ZHemKVdyvQcsXbAapRBN/4ZUt5vIic9/
-	cZcYiXdd1k241mfgw1ABsI1RsvC7MNV3o2VtfQZDrqRRXUwOMYCkF0M3AYUpjNCnzlXWCP3V+hXjY
-	WXDHdF2XTKgz1eyYC7djCCtbrO33Ln8/TWGQW76u57laHnYrzvep6HX/13bRcUfP5+Bs6Fx/OYI3r
-	I2JjyVcUrCq0/eEH5QBPOyrrxxxzd7unAgoNnUU0jkx7onajTL6Rw9a41fO4VbMLpmT9/xxc1LSjv
-	es3W+/hw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=; b=qXo5EUMXP0e4on
+	JSc0Ff9PncOxWder2PJRoTnL4HDIpW7F0C8DjNx2T1cPZCxhQfy2kBzepdTV9hKgkLSZQ4wWJeX0I
+	cNYcTM2R2lpgCKlW8ngX5xuz22zm0X2e046JLNbiipyKqjFmw0FTUtKhgpw4RQhY5IewY6LYHSdpE
+	crz1d/pgUnWCSzAMV6FrN0nmrBKQNazLbgAD2sskvjMr4hvtPa8lob1pjKDap94pCQ4s0PmH16mbk
+	Lh5/Q0Ou4nyI+PzRBOW7ESVhL+bgeKZ+CnhCDmQ3lcgOw63a3Z4U7ffMTieLF1IbVQJ7Rd7m/sSB9
+	eo3To/M+bGGnJsy7li6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsSB-0000000EYmh-3Nv6;
-	Wed, 16 Dec 2026 17:06:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdsWo-0000000EagI-2TFI;
+	Wed, 16 Dec 2026 17:10:58 +0000
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com ([106.10.241.83])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsS6-0000000EYig-3Py8;
-	Wed, 16 Dec 2026 17:06:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4756C4447E;
-	Wed, 16 Dec 2026 17:06:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797440766;
-	b=1cVzj7Yi+mN8IUvuAIVIvrFx99FvQDrkbEwB6wiHBlPcLM93y3NHFmo/22/ev+A7bOdv
-	 ZIU1UWu2SMRL2fn7X/ebsSUq5G4N/2Uo1MayP4qLjlsSI0MiOjalkWfGLa4NWA77QHjms
-	 4wdOPfEVRKzZ8IHpMtGZL0rinYHrwqlrB05qalcpPCSpMV9595r0gpL5w5T+cu0R4HUjE
-	 QHQy8FOBqrTCe01tXC3OgXlbV6/rjjwlMEAq4MtZbrcYPdn8+aV1u8y/XAxt+zMbNLlay
-	 PRyAuXZuBfPPrgV0/j1OK8da3JonfchxKSkKWTUbGOsQIEGa7dWHofkByGwnB0J5GuQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797440766;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
-	b=0+jaus0aZvZe7Erv048+R+WAruByayeLxSKYAmQkND8fw6vObXNbB8POffaK/bIxUjoC
-	 GODZ2vIjYSSSSrmXKY8S/lZtB0k0lIaliiTI044+AaXB7FXIBvq5NihmnRny+gQ5zkbBQ
-	 r06TxEmT1X51CqFnG8n7pbj9tknRjR/rLvXdJyUEoudFEJGpmTNDbUOFZZtyj8ztt2kZi
-	 qjn7HoEY6O6fhDDxuOvgSJK7y4eYedK7FnHw1JMoC9Tw6cRztEQaFJQMYzeMtIf/9RFh7
-	 +qaRUgDkM9EBrtc/6M+JSS+5kTaPJVYJe1zz6Q8kSLRGBvPmF/bjKIJA5Xe2bgwSYAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E14C91F0156E;
-	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440766;
-	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PUjuahMsD/SBdv/PCF9G+DmvI4NEbuEh5qeTmUr9ZBu1lYrWYCAZ5eHaGNAGvBpdX
-	 KEUgbVyzuhdlJ/8wef/+MD34WCd/zMIA4/Vry4/LVZR0e8f25bZw0x8MrAhnA/gw+6
-	 LimN7xmfK8bRfSHiLjdr/Hgz3MwJkKDlcOhYh7BFcGzKLbFThGxkCz0sKCEVNHh01n
-	 LzQQPAWFMd3rI0vQB/c/lt0SQYKk+BUqMd6CsM6SaH9v44lJjHnxUEYjBTZKiggI+C
-	 q161nm4xvlrCpbZPz+tx9VvqHD6BLGTtq73ZWFi0tUucP8kWf3rlBUWt0PllS7UlsO
-	 xwV+wlOposgrw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70BF654813;
-	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 20:06:03 +0300
-Subject: [PATCH] pmdomain: mediatek: Release a partly set bus protection on
- failure
+	id 1xdsWl-0000000Eae3-1oy8
+	for linux-mediatek@lists.infradead.org;
+	Wed, 16 Dec 2026 17:10:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=KV3EhK9Za1kOhaqscJuwsB8rgvOuXEyij5nz68jNTto1ezo1k3/rMdaGd2PwaZMA/xzslJxrebt
+ 1mMpDEXG3TvMIflhX57RbvQWGRA1xmNV2cj7t5CUR7Y36z5+eDFBfz6npsrZKL27l3OSsT2Cypg/q
+ IGt8EbzSZvQC6ichxznjVDHb05Elk7o4CuIX6jtMwFipiHMKjJjdALkwUz388pSYXUnEERGC0hRds
+ nhbpNIo1vCVEwUGVAfRaqqxXdEAcKr+nA/L6wGH9rMnC25b6RsQMObekVH651bEhIWCHpfnWxWO5f
+ uSx3O9dnpUeUKdIzOfDRytqIIXfXx9dFj0zw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=faRV96mo9GsAYaQnSpEQGo9Eg7VLnVzyacC6GDoHec+=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L8aWmlSU6Gx16PhCaCX0wP84MSB
+ nAi9bS2iRjQo2+YXsjU+8r0VyGoVh2iU82WXTZvvZVs/wNqb8fN15HHpgF0i/5KnJOIkloz0qlEfM
+ 5Yo0nt7/BOmQB5xcbaxWnY8GWYEK+KAZqiVeGQ6yB3OXsdG0hEf2l73eH7F7rOBe/RraWs31HNwzs
+ DavjkqlhGt7iOERdv2n3w4domyWoOOipeKepEjOhE4hM6XIKwPO4qxVkgjconkLMLbVoe8kaR15ud
+ UhViQkGwFkz0eeQhKV4fSAuBDGgYoX9zy8xoyNZWE5JL9YEX+fT8EB4Mazdn4Wf780px9XB7Qowlr
+ 69G/0hg==
+X-YMail-OSG: 99hjM5AVM1lTbAC6ZRSfqnAwY1SB2hAxCmOEqHUavNSFAMmilzHmbWKiq.RRUNi
+ RtsszR19JhsUENYupj.ixLsjsyprkxOMGgnIVl6zbvwBfqGvyzLRFnbmq3opqqG3jSWcFZnTVNkB
+ WGXMaWESnMJ7ADJuiCU9QxxQu5HFakVyp4iHKAsRM6gDgaYEsIo5ginFixyqAmQ1DHKXfWNS0p8h
+ 7d2Tq.Z4SNUX_xY8ZkOlXcxnouUFRf6hviBJ0oASMmKuwJ.rFzlTiIntSneazAMhYc5.1sr6BjQF
+ h53mmfqccvF.LyhAGS.ypvguo8YVTOSzq7dnBr965zXXRK8AOEIPTF7RF1DDLW0yMZhLt82c_JUY
+ 7JNN3EPWpuqRq6Y61xfcAEJGJzqjmwyKnZ.fULQ8Q82iNwcSMEV0BspeSm8jYyrDzYMNf_O588.U
+ QlA2BlRzMqkvjnrjIYguyaiAcVEh3hmT3LI_HveLLE1C4NBMu7kk.TfI6oJ1uZS6p0z4McENeMHm
+ TBJUB7.srM0WIe9wUL6X9dYuxWpVS_cVyNy8VHeUa2jgpy0YevKyJotK4wlSvfkv_KZjRgSnaYiP
+ zAVzpvlJ9HZMlEEwyWR1Qgg5.sKpkf3ljMNFI7y3Jt7GWTZEoq966UB_jAdg3HmNxx06m5yNAaAj
+ oJd8W_7XBIKqK0zF7JeXG6.yz3QjiKwHaBqNrGpl27M4ax1JwoYppfE.lnZVlEVmF4XBFk30RGGU
+ Nej3uRFBNnPygn0vKyD6bXBAe3UIS5lMkRlQ05qixIqi8ShYGAp.9IlrwJ8v27kO81qbNvLDXfXn
+ dBSEWCYS8PUbnqtRhpg246gJ2TorPHRoou230NRaaxxCblCtpkdKVFENOBgKZGP7mPH1LmEgR2EY
+ DwmkHasaGyuYjRRh.fYlCJOTMXYkzvYhrtSgtCilCavI66OmOy0lCwfH4iET_yxEwormufJYlSBJ
+ dXdp5H3uObYBqLdB6EPbbAVV4XAtYA4nYj._irfiJFZ8CXJD2aiKfmGofRcXb0Hs7U5DcVIni_JD
+ 9AFEK69feNM2hiD4uMxo3BpsBPd5f5MrhvU6t_jaxD8sumZ3s9sNmUh03lmCxqno5u2.M0XGddzf
+ Tr1Cp05ygjfiLwiVxawV8Ehqas.MYOTMezYOpDREaBmuhdHdoJOc_er.sIeWQTJApUMyELGolHdG
+ 3buU32C_9Nukfd3w2tsjeqDDe8YUVyYKcOF6sj6bAAmhME2Kmdvzd_o6Fma5mS.RAfKBSGSIDNMZ
+ AvtETbEbLer0W93b4NqzPmC90rVmm5Plpi.W9L3H1FVf7WA8_1xew4ZWB4KNrHxw22HP3at.OBOS
+ 1tsm1gCHKwP81PBJzG64xpCBlwYdTVs4rlc1hWmZ3WZ1kKMdmSZ4VPBFOIjjm6HKSETKXtnNILWD
+ 8OgcJUahr4D3pmYXMPU0RfQ.eJFiccy3umkOMr9K0k8uvwl9xu16O.4gOFPkAFuKQgXWNRyCZaQi
+ aIO6pal00NO4qKeIjFu0iWadctuCZwfqHgE4CrUGBzS2R8H3gFelaQtUzVoD1B2Wnp_F_9znjmL_
+ uF5E4BUtYgUBo5f4tMN9_y5CIl0tYN5kqUbX5Wn_WK1pk5QkTlsrUJtV9SCLHn7bhdyHG6PCbSY9
+ NUennnVMQsWHD1F8AUcGz4dMalXmhWBhpzCaRDI8.mdK3yv8QNkjxBN0rhYN8H0kMCx2liCtpnjc
+ ohOJuYhaX3TIIO_MSaDivGtg_qv6V5wnTrzwG9Sks94bjYk7cS1nPUrxAwmaT1sm9dLPBVm1V5le
+ cyiQ3xlYDEVW_2140FMhj9blhQD7ooFX1ew5YZlyLiUh7I4YhloNMFfwFyp3cPrC4dn868JMStPn
+ FwQpThQurzYiMB2SL6yd4cRgWwl5lb4V_gHniJJKlLQnO8zABw0Vhcx2sFLbxs45QtYMeK6qxS0R
+ gh9oY3e4SQ8yOrG95dMA0vjxcKqdfPLOqbKfj1kT9woNiShecL3.P5YJeGDZ2ci7A9h97PB63IMD
+ fvIYJ8Kd.OR2jGx1_QGyaEqMNJ3eVFD8kp_tpwL1khgy5r.b8s3InvXn_4IauXNaFopBkoBTSxc9
+ uOWtYncUnKf6cZWkLFBzQObX5.eU09aU9y85Gm_wakTbqAbSKf80ft3fOxXZiX9FR1bjigxuYfaJ
+ IWv1hbeQFO67HF4m4cV8jXhPkKQjABp4.KqS295IfL9QtwtM0VzsGqXAXhpsIT8Bls8LBKeEVeg6
+ jv2osxgRKBDJbMLGsYWBELJY-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 8586d0de-a8e4-44b3-ad1f-ebde32dc816b
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 17:10:50 +0000
+Received: by hermes--production-bf1-8768df57c-qx9wx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5545aea31fe5f24d82a9042cfa936d13;
+          Wed, 16 Dec 2026 17:10:46 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Date: Wed, 16 Dec 2026 22:40:34 +0530
+Message-ID: <20261216171035.337836-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com> <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com> <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-mtk-pm-bus-prot-undo-v1-1-fba03880589d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTvQDJJSryIu0mbUaWkSMokIp
- Xc36vIt/t9BOQsrXLodMr9EJYYGc+pgfrrwYBTfDNSTNWQsbmXFtOFUFVOOBWvwEckPNNrz4Bw
- TtDRlvsv7t73e/tY6LTyX7wuO4wM4Su7MeAAAAA==
-X-Change-ID: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
-To: Ulf Hansson <ulfh@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440763; l=5485;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=btQ4G0Au/S1H2HLfj9I4gPlEr3I5RZIMrmbnRGqe7kQ=;
- b=HXlvFKoG2EX+PhM9wea1rqWtxyJWAzM54RY9Zriq5he9fPPJBjpt4Gj4ISVoH3V7qGCt6Age+
- FxfGK7LuM0EA5I5rsEKXZzHS5T4RBu4RRY9Mh5yb2FMGia7UNDjD8UJ
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_091055_784416_E6A265FA 
+X-CRM114-Status: GOOD (  12.01  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,163 +124,45 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: karpacho8@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+Hi David,
 
-A domain's power-off sets its bus protection step by step and waits for
-each step to be acknowledged. When an acknowledge does not come,
-scpsys_bus_protect_enable() returns the error and leaves set what it
-has set so far, the failed step included. The power-off fails and genpd
-keeps the domain on, but with its bus closed; since genpd counts the
-domain as on, no power-on comes to release it, and its devices stall
-at their next bus access.
+On Wed, Dec 16, 2026 at 05:22:39PM +0100, David Heidelberg wrote:
+> Do not list names here. Just say TFA1 here (or group of the codecs), if you
+> don't everyone who adds additiona TFA98xx something will update it.
 
-Release the failed step and the ones set before it, in reverse order,
-and log it. The release is not waited for: if it is not acknowledged
-either, there is nothing more to undo.
+Agreed. v3 says "NXP TFA98xx mono class-D speaker amplifiers without a
+DSP" in the header and the module description. These chips aren't TFA1
+(that's tfa989x), so I named them by what the driver covers.
 
-Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection protocol")
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
----
-Found on a Samsung Galaxy A13 (SM-A137F, MT6768), with MT6768 power
-domain data from my port, which is not upstream: one step of the camera
-domain's bus protection was never acknowledged, the domain stayed on
-with its bus closed, and the camera's DMA stalled at its first request.
+> use C99 where suitable please
 
-Rebased onto next-20261214, builds without new warnings with W=1
-(arm64), passes checkpatch --strict.
+Done in v3.
 
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, found the commit
-that introduced the stepwise bus protection and wrote this message. I
-have read the code and I am responsible for it.
----
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 61 ++++++++++++++++++++++++------
- 1 file changed, 49 insertions(+), 12 deletions(-)
+> Two inherited for cycles, would it make sense to call it a function here?
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 6ec77ed0d..6d448dcaf 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -214,6 +214,23 @@ static struct regmap *scpsys_bus_protect_get_sta_regmap(struct scpsys_domain *pd
- 	return scpsys->bus_prot[block_idx];
- }
- 
-+static void scpsys_bus_protect_write(struct regmap *regmap,
-+				     const struct scpsys_bus_prot_data *bpd,
-+				     bool set)
-+{
-+	u32 mask = bpd->bus_prot_set_clr_mask;
-+
-+	if (bpd->flags & BUS_PROT_REG_UPDATE) {
-+		if (set)
-+			regmap_set_bits(regmap, bpd->bus_prot_set, mask);
-+		else
-+			regmap_clear_bits(regmap, bpd->bus_prot_clr, mask);
-+	} else {
-+		regmap_write(regmap, set ? bpd->bus_prot_set : bpd->bus_prot_clr,
-+			     mask);
-+	}
-+}
-+
- static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
- 				    const struct scpsys_bus_prot_data *bpd)
- {
-@@ -225,10 +242,7 @@ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
- 
- 	expected_ack = (bpd->bus_prot_sta_block == BUS_PROT_BLOCK_INFRA_NAO ? sta_mask : 0);
- 
--	if (bpd->flags & BUS_PROT_REG_UPDATE)
--		regmap_clear_bits(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
--	else
--		regmap_write(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
-+	scpsys_bus_protect_write(regmap, bpd, false);
- 
- 	if (bpd->flags & BUS_PROT_IGNORE_CLR_ACK)
- 		return 0;
-@@ -246,10 +260,7 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
- 	u32 sta_mask = bpd->bus_prot_sta_mask;
- 	u32 val;
- 
--	if (bpd->flags & BUS_PROT_REG_UPDATE)
--		regmap_set_bits(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
--	else
--		regmap_write(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
-+	scpsys_bus_protect_write(regmap, bpd, true);
- 
- 	return regmap_read_poll_timeout(sta_regmap, bpd->bus_prot_sta,
- 					val, (val & sta_mask) == sta_mask,
-@@ -258,9 +269,11 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
- 
- static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- {
--	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
--		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
--		int ret;
-+	const struct scpsys_bus_prot_data *bpd;
-+	int i, ret;
-+
-+	for (i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
-+		bpd = &pd->data->bp_cfg[i];
- 
- 		if (!bpd->bus_prot_set_clr_mask)
- 			break;
-@@ -274,10 +287,34 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- 		else
- 			ret = scpsys_bus_protect_set(pd, bpd);
- 		if (ret)
--			return ret;
-+			goto err_release;
- 	}
- 
- 	return 0;
-+
-+err_release:
-+	/*
-+	 * A domain whose power-off fails stays on for genpd, so it must stay
-+	 * usable: release the step that was not acknowledged and the ones
-+	 * set before it, in reverse order. The release is not waited for:
-+	 * if it is not acknowledged either, there is nothing more to undo.
-+	 */
-+	dev_err_ratelimited(pd->scpsys->dev,
-+			    "%s: bus protection step %d not acknowledged (%d), released\n",
-+			    pd->genpd.name, i, ret);
-+
-+	for (; i >= 0; i--) {
-+		bpd = &pd->data->bp_cfg[i];
-+
-+		if ((bpd->flags & BUS_PROT_IGNORE_SUBCLK) !=
-+		    (flags & BUS_PROT_IGNORE_SUBCLK))
-+			continue;
-+
-+		scpsys_bus_protect_write(scpsys_bus_protect_get_regmap(pd, bpd), bpd,
-+					 bpd->flags & BUS_PROT_INVERTED);
-+	}
-+
-+	return ret;
- }
- 
- static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
+Yes, the profile lookup is its own function in v3.
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
+> Looking more and more at it, the tfa9865 could be renamed to tfa98xx or
+> something like that. IMHO unpleasant to read, but maybe it's just my OCD...
 
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
+I'd rather keep tfa9865: the driver, its Kconfig symbol and module are
+already applied under that name, and tfa98xx is the name of your RFC
+driver, so the two would collide if it goes in.
 
+> case 0xa, no need for extra zeroes I guess.
 
+Done.
+
+Thanks for the review!
+
+Venkat
 
