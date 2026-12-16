@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022F1606A329
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 13:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6F8606A68D
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 13:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m174gfv6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Py+GI7UU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m9S3Pjv9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo7OajnF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,61 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J+cDRFqxrbXk68TqaB6zCQmJDShBUhdMoJfHFg7FZ6M=; b=m174gfv6VmSyvnO+HqYlCxG4Ab
-	uFW97N2ppsUdKKeLj2geC6g+P/hNETyXeKC3qORJqRSdDfbz6wVgN0zfkaeps7oa/PUJFq7NLwcTT
-	G+q+PI5si/dhenutMfW9E1pMqDdyd+4K66cqaxxhM5PVAV3LOuLn5lW15hlqdoJ3TiyQr5BtJPBY5
-	/39pUJ5WSxU13ouEzffXgrClymEAD5UOqHu3KEAuslKro6o/o5yDVZbx/BGLV5W3g5239tebmy/F8
-	uja/EAZgDO48cECOPAwYGSIHyRRKz7Y2+s5gjt2mKC+ibmN+4PMoTciy+rRypYAmV8h/mKquZm5Rl
-	f7GYDovw==;
+	bh=W4cZ3fyDxU7nWFYVDYDNIMdw0f1t6+FwnwSv6ubbdEs=; b=m9S3Pjv9BEqlzHN7HrxvquWVuJ
+	Ww0ANuuCMasbtT1HOLjhXuAPHGz3Yv42Lsrup0++DnOPWKuKaZi/S4V7r7knCBo0NE5Yaa42U9OAZ
+	LvXBs9224HuvJdMqWmBnyn3tEwM+Q3jVKo4crdoM3uubZpRm4VIT9rcX0319utBR70izMKuJf4pKf
+	gmSKd1iUk1q+u8MBqi8AgTePpzaKhM8MAtuqGef8Wlom44zpK9iNukAEI/JjpRdiQar85kA0rLhZd
+	hqf4Ebz7hwSTB5XZYmSk+vgKTxyxMX5gbXsKkpCTpbmzGCGJ0VOxF+WHeretUQEOF8ec5/iKQXF2B
+	G3EY1+Dw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdp1y-0000000DrxA-34aA;
-	Wed, 16 Dec 2026 13:26:54 +0000
+	id 1xdp59-0000000DsJv-1quD;
+	Wed, 16 Dec 2026 13:30:11 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdp1w-0000000Drwo-3QVR;
-	Wed, 16 Dec 2026 13:26:53 +0000
+	id 1xdp57-0000000DsJM-1G2S
+	for linux-mediatek@lists.infradead.org;
+	Wed, 16 Dec 2026 13:30:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 919DE41856;
-	Wed, 16 Dec 2026 13:26:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B571F01562;
-	Wed, 16 Dec 2026 13:26:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DA25A415DC;
+	Wed, 16 Dec 2026 13:30:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451751F00936;
+	Wed, 16 Dec 2026 13:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427612;
-	bh=J+cDRFqxrbXk68TqaB6zCQmJDShBUhdMoJfHFg7FZ6M=;
+	s=k20260515; t=1797427808;
+	bh=W4cZ3fyDxU7nWFYVDYDNIMdw0f1t6+FwnwSv6ubbdEs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Py+GI7UUWBx9mb0aAp0VLx95mfQFSW+maj7E9x0oFIXy7gFxSiyxVaNAcnddwQQ5Q
-	 /z2hoe/rQMOsF33oGecMPXmSlucYuYsnUFz1zoP9p/xnxAkU9WecFCerUFVSJnj/Lb
-	 hryijkZm56XqGHmVEKRE2IDfxccE44hwT+FJ5/bakY+6I1BOEcn06tDngCFUqPrgWE
-	 IDVUCYggWbQEBXsa/JoZLqERAtqHP0wudyG5PrBqqc0rNvHYSspM+9TBFQwQmVatkt
-	 iYI3JU52OsqLjbcrhzw3QZoxWuGYoi3knm/BHuPF4bKG7bmzLWg2HpcGwsNR3zTEWj
-	 vo0KcUWYQxM0A==
-Date: Wed, 16 Dec 2026 14:26:50 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
+	b=Oo7OajnFL+09S4loR9UBdefxr3wqJkGw7QAnLF5qgOtA4QxAneq1qsCuqoq8+1334
+	 LlBX49QY9GH8BT5ttKlflZ495slROogY02uKybf2nXmeH8DAjvnCwIwTUvoyPZiJ6Y
+	 dJu0TyEPpLM5A+DdFS+MAkFqPts5sd5cbNxeJ8OG6K5AqcF3uS/UcEv2YZ7dHq7wAp
+	 wSee6W6ikSWMkOnkH7z9pJSO9sdrkAXpES/HKTIUa5ZsTN5kLrwLDgrNmSfxUVqFYg
+	 YPY3RkbMhCuiV/2w+Ko7pslmYZRYj0jGZmZBigcvdkDRm6F7QXqk2SW7wilgfrMuQP
+	 nrFEbG3RBh73Q==
+Date: Wed, 16 Dec 2026 13:30:02 +0000
+From: Lee Jones <lee@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive devfreq
- scaling
-Message-ID: <ayKRmrbGn4A7qKsu@lore-desk>
-References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
- <20261216063717.1771359-3-ansuelsmth@gmail.com>
- <ayKO32b5kfNxaWAM@lore-desk>
- <6b228ffe.8311a98b.14f5e6.9dff@mx.google.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Message-ID: <179689854064.50849.1196756313976947672@kernel.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
+ <20261204193857.3801624-3-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3eJcIrdv9y0pJmWM"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6b228ffe.8311a98b.14f5e6.9dff@mx.google.com>
+In-Reply-To: <20261204193857.3801624-3-john@phrozen.org>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,183 +84,146 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---3eJcIrdv9y0pJmWM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+--- checkpatch.pl (1 issue) ---
+Line 96: WARNING: DT compatible string "airoha,an7589-gpio-sysctl" appears un-documented -- check ./Documentation/devicetree/bindings/
+----------------------------------
 
-> On Wed, Dec 16, 2026 at 02:15:11PM +0100, Lorenzo Bianconi wrote:
-> > > The NPU can scale to different operating state from idle to normal to
-> > > turbo. Attach a passive devfreq that will scale the NPU frequency wit=
-h the
-> > > CPU with the use of OPP table and opp-required properties.
-> > >=20
-> > > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> > > ---
-> > >  drivers/net/ethernet/airoha/airoha_npu.c  | 60 +++++++++++++++++++++=
-+-
-> > >  include/linux/soc/airoha/airoha_offload.h |  3 ++
-> > >  2 files changed, 62 insertions(+), 1 deletion(-)
-> > >=20
-> > > diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/e=
-thernet/airoha/airoha_npu.c
-> > > index 4d3195eb00f7..107b2ed61273 100644
-> > > --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> > > +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> > > @@ -12,6 +12,8 @@
-> > >  #include <linux/of_platform.h>
-> > >  #include <linux/of_reserved_mem.h>
-> > >  #include <linux/regmap.h>
-> > > +#include <linux/pm_opp.h>
-> > > +#include <linux/clk.h>
-> > > =20
-> > >  #include "airoha_eth.h"
-> > > =20
-> > > @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
-> > >  }
-> > >  EXPORT_SYMBOL_GPL(airoha_npu_put);
-> > > =20
-> > > +static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsig=
-ned long *freq)
-> > > +{
-> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> > > +
-> > > +	*freq =3D clk_get_rate(npu->clk);
-> > > +
-> > > +	return 0;
-> > > +}
-> > > +
-> > > +static int airoha_npu_devfreq_target(struct device *dev, unsigned lo=
-ng *freq,
-> > > +				     u32 flags)
-> > > +{
-> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> > > +
-> > > +	return clk_set_rate(npu->clk, *freq);
-> > > +}
-> > > +
-> > > +static int airoha_npu_devfreq_get_dev_status(struct device *dev,
-> > > +					     struct devfreq_dev_status *stat)
-> > > +{
-> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> > > +
-> > > +	stat->busy_time =3D 0;
-> > > +	stat->total_time =3D 0;
-> > > +	stat->current_frequency =3D clk_get_rate(npu->clk);
-> > > +
-> > > +	return 0;
-> > > +}
-> > > +
-> > > +static struct devfreq_dev_profile airoha_npu_devfreq_profile =3D {
-> > > +	.target =3D airoha_npu_devfreq_target,
-> > > +	.get_dev_status =3D airoha_npu_devfreq_get_dev_status,
-> > > +	.get_cur_freq =3D airoha_npu_devfreq_get_cur_freq
-> > > +};
-> > > +
-> > > +static int airoha_npu_devfreq_probe(struct device *dev)
-> > > +{
-> > > +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
-> > > +	struct devfreq *devfreq;
-> > > +	int ret;
-> > > +
-> > > +	npu->clk =3D devm_clk_get_optional_enabled(dev, NULL);
-> > > +	if (IS_ERR(npu->clk))
-> > > +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n"=
-);
-> > > +
-> > > +	ret =3D devm_pm_opp_of_add_table(dev);
-> >=20
-> > I guess this change is not backward compatible since the device probe w=
-ill fail
-> > if the OPP table is not defined, right?
-> >
->=20
-> Yes you are right... The idea is that if clock is there then OPP should be
-> also there. Maybe I can update the DT patch and make it a required
-> property?
+On Fri, 04 Dec 2026, John Crispin wrote:
 
-I do not think this is acceptable, you can't do any assumption about dts he=
-re
-:)
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
->=20
-> But still I think code should account this right? So -ENODEV should be
-> ignored and return early...=20
+> The GPIO system controller of the AN7589 holds the pin controller and
+> the PWM controller. The pin controller is a child node. The PWM
+> controller has no node, so register it as an MFD cell.
 
-Yes, I guess that's fine
+How is the pin controller registered if it's a child node in DT?
+Presumably via "simple-mfd" in the DT binding?  If you only have a
+single cell here and nothing else in this driver, why does this need to
+be an MFD driver at all rather than registering the pinctrl device here
+too, or handling this in the pinctrl driver?
 
-Regards,
-Lorenzo
+>
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+> Changes in v2:
+> - Drop <linux/mod_devicetable.h> (Uwe).
+>
+>  MAINTAINERS                      |  1 +
+>  drivers/mfd/Kconfig              | 11 +++++++++
+>  drivers/mfd/Makefile             |  1 +
+>  drivers/mfd/airoha-gpio-sysctl.c | 42 ++++++++++++++++++++++++++++++++
+>  4 files changed, 55 insertions(+)
+>  create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 857ad039c997..196b0be1ab8b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -22334,6 +22334,7 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+>  F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+>  F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
+> +F:	drivers/mfd/airoha-gpio-sysctl.c
+>  F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+>  F:	drivers/pinctrl/airoha/pinctrl-an7589.c
+>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 81b5cb566996..65afbb32ad16 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -32,6 +32,17 @@ config MFD_ADP5585
+>  	  the core APIs _only_, you have to select individual components like
+>  	  the GPIO and PWM functions under the corresponding menus.
+>
+> +config MFD_AIROHA_GPIO_SYSCTL
+> +	tristate "Airoha GPIO system controller"
+> +	select MFD_CORE
+> +	depends on ARCH_AIROHA || COMPILE_TEST
+> +	depends on OF
+> +	help
+> +	  Say yes here to add support for the GPIO system controller of the
+> +	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
+> +	  controller. This driver registers the PWM controller, you have to
+> +	  select the PWM driver under the corresponding menu.
+> +
+>  config MFD_ALTERA_A10SR
+>  	bool "Altera Arria10 DevKit System Resource chip"
+>  	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index 0697f8bbb65f..02e01adbc261 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+>  obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+>  obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+>  obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
+> +obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+>  obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+>  obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+>  obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+> diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+> new file mode 100644
+> index 000000000000..40b3251200f3
+> --- /dev/null
+> +++ b/drivers/mfd/airoha-gpio-sysctl.c
+> @@ -0,0 +1,42 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Airoha GPIO system controller
+> + *
+> + * Copyright (C) 2026 John Crispin <john@phrozen.org>
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
+> +	MFD_CELL_NAME("airoha-an7589-pwm"),
+> +};
 
-> =20
-> >=20
-> > > +	if (ret)
-> > > +		return dev_err_probe(dev, ret, "failed to parse NPU freq threshold=
-s\n");
-> > > +
-> > > +	npu->gov_data.parent_type =3D CPUFREQ_PARENT_DEV;
-> > > +	devfreq =3D devm_devfreq_add_device(dev, &airoha_npu_devfreq_profil=
-e,
-> > > +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
-> > > +
-> > > +	return PTR_ERR_OR_ZERO(devfreq);
-> > > +}
-> > > +
-> > >  static const struct airoha_npu_soc_data en7581_npu_soc_data =3D {
-> > >  	.fw_rv32 =3D {
-> > >  		.name =3D NPU_EN7581_FIRMWARE_RV32,
-> > > @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_devic=
-e *pdev)
-> > > =20
-> > >  	platform_set_drvdata(pdev, npu);
-> > > =20
-> > > -	return 0;
-> > > +	return airoha_npu_devfreq_probe(dev);
-> > >  }
-> > > =20
-> > >  static struct platform_driver airoha_npu_driver =3D {
-> > > diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linu=
-x/soc/airoha/airoha_offload.h
-> > > index 7589fccfeef6..ac776dc31487 100644
-> > > --- a/include/linux/soc/airoha/airoha_offload.h
-> > > +++ b/include/linux/soc/airoha/airoha_offload.h
-> > > @@ -6,6 +6,7 @@
-> > >  #ifndef AIROHA_OFFLOAD_H
-> > >  #define AIROHA_OFFLOAD_H
-> > > =20
-> > > +#include <linux/devfreq.h>
-> > >  #include <linux/skbuff.h>
-> > >  #include <linux/spinlock.h>
-> > >  #include <linux/workqueue.h>
-> > > @@ -167,6 +168,8 @@ struct airoha_npu {
-> > >  #if (IS_BUILTIN(CONFIG_NET_AIROHA_NPU) || IS_MODULE(CONFIG_NET_AIROH=
-A_NPU))
-> > >  	struct device *dev;
-> > >  	struct regmap *regmap;
-> > > +	struct clk *clk;
-> > > +	struct devfreq_passive_data gov_data;
-> > > =20
-> > >  	struct airoha_npu_core {
-> > >  		struct airoha_npu *npu;
-> > > --=20
-> > > 2.55.0
-> > >=20
->=20
->=20
->=20
-> --=20
-> 	Ansuel
+Nope.
 
---3eJcIrdv9y0pJmWM
-Content-Type: application/pgp-signature; name=signature.asc
+This is an abuse of the MFD subsystem, since the 'M' is for Multi.
 
------BEGIN PGP SIGNATURE-----
+> +
+> +static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
+> +{
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
+> +				    an7589_gpio_sysctl_cells,
+> +				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
+> +				    NULL, 0, NULL);
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayKRmgAKCRA6cBh0uS2t
-rAw1AQDpUYS61E2nK+eS/1H7VermRktTGEgaWyFsXmvgUCNqPAEAt/A/lJAFEHp5
-3FHVuJXU1SkZmHXUwuD15Ngyt0X63A8=
-=09Kr
------END PGP SIGNATURE-----
+Bonkers!
 
---3eJcIrdv9y0pJmWM--
+Does 'simple-mfd' work for you instead?
+
+> +}
+> +
+> +static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
+> +	{ .compatible = "airoha,an7589-gpio-sysctl" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
+> +
+> +static struct platform_driver airoha_gpio_sysctl_driver = {
+> +	.probe = airoha_gpio_sysctl_probe,
+> +	.driver = {
+> +		.name = "airoha-gpio-sysctl",
+> +		.of_match_table = airoha_gpio_sysctl_of_match,
+> +	},
+> +};
+> +module_platform_driver(airoha_gpio_sysctl_driver);
+> +
+> +MODULE_AUTHOR("John Crispin <john@phrozen.org>");
+> +MODULE_DESCRIPTION("Airoha GPIO system controller driver");
+> +MODULE_LICENSE("GPL");
+> -- 
+> 2.34.1
+>
+
+-- 
+Lee Jones
 
