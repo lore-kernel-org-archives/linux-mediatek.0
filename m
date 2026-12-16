@@ -2,61 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9A260A2607
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 14:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD00A606A321
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 14:33:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L4NCGbgL;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=6vrh5pdo3vhlxbk2lypykxv5ni.protonmail2 header.b=xq41uCxa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sKgYwF2m;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1CNNcli
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=muFDnpWgZ91jE6+Cr9UHXP+hFQDtQcKuYdlsBxnUHqg=; b=L4NCGbgLHGzymafwHzxyC2pdCC
-	2sVbIK4pQoCPxtsAMjEqCVK1wxHjW/PhRh11x8j6Urxhn4ni48r3GeOWZmsjgyHslKxeqff6yj/Hb
-	4vFWKFBGPuOO0cIHP7o2BD5DXN2QjX0t4YsWuVcvkYbushfop4v2tfAItM6oIQEvsDoPsDGLw9yh2
-	7HBkJs0JPgxvX8BXZN1WXr/1fErmijQNYddUOBFg20sRzuQ4E8mPW1ERNAKLKD5tEk3YdEdWmdQ13
-	DzIomWRP1aEZsmyGiAs4vfdROwY+4wio6Ei7F1WI8YoxPAsIcwWoHCjFS2qGRCTNM8zOlu8DNPm/m
-	8nCLYnRQ==;
+	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=; b=sKgYwF2mDSIhca/JkpTH4beSu1
+	xkWNC4WoVxnCBx+BBICQ65MBjQAYzGL5VJHQV0r8+yHD8Wryrq+UhpKtz/9L7UQ9enASEdXBkpFZr
+	dvZVSo7fotwKrTf5seaAJ+BBJxmHEizO6TyIzBb+nFf8qMo77skaVAkqv+ddNDhXU8QrOqshYAMAX
+	AQjxWwypms9S3uB+UUdnxHBAwmbMMGoX15gOh91he/iGao72hfrG8gUZXQkisxyk57sEeZHBgl1ox
+	Of8oy4LR3do84vRLB+3JiQJdwIw6l6ZeurLvdJDv8jmsfeRfrDqDsVI4hkACZcJltgEjHqcB8ooUo
+	uUiS/NRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpdM-0000000DzSA-2aAM;
-	Wed, 16 Dec 2026 14:05:32 +0000
-Received: from mail-43166.protonmail.ch ([185.70.43.166])
+	id 1xdq4O-0000000E2Z3-2EYi;
+	Wed, 16 Dec 2026 14:33:28 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpdK-0000000DzPs-0VTb
-	for linux-mediatek@lists.infradead.org;
-	Wed, 16 Dec 2026 14:05:31 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=6vrh5pdo3vhlxbk2lypykxv5ni.protonmail2; t=1797429918;
-	x=1797689118; bh=muFDnpWgZ91jE6+Cr9UHXP+hFQDtQcKuYdlsBxnUHqg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=xq41uCxa+y4gcE5+ZKfDpgU6H4H5tP0R72BSi7ToC1COtAT3HBtUhpROo0NYs3elw
-	 5yvXgzGPwJTkxEXbd7mQGAvIfpKGWo2wP44GMeOG8yTchhCVsTZ9U2odTsR7rfimor
-	 wIJA2j9k6kUDUuAILpCOXUjZ6hbRESLFyrqurq7XF0se6qZ/CLhi6q2u+kW+eGINbe
-	 8Kbflhfka+F//ETmpGO5/Gvlfhu5eisPmB8oFEESLYPpJeaYHwCqiSNqx07ZTHLsAp
-	 nj3ZAsZ4iRl5CPBgNTiTRfC2dZ78Go9Y8xkIcz50yvnHzwfboW8yvHbM1ZErAb18Xr
-	 TCFz+zFifSv/Q==
-Date: Wed, 16 Dec 2026 14:05:13 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH] ASoC: mediatek: mt8365: Balance runtime PM on component registration failure
-Message-ID: <gQMQu7FsLkXoQFXPvo95YHgExy6JB79DjV26buJHC8xCDzpr7hSjvGHtSjOsmtoyJhbPmMO_ABY-pCUGNzrE4yI08i4K1ytOw1QqBDGc4ss=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 32e940cee0a0969f30f1a2b21bf8b91c5d3684ba
+	id 1xdq4M-0000000E2Ym-1YKK;
+	Wed, 16 Dec 2026 14:33:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B5FA161E0B;
+	Wed, 16 Dec 2026 14:33:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E0C1F01567;
+	Wed, 16 Dec 2026 14:33:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431605;
+	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N1CNNclin9tSReHeESp/23/KzLe46IMq8CJ8MwYm8yisla/3pFXdcgn6xzUiKgVBP
+	 BXNFHFUVqiz9zmMx9PNB1uUhDkbimtSD2DgawYgoKoNMzRNRTpf1Q1zmEfmXc8Uk1W
+	 1c2IRPUua6d9C9taGte+u1fsx/pqwFWjjB5rmrUgX/ij4C8dtRAaIykRYzeKn3GwJd
+	 vgPbqwFuwgErlr3Bo9QeYhyp1La3nZrbAaI4G/UpvkQd3fgsYOPE9OiXCQItMsBDdV
+	 H3uhmxubWBEATq8YSRYK4SrT7a/R7SPnKoEPW641BAiBsUzA4dNzT20lWq0yrkJqK8
+	 IjPOrJHetSx9A==
+Date: Wed, 16 Dec 2026 14:33:20 +0000
+From: Simon Horman <horms@kernel.org>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, Ho Jie Feng <hjf3108@gmail.com>
+Subject: Re: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix PDMA transmit
+ DMA bookkeeping
+Message-ID: <20261216143320.GG192805@horms.kernel.org>
+References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_060530_339245_7C091549 
-X-CRM114-Status: UNSURE (   7.78  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,64 +76,42 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MT8365 AFE probe takes a runtime PM reference before registering the
-component. Registration failure leaves that reference and the top clock
-gate enabled.
+On Wed, Dec 09, 2026 at 03:31:29PM +0000, Gleb Pesin wrote:
+> PDMA packs two buffers in one TX descriptor and completes descriptors
+> one at a time. Keep the skb until its last descriptor completes, match
+> each unmap with its original mapping and clear the saved lengths on
+> completion. The mapping-error unwind in the first patch is shared with
+> QDMA.
+> 
+> The third patch resets the software TX completion index when allocating
+> a PDMA ring. This lets the poll loop reclaim buffers from slot zero
+> after the interface is reopened.
+> 
+> These issues were found by code inspection while developing the MT7620
+> port. The driver object builds on little-endian MIPS and arm64 with W=1
+> and KCFLAGS=-Werror. A host test using the driver's PDMA setup and poll
+> code with mocked hardware reproduced the stale cursor and verified the
+> reset. Hardware testing of this standalone series is pending.
+> 
+> OpenAI Codex assisted with analysis, preparation and validation.
+> 
+> ---
+> Changes in v2:
+> - Shorten the slot-zero DMA unmap calls in patch 1 to fit 80 columns.
+> - Add Ho Jie Feng's Reviewed-by to patches 1 and 2.
+> - Include my original PDMA completion-index reset as patch 3. Ho Jie
+>   Feng carried it in RT3883 v1 and offered to drop it from his v2.
+> - Link to v1: https://patch.msgid.link/20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com
 
-Check the resume result and, on registration failure, close the clock gate
-and put the runtime PM reference while suspending. A QEMU KUnit test
-checks the usage count.
+For the series:
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
-
-Fixes: e1991d102bc2 ("ASoC: mediatek: mt8365: Add the AFE driver support")
-
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/mediatek/mt8365/mt8365-afe-pcm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c b/sound/soc/mediate=
-k/mt8365/mt8365-afe-pcm.c
-index 7e5c9ffb83147a7b391eec60276bd563477f356a..4ae7ae149fcd231ff92f7cd199f=
-4cd6540002e68 100644
---- a/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8365/mt8365-afe-pcm.c
-@@ -2208,7 +2208,9 @@ static int mt8365_afe_pcm_dev_probe(struct platform_d=
-evice *pdev)
- =09if (ret)
- =09=09return ret;
-=20
--=09pm_runtime_get_sync(&pdev->dev);
-+=09ret =3D pm_runtime_resume_and_get(&pdev->dev);
-+=09if (ret)
-+=09=09return ret;
- =09afe->reg_back_up_list =3D mt8365_afe_backup_list;
- =09afe->reg_back_up_list_num =3D ARRAY_SIZE(mt8365_afe_backup_list);
- =09afe->runtime_resume =3D mt8365_afe_runtime_resume;
-@@ -2228,6 +2230,8 @@ static int mt8365_afe_pcm_dev_probe(struct platform_d=
-evice *pdev)
- =09=09=09=09=09      afe->num_dai_drivers);
- =09if (ret) {
- =09=09dev_warn(dev, "err_platform\n");
-+=09=09mt8365_afe_disable_top_cg(afe, MT8365_TOP_CG_AFE);
-+=09=09pm_runtime_put_sync_suspend(&pdev->dev);
- =09=09return ret;
- =09}
-=20
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
-
+Reviewed-by: Simon Horman <horms@kernel.org>
 
 
