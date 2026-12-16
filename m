@@ -2,121 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B41606A684
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 16:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D41606A329
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 16:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yLDV4J2K;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CewfMICv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OY2TJZ1d;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCXh/yQD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=; b=yLDV4J2Ke6sTYV
-	62V6HjoJh2kWkMLz4YVl7n3EM7FgpfaoWNCfU9rXdJg0Xd0hotk/gssWTIPiihQwix6UFKx0LXaQZ
-	WtEchsCRfr39do0iTYrw530VjJ+RPoA9jqGTOQwy3Nuipp1ChOzuWvdgMm4k4TfbkLWrd2EpCFvlJ
-	SMf+gKdnUIxl8iGXi+IQcYCsRXZAVbzYnlmqOm7cKqpP9dcbJpIDwwRp0O5dEsaACRP8y2f47X9kG
-	F6rFmGwuJOGmsa8CCDlSBHXPJI27RNoG2uTC+Ya8nVXCcrkFSQBug4uD7p0GIo2nlkj4KmylKGjoK
-	onXpmulfXnLF1UbbqqvQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hM6RWm/x8uiQVM+09rpbGPlfLH+1teb/Ue+pUdNJHP0=; b=OY2TJZ1dHP5kJfqVYm0quUMh6t
+	dGBjrnlZ7uiP5xjGA0D+aha966K/LLB83bsiXSkYf1vtTdRCCmzD5hqRi6TAUYJagFfiojS7R+MHr
+	xRw/69NR8kPkFR0NaME1r8fDJGZOpsb2G+LJfiFxJBgkF++OXWoXxRknuV6QHCyoPeAfsejFY6glC
+	AOmlZgLAh5NADN5r7/Xn/YTCCoMAWYF8Fj1+TWmH5uoPXtZX2UdH0R87i7x/kN5CUz4WQ8VgHPRZB
+	iq3SHqCChBGC8CRdPawedmPPMgyj+371apjIiEceAZye1golm2S3SJJFJTx65uVR87sbK+ufi2HK6
+	tn7dY6LA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xds0o-0000000ERju-1TEI;
-	Wed, 16 Dec 2026 16:37:54 +0000
-Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a])
+	id 1xds2a-0000000ESES-26b1;
+	Wed, 16 Dec 2026 16:39:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xds0l-0000000ERiO-2TrE
-	for linux-mediatek@lists.infradead.org;
-	Wed, 16 Dec 2026 16:37:52 +0000
-Received: by mail-qt1-x82a.google.com with SMTP id d75a77b69052e-56031b4d70eso17579121cf.1
-        for <linux-mediatek@lists.infradead.org>; Wed, 16 Dec 2026 08:37:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797439070; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GicdFjfq7wG3RZVuaPWBx2KsxgLE7iLBemXnTDIJAWo2K55T9eYhnOTkPxFwxlWbCs
-         2rTSgRT1fN53dB3b2yQ+zYOSU3qZvtyok3FYC26Ytg4kfXT9Qd4KG/ZYvfjQWWiwctqg
-         bvNQRjl+hCDYQITieRvXksM05v4gFREaN47n5gAeY7t4IJSZnCeFCBKzuHvCd5Voeq98
-         AcWjW73KzmHCOdqkht6GHowTnqS1P4VeKDus8jaYYzLAY4NUxT7ZpCRGMwrcnuFwBOmI
-         g81j+HcyZ6MlS3m1lqk7d0tzlgUo9DTch1HWfSpXAfJ0sTc/Tz1YjKT5QVUcgoA3i6Y3
-         m4Kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
-        fh=f/pwwxtVf1UBNCmCDxp48UuDHah46Qkw7dGjft+xhGY=;
-        b=hlgTVwrXzgZwgTlNr81sJ3/+w+cnu0zhINzYukzu6krgcPIFEmyb3vmox3DzDQ+Vst
-         EilqBzFAXYyI7PP6t56wgB0oX45M4lBj3MEkDyelTozfWiKAtcMbRBo3zIK6BAk01J7T
-         xaNHkdt3qGsek8wybtpeFgMyQiYNFQQOrfbxwLjiAE6ZNIXdO8IlPULf9zjyqSvv6cZO
-         dwQpQLtNL8VDZzcanzCVgnSWPrtM6u3kjJ/HqI5BlzZ3O33nUUxL1C1ZDB324xR377CD
-         79K1eXTb9IzoMHt1ZOxhCwf7LsgDG/r4OwT45VzhLDPgvCj7EXDPaWfPZgXJRNg3H7EJ
-         7D/A==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797439070; x=1798043870; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
-        b=CewfMICvDjLGKx0VzJ/Fs2CqFtvFR/EFOSsnmF1AZSglPK1CVM9+gKpS+5PX7VknDh
-         dlzCmiVKCMJGIol+mo9FGwoOOHuPFxqzxkp9AFFdClWxpMdI32n7LSBioSRhwE263QSQ
-         qglB3t64+N13OJCZSDKi2on1+/Q3/gqiC+ZHPiutoowrZOxmxTX6sQZymZqTLGH4Rp+O
-         KW7a/7l/rs9XEXNon8KEkUaFtRPFSGNZRQM1ZiRG9NQFQBaxRwex3Gr7AO14akhF4Hbx
-         qT+L+LgOOeq64XkoCIhyO8CMB4tCDnoJ82Y7iJ/ljCe1pur9aiYeCSjWgsmVhXWQG0sH
-         nVhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439070; x=1798043870;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4d/EWILnKjX1PRN3sC3nfTYfu7yTaTLhbqBZqJEvgXU=;
-        b=Yu8OOp7gqGwZAc6qicPP5csTIWheX8XsrVcV7AuvPFp0bXqfmfkZQonwTi+yFcCn/S
-         NFAF2risvuGR6bxyv4B2G/QZi/CKdSkXTQTm9o6dmPr+mUhM/70YuIMlDMapzCqjKqN8
-         5eKx9uB5v3EfP79YVuosy8htHQRFBP04PDzZxFNdj9DIGzD/tmw1ZAnFd4f7k3oDtxWh
-         Rbx7ByiKfKgSUH1ighlkIvRSXMj/2VyHswTxjfXf4fDoK35TsJFR5/sxVopSSY8Lew+h
-         CrguMSQBnzDdCIpghETsG1BAa4Ez40nVaYDR7fE1UXeBj/N5iLNQsNM5/9B5dLmVny5q
-         xpag==
-X-Forwarded-Encrypted: i=1; AL+hErHkKLxVA4GtAmeBQyG9zgioGK68GLO/XCFEK7gf/qNuh9TfNXQeTEFW7dUMrcrxRJdMPQtPuCVP+GXHpIitvQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhaduiQg/IvO0Aypvj33DmXO4vZeBC78S8uSGFU5dOKARzJE+9
-	QOK21+/MF/XfVuwMCyFcbSrMKyFgwmQC7nwxju0niHLKnHSjBgg7doYao2jv9Rq5GIm4OSKLd45
-	HR8XiA1LjoYhoK8CPX0JdvNRZYOScdzg=
-X-Gm-Gg: AZFdTZcZFfE9qsqviscKagLud33zFErALVXhmMNuTYkQ6RqGHTi3Ws4d5CrFGCZPsKn
-	CU8WkiiV2KjSN97BKgpyTfhg5SA3YDkBqMSvMGjH0kL+acD9jl/ZztLDs3HKHTjKpbmtbNLSyPK
-	mpdTOy6XX1+9sMQmBQ5yBZUYfcYApTJJW/2eOu+zry0KvJOzXvgu/6t0Yk0ahoTLsqtSYsPGqVS
-	pQo3lLMbSJD028K1FUfPfkRMy27nm+0n/iiISp4pnBJcGQkLppBVYjnfgB1X5UGjqGi6f+D+P+2
-	jxvZdQ8WYlxy5l3glz7P9wHqfzDfxsh8glBRYWo11JOM+5w9ShjD1QaTQCnubShXu3EURaQIvPn
-	q36eKGsw9PNZ2oQuX4DfQrbO64RYMwZ32lPY9HOv7N+InnWU7Wu7LDa9xD1HM9JbX7bLhOzA9WL
-	4=
-X-Received: by 2002:a05:622a:1790:b0:536:24e4:d8ab with SMTP id
- d75a77b69052e-5603ff78c2cmr43660981cf.55.1797439070058; Wed, 16 Dec 2026
- 08:37:50 -0800 (PST)
+	id 1xds2Y-0000000ESE7-1imx;
+	Wed, 16 Dec 2026 16:39:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 143E641E7D;
+	Wed, 16 Dec 2026 16:39:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDDC1F00936;
+	Wed, 16 Dec 2026 16:39:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439181;
+	bh=hM6RWm/x8uiQVM+09rpbGPlfLH+1teb/Ue+pUdNJHP0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WCXh/yQDVb6PQ4DXtmbBmqOXfOmSm/IKcmtjVGzdRcixQB8tANRSYt3jqUGQ9/KAn
+	 aJqN4BPF8LRM0SIoKGIM7+WV/broY6aZDll4744vcXvXkFDkmQwUvYhZdUHza8fv+V
+	 b08vUFMewdl1n+F1byodFzfjsFHJjEZBO6HTZg/u+ZtOamXzAqZos6tM+wLx2WGxuM
+	 14UQqpXPCCTx7x7EYCygzb+LCor3/PcPvb5FpwIKGeEGCstPyEFVJEOi3R9Lnq4c3g
+	 e7ZJudAdqb391s/apxAwQJ46OwMqED9P1aulc+zL1eG64KKa37Vqsz/IhHr4HfcQ+O
+	 +ffAimYG+EO9A==
+Date: Wed, 16 Dec 2026 16:39:29 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 14/14] ASoC: mediatek: Add MT6983 sound card
+Message-ID: <3c3f28b6-5f2c-4fbf-b1aa-f1b034c993df@sirena.org.uk>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
+ <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com> <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
-In-Reply-To: <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Thu, 17 Dec 2026 01:37:39 +0900
-X-Gm-Features: Aa3M54oqCCX9ZDMnN48oGLN68iGc_UrtfykpGodCSevoWBvmFaQgs_0XPxIBUPI
-Message-ID: <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
-Subject: Re: [PATCH v2 14/14] ASoC: mediatek: Add MT6983 sound card
-To: venkat.yadlapati@yahoo.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
-	Stephan Gerhold <stephan@gerhold.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_083751_641873_5F54AFA3 
-X-CRM114-Status: GOOD (  19.83  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="U4JuYZuPZ6sVjgbG"
+Content-Disposition: inline
+In-Reply-To: <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
+X-Cookie: Auction:
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -127,61 +84,51 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Venkat,
 
-On Thu, Dec 17, 2026 at 1:04=E2=80=AFAM Venkat Yadlapati via B4 Relay
-<devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
->
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->
-> Add a machine driver for MT6983 (Dimensity 9000) boards with speaker
-> amplifiers on the enhanced TDM output, which expect four 32 bit slots at
-> 48 kHz, and analog microphones on an MT6338 codec.
->
-> The capture links are only added when the board describes the ADDA_IN_BE
-> link.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  sound/soc/mediatek/Kconfig               |  11 ++
->  sound/soc/mediatek/mt8192/Makefile       |   1 +
->  sound/soc/mediatek/mt8192/mt6983-sound.c | 227 +++++++++++++++++++++++++=
-++++++
->  3 files changed, 239 insertions(+)
->
-> diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
-> index b294f8548737..fb581aff669c 100644
-> --- a/sound/soc/mediatek/Kconfig
-> +++ b/sound/soc/mediatek/Kconfig
+--U4JuYZuPZ6sVjgbG
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> +config SND_SOC_MT6983_SOUND
-> +       tristate "ASoC Audio driver for MT6983 boards with TDM speaker am=
-plifiers"
-> +       depends on SND_SOC_MT8192 && I2C
-> +       select SND_SOC_MT6338
-> +       select SND_SOC_TFA9865
-> +       help
-> +         This adds the ASoC machine driver for MediaTek MT6983 boards
-> +         with speaker amplifiers on the enhanced TDM output.
-> +         Select Y if you have such device.
-> +         If unsure select "N".
-> +
+On Thu, Dec 17, 2026 at 01:37:39AM +0900, Akari Tsuyukusa wrote:
+> On Thu, Dec 17, 2026 at 1:04=E2=80=AFAM Venkat Yadlapati via B4 Relay
 
-Does the MT6983 sound hardware itself really depend on the MT6338 and TFA98=
-xx?
-These are external, board-specific components, and I don't think the
-MT6983 audio hardware block or driver inherently depends on either of them.
-I think the patches for each driver should be sent as separate series,
-and the MT6983 driver should not select SND_SOC_MT6338 and SND_SOC_TFA9865.
+> > +config SND_SOC_MT6983_SOUND
+> > +       tristate "ASoC Audio driver for MT6983 boards with TDM speaker =
+amplifiers"
 
-Best regard,
-Akari
+> Does the MT6983 sound hardware itself really depend on the MT6338 and TFA=
+98xx?
+> These are external, board-specific components, and I don't think the
+> MT6983 audio hardware block or driver inherently depends on either of the=
+m.
+> I think the patches for each driver should be sent as separate series,
+> and the MT6983 driver should not select SND_SOC_MT6338 and SND_SOC_TFA986=
+5.
+
+This *is* a board specific driver.
+
+--U4JuYZuPZ6sVjgbG
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsivsAACgkQJNaLcl1U
+h9CnyggAgX0FTPXJmQDiYMDnbX62F9CLN7k9e78PQwk5BheHSsQXeNsDgcI7G/YS
+5XyRN6jc3H2a110q2OMyC2j5X9kTAmcu4Poi2tk/nXYf/X25Y+lIjjfpXEdh01/8
+XuD0yO7OjVm6nlKncl7D1QjzAw1Xem3PKdRNLZn1Uwvh5GOqWCfUY5KHT74EtC4j
+yzCVemMZopm7kudrqToxTMEdUD8g0/rnkv7991lctaRn42OsmkpX6mHExMRBPEQ2
+6xbajNmIQrH1tsUnPwOwtX/LAwBD4mSntHDSnl5hFnNl3Vukv+JJD8XZQDlvgZvq
+42XTQv+BJPTD0IIBznCWIRr1928MHA==
+=bWsn
+-----END PGP SIGNATURE-----
+
+--U4JuYZuPZ6sVjgbG--
 
