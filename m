@@ -2,104 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF377606A337
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 01:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CC1606A33D
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 01:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0flKJQRP;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ty4sa6bB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pcwmJXDK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=; b=0flKJQRP4YvDVH
-	hMDj0gmyjFdMYFseoHBAvNYf1vzpAGjfytpVPYjgVniZsgDYxgLNeFXaOBX823NucJ+jK+hrGeCne
-	DH7iXnEohRhiXEKFUeI3iJP+s8+0sKWubbjYsYOnYOBGDhWfBv0jRMtTFOvm8ZNW2qRJFNVr5OjSV
-	hbBrvvUXWeqxSZeRroXAU/yEBZ5ejhpfPniNUPxD4L0u1I2WmsIKtw9p9dnrjboEKGqy7uLJoyjRT
-	ZPQUAnKBtq6hJnPb/04amjzLqNbpvr1ABVXZNnEBrUB0slGBHscs4d8r6sRn613XaA8nR3fNeyHTR
-	oZXgVUZf94HpgBvS9CNA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=zmg6bs1/+RK37DW9dEAzfJwyWFOKGs71ReOTTHg60/4=; b=pcwmJXDKbpPXZreN+EcafmKgei
+	KgdHgvuFYzTcNur1b5RzWyYotGtTzm3luVxKE9B93MOHi2xd7KdtBoAj7e8/lj+AxLxZayjXrxme9
+	mTGFsEEV8vnBkRSqpQJEbR9AwTy0kGM3AYDbvEnp4K2GkDeY0ojw2FGWeVvE5CX+71Z93THfJke1w
+	u2Y+6zZlDwNXgg9MaOHd7XjsBvZynB6xtmvykL1fG3SfHAFWA33QoExqBFuPVu3JOm12aak5l+2xg
+	v7nGXUF3SQBFJKXdjJjRDIuuapRhJB6Jn9pVPio8azYPRkKSwW24BZK+W+LztADWBvK8ureXNPrmW
+	wm3aHURg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xddZb-0000000C1Fh-1UpU;
-	Wed, 16 Dec 2026 01:12:51 +0000
-Received: from mail-oa1-x2c.google.com ([2001:4860:4864:20::2c])
+	id 1xde3H-0000000C3rD-0Vhu;
+	Wed, 16 Dec 2026 01:43:31 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef22.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xddZW-0000000C1BC-0ics
-	for linux-mediatek@lists.infradead.org;
-	Wed, 16 Dec 2026 01:12:47 +0000
-Received: by mail-oa1-x2c.google.com with SMTP id 586e51a60fabf-4b563403c7eso414015fac.1
-        for <linux-mediatek@lists.infradead.org>; Tue, 15 Dec 2026 17:12:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797383565; x=1797988365; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=;
-        b=Ty4sa6bBPkz7+6A4CAZ9GxVGr2H9YqMPRuATRRoFHBfo+1QIuShhj5Ra1K31d/oOQb
-         +ofPVafsyZLPpH0niHdGZ+7/Qctp1/J4gfH3Ss0R8nZ4EucEGG+V+8gwV7xjjZkqScbI
-         +0aDYZS9Ami9bzA5tm1PI9t5Mz9hipQqobtkCkBAkgILrGna7bVVWSNZyeNu/2Nm9MGJ
-         e3rDWhjLV5m0xGrVdmG/pnTwMBSws6RXoQF0By9XgmDLl8gC8I+etPYnUQPiKjsl/3Hy
-         qido+zx0/ZIdKh1t+oIYLHP5bm0063WHPZ7aCVmNsd4ZWQEpOI/tH3RMC+waTMvdgxKS
-         5QLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383565; x=1797988365;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TtUkuWeF7SKW2aXTftl3fo5bJ6DzRPLRJtMyrbnbizI=;
-        b=ULLNC3125PpAbYCD/XS/Ll0JU5GNOIHeXuM9G1NvnfhfwR5h4dsclIDZ+h+2efS3kq
-         ZnILy9FnVWfJv26AEvmXhWHY+nM2d/moVL0/iHPFpWNUc63uW4LYDxZe1zIrMWP2fffQ
-         IJyvGRDHy0SB/4tmyEY5hieN0nAcIhi0TFHAZdLQ0hyRyypW/Z9pr0vxA7sPR7i8ntC/
-         FYs0lnaKThXVlt7v5q4fINcMr7oc2Ep7niAFDVu/ILRxlgfaJuCaJx3LFfTAxrjRqJQ0
-         qfJwRD3+rqNbq4JLst33nbtvWYfXvu2I9I2D7rQaXGXHENyBc1BNZBclfOk3HPIultnD
-         bPAw==
-X-Forwarded-Encrypted: i=1; AL+hErGrfuORzSsA3qsSKW+MpO8OYJYgUr2TzdNgIM9WuhH7HoAeXH1NkuY2minFLAqjT5qdj6EoLJxgrr4usAfwpQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFui6UDFKRPKZlAWic1q7pfsgzuUVyt2y9pEObP53eULmMrgRTj
-	YJ8SsHgrP1ZPuKbp0XELgjlv58RNAbX2IYgjLcpJ4XXprqFPCBvvsER1
-X-Gm-Gg: AZFdTZdTHYQMx8kdKoBZWjBWhSzrPD/fk+5zQAvpV0L4xnkXZTPwtf2+hWwOuzIq2U7
-	4jmzu6ocRxogkLHM3A7M33pVVYL1xSNhozGpWtuW0qI/rLOGT3hmsBUtbFf7DTgvg0MR/jWEPiK
-	7kxN02gPziNFxb7eS8ZUufdbD0nwJLjbRYD8pCX8qUfQr+rPdQR4N7PJ7g/+M5PI6UA3n4Gm7co
-	GHBtRL6K7URpOVpr0PbMajCgjE+ZwUJ9uFGhB1j930f34/zjoronNZfStQrOt4CvxOIa8CRAnuU
-	yccupnzZhrEm8OxAU3ErtGT+e2avVRhls8BIKiuEtKDCstLxJmPF0rQVbBkwV5eylwuX8B+vcIr
-	EpwVOGEXxvh2+74V3dAeNPIXAqoFT2T14HgHd3dz3hXRzqW+K0ztnZtPN4+MjMXwsOEbwL5cNbC
-	+Bi2yWvcXeCREZiGCZCexNVTYv9u3ZXKgXosvRDEX8eDEeae+OLFqtI6M/ZoBIVDH+Bv5+Pafdw
-	eOT6FKIDa6OnjEK+Hsv6/lD9RKIpNRLkXvP/O54KfYClq0KCsOoRabuM05JLI/ubW/sDNdQONVb
-	UiqJHv5KeMn9mScQNCyxzQmqiKhrcWeV0x9rfA45S55Lb+QR+kmZkgnlHAjHp4DWT7NuPORSFjZ
-	Q1PyoHy5hML/MK9fLH7mCcU7q65L6UMlff1Nl7pi6dQzlzsMBm0YlyxefDaRXfJR6Y/h0Q27uFN
-	0Ob9yI4aFTSD7WWSVdol7Y39x8/J8eW8IU/nzYTmLpUcDVP55yibfEslxXidVTdSI7NGdNlTzlf
-	nU=
-X-Received: by 2002:a4a:e907:0:b0:71c:5dc6:e375 with SMTP id 006d021491bc7-71ff1a5eb8dmr508682eaf.16.1797383565414;
-        Tue, 15 Dec 2026 17:12:45 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:12:44 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 18:12:21 -0700
-Subject: [PATCH v4 10/20] clk: mediatek: Restore the bypassed mux parent
- only for its clock change
+	id 1xde3C-0000000C3qO-2InM;
+	Wed, 16 Dec 2026 01:43:29 +0000
+X-UUID: 10a52582f8f211f1a87c2323a98e90a4-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:07c6c9d4-42be-4483-b03a-27fa6eaeca03,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:e7370822-7817-45dc-89c5-b0494df2b879,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 10a52582f8f211f1a87c2323a98e90a4-20261216
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 922042225; Wed, 16 Dec 2026 09:43:17 +0800
+X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:3da1375d-e0fa-471b-b776-fe6865f624f7,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:7219db65-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 122343797; Wed, 16 Dec 2026 09:43:13 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Wed, 16 Dec 2026 09:43:10 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Wed, 16 Dec 2026 09:43:10 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Topic: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Index: AQHdjP7O0L7mLAoGwUyljGQZm9ogLQ==
+Date: Wed, 16 Dec 2026 01:43:10 +0000
+Message-ID: <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>,<CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
+In-Reply-To: <CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30384.003
+x-tm-as-result: No-10--6.419900-8.000000
+x-tmase-matchedrid: 13nEecSBt9Euv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
+	7EKzKVWWHe/Upp/4ecSMlGEH2R/hVEpkfzSvjFFV0RneM2u5ms8tGfgFYDdbMBxNrvNTirQw+TG
+	MHNztwxM+zqi/IYM6BGqzvhVH3bO6fL211YNHjw9zoxCmHXb7+q3ApMcnw0rN7UzgzdW7zuMxGT
+	BkKFHFxFkshyj9ICC784mGy1qnm/wB5C7yNiR0FLU8TmAPcrnvqfBR3V0kMFoPm15xyht8lST5U
+	3lJ4T8Kzu6zTBXvx+VaOxpgjiWHdfix+FT6Ulfr72P3/h4gq5LLih9+nHaiyDIUDuYYwjCVGXiU
+	OQjcNbTVZyW458kXlZ303p7+5LI6y08K7sVpJbI=
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--6.419900-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30384.003
+x-tm-snts-smtp: 306D08307BB901B89AFBC0B2EB48062DC457CA6698E41121238DB5B44A21FD542000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-clk-parent-abort-v1-v4-10-fbef37de800e@gmail.com>
-References: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
-In-Reply-To: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Chen-Yu Tsai <wenst@chromium.org>, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_171246_231264_84F2F6F5 
-X-CRM114-Status: GOOD (  15.55  )
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261215_174327_200362_6671FE83 
+X-CRM114-Status: GOOD (  14.18  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,101 +135,28 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a peer vetoes a clock change before the mux notifier runs, the
-abort handler can select parent zero or a parent saved for an earlier
-change. A nested change can also overwrite the saved parent while the
-mux is on its temporary bypass clock.
-
-Reserve the saved parent for the change that selected bypass, after
-checking that the current parent can be restored. Ignore completions
-that do not own that reservation. Report a failed restore without
-stopping the remaining completion callbacks.
-
-Fixes: b66add7a74e8 ("clk: mediatek: mux: add clk notifier functions")
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Miles Chen <miles.chen@mediatek.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/clk/mediatek/clk-mux.c | 23 +++++++++++++++++------
- drivers/clk/mediatek/clk-mux.h |  2 ++
- 2 files changed, 19 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
-index 5f4b07e7c757..a1a49a835213 100644
---- a/drivers/clk/mediatek/clk-mux.c
-+++ b/drivers/clk/mediatek/clk-mux.c
-@@ -414,20 +414,31 @@ static int mtk_clk_mux_notifier_cb(struct notifier_block *nb,
- 	struct clk_notifier_data *data = _data;
- 	struct clk_hw *hw = __clk_get_hw(data->clk);
- 	struct mtk_mux_nb *mux_nb = to_mtk_mux_nb(nb);
--	int ret = 0;
-+	u8 index;
-+	int ret;
- 
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
--		mux_nb->original_index = mux_nb->ops->get_parent(hw);
-+		index = mux_nb->ops->get_parent(hw);
-+		if (index >= clk_hw_get_num_parents(hw) ||
-+		    !clk_notifier_prepare(&mux_nb->guard, data))
-+			return NOTIFY_BAD;
-+		mux_nb->original_index = index;
- 		ret = mux_nb->ops->set_parent(hw, mux_nb->bypass_index);
--		break;
-+		return notifier_from_errno(ret);
- 	case POST_RATE_CHANGE:
- 	case ABORT_RATE_CHANGE:
-+		if (!clk_notifier_complete(&mux_nb->guard, data))
-+			return NOTIFY_DONE;
-+
- 		ret = mux_nb->ops->set_parent(hw, mux_nb->original_index);
--		break;
-+		if (ret)
-+			pr_err_ratelimited("%s: failed to restore clock parent: %d\n",
-+					   clk_hw_get_name(hw), ret);
-+		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
- 	}
--
--	return notifier_from_errno(ret);
- }
- 
- int devm_mtk_clk_mux_notifier_register(struct device *dev, struct clk *clk,
-diff --git a/drivers/clk/mediatek/clk-mux.h b/drivers/clk/mediatek/clk-mux.h
-index 1a9baf306b4a..e50f0c2e7c8d 100644
---- a/drivers/clk/mediatek/clk-mux.h
-+++ b/drivers/clk/mediatek/clk-mux.h
-@@ -7,6 +7,7 @@
- #ifndef __DRV_CLK_MTK_MUX_H
- #define __DRV_CLK_MTK_MUX_H
- 
-+#include <linux/clk.h>
- #include <linux/notifier.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
-@@ -221,6 +222,7 @@ void mtk_clk_unregister_muxes(const struct mtk_mux *muxes, int num,
- 
- struct mtk_mux_nb {
- 	struct notifier_block	nb;
-+	struct clk_notifier_guard guard;
- 	const struct clk_ops	*ops;
- 
- 	u8	bypass_index;	/* Which parent to temporarily use */
-
--- 
-2.53.0
-
+T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgODoyMCBQTSBMb2ljIFBvdWxhaW4gPGxvaWMucG91bGFp
+bkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4gVG9vayBtZSBzb21lIHRpbWUgdG8gcmV2aWV3
+IHRoaXMsIGFuZCBvdmVyYWxsIGl0IGxvb2tzIGdvb2QuIE9uZSB0aGluZw0KPiBJJ20gbm90IGVu
+dGlyZWx5IHN1cmUgYWJvdXQgaXMgdGhlIG5lZWQgZm9yIHRoZSBpbnRlcm1lZGlhdGUNCj4gY2xk
+bWFfaHdfcmVncyB0YWJsZSB0byBzdG9yZSB0aGUgcmVnaXN0ZXIgb2Zmc2V0cywgYnV0IG1heWJl
+IHlvdQ0KPiBleHBlY3Qgc29tZSBodyB2YXJpYXRpb24gYXQgc29tZSBwb2ludC4NCj4NCj4gUmV2
+aWV3ZWQtYnk6IExvaWMgUG91bGFpbiA8bG9pYy5wb3VsYWluQG9zcy5xdWFsY29tbS5jb20+DQoN
+ClRoYW5rcyBhIGxvdCBmb3IgdGFraW5nIHRoZSB0aW1lIHRvIHJldmlldyB0aGlzLg0KDQpZb3Ug
+YXJlIHJpZ2h0IHRoYXQgdGhlIHRhYmxlIGlzIG5vdCBzdHJpY3RseSBuZWVkZWQgdG9kYXk6IG9u
+bHkgb25lDQpjaGlwIGlzIHN1cHBvcnRlZCwgc28gdGhlcmUgaXMgb25seSBvbmUgc2V0IG9mIG9m
+ZnNldHMuIEl0IGNvbWVzIGZyb20gYW4NCmVhcmxpZXIgZGVzaWduIHRoYXQgd2FzIG1lYW50IHRv
+IGNvdmVyIG1vcmUgdGhhbiBvbmUgY2hpcC4NCg0KSSB3b3VsZCBwcmVmZXIgdG8ga2VlcCBpdCBm
+b3Igbm93LiBJdCBkb2VzIG5vdCBjaGFuZ2UgaG93IHRoZSBkcml2ZXINCmJlaGF2ZXMsIGFuZCBp
+dCBrZWVwcyB0aGUgb2Zmc2V0cyBpbiBvbmUgcGxhY2Ugc2hvdWxkIGEgdmFyaWFudCB3aXRoIGEN
+CmRpZmZlcmVudCBsYXlvdXQgY29tZSB1cC4gQnV0IGlmIHlvdSB3b3VsZCByYXRoZXIgc2VlIGl0
+IHJlbW92ZWQsIHBsZWFzZQ0KbGV0IG1lIGtub3cgYW5kIEkgd2lsbCBkbyB0aGF0IGluIHRoZSBm
+b2xsb3ctdXAgc2VyaWVzLg0KDQpUaGFua3MsDQpKYWNrDQogICAg
 
