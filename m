@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C59F606A697
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 06:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242D2606A322
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 06:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=egg9nV8N;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U45yxyRh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=344kqC/3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5aeqINm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=11K6CkvsuMxXUnk3RKNXPJ7JUZSnt6t+UCEwEdM5+78=; b=egg9nV8NkZN1IQZnheozUvhim3
-	bTAh/gO55L7whNRG/kbSamgNLeRPBaPCpU+ZySpC0je+2AF+fOuIt+HMdSk/A9I+7adOyuiXKC2/t
-	s+S3SsArx9QOe3COhpV/+eU2YZcqCP40+DKMeg2d7sMYJm4FRUtjwcYLX1sDiL8h5mYKafgydtYRg
-	Owu8H8bx0yd87gNfPYAaeIsVt2Jb8Ah5L9HQf8Ha/ltBFmNmVjMOisAIhrYomBpzMHoKi/nCgOcrB
-	XuvsA5Ew3EIlfzc3/Cw1GhzeYlQqttmr/b2i6rW6H5jKjlROOfnVxZHrZf/tmQssci3DZeqdTn+gD
-	6FOxakBw==;
+	bh=4HifAVmn7XwmDBHef0H4dgN3GkAcY+oklh+OLSXYbgo=; b=344kqC/3pGr1ZJ6irBY4AOy/1O
+	enrT0RVg+D+rHl5/83CpMnyrLtIsne0rXNzDE3AjMAfEhfsajHkPQ+Vo+rrULcClZu4+c9qQLLT+y
+	W1aavLPjWApUCjY+hCaY/2W/hTGx1Ffhf8lSTl2tzKhMRr0y90vQsFsKh4DoO0x/f9L3GsxaafmmH
+	lZP1cKZ01x7bJnHfgT14ocSs+Q6PvFccKocm8jRXmd7v+Z1OK8XVJa/Ndof1U3mUPWi/ok6Obmzdw
+	mdB3TgRcxjFErBxuPO24MfoMbPwivYgbEXPZnNrVf6hOb/ELZt+Fzdaz+XZmyvvv7gNquSWVbXB77
+	cIf92iVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiUg-0000000CiK7-11Vk;
-	Wed, 16 Dec 2026 06:28:06 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdiV1-0000000CiQ4-2GVo;
+	Wed, 16 Dec 2026 06:28:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiUf-0000000CiJf-0yK0;
-	Wed, 16 Dec 2026 06:28:05 +0000
+	id 1xdiUg-0000000CiJq-1cs7;
+	Wed, 16 Dec 2026 06:28:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 615E661256;
+	by sea.source.kernel.org (Postfix) with ESMTP id C135641284;
+	Wed, 16 Dec 2026 06:28:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9251F00936;
 	Wed, 16 Dec 2026 06:28:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8711F00936;
-	Wed, 16 Dec 2026 06:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797402484;
-	bh=11K6CkvsuMxXUnk3RKNXPJ7JUZSnt6t+UCEwEdM5+78=;
+	s=k20260515; t=1797402485;
+	bh=4HifAVmn7XwmDBHef0H4dgN3GkAcY+oklh+OLSXYbgo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U45yxyRhWkVniB20HL1NcDwUNhdzXnWQ4aXBoUdEcVLq9i79i2cKbRj5XV+ys5Php
-	 sZKvTLMtWoB+3h9EjWUkKclcVyn6eVMdFgOEpNGS3e5bGor2N6Fb/VFvbF/JvjXR8A
-	 AE+orNPFKrhAS4dZZqWf+tLmeyGabM1wQ8axDsyk9EWFUYAZHWygsWmxAfCAgoSO3+
-	 4Hq6+HPFNAyagdLUDD+r329wJYNR5u8vaFa11W+AmiVH5XBcdUOs4WLO1valKlLzq4
-	 4IgeVZxVuMISdBOswR1aDJ1TXATctLrjAFtllw/OvQBVQbwW2SRqii03gSFoWaaMkJ
-	 Eyt61vrlrcYTw==
-Subject: Re: [PATCH net-next 1/2] net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+	b=i5aeqINmQ9Vl0qFOaQ8KntiRJy9Jq/M6wVo4EwyLfthGIAXQeG7omN1TyzIghKBMj
+	 iJKl3AXs0n3eXOGKzHxzXPwApTIN5s16Y2XY772W1okVNLtWMxqUp9zUoHf4hx5voP
+	 lcGM6av+kgCq51ym8fpf3XCAga6+RBg17M9elrZbOTspG5Km45YZWsmdr0FMbtBjjF
+	 qUX2KoWimnRv4tScF57dHJ2w6sk9VPz0KNefumnMq6JQ17dYm+OhrbIy7HcGjnimS4
+	 n34jRMW5G5TNniaCkmr5FPV6bR98AjupRGenHc2HL7EE3Jk8Ne7/ylKE+eM0PLsldR
+	 QWljcRCMXfSnQ==
+Subject: Re: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
+ before a PPE entry binds
 From: netdev-bot+sashiko@kernel.org
 To: coderbri@gmail.com
 Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
@@ -51,11 +52,11 @@ Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
  matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
  daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Wed, 16 Dec 2026 06:28:02 +0000
-Message-ID: <179740248271.3136.3932309798674942786@kernel.org>
-In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com>
-References: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 06:28:04 +0000
+Message-ID: <179740248428.3136.3156921193530140172@kernel.org>
+In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
+References: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -77,10 +78,10 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -88,117 +89,111 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Starting with this patch, mtk_ppe_start() really turns on the
-  PPE MIB counter cache (MTK_PPE_MIB_CACHE_CTL_EN) on MT7622, MT7629,…
-- [Low] net: mtk_eth_soc: commit message misstates MT7629 flow accounting
+- [High] In __mtk_foe_entry_commit()
+  (drivers/net/ethernet/mediatek/mtk_ppe.c), the patch moves…
 
 --
 
-net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
 
-This fixes mtk_ppe_start() so it sets MTK_PPE_MIB_CACHE_CTL_EN in
-MIB_CACHE_CTL. Before, it wrote MTK_PPE_MIB_CFG_RD_CLR under the enable
-mask, so the PPE MIB counter cache was never actually turned on. The
-commit message says this cuts per-packet forwarding latency by about
-150 ns on MT7986.
+This patch moves the MIB counting bit update in __mtk_foe_entry_commit()
+ahead of the wmb() and the ib1 store. The goal is that a PPE entry is
+counted from the moment it binds, and is never visible bound but uncounted.
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-> index 244522cb93d19..962d8ab2b216c 100644
+> index 962d8ab2b216c..e803896f36d87 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_ppe.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-> @@ -1098,7 +1098,7 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
->  		ppe_m32(ppe, MTK_PPE_MIB_CFG, MTK_PPE_MIB_CFG_RD_CLR,
->  			MTK_PPE_MIB_CFG_RD_CLR);
->  		ppe_m32(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN,
-> -			MTK_PPE_MIB_CFG_RD_CLR);
-> +			MTK_PPE_MIB_CACHE_CTL_EN);
+> @@ -634,8 +634,6 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
+>  
+>  	hwe = mtk_foe_get_entry(ppe, hash);
+>  	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
+> -	wmb();
+> -	hwe->ib1 = entry->ib1;
+>  
+>  	if (ppe->accounting) {
+>  		if (mtk_is_netsys_v2_or_greater(eth))
+> @@ -645,6 +643,8 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
+>  		*mtk_foe_entry_ib2(eth, hwe) |= val;
+>  	}
+>  
+> +	wmb();
+> +	hwe->ib1 = entry->ib1;
 
-[Severity: Low]
-This one is about the commit message, not the code. The message says
-MT7629 is a SoC "where this driver counts flows and MediaTek's does
-not, so on MT7629 this enables a cache the vendor driver has not been
-seen to use". Is that accurate?
+[Severity: High]
+With this reordering, which ib1 does mtk_foe_entry_ib2() look at when it
+picks the ib2 word?
 
-mt7629_data in mtk_eth_soc.c sets .has_accounting = true, but it
-leaves .offload_version and .ppe_num at 0. In mtk_probe(), the
-mtk_ppe_init() loop only runs when eth->soc->offload_version is set,
-and it iterates up to eth->soc->ppe_num. So eth->ppe[] stays NULL on
-MT7629.
+mtk_foe_entry_ib2() takes the ib2 offset from the packet type in the ib1 of
+the pointer it is given:
 
-mtk_ppe_start() then returns on the !ppe check before it reaches the
-MIB setup. Separately, mtk_eth_setup_tc_block() returns -EOPNOTSUPP
-because offload_version is 0.
+mtk_foe_entry_ib2() {
+	int type = mtk_get_ib1_pkt_type(eth, entry->ib1);
 
-As far as I can tell, this driver does not offload or count flows on
-MT7629 at all. The has_accounting flag has no effect there, and this
-patch never touches MTK_PPE_MIB_CACHE_CTL on that SoC.
+	if (type == MTK_PPE_PKT_TYPE_BRIDGE)
+		return &entry->bridge.ib2;
 
-Could the MT7629 paragraph be dropped or reworded? As written, it
-suggests this patch turns on an untested cache there. Stable and
-backport reviewers are likely to give that sentence weight when they
-judge the risk of the fix.
+	if (type >= MTK_PPE_PKT_TYPE_IPV4_DSLITE)
+		return &entry->ipv6.ib2;
 
-[Severity: Medium]
-With this change the MIB cache really runs on MT7622, MT7629, MT7981,
-MT7986 and MT7988. Should there also be a matching flush and disable
-somewhere?
-
-The FOE cache gets cleared before it is enabled, and it is cleared and
-disabled again on stop:
-
-drivers/net/ethernet/mediatek/mtk_ppe.c:mtk_ppe_cache_enable() {
-	mtk_ppe_cache_clear(ppe);
-
-	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN,
-		enable * MTK_PPE_CACHE_CTL_EN);
+	return &entry->ipv4.ib2;
 }
 
-mtk_ppe_stop() calls mtk_ppe_cache_enable(ppe, false), but it never
-writes MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CFG or MTK_PPE_MIB_TB_BASE.
-MTK_PPE_MIB_CACHE_CTL_FLUSH is defined in mtk_ppe_regs.h, but nothing in
-drivers/net/ethernet/mediatek/ uses it. The read-modify-write above is the
-only access to MIB_CACHE_CTL in the driver.
+The memcpy() only covers hwe->data. So when *mtk_foe_entry_ib2(eth, hwe) |= val
+now runs, hwe->ib1 still holds whatever the PPE or the previous owner wrote
+into the slot. It does not hold entry->ib1 yet. Before this patch ib1 was
+written first, so the offset always came from the new entry.
 
-On a stop/start cycle, this read-modify-write runs again without a flush
-first. It also writes back bit 1, which the commit message says the
-hardware sets while the cache runs.
+On the __mtk_ppe_check_skb() path the two types are not guaranteed to
+match. mtk_flow_entry_match() only compares the UDP bit and the leading
+tuple bytes, and never the PACKET_TYPE field:
 
-On unbind, the sequence is:
+mtk_flow_entry_match() {
+	if ((data->ib1 ^ entry->data.ib1) & MTK_FOE_IB1_UDP)
+		return false;
+	...
+	return !memcmp(&entry->data.data, &data->data, len - 4);
+}
 
-mtk_remove()
-  mtk_stop()
-    mtk_ppe_stop()
-  mtk_hw_deinit()
-devres frees the MIB table allocated in mtk_ppe_init():
+mtk_ppe_start() also turns on hardware learning of DSLITE, 6RD and IPv6
+3T/5T flows. A DSLITE entry begins with an IPv4 tuple laid out the same way
+as ipv4.orig.
 
-	mib = dmam_alloc_coherent(ppe->dev, MTK_PPE_ENTRIES * sizeof(*mib),
-				  &ppe->mib_phys, GFP_KERNEL);
+If the old hwe->ib1 type falls into a different ib2-offset class than
+entry->ib1, can MIB_CNT end up ORed into the wrong word of the new entry?
 
-At that point MIB_CFG_EN is still set, the write-back cache is still on,
-and MIB_TB_BASE still points at the freed buffer.
+  - An IPv4 HNAPT entry over a DSLITE/IPv6/6RD-typed slot would set the bit
+    in ipv4.l2.src_mac_hi, which corrupts the forwarded source MAC.
 
-Could the PPE write dirty MIB cache lines back after that, for example
-when the clocks come back or around the PPE reset on re-probe? If it can,
-the write would land in freed DMA memory.
+  - An IPv6 5T entry over an IPv4-typed slot would set it in
+    ipv6.src_ip[3], which is a match-key word.
 
-This depends on undocumented hardware behavior. A few things argue
-against it: mtk_ppe_stop() clears MTK_PPE_GLO_CFG_EN, mtk_hw_deinit()
-gates the clocks before the free, and mtk_hw_init() resets the PPEs on
-re-probe. The commit message only covers toggling bit 0 at run time.
-Stop/start, unbind and reset with the cache on do not appear to have
-been tested.
+  - A BRIDGE-typed old ib1 would put it at data offset 16, which for IPv4 is
+    ipv4.new.src_ip, the NAT source IP.
 
-Would it make sense to flush with MTK_PPE_MIB_CACHE_CTL_FLUSH and clear
-MTK_PPE_MIB_CACHE_CTL_EN in mtk_ppe_stop(), the same way the FOE cache is
-handled? At least, the cache could be flushed or cleared before it is
-re-enabled in mtk_ppe_start().
+In each of these cases the real ib2 never gets MIB_CNT. The newly bound
+flow would then go uncounted for as long as it stays bound. That looks like
+the condition the commit message says it removes: "so an entry is counted
+from the moment it binds".
 
-The later commit in this series, "net: ethernet: mtk_eth_soc: set MIB
-counting before a PPE entry binds", only reorders the ib1 write in
-__mtk_foe_entry_commit() and does not change this path.
+The trigger path would be an RX packet with HIT_UNBIND_RATE_REACHED:
 
->  	}
->  }
+mtk_ppe_check_skb()
+  __mtk_ppe_check_skb()
+    mtk_flow_entry_match()      <- matches on tuple bytes only
+    __mtk_foe_entry_commit()
+      mtk_foe_entry_ib2(eth, hwe) <- uses the stale hwe->ib1 type
+
+mtk_foe_entry_commit_subflow() does not seem to be affected. Its foe.ib1
+copies the packet-type bits from hwe, so the types agree there.
+
+Would it work to set MIB_CNT in entry's ib2 before the memcpy()? Another
+option is to apply the offset of mtk_foe_entry_ib2(eth, entry) within entry
+to hwe, so the offset always comes from the entry being committed.
+
+>  	dma_wmb();
+>  
+>  	mtk_ppe_cache_clear(ppe);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3%40gmail.com
