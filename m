@@ -2,65 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242D2606A322
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 06:28:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B595B606A322
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 06:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=344kqC/3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5aeqINm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4p/jpy3l;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=jhvWikIp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4HifAVmn7XwmDBHef0H4dgN3GkAcY+oklh+OLSXYbgo=; b=344kqC/3pGr1ZJ6irBY4AOy/1O
-	enrT0RVg+D+rHl5/83CpMnyrLtIsne0rXNzDE3AjMAfEhfsajHkPQ+Vo+rrULcClZu4+c9qQLLT+y
-	W1aavLPjWApUCjY+hCaY/2W/hTGx1Ffhf8lSTl2tzKhMRr0y90vQsFsKh4DoO0x/f9L3GsxaafmmH
-	lZP1cKZ01x7bJnHfgT14ocSs+Q6PvFccKocm8jRXmd7v+Z1OK8XVJa/Ndof1U3mUPWi/ok6Obmzdw
-	mdB3TgRcxjFErBxuPO24MfoMbPwivYgbEXPZnNrVf6hOb/ELZt+Fzdaz+XZmyvvv7gNquSWVbXB77
-	cIf92iVA==;
+	bh=iLY/jMuGvG1Kj1CXVbMcMOmba/43KVeJGtOSy/0XGDE=; b=4p/jpy3la534q7JtT8+iFU4k8p
+	BQebikGWUnDWWz+WjBFzJEjDre3fFWee+pjR98wjXbs6fHUb7aqbHE1l9jz74EVleRwnMawTZXbHV
+	dQx7kXTLG1zcsGcgaGEaFMZsTMG+Aoh+aU6ugqumBDMHmr2D1yCYj2zPI9F/itjykTDTk0wL/DeIA
+	+fdZ3kglFHU7AZ2zdf9oNwYRaI/GTpeR4KNb4vd9aRnq49pMS5PegwHqBOlCY9KP4guteX38QTzBo
+	ebMOX6gFIm4qO7QWB8AonluSAGw24v8j/bVwlJRKyoGL6sFPXqFcHR4IwKqN2QuUzU3cvxK6Um95w
+	mNxmpuOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiV1-0000000CiQ4-2GVo;
-	Wed, 16 Dec 2026 06:28:27 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdide-0000000CjAu-1Llp;
+	Wed, 16 Dec 2026 06:37:22 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiUg-0000000CiJq-1cs7;
-	Wed, 16 Dec 2026 06:28:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C135641284;
-	Wed, 16 Dec 2026 06:28:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9251F00936;
-	Wed, 16 Dec 2026 06:28:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797402485;
-	bh=4HifAVmn7XwmDBHef0H4dgN3GkAcY+oklh+OLSXYbgo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i5aeqINmQ9Vl0qFOaQ8KntiRJy9Jq/M6wVo4EwyLfthGIAXQeG7omN1TyzIghKBMj
-	 iJKl3AXs0n3eXOGKzHxzXPwApTIN5s16Y2XY772W1okVNLtWMxqUp9zUoHf4hx5voP
-	 lcGM6av+kgCq51ym8fpf3XCAga6+RBg17M9elrZbOTspG5Km45YZWsmdr0FMbtBjjF
-	 qUX2KoWimnRv4tScF57dHJ2w6sk9VPz0KNefumnMq6JQ17dYm+OhrbIy7HcGjnimS4
-	 n34jRMW5G5TNniaCkmr5FPV6bR98AjupRGenHc2HL7EE3Jk8Ne7/ylKE+eM0PLsldR
-	 QWljcRCMXfSnQ==
-Subject: Re: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
- before a PPE entry binds
-From: netdev-bot+sashiko@kernel.org
-To: coderbri@gmail.com
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Wed, 16 Dec 2026 06:28:04 +0000
-Message-ID: <179740248428.3136.3156921193530140172@kernel.org>
-In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
-References: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xdidb-0000000CjA7-2HZa
+	for linux-mediatek@lists.infradead.org;
+	Wed, 16 Dec 2026 06:37:20 +0000
+X-UUID: 2132b06cf91b11f1a36277631523a8d6-20261215
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=iLY/jMuGvG1Kj1CXVbMcMOmba/43KVeJGtOSy/0XGDE=;
+	b=jhvWikIpvrUNQKlL0745JcKDx4/AgHFUvfIYRQNwYb33cgCb9+YGU/Q81/jWwHoPcO2DWpVu4CZeXeczrjINcIZ0RY6ZKb4hY861Hf9gyXX4kU94bgm0JNkUrD4l0Pp9mlKhy8owarOn/nBX10NiPxgX5cylB++7Arga5OckJlg=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:76dc0c2d-b01f-4794-8b18-d54c335ae32d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:c675dccc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2132b06cf91b11f1a36277631523a8d6-20261215
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1011770361; Tue, 15 Dec 2026 23:37:14 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 14:37:11 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 14:37:11 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <jared.huang@mediatek.com>, <jb.tsai@mediatek.com>
+Subject: [PATCH 2/2] wifi: mt76: mt7925: fix ANT_SAR command layout
+Date: Wed, 16 Dec 2026 14:36:33 +0800
+Message-ID: <20261216063633.1084132-2-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261216063633.1084132-1-jb.tsai@mediatek.com>
+References: <20261216063633.1084132-1-jb.tsai@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_223719_594585_217AD4D0 
+X-CRM114-Status: UNSURE (   9.48  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,130 +87,42 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Jared Huang <jared.huang@mediatek.com>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+The firmware gained a fourth control dword in the ANT_SAR command,
+moving the per-antenna limit table from payload offset 12 to 16.
+mt7925_ant_sar_tlv still describes the old layout, so the firmware
+reads the table four bytes early and the last four 6 GHz groups of
+each antenna pick up the next antenna's entries.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Jared Huang <jared.huang@mediatek.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/mcu.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-- [High] In __mtk_foe_entry_commit()
-  (drivers/net/ethernet/mediatek/mtk_ppe.c), the patch moves…
-
---
-
-net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
-
-This patch moves the MIB counting bit update in __mtk_foe_entry_commit()
-ahead of the wmb() and the ib1 store. The goal is that a PPE entry is
-counted from the moment it binds, and is never visible bound but uncounted.
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-> index 962d8ab2b216c..e803896f36d87 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-> @@ -634,8 +634,6 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
->  
->  	hwe = mtk_foe_get_entry(ppe, hash);
->  	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
-> -	wmb();
-> -	hwe->ib1 = entry->ib1;
->  
->  	if (ppe->accounting) {
->  		if (mtk_is_netsys_v2_or_greater(eth))
-> @@ -645,6 +643,8 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
->  		*mtk_foe_entry_ib2(eth, hwe) |= val;
->  	}
->  
-> +	wmb();
-> +	hwe->ib1 = entry->ib1;
-
-[Severity: High]
-With this reordering, which ib1 does mtk_foe_entry_ib2() look at when it
-picks the ib2 word?
-
-mtk_foe_entry_ib2() takes the ib2 offset from the packet type in the ib1 of
-the pointer it is given:
-
-mtk_foe_entry_ib2() {
-	int type = mtk_get_ib1_pkt_type(eth, entry->ib1);
-
-	if (type == MTK_PPE_PKT_TYPE_BRIDGE)
-		return &entry->bridge.ib2;
-
-	if (type >= MTK_PPE_PKT_TYPE_IPV4_DSLITE)
-		return &entry->ipv6.ib2;
-
-	return &entry->ipv4.ib2;
-}
-
-The memcpy() only covers hwe->data. So when *mtk_foe_entry_ib2(eth, hwe) |= val
-now runs, hwe->ib1 still holds whatever the PPE or the previous owner wrote
-into the slot. It does not hold entry->ib1 yet. Before this patch ib1 was
-written first, so the offset always came from the new entry.
-
-On the __mtk_ppe_check_skb() path the two types are not guaranteed to
-match. mtk_flow_entry_match() only compares the UDP bit and the leading
-tuple bytes, and never the PACKET_TYPE field:
-
-mtk_flow_entry_match() {
-	if ((data->ib1 ^ entry->data.ib1) & MTK_FOE_IB1_UDP)
-		return false;
-	...
-	return !memcmp(&entry->data.data, &data->data, len - 4);
-}
-
-mtk_ppe_start() also turns on hardware learning of DSLITE, 6RD and IPv6
-3T/5T flows. A DSLITE entry begins with an IPv4 tuple laid out the same way
-as ipv4.orig.
-
-If the old hwe->ib1 type falls into a different ib2-offset class than
-entry->ib1, can MIB_CNT end up ORed into the wrong word of the new entry?
-
-  - An IPv4 HNAPT entry over a DSLITE/IPv6/6RD-typed slot would set the bit
-    in ipv4.l2.src_mac_hi, which corrupts the forwarded source MAC.
-
-  - An IPv6 5T entry over an IPv4-typed slot would set it in
-    ipv6.src_ip[3], which is a match-key word.
-
-  - A BRIDGE-typed old ib1 would put it at data offset 16, which for IPv4 is
-    ipv4.new.src_ip, the NAT source IP.
-
-In each of these cases the real ib2 never gets MIB_CNT. The newly bound
-flow would then go uncounted for as long as it stays bound. That looks like
-the condition the commit message says it removes: "so an entry is counted
-from the moment it binds".
-
-The trigger path would be an RX packet with HIT_UNBIND_RATE_REACHED:
-
-mtk_ppe_check_skb()
-  __mtk_ppe_check_skb()
-    mtk_flow_entry_match()      <- matches on tuple bytes only
-    __mtk_foe_entry_commit()
-      mtk_foe_entry_ib2(eth, hwe) <- uses the stale hwe->ib1 type
-
-mtk_foe_entry_commit_subflow() does not seem to be affected. Its foe.ib1
-copies the packet-type bits from hwe, so the types agree there.
-
-Would it work to set MIB_CNT in entry's ib2 before the memcpy()? Another
-option is to apply the offset of mtk_foe_entry_ib2(eth, entry) within entry
-to hwe, so the offset always comes from the entry being committed.
-
->  	dma_wmb();
->  
->  	mtk_ppe_cache_clear(ppe);
-
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index eaf5389c3528..c3af6f024a3d 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -584,6 +584,9 @@ struct mt7925_ant_sar_tlv {
+ 	u8 rsv2;
+ 	u8 limit_type;
+ 	u8 alpha2[4];
++	/* FW DWORD_3: must stay to keep sar_limit at payload offset 16 */
++	u8 lg_mode_en;
++	u8 pad1[3];
+ 	s8 sar_limit[MT76_SAR_ANT_NUM][MT76_SAR_BAND_GRP_NUM];
+ 	u8 rsv3[2];
+ } __packed;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3%40gmail.com
+2.45.2
+
 
