@@ -2,112 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84101606A320
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB7F606A331
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 16:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ny9BR1hG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9izgDKv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cailF8xt;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDHZaxlz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=; b=Ny9BR1hGhhMOkbXmj6OBS1Caxy
-	4Vn7gzuoBkTmm3rDp94ANQaJEaydOQOqEOO4bugbrHYIjsSDpUXPatFuY/IbPmpskHxiOMInJO9lr
-	UhTNOqB3UM0BGp+GXF7z21542WqiwgU8EDQlQpeoK9Ny3h4yI4mVTJf9txw/nheKKQ5u+lyS87zsi
-	Z+027be2xBIB4IcSeK1jh0ayzDeiTW9pSMYcpiZDskAqXptYplEwfhlkIZIsLPer4JGkvbiA19ndS
-	ngBRk0b/iBNHp+J6359HT1hXv6RmxavKWQou/J0sxyySwEsaVRRISnJIexUfCk/fSA94W9jL5L2M3
-	/ZWhgSyA==;
+	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=; b=cailF8xts1wqyCB3RMvFYzV1b3
+	YLgXpMT0Mi6Tl1zDwvWv6PyGC715bN2QYuWdXZXvOtsiOgIL6/zKjH2gtcvFX77I+PIl3fGAFNUyS
+	HzalaFLHMn52SR/G/h6nYqDVp9/BEfi1J8NZLsc+PVvmbEZwQs5t0d2aVAbge8+tYpMng+qBobQRS
+	AlJJ48Z0g5emE7I1fG444l3p9KNBdxS0PuatzmjjSBxa7Y0w0INwvVhikj56hmdrzzL4ey59jS6lp
+	NThGFGQ+ie5qPFwmEu1h5mGpHJhsb8iFY+fsFo9AeKTpI3O2FKXy9yJX3JG0k32yezACmWb+f9g8a
+	bI1Ps7RA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrU1-0000000EHrb-3lBX;
-	Wed, 16 Dec 2026 16:04:01 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdrgd-0000000ELLI-3aqa;
+	Wed, 16 Dec 2026 16:17:03 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrSq-0000000EGkX-2NfM;
-	Wed, 16 Dec 2026 16:02:49 +0000
+	id 1xdrgc-0000000ELKz-3M8U;
+	Wed, 16 Dec 2026 16:17:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 04C1062C11;
-	Wed, 16 Dec 2026 16:02:48 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797436967;
-	b=u5dD+ZUoy4rSQ4046iRlUDjynuDHmShzsPAwk0HicnTSvAHUPksmdN0LPI3Pj8u4Iqxe
-	 W3hOiWfQk5kIjcraOHjNmuSs00S+EK2p6uDYVubWSKOL2NYdwrFqWyprPEiGtjnqV02CE
-	 Mn79v5IgOMoLjv0sHk2Q6eijFGb7Qk2zAs6p7bzC3rNWWgsqEyjc57bLIYsXNHuDDZNjM
-	 gRGW1bRxBWjgT+k/76ZdIuANBLZqBMSWErhoHNNOzTSP0jT1trOqerzuhqNxsOKas/5YH
-	 MOIwGdvmZV3BYCnFck9bY6wQgt/8KlZ1HFUxzd32eUcAprI29P4oXugJqOszSnM6LPQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797436967;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
-	b=ycMoYnXkJlJQF1wz9+M1kXMk3WcwxhqkvmJRJJD12JbtKlNHFYSqUYtusEPzStyhMz6l
-	 JjU+S9QJV65RfD6vUxgI1SDZQ3jGIFqQEHHGdcK8fsb682y/H12XxRHBsbuLgigjnEKZs
-	 CD/EbqvRqcolW918hsx7oo/go1pqRagR6Adc0xuFXwJJpWmQgfz/NjRy0YgWuBwAyHahS
-	 KcnA0oSadtwDDz6sxITYTXzgeZ/uEI9BEfYFF7SnCrAjPSuVBvv4cCaP/+NEzMaR768ca
-	 uRRxAyFzAkfLs5OVllrmeczglPV/+wiICYVC6leEBHMmIGPRAS+vpCTp6gkofLx/SbQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 907601F01577;
-	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436967;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C9izgDKvdTm1w1KRhP8WGJQcYE3S+bh0poW1703h735H3IqFClwyu7GOP8XyyhCGe
-	 S+O2wXYK3vlWziQJx2fjm8WUjN6wEPf7bmBpxadmH7kukGaPW38argPNJN6jQr6n52
-	 SNqyEYB/je3A37eQT9imnxTvvmPnJKJ7y9mrtLF0kLVgsXfDqYw7CkP540ME5jvE8s
-	 bXXskyQSFtYCUONRSdmm8/5S3iN6B9UDGNMzkTbV7HEkOoH2orR0/KlrVTojreFUUg
-	 cb0/gHlfWJT+6Zo0+b9P5s1abq6gZMyF9F+iIS551NwkjAim/0qDqtmh9m4zQNRKw0
-	 Z5yMzPn25sfwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20DBA547ED;
-	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Wed, 16 Dec 2026 21:32:52 +0530
-Subject: [PATCH v2 12/14] ASoC: codecs: tfa9865: Get the chip data from the
- match table
+	by tor.source.kernel.org (Postfix) with ESMTP id DF509600DC;
+	Wed, 16 Dec 2026 16:17:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09EE1F00936;
+	Wed, 16 Dec 2026 16:17:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797437821;
+	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WDHZaxlzZxA+7UhgcJGeQ/f2KDkYZXSo4eM36Nu1WgI41vlpfmbQve4fKyhXChOo1
+	 oaodQh00NEXav4jqQ1Dr1CCTK2nIO+DXw9uQ8kHppotmaU0MLFpR6Zv/d2Nai4KoZ3
+	 v4+e6dvfR4M0wLtw+/rKayLZSzDw8uWz2oWgoPoI=
+Date: Wed, 16 Dec 2026 17:09:15 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121630-duct-subduing-f71a@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
+ <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-aries-audio-v2-12-1bfa21fab238@yahoo.com>
-References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
-In-Reply-To: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=4397;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=yXn9vQsQ5KSpyHI5sUplYCzsv1of6BdUCCiIXDZZEKQ=;
- b=UKsFgBQOrpyhfN1PhyrQUcpZwkrdhZNeHjUBUGxM3H+L9tyVJqUhAeRoU1r9E/+VTOOZzMpXO
- clgIOmDS4xrBLwb7E8d7BeJuNGxjLxmAITAUKSqGNb2FhgvHN3pLdHY
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,147 +84,41 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: venkat.yadlapati@yahoo.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
+> > Yeah, frankly I'm just ignoring these as it seems like nothing is being
+> > tested locally and they are using us for a CI service for some reason.
+> 
+> I have been testing with local sashiko runs as well, but it doesn't
+> seem to always match up well with the public version running on the
+> list, that could be due to different model configurations though.
 
-Move the identification and initialization of the TFA9865 into a
-callback, and take it, the regmap configuration and the component and
-DAI drivers from the OF match data, to support more chips of the family.
+Perhaps, also due to not good enough testing?
 
-No functional change.
+> > Perhaps a LLM gone rogue?
+> 
+> You asked me to combine many of the patches into a single series which
+> seems to have made the sashiko bot more prone to picking up additional
+> pre-existing issues in surrounding code. I had kept patches split up before
+> to narrow the scope of the issues sashiko picks up.
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
- sound/soc/codecs/tfa9865.c | 75 ++++++++++++++++++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 22 deletions(-)
+Putting things in a series shouldn't have messed with sashiko, as the
+underlying issue is still there.
 
-diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
-index ca1a458e6f65..37d51769a9a6 100644
---- a/sound/soc/codecs/tfa9865.c
-+++ b/sound/soc/codecs/tfa9865.c
-@@ -64,6 +64,14 @@ struct tfa9865 {
- 	bool unmuted;
- };
- 
-+struct tfa9865_data {
-+	const struct regmap_config *regmap_config;
-+	const struct snd_soc_component_driver *component;
-+	struct snd_soc_dai_driver *dai;
-+	/* identifies the chip and brings it to its initial state */
-+	int (*init)(struct tfa9865 *tfa9865, struct device *dev);
-+};
-+
- /*
-  * The amplifier is enabled only while the output path is powered and the
-  * stream is unmuted. Enabling it before the I2S clocks run makes it pop.
-@@ -322,13 +330,53 @@ static int tfa9865_init(struct tfa9865 *tfa9865)
- 	return regmap_set_bits(regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
- }
- 
-+static int tfa9865_b0_setup(struct tfa9865 *tfa9865, struct device *dev)
-+{
-+	unsigned int val, devrev;
-+	int ret;
-+
-+	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read revision number\n");
-+
-+	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
-+	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
-+		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
-+
-+	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
-+	if (ret)
-+		return ret;
-+
-+	/* Only the B0 init sequence is known */
-+	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
-+	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
-+		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
-+
-+	ret = tfa9865_init(tfa9865);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to initialize\n");
-+
-+	return 0;
-+}
-+
-+static const struct tfa9865_data tfa9865_data = {
-+	.regmap_config = &tfa9865_regmap,
-+	.component = &tfa9865_component,
-+	.dai = &tfa9865_dai,
-+	.init = tfa9865_b0_setup,
-+};
-+
- static int tfa9865_i2c_probe(struct i2c_client *i2c)
- {
- 	struct device *dev = &i2c->dev;
-+	const struct tfa9865_data *data;
- 	struct tfa9865 *tfa9865;
--	unsigned int val, devrev;
- 	int ret;
- 
-+	data = i2c_get_match_data(i2c);
-+	if (!data)
-+		return -ENODEV;
-+
- 	tfa9865 = devm_kzalloc(dev, sizeof(*tfa9865), GFP_KERNEL);
- 	if (!tfa9865)
- 		return -ENOMEM;
-@@ -353,36 +401,19 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
- 		usleep_range(1000, 2000);
- 	}
- 
--	tfa9865->regmap = devm_regmap_init_i2c(i2c, &tfa9865_regmap);
-+	tfa9865->regmap = devm_regmap_init_i2c(i2c, data->regmap_config);
- 	if (IS_ERR(tfa9865->regmap))
- 		return PTR_ERR(tfa9865->regmap);
- 
--	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to read revision number\n");
--
--	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
--	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
--		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
--
--	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
-+	ret = data->init(tfa9865, dev);
- 	if (ret)
- 		return ret;
- 
--	/* Only the B0 init sequence is known */
--	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
--	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
--		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
--
--	ret = tfa9865_init(tfa9865);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to initialize\n");
--
--	return devm_snd_soc_register_component(dev, &tfa9865_component, &tfa9865_dai, 1);
-+	return devm_snd_soc_register_component(dev, data->component, data->dai, 1);
- }
- 
- static const struct of_device_id tfa9865_of_match[] = {
--	{ .compatible = "nxp,tfa9865" },
-+	{ .compatible = "nxp,tfa9865", .data = &tfa9865_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, tfa9865_of_match);
+The point is you are "churning" out patches faster than we can review
+them, which implies that you are not actually testing them and they are
+being created by a llm, not a person :(
 
--- 
-2.56.1
+Take some time off, relax, there's no rush here.
 
+thanks,
 
+greg k-h
 
