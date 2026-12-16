@@ -2,74 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B89606A33F
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D94606A6B2
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hWLt5dj/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PC96m22/;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gyOIKOo7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=; b=hWLt5dj/voaqEG
-	Xh7JQihwoPcM0Aiz1W4/GaVBInP3tGLnemJ07D8e66rG31/KW49LtkjqDwVp2jNbtOndrjIY71D4C
-	D4Dz0GMujWdvc7+YJe9hV0py+6bpqukTAtoUS8/FgePAxEIaMt6rbKuYtduKggZmYAWsu0cx3Z6kA
-	LbSkPlZvLNulT/jCTMnPNzoe63cUpUDBc0sHV00VDfdRWvql9GPbF84RrxL6wumoTh7aJNtyJ4poN
-	t1ARn+W8BHQUN3ywtY53XJJ8qRaWAv8FlYOljc6n5Dhw3yIrnSI2jHTLRXDFXaNZFXTHpk5U6B6hd
-	eFrY9RcB+zi3TrS03FwQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=; b=PC96m22/odbaMQyWpsuEaqEiQP
+	EPQLWWwPgmOzgPB+GLjXFFVkJTX1y/T4iizYSfxSCaZ9+xwip80t7rxo6HDdx9vRl0p4oN6UkARZ9
+	j/jtFOWLy/r4wdx4TOVhWrfDhS8X3yeFMf6EkXUqG0arSxU7L27/LQxSL2v1OmyaRUyj5VFFL4N+L
+	u2rp+SDvmnD7/6PrBmfpZTmhFMX5q7O5NHOwrZbw5HxPwb8I43l2FDFq5DX5MiitsN8NCrnMv8UD2
+	iThVszGlEWfBdvqsxRBTAxHOg8e11MV0uh7+/IhI4ZYGpZom9+bavZ0qmzkFVpeLkb5nS7Uns4im2
+	FYbo0pzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmLu-0000000DPQs-1jv0;
-	Wed, 16 Dec 2026 10:35:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdmQV-0000000DREb-125R;
+	Wed, 16 Dec 2026 10:40:03 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmLo-0000000DPNj-2NQ2;
-	Wed, 16 Dec 2026 10:35:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C779462751;
-	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
-	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417311;
-	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
-	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
-	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
-	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
-	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
-	 aL4/D1DVfXGig==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Leilk Liu <leilk.liu@mediatek.com>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:27:25 +0000
+	id 1xdmQS-0000000DRCQ-479C;
+	Wed, 16 Dec 2026 10:40:02 +0000
+X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=;
+	b=gyOIKOo7y4SLdr5aWR0vpwLwGY/ZrJrYEOAfE+/Qu6wqql39uUXnkyoGv+y9lEQZjWghSLG2r7tVAaSxXsdrdmKtUTY5W+cQrAjkgmbq4ZlRcGBOlFnqdMgZpeC4YTmSOZzST9enU+KgZ0iDAzvfWYxMhgV5fVlyN90GdkgNpFE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:8d54df60-96ce-4a84-afb7-6679dd45960b,IP:0,U
+	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:035a66d4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130|132|133,RT:0,Bulk:ni
+	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
+	:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
+	(envelope-from <justin.yeh@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 150703677; Wed, 16 Dec 2026 03:39:54 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 18:39:52 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 18:39:51 +0800
+From: Justin Yeh <justin.yeh@mediatek.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: <Project_Global_Chrome_Upstream_Group@mediatek.com>,
+	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
+Subject: [PATCH v8 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
+Date: Wed, 16 Dec 2026 18:39:04 +0800
+Message-ID: <20261216103924.1202381-2-justin.yeh@mediatek.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261216103924.1202381-1-justin.yeh@mediatek.com>
+References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
- h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
- SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
- 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
- kAgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_024001_069237_095CEBC4 
+X-CRM114-Status: GOOD (  13.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,43 +91,117 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
-> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Add the device tree binding for the MediaTek AI Engine (AIE) found in the
+MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
+landmark detection and face attribute analysis.
 
-Applied to
+Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+---
+ .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
 
-Thanks!
-
-[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-      https://git.kernel.org/broonie/spi/c/7abc43161585
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+new file mode 100644
+index 000000000000..5ed08077e194
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+@@ -0,0 +1,85 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek AI Engine (AIE) for Face Detection
++
++maintainers:
++  - Justin Yeh <justin.yeh@mediatek.com>
++
++description: |
++  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
++  facial landmark detection, and face attribute analysis. It is found in the
++  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
++
++properties:
++  compatible:
++    enum:
++      - mediatek,mt8188-aie
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: clock for imgsys main ipe
++      - description: clock for ipe fdvt
++      - description: clock for ipe smi larb12
++      - description: clock for ipe top
++
++  clock-names:
++    items:
++      - const: img-ipe
++      - const: ipe-fdvt
++      - const: ipe-smi-larb12
++      - const: ipe-top
++
++  interrupts:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  iommus:
++    minItems: 1
++    maxItems: 8
++
++  mediatek,larb:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: phandle to the local arbiter (LARB) node
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - power-domains
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
++    #include <dt-bindings/power/mediatek,mt8188-power.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        aie@15310000 {
++            compatible = "mediatek,mt8188-aie";
++            reg = <0 0x15310000 0 0x1000>;
++            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
++                     <&ipesys CLK_IPE_FDVT>,
++                     <&ipesys CLK_IPE_SMI_LARB12>,
++                     <&ipesys CLK_IPESYS_TOP>;
++            clock-names = "img-ipe", "ipe-fdvt",
++                          "ipe-smi-larb12", "ipe-top";
++            interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
++            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
++        };
++    };
+-- 
+2.45.2
 
 
