@@ -2,89 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9786606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3D460A2603
 	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 21:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wLyODMKS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crrGTeF7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zq8yZ6tc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/aPEgDj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w7Zu/CrYqPL+N/B9Cg4eRXY2R5DhlWtW37XF8b0a3rk=; b=wLyODMKS6I8sju3Jzb9J8kXZO4
-	nTMzyDjtSnlcLNc28fGbbq4ZDFTJbwbpifLM/R1sDTri4dfhLWTAOz+CXoUXaBfZn7rNZTFy0sRow
-	knF0xBzVC0shZd8Vc4ow50DGs7N2W97AQUYNEbYvGeoLFh1BVtq1J4neaFlmLCg7p0ixgPm6JYXVu
-	UWAHrkqpq2wTy1ZU9dm6l/ApxIgwRStrnn0VP3uwto2T7N05Y2PXsHOfWCOAq5Zq77CEW3JRv8HAm
-	NQmzFb7Lxo7QDPl0e3Eiwe1J3KRDPTa1t/nxj03AkZHj31AjQhMjxvE3BEaTZoI7zT91AoXSda0UA
-	nrjXaD4A==;
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=; b=Zq8yZ6tcX8sB9fkkVIZFkpr3ba
+	bkjNd8Gdyne7P3rhYukFeB7iy9edb5Dp9qdSeEGszvsjFTIHwpuL116bVR+uUasgA0y7IghIS0YuK
+	gTpgEDLlFiFtZaLcjV59WvGCkvHxSjWy69uH4KFQEnuJA4LrO1K0i8j8oj52EMV7b6EYWW9n1+5k5
+	6s53Nnc3yZJqorvpP6iMTTiddEalNtfpe57xzVxEN5Vec9BaAwS3fBmgQCjbSZntV9J9G2CXP0Fgu
+	sRrNryybCOkgyo/GiBArfGPsBImR14YXmfQEP6AUrwmrI8MutNRLvQGv6u+OCk2AqBZtSVk2XxIBm
+	X2a4K7GQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6j-0000000F9ZA-1cKe;
+	id 1xdw6j-0000000F9Ze-2LcV;
 	Wed, 16 Dec 2026 21:00:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdw6g-0000000F9WZ-3nEp;
+	id 1xdw6g-0000000F9We-4C7H;
 	Wed, 16 Dec 2026 21:00:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EEC1461DB5;
-	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BC4F246918;
+	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454813;
-	b=1O8CZe5AXo5bXXOtbg1a/m9j7a7bHxtLnvljz3PRUiGH1kcGqpO8B8IINMvarik5F6cI
-	 F1wPoJCVZ/7zThHrQwpyxEEt7WGR682X6rqMlVuCTlqkDrS/QFkFI6pjLxQH8uiu2U/Hg
-	 RmqiOO/9eqSNxeAVGRiNj/FGwJ8xvToRRLzWzEjInB3xjpk//u9ewmdTz4Q89nFkGhz5w
-	 jVqtCCMI7abDM9ko2BtA1JcrIK+91e0zfGreOQxp/WUcUTIo/xgkb1e8EFi1hNYRznvbe
-	 E13VxYHbrqLI6ksQgQCbeutIyTZl/EuZWTsvrWtqcxegaSNckYoh8DErdco5jZQFSLg==
+	t=1797454814;
+	b=cgcV8U6K2WPJaPEOCHtuLJjvIv+u9XbTEKGUNljGlGXqqpPS9SYN9TkCjKB8LMCiEjpg
+	 rvU+Q66EBtRFEnggrSZ4ryv/YKqG9bELfE518b7xGiDbBJjQPbNlGm7eVSh+1AdB+aKsX
+	 s3Up7bksT7yDdcN5O7hPmWBU0afPt+IEw9G8ne/zn3PetRKDN3AZ4l1SyjdcxmfFp7Sc/
+	 JR3VFiu8olzhtSofvwrwZTqQP8Dhp2u6SSaadq0IjCrBS0DI75/vfNOm+HOFZ+spaq7Nr
+	 5jxALkjn882yw9HZL2zNAyr1fvoooE8ETg6pqVWvYPpN0OjsmpK6IyefWb1beQnowEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454813;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=w7Zu/CrYqPL+N/B9Cg4eRXY2R5DhlWtW37XF8b0a3rk=;
-	b=EokG9sHkaIDVqFajQy1TLb/xdqdH2/EZ47AGAu9jkdG6MtcN0RmkJ6JaeiZR3ylpSakV
-	 00M96DnAkcrQYWT+b1+ihMmfx5UM2Y+qM5ySTsVHbNZTZwTLSHOGJkDcACoErdpotqsPr
-	 oocrLOyfZr7qpQgQB7zokdX9GuZVcWZpOvXB9V7VnYSK+eARCoQJdCzm2H9L3EpRyJoze
-	 QFx3F6kt1m8iteOW77/jbgl3UEWIwB2snBjlVMdY8vgpxZfcn3yktSL3a+eMF+PYaRhTD
-	 O8XkYGgOmU7N/HxZM2LEUR3kLrVI5g+EY4OfWjx3z9HRO7zP98a8seZ370w/747fkow==
+	c=relaxed/relaxed; t=1797454814;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
+	b=CQMfse19heR4FTvWewq78tCLuXdHPNfbIvMQN09EEX7If/gou8alH9R1hgACp9NTXLjk
+	 kELWUCAS8FyEC27VYHKL5sBqpO+Wh6mKQLD9CR+C+dnYYBhiTQcdL2NguXPeedXG9rT6z
+	 xtfyDpPCwXNH+G5Z6stvg//86XM33PfPg8hc75YQ67HmJbWu59wbWi6106v4zDk/uHBfJ
+	 lltRA5Y4RW5qeuaGA8glbBHQnQZIBHjz/FvBkKPDVVNXCkcIOnStaAMUd029DSRnboGwT
+	 NazXIX3BbkL0Q4ZwxoB+UlPbVMpMhvQ1Jga5nlVJBu+jJFkyXzeKq07b6XqRZ0eKN/Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B1D951F00936;
-	Wed, 16 Dec 2026 21:00:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E598E1F0156D;
+	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454813;
-	bh=w7Zu/CrYqPL+N/B9Cg4eRXY2R5DhlWtW37XF8b0a3rk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=crrGTeF757JFj1Ca3DxWNF44f3/hGK5NgO0o8W52CgQFt7tfMgRJeIndx1HV607B6
-	 SmbkoVmmyfz/GjLg+2rd1sveB61Rf7FLxFkeGfsIPnTlhPrT5xxfd5iV3Ts3neMOTa
-	 nPLo0T7+yRXxALpj5xoL8oO0yKo8+ab4qalPhypEG8/0McmGgzdh0bpWJXgMCsETKa
-	 l47U2JLyUkJWoHj7BOH6KckeUesgwE0vIPPKmND6paORaz3Lx4I3Mtp6ytCJIraXGL
-	 nTxkJRTrl+yfwtgvPSnQftxu9SsLNHcO8CTUeZvQ5yIYD+hNfx4Blrnt8K/tVekm/u
-	 biMLrm+KDqY6w==
+	s=k20260515; t=1797454814;
+	bh=mv7RX1RgyjPiCYXpzLTxRpvCaAp3IRTFlggkI08aFE0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=h/aPEgDjtzZpmzQ4PjNovQ0sYCeAeJxUsJECLAQU2S0FoTdDOF8ocV1inJPSfVwXs
+	 L7p40CBn+UrL3U5n1Z6trGdqWjchh1gVctB00hg7SjOFRQM+5t4HJ2OPQGfO8WEh8K
+	 KmQiDCem/6Zb+KQS28fYrYCxqoWsQPjZlnt/xScUK9lbbjyySdKdafwqzw++lzxMgB
+	 UM3ioMTBkqhSU4BPLc/3NZi08KJ8a7rpwx0jmDy7CKGL3W23YJ0MY1KAUrtMYGoTJy
+	 GN3XEmitGU33FcZlqi5VGE2G+GlKonu1QV2SDa0BPdsFm3He415B9erxV3Gv5bybll
+	 LISeNDpf+rICA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 11299548F3;
-	Wed, 16 Dec 2026 21:00:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 71D47548FF;
+	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH v3 00/16] ASoC: mediatek: Add MT6983 audio
-Date: Thu, 17 Dec 2026 02:30:09 +0530
-Message-Id: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+Date: Thu, 17 Dec 2026 02:30:13 +0530
+Subject: [PATCH v3 04/16] ALSA: memalloc: Look up the SRAM pool by the
+ generic sram property
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22N0Q6CIBhGX8VxHQ1+Eq2r3qN1gQL5tyUOlOWc7
- x7YTW5dnu0751tIMB5NIJdiId5EDOj6BOJQkLZT/cNQ1IkJMJAcuKAqz6maNDqqBassk6o6iZI
- kY/DG4nur3e5fDlPzNO2YE3nRYRidn7e7yPPufzlyyqisJZS1Pmum6+usOueOrXuRXI7w68q9C
- 8nljVXArWpA7Nx1XT8jTnUa9AAAAA==
-X-Change-ID: 20261213-aries-audio-d307f06a7435
+Message-Id: <20261217-aries-audio-v3-4-d756b6ec56c3@yahoo.com>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -100,16 +97,17 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=7610;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1109;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=7xls1AC9XIMybIVOCBnwQmdWQsyQM6lpPwjc3QfQXfA=;
- b=RR9d4bmWZFeCM5X6VC1PhJf9mXKvVrGe5rjGuXyi3Hz1Gn4C7Jqu5BaAhyM0lLbMObMIjbdnj
- 9dynGX9xz6rAryhsqN8Yg9bb3un0riKO0fqxJKbIZ+4Wy1GAv5q+wHk
+ bh=fvhlFec+l+mye8PyaOo3K8y4nJ3a+6rkokea/a3voiA=;
+ b=wPBuw5dopxRl4DJt8WcAgAsm4MsjKpnjgzrRUqIE+WEyFGY4kJVY8UYEW0b4QW0+/jO7pDEOA
+ 3qp7Axvjw/WAe/iecRooFtZTzrNdEG+0Yf3Ft/4ta8SaxDAK7S78KzL
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,142 +127,40 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
-TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
-microphone through the MT6338 codec over MTKAIF.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 AFE is close to the MT8192 one and is added to that driver,
-after making its SoC differences data. The TFA9873 and TFA9874 are added
-to the TFA9865 driver: they have its control registers and no DSP, so
-they don't fit the DSP bypass of the TFA2 driver RFC [1]. Their board
-settings come from the NXP container file of the device.
+The SRAM buffer allocator gets its pool from an "iram" property. That
+was never documented as a generic property, while "sram" is the one
+in the dtschema SRAM consumer binding.
 
-The first three patches are MT8192 fixes that can be applied on their
-own: the ADDA events fail since v7.4-rc1 on boards that set the audio
-pins up with their default pinctrl state, like the MT6983 one, the AFE
-can't be probed again after a module reload, and a stream open across
-system suspend doesn't resume.
-
-The fourth patch makes the SRAM buffer allocator of ALSA look up the
-generic "sram" property before "iram", for the MT6983 AFE binding.
-
-The MT6338 needs the 26 MHz audio clock from the MT6685 PMIC clock
-buffer. That driver depends on the MediaTek SPMI PMIC MFD, which isn't
-merged yet, and will follow once it is.
-
-Tested on the OnePlus Pad with PipeWire, on next-20261211 with these
-patches: speaker playback on each amplifier, microphone capture (speaker
-to microphone loopback), suspend and resume during playback, and
-unloading and reloading the modules.
-
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
-
-[1] https://lore.kernel.org/all/20260802-tfa98xx-upstream-v1-0-4dd55cdd658a@ixit.cz/
+Look up "sram" first and keep "iram" as a fallback, so that new
+bindings can use the generic property and existing device trees still
+work.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Changes in v3:
-- New patch: fix the MT8192 AFE unbind and rebind (runtime PM disabled
-  twice and AFE clocks disabled once too often in remove)
-- AFE restore after system sleep reworked: done in the component
-  suspend and resume callbacks, which the card calls once the streams
-  are suspended, instead of late system sleep callbacks, which forced
-  the AFE off under running streams on cards that don't suspend them
-  (mt8192-mt6359); buffer addresses rewritten only for suspended streams
-- New patch: ALSA memalloc looks up the generic "sram" property; the
-  AFE binding uses "sram" instead of "iram", in dtschema property order
-- ETDM: output enabled on trigger instead of as a DAPM supply, rate
-  updated under the DAPM mutex, O64/O65 interconnect outputs set to
-  24 bit
-- MT6983 AFE: SRAM buffer not cleared from back end hw_params, device
-  link to the SRAM device (also when "sram" points at a partition),
-  SRAM capture keyed on its own SoC data flag, MTKAIF v4 rate check and
-  legacy MTKAIF RX register writes limited to the ADDA DAIs
-- MT6338: the values to restore are read on the first power up only
-- TFA9865: I2C device ID table, for devices instantiated from user space;
-  file header names the family, C99 loop variables, profile lookup in
-  its own function, AMPE cleared before leaving power down, error of
-  the hide/unhide key write kept (David, automated review)
-- Sound card: the microphone widget is dropped with the capture links
-- Link to v2: https://patch.msgid.link/20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com
+ sound/core/memalloc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Rebased on broonie/sound for-next: v1 didn't apply (MAINTAINERS
-  context from linux-next) (Mark)
-- Binding subjects use "ASoC: dt-bindings:" (Mark, Krzysztof)
-- MT6983 AFE in its own schema, mediatek,mt6983-audio.yaml, instead of
-  in the MT8192 one: its clock list is the MT8192 list without the two
-  infracfg clocks in the middle, so it can't be the same list with new
-  clocks at the end (Krzysztof); the example no longer includes headers
-  from other trees. All bindings pass dt_binding_check (Krzysztof).
-- TFA9873/TFA9874 added to the TFA9865 driver and binding instead of a
-  new driver: same register interface; the container parser now checks
-  every offset and field against the file. Cc David and Stephan for the
-  TFA2 RFC and the TFA989x driver.
-- New patch: skip the MT8192 audio pin states a board doesn't define
-  (the ADDA events failed with -EIO since v7.4-rc1, breaking capture)
-- New patch: restore the MT8192 AFE registers and buffer addresses after
-  system sleep (a stream open across suspend didn't resume)
-- Sound card: the speaker link no longer ignores suspend, so the
-  amplifiers are powered down during system sleep
-- Review fixes from the automated review of v1: no unclocked AFE
-  register reads after resume, AUDIO_TOP_CON updated through the audsys
-  syscon regmap, match data checked, ETDM format from set_fmt() and no
-  64 kHz, VUL12 capture in audio SRAM only, SRAM buffer cleared before
-  use, card requires audio-routing, MT6338 MICBIAS voltage from DT
-- Dropped linux/mod_devicetable.h and the code comments referring to
-  the vendor driver; the file headers keep their attribution
-- Link to v1: https://patch.msgid.link/20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com
+diff --git a/sound/core/memalloc.c b/sound/core/memalloc.c
+index 8fec4a8fd219..8eeeba123494 100644
+--- a/sound/core/memalloc.c
++++ b/sound/core/memalloc.c
+@@ -430,7 +430,10 @@ static void *snd_dma_iram_alloc(struct snd_dma_buffer *dmab, size_t size)
+ 	void *p;
+ 
+ 	if (dev->of_node) {
+-		pool = of_gen_pool_get(dev->of_node, "iram", 0);
++		/* "sram" is the generic property, "iram" the older one */
++		pool = of_gen_pool_get(dev->of_node, "sram", 0);
++		if (!pool)
++			pool = of_gen_pool_get(dev->of_node, "iram", 0);
+ 		/* Assign the pool into private_data field */
+ 		dmab->private_data = pool;
+ 
 
----
-Venkat Yadlapati (16):
-      ASoC: mediatek: mt8192: Skip audio pin states a board doesn't define
-      ASoC: mediatek: mt8192: Fix the AFE unbind and rebind
-      ASoC: mediatek: mt8192: Restore the AFE registers after system sleep
-      ALSA: memalloc: Look up the SRAM pool by the generic sram property
-      ASoC: dt-bindings: Add MediaTek MT6983 AFE
-      ASoC: dt-bindings: Add MediaTek MT6338
-      ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and TFA9874
-      ASoC: dt-bindings: Add MediaTek MT6983 sound card
-      ASoC: mediatek: mt8192: Add SoC specific data
-      ASoC: mediatek: mt8192: Allow a private regmap
-      ASoC: mediatek: mt8192: Add the enhanced TDM output
-      ASoC: mediatek: mt8192: Add MT6983
-      ASoC: codecs: Add MediaTek MT6338
-      ASoC: codecs: tfa9865: Get the chip data from the match table
-      ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
-      ASoC: mediatek: Add MT6983 sound card
-
- .../devicetree/bindings/sound/mediatek,mt6338.yaml |  61 +++
- .../bindings/sound/mediatek,mt6983-audio.yaml      | 288 +++++++++++
- .../bindings/sound/mediatek,mt6983-sound.yaml      | 109 ++++
- .../devicetree/bindings/sound/nxp,tfa9865.yaml     |  29 +-
- MAINTAINERS                                        |   7 +
- sound/core/memalloc.c                              |   5 +-
- sound/soc/codecs/Kconfig                           |  24 +-
- sound/soc/codecs/Makefile                          |   2 +
- sound/soc/codecs/mt6338.c                          | 293 +++++++++++
- sound/soc/codecs/tfa9865.c                         | 560 +++++++++++++++++++--
- sound/soc/mediatek/Kconfig                         |  11 +
- sound/soc/mediatek/mt8192/Makefile                 |   4 +-
- sound/soc/mediatek/mt8192/mt6983-sound.c           | 229 +++++++++
- sound/soc/mediatek/mt8192/mt8192-afe-clk.c         |   3 +
- sound/soc/mediatek/mt8192/mt8192-afe-common.h      |  28 ++
- sound/soc/mediatek/mt8192/mt8192-afe-gpio.c        |  10 +-
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c         | 270 +++++++++-
- sound/soc/mediatek/mt8192/mt8192-dai-adda.c        |  79 ++-
- sound/soc/mediatek/mt8192/mt8192-dai-etdm.c        | 339 +++++++++++++
- sound/soc/mediatek/mt8192/mt8192-dai-tdm.c         |   2 +-
- sound/soc/mediatek/mt8192/mt8192-reg.h             |  55 ++
- 21 files changed, 2328 insertions(+), 80 deletions(-)
----
-base-commit: 8612adb574a470c02553310f8f5dd399010bfc83
-change-id: 20261213-aries-audio-d307f06a7435
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
 
