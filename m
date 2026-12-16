@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D94606A6B2
-	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FE460A3815
+	for <linux-mediatek@archiver.kernel.org>; Wed, 16 Dec 2026 10:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PC96m22/;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gyOIKOo7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hrsX5hql;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=MUaUi4Ok
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=; b=PC96m22/odbaMQyWpsuEaqEiQP
-	EPQLWWwPgmOzgPB+GLjXFFVkJTX1y/T4iizYSfxSCaZ9+xwip80t7rxo6HDdx9vRl0p4oN6UkARZ9
-	j/jtFOWLy/r4wdx4TOVhWrfDhS8X3yeFMf6EkXUqG0arSxU7L27/LQxSL2v1OmyaRUyj5VFFL4N+L
-	u2rp+SDvmnD7/6PrBmfpZTmhFMX5q7O5NHOwrZbw5HxPwb8I43l2FDFq5DX5MiitsN8NCrnMv8UD2
-	iThVszGlEWfBdvqsxRBTAxHOg8e11MV0uh7+/IhI4ZYGpZom9+bavZ0qmzkFVpeLkb5nS7Uns4im2
-	FYbo0pzQ==;
+	bh=esVl5ebpZR/sLpYvbzsGFXMkSq7mLaUIdBzQ+0vvuEY=; b=hrsX5hqlqr2J3cRNP5CAdhY/P4
+	kzjJG+PL7azev2KOZ3XaLfs1VgArV7K32YX7YxawH0qsngxCd0DqGjkwO1fwKGB558dOn/VbDodVj
+	p0mmRhDbWxaxsjvgXsblFUKy1xv59PYRyuPrkmEKKMElJr87Z4cgQWp6hafVaz1J3NYnTQLyJcqsi
+	pp8bOG5q3WSLegawZxbkhoB93diRPIuAHhZ8a6ePl7zObdfRdAI1u4QVO0KwEcrTUQSTTDqgrUWMR
+	gnCdOKNT9Ts7Q7LxHt/f765vRpcLWTKo25qNFUAnArtWhwSPOntcng1webOAHhUYaD8Sop171XNnL
+	jBhNwfEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmQV-0000000DREb-125R;
-	Wed, 16 Dec 2026 10:40:03 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xdmQf-0000000DRIj-2TMZ;
+	Wed, 16 Dec 2026 10:40:13 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmQS-0000000DRCQ-479C;
-	Wed, 16 Dec 2026 10:40:02 +0000
-X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
+	id 1xdmQT-0000000DRCa-1cqU;
+	Wed, 16 Dec 2026 10:40:03 +0000
+X-UUID: 0837ba9af93d11f1a170bf5142e12a73-20261216
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=;
-	b=gyOIKOo7y4SLdr5aWR0vpwLwGY/ZrJrYEOAfE+/Qu6wqql39uUXnkyoGv+y9lEQZjWghSLG2r7tVAaSxXsdrdmKtUTY5W+cQrAjkgmbq4ZlRcGBOlFnqdMgZpeC4YTmSOZzST9enU+KgZ0iDAzvfWYxMhgV5fVlyN90GdkgNpFE=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=esVl5ebpZR/sLpYvbzsGFXMkSq7mLaUIdBzQ+0vvuEY=;
+	b=MUaUi4OkqKLwDvtx0vCDTa5jJbhVYs2Dk7DfujbXVz2Pjvms05ew/NrBd+1yU9cMyOMKjay1Gz+HSTIRh4vvJBoQ8aABjOXomAjMsXmaLkJPRRSVViWQjyn6LkXHP9zZtW8faRPHFSv04TJc5JGuCruEkqgK/oPvWWMV6fqNE6U=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:8d54df60-96ce-4a84-afb7-6679dd45960b,IP:0,U
-	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:035a66d4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130|132|133,RT:0,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.22,REQID:53b06e2b-f882-46e2-ac1d-8b571ec29f76,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:d508dfcc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
+	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 07dc327ef93d11f1a36277631523a8d6-20261216
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
+X-UUID: 0837ba9af93d11f1a170bf5142e12a73-20261216
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
 	(envelope-from <justin.yeh@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 150703677; Wed, 16 Dec 2026 03:39:54 -0700
+	with ESMTP id 919278850; Wed, 16 Dec 2026 03:39:55 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Wed, 16 Dec 2026 18:39:52 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 18:39:51 +0800
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 18:39:52 +0800
 From: Justin Yeh <justin.yeh@mediatek.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
@@ -66,9 +66,9 @@ CC: <Project_Global_Chrome_Upstream_Group@mediatek.com>,
 	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
-Subject: [PATCH v8 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
-Date: Wed, 16 Dec 2026 18:39:04 +0800
-Message-ID: <20261216103924.1202381-2-justin.yeh@mediatek.com>
+Subject: [PATCH v8 5/5] media: docs: Document the MediaTek AIE driver and its metadata format
+Date: Wed, 16 Dec 2026 18:39:08 +0800
+Message-ID: <20261216103924.1202381-6-justin.yeh@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261216103924.1202381-1-justin.yeh@mediatek.com>
 References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
@@ -78,8 +78,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_024001_069237_095CEBC4 
-X-CRM114-Status: GOOD (  13.85  )
+X-CRM114-CacheID: sfid-20261216_024001_437940_8EE68F9F 
+X-CRM114-Status: GOOD (  26.99  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,108 +99,203 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the device tree binding for the MediaTek AI Engine (AIE) found in the
-MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
-landmark detection and face attribute analysis.
+Describe the MT8188 AIE driver and the layout of the
+V4L2_META_FMT_MTFD_RESULT metadata buffer, including the request/control
+sequence userspace has to follow.
 
 Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
 
 ---
- .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+ .../userspace-api/media/drivers/index.rst     |  1 +
+ .../userspace-api/media/drivers/mtk-aie.rst   | 58 ++++++++++++
+ .../userspace-api/media/v4l/meta-formats.rst  |  1 +
+ .../media/v4l/metafmt-mtk-aie.rst             | 88 +++++++++++++++++++
+ 4 files changed, 148 insertions(+)
+ create mode 100644 Documentation/userspace-api/media/drivers/mtk-aie.rst
+ create mode 100644 Documentation/userspace-api/media/v4l/metafmt-mtk-aie.rst
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+diff --git a/Documentation/userspace-api/media/drivers/index.rst b/Documentation/userspace-api/media/drivers/index.rst
+index 8d2c489b8453..5b8739866926 100644
+--- a/Documentation/userspace-api/media/drivers/index.rst
++++ b/Documentation/userspace-api/media/drivers/index.rst
+@@ -34,6 +34,7 @@ For more details see the file COPYING in the source distribution of Linux.
+ 	dw100
+ 	imx-uapi
+ 	mali-c55
++	mtk-aie
+ 	max2175
+ 	npcm-video
+ 	omap3isp-uapi
+diff --git a/Documentation/userspace-api/media/drivers/mtk-aie.rst b/Documentation/userspace-api/media/drivers/mtk-aie.rst
 new file mode 100644
-index 000000000000..5ed08077e194
+index 000000000000..efb12b2f11b5
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-@@ -0,0 +1,85 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/Documentation/userspace-api/media/drivers/mtk-aie.rst
+@@ -0,0 +1,58 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+title: MediaTek AI Engine (AIE) for Face Detection
++.. _mtk-aie-driver:
 +
-+maintainers:
-+  - Justin Yeh <justin.yeh@mediatek.com>
++====================================
++MediaTek AI Engine (AIE) driver
++====================================
 +
-+description: |
-+  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
-+  facial landmark detection, and face attribute analysis. It is found in the
-+  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
++The AIE is a hardware accelerator found in the MT8188 SoC that performs
++face detection, facial landmark detection and face attribute analysis.
 +
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt8188-aie
++The ``mtk-aie`` driver exposes the AIE as a V4L2 memory-to-memory device.
++It is a video node, not a sub-device: the driver creates a media device
++with the two queues of the mem2mem device only. The graph contains a single
++video node with an output queue (the image to analyse) and a metadata
++capture queue (the result), and no external entity.
 +
-+  reg:
-+    maxItems: 1
++Output queue
++	Accepts raw images up to 4096x4096 pixels in ``V4L2_PIX_FMT_NV12``,
++	``V4L2_PIX_FMT_NV12M``, ``V4L2_PIX_FMT_NV16M``, ``V4L2_PIX_FMT_NV61M``,
++	``V4L2_PIX_FMT_YUYV``, ``V4L2_PIX_FMT_YVYU``, ``V4L2_PIX_FMT_UYVY``,
++	``V4L2_PIX_FMT_VYUY`` or ``V4L2_PIX_FMT_GREY``.
 +
-+  clocks:
-+    items:
-+      - description: clock for imgsys main ipe
-+      - description: clock for ipe fdvt
-+      - description: clock for ipe smi larb12
-+      - description: clock for ipe top
++Capture queue
++	Metadata of format ``V4L2_META_FMT_MTFD_RESULT``. See
++	:ref:`v4l2-meta-fmt-mtk-aie` for the layout of the result buffer.
 +
-+  clock-names:
-+    items:
-+      - const: img-ipe
-+      - const: ipe-fdvt
-+      - const: ipe-smi-larb12
-+      - const: ipe-top
++The device is driven with the media request API. The parameters of a frame
++are attached to its request, so several frames can be in flight with
++different parameters. See :ref:`v4l2-meta-fmt-mtk-aie` for the control
++identifiers and the userspace sequence.
 +
-+  interrupts:
-+    maxItems: 1
++The driver implements three operation modes, selected per request through
++``V4L2_CID_MTK_AIE_PARAM``:
 +
-+  power-domains:
-+    maxItems: 1
++Face detection (``V4L2_MTK_AIE_MODE_FD``)
++	Locates faces in the image. The image is rescaled into one to three
++	pyramid levels so that faces of different sizes are found; the result
++	reports the faces per level.
 +
-+  iommus:
-+    minItems: 1
-+    maxItems: 8
++Face attribute analysis (``V4L2_MTK_AIE_MODE_ATTR``)
++	Classifies a face and reports age, gender, race and an "is indian"
++	result. The engine reports one value per output channel; the region of
++	interest, padding and rotation are honoured here too, and only the
++	pyramid layout is specific to face detection.
 +
-+  mediatek,larb:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the local arbiter (LARB) node
++Facial landmark detection (``V4L2_MTK_AIE_MODE_FLD``)
++	Locates eleven landmarks on each of the faces found by a previous face
++	detection run. The faces are passed in ``v4l2_mtk_aie_param.fld_input``.
++	This mode is available only on hardware variants that support it.
 +
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - power-domains
++Test tools
++==========
 +
-+additionalProperties: false
++The driver can be exercised with a small userspace program that sets
++``V4L2_CID_MTK_AIE_INIT``, queues a raw image and a metadata buffer in a
++request and prints the faces that come back. No such program is shipped
++with the kernel.
+diff --git a/Documentation/userspace-api/media/v4l/meta-formats.rst b/Documentation/userspace-api/media/v4l/meta-formats.rst
+index b5455229837e..3b17b66869f0 100644
+--- a/Documentation/userspace-api/media/v4l/meta-formats.rst
++++ b/Documentation/userspace-api/media/v4l/meta-formats.rst
+@@ -18,6 +18,7 @@ These formats are used for the :ref:`metadata` interface only.
+     metafmt-d4xx
+     metafmt-generic
+     metafmt-intel-ipu3
++    metafmt-mtk-aie
+     metafmt-pisp-be
+     metafmt-pisp-fe
+     metafmt-rkisp1
+diff --git a/Documentation/userspace-api/media/v4l/metafmt-mtk-aie.rst b/Documentation/userspace-api/media/v4l/metafmt-mtk-aie.rst
+new file mode 100644
+index 000000000000..5a12a31d3834
+--- /dev/null
++++ b/Documentation/userspace-api/media/v4l/metafmt-mtk-aie.rst
+@@ -0,0 +1,88 @@
++.. SPDX-License-Identifier: GPL-2.0
++.. c:namespace:: V4L
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
-+    #include <dt-bindings/power/mediatek,mt8188-power.h>
++.. _v4l2-meta-fmt-mtk-aie:
 +
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
++*******************************************
++V4L2_META_FMT_MTFD_RESULT ('MTfd')
++*******************************************
 +
-+        aie@15310000 {
-+            compatible = "mediatek,mt8188-aie";
-+            reg = <0 0x15310000 0 0x1000>;
-+            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
-+                     <&ipesys CLK_IPE_FDVT>,
-+                     <&ipesys CLK_IPE_SMI_LARB12>,
-+                     <&ipesys CLK_IPESYS_TOP>;
-+            clock-names = "img-ipe", "ipe-fdvt",
-+                          "ipe-smi-larb12", "ipe-top";
-+            interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
-+            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
-+        };
-+    };
++MediaTek AI Engine Results
++==========================
++
++The MediaTek AI Engine (AIE) is a hardware accelerator for face detection,
++facial landmark detection and face attribute analysis. The driver exposes it
++as a memory-to-memory device: the image to analyse is queued on the output
++queue and the result is returned on the capture queue as metadata.
++
++The capture buffer must be at least ``sizeof(struct v4l2_mtk_aie_result)``
++bytes, as reported by the ``V4L2_META_FMT_MTFD_RESULT`` metadata format. The
++buffer contains a single instance of that structure, defined in
++``linux/mtk_aie_v4l2_controls.h``.
++
++Because the hardware works in one operation mode at a time, only the member
++of the union corresponding to the mode of the run is filled in. The other
++members are not meaningful.
++
++.. code-block:: c
++
++	struct v4l2_mtk_aie_result *result = (struct v4l2_mtk_aie_result *)buffer;
++
++Requests and parameters
++=======================
++
++The driver uses the media request API. The per-frame parameters are carried
++by two request controls, defined in ``linux/mtk_aie_v4l2_controls.h``:
++
++``V4L2_CID_MTK_AIE_INIT``
++	One-time engine setup, a ``struct v4l2_mtk_aie_init``. It bounds the
++	pyramid size and sets the face detection threshold. It is a compound
++	U32 control, so it is set with :c:func:`VIDIOC_S_EXT_CTRLS` and takes
++	effect when streaming starts, not per request.
++
++``V4L2_CID_MTK_AIE_PARAM``
++	Per-frame parameters, a ``struct v4l2_mtk_aie_param``. It selects the
++	operation mode and, for face detection, the region of interest,
++	rotation, padding and pyramid layout.
++
++Both are ``V4L2_CTRL_TYPE_U32`` compound controls, so the payload is passed
++in ``v4l2_ext_control.string``.
++
++A typical userspace sequence is:
++
++1. Allocate a request with ``MEDIA_IOC_REQUEST_ALLOC``.
++2. Queue the output (image) buffer with ``VIDIOC_QBUF``, passing the
++   request file descriptor. The capture buffer is queued normally.
++3. Set ``V4L2_CID_MTK_AIE_PARAM`` on the request with ``VIDIOC_S_EXT_CTRLS``
++   and ``V4L2_CTRL_WHICH_REQUEST_VAL``.
++4. Queue the request with ``MEDIA_REQUEST_IOC_QUEUE``.
++5. Wait for the buffers to be dequeued with ``VIDIOC_DQBUF``; the request is
++   completed once all its buffers are done.
++
++The source image format, width, height and stride are not part of the
++controls; they are taken from the format negotiated on the output queue with
++:c:func:`VIDIOC_S_FMT`.
++
++Face detection results
++======================
++
++When the request runs in ``V4L2_MTK_AIE_MODE_FD``, ``result->fd`` is valid.
++``num_faces[level]`` is the number of faces found on pyramid level
++``level``, and the first ``num_faces[level]`` entries of
++``faces[level]`` describe them. The bounding box is in the coordinate
++system of that pyramid level.
++
++Face attribute results
++======================
++
++When the request runs in ``V4L2_MTK_AIE_MODE_ATTR``, ``result->attr`` is
++valid. It holds the raw hardware output of the age, gender, race and
++"is indian" channels.
++
++Facial landmark results
++=======================
++
++When the request runs in ``V4L2_MTK_AIE_MODE_FLD``, ``result->fld`` is
++valid. The driver reports ``V4L2_MTK_AIE_FLD_LANDMARKS`` landmark positions
++for each of the faces passed in ``v4l2_mtk_aie_param.fld_input``, together
++with a blink score and a confidence value.
 -- 
 2.45.2
 
