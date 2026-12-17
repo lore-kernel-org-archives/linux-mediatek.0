@@ -2,90 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DE1606A32E
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 03:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42788606A31D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 04:56:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fAG3e878;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gaJHX4CA;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CGX7Q6mw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=; b=fAG3e878abZM/KGUBkgWGKd9fq
-	uCyGUrncctXMWXaexgDUnKUhqVlYN0T5N1Vb0vwU77UGipJS2L1y/ijgoRASON8Yh2fLP3Wfrv+2Q
-	xq57MicfQuTGqHntAiLbwfTZAUZ/ULYYBMYjr7LDLIpUmQIf5QRTZIKlFnBiDtYMtSTk8diAGOnLt
-	zLyLO3AI8+6P9/1kIQeG1j47CmT1YtPlboFJWb7K2IY0p5acS7UruLryjhQc4xGnDCs4c4S+tlRXa
-	A4TF8fmQpb6pWBGnfWUFaXFMUHlqxujuotc1csbPnFhGPCjoCKBZQpr6eNr1BTt1Rj3lTziSQMb3W
-	7DMKwJaw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Eq3ZYb9D+u1bLS0c3zmoRipBNp/OtkVUp1HB8aqciws=; b=gaJHX4CAm4Tsj6
+	iZzgxRKTJGxMDko+RYPl8EOt33vxYvvXniqk/Wxv+ua8rf89FVAxWSYTVRY6HNX1am0NYp+foXLWy
+	v0gqeuxMwxd7UrPad0IFWAvluyfgMhyS9XBw/OZGwvIM3HcX3W+Wghwx1EI5IY5H2C/Y2HPqbnc9p
+	zLXWOba4dVFf2kmIu5V1TRZI0hqM9XWHMOKfKrGxJ4k40CeNcBfyxFMdsW28N16G5g5PBSa0rgOW/
+	VQv42CBekVxbv6Y4xU4q9vXjJl5Sznya4Yt4p49KQDs9aLrMLGaZMc9Zwj5QTCUTQcgggKdbKI4KW
+	LtXZa5rqW+MLCRVA65DQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2B5-0000000Fd2j-3JJx;
-	Thu, 17 Dec 2026 03:29:11 +0000
-Received: from mgamail.intel.com ([198.175.65.20])
+	id 1xe3Xt-0000000FhjI-0DdY;
+	Thu, 17 Dec 2026 04:56:49 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2B0-0000000Fd22-3KMU;
-	Thu, 17 Dec 2026 03:29:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797478147; x=1829014147;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
-  b=d0Lyyl3MLnbL+zsn2++fghEBDjTf+NyxNUyy+Xlk3WBDlzSMZQ6uAF8g
-   bvW6B/15pX9PRlvNq9xqXZq9IjCDaJh6nJoJvC6SbqPqk9bcsHTOBkRSU
-   O7ECj55faT85K0vjPvEcDutYvSOYRT+07Xg3YEe+0ptrjk4ySpSFLeTRE
-   LmH0BZAzhc2HFYCXEArnm+jj/wgalk3b1g1cLu5F505SBvkYeluIibAGG
-   2CXwelH+0ejNY/fUz/6SrlFj1/2U8whSeSATH0is1y36NTXJ1S51xWnz2
-   PlSuuyztqeGnBHZKolfpxCxju3c6+EQkimz4/Maw7gIadhUbyKavfbI5n
-   g==;
-X-CSE-ConnectionGUID: PTUjXJqwT3S5svdN88EMCA==
-X-CSE-MsgGUID: 5zYBTYYaT0ijY3LRI2UYbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633354"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6633354"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:29:06 -0800
-X-CSE-ConnectionGUID: KjcuhM88TRO/LvUxcQfnMw==
-X-CSE-MsgGUID: 3y0kkmyZRe+UfE5zMwWy4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18239655"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 16 Dec 2026 19:29:02 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe2At-00000000MGx-3xOM;
-	Thu, 17 Dec 2026 03:28:59 +0000
-Date: Thu, 17 Dec 2026 11:28:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Message-ID: <20261217111836.UrsmM4ng-lkp@intel.com>
-References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+	id 1xe3Xp-0000000FhiL-2P8M;
+	Thu, 17 Dec 2026 04:56:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797483394;
+	bh=HoR7JkDy02cWSYSw1mCykR4np3mZK5W16KIYHghZXug=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=CGX7Q6mwvsgksB8Wkpsqxvc7bLrYONp1tDBRfVHOziAwxywP8sk4GJfKwXERmQ8o0
+	 lnPO55A73jBYDhNmooE0wz5D4kKiEidGwOS0+jDadkvQct5RO7jw9ZS5h7cLXtIB63
+	 O5GRubhpQBe7ElOYd1oiz9P5wDpcAAs1TW83vceXuKflm3Zwlw4Jo0BuIUQASRGULI
+	 1TQCUC9QN6euDfX5rbDlnTRvlLn+LEgmSPt0K4dKC5Cl3YeNkgh8cwKzTeQbvTLebN
+	 OLFJatwrMerrPfJGQBC5/qtSDh4bZ0nXkOKKuMwR1MhAK5hGk0i/89lmxHbSzq3yjp
+	 8UN3fJstvn2bw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id AFCD817E0549;
+	Thu, 17 Dec 2026 05:56:33 +0100 (CET)
+Message-ID: <aec74d0f-86a8-440c-a087-4d972f9e5b47@collabora.com>
+Date: Thu, 17 Dec 2026 05:56:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] soc: mediatek: add MMDVFS support for MT8196
+To: Echo Zhang <echo.zhang@mediatek.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ MMDVFS Team <linux-mediatek@lists.infradead.org>, kyrie.wu@mediatek.com,
+ ming-fan.chen@mediatek.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-clk@vger.kernel.org, llvm@lists.linux.dev
+References: <20261125060037.649659-1-echo.zhang@mediatek.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261125060037.649659-1-echo.zhang@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_192907_648504_7992C1FF 
-X-CRM114-Status: GOOD (  13.52  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261216_205645_811238_89FC3D8A 
+X-CRM114-Status: GOOD (  24.46  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,127 +82,147 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Justin,
+On 11/25/26 07:00, Echo Zhang wrote:
+> This series adds support for the MediaTek Multimedia Dynamic Voltage and
+> Frequency Scaling (MMDVFS) controller on MT8196.
 
-kernel test robot noticed the following build warnings:
+Nice - but this is not anything special in MediaTek SoCs (even though it's handled
+internally in a different way compared to Qualcomm and the others), so this does
+not belong to a SoC vendor specific driver folder :-)
 
-[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+> The controller provides
+> virtual clocks
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
-base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
-patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/reproduce)
+Are those clocks for real, though?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217111836.UrsmM4ng-lkp@intel.com/
+> for multimedia hardware blocks and coordinates their
+> performance requests
 
-All warnings (new ones prefixed by >>):
+Coordinates the performance requests to a firmware that is responsible for then
+managing QoS internally, so that the platform provides a stable throughput for
+those IPs, like the CAM, VCP, DISP (right?) and the others.
 
-   In file included from include/linux/io.h:12,
-                    from drivers/media/platform/mediatek/aie/mtk_aie.h:10,
-                    from drivers/media/platform/mediatek/aie/mtk_aie_drv.c:9:
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_execute_face_attr':
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:54: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                                                      ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:17: note: in expansion of macro 'writel'
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                 ^~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:49: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                                                 ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:17: note: in expansion of macro 'writel'
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                 ^~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:49: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                                                 ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:17: note: in expansion of macro 'writel'
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                 ^~~~~~
+See the keywords here: "QoS", "throughput" -> that's measured in Kbps usually.
 
+> with platform voltage resources.
 
-vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+Okay, that's the "V" part, but it's still a voting mechanism that is managed by FW.
 
-  2296	
-  2297	/*
-  2298	 * Start the FD or the attribute engine. Both modes program the same set of
-  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
-  2300	 */
-  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
-  2302	{
-  2303		u32 loop_num, loop_reg_val;
-  2304	
-  2305		writel(0x0, fd->fd_base + AIE_START_REG);
-  2306		if (nr_pyramid) {
-  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
-  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
-  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
-  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
-  2311		} else {
-  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
-  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
-  2314		}
-  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
-  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
-  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
-  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
-  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
-  2320	
-  2321		if (fd->variant->hw_version == 31) {
-  2322			/* The base address registers only hold the low 32 bits. */
-> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
-  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
-  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
-  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
-  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
-  2329		}
-  2330	
-  2331		writel(0x1, fd->fd_base + AIE_START_REG);
-  2332	}
-  2333	
+> The driver
+> aggregates consumer rate requests
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Still, the driver is setting maximum/expected throughput for certain IPs.
+
+> and programs the MT8196 hardware clock
+> control fabric (HWCCF) voter.
+
+HWCCF, which is a bit broken in some occasions (not for you, Echo, but a reminder
+for other maintainers).
+
+> Its VCP/MMUP backend coordinates shared
+> memory and IPI communication with firmware.
+
+This is the definition of a glorified mailbox, is it?
+
+> 
+> The series introduces the clock IDs and device tree bindings, followed by
+> the common clock provider, VCP backend and MT8196 topology and voting
+> data. It also adds a read-only debugfs status view and a MAINTAINERS entry.
+
+The series, then, should introduce a way to manage IP-to-IP and IP-to-AP
+bandwidth requests, so that the HWCCF - an *interconnection* fabric - does
+its job in firmware to both save power and ensure stable throughput of the
+SoC internal interconnections.
+
+See the keyword here: interconnection.
+
+Hey! This smells a lot like drivers/interconnect !!!
+
+This also smells a lot like using generic interconnect properties in devicetree
+so that all clients can set Kbps votes on the bus fabric, all in a generic
+fashion: no vendor specific properties, no obscure APIs and nothing excessively
+complicated - along with no vendor specific code in vendor drivers, because the
+interconnect API .. well, exists, just for this ;-)
+
+So this should introduce multiple drivers in at least two different subsystems.
+
+I think that's enough hints for now, and should allow you to take a good
+direction on how the MMDVFS support should be shaped for upstream? :-)
+
+Cheers,
+Angelo
+
+> 
+> This series depends on Xiangzhi Tang's MediaTek VCP remoteproc series,
+> which provides the public VCP API used by MMDVFS:
+> https://lore.kernel.org/r/20260427111446.22955-1-xiangzhi.tang@mediatek.com
+> 
+> Patch layout:
+>    1/7: Define the MT8196 MMDVFS clock IDs used by DT consumers.
+>    2/7: Document the common MMDVFS and MT8196 DT bindings.
+>    3/7: Add the common driver, virtual clock provider and vote handling.
+>    4/7: Add the VCP/MMUP shared-memory and IPI backend.
+>    5/7: Add MT8196 topology data and HWCCF voting operations.
+>    6/7: Add a read-only debugfs status view.
+>    7/7: Add the MMDVFS files and contacts to MAINTAINERS.
+> 
+> Validation: the two MMDVFS bindings passed dt_binding_check. Each driver
+> commit built cumulatively with arm64 Clang on top of the VCP dependency.
+> The production changes were also ported to the MT8196 sapphire validation
+> tree, retaining its older VCP API compatibility and separate internal test
+> hooks. Its full package build and board boot passed. The status interface
+> reported initialization with three resource controllers, seven muxes. The
+> user, vote_step and force_step test completed with zero functional failures;
+> 
+> Echo Zhang (7):
+>    dt-bindings: clock: mediatek: add MT8196 MMDVFS clock IDs
+>    dt-bindings: soc: mediatek: add MMDVFS binding
+>    soc: mediatek: add MMDVFS core driver
+>    soc: mediatek: mmdvfs: add VCP backend
+>    soc: mediatek: mmdvfs: add MT8196 support
+>    soc: mediatek: mmdvfs: add read-only status debug
+>    MAINTAINERS: add MediaTek MMDVFS entry
+> 
+>   .../soc/mediatek/mediatek,mmdvfs.yaml         |   60 +
+>   .../soc/mediatek/mediatek,mt8196-mmdvfs.yaml  |   87 ++
+>   MAINTAINERS                                   |   11 +
+>   drivers/soc/mediatek/Kconfig                  |   19 +
+>   drivers/soc/mediatek/Makefile                 |    1 +
+>   drivers/soc/mediatek/mmdvfs/Makefile          |   10 +
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-clk.c      |  447 +++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-core.c     |  651 ++++++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-debug.c    |  200 +++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-internal.h |  361 ++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-mt8196.c   |  637 ++++++++++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-up-priv.h  |   57 +
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-up.c       |  275 +++++
+>   .../soc/mediatek/mmdvfs/mmdvfs-vcp-memory.h   |  104 ++
+>   drivers/soc/mediatek/mmdvfs/mmdvfs-vcp.c      | 1075 +++++++++++++++++
+>   .../clock/mediatek,mt8196-mmdvfs.h            |   74 ++
+>   include/soc/mediatek/mmdvfs.h                 |   90 ++
+>   17 files changed, 4159 insertions(+)
+>   create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mmdvfs.yaml
+>   create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mt8196-mmdvfs.yaml
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/Makefile
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-clk.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-core.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-debug.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-internal.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-mt8196.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-up-priv.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-up.c
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-vcp-memory.h
+>   create mode 100644 drivers/soc/mediatek/mmdvfs/mmdvfs-vcp.c
+>   create mode 100644 include/dt-bindings/clock/mediatek,mt8196-mmdvfs.h
+>   create mode 100644 include/soc/mediatek/mmdvfs.h
+> 
+
 
