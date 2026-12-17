@@ -2,73 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60370606A321
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 06:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC20606A31D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 06:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XOlT8keZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+OzUhRy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RHCn8++Y;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SeZVqKSC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=; b=XOlT8keZjlVKrZ
-	IXtrH43r6ldiUuQkMj24eY4ovz5wW9tl74qXy4nY4gtF8a2vjJrMtYNiYFuAYHAYh+xd1BwM88LWu
-	+6PZXOcs8lYv8ZWBfs7+8XE8Wwx0pCulUR8rnSN2Yh5xZVFMzNGq3QQVIjOFioEnjk4pyO2oG0+yy
-	p1hUUY1s9+GMhmS4gNFOP4W5UNfKuxW2IzK9A3aVxlxkBo2GpmQB+OI8CDFT77DRnqkLA0EjyavAV
-	lkb5N8hHvCQ5vOVFYOU5bPfnV0JeFVYe2k4co5+3oT+p8XWtYM3s7u51Mun7fcxg5lOtJMZp+KDkJ
-	FORGFHcdimnxRmlHTjvw==;
+	List-Owner; bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=; b=RHCn8++YF5YH/r
+	qjnrZY/N1mkTwCYRi+fnxl6sk6p7hTiu+5dkETTFlO56LUtuPHIEJBOetESle9OKFozqskBVRniT4
+	yhhNIaggDR+TZMHHSHie0x3LsQxJbHXhEYywFhJTW75JHfJzLHiPxA55nvhbeO006sPAbHNxOIu10
+	/CxepIm/cdEWWtKYaCxGfLJVNPPDEdFhGc2ZBtPCCGu8IzlaADrnoJ0igD3gtAcZWK0U01Z3xj5+a
+	Qnzszd7OsRSKbnCkpD+mjs1lwfL+VCU98WSPqg2xyzwGxFS8bGkvZ7FOEhvSBuh3aPaQIgif/6WL3
+	dbUjpNSDW43RI6gxkaWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5CX-0000000FsLy-0Phb;
-	Thu, 17 Dec 2026 06:42:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xe5Sz-0000000Ftns-2VdM;
+	Thu, 17 Dec 2026 06:59:53 +0000
+Received: from mail-qk1-x72f.google.com ([2607:f8b0:4864:20::72f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5CV-0000000FsLd-2BAm;
-	Thu, 17 Dec 2026 06:42:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1CBF435B8;
-	Thu, 17 Dec 2026 06:42:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40EF1F00936;
-	Thu, 17 Dec 2026 06:42:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489770;
-	bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=d+OzUhRyRkEr+HQhtq4xCUNhX6JIzOvevwweuBF2J6YUCcbrpsb6Wq1P+6UMe7VS7
-	 Ed2AsYmfeNgofCIVAQYZYTdEgjLouXlKKRX02lo0lcexbSSlAP2WTyZxyzPIN53l2c
-	 epAc/r5l0CZcC0U1PKTHhGJoXj+5AyLypbPkEyevxe6DX0dwMMRhIrYxnQt2M/5Q0y
-	 OHWH8xwJQJJJjNZWx9TxNqjOhZnrPQdVyLW7WISgAm8uX+XI1nCWSoUAYNlhDgVeIJ
-	 t5R9QpiAZdvqolS7WDcfgkAVToX2xtbxVR5/ZkbjaX0Gd0g/+lUd1vpRkeYYw6amOS
-	 MovyPia+KEAlw==
+	id 1xe5Sv-0000000Ftm1-1Tur
+	for linux-mediatek@lists.infradead.org;
+	Thu, 17 Dec 2026 06:59:51 +0000
+Received: by mail-qk1-x72f.google.com with SMTP id af79cd13be357-93f20c3aaa5so39993285a.2
+        for <linux-mediatek@lists.infradead.org>; Wed, 16 Dec 2026 22:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797490788; x=1798095588; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=SeZVqKSCD5gBy8hO/6S98cJgWnPNBa2n6p9hx3KcexHiLm80l+FxWBHwLRnVbeBiDh
+         MAvtgVBGDLsspnBFBV1apg6N4B/dR647QXlNsfXLGefZbewH0HIuaNL7Oxe6lFAotdKY
+         No+DfGnFJbhPP3aAK9Dwc+wyDboFjqDoedwz0z9xziEmvp07vOcrZtl60xQpgEV0qvUn
+         TZSBHvaOQaZhAOwb9GSJd4Uo1EF5T47Bd9xCy6Ar2720vlRQDw+vFj8noo6iY71SDQ3L
+         PDWZndZ7yMkd+5W4QVfjoonW7yoIpAnBZFHv7eYzY8feuPEU2XtPSqQzTLUI77cMKh7S
+         TvCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797490788; x=1798095588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=P3gczP+sGDBfUh3oQf8RQ2Un+c9or5oLPlkuAsVBis58rR5Pt/wWrIGzwpf7saBJyL
+         guZQ4A4jTWAVZlHSa2zz3P5IQenXOF+vJH9nRwTL3xJixwClRFfinmmhpCBSCyCWMoh+
+         4GUWC56hv64uNr3ZfSf44Ky/AjrPLHfoCZILm/WsoC/4z/iCif2JYjxQSVi8VVtvNMLw
+         cVBhxNIkcGs4WC9mB3P4ZbXPUfIdhA47FRUM2mOlKzETubflLo4vtz5OdRoWuVcxHiA6
+         x8FG76IbEFqpRAP4aA+XohXewqBRtkpNfeW/meTNpLT0dl7KE759crsfx9dD9f/W5jx4
+         rAFA==
+X-Forwarded-Encrypted: i=1; AL+hErE/yyUem1U9+hmvN7c92yfqpNfnl0pRe8IXrfeQMHIfGaj2J38aPsZBZsH2iIPhsIPMvR0hoqOsGd961Oa2NQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEkLgTY8AoSTYsVVE2OUuw645p1KYL4gxxOgzjCVu0OhSsBx0o/
+	SJDob7noQHaD0sBdKiRz1VK/JibfZNVCRyx81aAyqIGqmm0qqyQ31Nkv
+X-Gm-Gg: AZFdTZe5+muCmIJdWgHOfRO60XqQ4MbjermN43yhkQ1Q6JyFDUXkzjqaSS/LfeIVG9J
+	axpF0zmbjgW70r7rG1nhNymSOknCwOT7hFnUh1fPXt+FNxMke8lpGhyHER7p8WXQUWnmhVTKd6t
+	YY4CUJLOb7Ze3x2RrsWYDavrJWkIErWL9nz8VKqIYgqAae4Yo8MeRpgoLzRjohQdkUH1NFV6BL+
+	dJo07PUFIKIoRtS77yxXoCnAAV001lTxL5EhhcV1orbf7bhiGObWdNAyz7Fx5EPD0VHaJbMlIMR
+	6tlHvQVcqe1s+Iwmipe2Q3w3wp0KnR7v18v/+WBttsKrfR7voA1K6pKLVeKKTbNSP3L7iYbnlE8
+	EPFq76IMpzKVgisrSEAP1emwR4QG6Dfsuna/6xB5E5LGXhClxzTnq+MfHPV8KR0IdzzHqRs+jZ1
+	w2ZazW7Ly7idM4Qb7uYFXAo9mp6pCPSVFqrx/rpJtCdQ01hhLIJvQMQYeW1DrxShvgIxGSj0+AO
+	09y7ugem6Jz5ifJI5IAExSjcy2T+XaE6L+ZQAgsnWVDFj1Q7l58Ujw8yHnzF9szW6CyfC3GYOg4
+	6Tpw/HpdhyC1h9Xb725qLzHWP6CkWwBUu1geC95xMOzGqKVwe5wW2u6fKf7RFpBDRvUqAOGIMAS
+	rtyOMgnJrHN43gHz2D5TS5h67MP4GUN7+M26YOqbVYwOE9l8PUxinGTldvoxMjNO7mDRdxQByXg
+	==
+X-Received: by 2002:a05:620a:40c5:b0:94d:7587:2d63 with SMTP id af79cd13be357-94f120f337dmr144168685a.37.1797490787720;
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm308135185a.39.2026.12.16.22.59.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Message-ID: <c1f5b0af-5bb6-4727-a868-8d01fbd03201@gmail.com>
+Date: Thu, 17 Dec 2026 01:59:46 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+ <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
- controllers
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
- Chun-Jie Chen <chun-jie.chen@mediatek.com>, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- phone-devel@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-References: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
- <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-Date: Thu, 17 Dec 2026 07:42:47 +0100
-Message-Id: <179748976721.16237.14142335855575691752.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_225949_397472_E6BCA93A 
+X-CRM114-Status: UNSURE (   6.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,62 +113,30 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-17 01:05 +0530, Venkat Yadlapati wrote:
-> Document the clock controllers of the MediaTek MT6983 (Dimensity 9000):
-> 
->  - apmixedsys, topckgen, vlpckgen, infracfg_ao and pericfg_ao provide
->    the PLLs, the muxes and the infrastructure and peripheral gates, like
->    on MT8186;
->  - the three imp_iic_wrap blocks gate the I2C controllers, and the two
->    ufscfg blocks hold the UFS host controller gates and resets. The
->    gates are not described by the MediaTek kernel, so only the resets
->    get indices for now;
->  - audsys gates the audio front end;
->  - camsys, the two vdecsys and the two vencsys blocks gate the camera,
->    video decoder and video encoder subsystems. They are only accessible
->    while their power domain is on, so they get their own binding, which
->    requires one.
-> 
-> Add one clock index header per block, a reset index header for
-> infracfg_ao and one for the ufscfg blocks. The display subsystems
-> (dispsys0 and dispsys1), whose clocks are registered by the mmsys driver
-> like on the other MediaTek SoCs, get a clock index header too; their
-> mmsys compatibles come with the display series.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On 12/17/26 12:20 AM, Haipeng Lin via B4 Relay wrote:
+> From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+[...]
+> +  '#gpio-cells':
+> +    description:
+> +      Number of cells in GPIO specifier. Since the generic GPIO binding is used,
+> +      the amount of cells must be specified as 2. See the below mentioned gpio
+> +      binding representation for description of particular cells.
+> +    const: 2
 
-<form letter>
-This is an automated instruction, just in case, because many review
-tags are being ignored. If you know the process, just skip it entirely
-(please do not feel offended by me posting it here - no bad intentions
-intended, no patronizing, I just want to avoid wasted efforts). If you
-do not know the process, here is a short explanation:
+[...]
 
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here ('b4 trailers -u ...').
-However, there's no need to repost patches *only* to add the tags. The
-upstream maintainer will do that for tags received on the version they
-apply.
+Sashiko alerted me to this stale reference. My apologies I missed it
+during cleanup, will remove this description: entirely in v2 as it
+is redundant.
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/process/submitting-patches.rst#L591
-</form letter>
-
-Best regards,
-Krzysztof
-
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Haipeng
 
