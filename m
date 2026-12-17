@@ -2,93 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DB5606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F563606A697
 	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 23:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ASaP4kkd;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=F99OfDYw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R4At53o3;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TdG0U8Z7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SFun55GIne0Xv+09vL/G9MkicTKH9TVJc3KCgKWJEyc=; b=ASaP4kkdhiZ0yYHujkvp043d1m
-	GisxghSYnAn8LChP0P688WZ8aDQlZ7MFKEUfvroWccHBNTV1jB6DPaDBLodPODZK11+Mdt53+F+Xq
-	cNVlDw8dszfVRShGkZ88M9Z/4UpLtAr1UpmbDTmegT8GNbc/uJ+QBWe2opLMvlA8KzPIMZMfTGZ68
-	pudkFjnSh3+2V0hIXM9oAB+265/6h3rXiIUv7jaMZ1NBS1hGou2/wf4F0bRWt9HpMnsMd9DXGr+Vk
-	N2rale0TY9WDTywi7uGpRmrLqYObWmWY7eDJVNsTUGWmAxRdtkQl4Fqv8w4d1JnEmNwrha18VQW7e
-	NTgoNesA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=9MP9csQuu9CaxsXiuvr+3YhC89jaPUCmpanYtjHpxfA=; b=R4At53o3N55GvK
+	YQfA6bR6jkH96A0tke5TwqfbgF28WuTPcBlKbnsrA/T5PDkhecw+ZNPYU4Tmv2WAY2rqdLbSK8+3W
+	mUuoPO1UyGyV7hXMY/BkwAOECk2Sypc1t3l/YfF8a2DXDvjaTfIA4+60FwcUconhMt8tSX2scsSCs
+	I3T93VuvVUGX7nKVXOOqof3t3RxVGWzL7RCawjV6q6L+fC7Ls2J/wYmYb7ihAK8bSkXXeQiI/e8U5
+	vnUzGnSoRdw0XGVpGESccKZeVhD3o7DT2W9jmxKu9t2vrcCD35RoB9uM5ZRBeASKU7AVxq7vHEe6H
+	ehd2vFelMBQETXyyM1sQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKxM-00000000jhI-117f;
+	id 1xeKxM-00000000jhQ-1KnX;
 	Thu, 17 Dec 2026 23:32:16 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKxH-00000000jf3-3NL3
+	id 1xeKxI-00000000jfD-3c9w
 	for linux-mediatek@lists.infradead.org;
 	Thu, 17 Dec 2026 23:32:15 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso654392f8f.2
-        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 15:32:11 -0800 (PST)
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1068234f8f.2
+        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 15:32:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797550330; x=1798155130; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SFun55GIne0Xv+09vL/G9MkicTKH9TVJc3KCgKWJEyc=;
-        b=F99OfDYwUxSUI5GVcEFnI9gmKx1oM2Q4L/Wn2KhoigpOvqXklo6FOpqcx66E/sPG5D
-         VDmpBQZMQ043Hb26c+52SAp01DAsw+jNHTFPGLnPMk7JqelTNSksxNc0PAcZHwT4Kpbg
-         68ummU+c+onZkLNCt5HMhz/bd71c/FCcdMiUVRXVRsGDaupgJEhvzKqOiGQ1fb9vlLvZ
-         BaWLzMU76vpuFKSQbF5lECEjfyiCYwcf5XL06P2Zt2fGsgk93/LU8stdrHLSWckqgKIB
-         w4MZkCoQNUJRRMPn8VxT+QXBgrsjjwo+EudFjtIuyfchG8WVzxe8GqJiIsXPbUd/Kw2+
-         7dXQ==
+        d=baylibre.com; s=google; t=1797550331; x=1798155131; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9MP9csQuu9CaxsXiuvr+3YhC89jaPUCmpanYtjHpxfA=;
+        b=TdG0U8Z75iojXR3d2AO9yuRd2ZYB2jkerOJg/KYMwaKjUkiyyQvhwEjTk1xzwtY6jg
+         kiKB5Oj0M4yLS0d762/KULoR3IWyU1agA97BCubyx9CUBFwQ1Ic2eJWPvulFgCYDT8go
+         E4i3Z8tLAU8JEuYSpBhpfQ5zgF46u8xQqBhbx3nadDIvB+eiPe+tn1G1gcDWW/Q+5mRJ
+         pnxlCRY26Tg+9ZwsCbUjhwwYScxMQDMmcD4syE2vnfRzNfHXDHpDb0wD066LHc08/Oe9
+         2BYhwdf/gEAHgvQck3oVxacs/35m9I3n5JckmZf1sWWKt83vYjAI/geIHgSOItgN5cC7
+         UUZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550330; x=1798155130;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SFun55GIne0Xv+09vL/G9MkicTKH9TVJc3KCgKWJEyc=;
-        b=kWceJetpKGoFt8Fw2gOdyQ+iIx/aBfoIljEfdAGodX498KzLMt3kyI/picruFe6xkl
-         NyQVjHzeZzptp3yXK4SCXnYcpgSEtHKPE5m42+y6h3Ue3mY6MB5c7A1fB5GFYkmhQIST
-         FPVGCGBgYwBuqQl2MpyuLtryrviV08t6shKfcxnqDDz2tfpug8LZckbcy8YmuJb655hm
-         ygvgeITOg1RlQSLedwIErbuwHkDluvKPNlAF1ptKlGJd1IASt7tFaNblfOyoP8rasTwg
-         HTpBdiv2SnxpVAsWUdACv9VPKdfAFd9xptZBLMHbV9OF7s9Ha5S0smuEqSivpCrZROau
-         JwHA==
-X-Forwarded-Encrypted: i=1; AL+hErGWIVsKrndvxkTv6r8hB1jXwnfGHvRC5DkDPDPTxekwLXnepgsQzyxkDivCiWIqlPi5nwcOQpSufo2RidwBkA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFDI36XeV/3mi+b08Sj7T6ttnR+H81xvUbJSn1+z9aPDWco/9sM
-	E/odTmTZO0k6WXy1rSz3vcEb5iVXmQHEClg3SqSVkEVdT5Af0HvtK5Laug35MgFTu+s=
-X-Gm-Gg: AZFdTZc9N+gtEK3xVXRCVPTzU2ciJMiEBQTLjiUDwE681plkk0l4Ua/7kAYOywrjsCv
-	DJ+1ENOKiz9lflwYSAz39HyJatZXi1jygOSrhwtvExKGx6qA8kROz2K6WDcgl03vFzBDWQahLkV
-	SG3HOEPtXMpdSrTHXfaB3/G8rqigLF578/mE+MxAmBW752NdTuBN7O9KBiQap9uGSLKwXfU1O5O
-	ffk+LQjsutt7vU41LOho17zUiHLU730Z47p4GHGU2Oe1oY4DtDToVZRqC/JF8PYO622P3Vv6QZf
-	d4i+C8YbjM/VH2QzaYJ/YFRv7M/2kPuMRkKSYnlrWCk5scDQHkyA/F9cAkFn1U2UiFWfzpamgK+
-	7JEuTGmD2NoQFxNtI92/OYueweAYLQ0/x5JNUk0S63J+zKCBVwYYeq75wfC/1zhVqQ55+6F/iEe
-	+N6hgPxz1D3i8qcfQ9oQ8iUO6bTmI11IBKOjqMtWr2lu8AqI9FxFWccQcNO2m9Ndo1Qj9qtv9BL
-	6be61l6bRp17GOK/2fx/D1dqCnOAZem8Zcuyhmnn4slsKROCi26kt+oBkO4PgxRQeIDn75kZhZp
-	M1y8kJBymEYINpFXDpUeCnVVhHiyxmKYnBF/9zM041CsOJME65bE/xjNEq4HwinYGdwLC0HAmSD
-	onA==
-X-Received: by 2002:a05:600c:828f:b0:4bd:a234:fc32 with SMTP id 5b1f17b1804b1-4bda234fd19mr34363255e9.6.1797550329903;
-        Thu, 17 Dec 2026 15:32:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797550331; x=1798155131;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9MP9csQuu9CaxsXiuvr+3YhC89jaPUCmpanYtjHpxfA=;
+        b=PDa2gp/ooKxkRfrKL6K8KIk15vdKtMTnfW1qRohuWmuLDRg3hjGq5/yqi7NZ2yc0TD
+         +J3eroFOAhHuUUM6x7XqhuJkezXfl7shHOtP9Zds8d+a4qWsnXdthnYOzmpeq7/kMXe4
+         4UUXzj/OPGnzSmwzARUYE5eankaVNEmnoxQyi7PU2SBXQReao7ujYGXi3zWxrMnF26g+
+         s4Sp9O23xd8FfMldEhm5fDujxTxNR6sbSE8rZRWLHRSxzr4DzhvwzEWvFHorTUTEXHMe
+         7tLPS+G41nO7KcPvfd+8swLk4R6RAyYXeEZNqLkiSduKV4ZZ60S0w8XUQH5iCV54NPyx
+         XjJw==
+X-Forwarded-Encrypted: i=1; AL+hErH8pQ4+E55p3BX5Smfgr/LiCjGGzgxyfiJ0nGOUtQqWvNxBIYPkk3q+gtKG/uiQbL2d0rMzPXAzR7CKZ+Q8KQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGZuF0dNuUqYTAu/lr0dEG31pukWuA4+GElsbxnSRPEaAOpK2nG
+	3dN7yL1MkQAcFh8vH6FRM7Mj6BbiDOhjIrUhO8CJKmwqYFMofOdmu+vHHeER78yhMPE=
+X-Gm-Gg: AZFdTZdOdv/QfQEcDu0QFP948+y6niKjTh3TfLUFNJf2gb93ATYPnaE7BjuoC3ZcFmL
+	i5+zfHX/SfnWVgo0FQaG7eV0Bin6rAFFOM29UF3PAsFQb89gNNAIMez0FlK5/BUisjjgEbr0pb7
+	YCKbVEX7w4uQZuOBIXXFd6326J4NHLeM8CN8ueJY0D/pDE8NZNqY/OgtAYeQRJc8bHF603mKQSq
+	pNeEdF2zrhBTH0cZ3lmNDxuZXiGYQAyG5ehKiVxniDq0fSX3iNkthPj5VJ0OUxIg6felhj4BbER
+	T0YN95ozOJqplQY/zJ7tRS73dsxISzu7rvKZEnc6BiK3QSH5atkWJiDHX78wG7MNHWsnfAF4gz+
+	H3r/BfOCE8s/LqXv6LhSJeqjWSrimeexkYWcexX173K5eju+/DGneQF7uT6VyTH9D0+EW1sfQXM
+	XpZkFOUV94ywVVKSSSgN6OjbSPXbqBC0kuPxJa/tB2MSt+q8KuodHSb4YJXFxr29p1I3xeSBw46
+	d+VU6pUaW7Irb9H8GTBPuKStSa4qWv2XvEOjsT8lpwty3iZYps1awn3P45D981eWDNdvT9wWfC3
+	sh4mxJVcL8TrJlPRzMJjLXePym1NiS848QQKDVy7O26eUV80zV+oZX3s792qwg+eAhMkqK0pxRn
+	P2Q==
+X-Received: by 2002:a5d:5d86:0:b0:4a8:647c:f963 with SMTP id ffacd0b85a97d-4ec1efbf6e7mr6681927f8f.51.1797550330943;
+        Thu, 17 Dec 2026 15:32:10 -0800 (PST)
 Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm16111036f8f.40.2026.12.17.15.32.06
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm16111036f8f.40.2026.12.17.15.32.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 15:32:08 -0800 (PST)
+        Thu, 17 Dec 2026 15:32:10 -0800 (PST)
 From: Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH v2 0/2] Add MediaTek MT8196 SMMU wrapper interrupt
- controller
-Date: Thu, 17 Dec 2026 23:31:57 +0000
-Message-Id: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
+Date: Thu, 17 Dec 2026 23:31:58 +0000
+Subject: [PATCH v2 1/2] dt-bindings: interrupt-controller: Add MT8196 SMMU
+ wrapper
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAO1wJGsC/32PzY7CIBSFX6VhLYYLLS2u5j0mLvi5jEzEVqBVY
- /ruYp31LL/k3O+c+yQZU8BMDs2TJFxCDuOlAt81xJ705QdpcJUJZ1wCQE9jGUBJmmOc6S3pacJ
- EB8dZC56j7Cypl1NCH+6b9fv44TybX7TlrfpLJLzOta58YsTojNSOMYZyaDoGIGUPaFuhehQOr
- JVGsU4pI7j2drDcoRDkbT+FXMb02F5YYJP9u3YByijnyrPWKS+V+DL6cQ4m4b72k+O6ri+SUuM
- YFwEAAA==
-X-Change-ID: 20261117-mt8196-smmu-wrapper-8d2041f2e65c
+Message-Id: <20261217-mt8196-smmu-wrapper-v2-1-d96223b83c43@baylibre.com>
+References: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
+In-Reply-To: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -99,8 +95,8 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  Alexandre Mergnat <amergnat@baylibre.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_153211_874680_E2EC08B6 
-X-CRM114-Status: GOOD (  10.95  )
+X-CRM114-CacheID: sfid-20261217_153212_944791_100CDB1B 
+X-CRM114-Status: GOOD (  12.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,59 +116,96 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On MT8196, the multimedia SMMUv3 comes with a MediaTek wrapper that
-merges its interrupts into one GIC line, which stays asserted until
-each of them is acknowledged in the wrapper.
+On MT8196, a MediaTek wrapper holds the integration settings of the
+multimedia SMMUv3 and merges its interrupts into one GIC line.
 
-This series describes the wrapper as an interrupt controller next to the
-SMMU node and adds its driver. System suspend is not handled: the
-wrapper and the SMMU lose their configuration if their power domain is
-turned off. This is to be revisited once arm-smmu-v3 supports runtime
-and system sleep [1].
+Describe it as an interrupt controller, in its own node next to
+the SMMU.
 
-[1] https://lore.kernel.org/all/20260929034510.2023173-1-praan@google.com/
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
 ---
-Changes in v2:
-- Rebase on tip irq/drivers.
-- Binding: add Rob's Reviewed-by.
-- Driver: move the Kconfig entry next to MTK_IRQ and use
-  guard_chained_irq() in the chained handler.
-- Driver: add irq_mask() and irq_unmask() with the IRQ_DIS register of
-  the wrapper, and mask every source at probe.
-- Drop the MAINTAINERS entry.
-- Link to v1: https://patch.msgid.link/20261117-mt8196-smmu-wrapper-v1-0-229f04d9f693@baylibre.com
+ .../mediatek,mt8196-smmu-wp.yaml                   | 70 ++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
-To: Thomas Gleixner <tglx@kernel.org>
-To: Radu Rendec <radu@rendec.net>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: Alexandre Mergnat <amergnat@baylibre.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-smmu-wp.yaml b/Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-smmu-wp.yaml
+new file mode 100644
+index 000000000000..b841d9d0e3fc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-smmu-wp.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/mediatek,mt8196-smmu-wp.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek MT8196 SMMU Wrapper Interrupt Controller
++
++maintainers:
++  - Alexandre Mergnat <amergnat@baylibre.com>
++
++description:
++  The multimedia SMMUv3 of MT8196 is integrated with a wrapper block that
++  collects the interrupt outputs of the SMMU into a single interrupt line.
++  The wrapper latches each SMMU interrupt and keeps that line asserted
++  until the latched interrupts are acknowledged in the wrapper. The
++  wrapper also holds integration settings of the SMMU, such as clock
++  gating and system level cache attributes.
++
++properties:
++  compatible:
++    const: mediatek,mt8196-mm-smmu-wp
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 1
++    description: |
++      The SMMU interrupt source:
++        0 - Global error
++        1 - CMD_SYNC complete
++        2 - Event queue not empty
++        3 - PRI queue not empty
++        4 - Performance monitor
++        5 - RAS critical error
++        6 - RAS error recovery
++        7 - RAS fault handling
++
++  power-domains:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-controller
++  - '#interrupt-cells'
++  - power-domains
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/mediatek,mt8196-power.h>
++
++    interrupt-controller@309e0000 {
++        compatible = "mediatek,mt8196-mm-smmu-wp";
++        reg = <0x309e0000 0x1000>;
++        interrupts = <GIC_SPI 477 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-controller;
++        #interrupt-cells = <1>;
++        power-domains = <&hfrpsys_hwv MT8196_POWER_DOMAIN_MM_INFRA1>;
++    };
 
----
-Alexandre Mergnat (2):
-      dt-bindings: interrupt-controller: Add MT8196 SMMU wrapper
-      irqchip: Add MediaTek SMMU wrapper driver
-
- .../mediatek,mt8196-smmu-wp.yaml                   |  70 +++++++++
- drivers/irqchip/Kconfig                            |  11 ++
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-mtk-smmu-wp.c                  | 175 +++++++++++++++++++++
- 4 files changed, 257 insertions(+)
----
-base-commit: 50116671ec4397e3d1cc6b90599b32afc8c2de33
-change-id: 20261117-mt8196-smmu-wrapper-8d2041f2e65c
-
-Best regards,
---  
-Alexandre Mergnat <amergnat@baylibre.com>
+-- 
+2.43.0
 
 
