@@ -2,76 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEDD606A31D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 16:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7A5606A31D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 17:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l89Od3PB;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ta5JJojL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kSs4HAys;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tI57Pyrr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ATTfK7z4pC7fUbNbjPqtcVxNeFAQmPoFhGYLxF+PYfc=; b=l89Od3PBSizwGbMX9OHFODol3V
-	1uzlKrvyDV70H+rxai00vmoo+uNJVNvUJCjlQsbMu8Qj6/Fakhao0idUwQf8oWTixitSp/c1o8ZNp
-	+y8hRWAiUOE5vVj/xFzlL4Oso5ofpI/E85eckOTicr8lD2M6aEdnMd1GvVbzRoWI0YEJLicc0bnW5
-	fn5OLYoykJmsREuOCkH0JINJXvC6VpXJwfIWwplKOGQJfhOfGVDItKDgtqHYeUTCyEubquNtRHkFL
-	ggPg1J8HFZKY+QsZHDESEU3LbRcuD+zdT6d0SLkqIOR+SSWGWVzk2PItWWNT4H/MsVECti/hi9D2o
-	CPoGhzyQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=; b=kSs4HAysZxbphk
+	sDy456Dx9LcHA4qWUtQ2TA2RXgWbbhcuMky05B8iioGjENkICGRKRRq4d+XOINyncZHQiOmYWbMDF
+	fkl2WFWlYehdcZ7K8XS0+ptIt6629a03mozJCUwdZa09+Y1r/fyFlIgSSl90KkQClx9fFJZMsYGw7
+	2XTkBwi+FywmjuJxdAjrkTpuVT1K0ehWT4kZbPIzR/ulBB3OMDdkhx1VnKqJwo7OFQpa4f7XBK6SP
+	8m6SldHephPsJgxnOTNab5vDfBD7lOuvVDonf5rcNnqC9Ef07MvA60ytNfx/r/nA2nwJQqaN/FDqL
+	t4uNzlopvRTBkTxwPchQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEd4-0000000HQ8j-36XG;
-	Thu, 17 Dec 2026 16:46:54 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeF7W-0000000HWzB-0GDr;
+	Thu, 17 Dec 2026 17:18:22 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEd3-0000000HQ8E-0BQF;
-	Thu, 17 Dec 2026 16:46:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2CF4C60D2D;
-	Thu, 17 Dec 2026 16:46:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D176B1F000DB;
-	Thu, 17 Dec 2026 16:46:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797526011;
-	bh=ATTfK7z4pC7fUbNbjPqtcVxNeFAQmPoFhGYLxF+PYfc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ta5JJojL0jwP38Buh4wHQsup8GCK6CPNBE+UjzwJjzNmZ4HaDRQzQoox6iQKvECNf
-	 8mavby4wDvurylDGmrcMeZNu9A80FdfAIHLDFOJVOOQXmoC1tDzcTkEJymU1J45Yac
-	 Q9ysZW/pkcQaMih5ToH16szpIosHcY634eQjPRyw=
-Date: Thu, 17 Dec 2026 17:46:00 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <2026121741-retake-shrewdly-8ae2@gregkh>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+	id 1xeF7R-0000000HWwt-3rCK;
+	Thu, 17 Dec 2026 17:18:20 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6C2214E41A0E;
+	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 176E860439;
+	Thu, 17 Dec 2026 17:18:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 71883103C11C7;
+	Thu, 17 Dec 2026 18:17:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797527886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=neK8ykxN0CLE3iDwU2OPLdqbUPb2ZoIcC4Mee9l4oxc=;
+	b=tI57PyrrDeYpkhO+JsvD19plbiIJSjSygiSHwv+Yu/JF6iyZpEzCT8KMPa0H3TyFF4hqto
+	fo0ocbHjoBr7TbSsHSEi3JG19vx7IT0EZFYmYGito1eB/wfI/KkvXgLH5osuEJPSTw2tZH
+	yO8ia3JjO02gpPZXODcsXZzYed2NTD9k3sJgl7ZnIJ76tSgVfY8R0FdVmsfWNYfV+w4nb4
+	h2l5RMwMzuh8Rp0EcyKdq13Lchy1YAiJEH5FLp/sDN0G2CMWB7Kgl9dURgPYLO5fn3/TBE
+	wpzyJUJtRBcM7cNajco5q4uM0x4fQDqOV4FvpaLtHgnCpnVsN+ngD0Kbf0f2oQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
+  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
+ Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
+ <valentina.fernandezalanis@microchip.com>,  Daire McNamara
+ <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
+ Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
+  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
+ <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
+ <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
+ <nicolas.ferre@microchip.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
+ <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
+  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
+  linux-riscv@lists.infradead.org,
+  linux-stm32@st-md-mailman.stormreply.com,
+  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
+  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
+  openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk> (Mark
+	Brown's message of "Fri, 27 Nov 2026 15:03:39 +0000")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 18:17:48 +0100
+Message-ID: <878q1nddxf.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_091818_093418_50C9F7B1 
+X-CRM114-Status: GOOD (  14.41  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,14 +111,40 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
-> This series combines eight previously posted 8250 submissions and
-> applies directly to tty-next.
+Hi Mark,
 
-Some did, some did not.  I've applied some of them, can you rebase and
-resend the remaining ones?
+> Please do not stack serieses on top of of each other like this,
+> especially not enormous ones like this.  It makes it far too difficult
+> to track what is going on.
 
-thanks,
+These were marked RFC, I didn't thought you would try to apply them, I
+instead wanted to show off what was going on since it is a pretty
+impacting series.
 
-greg k-h
+The series is now independent and has no more dependencies.
+
+Based on the feedback I received, I decided to go a little bit further
+and I would like to completely get rid of the notion of 'dummy byte'
+which is a real pain and is mostly incorrect due to the concepts of
+buswidth and DTR which are imprecise during those dummy cycles. Instead
+of doing a partial transition like in the v2 of the RFC, I am now
+preparing a complete transition. This means, each and every controller
+driver that implements spi-mem operations is impacted.
+
+At this stage the series is like this:
+- 6 spi-mem changes to adapt the core to the concept of dummy cycle
+- 66 convertion patches to use dummy cycles in all relevant spi-mem
+  controller drivers
+- 3 patches to convert SPI NOR and SPI NAND to producing dummy cycles
+- 1 last patch entirely dropping support for dummy bytes
+
+The series is big, but except the core changes (about 10 patches) which
+are a bit thicker, the others are not so complex. I kind of dislike
+partial transitions that last indefinitely, so I am more in favor of
+keeping these patches grouped, but I know the feeling when receiving
+'patch bombs' like that. So let me know how you think this should be
+handled.
+
+Thanks,
+Miqu=C3=A8l
 
