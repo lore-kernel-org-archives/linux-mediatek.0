@@ -2,80 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C35606A31D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 09:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E062606A32C
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 10:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ybckv0IN;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JEAVJlch
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aemPJ0aT;
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=BIPgbP9A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BObJK/l20gVFTtTe+T8HEMTVrzoGvuFQ+Wnwff4xLXc=; b=Ybckv0INISqFE4
-	H9AYkJ5FWA8GtXbAWQmEmEjEHwguFvlxZAq3Uk5bihKmX4e43IOhxCaES9egd4j1C0Wu/tsPfWCzX
-	F+fnI+kwf/BBTHWQs6FN00kb/xta7CilrNu/RuJFt3rBTk2EM0FHZKVL1/hH2aVm5Tx0DR8VxNC5l
-	Ns0KXKMhaGnCmCS0PAjmv1C9C90ClZ+vMmtWuHLr5FamP8vGI+3b6y0AWQhAnvNAuUnrk6UZEgvV6
-	PZZaamUHs5cVCBGoGmHbeRHLC+c4Kpa7a1X22ryOtq0yofa0TMMIryGo2ftaH2y/rMquyt7Q4SVGw
-	2RZAdYYQs7Oh9nTGl4Jg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dYve+ptiRg6cUs66olOxwRtaoo+UhLY1YX+jjd6bcl4=; b=aemPJ0aTvVyPE2C47lS3iJv1p9
+	csrCcVZRoS5ydayX0KlXjhj9lwQeK0SIumMbZbR/ykOTLhj9u+bQNtjxO3uIm560T1eJzD+VPrB9E
+	2jPQHRvybu7tFP0/5quRFFzsXhPWrE1UTTLYR/Ebl3VmhiTlOKIzlNJzwETyHTpXQOGxBB6Xfk0XP
+	GCtEVrDN6YgMfPiUr8+xyrYcDGyve4nylX4MvqxSmgcv7KbTbFCHj5zXm0m2a6coFyPLLFzDNGe4I
+	4aI+iCVdqY3NNwbnyKCoX713gP97hJP02po0YnvcJJNXavOs+uF9VVjJnsvm0GY+gZXkJnvys3OUp
+	pDofwHKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe87K-0000000GHlo-0Rqt;
-	Thu, 17 Dec 2026 09:49:42 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xe8ya-0000000GSQs-46KV;
+	Thu, 17 Dec 2026 10:44:44 +0000
+Received: from mail-japanwestazolkn190110002.outbound.protection.outlook.com ([2a01:111:f403:d406::2] helo=OS0P286CU010.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe87F-0000000GHfX-2CrQ;
-	Thu, 17 Dec 2026 09:49:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797500975;
-	bh=yjjn4eroia2dZLg32WiAsNIXc3/Dp0VTeD0UE06/ynk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JEAVJlchigH12yDru2Qw/MnmzWKIgYHCRYi2axgPGe0kkLZMqPV9N5f6EoO5UBwVN
-	 IeqUElT0lKYTBcaS9Qixb4Q7jPL1ivQiOduTAir7z6gxQzJxi0GjZTJqRYpNIEU2xq
-	 JhxsHRMs7CNyMjwvbTTn/sakQGj5FrzRlks7t7VLUJusQ+Vc9gyv8EVuh2kIrq2DkT
-	 sI/IaoLOJ71oeZaQMtNGfklN6SKp06xDu0xlHJZ0lJWRBeieXUhTm9M5s8/Z3iVM7E
-	 PRf3ambfmP9Kf0CDc75xy49HZu6YcfMY/+7kkfgpYaQPH+4vYqwYh8XJNe4cY3C5Vh
-	 +vh2gOqEmlKyw==
-Received: from vignesh-thinkpad.. (unknown [100.64.0.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: vignesh)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B299117E07CD;
-	Thu, 17 Dec 2026 10:49:31 +0100 (CET)
-From: Vignesh Raman <vignesh.raman@collabora.com>
-To: dri-devel@lists.freedesktop.org
-Cc: daniels@collabora.com,
-	valentine.burley@collabora.com,
-	helen.fornazier@gmail.com,
-	airlied@gmail.com,
-	simona.vetter@ffwll.ch,
-	dmitry.baryshkov@oss.qualcomm.com,
-	lumag@kernel.org,
-	robdclark@gmail.com,
-	robin.clark@oss.qualcomm.com,
+	id 1xe8yX-0000000GSQ2-2u7M
+	for linux-mediatek@lists.infradead.org;
+	Thu, 17 Dec 2026 10:44:43 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=betjoMyYrVZdrJfViq43cXYQc3KrMxTBAx/xqLkLBSCZQIeWD+yDoH3QLXhKO/hGTO30ogX4pXfJNNeQHxyop2sL7yUO94C1doynQ6VpfDpvY2htBoN2Se0Rby+5IQ/u66FGgtOhJmA2ipbstnq02VgdFuT/0UwQGNb9V0o/3bakLHvKSZAH/GJFEAQyZUi2OUy5/hyBPju5Hxt+lM58pxiJedAFKSJICQWfP1R4nWNHXxvt97C6rTghzVRpMHBdk+xyGXaPSboZKm4Rael40R/frGA8g192WhEKjbFRTQNnoTdQ5wVezgCNGo/2Fmmg599pkeN6ocZKo6yxYuFFTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dYve+ptiRg6cUs66olOxwRtaoo+UhLY1YX+jjd6bcl4=;
+ b=M7CwmCWE16bJWoMP9XfYHhqcBm82+5KPytGMSeqCPrfHOuWwY+tncs3k1sma5rI551f6YvqqYXi110O1saeCPtzv4uZ5ovdvCgtKb60GKhQhKTC0F1yn+B/TtmrCsv27BckSVRoM2ktHwBQ6mhKCJBsVZK8t5lA1mQNszNKg2z+hCiOqUf/pc2t+pcNoBKfw7FxtKg7iIB8sgvqXTgigoPMo/Cov+KqNYgHu/XA51mgbMbOnbbU9VFCE76K9XIzjbiyR2YJF9eTlciFmrdZx3TD9saCV1SzJb0PnuP4C21pk7/hJqTechc/o6blHoZ8l5dG5C291dEJFThFZC5c3Cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dYve+ptiRg6cUs66olOxwRtaoo+UhLY1YX+jjd6bcl4=;
+ b=BIPgbP9AauMZ1rqACIaa64gyl1b5zkQiBby5QJ/tyzMzoQuvOLLCFex6iC1s6ZjilqJTVVO45bbUgzNEb8NqYWqjC4XFyMJQHlro01nU3UHfzGpphJCni5i0KQmDgNxa6/fUKMO4UhBCillLo5a6dirBwIGS2dMfDj9Hwlw4PYKPwXFepsrM3GH+opI7mZJaXP2wS+Ovgaw9xTTLUZvWdyrXvA4bBt7iOufpZX4kzmbiGgD+NK1hW5PLLHuF9ULeAOAZDCzYxP7KestSMDEU4O8Yncy1rc3km/jhxdo097D8an5IqdabglakI8RtCoxzWI906DzreYXU+yb9aWnKbg==
+Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
+ (2603:1096:400:37f::12) by OS9PR01MB952558.jpnprd01.prod.outlook.com
+ (2603:1096:604:50e::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 10:44:32 +0000
+Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
+ ([fe80::def3:5bc0:3bf5:6e64]) by TYCPR01MB11607.jpnprd01.prod.outlook.com
+ ([fe80::def3:5bc0:3bf5:6e64%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 10:44:32 +0000
+From: Jianqiang Zou <jq.zou@outlook.com>
+To: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com
+Cc: shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	amd-gfx@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 2/2] drm/ci: uprev mesa
-Date: Thu, 17 Dec 2026 15:19:11 +0530
-Message-ID: <20261217094916.3260449-3-vignesh.raman@collabora.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217094916.3260449-1-vignesh.raman@collabora.com>
-References: <20261217094916.3260449-1-vignesh.raman@collabora.com>
+	linux-kernel@vger.kernel.org,
+	byu@xidian.edu.cn,
+	25181214217@stu.xidian.edu.cn,
+	26031212449@stu.xidian.edu.cn,
+	jq.zou@outlook.com
+Subject: [PATCH] wifi: mt76: mt76x2e: Free dummy netdevs on probe failure
+Date: Thu, 17 Dec 2026 18:44:19 +0800
+Message-ID: <TYCPR01MB116077B5865BD5502832EA842895D2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SEZPR01CA0008.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:10a::13) To TYCPR01MB11607.jpnprd01.prod.outlook.com
+ (2603:1096:400:37f::12)
+X-Microsoft-Original-Message-ID: <20261217104419.1876-1-jq.zou@outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TYCPR01MB11607:EE_|OS9PR01MB952558:EE_
+X-MS-Office365-Filtering-Correlation-Id: 70298283-951a-445d-be45-08df5c2abba6
+X-Microsoft-Antispam: BCL:0;ARA:14566002|12121999013|41001999006|260925184616899003|5062599005|23021999003|15080799012|5072599009|4140399003|25010399006|24021099003|8060799015|19110799012|3412199025|440099028|26104999009|11031999003|12091999003|53005399003|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?yPrHOk8WDvV77PTWXqtm+Iso+qK03W4lZi+7cnc9LbpLmPJk/iQZADolDJ7/?=
+ =?us-ascii?Q?STfoqjStTzokdJgiTOJDqsGCUGibpdVEXV78ZH5MsskArbiXWFh7lgpQqMxn?=
+ =?us-ascii?Q?oimGx/7VNZboTCcHA+K6lKnFCCvB2adNMPX0mE9dKmq2yi0hXHlqwHrs3ej1?=
+ =?us-ascii?Q?UdQ8iqdzjGjc8aDwdnZ9DDG4TBHZjJWeC6Embmt3qH0ZtAYMpnzK2dItVZhx?=
+ =?us-ascii?Q?5jSRqutHCkS+Au5dHIKsUfcCbMQlrD5NF+N6YamMeuARpxdPt2JUEYl9EKEN?=
+ =?us-ascii?Q?iP3kjJ8L8WYpt16MxnTnUadvQA7zgU5YKKP+YWxkSKeuSd0Gh4eCDVU+j9+N?=
+ =?us-ascii?Q?gqB1TYZM+c6FgMfpz3YRHXT6SE22HRUwdtegxZG10UHIUlT0IxKuOAojbTdV?=
+ =?us-ascii?Q?aa/1FmBKgJnbQGf6gtmZxifveJXyQ5R6JZ9EKPrA++YCu4GMlNPnCxis72+u?=
+ =?us-ascii?Q?2CnYKAJ0f0fQroHqYnbYbS0LJmujLiQi4umQnt2p2HjynOWtDZVx6tyoOb9X?=
+ =?us-ascii?Q?mcnPe468kwuUVtIybw5sLVe6fCEFbUcTyvMKktrI/JbHQKV8H7hX6N5G9P7d?=
+ =?us-ascii?Q?07CTJ4woS5by8aGwOo7luXEbSDjcTRzsPJ+9ZRbgI/5g+l9037t91p+1eQlF?=
+ =?us-ascii?Q?Y5hv2AUandXXPPYYI/scaDckmx/it1YITPfRgLdEOks2ZR4VHTx/LLxtTtzx?=
+ =?us-ascii?Q?nYgY6SCntFOJ/+wms2nwZfx8OTZ0DQj4L9/pScwcvBgIEuV/QdYYSYMP/SSt?=
+ =?us-ascii?Q?9CkI5UTB0dpj/Ya78W5okfyMf7TnSRdC4C3MBp8HX/NOinzWSIH3QfmEJQRB?=
+ =?us-ascii?Q?+XpFKFcU20pDQtrql2atNMxfPEm4marbn9xLBN0+xr/pgvsXpKN6yOgPaBTO?=
+ =?us-ascii?Q?irTfroAW+aLZ5nY2vvO4sCtLfKi/UGdySoFuFbuMu14/WEdgeACnp1RefjAe?=
+ =?us-ascii?Q?k7QlQ0iGUf7BF+PK6NzMb1lqhB2ckuQ7lLqA/O2vjdVR/Yg62oylX7KtPDhH?=
+ =?us-ascii?Q?h7x8hp5qKEN+j8o3c8GoNQ8AJUIZHph5WsBPBEPg+U1ziBXRclw8R6wH8Q0r?=
+ =?us-ascii?Q?en12waWmzc4P6ion3u835h/Tt9HLGoWktVh2RxhW8432paIiUWqSzv7438A5?=
+ =?us-ascii?Q?U7b6CVbKX2sj?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5hGsT/Q6z3axriK7BWfig2TwiDJOkJIy3ys1oIphjQyI/aSzJ8kt3twjiLhV?=
+ =?us-ascii?Q?u1JjxYawjpdN7xte907/B2MBtG5sM2oUBgo/7fLBlfzVHN7rTO3QmKaF6ID+?=
+ =?us-ascii?Q?49tcXnVu6+rpynDIk7JzMzjB/Uy/OK0sEUOQT0pL/VTfcpqgsMjov1/9vPhq?=
+ =?us-ascii?Q?iwrHLZzZiNQnPAojTOZDMwWOnLAofPGcEecGHMqnS53LUc2putHMCnYnKcHA?=
+ =?us-ascii?Q?yACfd0Qr3AcZ/z2VnVUZpXbiF0K0tLFQhxj0MKskMnZOEcxPQh2LXHx9oeY6?=
+ =?us-ascii?Q?PC7xrf7jLhscvLXIXdSc/nLBv8ytfBFwMqzodzAVmwcBRxNy2qarNVgNUzZR?=
+ =?us-ascii?Q?MEsg7oqShslUUQikdy312fBQLPSyS+1BVxmzCMbdY+E83SMbpW9nuuZa1ZGi?=
+ =?us-ascii?Q?pTdvxNq+nEnQki6Ac4t7IZICWgqj9VICMPzky3GQKze+bq9z/4FbJXK1ojmT?=
+ =?us-ascii?Q?/2hj2gVUs9imT7j/ItiF6EMm37yBsdfk3bbUbiQN8ug6Nbz7C/tgGlZ7/qXU?=
+ =?us-ascii?Q?Ayo0PvUH/v/zHrUYXfV1g2bJXTPqeVFRUN5RO5vpY+M2FyvoMJdbVg8n4/uF?=
+ =?us-ascii?Q?CKXDIyNbgTSGLQL12ACrw+vyKwy4HWUD5xf+P/nz/OFB2p9rEOrf7ctwgJEg?=
+ =?us-ascii?Q?6+N40f7rmQvf4X6yd3IwHX69PJ4Q8eMi8gLA7EheGLDm0FrAUu6LBSXk9yES?=
+ =?us-ascii?Q?RYcJl4x8j+bkFNMbE/CAIthDomShiyx14XwMZcYxJ+d+0+m+pVgQw13iyaGi?=
+ =?us-ascii?Q?ND0lHePnslvkKfpFAvLJayyflgkOStvIHVJu31CU6C2ZAhSvC+743I5SG77H?=
+ =?us-ascii?Q?Y+6ZL3rVpdWBRSiFnv+IJNMT9jUfreVp12L8bxwl8vK9dMHC0ZfquWyxOyCU?=
+ =?us-ascii?Q?TFJbJgzhRIsq+qpXXUzSnEwPeCx4GpyAN8jSVRiDgcQFn8aF/DpuvMH/tDrM?=
+ =?us-ascii?Q?DKVoWwTsB0ABV2QZ/gts+F9hzvhKqrGomV9OZfbcrtmyoe0g9KEomP0tzlxe?=
+ =?us-ascii?Q?AoTqAIrZwsPDgSLZoR4lrztpbdBozrW9UP5JWTd0AjnXqAe4loqoLDpY/evv?=
+ =?us-ascii?Q?DncEwKD/r7ya1D2WvXWe1DddQrRIxGASmEaq7wW///CU6Hwjru+Gf7eRfJXc?=
+ =?us-ascii?Q?n4L+hIiM98H7HXionPGJT+e67iYPrUWp1rt2XQDTFtuysHof7mrW6/6HbZNi?=
+ =?us-ascii?Q?g1VpXQgqliNeZoEVJxQRefWeSFcwT47gaqSbcXx1eTot0QWS+A2Ar1cVzTdT?=
+ =?us-ascii?Q?3jYyNZuOTSdjd6rzsFxo8adCsC2DMpGWJBSyd5FMzibUMThuatauLIM4UmhV?=
+ =?us-ascii?Q?ixu8c0C/mKX8uJrRl+4tArXE6cG0oHqz7JmdpLgbTzeAT+aU2C/nR3u97BQt?=
+ =?us-ascii?Q?WKWufzgL/XTduwJa4XwLXpynzBH3?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70298283-951a-445d-be45-08df5c2abba6
+X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB11607.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:44:32.2624
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB952558
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_014937_925928_0CB4389D 
-X-CRM114-Status: GOOD (  10.01  )
+X-CRM114-CacheID: sfid-20261217_024441_743659_A0D0AB76 
+X-CRM114-Status: GOOD (  15.44  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,626 +151,150 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Uprev mesa to adapt to the latest changes in Mesa CI
-and update expectation files.
+From: Jianqiang Zou <jq.zou@outlook.com>
 
-Signed-off-by: Vignesh Raman <vignesh.raman@collabora.com>
-Reviewed-by: Valentine Burley <valentine.burley@collabora.com>
+mt76_dma_init() allocates two dummy netdevs for RX and TX NAPI.
+If firmware loading or device registration fails after DMA setup,
+mt76x2e_probe() frees the parent device without deleting the NAPI
+instances or freeing the dummy netdevs.
+
+Clear MT76_STATE_INITIALIZED to prevent the interrupt handler from
+scheduling more work. Mask the device interrupts and synchronize the
+shared IRQ before draining tasklets and NAPI. A poll callback can
+re-enable interrupts as it finishes, so mask them again and flush
+the write with a register read before freeing the IRQ.
+
+Only reclaim queue buffers after checking that WPDMA is disabled
+and idle, disabling PCI bus mastering and checking for pending
+transactions. If these checks fail, detach NAPI and free the dummy
+netdevs without forcing a queue flush.
+
+Keep the firmware loading and queue selection order unchanged.
+
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Mingyu Wang <25181214217@stu.xidian.edu.cn>
+Signed-off-by: Mingyu Wang <25181214217@stu.xidian.edu.cn>
+Co-developed-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
+Signed-off-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
+Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
 ---
- drivers/gpu/drm/ci/build.yml                  | 24 ++++++-----------
- drivers/gpu/drm/ci/container.yml              |  8 ++++++
- drivers/gpu/drm/ci/gitlab-ci.yml              | 18 ++++++++++---
- drivers/gpu/drm/ci/image-tags.yml             |  6 +----
- .../gpu/drm/ci/xfails/amdgpu-stoney-fails.txt | 11 ++++----
- drivers/gpu/drm/ci/xfails/i915-amly-fails.txt |  6 ++---
- drivers/gpu/drm/ci/xfails/i915-amly-skips.txt |  1 +
- drivers/gpu/drm/ci/xfails/i915-glk-fails.txt  | 27 +++++--------------
- drivers/gpu/drm/ci/xfails/i915-glk-skips.txt  |  1 +
- drivers/gpu/drm/ci/xfails/i915-jsl-fails.txt  |  8 +-----
- drivers/gpu/drm/ci/xfails/i915-jsl-skips.txt  |  1 +
- drivers/gpu/drm/ci/xfails/i915-tgl-fails.txt  |  1 -
- drivers/gpu/drm/ci/xfails/i915-tgl-skips.txt  |  2 ++
- drivers/gpu/drm/ci/xfails/i915-whl-fails.txt  | 14 ++++------
- drivers/gpu/drm/ci/xfails/i915-whl-skips.txt  |  1 +
- .../drm/ci/xfails/mediatek-mt8183-fails.txt   | 17 +++---------
- .../drm/ci/xfails/msm-sm8350-hdk-fails.txt    |  4 +++
- .../drm/ci/xfails/rockchip-rk3288-fails.txt   |  3 ++-
- .../drm/ci/xfails/virtio_gpu-none-fails.txt   | 21 ++++++++-------
- drivers/gpu/drm/ci/xfails/vkms-none-fails.txt |  6 ++++-
- 20 files changed, 83 insertions(+), 97 deletions(-)
 
-diff --git a/drivers/gpu/drm/ci/build.yml b/drivers/gpu/drm/ci/build.yml
-index efbcaae49807..efa3e172c205 100644
---- a/drivers/gpu/drm/ci/build.yml
-+++ b/drivers/gpu/drm/ci/build.yml
-@@ -173,22 +173,10 @@ debian-no-libdrm:
-   rules:
-     - when: never
+Notes:
+    kmemleak reported leaks in mt76_dma_init() twice during QEMU/KVM
+    testing with a custom PCI device. The exact kernel build used for
+    those reports could not be verified.
+    
+    The module built successfully. The cleanup paths were tested with
+    mocked hardware and kernel callbacks. The patched driver has not
+    been tested on hardware or rerun against the original workload.
+    
+    If DMA cannot be stopped, mappings and page pools may still leak.
+    The driver core still releases managed descriptor rings on probe
+    failure.
+
+ .../net/wireless/mediatek/mt76/mt76x2/pci.c   | 71 ++++++++++++++++++-
+ 1 file changed, 70 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/pci.c b/drivers/net/wireless/mediatek/mt76/mt76x2/pci.c
+index 491a32921..3a4aa2d77 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/pci.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/pci.c
+@@ -16,6 +16,73 @@ static const struct pci_device_id mt76x2e_device_table[] = {
+ 	{ },
+ };
  
--debian-ppc64el:
--  rules:
--    - when: never
--
- debian-release:
-   rules:
-     - when: never
- 
--debian-riscv64:
--  rules:
--    - when: never
--
--debian-s390x:
--  rules:
--    - when: never
--
- debian-vulkan:
-   rules:
-     - when: never
-@@ -205,6 +193,10 @@ debian-x86_64-asan:
-   rules:
-     - when: never
- 
-+debian-x86_64-no_gfx_compute:
-+  rules:
-+    - when: never
++static bool mt76x2e_stop_dma(struct mt76x02_dev *dev, struct pci_dev *pdev)
++{
++	const u32 mask = MT_WPDMA_GLO_CFG_TX_DMA_EN |
++			 MT_WPDMA_GLO_CFG_RX_DMA_EN |
++			 MT_WPDMA_GLO_CFG_TX_DMA_BUSY |
++			 MT_WPDMA_GLO_CFG_RX_DMA_BUSY;
++	u16 cmd;
++	bool idle;
 +
- debian-x86_64-ubsan:
-   rules:
-     - when: never
-@@ -213,6 +205,10 @@ fedora-release:
-   rules:
-     - when: never
- 
-+lint-test:
-+  rules:
-+    - when: never
++	mt76x2_mac_stop(dev, false);
++	mt76x02_dma_disable(dev);
++	idle = mt76_poll_msec(dev, MT_WPDMA_GLO_CFG, mask, 0, 100);
 +
- rustfmt:
-   rules:
-     - when: never
-@@ -224,7 +220,3 @@ shader-db:
- windows-msvc:
-   rules:
-     - when: never
--
--yaml-toml-shell-py-test:
--  rules:
--    - when: never
-diff --git a/drivers/gpu/drm/ci/container.yml b/drivers/gpu/drm/ci/container.yml
-index ce6007a45a07..5d22124efa46 100644
---- a/drivers/gpu/drm/ci/container.yml
-+++ b/drivers/gpu/drm/ci/container.yml
-@@ -28,6 +28,14 @@ alpine/x86_64_build:
-   rules:
-     - when: never
- 
-+debian/arm64_test-android:
-+  rules:
-+    - when: never
++	pci_clear_master(pdev);
++	if (pci_read_config_word(pdev, PCI_COMMAND, &cmd) ||
++	    (cmd & PCI_COMMAND_MASTER) || !pci_wait_for_pending_transaction(pdev))
++		return false;
 +
-+debian/arm64_test-android-tools:
-+  rules:
-+    - when: never
++	return idle && !(mt76_rr(dev, MT_WPDMA_GLO_CFG) & mask);
++}
 +
- debian/arm64_test-vk:
-   rules:
-     - when: never
-diff --git a/drivers/gpu/drm/ci/gitlab-ci.yml b/drivers/gpu/drm/ci/gitlab-ci.yml
-index c1087731d1a2..31a94b94e1b9 100644
---- a/drivers/gpu/drm/ci/gitlab-ci.yml
-+++ b/drivers/gpu/drm/ci/gitlab-ci.yml
-@@ -1,6 +1,6 @@
- variables:
-   DRM_CI_PROJECT_PATH: &drm-ci-project-path mesa/mesa
--  DRM_CI_COMMIT_SHA: &drm-ci-commit-sha 25881c701a56233dd8fc7f92db6884a73949d63d
-+  DRM_CI_COMMIT_SHA: &drm-ci-commit-sha e9532f4a05d0dc39de45772451b53e654d2616a7
- 
-   UPSTREAM_REPO: https://gitlab.freedesktop.org/drm/kernel.git
-   TARGET_BRANCH: drm-next
-@@ -48,6 +48,7 @@ variables:
-   PYTHONPATH: "$PYTHONPATH:$CI_PROJECT_DIR/install"
-   # Mesa-specific variables that shouldn't be forwarded to DUTs and crosvm
-   CI_EXCLUDE_ENV_VAR_REGEX: 'SCRIPTS_DIR|RESULTS_DIR'
-+  DATA_STORAGE_PATH: data_storage
- 
- 
- default:
-@@ -90,6 +91,7 @@ include:
-     file:
-       - '/.gitlab-ci/bare-metal/gitlab-ci.yml'
-       - '/.gitlab-ci/build/gitlab-ci.yml'
-+      - '/.gitlab-ci/conditional-build-image-tags.yml'
-       - '/.gitlab-ci/container/gitlab-ci.yml'
-       - '/.gitlab-ci/farm-rules.yml'
-       - '/.gitlab-ci/lava/gitlab-ci.yml'
-@@ -181,7 +183,7 @@ stages:
-   rules:
-     - !reference [.common-rules, rules]
-     # Run when re-enabling a disabled farm, but not when disabling it
--    - !reference [.disable-farm-mr-rules, rules]
-+    - !reference [.disable-farm-rules, rules]
-     # Never run immediately after merging, as we just ran everything
-     - !reference [.never-post-merge-rules, rules]
-     # Only rebuild containers in merge pipelines if any tags have been
-@@ -222,7 +224,7 @@ stages:
-   rules:
-     - !reference [.common-rules, rules]
-     # Run when re-enabling a disabled farm, but not when disabling it
--    - !reference [.disable-farm-mr-rules, rules]
-+    - !reference [.disable-farm-rules, rules]
-     # Never run immediately after merging, as we just ran everything
-     - !reference [.never-post-merge-rules, rules]
-     # Build everything in merge pipelines
-@@ -250,7 +252,7 @@ stages:
-   rules:
-     - !reference [.common-rules, rules]
-     # Run when re-enabling a disabled farm, but not when disabling it
--    - !reference [.disable-farm-mr-rules, rules]
-+    - !reference [.disable-farm-rules, rules]
-     # Never run immediately after merging, as we just ran everything
-     - !reference [.never-post-merge-rules, rules]
-     # Build everything in merge pipelines
-@@ -398,6 +400,10 @@ test-docs:
-    rules:
-     - when: never
- 
-+.ci-tron-x86_64-test-gl-asan-manual:
-+   rules:
-+    - when: never
++static void mt76x2e_mask_irqs(struct mt76x02_dev *dev)
++{
++	mt76x02_irq_disable(dev, ~0);
++	mt76_rr(dev, MT_INT_MASK_CSR);
++}
 +
- .ci-tron-x86_64-test-gl-manual:
-    rules:
-     - when: never
-@@ -409,3 +415,7 @@ test-docs:
- .ci-tron-x86_64-test-gl:
-    rules:
-     - when: never
++static void mt76x2e_probe_cleanup(struct mt76x02_dev *dev, struct pci_dev *pdev)
++{
++	struct mt76_dev *mdev = &dev->mt76;
++	int i;
 +
-+.ci-tron-x86_64-test-vk-asan:
-+   rules:
-+    - when: never
-diff --git a/drivers/gpu/drm/ci/image-tags.yml b/drivers/gpu/drm/ci/image-tags.yml
-index 7c43ae22bfd3..ce0da9806568 100644
---- a/drivers/gpu/drm/ci/image-tags.yml
-+++ b/drivers/gpu/drm/ci/image-tags.yml
-@@ -1,5 +1,5 @@
- variables:
--   CONTAINER_TAG: "20260108-mesa-igt"
-+   CONTAINER_TAG: "20261211-mesa-uprev"
++	if (!test_and_clear_bit(MT76_STATE_INITIALIZED, &dev->mphy.state))
++		goto free_irq;
++
++	/* Drain handlers that could still schedule NAPI or tasklets. */
++	mt76x2e_mask_irqs(dev);
++	synchronize_irq(pdev->irq);
++
++	tasklet_kill(&dev->dfs_pd.dfs_tasklet);
++	tasklet_kill(&mdev->pre_tbtt_tasklet);
++	mt76_for_each_q_rx(mdev, i)
++		napi_disable(&mdev->napi[i]);
++
++	if (mt76x2e_stop_dma(dev, pdev)) {
++		mt76_dma_cleanup(mdev);
++	} else {
++		/* Detach NAPI without reclaiming buffers still owned by DMA. */
++		dev_warn(mdev->dev, "DMA stop unconfirmed, retaining queue buffers\n");
++		napi_disable(&mdev->tx_napi);
++		netif_napi_del(&mdev->tx_napi);
++		mt76_for_each_q_rx(mdev, i) {
++			page_pool_disable_direct_recycling(mdev->q_rx[i].page_pool);
++			netif_napi_del(&mdev->napi[i]);
++		}
++		free_netdev(mdev->napi_dev);
++		free_netdev(mdev->tx_napi_dev);
++	}
++
++	skb_queue_purge(&mdev->mcu.res_q);
++
++free_irq:
++	/* A completing poll may have re-enabled interrupts. */
++	mt76x2e_mask_irqs(dev);
++	devm_free_irq(mdev->dev, pdev->irq, dev);
++}
++
+ static int
+ mt76x2e_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ {
+@@ -73,8 +140,10 @@ mt76x2e_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto error;
  
-    DEBIAN_BUILD_BASE_TAG: "${CONTAINER_TAG}"
-    DEBIAN_BUILD_TAG: "${CONTAINER_TAG}"
-@@ -15,8 +15,4 @@ variables:
+ 	ret = mt76x2_register_device(dev);
+-	if (ret)
++	if (ret) {
++		mt76x2e_probe_cleanup(dev, pdev);
+ 		goto error;
++	}
  
-    ALPINE_X86_64_BUILD_TAG: "${CONTAINER_TAG}"
+ 	/* Fix up ASPM configuration */
  
--   CONDITIONAL_BUILD_ANGLE_TAG: efd57e99d51361944f87b9466356b0ce
--   CONDITIONAL_BUILD_CROSVM_TAG: 4079babd375b09761d59eacb25a0598a
--   CONDITIONAL_BUILD_PIGLIT_TAG: 21ab2c66f54777163dd038dc4cfcfde6
--
-    CROSVM_TAG: ${CONDITIONAL_BUILD_CROSVM_TAG}
-diff --git a/drivers/gpu/drm/ci/xfails/amdgpu-stoney-fails.txt b/drivers/gpu/drm/ci/xfails/amdgpu-stoney-fails.txt
-index 442d3bc3d90b..c518c297cd34 100644
---- a/drivers/gpu/drm/ci/xfails/amdgpu-stoney-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/amdgpu-stoney-fails.txt
-@@ -3,8 +3,8 @@ amdgpu/amd_abm@abm_gradual,Fail
- amdgpu/amd_abm@backlight_monotonic_abm,Fail
- amdgpu/amd_abm@backlight_monotonic_basic,Fail
- amdgpu/amd_abm@dpms_cycle,Fail
--amdgpu/amd_assr@assr-links-dpms,Fail
- amdgpu/amd_assr@assr-links,Fail
-+amdgpu/amd_assr@assr-links-dpms,Fail
- amdgpu/amd_basic@cs-gfx-with-IP-GFX,Fail
- amdgpu/amd_basic@cs-multi-fence-with-IP-GFX,Fail
- amdgpu/amd_mode_switch@mode-switch-first-last-pipe-2,Crash
-@@ -17,10 +17,7 @@ amdgpu/amd_plane@mpo-scale-rgb,Crash
- amdgpu/amd_plane@mpo-swizzle-toggle,Crash
- amdgpu/amd_uvd_dec@amdgpu_uvd_decode,Fail
- core_setmaster@master-drop-set-user,Fail
--kms_addfb_basic@bad-pitch-65536,Fail
--kms_addfb_basic@bo-too-small,Fail
--kms_addfb_basic@too-high,Fail
--kms_async_flips@basic-modeset-with-all-modifiers-formats,Crash
-+kms_async_flips@basic-modeset-with-all-modifiers-formats,Fail
- kms_atomic_transition@plane-all-modeset-transition-internal-panels,Fail
- kms_atomic_transition@plane-all-transition,Fail
- kms_atomic_transition@plane-all-transition-nonblocking,Fail
-@@ -39,7 +36,9 @@ kms_flip@flip-vs-panning-vs-hang,Fail
- kms_invalid_mode@int-max-clock,Fail
- kms_invalid_mode@overflow-vrefresh,Fail
- kms_lease@lease-uevent,Fail
--kms_plane_cursor@primary,Fail
- kms_plane@pixel-format,Fail
-+kms_plane_cursor@primary,Fail
-+kms_properties@get_properties-sanity-atomic,Fail
-+kms_properties@get_properties-sanity-non-atomic,Fail
- kms_rotation_crc@primary-rotation-180,Fail
- perf@i915-ref-count,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/i915-amly-fails.txt b/drivers/gpu/drm/ci/xfails/i915-amly-fails.txt
-index ff0c10626004..81b5a603cb95 100644
---- a/drivers/gpu/drm/ci/xfails/i915-amly-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-amly-fails.txt
-@@ -1,19 +1,17 @@
-+core_setmaster@master-drop-set-user,Fail
- i915_module_load@load,Fail
- i915_module_load@reload,Fail
- i915_module_load@reload-no-display,Fail
- i915_module_load@resize-bar,Fail
- i915_pm_rpm@gem-execbuf-stress,Timeout
- i915_pm_rpm@module-reload,Fail
--kms_flip_scaled_crc@flip-32bpp-ytile-to-64bpp-ytile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytile-downscaling,Fail
-+kms_flip@flip-vs-wf_vblank-interruptible,Fail
- kms_lease@lease-uevent,Fail
- kms_plane_alpha_blend@alpha-basic,Fail
- kms_plane_alpha_blend@alpha-opaque-fb,Fail
- kms_plane_alpha_blend@alpha-transparent-fb,Fail
- kms_plane_alpha_blend@constant-alpha-max,Fail
- kms_pm_rpm@modeset-stress-extra-wait,Timeout
--kms_universal_plane@disable-primary-vs-flip,Timeout
- perf@i915-ref-count,Fail
- perf_pmu@module-unload,Fail
- perf_pmu@rc6,Crash
-diff --git a/drivers/gpu/drm/ci/xfails/i915-amly-skips.txt b/drivers/gpu/drm/ci/xfails/i915-amly-skips.txt
-index 922327632eff..4356dda4de87 100644
---- a/drivers/gpu/drm/ci/xfails/i915-amly-skips.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-amly-skips.txt
-@@ -21,6 +21,7 @@ i915_pm_rc6_residency.*
- i915_suspend.*
- kms_scaling_modes.*
- i915_pm_rpm.*
-+device_reset.*
- i915_module_load@reload-with-fault-injection
- 
- # Kernel panic
-diff --git a/drivers/gpu/drm/ci/xfails/i915-glk-fails.txt b/drivers/gpu/drm/ci/xfails/i915-glk-fails.txt
-index 5d79b65cd354..28566b3842a5 100644
---- a/drivers/gpu/drm/ci/xfails/i915-glk-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-glk-fails.txt
-@@ -1,4 +1,4 @@
--core_setmaster_vs_auth,Fail
-+core_setmaster@master-drop-set-user,Fail
- gen9_exec_parse@unaligned-access,Fail
- i915_module_load@load,Fail
- i915_module_load@reload,Fail
-@@ -7,29 +7,14 @@ i915_module_load@resize-bar,Fail
- kms_dirtyfb@default-dirtyfb-ioctl,Fail
- kms_dirtyfb@drrs-dirtyfb-ioctl,Fail
- kms_dirtyfb@fbc-dirtyfb-ioctl,Fail
--kms_flip@blocking-wf_vblank,Fail
--kms_flip_scaled_crc@flip-32bpp-linear-to-64bpp-linear-upscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-xtile-to-64bpp-xtile-upscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-ytile-to-64bpp-ytile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-linear-to-16bpp-linear-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-linear-to-32bpp-linear-downscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-xtile-to-32bpp-xtile-downscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-ytile-to-16bpp-ytile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytile-downscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilercccs-downscaling,Fail
--kms_flip@wf_vblank-ts-check,Fail
--kms_flip@wf_vblank-ts-check-interruptible,Fail
--kms_frontbuffer_tracking@fbcdrrs-tiling-linear,Fail
-+kms_flip@blocking-wf_vblank,Timeout
-+kms_flip@wf_vblank-ts-check,Timeout
-+kms_flip@wf_vblank-ts-check-interruptible,Timeout
- kms_frontbuffer_tracking@fbc-tiling-linear,Fail
-+kms_frontbuffer_tracking@fbcdrrs-tiling-linear,Fail
- kms_lease@lease-uevent,Fail
- kms_plane_alpha_blend@alpha-opaque-fb,Fail
--kms_plane_scaling@planes-upscale-factor-0-25,Timeout
--kms_prop_blob@invalid-set-prop-any,Fail
--kms_properties@connector-properties-legacy,Timeout
--kms_rotation_crc@multiplane-rotation,Fail
--kms_universal_plane@disable-primary-vs-flip,Timeout
-+kms_pm_rpm@modeset-stress-extra-wait,Timeout
- perf@non-zero-reason,Timeout
- sysfs_heartbeat_interval@long,Timeout
- sysfs_heartbeat_interval@off,Timeout
-diff --git a/drivers/gpu/drm/ci/xfails/i915-glk-skips.txt b/drivers/gpu/drm/ci/xfails/i915-glk-skips.txt
-index 2e4ef9f35654..15f50e63d20d 100644
---- a/drivers/gpu/drm/ci/xfails/i915-glk-skips.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-glk-skips.txt
-@@ -21,6 +21,7 @@ gem_.*
- i915_pm_rc6_residency.*
- i915_suspend.*
- i915_pm_rpm.*
-+device_reset.*
- kms_ccs.*
- kms_plane_multiple.*
- perf.*
-diff --git a/drivers/gpu/drm/ci/xfails/i915-jsl-fails.txt b/drivers/gpu/drm/ci/xfails/i915-jsl-fails.txt
-index 9ad246917598..a058c48fc86e 100644
---- a/drivers/gpu/drm/ci/xfails/i915-jsl-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-jsl-fails.txt
-@@ -1,4 +1,5 @@
- core_setmaster@master-drop-set-root,Fail
-+core_setmaster@master-drop-set-user,Fail
- drm_fdinfo@busy-check-all,Fail
- i915_module_load@load,Fail
- i915_module_load@reload,Fail
-@@ -6,16 +7,9 @@ i915_module_load@reload-no-display,Fail
- i915_module_load@resize-bar,Fail
- i915_pm_rpm@gem-execbuf-stress,Timeout
- i915_pm_rpm@module-reload,Fail
--kms_flip@dpms-off-confusion,Fail
--kms_flip_scaled_crc@flip-32bpp-linear-to-64bpp-linear-upscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-xtile-to-64bpp-xtile-downscaling,UnexpectedImprovement(Skip)
--kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-ytile-to-64bpp-ytile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-upscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-xtile-to-32bpp-xtile-downscaling,Fail
- kms_lease@lease-uevent,Fail
- kms_pm_rpm@modeset-stress-extra-wait,Timeout
--kms_rotation_crc@multiplane-rotation,Fail
- perf@i915-ref-count,Fail
- perf_pmu@module-unload,Fail
- perf_pmu@rc6,Crash
-diff --git a/drivers/gpu/drm/ci/xfails/i915-jsl-skips.txt b/drivers/gpu/drm/ci/xfails/i915-jsl-skips.txt
-index 8dec57da1bb3..92ebb4b1125b 100644
---- a/drivers/gpu/drm/ci/xfails/i915-jsl-skips.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-jsl-skips.txt
-@@ -19,3 +19,4 @@ i915_pm_rc6_residency.*
- 
- # Hangs the machine and timeout occurs
- i915_pm_rpm@system-hibernate*
-+device_reset.*
-diff --git a/drivers/gpu/drm/ci/xfails/i915-tgl-fails.txt b/drivers/gpu/drm/ci/xfails/i915-tgl-fails.txt
-index 102c4b3eef4d..1f3232ed3f62 100644
---- a/drivers/gpu/drm/ci/xfails/i915-tgl-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-tgl-fails.txt
-@@ -2,7 +2,6 @@ api_intel_allocator@reopen,Timeout
- api_intel_bb@destroy-bb,Timeout
- core_hotunplug@hotrebind-lateclose,Timeout
- core_setmaster@master-drop-set-user,Fail
--drm_read@short-buffer-block,Timeout
- dumb_buffer@map-valid,Timeout
- i915_module_load@load,Fail
- i915_module_load@reload,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/i915-tgl-skips.txt b/drivers/gpu/drm/ci/xfails/i915-tgl-skips.txt
-index 429dc3c731df..ac1dd5b721af 100644
---- a/drivers/gpu/drm/ci/xfails/i915-tgl-skips.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-tgl-skips.txt
-@@ -33,6 +33,8 @@ sysfs_heartbeat_interval.*
- syncobj_timeline.*
- sysfs_timeslice_duration.*
- syncobj_wait.*
-+i915_pm_rpm.*
-+device_reset.*
- 
- # Kernel panic and test hangs with multiple kms tests
- kms_.*
-diff --git a/drivers/gpu/drm/ci/xfails/i915-whl-fails.txt b/drivers/gpu/drm/ci/xfails/i915-whl-fails.txt
-index 3bb5496036d8..f32380fd2a40 100644
---- a/drivers/gpu/drm/ci/xfails/i915-whl-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-whl-fails.txt
-@@ -1,4 +1,4 @@
--core_setmaster_vs_auth,Fail
-+core_setmaster@master-drop-set-user,Fail
- i915_module_load@load,Fail
- i915_module_load@reload,Fail
- i915_module_load@reload-no-display,Fail
-@@ -8,15 +8,14 @@ i915_pm_rpm@module-reload,Fail
- i915_pm_rpm@system-suspend-execbuf,Timeout
- kms_dirtyfb@default-dirtyfb-ioctl,Fail
- kms_dirtyfb@fbc-dirtyfb-ioctl,Fail
--kms_fb_coherency@memset-crc,Crash
- kms_flip_scaled_crc@flip-32bpp-linear-to-64bpp-linear-downscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-linear-to-64bpp-linear-upscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-xtile-to-64bpp-xtile-downscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-xtile-to-64bpp-xtile-upscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling,Fail
--kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-ytile-to-64bpp-ytile-downscaling,Fail
- kms_flip_scaled_crc@flip-32bpp-ytile-to-64bpp-ytile-upscaling,Fail
-+kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling,Fail
-+kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-linear-to-16bpp-linear-downscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-linear-to-32bpp-linear-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling,Fail
-@@ -26,19 +25,16 @@ kms_flip_scaled_crc@flip-64bpp-xtile-to-32bpp-xtile-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-ytile-to-16bpp-ytile-downscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-ytile-to-16bpp-ytile-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytile-downscaling,Fail
-+kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytile-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilegen12rcccs-upscaling,Fail
- kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilercccs-downscaling,Fail
--kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytile-upscaling,Fail
- kms_frontbuffer_tracking@fbc-tiling-linear,Fail
- kms_lease@lease-uevent,Fail
- kms_plane_alpha_blend@alpha-basic,Fail
- kms_plane_alpha_blend@alpha-opaque-fb,Fail
- kms_plane_alpha_blend@alpha-transparent-fb,Fail
- kms_plane_alpha_blend@constant-alpha-max,Fail
--kms_plane_scaling@planes-upscale-factor-0-25,Timeout
--kms_prop_blob@invalid-set-prop-any,Fail
--kms_properties@connector-properties-legacy,Timeout
--kms_universal_plane@disable-primary-vs-flip,Timeout
-+kms_pm_rpm@modeset-stress-extra-wait,Timeout
- perf@i915-ref-count,Fail
- perf_pmu@module-unload,Fail
- perf_pmu@rc6,Crash
-diff --git a/drivers/gpu/drm/ci/xfails/i915-whl-skips.txt b/drivers/gpu/drm/ci/xfails/i915-whl-skips.txt
-index 7e7374ebf3d1..5c801e532996 100644
---- a/drivers/gpu/drm/ci/xfails/i915-whl-skips.txt
-+++ b/drivers/gpu/drm/ci/xfails/i915-whl-skips.txt
-@@ -19,6 +19,7 @@ i915_pm_rc6_residency.*
- i915_suspend.*
- kms_flip.*
- i915_pm_rpm.*
-+device_reset.*
- 
- # Kernel panic
- drm_fdinfo.*
-diff --git a/drivers/gpu/drm/ci/xfails/mediatek-mt8183-fails.txt b/drivers/gpu/drm/ci/xfails/mediatek-mt8183-fails.txt
-index 184d0cccc318..66d0823fda26 100644
---- a/drivers/gpu/drm/ci/xfails/mediatek-mt8183-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/mediatek-mt8183-fails.txt
-@@ -1,38 +1,29 @@
--dumb_buffer@create-clear,Crash
-+core_setmaster@master-drop-set-root,Fail
-+core_setmaster@master-drop-set-user,Fail
- kms_bw@connected-linear-tiling-1-displays-1920x1080p,Fail
- kms_bw@connected-linear-tiling-1-displays-2160x1440p,Fail
- kms_bw@connected-linear-tiling-1-displays-2560x1440p,Fail
- kms_bw@connected-linear-tiling-1-displays-3840x2160p,Fail
- kms_bw@linear-tiling-1-displays-1920x1080p,Fail
--kms_bw@linear-tiling-1-displays-2160x1440p,Fail
- kms_bw@linear-tiling-1-displays-3840x2160p,Fail
--kms_color@invalid-gamma-lut-sizes,Fail
--kms_cursor_legacy@cursor-vs-flip-atomic,Fail
- kms_cursor_legacy@cursor-vs-flip-legacy,Fail
- kms_cursor_legacy@flip-vs-cursor-atomic,Fail
- kms_cursor_legacy@flip-vs-cursor-legacy,Fail
- kms_cursor_legacy@flip-vs-cursor-toggle,Fail
- kms_cursor_legacy@flip-vs-cursor-varying-size,Fail
--kms_flip@basic-flip-vs-wf_vblank,Fail
--kms_flip@basic-plain-flip,Fail
--kms_flip@dpms-off-confusion,Fail
- kms_flip@dpms-off-confusion-interruptible,Fail
--kms_flip@flip-vs-absolute-wf_vblank,Fail
--kms_flip@flip-vs-absolute-wf_vblank-interruptible,Fail
- kms_flip@flip-vs-blocking-wf-vblank,Fail
-+kms_flip@flip-vs-dpms-on-nop,Fail
-+kms_flip@flip-vs-dpms-on-nop-interruptible,Fail
- kms_flip@flip-vs-expired-vblank,Fail
- kms_flip@flip-vs-expired-vblank-interruptible,Fail
- kms_flip@flip-vs-modeset-vs-hang,Fail
- kms_flip@flip-vs-panning,Fail
- kms_flip@flip-vs-panning-interruptible,Fail
--kms_flip@flip-vs-panning-vs-hang,Fail
- kms_flip@flip-vs-suspend,Fail
- kms_flip@flip-vs-suspend-interruptible,Fail
--kms_flip@flip-vs-wf_vblank-interruptible,Fail
- kms_flip@plain-flip-fb-recreate,Fail
- kms_flip@plain-flip-fb-recreate-interruptible,Fail
- kms_flip@plain-flip-interruptible,Fail
--kms_flip@plain-flip-ts-check,Fail
- kms_flip@plain-flip-ts-check-interruptible,Fail
- kms_invalid_mode@overflow-vrefresh,Fail
--kms_lease@lease-uevent,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/msm-sm8350-hdk-fails.txt b/drivers/gpu/drm/ci/xfails/msm-sm8350-hdk-fails.txt
-index f387c73193c6..cc2828d15399 100644
---- a/drivers/gpu/drm/ci/xfails/msm-sm8350-hdk-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/msm-sm8350-hdk-fails.txt
-@@ -9,3 +9,7 @@ kms_cursor_legacy@torture-move,Fail
- kms_hdmi_inject@inject-4k,Fail
- kms_lease@lease-uevent,Fail
- msm/msm_recovery@gpu-fault-parallel,Fail
-+msm/msm_shrink@copy-gpu-32,Crash
-+msm/msm_shrink@copy-gpu-8,Crash
-+msm/msm_shrink@copy-gpu-oom-32,Crash
-+msm/msm_shrink@copy-gpu-oom-8,Crash
-diff --git a/drivers/gpu/drm/ci/xfails/rockchip-rk3288-fails.txt b/drivers/gpu/drm/ci/xfails/rockchip-rk3288-fails.txt
-index 526f582038d3..2e6d33a63844 100644
---- a/drivers/gpu/drm/ci/xfails/rockchip-rk3288-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/rockchip-rk3288-fails.txt
-@@ -8,11 +8,12 @@ kms_cursor_crc@cursor-sliding-32x32,Crash
- kms_cursor_legacy@basic-flip-before-cursor-atomic,Crash
- kms_cursor_legacy@cursor-vs-flip-atomic,Crash
- kms_flip@basic-flip-vs-wf_vblank,Crash
-+kms_flip@flip-vs-expired-vblank-interruptible,Timeout
- kms_flip@flip-vs-panning-vs-hang,Crash
- kms_flip@plain-flip-fb-recreate-interruptible,Crash
- kms_pipe_crc_basic@read-crc-frame-sequence,Crash
- kms_plane_cursor@overlay,Crash
- kms_plane_cursor@viewport,Crash
--kms_prop_blob@invalid-set-prop-any,Crash
- kms_prop_blob@invalid-set-prop,Crash
-+kms_prop_blob@invalid-set-prop-any,Crash
- kms_properties@get_properties-sanity-non-atomic,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/virtio_gpu-none-fails.txt b/drivers/gpu/drm/ci/xfails/virtio_gpu-none-fails.txt
-index 62cb7b94f3fd..f049be2c6a03 100644
---- a/drivers/gpu/drm/ci/xfails/virtio_gpu-none-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/virtio_gpu-none-fails.txt
-@@ -1,7 +1,15 @@
-+drm_virtgpu@drm-virtgpu-3d-transfer-from-host,Fail
-+drm_virtgpu@drm-virtgpu-context-init,Fail
-+drm_virtgpu@drm-virtgpu-execbuffer,Fail
-+drm_virtgpu@drm-virtgpu-get-caps,Fail
- kms_addfb_basic@bad-pitch-65536,Fail
- kms_addfb_basic@bo-too-small,Fail
- kms_addfb_basic@size-max,Fail
- kms_addfb_basic@too-high,Fail
-+kms_bw@connected-linear-tiling-1-displays-1920x1080p,Fail
-+kms_bw@connected-linear-tiling-1-displays-2160x1440p,Fail
-+kms_bw@connected-linear-tiling-1-displays-2560x1440p,Fail
-+kms_bw@connected-linear-tiling-1-displays-3840x2160p,Fail
- kms_bw@connected-linear-tiling-10-displays-1920x1080p,Fail
- kms_bw@connected-linear-tiling-10-displays-2160x1440p,Fail
- kms_bw@connected-linear-tiling-10-displays-2560x1440p,Fail
-@@ -30,10 +38,6 @@ kms_bw@connected-linear-tiling-16-displays-1920x1080p,Fail
- kms_bw@connected-linear-tiling-16-displays-2160x1440p,Fail
- kms_bw@connected-linear-tiling-16-displays-2560x1440p,Fail
- kms_bw@connected-linear-tiling-16-displays-3840x2160p,Fail
--kms_bw@connected-linear-tiling-1-displays-1920x1080p,Fail
--kms_bw@connected-linear-tiling-1-displays-2160x1440p,Fail
--kms_bw@connected-linear-tiling-1-displays-2560x1440p,Fail
--kms_bw@connected-linear-tiling-1-displays-3840x2160p,Fail
- kms_bw@connected-linear-tiling-2-displays-1920x1080p,Fail
- kms_bw@connected-linear-tiling-2-displays-2160x1440p,Fail
- kms_bw@connected-linear-tiling-2-displays-2560x1440p,Fail
-@@ -66,6 +70,10 @@ kms_bw@connected-linear-tiling-9-displays-1920x1080p,Fail
- kms_bw@connected-linear-tiling-9-displays-2160x1440p,Fail
- kms_bw@connected-linear-tiling-9-displays-2560x1440p,Fail
- kms_bw@connected-linear-tiling-9-displays-3840x2160p,Fail
-+kms_bw@linear-tiling-1-displays-1920x1080p,Fail
-+kms_bw@linear-tiling-1-displays-2160x1440p,Fail
-+kms_bw@linear-tiling-1-displays-2560x1440p,Fail
-+kms_bw@linear-tiling-1-displays-3840x2160p,Fail
- kms_bw@linear-tiling-10-displays-1920x1080p,Fail
- kms_bw@linear-tiling-10-displays-2160x1440p,Fail
- kms_bw@linear-tiling-10-displays-2560x1440p,Fail
-@@ -94,10 +102,6 @@ kms_bw@linear-tiling-16-displays-1920x1080p,Fail
- kms_bw@linear-tiling-16-displays-2160x1440p,Fail
- kms_bw@linear-tiling-16-displays-2560x1440p,Fail
- kms_bw@linear-tiling-16-displays-3840x2160p,Fail
--kms_bw@linear-tiling-1-displays-1920x1080p,Fail
--kms_bw@linear-tiling-1-displays-2160x1440p,Fail
--kms_bw@linear-tiling-1-displays-2560x1440p,Fail
--kms_bw@linear-tiling-1-displays-3840x2160p,Fail
- kms_bw@linear-tiling-2-displays-1920x1080p,Fail
- kms_bw@linear-tiling-2-displays-2160x1440p,Fail
- kms_bw@linear-tiling-2-displays-2560x1440p,Fail
-@@ -136,5 +140,4 @@ kms_invalid_mode@int-max-clock,Fail
- kms_invalid_mode@overflow-vrefresh,Fail
- kms_lease@lease-uevent,Fail
- kms_vblank@ts-continuation-dpms-suspend,Fail
--kms_vblank@ts-continuation-suspend,Fail
- perf@i915-ref-count,Fail
-diff --git a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-index 029bd4956e85..a5ed963da281 100644
---- a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-@@ -1,3 +1,7 @@
-+drm_virtgpu@drm-virtgpu-3d-transfer-from-host,Fail
-+drm_virtgpu@drm-virtgpu-context-init,Fail
-+drm_virtgpu@drm-virtgpu-execbuffer,Fail
-+drm_virtgpu@drm-virtgpu-get-caps,Fail
- kms_cursor_crc@cursor-rapid-movement-256x85,Fail
- kms_cursor_crc@cursor-rapid-movement-32x10,Fail
- kms_cursor_crc@cursor-rapid-movement-64x64,Fail
-@@ -16,8 +20,8 @@ kms_flip@flip-vs-panning-vs-hang,Fail
- kms_flip@flip-vs-suspend,Fail
- kms_flip@flip-vs-suspend-interruptible,Fail
- kms_lease@lease-uevent,Fail
--kms_plane@pixel-format-source-clamping,Timeout
- kms_plane@pixel-format,Timeout
-+kms_plane@pixel-format-source-clamping,Timeout
- kms_writeback@writeback-check-output,Fail
- kms_writeback@writeback-check-output-XRGB2101010,Fail
- kms_writeback@writeback-fb-id,Fail
 -- 
-2.47.3
+2.43.0
 
 
