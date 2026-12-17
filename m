@@ -2,66 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A74606A32C
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 11:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0535D606A332
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 11:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F6gdmAij;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7mxeN4N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rxy+fSMF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUdrriQG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VFL2DajZx0//sUZj7Zm//+5EYfFTSLdCtBiLHYwGGRM=; b=F6gdmAijcEqT0h
-	r5bp8dBEbdYJeAp2MDuh8zhxu+Tvju/b3eGj9D4iCBhRsG3DSVsTP8ViNavAPP/UTZRKZt5tgyyEO
-	TPpk9IbPlfpErPPXt3XJ70wiUqm+ZTuvWuAqUcHVOj5gdHCDx2OGHp4Y0ges7T4N1QtQptIw4hPKv
-	MoJ0va90IzeD8lpDeu3bMY3Fs1yttbd1VIKaW00YNZV4fcemHKFRCHDmecFWlx1a+c8clpfLfXtB0
-	WR9ig8lUvIwf8QalnfA4pn/3HvGlefYY2mtTx6yy6/iCkHpllKyv/XI1i5duMIhH+SiNO2h5hJSdC
-	gRlLVxCGbzGMORbGPrVg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=; b=rxy+fSMFjdu7JXofHvPbxPZCui
+	Kr0l0vgmKeWWoeO8fr2i9i8o430LvOHwMkIQRbUgafxa0o9RuER/V6+vHuRSAfsvaPKZKs//Z0dQ2
+	r1h96Xc3kmB69wOq65B4MltskU5gq6sm5ErLyUZcIg5tK12bWTHz+XxYojaR01NVxuVEcyfmC6VhT
+	STuh/EDu6hzuIYQXRhJ5KPx4sZuPWZ+zEnQGNRNYZJMa6D2y0qQ52NHSrceKshEDgk0029imlqxr7
+	IJfw06mLXOxvSutZ+D1dXqROPJu0Gfl98A/+CcYUwkLJuZ1tnqU9Zcbmm+FZaXdtA/3KBeRfMXK1y
+	yMDeKQIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9qM-0000000GcCp-0IZ1;
-	Thu, 17 Dec 2026 11:40:18 +0000
+	id 1xe9u3-0000000GdJ0-2uWp;
+	Thu, 17 Dec 2026 11:44:07 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9qA-0000000Gc3r-1Gkp;
-	Thu, 17 Dec 2026 11:40:06 +0000
+	id 1xe9u2-0000000GdIR-07oY;
+	Thu, 17 Dec 2026 11:44:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC37A41FD1;
-	Thu, 17 Dec 2026 11:40:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4571F01565;
-	Thu, 17 Dec 2026 11:40:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AACFE407C6;
+	Thu, 17 Dec 2026 11:44:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28E91F01564;
+	Thu, 17 Dec 2026 11:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507605;
-	bh=VFL2DajZx0//sUZj7Zm//+5EYfFTSLdCtBiLHYwGGRM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=g7mxeN4Nj5N2RcheN6jiSo/neFWb4KlOHVao71ryLNMpqospYTFdpDSRZFeBfo8in
-	 Jyscio3/K3hmSPgsXsFIED/cTVkooBtkzgb4TlOoAQbQTV3Fsi1QoLOpxpG9nm1IkR
-	 D9uSPRNYfJEz/LVTPzUmNoGemvOHN1lSo7qr26RohvNPhNwY9BhguWP5P44rRj7qBh
-	 uWYREwqIlyz6gZJXYkDBbW4svAtgs8CBG82FL0LTipq8a9lPJvrvf1pWxoYteT5f4i
-	 XcIvRRh2v4F1KpHPCMsQXc5xvdheazIv15I97Xf4dBVpyIHHMxZcDufQrDvu90vCIb
-	 /SUAgQnqmAhrA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7DEB5380A97D;
-	Thu, 17 Dec 2026 11:40:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797507845;
+	bh=zP7dpl5irFNeuKrQXPS0biMr7c1I1Ndq2YpbRd+xXV8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PUdrriQG/xEXDr51Wgqe13kAH6fj6QRP2HYnva/03XDGewIzBXHdmWlKHEtoC5qS4
+	 C+Srfo+Up4VT4JnMo/Ej0+q/OBEzR3LSaTKtnQxyXfxBwCKhvogNdrTnbrbjCE0NT7
+	 BMZ3jIaLZyARrntcWNZKH5bYMeS5wSFLuSrydGLsB82SD4/lFmai4AS44gZXLMgou7
+	 CDDuRvv9BD48d5znHhwBIlrrU+qaHJGHHFmB5mEq75axotC5pJUOOh12Jn4buXBBZJ
+	 nkSh/UJGqZByPzyoR65G3Eiv9FDSstoUHyTYXj9akJaXRB1jpC+hXdrK05HaBYe9yr
+	 vplSssi5U5yWw==
+Date: Thu, 17 Dec 2026 11:44:00 +0000
+From: Simon Horman <horms@kernel.org>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Golle <daniel@makrotopia.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
 Subject: Re: [PATCH net v2] net: ethernet: mtk_eth_soc: Free netdevs when
  mtk_add_mac() fails
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179750760411.2339117.14851385347463605250.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 11:40:04 +0000
+Message-ID: <20261217114400.GR192805@horms.kernel.org>
 References: <179696477524.2232737.1081229942572447236@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <179696477524.2232737.1081229942572447236@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,17 +77,12 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Fri, 11 Dec 2026 04:52:55 +0000 you wrote:
+On Fri, Dec 11, 2026 at 04:52:55AM +0000, Alex Guo wrote:
 > mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
 > of_get_ethdev_address() without freeing it, unlike its other error exits,
 > which go through the free_netdev label. In addition, mtk_probe() jumps to
@@ -93,16 +91,40 @@ On Fri, 11 Dec 2026 04:52:55 +0000 you wrote:
 > This happens on every probe deferral, for example when the nvmem cell
 > with the MAC address is not ready yet.
 > 
-> [...]
+> Freeing those net_devices is not enough on its own:
+> 
+> - Each MAC registers a netdevice notifier embedded in its private area,
+>   but only mtk_unreg_dev() unregisters it. The other probe failures that
+>   jump to err_free_dev (IRQ requests, mtk_mdio_init(), which can also
+>   return -EPROBE_DEFER) skip mtk_unreg_dev(), so mtk_free_dev() frees
+>   net_devices whose notifier is still on the netdev chain.
+> - Each MAC has a phylink that points into its net_device and may be
+>   registered as the upstream of an SFP bus, but the driver never calls
+>   phylink_destroy(). Once the net_device is freed, a later SFP event
+>   would write to the freed memory through the stale phylink.
+> 
+> Make the -EPROBE_DEFER exit use the free_netdev label, and clear
+> eth->netdev[id] and eth->mac[id] there so that the device is not freed a
+> second time. Move the notifier unregistration from mtk_unreg_dev() into
+> mtk_free_dev() and destroy the phylink there, so that every path that
+> frees the net_devices, including mtk_remove() through mtk_cleanup(),
+> does both first. In mtk_probe(), jump to err_free_dev when mtk_add_mac()
+> fails.
+> 
+> Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+> ---
+> 
+>     Changes in v2:
+>     - Destroy each MAC's phylink before freeing its net_device; v1 started
+>       freeing the earlier net_devices while their phylink, possibly bound
+>       to an SFP bus, stayed alive (Sashiko review).
+>     - Unregister the netdevice notifiers in mtk_free_dev(), so the other
+>       probe failures that jump to err_free_dev also drop them (Sashiko
+>       review). mtk_add_mac() failures now jump to err_free_dev instead of
+>       err_unreg_netdev.
+>     - v1: https://lore.kernel.org/r/179665778498.1183099.8246812044237467973@gmail.com
 
-Here is the summary with links:
-  - [net,v2] net: ethernet: mtk_eth_soc: Free netdevs when mtk_add_mac() fails
-    https://git.kernel.org/netdev/net-next/c/4b307e743f96
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Simon Horman <horms@kernel.org>
 
 
