@@ -2,108 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE42C606A686
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 19:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804A5606A687
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 19:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VIaAtI4g;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z55WirJx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuFnihBg;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A07v+bFa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kZfuq7u5LKm35IwPjHDE38OFnX4nNLokQEkgUdtbhWw=; b=VIaAtI4g2o4E19
-	4q6lY53kAmUYLDO7e3CEnllS0ZRbepO8JuJnyMG2c0mVKUAtUPDcOlC3eXLQDRqbk9AG89F8LmxPj
-	GST6KvNjSQMRm607F+1oox2kMUBTOB0ei/afhWqArp3J0nyRT3iHptIiecElQ88LkrPK5ITd0ShGQ
-	uEAGTCSSILhjr/kIlvExXptoGf/yVk+TCvz3ReZ73Nz6OxDLIb/2LXjf2DyVOf7roUZHUvZ5Faker
-	DuKl42Ccx5f+3rL6DogoM4r3OyVdOac4B/1Pg5fYSP+rfH0apvUo5PFEjG/Mw9V70ValWUOedoAg8
-	iIKa8qw2D+0A4u2du4MQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=; b=AuFnihBg6IKoowF3LseDz/pehS
+	WVhj130oUFlPC4tW2CT0pZkei2/6i1c6xNsTtUswOjyUGrTH5Mn9pPQW54bzBdH2kJ41vXDj/U9nC
+	bi56y/9BqXLPDg6Lo9tqHB0Nak29Ey+vlcOCEkVPb3/HQMshrl0mlrZRhrGQ6wDJKhPSiS20vyayq
+	AwMVhsdaf5vDj/2U366KTIXoqE8Q1mK1CH7m2TXWMtlEi+NHcyvSvv5iI4huRSqRE3k8Prosg7PBU
+	+Y0sFGsUy5x9onXueJ6OqSQiUQFfMkb23HfpXsTVMfCcXWWF8te0qkTkQQLiD1vkNtsICGhJdDmKu
+	TB9uzifA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHB0-00000000Fr2-1RH4;
-	Thu, 17 Dec 2026 19:30:06 +0000
-Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
+	id 1xeHC8-00000000GMe-0oAB;
+	Thu, 17 Dec 2026 19:31:16 +0000
+Received: from mgamail.intel.com ([198.175.65.21])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHAu-00000000Fkp-41B4
-	for linux-mediatek@lists.infradead.org;
-	Thu, 17 Dec 2026 19:30:04 +0000
-Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c559e9bf774so162353066b.2
-        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 11:30:00 -0800 (PST)
+	id 1xeHC3-00000000GLa-1KWy;
+	Thu, 17 Dec 2026 19:31:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797535799; x=1798140599; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kZfuq7u5LKm35IwPjHDE38OFnX4nNLokQEkgUdtbhWw=;
-        b=Z55WirJxG5RO4sayPW3NWeR9fSvGM3Qb1M3k7PLoGQ1OYXQeWZhifpOBPiwZtcAoGU
-         VQxvLo11tiuxxsT5AuHFYN/ez3MmaTwpaE1c7/vU90wSqk1bHcfu7v8OqjTG3VpLPMGA
-         JpV8zVJ6FhElPN9iPSIH7CaNR4vBJAoFxwR53ZLymoYCSuj7yTUiH2y0RtdOcnM4Fvvr
-         HuqArvOSaWsG0fFv2h8mh5yAOln7BM9bKRKU8ackinG7a2FX7JkG8Wd/1Z6zbP9lJUOA
-         bOcbWhu7eI+OyvqVM6TIwhYnpuwIzEb1Sxq11nW+Y+XLjuNv/exgQCtv1S/B9uOplp0w
-         OWwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535799; x=1798140599;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kZfuq7u5LKm35IwPjHDE38OFnX4nNLokQEkgUdtbhWw=;
-        b=uO7msuTm55Ms5LJfBxCvV2IHe788WkerovPMMODBzDeCOISoOlplcsmUJJqWwRZGgH
-         aCANLnYKdmOjP0DRPwtFwEBSuTkT+zJTv9UwEQaV/rzJQBpaUyX2yNBNtr5qLPwDWIkZ
-         nORjksAvYsnM8UItI+OwyphNSkpUOtRDMwBqHSXQlTQhPkAJqBvbLIkpaKA0yUPTCgv2
-         GItd4DQCT9u5USDOEm0A/w1RGav6797OgTGEOjq4FLkPv81IMTfnMLIaeZCO40BGzDN5
-         cXNZWVfBkc5GkuXNkjAXrZOxR9qfGfL89YzHLW00vtPU8sH0MkhouhWfzHYPp5MFC6pt
-         0whQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlB9EwmNvCg67zFHke86oxzyuYhYnyMAl0JqNpwCmG2/+Sk1b4oHIIQTi13gocGL5GSP39C3KN4l783L4ksw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZZrDfV7po+VEM3IHKdOFdrjUgwus2ijOYDGWswTUr+28UQynl
-	FY5IHjzHlzvoRvDKoyUZtY83qpQer3QwkDAp2f2BL3r551m5giPJO+ke
-X-Gm-Gg: AZFdTZfzc744KHVppRaY76B0XWfu6wQbRv3iVxzgNx5zu37N1P5lJ5E2NqFBe7Zm/Bj
-	r+zvukYOYTXx//XDjZ8viWE1/WJCDQr83yiNPaIlzRJ0uMr6jOqa9Cq+CGutBc2F2jrrnOWSkTo
-	uhXGZv5mDWN0b15gXErcL3t9JekCbaH1VYya/aEP3LSbmcc9StPtRaIXeds8PhELzvHx0g0Vu2D
-	XR71wHAsmuyW1VP1is1sDdD3VRfBA18SXlWsPJgvjclyeO/1DVY1Vu3fXgaOI7gfiEaJgJz63lI
-	AH48tfzkQclaoCFJyN8aXPU+dN7nDJdPEm9QRYMf6s2lJQMjTa2iJ1x1bZ9M9mXFioILVJMaYOB
-	AZ0MeVvIvhPaFP9xhMIdH622MDS+GSaWCDOP1b+AAJNAVHdElj421enMS1S4wfW8LI3Cj1GY+wJ
-	a8lYqJG3wn8OFwPXKY0dhbUKQfUhhurefmEdR5pYVvr/Jwuu62KW+qXlh/GJl89UxBbl3oID2+p
-	NPCFSRqfyYmGQAtf5yyMxx1Tf7fEtHkol+g6vyycfsb3mMvUCweI0P9yjlNwjVmT8lb13cMCp+I
-	mGKgvfL5fq8Ttg/zw8SLUFQl6Px6Af2UUrACIlWLHXBC7n+ptoeyWUKRI6n6iK6VbUh++UypZxW
-	CUT2rP4KzkROSS07MIregsORFvCUapf4P/uJ6ExSwv/Wvt67C+7f3sP3KdYkAeQ==
-X-Received: by 2002:a17:906:4fd3:b0:c50:8ff9:4f40 with SMTP id a640c23a62f3a-c56a3569ed2mr208982566b.11.1797535798614;
-        Thu, 17 Dec 2026 11:29:58 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3276060a12.21.2026.12.17.11.29.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:29:58 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergio Paracuellos <sergio.paracuellos@gmail.com>,
-	"Chester A . Unal" <chester.a.unal@arinc9.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-usb@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH 1/2] usb: xhci: avoid unnecessary ERDP register read when clearing EHB
-Date: Thu, 17 Dec 2026 22:30:25 +0300
-Message-ID: <20261217193026.24565-2-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217193026.24565-1-GermanAizek@yandex.ru>
-References: <20261217193026.24565-1-GermanAizek@yandex.ru>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797535872; x=1829071872;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=;
+  b=A07v+bFalEW+6wZXahYT3SZyICZxFwaZXVF1MPATLZ+9ToJ+7tReZbuG
+   UBA0yCoA4+xZnrn4nrqT+gd8Ms+YsdFgqC1YZxQjy6tjHfmvDLrEES4g2
+   ajLwB1wcjjD2CjFN8InbJ8ENckCLWluH7VNVDXKGXPLY3UElp7AEXxAvF
+   JZJtPrXBYPDLKzICCpqILJUkJhUc4oPrjDt9VO2J8OEChI4AxO6f0N7n2
+   QCopJ4pFw8bQSA3k/M9ew/u+rKDHs32OPeMvdaScMqiIZ/83Xzdz6/eel
+   aYJ29GntFNebWXyclTMvBT6ASgN30G8LdSf8sGlU2fTrn9xBwgTH3lqy6
+   w==;
+X-CSE-ConnectionGUID: RejvqceZRjSKZIOkgNzgXQ==
+X-CSE-MsgGUID: f64k53n0S5iH8nGAFdBIMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6812170"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6812170"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:31:09 -0800
+X-CSE-ConnectionGUID: lnklAXVOQEy5CYmMvMl11Q==
+X-CSE-MsgGUID: iq36iQX3R4mWg2Fex7lfRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17533355"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 17 Dec 2026 11:31:00 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeHBo-00000000OEv-2QWC;
+	Thu, 17 Dec 2026 19:30:56 +0000
+Date: Fri, 18 Dec 2026 03:30:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>,
+	lgirdwood@gmail.com, broonie@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, perex@perex.cz, tiwai@suse.com,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
+ managed vmalloc buffer
+Message-ID: <20261218032344.zVlcjb88-lkp@intel.com>
+References: <20261217000841.23794-2-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217000841.23794-2-iasnezhkov@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_113001_832824_0EC4B3F3 
-X-CRM114-Status: GOOD (  11.56  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261217_113111_435426_F1265428 
+X-CRM114-Status: GOOD (  12.13  )
+X-Spam-Score: -5.4 (-----)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,63 +91,69 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In xhci_update_erst_dequeue(), xhci_read_64(&ir->ir_set->erst_dequeue)
-is currently performed unconditionally at function entry. However, when
-clear_ehb is true, the early-return check ((temp_64 & ERST_PTR_MASK) ==
-(deq & ERST_PTR_MASK) && !clear_ehb) can never trigger and temp_64 is
-immediately overwritten before writing ERDP.
+Hi Ilia,
 
-Skip reading ERDP when clear_ehb is true, avoiding two redundant
-uncached MMIO reads on every xHCI interrupt handler exit.
+kernel test robot noticed the following build errors:
 
-Measured on a Xiaomi Mi Router 3G v1 (MediaTek MT7621, MIPS 1004Kc)
-with a 64 GB USB 3.1 flash drive (SuperSpeed BOT) on top of
-imod-interval-ns=0 (with 6.6.119 xhci-hcd/xhci-mtk-hcd):
-  - Raw sequential read (256 MiB, bs=1M): 107.07 -> 111.87 MB/s
-  - Direct file read (64 MiB, bs=64k):    92.21 -> 98.13 MB/s
-  - Direct file read (16 MiB, bs=4k):     12.51 -> 13.39 MB/s
-  - Direct file write (64 MiB, bs=64k):   17.52 -> 18.54 MB/s
+[auto build test ERROR on broonie-sound/for-next]
+[also build test ERROR on broonie-spi/for-next tiwai-sound/for-next tiwai-sound/for-linus linus/master v7.4-rc7 next-20261217]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- drivers/usb/host/xhci-ring.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Ilia-Snezhkov-via-B4-Relay/ASoC-mediatek-mtk-btcvsd-back-PCM-runtime-with-managed-vmalloc-buffer/20261217-000842
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-next
+patch link:    https://lore.kernel.org/r/20261217000841.23794-2-iasnezhkov%40gmail.com
+patch subject: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with managed vmalloc buffer
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/reproduce)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index ec278a9f9540..3313104ef5ca 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -3048,7 +3048,6 @@ void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
- 	u64 temp_64;
- 	dma_addr_t deq;
- 
--	temp_64 = xhci_read_64(xhci, &ir->ir_set->erst_dequeue);
- 	deq = xhci_trb_virt_to_dma(ir->event_ring->deq_seg,
- 				   ir->event_ring->dequeue);
- 	if (deq == 0)
-@@ -3057,8 +3056,11 @@ void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
- 	 * Per 4.9.4, Software writes to the ERDP register shall always advance
- 	 * the Event Ring Dequeue Pointer value.
- 	 */
--	if ((temp_64 & ERST_PTR_MASK) == (deq & ERST_PTR_MASK) && !clear_ehb)
--		return;
-+	if (!clear_ehb) {
-+		temp_64 = xhci_read_64(xhci, &ir->ir_set->erst_dequeue);
-+		if ((temp_64 & ERST_PTR_MASK) == (deq & ERST_PTR_MASK))
-+			return;
-+	}
- 
- 	/* Update HC event ring dequeue pointer */
- 	temp_64 = ir->event_ring->deq_seg->num & ERST_DESI_MASK;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218032344.zVlcjb88-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> sound/soc/mediatek/common/mtk-btcvsd.c:1258:10: error: 'const struct snd_soc_component_driver' has no member named 'pcm_construct'
+    1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
+         |          ^~~~~~~~~~~~~
+>> sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: error: initialization of 'int (*)(struct snd_soc_component *)' from incompatible pointer type 'int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)' [-Wincompatible-pointer-types]
+    1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
+         |                           ^~~~~~~~~~~~~~~~~~~~~~~~
+   sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: note: (near initialization for 'mtk_btcvsd_snd_platform.fixup_controls')
+   sound/soc/mediatek/common/mtk-btcvsd.c:1247:12: note: 'mtk_btcvsd_pcm_construct' declared here
+    1247 | static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
+         |            ^~~~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +1258 sound/soc/mediatek/common/mtk-btcvsd.c
+
+  1254	
+  1255	static const struct snd_soc_component_driver mtk_btcvsd_snd_platform = {
+  1256		.name		= BTCVSD_SND_NAME,
+  1257		.probe		= mtk_btcvsd_snd_component_probe,
+> 1258		.pcm_construct	= mtk_btcvsd_pcm_construct,
+  1259		.open		= mtk_pcm_btcvsd_open,
+  1260		.close		= mtk_pcm_btcvsd_close,
+  1261		.hw_params	= mtk_pcm_btcvsd_hw_params,
+  1262		.hw_free	= mtk_pcm_btcvsd_hw_free,
+  1263		.prepare	= mtk_pcm_btcvsd_prepare,
+  1264		.trigger	= mtk_pcm_btcvsd_trigger,
+  1265		.pointer	= mtk_pcm_btcvsd_pointer,
+  1266		.copy		= mtk_pcm_btcvsd_copy,
+  1267	};
+  1268	
+
 -- 
-2.55.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
