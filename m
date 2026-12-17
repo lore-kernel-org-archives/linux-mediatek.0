@@ -2,103 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF99C606A323
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 14:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5674F606A683
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 14:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=INVM2ZFj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYctJNQR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=069Fnx24;
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=yoqHkgqH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=; b=INVM2ZFjbd6+ZUfBlUfnKqBbGz
-	+PTQOsk6SGb9h6VlAnzQTzcVIA6ZRGZnEQjWvkvmk9AuInRMZweD2X33aQVUt5C0gtA4lPldUXfQ3
-	TlJZ0umoUdtRQuhH356oqsmciQQoWuM+DHUEVjbU2i3oKZbYumK/Jw4AjNaXWUV9wnHv3RQ29uwyb
-	kIvU6zArsaA5BQtBn8YPomnqdGb4oDc17kcvL/v2lKayZdUnsiSbvgBOIhU7A1DynEuzkYxFv+yiv
-	7Vy0uh7C6rvhocYj7PcNapEXmOqjz5OunoxB/i0GXgLqB3Ulf4pS+X0TTdwQlnW28JsL/IU7EFvhA
-	nuBm17/Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BIa/w0BNDkM7LgMypTNORLj7eq1TNwnCRAFRJCgpxX4=; b=069Fnx24RhccCs
+	9rJo08j4BaRGCFpt+9dAoTJTTaxw+zUDypdIP20b9z9UiKoarvrMo63wKWivlhw+EKzujjLIKJQLZ
+	jlu/taTg38+9RzTPqNNS34DhrgNe0RkKk/EOxRsXL9ujJTlEcLZWPEPACrvlvPAko2JPDOP4IlCxb
+	xSoph8qWkClzbaRZdE2oRVmfQ3bnz6SiCKVcx131KkkXONtkYyJU+PSFNo1XdyXhV7Ih2SZYAqi8q
+	fc+209xbYz7MHhUv06ue0dhfNDdKwp+gqYbplGPSXVtDthLlXduJDmqTY3BEvYHxz81u3bUfEZab8
+	gfP+aDM7cVVbRG3FDcxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC27-0000000Gxwt-1z5B;
-	Thu, 17 Dec 2026 14:00:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeCpI-0000000H7jv-3dOb;
+	Thu, 17 Dec 2026 14:51:24 +0000
+Received: from mail.simonwunderlich.de ([2a01:4f8:c17:e8c0::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC1t-0000000GxoB-3L4B;
-	Thu, 17 Dec 2026 14:00:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2A16F625DA;
-	Thu, 17 Dec 2026 14:00:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797516020;
-	b=jSaGxy+hDwhcRVzcI50y+N4xv+lyT9FJwYAwMn1iLXKoWZX83uFG49tpx9shFL5u04M+
-	 FTNYfXIDLn1iesxXUzBRcHV5ol30c12hXipYNjbbLonkjvrtSMzDLhWaNlZeMtzFGYPoQ
-	 UKP9Lgd2lM5T5KODCv+bURmHOdC/P2MPv7v4Hp1ENBXEv+pSJ0DC+iN0221t+5cgrrBYQ
-	 JjuDpuiX/B6IQqYdPqktO9Sf1CYXg5BGJ9RtQRcaQ7N2xnE7uTgebArdrk8QLkGYsVSzB
-	 ZI3tAMe15rnn811FE3yqC8xNsaOM+BudHfJClkzf9z297e0HSRfhmxaOaQCXd9LGbkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797516020;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=;
-	b=tVlEohcbhZsr6dV9jYaz/WYQkUbUMl92hzxaD3sYV78uddQSLNsGxLprUn17Zil9Lhwd
-	 XfYU8YdR/rlSfsnRy7YwoBE/Q5xkDvT1Us59+v9iA77TeQozRM/UqdSPImfJiROv5DdUu
-	 UORWpC3p39X2BxJ3Oq9x2zdGCjwrmBufyZk/LL28bH1R4BU65yb3z/QtxTkjS7iw90bK7
-	 8BQXOMNkNWtxSVh+6N+BaNe/y4eowPXvoYQgu8ni5Uw/ySEKp+da/0naGBbikeh9+PeEr
-	 rsD247LCzDrH8k9R9cCj+xgHtcoVUjDnWflHvC/wQK+qshJ2GS5sJGzY9oJ6dWkqWGQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A7231F01566;
-	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516020;
-	bh=H1ZUrF9IVdbVgbblpTigipjrMKcx97HCORQiQhhS6as=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=HYctJNQR/VlbeXYqnLm+kyFlz0f5sJ9O3T8v3f88OybS8BFwvgDolchG7mAos02lz
-	 9eRo1CwzqNUNBcn1Dhk+NfQyLExkcmlAba/L1fGoP37s3zJz6X0bvdXS215Fe5RAsl
-	 f4W6GRpDuX40HvB+PRxeBiudpidKjHygQ566EhkgbfybVTLfUMWEjyANQOxSHC1meZ
-	 llF6yx2RPPL0qLdkBCTbCxJLCqk1z88J+WftTSpO+k/HQcslAx3y0xpulRWQIyKeOT
-	 Svshw97hPJ4L5Tm4mGGAQNn2M1PlWaIPKM4SCzadPwpG4TeHLdS0HH4CAgoUR2AVQ9
-	 wAYOh5EOtx02w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B2D1B54D03;
-	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: perex@perex.cz, tiwai@suse.com, lgirdwood@gmail.com, broonie@kernel.org
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- phone-devel@vger.kernel.org
-Subject: [PATCH v2 2/3] ASoC: mediatek: mtk-btcvsd: drop misleading
- SNDRV_PCM_INFO_MMAP
-Date: Thu, 17 Dec 2026 14:00:19 +0000
-Message-Id: <20261217140017.38344-3-iasnezhkov@gmail.com>
-In-Reply-To: <20261217140017.38344-1-iasnezhkov@gmail.com>
-References: <20261217140017.38344-1-iasnezhkov@gmail.com>
+	id 1xeCpD-0000000H7fg-3bKO;
+	Thu, 17 Dec 2026 14:51:21 +0000
+Received: by mail.simonwunderlich.de (Postfix) id BEE56FA0B2;
+	Thu, 17 Dec 2026 15:51:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1797519075;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BIa/w0BNDkM7LgMypTNORLj7eq1TNwnCRAFRJCgpxX4=;
+	b=yoqHkgqHzlCk/8Lbubuht0nqsKdXuWL7rw5ng5ceHG4fmO1q08L+QOmJpeGZGsbP2scl6+
+	JBK8wcviosVGR2B9eQZmgrRM+bJT3gfVAljFxfG97aBNprDQigoNx77w6f972esJpWXCWY
+	GqMgyHlNvzSL5vx6aRXgOAQqRlIdeUkMPBgQkkkVWRufiRTE1eCv4lEh8ybz2mt03axymu
+	u/qyffe4sfrBq49fBIEbkPGIsVj2C3u+sIJ2zEaYVtbVF+RWCzD7TJL7zWD3Mx1GPBTh5D
+	K0Qh/6GJ9l5KgF8v2+gi5UMj8UjPWzUvYNzgzbDGNTHZsm+7e344NnAynnGIQg==
+From: Benjamin Koerner <bk@simonwunderlich.de>
+Date: Thu, 17 Dec 2026 15:50:21 +0100
+Subject: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
+ reusable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516017; l=1805;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=JaiVOrz9bbAp62aG+lyhgaFF4AD0WeO5OBUGYF/WvJo=;
- b=byacssa++tNqFW9yeq1O/JViMUI+gkOjeKDxKQfBdBUaFVv4t6iX/j5SubW4aqf1PsBMEEWht
- jIi0rszaANuBX+gqbVQJZdIOhbuaS7VLgkfF4eY+wu70ZMu3QQq59Vr
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+In-Reply-To: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jeff Johnson <jjohnson@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
+ sw@simonwunderlich.de, se@simonwunderlich.de, 
+ Benjamin Koerner <bk@simonwunderlich.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797519058; l=9320;
+ i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
+ bh=XKRC894t+IYnneK9hqphJgLwmZ8phxFnppg7TE6AjDc=;
+ b=uXSHYtCIKSE2HqTMn8JsiHWlZLD1rja1d707n642z1ciDlTLueoubqYKY6dnYpUqq2qk/yHRZ
+ Xv7w8EgooDrCtgz2vfTM7NnVlN1EsIyXj5fhQujsaei8/CYDum6RuHA
+X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
+ pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_065120_247836_2198572A 
+X-CRM114-Status: GOOD (  19.70  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,65 +87,298 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: iasnezhkov@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+To be able to reuse the TLV-based spectrum capture format used for the
+spectral scan feature of ath wifi driver family, move definitions to a
+common header file and replace ath-specific naming.
 
-mtk-btcvsd transfers encoded CVSD/mSBC packets exclusively through .copy
-into its internal SRAM-fed buffers and never allocates a PCM DMA buffer
-(runtime->dma_area remains NULL and neither .mmap nor .page is
-implemented).
+Generated with following coccinelle semantic patch:
 
-Advertising SNDRV_PCM_INFO_MMAP together with assigning
-runtime->dma_bytes in mtk_pcm_btcvsd_hw_params() allows mmap() to pass
-snd_pcm_mmap_data() validation and then trigger
-WARN_ON_ONCE(!runtime->dma_area) and SIGBUS on first page fault.
+	@@
+	@@
+	- struct fft_sample_tlv
+	+ struct spectrum_capture_tlv
+	@@
+	@@
+	- enum ath_fft_sample_type
+	+ enum spectrum_capture_type
 
-Drop SNDRV_PCM_INFO_MMAP from mtk_btcvsd_hardware and remove the unused
-runtime->dma_bytes assignment in mtk_pcm_btcvsd_hw_params().
+Moving the enum and struct definitions into their own header file was
+added on top manually.
 
-Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+No functional changes.
+
+Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
 ---
-Found and drafted with an AI coding assistant while bringing up MT6789.
+ MAINTAINERS                                      |  2 ++
+ drivers/net/wireless/ath/ath10k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath11k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath9k/common-spectral.c | 14 +++++------
+ drivers/net/wireless/ath/ath9k/debug.h           |  2 +-
+ drivers/net/wireless/ath/spectral_common.h       | 31 +++++-------------------
+ include/net/spectrum.h                           | 30 +++++++++++++++++++++++
+ 7 files changed, 50 insertions(+), 37 deletions(-)
 
- sound/soc/mediatek/common/mtk-btcvsd.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
-index 19329dd..f0f1a6e 100644
---- a/sound/soc/mediatek/common/mtk-btcvsd.c
-+++ b/sound/soc/mediatek/common/mtk-btcvsd.c
-@@ -850,8 +850,7 @@ static struct mtk_btcvsd_snd_stream *get_bt_stream
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..ceb760f54386 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19608,6 +19609,7 @@ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
+ X:	include/net/netfilter/
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	include/uapi/linux/netfilter*
+ X:	include/uapi/linux/netfilter/
+diff --git a/drivers/net/wireless/ath/ath10k/spectral.c b/drivers/net/wireless/ath/ath10k/spectral.c
+index 2240994390ed..5616c9c3d149 100644
+--- a/drivers/net/wireless/ath/ath10k/spectral.c
++++ b/drivers/net/wireless/ath/ath10k/spectral.c
+@@ -9,7 +9,7 @@
+ #include "wmi-ops.h"
  
- /* pcm ops */
- static const struct snd_pcm_hardware mtk_btcvsd_hardware = {
--	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
--		 SNDRV_PCM_INFO_RESUME),
-+	.info = (SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_RESUME),
- 	.formats = SNDRV_PCM_FMTBIT_S16_LE,
- 	.buffer_bytes_max = 24 * 1024,
- 	.period_bytes_max = 24 * 1024,
-@@ -909,7 +908,6 @@ static int mtk_pcm_btcvsd_hw_params(struct snd_soc_component *component,
+ static void send_fft_sample(struct ath10k *ar,
+-			    const struct fft_sample_tlv *fft_sample_tlv)
++			    const struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 
+@@ -82,7 +82,7 @@ int ath10k_spectral_process_fft(struct ath10k *ar,
+ 	reg0 = __le32_to_cpu(fftr->reg0);
+ 	reg1 = __le32_to_cpu(fftr->reg1);
+ 
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + bin_len;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + bin_len;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH10K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
+index 03af39071839..b69a85ee0b36 100644
+--- a/drivers/net/wireless/ath/ath11k/spectral.c
++++ b/drivers/net/wireless/ath/ath11k/spectral.c
+@@ -646,7 +646,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
  		return -EINVAL;
  	}
  
--	substream->runtime->dma_bytes = params_buffer_bytes(hw_params);
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + num_bins;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + num_bins;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH11K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+@@ -686,7 +686,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
+ 
+ 	if (ar->spectral.rfs_scan)
+ 		relay_write(ar->spectral.rfs_scan, fft_sample,
+-			    length + sizeof(struct fft_sample_tlv));
++			    length + sizeof(struct spectrum_capture_tlv));
+ 
  	return 0;
  }
+diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
+index 5c8a6a120cb0..8d273f3cb651 100644
+--- a/drivers/net/wireless/ath/ath9k/common-spectral.c
++++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
+@@ -27,7 +27,7 @@ static s8 fix_rssi_inv_only(u8 rssi_val)
+ }
  
+ static void ath_debug_send_fft_sample(struct ath_spec_scan_priv *spec_priv,
+-				      struct fft_sample_tlv *fft_sample_tlv)
++				      struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 	if (!spec_priv->rfs_chan_spec_scan)
+@@ -138,14 +138,14 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	struct ath_common *common = ath9k_hw_common(spec_priv->ah);
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath_ht20_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int i = 0;
+ 	int ret = 0;
+ 	int dc_pos = SPECTRAL_HT20_NUM_BINS / 2;
+ 	u16 magnitude, tmp_mag, length;
+ 	u8 max_index, bitmap_w, max_exp;
+ 
+-	length = sizeof(fft_sample_20) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_20) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_20.tlv.type = ATH_FFT_SAMPLE_HT20;
+ 	fft_sample_20.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_20.freq = __cpu_to_be16(freq);
+@@ -225,7 +225,7 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_20;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_20;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+@@ -243,7 +243,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath9k_hw_cal_data *caldata = ah->caldata;
+ 	struct ath_ht20_40_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int dc_pos = SPECTRAL_HT20_40_NUM_BINS / 2;
+ 	int i = 0;
+ 	int ret = 0;
+@@ -259,7 +259,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	else
+ 		ext_nf = ATH_DEFAULT_NOISE_FLOOR;
+ 
+-	length = sizeof(fft_sample_40) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_40) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_40.tlv.type = ATH_FFT_SAMPLE_HT20_40;
+ 	fft_sample_40.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_40.freq = __cpu_to_be16(freq);
+@@ -402,7 +402,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_40;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_40;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/debug.h b/drivers/net/wireless/ath/ath9k/debug.h
+index 804e2a0a0c20..b7f051a42a6b 100644
+--- a/drivers/net/wireless/ath/ath9k/debug.h
++++ b/drivers/net/wireless/ath/ath9k/debug.h
+@@ -22,7 +22,7 @@
+ 
+ struct ath_txq;
+ struct ath_buf;
+-struct fft_sample_tlv;
++struct spectrum_capture_tlv;
+ 
+ #ifdef CONFIG_ATH9K_DEBUGFS
+ #define TX_STAT_INC(sc, q, c)	 do { (sc)->debug.stats.txstats[q].c++; } while (0)
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb0..80eb958a851a 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -17,6 +17,8 @@
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
+ 
++#include <net/spectrum.h>
++
+ #define SPECTRAL_HT20_NUM_BINS		56
+ #define SPECTRAL_HT20_40_NUM_BINS		128
+ 
+@@ -25,29 +27,8 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
+ 
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 max_exp;
+ 
+@@ -65,7 +46,7 @@ struct fft_sample_ht20 {
+ } __packed;
+ 
+ struct fft_sample_ht20_40 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 channel_type;
+ 	__be16 freq;
+@@ -93,7 +74,7 @@ struct fft_sample_ht20_40 {
+ } __packed;
+ 
+ struct fft_sample_ath10k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	__be16 freq1;
+ 	__be16 freq2;
+@@ -112,7 +93,7 @@ struct fft_sample_ath10k {
+ } __packed;
+ 
+ struct fft_sample_ath11k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	s8 max_index;
+ 	u8 max_exp;
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 000000000000..5072d091ae2a
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: ISC */
++
++#ifndef _NET_SPECTRUM
++#define _NET_SPECTRUM
++
++#include <linux/compiler_attributes.h>
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
++
++#endif /* _NET_SPECTRUM */
+
 -- 
-2.54.0 (Apple Git-157)
-
-
+2.47.3
 
 
