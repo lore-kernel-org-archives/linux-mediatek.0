@@ -2,102 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4574606A33B
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 18:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7A4606A323
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 19:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Be+E18fq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mTLuarK+;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHSdbwhL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=; b=Be+E18fqPF0K1tNze/HtVdLpsn
-	faNT9aB45TiSfBfjAyiAPKXOhRtBcmJIgDdt8Pjoq+Ef25jC+tQRVMyGoQjQUAx3/len+hJZ74MDS
-	FfLthoFT8lKSyCt2utkYjzu60lCna5uQFQ6F6GQECwJaH9POm0ACl7S9mvgi5zv/R1y7sHWhhsrUs
-	GbezaJorUWtiqLKg6JW0+KNYP9Te6duqfoz53w/Ahej1PiRMkjJ7VYku2dK24WITiclepvY+ZIyNA
-	tJjFxmGGAUohim/6tHcMQjZJ+2wDnNOAemZpF5rDNX5n6GBlRUu5q3m9dVKj5KAgVwMWzu5XFtnZf
-	e7Vx7B5A==;
+	bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=; b=mTLuarK+XHou/94bOZ0SgztxXN
+	d0lIP5ejSD3w2njwsTAawodb2AyKnVKf1AwQurVtzepEhi7M8Ub6xjWKkr4XZ3328T5R7c/YwvC0+
+	ivvjR3A65/3UYTvh5bssvnehBM+AKpQPhsPSJM69E3XMn8ofHGwAIuIMDbTzd7K6bPmPAQ4MEG9wr
+	a5xJwIcN4TYjDzLtSyRhpX8NtPjYt8hGqSwayoYCojDowodK3jGMQNVt4ZZLCHpgF7/FDxgYmytmC
+	YjxBUNpX1z3FeqbJ+Y7omM0GGR0ehp+kEw1y4oKkLAl/8MxBvOUGGuA8mqbQwKwi1v/Mt6RDF1qWP
+	FU6lvSZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeG80-000000004us-214O;
-	Thu, 17 Dec 2026 18:22:56 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeHAz-00000000Fpf-0kj0;
+	Thu, 17 Dec 2026 19:30:05 +0000
+Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeG7y-000000004tW-1Xyv;
-	Thu, 17 Dec 2026 18:22:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B8976405D3;
-	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759F51F000D9;
-	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531773;
-	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MU21k3Ir1aP7TnIphRPgXndtKSFhllVIhdMg31wZf+GLKatJFSEvVRB5IUYRuWM3O
-	 eHyJmA/rRsp3pdevyHpr6tWEnkTDrAC42RdpWeUS7m79XbtnYJN0vuaj6dz6EqmgI1
-	 nuNfRU5mxPxeSZ8YwUS6IUqPNOgb76Filu5qnIfwCaZr9Yv/6R58NeAO5cBw70fCbK
-	 gl6TXyF7iwLhRdaiNvDjd73G9ue5PyGOdjqfsEBqGQWQ8SQHePSABVERKad8DwQ+rm
-	 EwP+Ih5z50Y8ZAQqDUoamsbWsXRY0qdb99o/O4rvX3YYXpxVVA+nVMY7Il9V5Ibeiv
-	 o1q813b6lMF4A==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 8283A38FC7EE; Thu, 17 Dec 2026 18:22:50 +0000 (GMT)
-Date: Thu, 17 Dec 2026 18:22:50 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	id 1xeHAu-00000000Fkn-3zaL
+	for linux-mediatek@lists.infradead.org;
+	Thu, 17 Dec 2026 19:30:04 +0000
+Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso1444334a12.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 11:29:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797535798; x=1798140598; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=;
+        b=WHSdbwhLgOCekgK1bSdJ/hJZLHI3GVp9j1sjByE9Un/j9l7khNN7SY4Wc9HXziJbho
+         Vy3ed6TH8sS+S8BcRnmU/RlOABScHK85/GgzaExw9+gqDil1gBt94o1kVi2cZPxvP/st
+         lzkGdVSrT7pIIQwcdFj7YwYZxfAfD4f+aHP3Fb5jqUku0nflzIXGlijBmKgXogkE07bh
+         BMB8W1crC5NqeIoBzyannWC0EVNRcM/3XKn1OJ0knwHnerKxTgW3Zz+JiNwjLcU2RGLQ
+         seE2/3VguEnR+aXtHGTaf+AJuDuKhrA1nlh017uR7Z+lRZf4f0dhSY7fnngrhyaw4yXg
+         BmRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797535798; x=1798140598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=;
+        b=TUdBInulaqeZkUNYh9+Oo7YGUVSeRN+9IC2QS6W7JSADSqEQMK+p4sV7TbQtGxxvGI
+         +g8HadQTrlgj+8ee6cx77n47XGp3m/AGq70gFdg/PLLNPEgpCCB/mPfK8fqL7QUvI6sx
+         AqTsA3+mGWlcKmL1fSP1Xozxp4hpYuIr/4sYwxgB2FFiYGqiQ9nj9op7UduRQqOI0R/L
+         Bx7YzyChlxiRxRHmoilgiYduHnAmLaNF6GTbay/LsM7ozTc2r038iw5+Adt/Z2A9o8/K
+         fif8gillwFIZPpfa+ePn6pd2c4WlI/m1R5buskMhgsky6qAJBCehqVDx12rGPeR7LC8y
+         kTsA==
+X-Forwarded-Encrypted: i=1; AL+hErHLqstnrhtJY4vgR1cxMGf7p63JPu7wvv4rA10S2hIw0SZKCy7RvQheXs187KSKY3T58EVzhk/0xBRxuywhTQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEqfilhz0mM5QB7bhonvwaH9+X/to+JM2/vTR2wLHzBu07MA7E8
+	6OblSOCV8k5E9iBone/zu78H4UBoHPgaWV5sCNt3SNFhkxZa2JaIi0ii
+X-Gm-Gg: AZFdTZee5sL9jTJ/e+O+keZqgfCIaPp75XB16upfLOPI3BYZx9kobg7bqa9fsjUQwL9
+	bfIJOtdW5SI3gK/asqhTiIIvvg0fKwqK/Uvme6FzfnuwyMa0WyhhIzmJwz8srko/JLPoaL1Ev2X
+	tz3H2bm2Wf30lH3UhZ8KSWz/DSPy5+HCB7/6kBIDrP18EKnHnURI2aXArj3wzQbmkWORvIMlk6p
+	GcffugF6PUDXeYPrpF6TDdMBwJieejA3H16DKMUWVrntsnjn3JF51sysFzuN71kGQGuefef9K9Z
+	tWn59CJYFjg2DFsYD11mF3vrS8qlekNsOOwSIe7q36qbq7Lcncc+L15VsLnxLEBFt9FIa3w29vt
+	M1BM5rE/zDV5oPEPyIr5rRydkcXR+Pm3v94bhjRUSavspSH5M3FcZlNzMyk0gATyIF4BQCaXoDU
+	sncMw5qij2WdGhBH4WwZReliT4gL36CwpDCKb0ipArXHfyHAPpTgEjAeqXupW1xiqkqYt9VftPz
+	/umZXFTOQICDWBRP/VFPdgn+3OqFS/DK9jlRSFiDuXBZNdyepsemcmWeTcm/2a1deGvd8dT8+QU
+	efgyCFux1+164qHmcBch2zcLV44jBEoEmEMRTAUob4xcc0Vlh2xeNH5QzuYhjLbxbH7X+06IkTJ
+	ShB/cTiAw4kNGgRadjHdWjp7UL0nLD5zu2qDBgrjss7dD5tfIj2FfBj0XXUO+mF40QMCS0xssG2
+	Bptih0/Ys=
+X-Received: by 2002:a05:6402:1e93:b0:6bd:304c:688f with SMTP id 4fb4d7f45d1cf-6cb3548300amr1819828a12.8.1797535797584;
+        Thu, 17 Dec 2026 11:29:57 -0800 (PST)
+Received: from devuan.lan ([46.8.7.52])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3276060a12.21.2026.12.17.11.29.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:29:57 -0800 (PST)
+From: Herman Semenoff <germanaizek0@gmail.com>
+X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	"Chester A . Unal" <chester.a.unal@arinc9.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
- cycles when relevant
-Message-ID: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
- <878q1nddxf.fsf@bootlin.com>
+	linux-usb@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Herman Semenoff <GermanAizek@yandex.ru>
+Subject: [PATCH 0/2] usb: xhci / MT7621: optimize USB 3.0 throughput and latency
+Date: Thu, 17 Dec 2026 22:30:24 +0300
+Message-ID: <20261217193026.24565-1-GermanAizek@yandex.ru>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="khxZv6B6daAeNJ1a"
-Content-Disposition: inline
-In-Reply-To: <878q1nddxf.fsf@bootlin.com>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_113001_871584_A22517FC 
+X-CRM114-Status: UNSURE (   6.62  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,43 +114,44 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series optimizes USB 3.0 (xHCI) throughput and latency on MediaTek
+MT7621 SoCs without changing compilation flags, disabling features, or
+altering block device max_sectors:
 
---khxZv6B6daAeNJ1a
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+1. Avoid two redundant uncached MMIO reads of the ERDP register in
+   xhci_update_erst_dequeue() whenever clear_ehb is true (every xHCI
+   interrupt handler exit).
+2. Set imod-interval-ns = <0> on the MT7621 xHCI DT node, eliminating
+   the 40 us hardware interrupt moderation delay per IRQ (due to MTK's
+   8x IMOD tick) that stalls synchronous USB 3.0 Mass Storage (BOT)
+   command/data/status phases.
 
-On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
+Tested on a Xiaomi Mi Router 3G v1 (MT7621) with a 64 GB USB 3.1 flash
+drive (SuperSpeed BOT, O_DIRECT):
+  - Raw sequential read (256 MiB, bs=1M): 103.16 -> 114.41 MB/s (+10.9%)
+  - Direct file read (256 MiB, bs=1M):    111.30 -> 116.93 MB/s (+5.1%)
+  - Direct file read (64 MiB, bs=64k):     59.83 ->  98.13 MB/s (+64.0%)
+  - Direct file read (16 MiB, bs=4k):       8.76 ->  13.39 MB/s (+52.9%)
+  - Direct file write (256 MiB, bs=1M):    58.61 ->  77.16 MB/s (+31.6%, 1st run)
+  - Direct file write (64 MiB, bs=64k):    12.20 ->  19.65 MB/s (+61.1%, 1st run)
 
-> > Please do not stack serieses on top of of each other like this,
-> > especially not enormous ones like this.  It makes it far too difficult
-> > to track what is going on.
+Herman Semenoff (2):
+  usb: xhci: avoid unnecessary ERDP register read when clearing EHB
+  MIPS: dts: ralink: mt7621: set xHCI imod-interval-ns to 0
 
-> These were marked RFC, I didn't thought you would try to apply them, I
-> instead wanted to show off what was going on since it is a pretty
-> impacting series.
+ arch/mips/boot/dts/ralink/mt7621.dtsi | 2 ++
+ drivers/usb/host/xhci-ring.c          | 8 +++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-I track everything with b4 review which works with things in git, and
-frankly so many people are sending things in various states which can't
-be applied that I'm just getting incredibly frustrated with the whole
-idea anyway independently of any given series.
+-- 
+2.55.0
 
---khxZv6B6daAeNJ1a
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayQodgAKCRAv73Ows9A4
-iV1oAQDCroVCUwJ3KuGUNvco7OCrciWhZlmZ8nilmAa4+7pc8AEAuhlYoxwSrh4O
-TrZenGiKrHQ1pDxJf8BJNzNyOJ6UwA0=
-=PksW
------END PGP SIGNATURE-----
-
---khxZv6B6daAeNJ1a--
 
