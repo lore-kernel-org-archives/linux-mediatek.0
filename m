@@ -2,92 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAC6606A323
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 13:58:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3951A606A69D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 14:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KEHyrfbA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o00SGTrY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlUaKSiT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=; b=KEHyrfbAt8tEXG
-	PgkcU7x02QVW24WaOdpNU6hy+/DpPC5wCUmEFXwk8jXWYKDx+hOB4W3NYxjs5FjkPDpCHPc/DhbjC
-	MJwbjQUGJd58uwAxGy/ZJ0r1VcJwz0kG920DPtOx62ojT0WbMLKuQmaHarKPZHMeMKRRvkU/JlQoS
-	9zOqpNWkyw4ADty2swXj0jH65xr5w+npi68B5LPmIOX23mkAiIQsEPkpRZH6lCHRKaYLRHFkgP35y
-	qrCU5EO0Nz4l4+LvWYCZNJWfYS8LLJNpprZEBJDmhkjHpaugl2ZkQYdTgR5rED97kxDpNVdXuE3VU
-	Eh6WzetTYikxEhBZ68jg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=; b=o00SGTrY68fPj6pwPq/GPtDn7D
+	Fc5HIA/kjeuQMSQrJ4nBKE8t/GLgKWxOnqWg9H1vZ5Wf3Lu3nKqaUd8LsHpyrm2hgNQVAC09rmjAf
+	nQUjmWq6waYBRSqgL8dAjQoFL3f9E3XEQADvzVE+0XwFX6epM5ViIb989CCh5zGp5d/Plb0M9tZVI
+	+5nuwDw4k8p+S7SnO9RBhZ/PjrPAKev2uWMxByBtJrq0ISP5Ev4FrcpLWUZC/3C3RJbLLY9L0iWz5
+	E6JorLJsknFlqqFyfesRHN6zYRghzlpPgEEMQRHJxFT1V2XEkR0+VDgqvQLzfNG3T+szNv/Ul8nr8
+	GV/+o0zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC05-0000000GxOq-0uUA;
-	Thu, 17 Dec 2026 13:58:29 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeC1t-0000000GxoX-3n23;
+	Thu, 17 Dec 2026 14:00:21 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC02-0000000GxMa-2azE;
-	Thu, 17 Dec 2026 13:58:27 +0000
+	id 1xeC1s-0000000Gxnh-3Erp;
+	Thu, 17 Dec 2026 14:00:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E88F86252C;
-	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
-	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6E52643650;
+	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797516020;
+	b=kwx4E5htfLcVNd+/ss5fa8vMFV+ekQ9kgcWUYjXgV1r8aFqGED9WKMVyDeCfA17/AM/Q
+	 q4GXwc5c1mWcDBBHXK10WUKatkV5S7D0749mnwV/mPB86I8Bs99/9rhNaR2JJF32EMAYo
+	 0+vPHIGXXDPw56Uu1MmSwxZYRS9vDardPQ1KkROWLFBxNVM7EVCgp5pkMSrsS5qxAnP1Q
+	 zHhUq8Pv9d92OsB5X2xy5IeHz6tj1QTQYB/QNLcb+aoxjFrikww+1O919Oz9z/t8/trxj
+	 XN6MNWHHaXqMKKTmKPdPKSzR0UBNij1LeWBfAtmMHguY5VZsMlWqr3of5s9pGBGbnBA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797516020;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=;
+	b=3hYhSjyg1IbsQ2yjcQEOUfLThmH1yChH6x9BqRDVL8+aKVDvX3tsPNhKAKAAjDDgJRfS
+	 1boGqP89rT6TPqfvT6gehHRj7F8XLRipfvRoL3rpGT17e7qZtGsfFXfXfTAqchag6w10Y
+	 8FEmRtlolDq5mjkZbz52GOulFHnWM8oqzHhez3pZOKJ9gso+EBt5JopVx5oyMrOGRyt+J
+	 df6jTDauWLndhMyMtCentbITN4CNkXEWEIz0aSKk5n3hwpUx66aZgVpK5fHgozFLRszr8
+	 dMRNtMOuz1FrqoAqcWjTK0jEuyqcG3PUyYvzNiYfZz3wIgU3mLBYPcFFJjbrnY3efTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B35AB1F00936;
+	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515905;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
-	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
-	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
-	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
-	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
-	 ZvbLufgHh8cxw==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
- Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
- Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
- Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
- Frank Li <Frank.Li@kernel.org>, 
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, 
- Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
- Jake Oshins <jakeo@microsoft.com>, 
- Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
- Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
- Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
- Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
- Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
- Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
- Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
- Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
- Sunil Muthuswamy <sunilmut@microsoft.com>, 
- Szymon Durawa <szymon.durawa@linux.intel.com>, 
- Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
- Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
- bounds issues
-Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
-Date: Thu, 17 Dec 2026 19:28:08 +0530
+	s=k20260515; t=1797516020;
+	bh=QT6/P/5wb9NA9IOS0an+45H+8ZmJgTe2ep/D9nk3NW0=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=RlUaKSiTOMCzB+j8n0NiErKg657IYL8JJAYqRfIho56/o2N0wo5vS8foOVP58JDra
+	 /ddWbRjTNvzmIuxRu0iebiQx1OmPTNnFk7TofuYlM4pylIQy7ufXsR0GaWtjr0HLaC
+	 0ka18jgzGySNp02Y+qy+L4xuC/bEJbQBiMvAf5sHk/k7Hd2SpVsX5yYXl5SX3dZzRK
+	 11zVmmKYZg2yPe/KHynQ+5QlDQ5hINJVT5MJVHfmydfWN+0RZHKV0oaYm9u4izC4VA
+	 Wtqp5gZJzqIP7+2M4uFZoGR9SdHvCSaGVIyAgQDzgmuUjJ2SqpOJ1NBnf5CmClRkob
+	 tkqaJAxr2++BA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4432A54CE7;
+	Thu, 17 Dec 2026 14:00:19 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: perex@perex.cz, tiwai@suse.com, lgirdwood@gmail.com, broonie@kernel.org
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org
+Subject: [PATCH v2 0/3] ALSA: pcm / ASoC: mtk-btcvsd: guard NULL dma_area
+ silence and close IRQ race
+Date: Thu, 17 Dec 2026 14:00:17 +0000
+Message-Id: <20261217140017.38344-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516017; l=2410;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=m6P3jh4sRzgZpB+ep14WYSt7/ZKEmFp6ES1F8218fx8=;
+ b=bs9kqf0uQN9fG6cI21u4Y5cOkRnELwda/FJi6FiwupsKyo0FkiMTRFIhBP7Y+LsJbIRc7GId4
+ ZkPxkFHePUxAbVNyTDNK1qzAdPbObwGLIGrh75N/Dlli1eLaZp5aHmO
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,99 +106,68 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: iasnezhkov@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This three-patch series fixes a NULL runtime->dma_area dereference in
+ALSA PCM silence handling triggered by mtk-btcvsd during Bluetooth SCO
+voice calls, cleans up mtk-btcvsd's misleading MMAP advertisement, and
+closes a close()-vs-IRQ race in mtk-btcvsd:
 
-On Fri, 11 Dec 2026 16:26:09 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
-> teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
-> controller drivers.
-> 
-> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-> Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
-> Cc: Allen Hubbe <allenbh@gmail.com>
-> Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
-> Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
-> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Dave Jiang <dave.jiang@intel.com>
-> Cc: Dexuan Cui <decui@microsoft.com>
-> Cc: Frank Li <Frank.Li@kernel.org>
-> Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
-> Cc: Haiyang Zhang <haiyangz@microsoft.com>
-> Cc: Heiko Stuebner <heiko@sntech.de>
-> Cc: Honghui Zhang <honghui.zhang@mediatek.com>
-> Cc: imx@lists.linux.dev
-> Cc: Jake Oshins <jakeo@microsoft.com>
-> Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-> Cc: Jingoo Han <jingoohan1@gmail.com>
-> Cc: Jon Derrick <jonathan.derrick@intel.com>
-> Cc: Jon Mason <jdmason@kudzu.us>
-> Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
-> Cc: Keith Busch <kbusch@kernel.org>
-> Cc: Kishon Vijay Abraham I <kishon@kernel.org>
-> Cc: Koichiro Den <den@valinux.co.jp>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-hyperv@vger.kernel.org
-> Cc: linux-mediatek@lists.infradead.org
-> Cc: linux-pci@vger.kernel.org
-> Cc: linux-rockchip@lists.infradead.org
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: Manivannan Sadhasivam <mani@kernel.org>
-> Cc: Marc Zyngier <maz@kernel.org>
-> Cc: Mark Kettenis <kettenis@openbsd.org>
-> Cc: Matthias Brugger <matthias.bgg@gmail.com>
-> Cc: Michael Kelley <mhklinux@outlook.com>
-> Cc: Minghuan Lian <minghuan.Lian@nxp.com>
-> Cc: Mingkai Hu <mingkai.hu@nxp.com>
-> Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
-> Cc: ntb@lists.linux.dev
-> Cc: Peter Geis <pgwipeout@gmail.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Roy Zang <roy.zang@nxp.com>
-> Cc: Ryder Lee <ryder.lee@mediatek.com>
-> Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> Cc: Simon Xue <xxm@rock-chips.com>
-> Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
-> Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
-> Cc: Van Tassell <Eric.VanTassell@amd.com>
-> Cc: Wei Huang <wei.huang2@amd.com>
-> Cc: Wei Liu <wei.liu@kernel.org>
-> Cc: Ye Bin <yebin10@huawei.com>
-> 
-> [...]
+1. Guard ALSA PCM silence paths (snd_pcm_playback_silence(),
+   __snd_pcm_lib_xfer(), and fill_silence()) when a .copy-only driver
+   provides neither .fill_silence nor runtime->dma_area.
+2. Drop SNDRV_PCM_INFO_MMAP and the stale runtime->dma_bytes assignment
+   from mtk-btcvsd since it transfers encoded CVSD/mSBC packets solely
+   through .copy without a DMA ring buffer.
+3. Call synchronize_irq(bt->irq_id) in mtk_pcm_btcvsd_close() before
+   clearing bt_stream->substream so closing one stream while the peer
+   stream stays active cannot race with an in-flight ISR.
 
-Applied, thanks!
+Patch 1 targets ALSA core (sound/core/pcm_lib.c) and has no build
+dependency on patches 2-3 (sound/soc/mediatek/common/mtk-btcvsd.c), so
+they can be applied independently to sound and ASoC trees if preferred.
 
-[02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
-        commit: 5389d5aca3a40d278e101b84ea9f59f86ddfc629
-[04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
-        commit: 1f46854a35a93f0722c7f8937a4e92f0030b8539
-[05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
-        commit: e6d1f3449423ecf9d2e86f909754ff8bd35b1334
-[08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
-        commit: ea1523b95aef84076fcd674a6254cfa2626ba1fe
-[10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
-        commit: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
-[11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
-        commit: 051f418924f472ff800425829889f63ad4fec694
-[12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-        commit: 73337f2518143ade25f94c63b4329fe2f1f31d45
+Changes in v2:
+- Replaced v1's dummy SNDRV_DMA_TYPE_VMALLOC buffer via removed
+  .pcm_construct in mtk-btcvsd with an ALSA core guard in
+  sound/core/pcm_lib.c (Patch 1) and split out the mtk-btcvsd
+  SNDRV_PCM_INFO_MMAP / dma_bytes cleanup (Patch 2), addressing both
+  Sashiko AI review findings (.pcm_construct -> .pcm_new build break in
+  asoc/for-next and unread vmalloc buffer stalling NULL writei /
+  allocating unused capture memory).
+- Patch 3: unchanged from v1 Patch 2/2.
 
-Best regards,
+v1: https://lore.kernel.org/r/20261217000841.23794-1-iasnezhkov@gmail.com
+
+Testing note: Reproduced the NULL pointer dereference panic during live
+Bluetooth SCO voice calls on MT6789 (Linux 6.18 GKI with out-of-tree
+mtk_btcvsd derived from mainline mtk-btcvsd.c); verified patch
+applicability against both tiwai/sound for-next and broonie/sound
+for-next.
+
+Found and drafted with an AI coding assistant while bringing up MT6789.
+
+Ilia Snezhkov (3):
+  ALSA: pcm: guard silence paths against NULL dma_area
+  ASoC: mediatek: mtk-btcvsd: drop misleading SNDRV_PCM_INFO_MMAP
+  ASoC: mediatek: mtk-btcvsd: synchronize IRQ before clearing substream
+    on close
+
+ sound/core/pcm_lib.c                   | 8 +++++++-
+ sound/soc/mediatek/common/mtk-btcvsd.c | 5 ++---
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
 -- 
-மணிவண்ணன் சதாசிவம்
+2.54.0 (Apple Git-157)
+
 
 
 
