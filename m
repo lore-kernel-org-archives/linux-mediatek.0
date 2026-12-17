@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A25D606A681
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 01:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF86606A321
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 01:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqMiejW+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ueDbxkK/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k7d9B4Gv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HweV3JLo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
@@ -14,98 +14,99 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=; b=qqMiejW+WBzcIuerQZvOi0AGi4
-	7P8uqo5puUqmzyPDbw6q0ZxDYcaY6/CoVNhW5C5ISEbXJswG0pXveTYD2l5JO69JOPqhDgCoYKH4L
-	VMa/6i2lTuxX+nbVe6NPKp7nqTAu9Wh8X1oJ0DOBycbWCL7N4G5a3glI6zISTQWfZ9At873/tQb8S
-	fxKLtykEJHw2fyvA3ncjqb9I5wHdtW1OttPxCDN7YY3cEOWlYLwmu/Y71i4WWdrlh5NztT3FVuCLf
-	KMqiUVHt6YR7WdXOSdjn3ne4rld9XFY09IMFyUe/v59fgStgMkQOIBMNI0PciNiNyDGZngBjTBbL/
-	Kz8rqcgQ==;
+	bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=; b=k7d9B4GvjV5IXNs1azg+nP0rgQ
+	ZRyujSfF7+QNBuT3lQl6wTwMK7GHIVUqHUx4lmcJF4Utto4/gxi7BnVrzMPpS/g9BuYpSmPbbUYkf
+	GMMKItaiBLDa0i/yxqpwBPrpW38B9U9C9OYKa0FKArbxVqVyDSsopAhvf1Njz+8sqKcUKRfWJdc3K
+	mr0bGUZ4i8QWYckK5U7HXjOvvaBBYXdY5byeT02AB6t5nIdgBTIhaWLikt6eD4J9AbnFPpCMvHT1m
+	VOGj9u41VB0JYpn91JBNTHX5LfmVr3r0PNWrqDHoUeE7aN5rcJBgwbSfbVRU+xwOEDxtzGaH+WKrb
+	kkQXPUkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe08t-0000000FSiK-0vnO;
-	Thu, 17 Dec 2026 01:18:47 +0000
-Received: from mail-oo2-x02.google.com ([2607:f8b0:4864:31::2])
+	id 1xe0BF-0000000FTPH-2SQB;
+	Thu, 17 Dec 2026 01:21:13 +0000
+Received: from mail-oo2-x0b.google.com ([2607:f8b0:4864:31::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe08q-0000000FSfx-30CW
+	id 1xe0BC-0000000FTNn-13EN
 	for linux-mediatek@lists.infradead.org;
-	Thu, 17 Dec 2026 01:18:46 +0000
-Received: by mail-oo2-x02.google.com with SMTP id 46e09a7af769-849c2965b9eso41483a34.1
-        for <linux-mediatek@lists.infradead.org>; Wed, 16 Dec 2026 17:18:44 -0800 (PST)
+	Thu, 17 Dec 2026 01:21:11 +0000
+Received: by mail-oo2-x0b.google.com with SMTP id 006d021491bc7-71baaabbbb1so70030eaf.1
+        for <linux-mediatek@lists.infradead.org>; Wed, 16 Dec 2026 17:21:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797470323; x=1798075123; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797470469; x=1798075269; darn=lists.infradead.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=;
-        b=ueDbxkK/FQh2kasWGzHEvfCv/BP2AdBmBzD08xjqI58w7oi4UTIOZT57v8vIEBV22x
-         Hn0Ihk1lSJyyTdmtSbWTFrdscXJpeztvLuWRhrzB1Rhjq0L2PJLalwfYTR3OB6U4cEf3
-         X1d1Rzs5LObr5384peaNaDgqxgpl0TfDqxArNL7VYnquoOGsosNFTEMxXuzs2JzGCtN6
-         NNLal6WnbdopKYWuG+Dmfd1wGIBCvXHUYj2dE9ZSUKhCYwp8DyIjW9f6gqoXaRFRLdYg
-         Sl3K18BBahTaSCM65gckIIolOCP5F+TGLZOI3zXbe4O8wvG68n/6T8tCKhjbjsiZfmNd
-         Oj4A==
+        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
+        b=HweV3JLo9cNZ0rRxCPzTHvPVdbQtOmB7PMvX65q9XE/Y+Gp9W+gYvQEt09vvf1jBgk
+         2L94Hg3xB4S8b+Sn+bX3QrbLMiBg2mm0GOe6Dm2GNWTzGDx8r+74XtGdsQ0CToX8ZX1c
+         nOCz0un2FTIW0HQvHQvo4TzIemiwsnilrl09NvhmC2g+EnDJ2SkNAEhlNsb0QutmQ2f8
+         gaKMBkhzyYcNKeVUAHBvcH/op1xr6H+jAh1PB2/NjvfZ9k8BGQOga7PlZnm3XzZx3xi8
+         01BY6BY93hMWm6yp+zGEvzO5eN/M1Lu6fe4pnyUpkFdVipt5k4gYmkLNafNut40M2lex
+         MIig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797470323; x=1798075123;
+        d=1e100.net; s=20260707; t=1797470469; x=1798075269;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=PDJ1TjTQOTHBEmY+LI0Ip1znFrTPHu8HxfK20zdCjGM=;
-        b=hrIeDTwHzk0xLrnY5CErk6hVQTqgMCtVpC0suKjpd8uZ1sfkTeV3l/nyK2AcQJj7jB
-         Kv3SI5pAMr5R51UgSoFuVz0AOip4R7EHkbHNapy9geoScYXjCN/OuONBbgnbD/mY1SU2
-         Udr3BEwtuLdvKYknvwimzlDPZ7LG7kj2nRkvpVIJPLiLm9mf4OQkJ5WY/SsugrGqk1ox
-         RDwSmTweAAAPlVR9NLFTwWhedLOB9a8x7utCNkq749/kAbauBvnU4Otw/slWa8VrZbXA
-         bhtW4bnwg+nIE44NmdVqLP3RmERWWFqzixj3EVGDJqqfoOWKM9tNkBYrFEGDnXkPoSj9
-         YhBg==
-X-Forwarded-Encrypted: i=1; AL+hErE3C3CvesmwDqFTnkX6dA0Efi61ni0roCFU+fFdWCrDiHmSKm9EepB8OY/IEH9MXN1xcnB7XZ9W2WZeSE4xQw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFxRaWmJ1ciy2nmJfrCqLCjuzPHeBv127FaoaqIsBpgQ+AOxGr0
-	t6V4RWPXrgk87sbQWnYYxu3KGe6sr9caCPOZfKjpWYwaIxKN576oc8OO
-X-Gm-Gg: AZFdTZe8nenbVxI3HPpHsgLGUpScrCHUDR30U+4mnUxsdlGSdS0anpyJWbptpcj4WTb
-	JhZH0mHa83gLdUJDCxn8DShJ5DRIiKBULtMKPpvarCLr4sU3QOoTicikPbU7hQlJgMEDNrf7C59
-	y8LPl1And0oFyGSx+Un6q4V49EFiDElfC6e7MIlsO3nUtFuyEE4swpF/SY+TnFm1/yPF6nKVxF7
-	POA7q2scht64K7Pf/dSNNuie9SRgGDQqa2cosrXwVBk+XTqlxtx002CAErzRhXEJQHbrquWA/b0
-	SnmXYckSd1wqvt7/1XKpTvO1Sq1kShGA3QwUgzFL1COPoaSIbPdG2uTfuc9BeiSVVkd/E3NZlzF
-	q4saH7C8KfLzTy64krZr0HvD0f++/07NEMwJbyUI3zXAolSwkhDw4tCLzsIvTtWNunI/BTfGzjn
-	wHK8Nd608+xddjSAXeicYtBffvcGo0+RovsNTUeE70BnCRHBjBrc/hlqrdc1XbIr3LPjnjgcdwX
-	FAP/cLBS4WfVF96zKuzYehvROuKGQquiYKE3h9O9TNwl5jFfhU+5EoBVPb/7rXcryniSnpB6xVf
-	U8MGjsb1VlmMjorxVHB+DGPRh04a2u/G2P61f1CtFBtw0A==
-X-Received: by 2002:a05:6830:b12:b0:863:43a6:244c with SMTP id 46e09a7af769-866304bb5e2mr330335a34.6.1797470323620;
-        Wed, 16 Dec 2026 17:18:43 -0800 (PST)
+        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
+        b=iOnAN3luxJviFXCPunJIcMPqEB1iuW628qrBBZc+UWoDJKsJ8BE26C5jmIjQHSNWdC
+         cCrr7T4ox3YUKRZtsPcTAqHF97u2puz+CfORmiiisMLO/4viYnRX78OjBKJjdDmtismp
+         f5oSBkj+r8G+IWtVNZVFwWEnSBSD1ocdTPpp81j7X+3K9bntw4NWIZrcv/T3F/w7F8mX
+         pyd7dllqUzHVqhmRCrPyc1WaYybrLjll0ORUUsbRQgMlQR+KHPbXo9Xiz9TzbU4gpE1z
+         Ah3tXpz5oHwFxKbj04/ohMF1Sgexf3ZyuYRMM8ais0+k+gdTfjqrmoI5mR8HFdjFWcfh
+         v0sA==
+X-Forwarded-Encrypted: i=1; AL+hErFNitlAM8E+9dl22z9A2KajbTQ8OgEiWtu3Rr48K1tB4HSZaGNsFCKvZ8ZJsIGYe+gj4ke7Y4rKjOsMc8XwSA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHvtpCKyB5RyyKTNoMfyS57PlDClqVLPBrwAKUGftY9Qp7kJ1/A
+	PJh4MPs8k5CWIuCm8tOMPhq1cb79Pw01RRq8g997idGnIP8mMVfnDjuv8xJv7qQBvN4=
+X-Gm-Gg: AZFdTZfDG6jB7Ng/eJG0EQglJWARgqHm5+1no8J7dIF9alK8Ge2ckVXkURITtZFyJKs
+	+EJAnNR6aySVldqK9V5Zcqy/owOd0cr/MbFS4DIMJtscW7qmOhZASa3rN5euPEq+Zs8FLm+WsGG
+	UNqRX9oj+gkUTqbMaWUI3ifcF+YeMv1H41dGatisJD/KgJlSYLeA+LTSc+QCQna6NzfJUVFC0Fq
+	jsfAAJJ/4fZK02ZUgpiZxK5+oBb1SoGPlFhUXUASN2g0G29hSGP5YYm0WChC9/ghUA8Qrb/gmGM
+	we2x3ZzyyUmUAiRl0KtfFK/Kupmk+FkmFaKSjshxASdDs47JoiNx5V1XUXdJ2KFYz7Mq+B8ZyPO
+	L9HX0xiYMMkA8IbB8CIkOE5eZZz+w59lp72IEklWiyQy7+qPgCqTXpkYdOaFyjpbnZYiXLQSuu/
+	bAhERcKGCmOc6vCR9fuwTGbyombjRMoTOfIbHEHVxDB7AsPG8X/UjrjpZrGuWXjkCPVl8QPWz/A
+	Czj9r8qk4mPgSAkfGiMfauiIjPy4hsGySXZ1yfJgo97uVRLtYlb1XQhrhObkOOj+bst899soOBi
+	CVwAbFcCNkLBKTfB7JRKwqu120eEk7tGoPOSuHgCt9D2nA==
+X-Received: by 2002:a05:6820:824:b0:719:1803:3134 with SMTP id 006d021491bc7-725d55312a0mr312076eaf.17.1797470468985;
+        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
 Received: from [192.168.18.164] ([2600:8804:5716:d800::d500])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm7388015a34.23.2026.12.16.17.18.42
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a9568sm7073086a34.16.2026.12.16.17.21.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:18:43 -0800 (PST)
+        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Wed, 16 Dec 2026 19:18:33 -0600
-Subject: [PATCH] drm/mediatek: mtk_hdmi_v2: Mark the bridge enabled before
- signalling plug-in
+Date: Wed, 16 Dec 2026 19:21:04 -0600
+Subject: [PATCH] wifi: mt76: mt7615: don't update the regulatory domain
+ while stopped
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-v1-1-d42e1a982933@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBuoGRTXq4x9qI02zFZJVAbi3
- Qd7F3gXGKuwQXQXKJ9islaIrm0cjLmvM6MkiA7IU2g9BdRBD0bLvKS14rHZrtwXqTOW/YM5FcG
- TkJeElKgb2YfH0wdoHGzKk3z/1+t93z/ihOyvewAAAA==
-X-Change-ID: 20261026-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-2d28ce063906
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+Message-Id: <20261216-rbrue-sheldon-upstreaming-mt7615-regd-suspend-v1-1-8d3cf7622224@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBuwSjvsVcY+qo01MGtJ7BiId
+ x/sXeBdoCRMCsFcIPRh5aNAMLYzsGyxZEJOEAwM/eCt7R3KLI1QN3qno2CregrFnUvG/Xx461A
+ oJ9SmlUrC2bk4jtPkF7tCZ6AKrfz9f8/Xff8ARB4TQH8AAAA=
+X-Change-ID: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
- CK Hu <ck.hu@mediatek.com>
-Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Xiong Huang <xiong.huang@mediatek.com>
+Cc: Ming Yen Hsieh <mingyen.hsieh@mediatek.com>, 
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797470322; l=1576;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797470467; l=2942;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=4ZYvZTnnEZdHwVVHIvQL3SYEtlN3t3rUac7koVtmjus=;
- b=265e5DQaQC32CspZLpuWVDjmZQYM59SXzTb/bQ6wHm8JAeTXJerXa7+Lib3g9hxTiOiUcZdie
- rTt7cxycOuYBgsw1PFa/EL0jbkhwV6oOQS0YQeUaVnxMuZ2LwYx6f1L
+ bh=+eJ9SMyOt2NH/gdN/a0Wrwm1pBMSIst3+Q8C1ADNOts=;
+ b=Lalq599LDERebkb3IAF4k19oMC0f39qYbQEpSWx+X8hp3ENTKAG5GlvmPYbiljYxG2rYnF6O0
+ E5XSWwytLjUBBKqZk4DOLzMXOdOn42WIp2CYV/ErwouDQhQDHhuGw2j
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_171844_775599_19FE7C4D 
-X-CRM114-Status: GOOD (  11.08  )
+X-CRM114-CacheID: sfid-20261216_172110_305010_1B4E3EC2 
+X-CRM114-Status: GOOD (  10.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -125,45 +126,74 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hdmi-codec reads the ELD in its plugged callback, but
-mtk_hdmi_audio_get_eld() returns zeros until hdmi->enabled is set, and
-atomic_enable() sets it only after signalling the plug-in. The ELD
-control then stays empty until a stream is opened. Set hdmi->enabled
-first.
+On system suspend, cfg80211 can call mt7615_regd_notifier() after the
+bus suspend (mt7663s_suspend() on SDIO) has put the firmware into HIF
+suspend. The PSE barrier read after the first rate power batch then
+never gets an answer, and resume waits on the MCU mutex until the 20
+second MCU timeout. Skip the commands while the phy isn't running, and
+send them from mt7615_resume() as mt7615_start() already does.
 
-Fixes: 8d0f79886273 ("drm/mediatek: Introduce HDMI/DDC v2 for MT8195/MT8188")
+Fixes: 14a7ba034fcd ("wifi: mt76: mt792x: add PSE handling barrier for the large MCU cmd")
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
-Tested on the MT8695 (Fire TV Stick 3rd gen, not upstream yet), whose
-HDMI block is a variant of MT8195's: after a replug the ELD names the TV
-with no stream open. Not tested on MT8195 or MT8188.
+Tested on an MT7663 SDIO module (Fire TV Stick 3rd gen; v7.4-rc7 plus
+the stick's platform patches and our other, unsent mt7663s suspend
+fixes), Wi-Fi connected. With WoWLAN off and without this patch,
+mt7663s's resume was still blocked when the 15 s watchdog fired, in 2 of
+2 pm_test=devices cycles; with it, 3 of 3 resumed at once. 4 of 4 WoWLAN
+wakes still work, and a trace of one showed both commands sent from
+mt7615_resume() and answered. mt7921 avoids the same race since
+d0a2bc5fe712.
 
 This patch was developed with the help of an LLM coding assistant.
 ---
- drivers/gpu/drm/mediatek/mtk_hdmi_v2.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7615/init.c | 5 +++++
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c b/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
-index f0277fcf3345..ad027f593157 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi_v2.c
-@@ -1062,10 +1062,10 @@ static void mtk_hdmi_v2_bridge_enable(struct drm_bridge *bridge,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/init.c b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
+index e6685c51fa6e..9e47d09002fc 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
+@@ -350,6 +350,10 @@ mt7615_regd_notifier(struct wiphy *wiphy,
  
- 	mtk_hdmi_v2_hw_vid_mute(hdmi, false);
+ 	mt7615_mutex_acquire(dev);
  
-+	hdmi->enabled = true;
++	/* the firmware may be suspended; start and resume send it again */
++	if (!test_bit(MT76_STATE_RUNNING, &mphy->state))
++		goto out;
 +
- 	/* signal the connect event to audio codec */
- 	mtk_hdmi_v2_handle_plugged_change(hdmi, true);
--
--	hdmi->enabled = true;
+ 	if (chandef->chan->flags & IEEE80211_CHAN_RADAR)
+ 		mt7615_dfs_init_radar_detector(phy);
+ 
+@@ -358,6 +362,7 @@ mt7615_regd_notifier(struct wiphy *wiphy,
+ 		mt76_connac_mcu_set_rate_txpower(mphy);
+ 	}
+ 
++out:
+ 	mt7615_mutex_release(dev);
  }
  
- static void mtk_hdmi_v2_bridge_disable(struct drm_bridge *bridge,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+index f526e86021b2..9c8b75ca1de2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+@@ -1334,6 +1334,11 @@ static int mt7615_resume(struct ieee80211_hw *hw)
+ 					    mt76_connac_mcu_set_suspend_iter,
+ 					    phy->mt76);
+ 
++	if (mt7615_firmware_offload(dev)) {
++		mt76_connac_mcu_set_channel_domain(phy->mt76);
++		mt76_connac_mcu_set_rate_txpower(phy->mt76);
++	}
++
+ 	timeout = mt7615_get_macwork_timeout(dev);
+ 	ieee80211_queue_delayed_work(hw, &phy->mt76->mac_work, timeout);
+ 
 
 ---
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261026-rbrue-sheldon-upstreaming-mtk-hdmi-v2-eld-2d28ce063906
+base-commit: 54916b1cd6f675f1161025f314e1323a36ff40da
+change-id: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
 
 Best regards,
 -- 
