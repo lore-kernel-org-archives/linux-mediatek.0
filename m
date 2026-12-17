@@ -2,95 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72BD606A31D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 08:29:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B0B606A32E
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 08:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KPUB5vse;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZiwSrJI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zbQcYRmE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/sAAGmElI2scVmKVRphpyIhkNWzm40X3MrCy1k+IbZo=; b=KPUB5vsefVsr7apT0e+5A/sKL2
-	L3BaT+wAvlC3Nx5BM/BKlTE9y8KeN9rRkfkf/ZZTNRK5l2ZSjxnG/MaXrpQDgkZ1YEe51U6GIHn6a
-	8UaKse7nz63riy4gyLD6N6fVrNOrwVYBnvCkoAYvXsuPxPjRT4qsytLwxQw0Keli5xQNEyLSYU7Zo
-	KY7wzZlJt1DJZTm8H1eVMy0n8I5r2Ap0wYKxgrldRI8wWB45GgHTAc2dqCvvh4iLYBexudIv6SKN3
-	sn2J5ukMOheKvjLruOL7WahP1/Uj/BZ3coTzT92d4XDAPLhW/Q7FMC+qu/9l5tdwr3gFMqDALYl9r
-	vVaV7PSQ==;
+	bh=kRsJaf6Lh49bg6n+/iAUBisWQ5vevkHlLUT8/DfyluQ=; b=zbQcYRmE3jfggnJozpL48WV4LZ
+	TMjqJ6j+QBnaM/G9rcWdivBArWF/SuggQusaW4SPjBvMo9UBxqnX2KsyDkW6tArfpS1Vapg9E9sYq
+	ooRnIbFsNqXXuT1HkLQ4vIfbRtBDkXlvQqGOu5rKfPBDZ84mupUw76L9x6z6fuLAmQqsGFvCt27/U
+	L1ACqX91SskZfnuDXVU53LsD0PJeAUN7Y1WtgYKL1bVdwhC2qf1kqipB7gvlKS6GrpI54uE+Odu1p
+	tabr9tYrApA7eQvskAMALPH0O7xYaPyD5YWHtD1FgF0TPimXW0kFfBjSUp0Q6PbR9FPP0dCZm5mXP
+	RMDd25Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe6rg-0000000G40E-1h1q;
-	Thu, 17 Dec 2026 08:29:28 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xe6ve-0000000G4Vb-0vgx;
+	Thu, 17 Dec 2026 08:33:34 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef22.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe6re-0000000G3zK-0yRr
-	for linux-mediatek@lists.infradead.org;
-	Thu, 17 Dec 2026 08:29:27 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-3282db206d3so1282103eec.0
-        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 00:29:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797496165; x=1798100965; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/sAAGmElI2scVmKVRphpyIhkNWzm40X3MrCy1k+IbZo=;
-        b=eZiwSrJIUx2QnfnjZ6Mbk086LEBjZT1CkT4sP06qPUeHoVdnEl6202Xmjq8Q60zi0V
-         6yXjn6J+U8TakFjCE1tc3Xh6F0Byaz/1KY79pEmjXrTrS97ie5RNUmkXD+Iz04zq8ZMn
-         B50Fc2S9EDT4UQlGsIa5qpWyaio7JOPpA3BjIAQ8DJDH/xrP0GuU7uQNLj9j0C2SfL5V
-         QOPIerTokJaRfTHP/XgYsY8K+lm35XVHStqY6wugfVTjg0F4t3XJA71BflVJMlW/npU9
-         6QmX0kAcudRjSLY2ZXR5Z59JnctDmxu72RgVfKKl62TYXWK0smS779wA2rmlR/EHfXy9
-         pAWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496165; x=1798100965;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/sAAGmElI2scVmKVRphpyIhkNWzm40X3MrCy1k+IbZo=;
-        b=DFfkx2ynQZ5WIVrwUbLeiVTrEZUl7NQ9/ppJwHbx0FGMiKm8YhW1gAZnaWlPxiN1cQ
-         JHnJFJNNAYuYdEZRi0wkDed114IFhOuDcI/ewJFSqskCi1DNxFlvZ3YalIFZ5JhCrGYn
-         qenWZnaa49cDXnjzuUc0m+BV5vpDhPwuKfg+TjBMYIlGd5u/p692kR/xBbzC44++bDSI
-         Rb7Cii+OvZwExhp2THFu00KhvM8iUO9ga6TEsSQdCbEAJoP4CdiQb/dOIs6qkMVrWC+u
-         LCOnCOsJlqwhYNuI/OmsC7basdbQaVMRpM8fuEMr+qG6hB2736aTT3c8o639rUcAqFLC
-         /SfQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8IoF4PxK62UMlCYGDtXxejXcL3i0VTF0pVVDf2mtl6PIR+b9U1aJJU6LJ/Qr57SID6kIXSI/atyLQI1Ny9A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEt1HpmtinrR+HqSoGgNn4cwJ5dljTUuVxsVoHC4LCCX2DMHN7v
-	JpF/5/X4ZolksqCIhGlGfxLZ4ukam4DHqM8JEFibY45heupVmLIlDpJC
-X-Gm-Gg: AZFdTZcAm7bYxGzZxjE8DrH1W1aTG5IT4IWvMT9kAdwpYpeGzklxgudDxN3sucG7bHQ
-	/ia4s4hm4R5qcsUQFbhQWl4/Xi4JnSXCKsQlG4VTy8iT/nLVtbKzRk3fLIxQx0gjyRHFDvFXKO2
-	BJECRX6RfDoIisMi+jDKrzbWEbLmd/zBPx+ujUEOBqWDtlnuo2u3ExOOQAAQ0gEOvbHvxYeIDqR
-	XwayLjsF3xRBVHCVbijI7wklJYcRMhVeQaoHhRjQRUxrfSm2vjFd6BWB2qQE0D0+Hzvc4mo+ytX
-	fytIZ3zy8UOq6Ks0qPtk04Nm1KZN6QwfjrxiTN23cVvlkJYr/l9ttp17XM3xOm43Fzz//0sdOcQ
-	KbOQSc8d/kPkaYwOo5igaM+/2ZS5av6wAXghNtF7bOlbUcmnq2PWxXp2jVdWG4PMPXpPLE/1qpi
-	rH5frBD5HgWxrPVZeJIxGg30VjC/RmEOejh8DnoLfY9ifZ1897x73fHxq4LBDR2TcX3VMqNyrj/
-	uBsXxsb/kyU+tzhM91RR7qaitBp6F+a1XW8qbyWD0jIsnm8GD7IE/KYSjoiiehccGLEWyFCEm8n
-	sENeFXax8quzcJyjdTv2V9J+YG2IvyRVkKG/28t+KEl6Whnc65dZ1lc=
-X-Received: by 2002:a05:7300:a2c5:b0:38a:45de:f6d6 with SMTP id 5a478bee46e88-38a725f2b25mr1345724eec.19.1797496165084;
-        Thu, 17 Dec 2026 00:29:25 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm20687729eec.9.2026.12.17.00.29.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:29:24 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Zhi-Jun You <hujy652@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH wireless-next v2] wifi: mt76: npu: mix NPU flow hash for RPS and gate on NPU RX queues
-Date: Thu, 17 Dec 2026 00:29:19 -0800
-Message-ID: <20261217082919.738837-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xe6vZ-0000000G4Sh-2ft5;
+	Thu, 17 Dec 2026 08:33:32 +0000
+X-UUID: 8093ee7af9f411f1a87c2323a98e90a4-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:24bf711b-b5d7-403e-81c2-212fbf21392f,IP:0,U
+	RL:0,TC:0,Content:50,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:50
+X-CID-META: VersionHash:291e20b,CLOUDID:a4658e2c-bf45-483b-abe2-f568f8e95dac,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:3|15|50|99|-30,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:
+	nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,B
+	RE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8093ee7af9f411f1a87c2323a98e90a4-20261217
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2053840944; Thu, 17 Dec 2026 16:33:14 +0800
+X-UUID: 7d5429b4f9f411f1907ca11d1ee29896-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:e10b29c7-baa5-4842-ab68-a83ec9977765,IP:0,U
+	RL:0,TC:0,Content:50,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:50
+X-CID-META: VersionHash:e276073,CLOUDID:0dcfe8cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:3|15|50|99|-30,EDM:-3,IP:nil,URL:0,File:130|132|133,
+	RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
+	:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 7d5429b4f9f411f1907ca11d1ee29896-20261217
+Received: from sdbmbx13.tpe.compalcomm.com [(10.113.2.137)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 1603229327; Thu, 17 Dec 2026 16:33:09 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX13.tpe.compalcomm.com (10.113.2.137) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Thu, 17 Dec 2026 16:33:05 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Thu, 17 Dec 2026 16:33:05 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: =?big5?B?V2VuLVpoaSBIdWFuZyAotsCk5afTKQ==?= <Wen-Zhi.Huang@mediatek.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov
+	<ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, "Andrew
+ Lunn" <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	"Jakub Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	=?big5?B?U2hpLXdlaSBZZWggKLitpGi9bik=?= <Shi-wei.Yeh@mediatek.com>,
+	=?big5?B?TWluYW5vIFRzZW5nICi0v7nFwkUp?= <Minano.Tseng@mediatek.com>,
+	"Matthias Brugger" <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Topic: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Index: AQHdjf1WTGhVBawUNki8vT/IsCid4rdg5B17
+Date: Thu, 17 Dec 2026 08:33:05 +0000
+Message-ID: <51aadd998831417fa3e4441b7c79dab8@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>,<JH0PR03MB780710484EDC7FF2C7DDFB59DA5D2@JH0PR03MB7807.apcprd03.prod.outlook.com>
+In-Reply-To: <JH0PR03MB780710484EDC7FF2C7DDFB59DA5D2@JH0PR03MB7807.apcprd03.prod.outlook.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30386.004
+x-tm-as-result: No-10--10.054000-8.000000
+x-tmase-matchedrid: tkB2VEODQ1cuv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qgXQ
+	/FHYuDw+He/Upp/4ecRtVWnZex/TYtKRE65aapCPLCUZCoB5ayhMcXTtIy+r5LdQknz6f/hFSkz
+	4oiO7IAuXWGr9cJmgVFuz8RZ81JM9H+6T9yph9YRgFLgE7TxyQzrXh1RlDGfghE17EBM1S6J4rZ
+	uYvUmyxjf8MHPNq3cEyrzRjZhtElOvngkjHjojpGwZG2qI2OBsWa6vTkKxwrLRSbyPS2HFdyJsZ
+	0L4JGotA5sjMuzcYBZ5MplrLPgz95rNoit7uwW7rC9QjLSEp8Si1+hGBJaCT1+FZ6osY68QtexY
+	btI/Upg=
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--10.054000-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30386.004
+x-tm-snts-smtp: 1D3B574054A7F27A17AAD298C5B2A50E1D921653DC3240F4A263CAEF9254F4DD2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_002926_275545_95E77799 
-X-CRM114-Status: GOOD (  11.53  )
+X-CRM114-CacheID: sfid-20261217_003329_968300_E0CF9641 
+X-CRM114-Status: UNSURE (   7.68  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,119 +135,22 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt76_npu_check_ppe() passed the raw 16-bit NPU FOE entry index directly
-to skb_set_hash() with PKT_HASH_TYPE_L4. Because RPS computes
-reciprocal_scale(skb->hash, map->len) using the upper bits of a 32-bit
-hash, any 16-bit value below 0x10000 always maps to the first CPU in
-ordinary RPS maps. In addition, when the NPU reports the invalid
-sentinel 0xffff, passing it to skb_set_hash() and
-airoha_ppe_dev_check_skb() treats the sentinel as a valid hash and FOE
-entry. Finally, mt7996_mac_fill_rx() called mt76_npu_check_ppe()
-unconditionally for all 802.3 frames even on ordinary non-NPU DMA RX
-queues whose descriptor info word is not an NPU FOE descriptor, which
-can stamp a bogus L4 hash onto unrelated traffic and suppress software
-flow hashing.
-
-Pass the RX queue to mt76_npu_check_ppe() and return early for non-NPU
-RX queues (matching the WED PPE helpers), return early on the 0xffff
-invalid FOE-ID sentinel, mix valid 16-bit FOE IDs with jhash_1word()
-before calling skb_set_hash() so RPS distributes flows across CPUs, and
-keep passing the unmixed hardware FOE ID to airoha_ppe_dev_check_skb().
-
-Fixes: 7fb554b1b623 ("wifi: mt76: Introduce the NPU generic layer")
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
----
- drivers/net/wireless/mediatek/mt76/mt76.h       |  5 +++--
- drivers/net/wireless/mediatek/mt76/mt7996/mac.c |  2 +-
- drivers/net/wireless/mediatek/mt76/npu.c        | 12 ++++++++----
- 3 files changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index 8f804a40..af2cff42 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -1805,8 +1805,8 @@ int mt76_testmode_set_state(struct mt76_phy *phy, enum mt76_testmode_state state
- int mt76_testmode_alloc_skb(struct mt76_phy *phy, u32 len);
- 
- #ifdef CONFIG_MT76_NPU
--void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
--			u32 info);
-+void mt76_npu_check_ppe(struct mt76_dev *dev, struct mt76_queue *q,
-+			struct sk_buff *skb, u32 info);
- int mt76_npu_dma_add_buf(struct mt76_phy *phy, struct mt76_queue *q,
- 			 struct sk_buff *skb, struct mt76_queue_buf *buf,
- 			 void *txwi_ptr);
-@@ -1826,6 +1826,7 @@ int mt76_npu_send_txrx_addr(struct mt76_dev *dev, int ifindex,
- 			    u32 o_status_addr, u32 o_count_addr);
- #else
- static inline void mt76_npu_check_ppe(struct mt76_dev *dev,
-+				      struct mt76_queue *q,
- 				      struct sk_buff *skb, u32 info)
- {
- }
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-index 73e76e07..ae16b5ab 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-@@ -717,7 +717,7 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 		status->flag |= RX_FLAG_8023;
- 		mt7996_wed_check_ppe(dev, &dev->mt76.q_rx[q], msta, skb,
- 				     *info);
--		mt76_npu_check_ppe(&dev->mt76, skb, *info);
-+		mt76_npu_check_ppe(&dev->mt76, &dev->mt76.q_rx[q], skb, *info);
- 	}
- 
- 	if (rxv && !(status->flag & RX_FLAG_8023)) {
-diff --git a/drivers/net/wireless/mediatek/mt76/npu.c b/drivers/net/wireless/mediatek/mt76/npu.c
-index c5169352..ceb2cf5c 100644
---- a/drivers/net/wireless/mediatek/mt76/npu.c
-+++ b/drivers/net/wireless/mediatek/mt76/npu.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2025 AIROHA Inc
-  * Author: Lorenzo Bianconi <lorenzo@kernel.org>
-  */
-+#include <linux/jhash.h>
- #include <linux/kernel.h>
- #include <net/flow_offload.h>
- #include <net/pkt_cls.h>
-@@ -133,13 +134,13 @@ static int mt76_npu_rx_process_entry(struct napi_struct *napi)
- 	return 0;
- }
- 
--void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
--			u32 info)
-+void mt76_npu_check_ppe(struct mt76_dev *dev, struct mt76_queue *q,
-+			struct sk_buff *skb, u32 info)
- {
- 	struct airoha_ppe_dev *ppe_dev;
- 	u16 reason, hash;
- 
--	if (!mt76_npu_device_active(dev))
-+	if (!mt76_queue_is_npu_rx(q) || !mt76_npu_device_active(dev))
- 		return;
- 
- 	rcu_read_lock();
-@@ -149,7 +150,10 @@ void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
- 		goto out;
- 
- 	hash = FIELD_GET(NPU_RX_DMA_FOE_ID_MASK, info);
--	skb_set_hash(skb, hash, PKT_HASH_TYPE_L4);
-+	if (hash == FIELD_MAX(NPU_RX_DMA_FOE_ID_MASK))
-+		goto out;
-+
-+	skb_set_hash(skb, jhash_1word(hash, 0), PKT_HASH_TYPE_L4);
- 
- 	reason = FIELD_GET(NPU_RX_DMA_CRSN_MASK, info);
- 	if (reason == PPE_CPU_REASON_HIT_UNBIND_RATE_REACHED) {
--- 
-2.43.0
-
+T24gVGh1LCBEZWMgMTcsIDIwMjYgYXQgNDowNCBQTSBXZW4tWmhpIEh1YW5nDQo8V2VuLVpoaS5I
+dWFuZ0BtZWRpYXRlay5jb20+IHdyb3RlOg0KDQo+IEkgdGFrZSBpdCB0aGUgbGluayBjaGVjayBp
+cyBwbGFjZWQgaGVyZSwgcmF0aGVyIHRoYW4gYmVmb3JlIHRoZSBmaXJzdA0KPiBNTUlPIGFjY2Vz
+cywgc28gdGhhdCBpdCBjb25maXJtcyB0aGUgZGV2aWNlIHN1cnZpdmVkIHRoZSB3aG9sZSBpbml0
+DQo+IHNlcXVlbmNlICh0aGUgcG9zdGVkIE1NSU8gd3JpdGVzIGFib3ZlIGNhbid0IHJlcG9ydCBh
+IGxvc3QgbGluaykgYmVmb3JlDQo+IGJ1cyBtYXN0ZXJpbmcgYW5kIGludGVycnVwdHMgYXJlIGVu
+YWJsZWQuIE1ha2VzIHNlbnNlIHRvIG1lLg0KPg0KPiBSZXZpZXdlZC1ieTogV2VuemhpIEh1YW5n
+IDx3ZW4temhpLmh1YW5nQG1lZGlhdGVrLmNvbT4NCg0KWWVzLCB0aGF0IGlzIHRoZSBpbnRlbnQu
+IFRoZSBoYW5kbGVycyBhcmUgYWxyZWFkeSByZWdpc3RlcmVkIGF0IHRoYXQNCnBvaW50LCBidXQg
+ZXZlcnkgaW50ZXJydXB0IHNvdXJjZSBzdGF5cyBtYXNrZWQgdW50aWwgYWZ0ZXIgdGhlIGNoZWNr
+Lg0KDQpUaGFua3MgZm9yIHRoZSByZXZpZXcuDQoNCkphY2s=
 
