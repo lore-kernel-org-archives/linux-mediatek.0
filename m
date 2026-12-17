@@ -2,104 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E35B6606A683
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 00:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A43E606A31D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 00:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tS9obcqY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjkmcJbd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RPfS9Sjb;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GaeSlumM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Lf8rnW/2Z7qMCYUOw/avtr9OYDqW5P0NrI9aUHLZ0eY=; b=tS9obcqYk/z0c2UOsIYM5u2nQs
-	ur1iPPHenR40R/iUX1/M442We5iz+xVI8nouu45thdw47OYTROw2K5p8mNtqwG9+dNXRES0PGjTpR
-	MPNGbtI07bnzC9c8kk5WQc3NdTI2vwatGgKPoGIdwFm2PL9veOwTqJ8Li728O34/FTyefBpALbqho
-	lhCHwTWgzfsniTJePHrJ6f2ZO8yEFEbab0/a6FR4azD6zXffAkawwuFzzc+h4fG0eZ8LpUVvEZG4X
-	BJNzPKAIwGDQpVm59kbcBy7np1+dkS6X851dx08baoXYGSIBDN+kJj8Syee0gcXDL/+lJZeYhVmje
-	XxxN5UpQ==;
+	bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=; b=RPfS9SjbMggzcixPSK8EqzA5Dl
+	RC0/RyRtm9vKep5RPiWVuZUeBxmMKU5VPG6SGNZJWe1Eve+RciQIXmgt9QlqQ/Ab9l3N98dOH4JU6
+	5l9QvZG2PIRiivjcSpz1ZE7cCPei/GoUmW5aaXu6F+jnrkwIaV/WNcB2y+MKaoUjASs5tl6yd1lds
+	p0KUrw30Q0AIl5rThHIySyimYA96tgk81e+GC26O5Ao4TBh4JSoXS9uum6GxlFb0dsfg1+OVevAdo
+	151v5nFd6TqePqSSOtlzSc//KmUXefcUvlmvJDKOIqPbMZ/1xrVu4SV1o5lO8YHtBL4RCN1FjO+hb
+	2wVJECZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdz3K-0000000FMNU-2jMe;
-	Thu, 17 Dec 2026 00:08:58 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdzA3-0000000FN2B-0MvE;
+	Thu, 17 Dec 2026 00:15:55 +0000
+Received: from mail-qv1-xf47.google.com ([2607:f8b0:4864:20::f47])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdz36-0000000FMG4-3QgX;
-	Thu, 17 Dec 2026 00:08:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F2AD460CA2;
-	Thu, 17 Dec 2026 00:08:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797466123;
-	b=0v4YsiAtGPexPr+ptdImpcERW8isbDM7dQcxonRYSIES7eXJqldilHCKR4CxXAYI2MrD
-	 2WBsMr1VEPreP93fT43qENN27uQjCgoIUcHSZDoLFc7XYiN/eTrlUEbsSkbEyzeUh/CDa
-	 MdEUWCpWUJhPTd1DUA/rx4oc2iWGQ7GpgY/TLkiRnIrHLN2/oPk3usS/sBkoIryv6xmYu
-	 /xonyVlJHrWxkAgNIMzkPL+mxoTnB2tokv9+MXB68BWxMVBQ5vnp/1tnB5bWYjBukMEP9
-	 oJDrQuLL4Nm3j7hVl6oo1M00/YX8V3l/DXz47ZR8kEyS0WhWTxi8eR8m9Z5k5imro3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797466123;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lf8rnW/2Z7qMCYUOw/avtr9OYDqW5P0NrI9aUHLZ0eY=;
-	b=3ajKY5d3iovEIUxCH/RBuIoRVkxU1vivzhPao5JEzoJkRozoy7Qr6gb+hXnil3FYDDc4
-	 AC281Q2sepimKtQALTEQHlyDeEbJF+00xOWKYqd6iKC6BmuGmtazsETqgQFkrxMy7KZbh
-	 HLdQXrRiow4WKxrA2Ca8XFl+nTW8RYY+1Uc4DGMeS0SJ6dNYC1GRDfeec7A+3k0F4jnMV
-	 u5qJV/azDcEezh90+O29kzaifC0exgj4mOkkaj5P8is+EvaHzayffcLT4YEafe9EEzfaK
-	 jd/tvpsPeFXtRIJ9wW7XWvi3vliSt36zLr25QZOlu66WStftwaPXCHvXVuA6jWCrurg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2992C1F01569;
-	Thu, 17 Dec 2026 00:08:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466123;
-	bh=Lf8rnW/2Z7qMCYUOw/avtr9OYDqW5P0NrI9aUHLZ0eY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=OjkmcJbdt7pbkMVn29PnX8V3+I6QefTEJoNjPfJWQgyn+CjM/bL14gOYCqRXQBuu5
-	 qwNv8RbaZeqDBLTAlJLXh0le1N7iG7aSnkIMWB+U51qw+AESj7wVazAQx/12PAchb/
-	 bCJQFvyGatSXPba8JI7tWbN0niEo1xoRUlU/PaArxoSVC4pUiUUZ+01O4/e9QzazIj
-	 8ecd2cIuAopoglqXubYJEhOQv0CSkMJqZF3NwxvdcqA8uG6GaRNTOJKlSldzuPnYMU
-	 rQGaDJIe6giKXICOMD31eZUV9tYiU7MEMOi1FgaU9ect4kUSomCdsElCQBNzcxy481
-	 btlkW74HpJBLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AA6D7549A7;
-	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: lgirdwood@gmail.com, broonie@kernel.org
-Cc: perex@perex.cz, tiwai@suse.com, matthias.bgg@gmail.com, 
- angelogioacchino.delregno@collabora.com, linux-sound@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 2/2] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
- clearing substream on close
-Date: Thu, 17 Dec 2026 00:08:43 +0000
-Message-Id: <20261217000841.23794-3-iasnezhkov@gmail.com>
-In-Reply-To: <20261217000841.23794-1-iasnezhkov@gmail.com>
-References: <20261217000841.23794-1-iasnezhkov@gmail.com>
+	id 1xdz9z-0000000FN0U-2CnC
+	for linux-mediatek@lists.infradead.org;
+	Thu, 17 Dec 2026 00:15:53 +0000
+Received: by mail-qv1-xf47.google.com with SMTP id 6a1803df08f44-921d44e2cebso1456536d6.2
+        for <linux-mediatek@lists.infradead.org>; Wed, 16 Dec 2026 16:15:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797466549; x=1798071349; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
+        b=GaeSlumMGCgBj0KY14LN4AhiTOehdTEzJ+wCx5y7WYLHkdj8iuQomWcuwbyIPTf0Uj
+         dM/rczybIvDpfrhg0iYRJOp2TTRJpNsj8NG+lwEwtZpiNNDApEDZR2wXknnplW7Bqdvs
+         FjDyhPDbv2toKWPQbneFEuHuvGj4W9vitW7RKUwJoYXvL4a9m7v4I1Aa1Rj5TngSPT9Z
+         wL19b6pHrMkcapvADNWEKIlarGfNyXaj/d6S1nGCcZftOTSfumBIRO0dX3YiOoXuXnJ3
+         81KA+LfeZWVNMr5tnDmLDUeXQOQimfG0JaqIv5b779TAeWl4En2PHb4yflnEM4lgJfoV
+         VFbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466549; x=1798071349;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
+        b=Vo8GZ+VuREfuxK2S1tkQE8pVtOvJ2Aj3UgytNoXjVzNsIxzqxvgPDUda14pReT/ah8
+         8yzVcF+JXzGZg9OFxNDFJi4WhyfQMNcBrlM6Shg17DEIcMXRwT/7qEEL59YG+NWDlH24
+         A+ZI1Rtt75HQhA23q4HwX6KTA+kyckVjR3xsJmFpl6K44ZX+KQgNELAVPoAqppdt3TNe
+         tYx5Kg8vmLnSDfZLyw9sh4yhToFWclSSPeUJmdSIMRSVkik18f2wBk16+RRSvitnuyub
+         cKdvHL3mjzivr6rV/QF9xVwXve6NJEZ1UFuRL2pLVVAkcaMYYwVdc19z+3HWT1VOnX5c
+         vVCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEipXVvpADzOIhPp0YkdvoAgMvPnKsGzS4GXPzmVV9iIW16k8I4A37pfdE2qYBL+pt7HxFVZBd7MRtHvbn2FA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGegqHkMoN3aHM3GWHrwvGCrCwbcA4uojgUx73VeSG0h1PcB5cy
+	v96TU1MK+wLeNoGAW+63BkVWx7A4KrR159w1miwQWLu9bIkeIu1wyhH+SsZiYYPb43SRT/OCecz
+	KctnmCRhEhQ==
+X-Received: from qvrr15.prod.google.com ([2002:a05:6214:c8f:b0:91e:a5c6:343])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:309:b0:55e:323d:7828
+ with SMTP id d75a77b69052e-5603ff9d1f5mr52629871cf.65.1797466548010; Wed, 16
+ Dec 2026 16:15:48 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:15:47 -0500
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Message-ID: <willemb.17d233ba165a1@google.com>
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+From: Willem de Bruijn <willemb@google.com>
+To: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, "=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=" <rafal@milecki.pl>, 
+	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
+	Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Yixun Lan <dlan@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, 
+	Shenwei Wang <shenwei.wang@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Claudiu Beznea <claudiu.beznea@microchip.com>, 
+	Paul Cercueil <paul@crapouillou.net>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
+	Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
+	NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
+	Vivian Wang <wangruikang@iscas.ac.cn>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+	linux-mediatek@lists.infradead.org, Joseph Telaak <joseph@telaak.dev>
 Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797466121; l=2130;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=lelDLpYY+xoU05MR7UR1IBgswXKA6brC+8a0sXV70qQ=;
- b=tLYR6jgDket91C5vqy34hX1MdPnaY/zHMg0TT9VhF3er2OEerrxUYESgrd6Noqf78sRnIz4z6
- 7zaczk+lOnQCSoPdldLWrz7Xy92MEN8a2MeNLONUO71A+LBDu73mhcF
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_161551_761319_69B61A40 
+X-CRM114-Status: GOOD (  15.49  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,65 +123,44 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: iasnezhkov@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+> 
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+> 
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+> 
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+> 
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 
-In mtk_pcm_btcvsd_close(), mtk_btcvsd_snd_set_state() only calls
-disable_irq(bt->irq_id) when both TX and RX streams have transitioned
-to BT_SCO_STATE_IDLE. When one stream closes while the peer stream is
-still active, the shared BTCVSD interrupt stays enabled and an in-flight
-ISR can dereference bt_stream->substream after close clears it (or after
-the substream is detached once close returns):
+This needs a device tree binding maintainer ACK.
 
-  CPU 0 (close TX, RX active)          CPU 1 (mtk_btcvsd_snd_irq_handler)
-  ---------------------------          ----------------------------------
-                                       if (bt->tx->state == RUNNING ||
-                                           bt->tx->state == ENDING)
-  mtk_btcvsd_snd_set_state(bt, tx, IDLE);
-  /* rx->state != IDLE, IRQ stays on */
-  bt->tx->substream = NULL;
-                                         snd_pcm_period_elapsed(
-                                             bt->tx->substream);
-                                         /* NULL dereference / UAF */
-
-Call synchronize_irq(bt->irq_id) in mtk_pcm_btcvsd_close() after setting
-BT_SCO_STATE_IDLE and before clearing bt_stream->substream so any
-in-flight handler finishes while substream is still valid, and any
-subsequent handler observes BT_SCO_STATE_IDLE.
-
-Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Found and drafted with an AI coding assistant while bringing up MT6789.
-
- sound/soc/mediatek/common/mtk-btcvsd.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
-index f7d5988..71a9e78 100644
---- a/sound/soc/mediatek/common/mtk-btcvsd.c
-+++ b/sound/soc/mediatek/common/mtk-btcvsd.c
-@@ -890,6 +890,7 @@ static int mtk_pcm_btcvsd_close(struct snd_soc_component *component,
- 	dev_dbg(bt->dev, "%s(), stream %d\n", __func__, substream->stream);
- 
- 	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
-+	synchronize_irq(bt->irq_id);
- 	bt_stream->substream = NULL;
- 	return 0;
- }
--- 
-2.54.0 (Apple Git-157)
-
-
-
+I see the Suggested-by, but that is not quite the same.
 
