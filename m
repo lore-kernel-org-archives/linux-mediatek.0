@@ -2,62 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CF2606A331
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 13:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22876606A31D
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 13:57:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TzQ7/3nC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idOAJRv7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y37n5kGv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIizCSAq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wol7hVLGw4p7K63jnn9Sk2MLT+gF5fjbWS20nlHS3Tg=; b=TzQ7/3nCz5s70fdELwgyQKmMGy
-	P4OsZvLGQ94vDsIw908I3cbJsLB/ons6W05MoWQ1btRKpncmzu0L0FAZCtHXHUkMBrr+kuqOPar0c
-	8rQex6woqB3Ukr+PoqhIFvBqCoWLz1vMGZh5fxBZF66iprjFVrD1S0d65IzioXDl+ks1TcZaRUwLr
-	pUjEQM9kHdiNWbAFpKxEHf1+oPgtYf4LbsRJjn56qbGO6hiKpzL+YH2xQNtWI60ZNfR80Lh73uG3q
-	5wSvzGjUjZ0nHnGDy2zTwz1Je+JDOkiYMigpJMry0Ax8H5Ld3ikt4q+j7Va6qZyUfop0k6dtaAtkx
-	KpDVqeEw==;
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=lHywGmtqMcK68L92f3iXBWnJp9JtsJoKUUJrCZXquOY=; b=y37n5kGv5nAuQX
+	qt4cGFMq8wap7+nFdq/1X54YUy7Mm8oXUWcuigRhozoJjfb9/2i8O+6yytGL7HNY9YCqICFoMNakH
+	FXDb/yu5DnjXR1WOQA0oPdFn+qi8aq/6QlZ1ad8BEYFadFOkF5l3CQH9CGGL4UcGW4bhuV58cnsyI
+	P74Acg5yGDNPysGikmK5IO4dvtBfaZ6N0Y9kIOCarRZpQbxBoZ6yEprxa9+wtpxdi+vDpzVx2KUyJ
+	vyHZkeScaJoLBtIJqlC3JlW9rWBMQJt9C/OEmU+C0OyYIi3lJlLRzR27uEzeKTspi4IBGrPoYqqf8
+	LcLoaS95RDYcMbZCYqaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB9q-0000000GpOQ-1OSH;
-	Thu, 17 Dec 2026 13:04:30 +0000
+	id 1xeBzA-0000000Gx4J-3Yuk;
+	Thu, 17 Dec 2026 13:57:32 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB9o-0000000GpNc-3fFp;
-	Thu, 17 Dec 2026 13:04:28 +0000
+	id 1xeBz9-0000000Gx3d-3OQl
+	for linux-mediatek@lists.infradead.org;
+	Thu, 17 Dec 2026 13:57:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F11262562;
-	Thu, 17 Dec 2026 13:04:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EC191F01568;
-	Thu, 17 Dec 2026 13:04:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F35DF614A9;
+	Thu, 17 Dec 2026 13:57:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723D11F01564;
+	Thu, 17 Dec 2026 13:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512667;
-	bh=wol7hVLGw4p7K63jnn9Sk2MLT+gF5fjbWS20nlHS3Tg=;
-	h=From:To:Cc:Subject:Date;
-	b=idOAJRv7iskZIE4JCQVipGOBT0zLbM8gjwXactKgSBFUeAt5PeBfMCVYUv/HYegVU
-	 5grGjcqA4oZnVgDQw7Z/HQKxR2nbzVHuAU3drazHCbMysZSmJnCWLS46ydgIv/d41v
-	 9loz/ZBoKTWbGtgt+4BT3r6YBgW7ZmKr7Df5qG9tw3/jjFbbPeEwsc9MKHYBwXlhtg
-	 xIbnVOKEVeF4vwJOX4PlbZORncysdkuU+CnlsQKtAHl+9gVAR5ZUja1nAXvKiXEm3w
-	 B9cgMvKGbRdI4yJGhY+cJuoHHxFYvUgR0AxJ3jNSTwvJqYg4arH6DN6eioukEqgeNa
-	 8zodB09UGfqgw==
-From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hang Nan <2122295973@qq.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 1/2] power: supply: cpcap-battery: read the battery status without epc_sem
-Date: Thu, 17 Dec 2026 08:04:24 -0500
-Message-ID: <20261217130425.2741745-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797515850;
+	bh=lHywGmtqMcK68L92f3iXBWnJp9JtsJoKUUJrCZXquOY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZIizCSAqZK2pFNDWCU9OS5GHPe9vri6bt6GlcoWrJdsrOCBaU9IwxZZHwjb/37FW3
+	 h9YZsY9W3FPounri/wwYk5fgggtI6bYxPsBUNG9GOKd3aw5MIZXbMtiJJMoNuUxkcy
+	 wBvhjZ3bNzA74hUBQtcYBT52+kKeSi8qdZVCq7Fa2gwCE+/q/CksGUB+8ByCd2rFLH
+	 l/MxM3kcpWMPLBzocG70CpKNcywC0WhQg0yUUkaloi2YPsMVLiS7tU9CwI0+NJdA06
+	 SlKqYgk1SJUS+bOMj3wfLYFrWDhwHrq948dtPtlgDkS9WTN9BEQzMZfNs+Q4xmbh1V
+	 fiTk7ECvPdH8g==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Yanghan Ye <yyh94306@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, linux-pci@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261211014906.2957119-1-yyh94306@gmail.com>
+References: <20261211014906.2957119-1-yyh94306@gmail.com>
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed
+ comparison
+Message-Id: <179751584707.107641.11410340834812407985.b4-ty@b4>
+Date: Thu, 17 Dec 2026 19:27:27 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,54 +73,35 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Droid 4 and other Mapphone devices, a charger event that races with
-an unbind or module unload of cpcap-battery hangs both the charger work
-and the task doing the unbind or unload.
 
-cpcap-charger lists the battery as its supplicant, so each
-power_supply_changed() on the charger runs
-cpcap_battery_external_power_changed() with the battery's epc_sem held
-for read. The callback then reads the battery status through
-power_supply_get_property(), which takes the same epc_sem for read
-again. If power_supply_unregister() has queued for the write side in
-between, the second down_read() waits behind the writer, and the
-writer waits for the first reader: both tasks hang. With lockdep
-enabled, the first charger event prints "possible recursive locking
-detected".
+On Thu, 10 Dec 2026 17:49:06 -0800, Yanghan Ye wrote:
+> In mtk_pcie_setup(), the controller capability check tests
+> `max_speed <= err` instead of `err <= max_speed`. As a result, a valid
+> max-link-speed limit lower than the controller maximum (such as Gen2 on
+> a Gen3 controller) is silently ignored, while a speed higher than the
+> controller maximum is accepted and programmed into pcie->max_link_speed.
+> 
+> Invert the comparison to `err <= max_speed` so pcie->max_link_speed is
+> only overridden when the requested link speed is within the controller's
+> supported capability.
+> 
+> [...]
 
-Read the status with power_supply_get_property_direct(), which is meant
-for a supply reading its own properties from a callback.
+Applied, thanks!
 
-Found with slockdep.
+[1/1] PCI: mediatek-gen3: Fix inverted max-link-speed comparison
+      commit: 78b62050105a27f8a7cef9834334b6ba0f2d2f0e
 
-Fixes: 9f7f7a859451 ("power_supply: serialize property access with unregister")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/power/supply/cpcap-battery.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/cpcap-battery.c
-index da214b37aa543..2d9b30cf5285a 100644
---- a/drivers/power/supply/cpcap-battery.c
-+++ b/drivers/power/supply/cpcap-battery.c
-@@ -637,7 +637,7 @@ static void cpcap_battery_external_power_changed(struct power_supply *psy)
- {
- 	union power_supply_propval prop;
- 
--	power_supply_get_property(psy, POWER_SUPPLY_PROP_STATUS, &prop);
-+	power_supply_get_property_direct(psy, POWER_SUPPLY_PROP_STATUS, &prop);
- }
- 
- static enum power_supply_property cpcap_battery_props[] = {
+Best regards,
 -- 
-2.53.0
+மணிவண்ணன் சதாசிவம்
+
 
 
