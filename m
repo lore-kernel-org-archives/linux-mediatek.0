@@ -2,63 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9386606A32D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 21:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C2B606A323
+	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 22:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hXFOVdMR;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ad2aLZ6m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G51mngVj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jr9gP2i6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UXEqwHdwOKFGNUIkG8YUUpJDZFTgPHM65EVHOtDW8DU=; b=hXFOVdMRL+5OCF
-	7bV8IgP3gqhnMI2ldd+mYxm9Qj/Y1tSH+bRuY5bIfmgDzneGKNB1oz8KMYuQnod7nvEctgzPDghMX
-	xHiUVswFnDaKBzmVfy+XbQwyQuwSdd0tB/etHuVJNxGN0CBtHt9ZQJ5md3LGvXF3aao5LcZAsk+hw
-	VHqQhE4yaAH4+COHlwQWGT8VrHwTwwKrfrV5BaJKGzdI0iBtfUS5BtksW5vxOgpMBWCLhGqdHmgVO
-	c6WAgJ/f1MMPeTG26bfzR3d5GwnxHIoHiLd2qdLdnVIcOC64a8zXGqsM2E4LDxs7acLv9qPcp8vd/
-	qoZomZoeRorDMRzGBLNw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=; b=G51mngVj++KLNl6IXoEArr5ief
+	9Ce8vWTb1qBS3bWbLrpwF3XIQwJ05tMgjKQgW6UajLQEohDO6WXyiNHRXn5WKG45A3gKzag9P5wde
+	r6Gbc33/Ode/MloFvd6vxPXaisRrk03cKlG2bQSJTgSxb5v0GA1YwQNYpDz4KK359ysL70tBFnk1o
+	lTVeiNPDMXdGej7XdGPyCeKsqjN2RA3Uh53FHTbDLiEpwJ/ZktJ8LmufuaHYvxFjW0uu78hlEKdsR
+	0tr6T7+Pmk3H/PAI6Y0q7gaN5ptWufT+0bFNIehRntuKbUNflwtPgQLZrHbschHZ3NyN7AsqdliQL
+	+f0SffIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIiJ-00000000Q63-1e1Z;
-	Thu, 17 Dec 2026 21:08:35 +0000
-Received: from mail-10629.protonmail.ch ([79.135.106.29])
+	id 1xeK9s-00000000fFT-24dE;
+	Thu, 17 Dec 2026 22:41:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIiG-00000000Q59-1WMY
+	id 1xeK9q-00000000fEh-06Xd
 	for linux-mediatek@lists.infradead.org;
-	Thu, 17 Dec 2026 21:08:34 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797541707; x=1797800907;
-	bh=UXEqwHdwOKFGNUIkG8YUUpJDZFTgPHM65EVHOtDW8DU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ad2aLZ6m6iaZ/r+9XaiQn8nZSq6Ji5cHdmT00KLEDDEz7uCFGuyLKFqMVGje2yxFz
-	 pbKbzvopHsYX/rzjKchGpH0g5tIEQnRBvRQp7Lrp95VbIj7C3j2ycnYnRsYwmbb4CT
-	 YhyOzGjQNlfj18mPVpULux7Cm4CFMI5voUnUIfZARO5oKEAl1JNsI47i2Gq37cka/s
-	 akL3bQz25dlvseobLXCXcgoTm0pAgspC+eWF0J+J+FfkXAgqQNhSn+ia02ldxx6MET
-	 FCfTve5LJHjSt0WxMWaCwEDTv8jTi0pWIRPtbT6Y/4Xh7nruZ96itJqHg7GGd+m5Y3
-	 iXNMyhBuLqYaA==
-Date: Thu, 17 Dec 2026 21:08:21 +0000
-To: Lee Jones <lee@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Eddie Huang <eddie.huang@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ryan Brue <ryanbrue.dev@gmail.com>, "Tianping.Fang" <tianping.fang@mediatek.com>, Sebastian Reichel <sre@kernel.org>, Ran Bi <ran.bi@mediatek.com>, Yingjoe Chen <yingjoe.chen@mediatek.com>, Nicolas Boichat <drinkcat@chromium.org>, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
-Message-ID: <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
-In-Reply-To: <20261217202727.3810229-3-lee@kernel.org>
-References: <20261217202727.3810229-1-lee@kernel.org> <20261217202727.3810229-3-lee@kernel.org>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 58c02ed83c9b8ce54490661444cbb751acea7cd8
+	Thu, 17 Dec 2026 22:41:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 65CF442A75;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184711F000D9;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797547265;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=jr9gP2i6IWFkG5wg153c1ytvYmmPzFICoYOyfN/bbSKvS/i9njw9+Px4pVUOzigtn
+	 4IQrqi8afyGThAOdZVClO/TFxayKQUwEJFmjvZFfp6CmCL2JwJJxyMImDtgT3K4Pna
+	 xAj4wYdZXCt0l234jN56vNcpeGrlqfimWBEimdfJN3kFlr309w90UQKqk9LPHbz1zL
+	 nhYUcKkilnUA4BScWNlgjk5TEP8IcUcTdArzs0bL98+dp784HYLrQrl1N5swbQkl06
+	 zkmKcTyBZp+HktnPfmXNLbB9yIcSRYFLg/yqEcnBNoFYWN4e3BJYXK3gDHGMdQjPXe
+	 nQ5FEPBaHVHvA==
+Date: Thu, 17 Dec 2026 16:41:03 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed
+ comparison
+Message-ID: <20261217224103.GA2783223@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_130832_557203_37499537 
-X-CRM114-Status: UNSURE (   8.53  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.5 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211014906.2957119-1-yyh94306@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,46 +73,76 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On Thursday, December 17th, 2026 at 10:28 PM, Lee Jones <lee@kernel.org> wr=
-ote:
-
-> The parent MediaTek PMIC MFD driver instantiates RTC platform
-> subdevices even when the optional RTC child Device Tree node is omitted,
-> and devices can also be bound via sysfs driver_override.  In those
-> cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
-> succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
-> subsequently crashes when dereferencing rtc->data->wrtgr.
->=20
-> Provide a platform_device_id table covering the MediaTek PMIC RTC cells
-> and fall back to platform_get_device_id() when no OF match data is
-> present, returning -ENODEV if neither match path provides driver data.
->=20
-> Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RT=
-C")
-> Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078=
-f88
+On Thu, Dec 10, 2026 at 05:49:06PM -0800, Yanghan Ye wrote:
+> In mtk_pcie_setup(), the controller capability check tests
+> `max_speed <= err` instead of `err <= max_speed`. As a result, a valid
+> max-link-speed limit lower than the controller maximum (such as Gen2 on
+> a Gen3 controller) is silently ignored, while a speed higher than the
+> controller maximum is accepted and programmed into pcie->max_link_speed.
+> 
+> Invert the comparison to `err <= max_speed` so pcie->max_link_speed is
+> only overridden when the requested link speed is within the controller's
+> supported capability.
+> 
+> Fixes: ade7da14954a ("PCI: mediatek-gen3: Add support for setting max-link-speed limit")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 > ---
+>  drivers/pci/controller/pcie-mediatek-gen3.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
+> index e2fb6e372..970efdcf1 100644
+> --- a/drivers/pci/controller/pcie-mediatek-gen3.c
+> +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
+> @@ -1205,7 +1205,7 @@ static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
 
-I'm not really sure if this bug can be observed during normal usage,
-since all mt6323, 6357, 6358, 6359 and 6397 have RTC nodes in their DTs,
-but I have reproduced the issue by removing DT node and triggering RTC
-alarm. The driver doesn't dereference NULL pointer anymore and alarm
-works as expected.
+More context:
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6358
+        err = of_pci_get_max_link_speed(pcie->dev->of_node);
+        if (pcie_get_link_speed(err) != PCI_SPEED_UNKNOWN) {
+                /* Get the maximum speed supported by the controller */
 
-Best regards,
-Roman
+>  		max_speed = mtk_pcie_get_controller_max_link_speed(pcie);
+>  
+>  		/* Set max_link_speed only if the controller supports it */
+> -		if (max_speed >= 0 && max_speed <= err) {
+> +		if (max_speed >= 0 && err <= max_speed) {
+>  			pcie->max_link_speed = err;
+
+I think this is still somewhat broken.
+
+"err" is an unfortunate naming choice for the DT 'max-link-speed'
+value, especially since we don't explicitly check whether
+of_pci_get_max_link_speed() returned an error.
+
+of_pci_get_max_link_speed() returns "int".  Documented as "Return:
+Maximum link speed value on success, errno on failure."  In fact, it
+returns a *negative* errno on failures.
+
+We implicitly check it because pcie_get_link_speed() takes "unsigned
+int", and passing a negative error value is interpreted as being >=
+ARRAY_SIZE(pcie_link_speed), so it returns PCI_SPEED_UNKNOWN.
+
+I think this is the only place this driver sets pcie->max_link_speed,
+so I guess it's zero unless DT has a valid 'max-link-speed'?  And
+pci_host_common_link_train_delay() gets a speed that might or might
+not be accurate?
+
+I guess this is an improvement on what we had before.  But this all
+seems pretty ugly.
+
+>  			dev_info(pcie->dev,
+>  				 "maximum controller link speed Gen%d, overriding to Gen%u",
+> -- 
+> 2.43.0
+> 
 
