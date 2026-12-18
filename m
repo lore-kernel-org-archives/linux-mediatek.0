@@ -2,78 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26430606A32D
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 16:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EB0606A339
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 16:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GXCWOtQZ;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Q5puBi6z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o6cV1eNq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/zsRJjg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:From:
-	Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=59GhJ6oOhcH8Lx+C3HwYTiz+evZoKWER/88YAdoJ4jI=; b=GXCWOtQZBFkTi2toF6AYiy73nz
-	uWWEs+TAtYeIwZ7BhDD2HQhUi6u1Wi7jdqCEka8Nsvm2CpqlhyGvwM+eIm2zSU8sb9oNFjpZNXh2C
-	FQreVdFXeCPu5GSX61096PynU+ZeTJPQ5mqsWcFWzIhBRspR5CEzEeIQ4ns/17jyG7CMr77vgRCa+
-	8/L7LI41NjBoI20XqJ6QAsgeD5xFeRLHXAz4jKawgbAlhD/MG6YMVD4PJQZ+PGVQVn+ujOY/iGgTP
-	jdK56zXjSSOPdjuVjCy2xSlarqdHP19t9T+fhDRm1EIBMynDY3QNh/XiHO0cVKHvLtXKbExgf/LuG
-	aeRreatg==;
+	bh=uilQF6vPseOrBWC/9I8gHuKZQOACfBrR37b8u+0CdVo=; b=o6cV1eNqLhxevRdjAdqbmOfmzk
+	QLPlfODQO3FvUscmgoho1+eswEdvQk4mya1yMWShwrIqOrcy31NYsiI09Zu2byz87GckMuITwbrlG
+	m//r4dEPbNqL/quqUs49xDh8kpmn6MQ1s4LdKgc6i41vmd1GBLRANc3zM/KH8OwIkb0AHTTLHuCmX
+	8h40CtJIMsvbIXe3N/dXHx049zKqdwgssbqmsCG9PL9EscL86/pZRz1MOTIOEEifR3G+CYuWOLt2G
+	PpnRYcwIGTDmPkPYxckz4JohChhgsg5DDJSiiD2rPh+RMbhuzDxb7r3H+ep+PklNiD+QcCAfPZbQR
+	gOOlzBig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaav-000000033CG-3529;
-	Fri, 18 Dec 2026 16:14:09 +0000
-Received: from sender6-op-o14.zoho.com ([165.173.180.14])
+	id 1xeaiC-000000033zB-1Spl;
+	Fri, 18 Dec 2026 16:21:40 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaai-000000033AF-1xro;
-	Fri, 18 Dec 2026 16:14:09 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797610429; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=k1uTniEHSoJijDLX3BRJy9MuhJfWP7ye95qVlBXFnqOoi6qSKj+Hw5QN96R+g+7dgt6qtO+MoIejpadoWwb4wyFuez1fjAPxUZhP+aFQb2oHNFec64uSibBK9uWHHC4G5mkwKI+HKLbI/htwmUQAq1aSTgqltU1i7mp+wMzGYo0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797610429; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=59GhJ6oOhcH8Lx+C3HwYTiz+evZoKWER/88YAdoJ4jI=; 
-	b=BxQrf6FaQoFhquHfEJBIRPqAqi4v4Xgvni1MxTrCs+oPJdlZamzqZUsuyyrWw033Ezf36MQiHikxjE3Zg8QN3wvPCRIhm24pk0lE7qJHGXcE3mM6pp3m541zFpfIZrD/eRpBExQdzBw7DLwDR4JJTYKweoHmn18f7XU+t/MHL5U=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Q5puBi6zKFtomeKk16k3xb1Y8jqeBzZ6XbwdgT/tLzM3xrxH734W4XkXYH+KBVg7KCTwxqVhiLMJGwqXf3YeuKO/p5521WuFIAm6FDVwSi/zDRt/PE4Yj/jUYzXRUKuAseKHKpCz8VKdT2BOu6KGvj24pRPGhdNUvs1G1xhTTWQBsHuE7isEZUr3HqIsWyrFNTdJgxr7BXEs8fU9KO7jfTPsPRy5dBHQpZbQM383CGJF7WrQo1aEcOUNBr3cvfCd3Il5whIQH8qS3WDSdizWwRfyn+3oX2xk2jRnt5SZr/OzI9tVMWVlgdFto4ClwCgvyoDPb9NJDcJ7NSv+dK7isw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=59GhJ6oOhcH8Lx+C3HwYTiz+evZoKWER/88YAdoJ4jI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797610427799669.4617987040076;
-	Fri, 18 Dec 2026 08:13:47 -0800 (PST)
-Message-ID: <49f3fc3a5efc06c95f150510da63d1182855024b.camel@rong.moe>
-Subject: Re: [PATCH v2] Bluetooth: Properly disable remote wakeup for
- MT7922/MT7925 on Ryzen platform
-From: Rong Zhang <i@rong.moe>
-To: Chris Lu <Chris.Lu@mediatek.com>, Rafael Passos <rafael@rcpassos.me>, 
- Luiz Augusto von Dentz
-	 <luiz.dentz@gmail.com>
-Cc: "luiz.von.dentz@intel.com" <luiz.von.dentz@intel.com>, Will-CY Lee	
- <Will-CY.Lee@mediatek.com>, "marcel@holtmann.org" <marcel@holtmann.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, SS Wu
- <ss.wu@mediatek.com>, "linux-kernel@vger.kernel.org"	
- <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"	
- <linux-arm-kernel@lists.infradead.org>, "linux-bluetooth@vger.kernel.org"	
- <linux-bluetooth@vger.kernel.org>, "matthias.bgg@gmail.com"	
- <matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"	
- <linux-mediatek@lists.infradead.org>
-In-Reply-To: <7a6452df304dda35d2f3224f59c9b6c8f15e4303.camel@rong.moe>
-References: <20260701-btmtk-ryzen-remote-wakeup-v2-1-767ac7907472@rong.moe>
-					 <b1ad06c9585707688445c11d47067580fc17c8b8.camel@rong.moe>
-				 <9f0eae65e94ab8296bef2e663854f6bc7f150d70.camel@mediatek.com>
-		 <7a6452df304dda35d2f3224f59c9b6c8f15e4303.camel@rong.moe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 19 Dec 2026 00:08:40 +0800
+	id 1xeai6-000000033yY-3UBu;
+	Fri, 18 Dec 2026 16:21:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 34B9B45120;
+	Fri, 18 Dec 2026 16:21:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797610894;
+	b=QZIaXGzZlxBlBIA1PVS+i9tFxTpyzg8/u7ObvX+xp9dqO0AfWKVnpOvzBPm+pqFP/30v
+	 ME6IUCS1RrEuFSx6kZ/DNnBjE0jiNqc968iVbdCjNzLaB7D1YKL3wgoZ4mMHKZONJZKH8
+	 0Cxe43w46dytIe/zOHxfw8YikPTA8hh1qhC/msBbl3F3ocZnVrHNtRW4RG4ToDkoIIZ77
+	 ATZRoFCIqUQm0JdMvnHDuQRRyv71x/82oUuhbhX86sJJGvYiIXgGEXT2o+O666+TvlsQm
+	 Wai/MtZkzORQxHi8COsvPymCD7az9/khpYUOoTLLzwBugy9LdpzE92s8E7IcuOf00oQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797610894;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uilQF6vPseOrBWC/9I8gHuKZQOACfBrR37b8u+0CdVo=;
+	b=0Ebe3Ij3ojHjWRBtOkO1ZN9RhjUjvLYFeW0qzKj9kXz2jZoEKVbQ5y6Db000Dw3zgGd5
+	 QYq8/tl3R4Dav7RiVdHXQ8uacGcI3nskH2k0qlUSXRDCRX1N5xTgKEnxWxALTjFJ4rFti
+	 UemjWOL3EDqBBPeIl/vJ38pxWN+3KK0A1htTapy3/GP4i8e3ZgNZojVZS9SSsUs+dcjkT
+	 pps+C/2dtVLI1bm2GVY/elEEh2pYdExJUVgZhDNl2ynuMhFdTuqFIhqABF84V2YeYdlXX
+	 JkZjnKRmqH5iPcK6lA3ouhnwTdt2T9Wyo27/SPhXEW77pK5awsxRbBmQ2TU/8EdLvaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 491961F000DD;
+	Fri, 18 Dec 2026 16:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610894;
+	bh=uilQF6vPseOrBWC/9I8gHuKZQOACfBrR37b8u+0CdVo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=N/zsRJjg+Cv0RXKhrBRur2tqzJURleDNSgDUHhvdhl3tAz38+hlpohYOTuJk8X3z3
+	 r+loN6xLvqD+v/jyz8H+TLZctp8w8+L9ePPYhxulxqdTMawdM44MFZ9+eQ18c6+AEa
+	 +CZbISu0XAYQIikHGG73k38rkcXOwgFrfBBPeVr+jFxDTgBf5prxQQWnA3O7D3/I41
+	 cVuaHQsFjvz6YIjbEyMY+mT3BYGE3EOarjdiKJbXaZ2T3c0s/T7VUl5x2bb9fE3OlO
+	 dYRdnHuOB6rVcSpvXw8WzOUnN8JnCCwZAlhj7R3uxHtl26fib/6+G7KXQF99wH+BBE
+	 3VAtI9LV7WXHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 98FE2553CB;
+	Fri, 18 Dec 2026 16:21:32 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 16:21:26 +0000
+Subject: [PATCH net-next v7] net: phy: mediatek: support the MT7620
+ embedded PHYs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_081356_582804_21C15929 
-X-CRM114-Status: GOOD (  54.56  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NQQ6CMBBFr0Jm7Zi2QhFX3sOwgDLAGCmkrQRCu
+ LuArlz+9/LyF/DkmDzcogUcjey5t9tITxEMjmqeDvcASwEtTQHyr/Hv8kkmbA5gI6YtbEPI1Q6
+ UUFoqGWMXUq0E1oRDO6MQiaqlrIQss71p2Yfezcf1qI+XX5n8laNGiTqpxDU1l0yp+N50Bb/Op
+ u8gX9f1Az84GArGAAAA
+X-Change-ID: 20261214-mt7620-fe-phy-0052f11d01b9
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>, 
+ Daniel Golle <daniel@makrotopia.org>, Ahmed Naseef <naseefkm@gmail.com>, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797610891; l=10525;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=IIqcuWW3H3lKZ2YPrc6rKCoR4OkTe6MSWF6CA6yUh9U=;
+ b=7b7bxeHRvI6LvoQKWc3ZoAeM2S06eZMJwaE7GRlY1CaFsYd/UvyE4nzej30Y1Hbc5qyLq8xZx
+ mmaxtLEr6u/B5ekHH0VdJtgvKNj/iIHuepnwgjaOVMWtfP76snPGwaG
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,599 +117,312 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi All,
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-On Wed, 2026-12-02 at 20:07 +0800, Rong Zhang wrote:
-> Hi Chris, Rafael, Luiz,
->=20
-> On Fri, 2026-07-24 at 09:54 +0000, Chris Lu (=E9=99=B8=E7=A8=9A=E6=B3=93)=
- wrote:
-> > Hi Rong,
-> >=20
-> > Sorry for not getting back you sooner,
-> > MediaTek BT team is currently looking for an AMD platform that can
-> > reproduce this issue, but we haven't found a environment which has
-> > similar problem.
->=20
-> I did some more experiments about the issue. Now I really believe the
-> issue has nothing to do with AMD's root hubs.
->=20
-> I bought a M.2 Key M to Key E adapter to connect the exact same NIC via a
-> Thunderbolt to NVMe adapter (JHL7440 based), so that I don't need to
-> power cycle the whole platform to make it recover.
->=20
-> The Key M to Key E adapter provides a dedicated USB cable for Bluetooth.
-> In this case I am able to physically replug the Bluetooth interface.
->=20
-> Bluetooth on the SoC's USB root hub
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> The issue can be reliably reproduced in this setup, no matter whether the
-> WLAN interface (i.e., PCIe) is enabled.
->=20
-> +--------+  Thunderbolt  +-----------+  PCIe  +-----------+  PCIe, 3V3  +=
----------+
-> > Laptop | =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D | M.2 Key M | =3D=3D=
-=3D=3D=3D=3D | M.2 Key E | =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D | MT7925e |
-> +--------+       5V      +-----------+  3V3   +-----------+   USB 2.0   +=
----------+
->     ||                                             ||
->     ++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D++
->                           USB 2.0
->=20
-> Once the Bluetooth interface is dead, physically replugging the USB cable
-> or connecting it to an external hub makes no difference, i.e., leads to
-> enumeration failure again. The USB port/hub itself works totally fine
-> when plugging other devices.
->=20
-> The only way to make it recover is to power cycle the MT7925e. This can
-> be done by replugging the Thunderbolt to NVMe adapter.
->=20
->=20
-> Bluetooth on the PCH's USB root hub
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> I have an AMD Promontory 21 chipset (i.e., the PCH of B650/X670/X870
-> motherboards) add-in card [1], and I successfully reproduced the same
-> issue on its USB root hub, with completely the same symptoms.
->=20
-> [1]: https://oshwhub.com/wesd/b650
->=20
->                                                                          =
-            +-----------------+
->                                                                          =
-       ++=3D=3D | AHCI controller |
->                                                                          =
-       ||   +-----------------+
->                                                                          =
-       ||
-> +------------+                  12V                                      =
-       ||   +-----------------+
-> > AC adapter | =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D++                      =
-     ++=3D=3D | xHCI controller | =3D=3D++
-> +------------+                                     ||             interna=
-l PCIe ||   +-----------------+   ||
->                                                    ||                    =
-       ||                         ||
-> +--------+  Thunderbolt  +-----------+  PCIe  +-----------+    PCIe    +-=
-------------------------------+   ||
-> > Laptop | =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D | M.2 Key M | =3D=3D=
-=3D=3D=3D=3D | PCIe slot | =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D | AMD Promontory =
-21 add-in card |   ||
-> +--------+      5V       +-----------+  3V3   +-----------+  3V3, 12V  +-=
-------------------------------+   ||
->                                                                          =
-      PCIe || 3V3                 ||
->                                                                          =
-           ||                     ||
->                                                                         +=
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D++         |=
-| USB 2.0
->                                                                         |=
-|                      ||         ||
->                                                                    +-----=
-------+           +-----------+   ||
->                                                                    | M.2 =
-Key M |           | M.2 Key M |   ||
->                                                                    +-----=
-------+           +-----------+   ||
->                                                                          =
-                  PCIe || 3V3     ||
->                                                                          =
-                       ||         ||
->                                                                          =
-                  +-----------+   ||
->                                                                          =
-                  | M.2 Key E | =3D=3D++
->                                                                          =
-                  +-----------+
->                                                                          =
-                  PCIe || USB 2.0
->                                                                          =
-                   3V3 ||
->                                                                          =
-                   +---------+
->                                                                          =
-                   | MT9725e |
->                                                                          =
-                   +---------+
->=20
-> Bluetooth on an external USB HS hub
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> By inserting an external USB HS hub (or a chain of multiple hubs) to both
-> setups above, the issue can still be reproducible reliably with
-> completely the same symptoms.
->=20
-> However, as long as the last hub connects to at least one HS device other
-> than MT7925e, the issue becomes hardly reproducible. Having other LS/FS
-> devices makes no difference, i.e., still reliably reproducible.
->=20
-> In short, when the last hub connects to
->=20
-> - only MT7925e:=09=09=09reproducible
-> - MT7925e + FS/LS device(s):=09reproducible
-> - MT7925e + HS device(s):=09irreproducible
-> - MT7925e + HS + FS/LS:=09=09irreproducible
->=20
-> This matches my daily setup in office exactly. My laptop's M.2 Key E
-> slot's USB shares the same root hub with all external USB ports, except
-> for the Thunderbolt port.
->=20
-> My setup in office is MT7925e + an FS device:
->=20
-> - USB root hub
->   - MT7925e
->   - Logitecc Unifying Receiver (FS)
->=20
-> - Thunderbolt port (w/ dedicated USB root hub)
->   - Thunderbolt dock
->     - ...
->=20
-> My setup at home is MT7925e + HS + FS:
->=20
-> - USB root hub
->   - MT7925e
->   - Logitecc Unifying Receiver (FS)
->   - USB dock (SS + HS)
->     - ...
->=20
-> - Thunderbolt port (w/ dedicated USB root hub)
->   - nothing
->=20
-> I assume this is one of the reasons why the same device behaves
-> differently in office and at home.
->=20
-> Inspecting with oscilloscope and logic analyzer
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Once I triggered the issue, I replugged the device with an oscilloscope
-> or logic analyzer attached.
->=20
-> The oscilloscope showed that MT7925e successfully finished the HS
-> negotiation, so the device's USB PHY have nothing to do with the failure.
->=20
-> My oscilloscope and logic analyzer don't have enough bandwidth to capture
-> HS signals, so I must downgrade the speed to FS to capture USB signals.
->=20
-> xHCI manages HS/FS/LS in hardware, so downgrading to FS in software is
-> impossible and an FS hub is needed.
->=20
-> It's hard to find USB FS hubs nowadays but some manufacturers are still
-> producing them, so I managed to buy a new one. It was surprisingly cheap,
-> i.e., less than $1. With it, I was able to force the device to run in FS
-> mode, so that I could attach a logic analyzer.
->=20
-> Surprisingly, the device's SIE was also functioning. It ACKed every SETUP
-> request (GET_DESCRIPTOR), but NAKed every IN request (to read the
-> descriptor).
->=20
-> I also successfully reproduced the autosuspend issue on this hub, with
-> only MT7925e plugged to the hub. I haven't tried plugging other device to
-> the same hub though.
+The five Fast Ethernet PHYs in MT7620 share analog registers at
+PHY address 1. Several tuning values differ between the MT7620A
+and MT7620N packages. Select them using the Ralink SoC bus ID.
 
-FWIW, plugging other devices to the same FS hub does not prevent the
-MT7925 from running into the issue.
+The switch sets GPC1.PHY_BASE to zero before resetting the PHYs,
+so MDIO addresses 0 through 4 select the per-port tuning values.
 
-Let me conclude:
-- MT7925 is the only device on a root/external (the same below) HS hub:=09 =
- reproducible
-- MT7925 and other LS/FS (no HS) devices share the same HS hub:=09=09  repr=
-oducible
-- MT7925 and other HS devices share the same HS hub:=09=09=09irreproducible
-- MT7925 is the only device on an external (the same below) FS hub:=09  rep=
-roducible
-- MT7925 and other devices share the same FS hub:=09=09=09  reproducible
+Serialize phy_package_init_once() and the shared tuning with the
+package lock. The helper sets its flag before the register writes,
+so a concurrent probe could otherwise start a port too early.
+Keep the result in the package so that all probes sharing it see
+the same MDIO error. Hold the bus lock across page selection,
+tuning and page restoration. Program the per-port registers in
+config_init() on each initialization.
 
-Thanks,
-Rong
+Share the page accessors and module with MT7628. Keep its exact ID
+match and initialization sequence. MT7620 has a separate model ID.
 
->=20
-> Conclusion
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> The issue is reproducible on AMD's root hub and external SS/HS/FS hubs.
-> The USB PHY and SIE still functions properly, so it's very likely a
-> firmware or MCU issue.
->=20
-> It's irreproducible when the same hub connects to other HS devices, so I
-> recommend MediaTek folks to try to reproduce the issue without any other
-> device on the same hub, i.e., ensure MT7925e is the only device on the
-> hub.
->=20
-> Still, it remains unclear whether the issue exists on other USB
-> controllers. Unfortunately, I don't have any Intel platform or
-> xHCI/EHCI/OHCI add-in card for the time being, but I believe the USB root
-> hub should be anyway irrelevant to the issue as long as the issue is
-> reproducible when chaining a lot of external hubs.
->=20
-> Thanks,
-> Rong
->=20
-> >=20
-> > About the patch, LGTM.
-> > Your change can limit setting wakeup up capable to false to platform
-> > with X86_FEATURE_ZEN. I also tried this patch locally with Arm-based
-> > platform and it successfully avoids the issue of incorrectly disable BT
-> > wakeup.
-> >=20
-> > Thanks,
-> > Chris Lu
-> >=20
-> > On Thu, 2026-07-23 at 21:38 +0800, Rong Zhang wrote:
-> > >=20
-> > > External email : Please do not click links or open attachments until
-> > > you have verified the sender or the content.
-> > >=20
-> > >=20
-> > > Hi Luiz, Chris,
-> > >=20
-> > > Could you kindly take a look at the patch?
-> > >=20
-> > > Thanks,
-> > > Rong
-> > >=20
-> > > On Wed, 2026-07-01 at 23:43 +0800, Rong Zhang wrote:
-> > > > It is reported that a remote wakeup could cause MT7922/MT7925's
-> > > > btusb
-> > > > interface completely unresponsive. Resetting the xHCI root hub
-> > > > doesn't
-> > > > help at all, and recovering from such a state needs a power cycle.
-> > > >=20
-> > > > All reports seen to be relevant to Ryzen-based laptops. These NICs
-> > > > are
-> > > > usually used as OEM components thanks to some sort of reference
-> > > > designs.
-> > > > Their popularity on other platforms is unclear. While there is
-> > > > still a
-> > > > chance that the quirk may exist on other platforms, be cautious and
-> > > > only
-> > > > apply the quirk to direct children of Ryzen platforms's root hubs
-> > > > for
-> > > > the time being. In most cases the root hub is on the SoC or PCH,
-> > > > which
-> > > > needs the quirk. Unfortunately, this can't distinguish root hubs on
-> > > > PCIe
-> > > > add-in cards. Such roughness should be acceptable, as PCIe USB
-> > > > controller add-in cards are less commonly used nowadays. On the
-> > > > other
-> > > > hand, applying the quirk doesn't hurt any functionalities either,
-> > > > as the
-> > > > device can still be used as a wakeup source if desired.
-> > > > Theoretically,
-> > > > we could retrieve the root hub's PCI vendor ID with some hierarchy
-> > > > magic, but that's too intrusive...
-> > > >=20
-> > > > Meanwhile, though device_set_wakeup_capable(false) is the correct
-> > > > fix
-> > > > for other NICs with fake remote wakeup capabilities, doing so for
-> > > > MT7922/MT7925 effectively prevents it from being used as wakeup
-> > > > sources as per userspace requests. Hence, return -EBUSY on runtime
-> > > > suspend to prevent the interface from being autosuspended while
-> > > > it's
-> > > > still opened, which has the same effect as
-> > > > device_set_wakeup_capable(false), since disabling remote wakeup
-> > > > simply
-> > > > causes the USB core to gate runtime autosuspend as well due to
-> > > > needs_remote_wakeup =3D=3D 1. The interface can be safely autosuspe=
-nded
-> > > > as
-> > > > long as remote wakeup is disabled, i.e., after closing the HCI
-> > > > device.
-> > > >=20
-> > > > Specifically, the interface may still take the advantage of remote
-> > > > wakeup in order to wake up the system from sleep if userspace has
-> > > > enabled it as a wakeup source.
-> > > >=20
-> > > > Fixes: e31d761628ad ("Bluetooth: btmtk: Disable remote wakeup for
-> > > > MT7922/MT7925")
-> > > > Signed-off-by: Rong Zhang <i@rong.moe>
-> > > > ---
-> > > > Changes in v2:
-> > > > - Only apply the quirk to to direct children of Ryzen platforms's
-> > > > root
-> > > > =C2=A0 hubs
-> > > > =C2=A0 - Theoretically, we could retrieve the root hub's PCI vendor=
- ID
-> > > > with
-> > > > =C2=A0=C2=A0=C2=A0 some hierarchy magic to further limit the range =
-down to only
-> > > > root
-> > > > =C2=A0=C2=A0=C2=A0 hubs on the SoC or PCH, but that's too intrusive=
- -- the
-> > > > hierarchy
-> > > > =C2=A0=C2=A0=C2=A0 magic really made me nervous once I saw what I h=
-ave wrote, so I
-> > > > gave
-> > > > =C2=A0=C2=A0=C2=A0 it up
-> > > > - Link to v1:
-> > > > https://urldefense.com/v3/__https://patch.msgid.link/20260629-btmtk=
--ryzen-remote-wakeup-v1-1-1d2f1cee6d22@rong.moe__;!!CTRNKA9wMg0ARbw!iS1xt56=
-hol42azIYmHUZP_NI-N6WX6yn7_A1lf72MMvo1ZG_CNJRRSLgAbMx_AWK4kGyC2yBMQ$
-> > > > ---
-> > > > =C2=A0drivers/bluetooth/btmtk.c | 10 -------
-> > > > =C2=A0drivers/bluetooth/btusb.c | 73
-> > > > ++++++++++++++++++++++++++++++++++++++++++++---
-> > > > =C2=A02 files changed, 69 insertions(+), 14 deletions(-)
-> > > >=20
-> > > > diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-> > > > index 02a96342e964..4614434dd57b 100644
-> > > > --- a/drivers/bluetooth/btmtk.c
-> > > > +++ b/drivers/bluetooth/btmtk.c
-> > > > @@ -1381,16 +1381,6 @@ int btmtk_usb_setup(struct hci_dev *hdev)
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 break;
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7922:
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7925:
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 /*
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * A remote wakeup could cause the device completely
-> > > > unresponsive, and
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * recovering from such a state needs a power cycle.
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 *
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * Since the remote wakeup capability is super
-> > > > broken, just disable it
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * to get rid of the troubles. The device can still
-> > > > be autosuspended
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * when the bluetooth interface is closed.
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 */
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 device_set_wakeup_capable(&btmtk_data->udev->dev,
-> > > > false);
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 fallthrough;
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7961:
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7902:
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 case 0x6639:
-> > > > diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
-> > > > index 08c0a99a62c5..eef6e3b43bf9 100644
-> > > > --- a/drivers/bluetooth/btusb.c
-> > > > +++ b/drivers/bluetooth/btusb.c
-> > > > @@ -6,6 +6,7 @@
-> > > > =C2=A0 *=C2=A0 Copyright (C) 2005-2008=C2=A0 Marcel Holtmann <marce=
-l@holtmann.org>
-> > > > =C2=A0 */
-> > > >=20
-> > > > +#include <linux/cpufeature.h>
-> > > > =C2=A0#include <linux/dmi.h>
-> > > > =C2=A0#include <linux/module.h>
-> > > > =C2=A0#include <linux/usb.h>
-> > > > @@ -957,6 +958,7 @@ struct qca_dump_info {
-> > > > =C2=A0#define BTUSB_USE_ALT3_FOR_WBS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 15
-> > > > =C2=A0#define BTUSB_ALT6_CONTINUOUS_TX=C2=A0=C2=A0=C2=A0=C2=A0 16
-> > > > =C2=A0#define BTUSB_HW_SSR_ACTIVE=C2=A0 17
-> > > > +#define BTUSB_WAKEUP_BROKEN=C2=A0 18
-> > > >=20
-> > > > =C2=A0struct btusb_data {
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct hci_dev=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 *hdev;
-> > > > @@ -2936,10 +2938,25 @@ static int btusb_send_frame_mtk(struct
-> > > > hci_dev *hdev, struct sk_buff *skb)
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> > > > =C2=A0}
-> > > >=20
-> > > > +static inline bool platform_is_ryzen(void)
-> > > > +{
-> > > > +#ifdef CONFIG_X86
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 return boot_cpu_has(X86_FEATURE_ZEN);
-> > > > +#else
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> > > > +#endif
-> > > > +}
-> > > > +
-> > > > +static inline bool is_direct_child_of_root_hub(struct usb_device
-> > > > *udev)
-> > > > +{
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 return udev->parent =3D=3D udev->bus->roo=
-t_hub;
-> > > > +}
-> > > > +
-> > > > =C2=A0static int btusb_mtk_setup(struct hci_dev *hdev)
-> > > > =C2=A0{
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct btusb_data *data =3D hci_get_=
-drvdata(hdev);
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct btmtk_data *btmtk_data =3D hc=
-i_get_priv(hdev);
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 int err;
-> > > >=20
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* MediaTek WMT vendor cmd requiring=
- below USB resources to
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * complete the handshake.
-> > > > @@ -2956,7 +2973,40 @@ static int btusb_mtk_setup(struct hci_dev
-> > > > *hdev)
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 btusb_mtk_claim_iso_intf(data);
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> > > >=20
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0 return btmtk_usb_setup(hdev);
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 err =3D btmtk_usb_setup(hdev);
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 if (err)
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 return err;
-> > > > +
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 switch (btmtk_data->dev_id) {
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7922:
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 case 0x7925:
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 /*
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * All reports seen to be relevant to Ryzen-based
-> > > > laptops. These
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * NICs are usually used as OEM components thanks to
-> > > > some sort
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * of reference designs.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 *
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * Their popularity on other platforms is unclear.
-> > > > While there
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * is still a chance that the quirk may exist on
-> > > > other
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * platforms, be cautious and only apply the quirk to
-> > > > direct
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * children of Ryzen platforms's root hubs for the
-> > > > time being.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 *
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * In most cases the root hub is on the SoC or PCH,
-> > > > which needs
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * the quirk. Unfortunately, this can't distinguish
-> > > > root hubs on
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * PCIe add-in cards. Such roughness should be
-> > > > acceptable, as
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * PCIe USB controller add-in cards are less commonly
-> > > > used
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * nowadays. On the other hand, applying the quirk
-> > > > doesn't hurt
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * any functionalities either, as the device can
-> > > > still be used
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * as a wakeup source if desired.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 *
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * Theoretically, we could retrieve the root hub's
-> > > > PCI vendor ID
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 * with some hierarchy magic, but that's too
-> > > > intrusive...
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 */
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 if (platform_is_ryzen() &&
-> > > > is_direct_child_of_root_hub(data->udev))
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 set_bit(BTUSB_WAKEUP=
-_BROKEN, &data->flags);
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 break;
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 }
-> > > > +
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
-> > > > =C2=A0}
-> > > >=20
-> > > > =C2=A0static int btusb_mtk_shutdown(struct hci_dev *hdev)
-> > > > @@ -4532,11 +4582,26 @@ static int btusb_suspend(struct
-> > > > usb_interface *intf, pm_message_t message)
-> > > >=20
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 BT_DBG("intf %p", intf);
-> > > >=20
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0 /* Don't auto-suspend if there are connec=
-tions or discovery
-> > > > in
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * progress; external suspend calls =
-shall never fail.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0 /*
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * It is reported that remote wakeup=
- events could sometimes
-> > > > cause some
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * adapters completely unresponsive.=
- Resetting the xHCI root
-> > > > hub doesn't
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * help at all, and recovering from =
-such a state needs a
-> > > > power cycle.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * Since disabling remote wakeup sim=
-ply causes the USB core
-> > > > to gate
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * runtime autosuspend as well due t=
-o needs_remote_wakeup =3D=3D
-> > > > 1, let's do
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * this ourselves to make our life e=
-asier. The interface can
-> > > > be safely
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * autosuspended as long as remote w=
-akeup is disabled, i.e.,
-> > > > after
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * closing the HCI device.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * Don't auto-suspend if there are c=
-onnections or discovery
-> > > > in progress.
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * External suspend calls shall neve=
-r fail. Specifically, a
-> > > > device with
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * broken remote wakeup may still ta=
-ke the advantage of
-> > > > remote wakeup in
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * order to wake up the system from =
-sleep if userspace has
-> > > > enabled it as
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * a wakeup source.
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (PMSG_IS_AUTO(message) &&
-> > > > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (hci_conn_count(d=
-ata->hdev) || hci_discovery_active(data-
-> > > > > hdev)))
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ((test_bit(BTUSB_=
-WAKEUP_BROKEN, &data->flags) && data-
-> > > > > intf->needs_remote_wakeup) ||
-> > > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hci_conn_co=
-unt(data->hdev) || hci_discovery_active(data-
-> > > > > hdev)))
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 return -EBUSY;
-> > > >=20
-> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (data->suspend_count++)
-> > > >=20
-> > > > ---
-> > > > base-commit: dc59e4fea9d83f03bad6bddf3fa2e52491777482
-> > > > change-id: 230ba8c9-btmtk-ryzen-remote-wakeup-055a407682ef
-> > > >=20
-> > > > Thanks,
-> > > > Rong
+The tuning values come from the Ralink initialization sequence used
+by OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
+
+Sashiko flagged the probe race in v6. I reproduced it in a host
+test with two threads and stubbed MDIO operations. Pausing the
+first probe before it locked the bus let the second succeed before
+any shared writes. With this change, the second probe waited and
+got the same result even when I injected an MDIO error.
+
+OpenAI Codex (GPT-6) assisted with the implementation, tests and
+changelog.
+
+Link: https://lore.kernel.org/r/af1e2928-07e2-4963-a326-8254076cd265@lunn.ch
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+The MT7620 switch driver proposed in the DSA RFC registers the MDIO
+bus for these PHYs [1]. The PHY driver builds on net-next by itself.
+
+[1] https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com
+
+Tested on a ZBT WE826-T2 (MT7620A ECO 6) using a RAM kernel with
+the separate Ethernet, switch and board patches. All five PHYs
+(0x03a2940d) attached at boot and after rebinding the switch and
+Ethernet drivers. WAN and LAN1 negotiated 100 Mbps full duplex
+and passed bidirectional ping tests before and after the rebind.
+
+I tested concurrent probes and MDIO failures in a host harness
+with the driver functions and mocked hardware. In a separate local
+KUnit test in QEMU, I used a virtual MDIO bus and supplied the SoC
+match in the driver. I injected an error at each of the 34 bus
+operations for both packages. A second PHY got the same error.
+After both devices were released a fresh probe succeeded.
+
+I did not force these failures on the board, test MT7620N or MT7628
+hardware or run networking selftests for this patch.
+
+Changes in v7:
+- Hold the package lock across phy_package_init_once() and tuning
+  so a second probe waits for the shared registers (Sashiko).
+- Share the result of tuning with all probes of the same package.
+- Link to v6: https://lore.kernel.org/r/20261215-mt7620-fe-phy-v6-1-65d087c39224@gmail.com
+
+Changes in v6:
+- Split out DSA RFC v5 patch 1/8 for independent testing on net-next.
+- Extend the existing MediaTek Fast Ethernet PHY driver and use
+  the Ralink SoC bus ID to select the package tuning.
+- Use phy_package_init_once() in probe instead of a private flag
+  and package lock, as suggested by Andrew Lunn.
+- Report shared tuning failures at probe time.
+- Link to v5: https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com
+---
+ drivers/net/phy/mediatek/Kconfig      |   9 +-
+ drivers/net/phy/mediatek/mtk-fe-soc.c | 149 ++++++++++++++++++++++++++++++++--
+ 2 files changed, 149 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
+index 3b9cf82c0cb2..bc3ac348e1fc 100644
+--- a/drivers/net/phy/mediatek/Kconfig
++++ b/drivers/net/phy/mediatek/Kconfig
+@@ -24,11 +24,12 @@ config MEDIATEK_GE_PHY
+ config MEDIATEK_FE_SOC_PHY
+ 	tristate "MediaTek SoC Fast Ethernet PHYs"
+ 	depends on SOC_MT7620 || COMPILE_TEST
++	select PHY_PACKAGE
+ 	help
+-	  Support for MediaTek MT7628 built-in Fast Ethernet PHYs.
+-	  This driver only sets an initialization bit required for the PHY
+-	  to establish 100 Mbps links. All other PHY operations are handled
+-	  by the kernel's generic PHY code.
++	  Support for MediaTek MT7620 and MT7628 built-in Fast Ethernet
++	  PHYs. The MT7620 uses package-specific analog tuning selected
++	  using the SoC bus attributes. The MT7628 needs an initialization
++	  bit to establish 100 Mbps links.
+ 
+ config MEDIATEK_GE_SOC_PHY
+ 	tristate "MediaTek SoC Gigabit Ethernet PHYs"
+diff --git a/drivers/net/phy/mediatek/mtk-fe-soc.c b/drivers/net/phy/mediatek/mtk-fe-soc.c
+index 0b0d6c1fefbd..f36da18aebc3 100644
+--- a/drivers/net/phy/mediatek/mtk-fe-soc.c
++++ b/drivers/net/phy/mediatek/mtk-fe-soc.c
+@@ -1,23 +1,150 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Driver for MT7628 Embedded Switch internal Fast Ethernet PHYs
++ * MediaTek SoC Fast Ethernet PHYs
+  */
+ #include <linux/module.h>
+ #include <linux/phy.h>
++#include <linux/sys_soc.h>
+ 
++#include "../phylib.h"
++
++#define MTK_FPHY_ID_MT7620	0x03a29400
+ #define MTK_FPHY_ID_MT7628	0x03a29410
+ #define MTK_EXT_PAGE_ACCESS	0x1f
+ 
+-static int mt7628_phy_read_page(struct phy_device *phydev)
++static int mtk_fe_phy_read_page(struct phy_device *phydev)
+ {
+ 	return __phy_read(phydev, MTK_EXT_PAGE_ACCESS);
+ }
+ 
+-static int mt7628_phy_write_page(struct phy_device *phydev, int page)
++static int mtk_fe_phy_write_page(struct phy_device *phydev, int page)
+ {
+ 	return __phy_write(phydev, MTK_EXT_PAGE_ACCESS, page);
+ }
+ 
++/* Tuning values from the Ralink initialization sequence used by
++ * OpenWrt gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
++ */
++static const struct {
++	u16 page;
++	u8 reg;
++	u16 bga;
++	u16 qfn;
++} mt7620_ephy_tuning[] = {
++	{ 0x4000, 17, 0x7444, 0x7444 },
++	{ 0x4000, 19, 0x0114, 0x0117 },
++	{ 0x4000, 22, 0x10cf, 0x10cf },
++	{ 0x4000, 25, 0x6212, 0x6212 },
++	{ 0x4000, 26, 0x0777, 0x0777 },
++	{ 0x4000, 29, 0x4000, 0x4000 },
++	{ 0x4000, 28, 0xc077, 0xc077 },
++	{ 0x4000, 24, 0x0000, 0x0000 },
++	{ 0x3000, 17, 0x4838, 0x4838 },
++	{ 0x2000, 21, 0x0515, 0x0517 },
++	{ 0x2000, 22, 0x0053, 0x0fd2 },
++	{ 0x2000, 23, 0x00bf, 0x00bf },
++	{ 0x2000, 24, 0x0aaf, 0x0aab },
++	{ 0x2000, 25, 0x0fad, 0x00ae },
++	{ 0x2000, 26, 0x0fc1, 0x0fff },
++	{ 0x1000, 17, 0xe7f8, 0xe7f8 },
++};
++
++static const u16 mt7620_ephy_local[] = {
++	0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313,
++};
++
++static int mt7620_ephy_init_shared(struct phy_device *phydev, bool bga)
++{
++	int i, oldpage, ret, restore;
++
++	/* Global analog registers are accessed through PHY address 1. Keep
++	 * the bus locked across page selection, tuning and page restoration.
++	 */
++	phy_lock_mdio_bus(phydev);
++	oldpage = __phy_package_read(phydev, 1, MTK_EXT_PAGE_ACCESS);
++	if (oldpage < 0) {
++		ret = oldpage;
++		goto unlock;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(mt7620_ephy_tuning); i++) {
++		u16 val = bga ? mt7620_ephy_tuning[i].bga :
++				mt7620_ephy_tuning[i].qfn;
++
++		ret = __phy_package_write(phydev, 1, MTK_EXT_PAGE_ACCESS,
++					  mt7620_ephy_tuning[i].page);
++		if (ret)
++			break;
++		ret = __phy_package_write(phydev, 1,
++					  mt7620_ephy_tuning[i].reg, val);
++		if (ret)
++			break;
++	}
++
++	restore = __phy_package_write(phydev, 1, MTK_EXT_PAGE_ACCESS, oldpage);
++	if (!ret)
++		ret = restore;
++unlock:
++	phy_unlock_mdio_bus(phydev);
++	return ret;
++}
++
++static int mt7620_ephy_config_init(struct phy_device *phydev)
++{
++	int addr = phydev->mdio.addr;
++	int ret;
++
++	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
++	if (ret)
++		return ret;
++
++	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
++}
++
++static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
++	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
++	{ .family = "Ralink", .soc_id = "mt7620n" },
++	{ }
++};
++
++static int mt7620_ephy_probe(struct phy_device *phydev)
++{
++	const struct soc_device_attribute *soc;
++	int *init_err;
++	int ret;
++
++	/* The switch sets GPC1.PHY_BASE to zero, so MDIO addresses 0-4
++	 * index the per-port tuning table directly.
++	 */
++	if (phydev->mdio.addr >= ARRAY_SIZE(mt7620_ephy_local))
++		return -EINVAL;
++
++	soc = soc_device_match(mt7620_ephy_soc_match);
++	if (!soc)
++		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
++				     "MT7620 SoC identification unavailable\n");
++
++	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
++				    sizeof(*init_err));
++	if (ret)
++		return ret;
++
++	/* The once flag is set before tuning starts. Make sibling probes
++	 * wait for the result and propagate any shared MDIO error.
++	 */
++	init_err = phy_package_get_priv(phydev);
++	phy_package_lock(phydev);
++	if (phy_package_init_once(phydev))
++		*init_err = mt7620_ephy_init_shared(phydev, !!soc->data);
++	ret = *init_err;
++	phy_package_unlock(phydev);
++	if (ret)
++		return dev_err_probe(&phydev->mdio.dev, ret,
++				     "Failed to tune shared PHY registers\n");
++
++	return 0;
++}
++
+ static int mt7628_phy_config_init(struct phy_device *phydev)
+ {
+ 	/*
+@@ -28,12 +155,23 @@ static int mt7628_phy_config_init(struct phy_device *phydev)
+ }
+ 
+ static struct phy_driver mtk_soc_fe_phy_driver[] = {
++	{
++		PHY_ID_MATCH_MODEL(MTK_FPHY_ID_MT7620),
++		.name		= "MediaTek MT7620 PHY",
++		.flags		= PHY_IS_INTERNAL,
++		.probe		= mt7620_ephy_probe,
++		.config_init	= mt7620_ephy_config_init,
++		.read_page	= mtk_fe_phy_read_page,
++		.write_page	= mtk_fe_phy_write_page,
++		.suspend	= genphy_suspend,
++		.resume		= genphy_resume,
++	},
+ 	{
+ 		PHY_ID_MATCH_EXACT(MTK_FPHY_ID_MT7628),
+ 		.name		= "MediaTek MT7628 PHY",
+ 		.config_init	= mt7628_phy_config_init,
+-		.read_page	= mt7628_phy_read_page,
+-		.write_page	= mt7628_phy_write_page,
++		.read_page	= mtk_fe_phy_read_page,
++		.write_page	= mtk_fe_phy_write_page,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= genphy_resume,
+ 	},
+@@ -41,6 +179,7 @@ static struct phy_driver mtk_soc_fe_phy_driver[] = {
+ 
+ module_phy_driver(mtk_soc_fe_phy_driver);
+ static const struct mdio_device_id __maybe_unused mtk_soc_fe_phy_tbl[] = {
++	{ PHY_ID_MATCH_MODEL(MTK_FPHY_ID_MT7620) },
+ 	{ PHY_ID_MATCH_EXACT(MTK_FPHY_ID_MT7628) },
+ 	{ }
+ };
+
+---
+base-commit: b4853ec057b3ca0a5e63e585eaf4f46b9b653e47
+change-id: 20261214-mt7620-fe-phy-0052f11d01b9
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
 
