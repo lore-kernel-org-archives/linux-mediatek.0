@@ -2,91 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6EB606A69C
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE8606A684
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 15:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AEsArpcQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jeiToOt4;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=A5PMY+So
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=; b=AEsArpcQFQaY/EDzFZKj3z1q2H
-	RpqxXbNvRPhhqBLxZC/IYK3X5n+H4i6bNnCthYYbz/GwTd5QLlYmNKrH5qC34DQBf/RtMqurBZXao
-	sQaOxEfzTRKG8JKL6+H+KrqRDhgSwlvG/ZL27Wj2bJYo6uFSfgtgIt3CXwdTxj/bpIkmh4PXjuZjn
-	IYXcybPl+oAPEEc9pMrc7ib+1FBwixzxiSiV4Q8pA6jie8baEiOFW6XhI+l+UuMvB3gIqOq+umed3
-	6I2GfikDf5KeFGfnXvewTqVdEPnrtKcUELYJWdmN+sN4ENWYubcXl0K60+vDyFA+DqlWbL5MDs8RP
-	th5F9bZQ==;
+	bh=0RrVif/gOW2+NiwJqwS/PROOUAUQ5T+DotVlMWMpIAk=; b=jeiToOt4SXxJuTuVwVgIGlfee4
+	cRavZN88+DKC/XsqOkTGGS5stTlFiJoMl58ItrAykrBbHAxaP1B72fzgLk5q8ZM4I+C1hIHctNpYc
+	YEArPO1+RRlGwIFiiT3D3xXmPn+YZGx7AEfNY7tMstxArjEaXCp+U1DL5Eg8kT2KMbkqXTwNWhr2P
+	EsOiu8zAoKxi0cZAchu5t4sbcBhC8GSsapF1I7V3h5eX0ugkSYsIaXznQaM3ZNkBfsc8/NBMR5qnn
+	0sLYvaVPKQ63/vyviqahQiW3WXFYo5x7JcSSYVDYk3pfdRrn84Kj1Sb6kUu9K2yQynPblMV7S+jAE
+	sMn42msA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVm-00000002rIg-279i;
-	Fri, 18 Dec 2026 15:04:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeZsN-00000002v5U-0YTI;
+	Fri, 18 Dec 2026 15:28:07 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVl-00000002rHJ-0zwe;
-	Fri, 18 Dec 2026 15:04:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id A8C0241AEA;
-	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
-	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606284;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
-	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
-	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
-	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
-	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
-	 C0uIs0Ul1V3GA==
+	id 1xeZsJ-00000002v4J-2Jeq;
+	Fri, 18 Dec 2026 15:28:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797607679;
+	bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=A5PMY+So/hcT/ABMnw4eLubA0Ac4v9lqvkG+VsdEPNWylZp7sGPPo1yL1mhfXVR/X
+	 wg/oyU8VMY6UaRFG3tc8t1hyDQA28b9+bYIAAxGGTLseUg92MUMbKS+NwVYDJRPvDv
+	 cvAOICUtZPo4eXj6QXeCEAETsbDBPUXKgUcVgZ+XCt6ZnmOT/dgBltvIHj8Reh7d6D
+	 MdYmvP8iuCezqZHR08SmXNIuzMnk9w6W/hgPc0HITi/LV6gF5JPfbbpLZx+8W1CMLQ
+	 aHO2xCaZ8jbi/FOU0+PivdDGPb24tjTS4qIj+sTcVzPo/6cg57wr04HPOu2oJSxwiP
+	 Oh17hiNVbmHOQ==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E3E6A17E02F2;
+	Fri, 18 Dec 2026 16:27:58 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Date: Fri, 18 Dec 2026 16:27:53 +0100
+Subject: [PATCH] clk: mediatek: mt8196-topckgen: fix DSP parent clock name
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 16:04:40 +0100
-Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-In-Reply-To: <87ld5mc329.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-fix-topckgen-osc-v1-1-8edb8192624b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3bTMCt2S/ILk7PTUPN384mTdNKNUSxODRNOUFMMkJaC2gqJUoBq
+ wkdGxEH5xaVJWanIJyByl2loAG2cHT3QAAAA=
+X-Change-ID: 20261218-fix-topckgen-osc-f2e940a5dd1b
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Laura Nao <laura.nao@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1061;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrJVD+lKLXiqRgajhs54LoH20NxX8FlkQqRe1aJ
+ yzLvx9qTA2JAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCayVQ/gAKCRDT67WWa7mR
+ lnbzEACdQdLTyGEdmAxNnUujX8YoqVD4ruG23IKYsimMsUkzLqE3Jx1IGKLol85X4naXE2XZgCk
+ B/ml/e26/zp9d7B7/v3D0H3jVoi+s2hhNlYyyX8k39iBhB9LGf2Y/E5quZnjHdLhVe5S8VkeI3i
+ kjc9CisXcoq4DwuUx1Xow7EJxlxlGvAmxpPYYLGe6S43dGsAwOnvHv93neMdlgV9v7DD5pfUALV
+ VOiDqTEqLKdFsRvkC7KPVKRahYHanw8SpQHw86Xv0w03ptnjL6GUe7vG0RTLZHbEA9hR7aLsij4
+ ce8gQZ+UfGiQVe+aO4E2gRyWpQLYYqdMGvj5BWbaJeYpHrb3zUmzenZTZJskNLLTvmKadZEYdRp
+ DO+FUCsFN15vHLxzZyef9lI12m81hfHwvNq7EBIIpEqrC9WFLAlS43mIcWHT0lpwGrqiBqgFSQ1
+ XxY+D4V3HVOVcU0IrDYJUMsREfdvEUfpmRIBoNTau07kZMLcmeyAkbR0aKCbpNEwqmJ/i/C1REo
+ SLSy4OlOyXiikdooLnhHk4WDxS/8WdvtOZONc70fEh8WdXk2tkcqhW318MneqUlSC+LxLnRv0Qc
+ nPx0710J0cdYpO421TfeVI0wzdDPEIz2rwMwOL4QVf13u5JdbGZLLcdCPBFnpVINGd3UdL5KWFf
+ xBD+YNjHSpzLmwA==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_072804_666725_F253DAE9 
+X-CRM114-Status: GOOD (  10.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,84 +98,44 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+The last entry in dsp_parents[] refer to a non-existent clock ("osc"),
+which only exists in downstream drivers as a fixed 1:1 divider of
+"ulposc". Fix this by directly using "ulposc" here.
 
-On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
-> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
->
->> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->>>> That being said, there is another angle to this: mode bits. At the
->>>> moment, spi-nor just conflate both phases into the dummy phase,
->>>> assuming they are only used for xip, which we don't support or ever
->>>> intent to support. *But* the jedec standard says the controller
->>>> shall tristate their output during dummy cycles, so they are not
->>>> just wait states but also a turnaround time for bidirectional signal
->>>> lines (so you don't have two drivers on one signal line). So if a
->>>> controller will tristate it's output the (conflated) mode bits might
->>>> sample as random values. Thus I think we must not conflate the mode
->>>> cycles and the dummy cycles. During mode cycles the controller has
->>>> to drive a known value on the bus; that is also what the standard
->>>> says. If you prepare such a large series, I think it makes sense to
->>>> then have both a ncycles for dummy and ncycles for the mode. For
->>>> both, buswidth and dtr should be ignored. If I read the standard
->>>> correct, it assumes the mode bit width follows the bit width of the
->>>> address phase.
->>>
->>> There are no users of those mode bits, so I didn't plan to describe use
->>> them. But if we ever have such a need, the conversion will be much
->>> easier than today. I am also not aware of any mode bits in SPI NAND at
->>> this stage.
->>
->> Even if there are no users of the mode bits, they actively has to be
->> driven as either 0 or 1. While during the dummy cycles the IO lines
->> has to be tristate. Yes, we probably don't do this today either -
->> maybe some controllers do some magic - but that doesn't mean it is
->> correct. Thus we need do distinguish between the dummy cycles and
->> the mode cycles.
->
-> Yes, but maybe not now? I honestly don't think controllers today make
-> any use of it, because it is too easy to just turn the lines tristate
-> sometimes during the dummy phase. If we ever need this, we can add a
-> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
-> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
-> SFDP data.
->
-> But at this stage I would like to spare myself the need to think about
-> those other possible use cases. It's already quite complex to stop using
-> bytes, bus width and DTR information everywhere without breaking all
-> those controller drivers. Let's not extend this 70-patch series with a
-> feature nobody uses today?
+Fixes: 895ab0134d64 ("clk: mediatek: Add MT8196 topckgen clock support")
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+---
+ drivers/clk/mediatek/clk-mt8196-topckgen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-If I look at the NXP fspi driver (just because I know that driver),
-I see that it's actually wrong and it uses the dummy bits for
-everything. Honestly, not surprising as there are no mode cycles
-available. I don't expect you to fix all the drivers, but at least
-lay the ground work so that drivers can be fixed. I.e. split the
-dummy cycles into dummy cycles and mode cycles. The spi-nor already
-reads that from SFDP.
+diff --git a/drivers/clk/mediatek/clk-mt8196-topckgen.c b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+index 6ace11ef6b69..a5436e97d793 100644
+--- a/drivers/clk/mediatek/clk-mt8196-topckgen.c
++++ b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+@@ -382,7 +382,7 @@ static const char * const dsp_parents[] = {
+ 	"univpll_d6_d2",
+ 	"osc_d2",
+ 	"univpll_d5",
+-	"osc"
++	"ulposc"
+ };
+ 
+ static const char * const mfg_ref_parents[] = {
 
--michael
+---
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-fix-topckgen-osc-f2e940a5dd1b
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Type: application/pgp-signature; name="signature.asc"
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
-zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
-fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
-=qysw
------END PGP SIGNATURE-----
-
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
 
