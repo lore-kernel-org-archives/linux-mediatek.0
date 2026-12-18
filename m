@@ -2,90 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6025606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B206C606A336
 	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 02:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BZkgN5/0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7Gwxg8L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sx9jT1zS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8XcFFxG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=; b=BZkgN5/07TiJfwCv1VnQXwH9E7
-	KKzs7n5v3OVHV/raONzEvXlyG4XHFVGL+gZDDDa1Q39YnHuS4KCro1CnpilsHZz4hceVOhYhrj53F
-	KOFAb6beM5kD1pDRsjgz5yuDBmFsWMMgyomge8iZ20dEzceZMhu+CeZVSg+HPbVR1t6AdhiFaa8MV
-	RlN40cksgff0/7IKku03XHfIDOa5UtW1W2LYpaPjii1zVAjrd2q3hx+zsXJq18fuJmvyEOES00Q1Q
-	BziLlA3MdaxCZ40fycrxDDF1PlnajZDEwFF3mMnK8veYBbUYn5a5A97Ndd2OYEZEyaBHT1jEFd11t
-	MAlyCQ5Q==;
+	bh=evJP352Nug+G86s0PXqj+FVIGxpBmKa1Z9AbXgDJ5GQ=; b=Sx9jT1zS5qZ1J8R27t8r7W5os0
+	7F4AlTWQQ/ud1OzP7LrSf3wAIlCHRZUUusQZH2UVATgRmdfB+I9aQ5Pmlfvvd/+1J7+vRkNGRH4dX
+	MQ6SScuXRkCuagpJCgP9Si3V3y6o0xN7MthBaHnPl5qs0zLOtDk9nGnt1eNWHwYBEH5JNH/2ZyS5m
+	Cgm5vPeV3izNOOkUYVTKkX1ojVvz7PwDCx0A2upUjhUvG1+tQM+OEfhZehjB0FvIDBfGQCXzvxs7k
+	W0l38fhPaj6Zy73dKoFBHVjBfM0amKMii5fzZaGJBt68N5/sZLCaXrJu+MMfhyhrEpN8JZGG5nZj7
+	T2MY2g4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeO7b-000000013wG-0VIT;
+	id 1xeO7b-000000013x1-2ji7;
 	Fri, 18 Dec 2026 02:55:03 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeO7Y-000000013v2-474k;
+	id 1xeO7Z-000000013v5-2BaW;
 	Fri, 18 Dec 2026 02:55:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 171356062E;
+	by sea.source.kernel.org (Postfix) with ESMTP id E09FF459DD;
 	Fri, 18 Dec 2026 02:55:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797562499;
-	b=gpkkC+tSQvo/T8ZPC+k8tyzTsfFmrr6i0qA/JvgzmjB2t8/yUoXGGb5VENNmBHi03odR
-	 iru+7/VEu4o85n1GoUVdGQn1GKk3rtejj4Z1+y5CAazFPtCYeey8L7Eh4gU1yWVfQNfkl
-	 epFZIrJPHDjfQAVFzqyolD0MBKlwOCYJpJ2SsniJKdhfC0Sh3+o6+si/HDUbSjGEU75Au
-	 3Qq5zaGXVxbaRn2OkAvYJg3XtdL/2+/MAjfD6sWjNUtdF2bm4jKNrlQNi0PAEqsURnIWo
-	 n45sUaADj2lOSmjjPXKVf9+C+0P2EvjYPkNwVU7F+amYMBfC1z/MrzECf0IfR0eFmRA==
+	t=1797562500;
+	b=grP84yJ+Wgx/J9mS+TVyJGVyA/t/3bm8MK5/E6s/UqtKC9O7zXGkUk7d5kC05fIWykJ0
+	 5qxq6+okkIjR1SWdG9onniSDnlTmHtNkqdjna2vD072pYx4F2noQCFv+5kkxutUI6lnzs
+	 qgAffGi4Chwm4OS+1xVfW39Ur9+UAE/luydvWUNIJBj46Ao6gGRUnQqngS84EIrl3o3sK
+	 ooDi3fFwMCUluww+KDZEsYQSf1vC5BbaescZ4ZPAR2RpcD6oU82UcXf5OQ0ZI08d6i+TN
+	 12eex1QkBH1222C8ZGEyYrV9EYocMzpCok2pDlST1PGt3Wy1XZc0XztG0hAOhQzUhCw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797562499;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=;
-	b=ul+WAfJRVGNAHt7wz/wPR+I/zHJQfQeekd2e8nauJqdV1Y6rK+1V/lxX3+N/PUTkROt5
-	 7ZkSLwuFN8vYw0TNJZ/ekIJvKOczDKFYPy+XNCtSqqP0lu/BpO1no2dwmDo40tOrj7Zgl
-	 cfp24UxcHzleRmJl5oHV/TL525lYw9xQZgXoD9DRDwZdWlT+N7OYhJf+zaKkVli8WivZr
-	 FLsYxCsv6xSFS+3BeDwzX+0QhIXUyyEpE+WTxvSZJ2BrBGxrzoXDglSRIeLC99RgC/wYe
-	 Oc56hDgdy+iyZNHzQkYt8LO/0I2BnYlATTwOaCsuOhMsKRgIQO1u1wyZg3U4LjBB2uA==
+	c=relaxed/relaxed; t=1797562500;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=evJP352Nug+G86s0PXqj+FVIGxpBmKa1Z9AbXgDJ5GQ=;
+	b=uhn8QwEUhhexsn1YS1DKu3sOC58p0+1Xwc+W9BWIz412gaVjuZQSCP82cXsi6MPuv71f
+	 iTeO150OczVqw9h4OtuANvBDanXAlWZZngN6ZJVHaCEtKxw4S4hAUrW87L0NrTqktnbpn
+	 Kc3f9Rvpj5qq0gLnEtoe8eX1a2FhAdzCcSK5LgT//ywTbIye00YUwQoOXvRPXmSslwKEY
+	 KA1fbm+0H4zd4qQnpVU6hsqxqPUjF+CEtzYqhwMNKR4i4S+AZ8Z8c4/VVxsIw61WwlXqc
+	 oOh4rpllBKaPIJEEWfzxMyAEbLZiId1w9w0qeP3fdsQeiXWdWjtgDlOdbVmg9ByMcTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 56C921F000D9;
-	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1140E1F000E4;
+	Fri, 18 Dec 2026 02:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562499;
-	bh=V5yG3gtWhS2D7+ZCSB/sFoGQ6bIE4CEdhBDrRnUqyj4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=e7Gwxg8LYJ4vCfBZPgHnsE2fBseZhQWgUoVQX3y7OLWeenDNt8EaxKKWIAeHYJ6Dr
-	 bmDxx7ZLqEQMs9e9meojnkC+DojYAYNBrQQxU8N3gUZ2YSwFaTUa/XWFY5xjxMz05C
-	 lDZcVQ+uT9HA7zLw5FXs6TNKSyjWWlLrLAhnftowVK7aWifjIerZNm9o3dprQP1V3j
-	 1bKHVkG9eVMdkT9jxBymQCr+8dcDtt57uBgck8qQ8BFrEJOVOS7kcMXBg2XpmQZ/SD
-	 O+BBjRJAsfrsYn7UyN41ZmLhTUR/ZZp2zTetw3plpGGGfEisVqZ03PFxpBJSgo3/ln
-	 mwpw9IMUG6m2w==
+	s=k20260515; t=1797562500;
+	bh=evJP352Nug+G86s0PXqj+FVIGxpBmKa1Z9AbXgDJ5GQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M8XcFFxGLNLJmn28mI5wzXrgqED+zQi/TCyYJHDmij0x9wQjAeLBzdFhj8psaeknX
+	 rCecbs4jwwyBtpTbl9zgAk/eLO+nytgOrgptSEGS2bOk7qoUem3ZmA6/rxxpjjQo4o
+	 gmAofYPTxNF1aAWFQyrtX8pC5yvHxpB6Qd48mnw4BZdQBqfvdfTylqmhqhFW37sVdC
+	 dUpWiHs+EznQlteQsWqTHPbRFwHEg+fYY+I6CEb7iHqlS0tEDTt4DDmFknuVgBhYY7
+	 rUqVlBFCsK13O3RpIGHSJ8TFYhJmqiQ2t9n4bKBb0nzY+dKHXvnKLU0KjiynePasbZ
+	 IWHK7tdQ5nK/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D486242647;
-	Fri, 18 Dec 2026 02:54:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9142942652;
+	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
 From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] pinctrl: mediatek: mt7623: Fix and sort the pull
- tables
-Date: Fri, 18 Dec 2026 11:54:58 +0900
-Message-Id: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
+Date: Fri, 18 Dec 2026 11:55:01 +0900
+Subject: [PATCH v2 3/3] pinctrl: mediatek: mt2701: Fix pull settings of
+ some MSDC pins
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0Jm7RhaIj+uvIdhUdoRaoolnUI0h
- Ltb8AAuX/K+963AFCwxXLMVAi2WrX8lkKcM9KBePaE1iUHmshRS1DjGqpQFsg8Rp9k5jKpzxEg
- XqYwwua7zBtJ6CvSw76N8b3/Mc/ckHffcbgyWow+f43oRu/f/ZREosKlkUSSrNNrc+lFZd9Z+h
- Hbbti80Ne9R0AAAAA==
-X-Change-ID: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
+Message-Id: <20261218-mt7623-sort-pull-tables-v2-3-c82592633af8@gmail.com>
+References: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
+In-Reply-To: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
 To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
@@ -93,16 +89,17 @@ Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Minase Ray <nemu1.2500.o.o@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=1926;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=2868;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=XrBarXgJ2f3jPvytG8omhXCUpfCkfyTdM8wDW9VzCfA=;
- b=jrU48SsRW+pKfwcvN2uzi+/CXkTWfKGUtHyG5QKxy8/iZZhRjWwQTQU2EACiYS5U6zxdkFiVL
- fJyF0fWBo98DBtIKZ5FtdTNWBrfYUggzWPvvCRgFTq8o/9zn2bd+6I9
+ bh=rYeyAwgi8q1Jm0u5iT/28QHHglbJAkGUZqVc+UqlQdE=;
+ b=aH24O8q7UPXk9i8Z6oRdCO40jAoSPP1/BUwhuD3e+Aaoy7PBNzz7sXOAOVN6CIEY1ltjN3Bwb
+ eSh5Ny24ZqDBPD+tzH8Li89JWw7MEG/psSm1571x5nOImCUNqBqn7mt
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
  auth_id=1884
 X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,48 +119,65 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PUPD, R1 and R0 tables of the MT7623 driver are not sorted by pin
-number, so the binary search in mtk_hw_pin_field_lookup() cannot find
-pins 105 to 121. Some entries also point to the wrong bits.
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-Patch 1 fixes the wrong entries and patch 2 sorts the tables. Patch 1
-has to come first, because sorting makes the wrong entries of pins 108
-to 110 reachable. Patch 3 fixes the same wrong entries in the MT2701
-driver, which is the driver that mt7623.dtsi uses.
+The pull settings of some MSDC data pins use the wrong bits:
 
-Pins 119 to 121 and 261 also do not follow the PUPD, R1, R0, SMT layout
-in the MT7623 driver, but there the SMT table looks wrong, not the pull
-tables. This series leaves them alone.
+- Pin 110 (MSDC1_DAT3) uses register 0xc60 instead of 0xd60. 0xc60 is
+  RDSEL_CFG4, so setting the pull changes unrelated bits and has no
+  effect on the pin.
+- Pin 108 (MSDC1_DAT1) uses the bits of pin 109, with PUPD and R0
+  swapped, and pin 109 (MSDC1_DAT2) uses the bits of pin 108.
+- Pins 88 and 89 (MSDC2_DAT1 and DAT2) have the same problem in
+  register 0xdc0.
 
-Only compile tested. Prepared with the help of Claude Code.
+mt7623.dtsi binds to this driver, so boards with MT7623 are affected.
+SD cards still work, because all data lines get a pull-up with R1R0 set
+to 10. That is the reset value of pin 110, and for the other pins the
+swapped bits end up with the right values.
 
-Changes in v2:
-- Add patch 1, which fixes the wrong entries before the tables are
-  sorted. The Sashiko review of v1 pointed out that v1 alone makes pin
-  110 write to the wrong register:
-  https://sashiko.dev/#/patchset/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com?part=1
-- Patch 2 is the v1 patch, rebased on patch 1. Its commit message only
-  gains a note that it depends on patch 1.
-- Add patch 3 for the MT2701 driver.
-- Link to v1: https://patch.msgid.link/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com
+The MT7623 driver has the same wrong entries and is fixed by the
+previous patch. The values were checked against the public MT7623N
+datasheet. No MT2701 document was available.
 
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Only compile tested.
+
+Fixes: 148b95eea00b ("pinctrl: mediatek: Add Pinctrl/GPIO/EINT driver for mt2701")
+Link: https://cdn.hackaday.io/files/1598986841076032/MT7623N_Public_Datasheet_for_Development_Board_v1.1.pdf # MT7623N datasheet, pages 208 and 212
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
-Minase Ray (3):
-      pinctrl: mediatek: mt7623: Fix pull settings of some MSDC pins
-      pinctrl: mediatek: mt7623: Sort the PUPD, R0 and R1 tables
-      pinctrl: mediatek: mt2701: Fix pull settings of some MSDC pins
+ drivers/pinctrl/mediatek/pinctrl-mt2701.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
- drivers/pinctrl/mediatek/pinctrl-mt2701.c | 10 ++--
- drivers/pinctrl/mediatek/pinctrl-mt7623.c | 86 +++++++++++++++----------------
- 2 files changed, 48 insertions(+), 48 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261218-mt7623-sort-pull-tables-e52ad1d0c809
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mt2701.c b/drivers/pinctrl/mediatek/pinctrl-mt2701.c
+index 9e04f5b7c..f1af56bd5 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mt2701.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mt2701.c
+@@ -244,15 +244,15 @@ static const struct mtk_pin_spec_pupd_set_samereg mt2701_spec_pupd[] = {
+ 	MTK_PIN_PUPD_SPEC_SR(105, 0xd40, 8, 9, 10),	/* ms1 cmd */
+ 	MTK_PIN_PUPD_SPEC_SR(106, 0xd30, 8, 9, 10),	/* ms1 clk */
+ 	MTK_PIN_PUPD_SPEC_SR(107, 0xd60, 0, 1, 2),	/* ms1 dat0 */
+-	MTK_PIN_PUPD_SPEC_SR(108, 0xd60, 10, 9, 8),	/* ms1 dat1 */
+-	MTK_PIN_PUPD_SPEC_SR(109, 0xd60, 4, 5, 6),	/* ms1 dat2 */
+-	MTK_PIN_PUPD_SPEC_SR(110, 0xc60, 12, 13, 14),	/* ms1 dat3 */
++	MTK_PIN_PUPD_SPEC_SR(108, 0xd60, 4, 5, 6),	/* ms1 dat1 */
++	MTK_PIN_PUPD_SPEC_SR(109, 0xd60, 8, 9, 10),	/* ms1 dat2 */
++	MTK_PIN_PUPD_SPEC_SR(110, 0xd60, 12, 13, 14),	/* ms1 dat3 */
+ 
+ 	MTK_PIN_PUPD_SPEC_SR(85, 0xda0, 8, 9, 10),	/* ms2 cmd */
+ 	MTK_PIN_PUPD_SPEC_SR(86, 0xd90, 8, 9, 10),	/* ms2 clk */
+ 	MTK_PIN_PUPD_SPEC_SR(87, 0xdc0, 0, 1, 2),	/* ms2 dat0 */
+-	MTK_PIN_PUPD_SPEC_SR(88, 0xdc0, 10, 9, 8),	/* ms2 dat1 */
+-	MTK_PIN_PUPD_SPEC_SR(89, 0xdc0, 4, 5, 6),	/* ms2 dat2 */
++	MTK_PIN_PUPD_SPEC_SR(88, 0xdc0, 4, 5, 6),	/* ms2 dat1 */
++	MTK_PIN_PUPD_SPEC_SR(89, 0xdc0, 8, 9, 10),	/* ms2 dat2 */
+ 	MTK_PIN_PUPD_SPEC_SR(90, 0xdc0, 12, 13, 14),	/* ms2 dat3 */
+ 
+ 	MTK_PIN_PUPD_SPEC_SR(249, 0x140, 0, 1, 2),	/* ms0e rstb */
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+-- 
+2.53.0
 
 
 
