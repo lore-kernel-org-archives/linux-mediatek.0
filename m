@@ -2,109 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECD2606A32D
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 21:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0E606A32D
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 22:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GM/CtXrI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5WSQgfU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VfKEIS5O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwX6RLCh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=; b=GM/CtXrIbL7krY+PRZfH0e87CI
-	AyCE5Jdweo9h9UqTkPmnQenYmh+y9QdaaREmAFjTIWAMYz6du/2VeExqbsLYkUCLUyv+cUQTOYBO2
-	ExF66b1gBLbtN1jos9D2HDHBSwZMsA5nf9XFnyWvaIHxX7vzlwKYC4Mz7c95pzmMrlEYx1+ChQ96x
-	ikztHjsg4zr11nYxedd0gQ0vJ8OFxWXAKiqUjZQqYbt0Kug+GC2YbBnqq0xJkOsI8Mlz++yOTh9k5
-	hpJ3ncaRUbD8aJSUx8YtEyHSI0j4ZxCc7QXo1gE8ZetBDxHK/X6OBv4iaQ78nJ+qhW2eJxGwpKTUy
-	fs38xMog==;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=; b=VfKEIS5O2Jd1c9Q5zMKnk0fwE1
+	l7V9+R9KGjIMmjpCRR55gFU8aJ+saZ4isd4b8RZG2T3KqQV87oDoJ6o9cM+vy9GfL/4aK8Pvy/zsE
+	esfd+O9adw3gnlNnZPIC27Q57qse9Q4XRSbLhaD9f5hw5R04mlz7u0VrVRH3gw7wMii5a2IL2/T0t
+	+X2U/lh+mopzX6nDAMR7Jrvv3E6UapCuS0FC/NmVhZRR7SsPOPcEh6ljQ18jCBAIODqtLRZeRvnhg
+	SjmzbuS1wyJWJbncsoReYbnQqp0m20BYBjQY6J2AN9McKIveL/ANhNtNUI+BzS2tVFhTWGTW/F3Hl
+	FfIyoUjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xef90-00000003f7u-37BE;
-	Fri, 18 Dec 2026 21:05:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeggm-00000003kIe-2pmo;
+	Fri, 18 Dec 2026 22:44:36 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xef8d-00000003exR-2Nfk;
-	Fri, 18 Dec 2026 21:05:15 +0000
+	id 1xeggb-00000003kH5-0olz;
+	Fri, 18 Dec 2026 22:44:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E983E4583D;
-	Fri, 18 Dec 2026 21:05:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 60C5B60CA9;
+	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797627914;
-	b=fmXmpgNfsCJb3brMaS4ejLEUQTiBAAlvO/pV/NjZTLxL3nEpIeuLGE2nWFDgflXYABjr
-	 ZrfdNqpRyjwMCdBePyJeYxMhArDcFaAZNP97x1EOIph2lPgXZhdvJKGtqYK0M4yL65Fwv
-	 RcaSsBWTMNiu89K7HpXgMi+pdvt8zVvzi9liCRDtrggc0U/lHKjM0kYvyvhI2XZhYlh0P
-	 UqSzAwdLef/KNK2xrh4cuj09A7GQYbtSRAn2TbLtR4w1FDK+pBHqj3mUEnBPODiN85XBu
-	 LCoShElTVAOTgrxv1yJY9PlSbUBooelR+g8qRuTTgsq8Nf2rO3MzH6OV8OsF6Lcs0/A==
+	t=1797633864;
+	b=pq8nnxaLE1zPI+errYJ8m4OrbvAHtVrtSchfenaO4vguMaHATSilamEHxMTopgieGBwk
+	 fz7N9WnTMHHKh9ouIya4W4ahn1LwdUVWZSL78djIlfs7SINduitOQuf90B7le5ka2fcP8
+	 DLovZqaByCNpIJTuzGtYpuSqnOw2AG6YfnXXwOAEZHH4VvVf9URgrxATDxWQ9NMQr0yil
+	 wR0HcnRKZHRqqwd6codjM8BxTpwfjte/8dwGOdW0JLx9bAl05uVCOlzAVZ8tArQQhryfY
+	 sY0m3Mau9u/Vr9SZCLlxP2ZS8sqZ0eoQlSXilgHoAZdeZhwPM7zyjif15K/1F4c7jLw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797627914;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=;
-	b=AY2kD+S7Qdnyh39+rxWlCA7bf/5MKAVwrxKFMHmysnPacJ2poL0ooa7DaqPGxQsnVL/K
-	 w/DadpQAzN1zR7ShtjPa3d9Vd+wDzf+aSqt1NiW4VtJfoexrBNY1NqlEQH2BST2bFnUXA
-	 ytLy8pccw9RAgUwBIyaln4EXafT2TEyy/ByyV6wCFaALw+PTmnFjwVF1zo0b59A5Q88Zo
-	 n09oQTpZe7AfMgsKZtdrd1NRbz5+sb7RL69TuKblILrqtsQAZT2tE7eS/zZawGFGLX7jn
-	 rTDzZ9q5galyGPap64yBWxVGWVF4ssj/++zhpQHUgrRWkrRnaS+4YICdBCLsm0ub3hw==
+	c=relaxed/relaxed; t=1797633864;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=;
+	b=P/JM4vUBwSlONW8gQlrysLOBcKv2OM8GMBlpaRGOVLS8tBk6G+qpqDlOmCuc5OcBtQCd
+	 0kYl2bXndVgskVo0eknfj0KByx9C0lk3DjEC9mvd4pzgrrqMIziBN47YqPhYhDixDnZtI
+	 NuDUxaAcvEQJUFn22Uz1CqOJarxK7X8hMKypibhaszmiZzNK+PZQUqfueoNdDSTJInGFK
+	 ES14k3ThATLLwAD5sPgzRsQCtV9x6ZByH71ROrI9snp0vVMyHcIY/o+QA8q3KNDmdan+l
+	 vP4yHrHGgI9WRHNSwYjeh6LoK5alDbeDSydRrrdFriyU5gx+LXF6a8fkBF3DmD3FHdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CDE51F000DB;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 72FA91F000D9;
+	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627914;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=R5WSQgfUegyXzuny4wwwIoVfxDpMANDpztcy4VtMDp/bmqMn035VvGFsihYA/KGb0
-	 TKfUORmcBn7Up5yL4j5EWJzPTHxlvOGLtax7/nQHmoIUF4LED3B2qSV05FjwjoWMvj
-	 6Dr4iKbIyviiZk2vHrXVdEm+tBUg9FN5X03oWx2v45xJHeA0oosHvbdRhRm7G46qXT
-	 G36M+/uyiwQAtPrQ65dAbgtrgAmxQzKpu2D485fQm9EcV7FH1HetYhIBJ07xWHYn+U
-	 eVULAxAJDNy1oGBjWiMLUrfim/6Nc+U9Bs34uBOR/zVcl2PCN4KrEcyF6E88XYgG0i
-	 yVXNbsv/HVpVA==
+	s=k20260515; t=1797633864;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XwX6RLCht7YBnMN/NVGaYnZ7L4PZ5hmsXLPt+GN8tahgIe3VPJqQ+g28hDdgoQbBg
+	 D53N+oBUJfwfDd1XqvnAfsTgobj2N8H2gFkd1xPDHCuMWBJzQWBeh6sKhV4MUz4OPg
+	 OSYKZEuqDXjIpW1nvjP05lVwystd2rnc2WsAbidhR0lpN8/LnJkp6x4y/pbfJATQwE
+	 n9LjGBuVlsetP09aC8Srpy5EmiMvNva7ToL1tJhpZRhWvgLNRIw9aSXh5iYDTih/gB
+	 rgU6KyBfgETbZI8YH9Kv1TckaHDdGBCT+jt7GG4czuNoav9L3Zau4n20d8NcpaOoAX
+	 sxrAnQRfv5NDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 018C8554E8;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C77285552A;
+	Fri, 18 Dec 2026 22:44:22 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:11 -0500
-Subject: [PATCH mt76 v2 1/3] wifi: mt76: mt792x: limit the USB device
- resets
+Subject: [PATCH mt76 0/2] wifi: mt76: do not fail a ROC cancel
+Date: Fri, 18 Dec 2026 17:44:22 -0500
+Message-Id: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-a80ea67b-v2-1-1153167fdeba@proton.me>
-References: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-In-Reply-To: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-To: Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
-Cc: linux-usb@vger.kernel.org, WangYuli <wangyuli@uniontech.com>, 
- Rong Yan <rong.yan@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, Deren Wu <deren.wu@mediatek.com>, 
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CMBAFf4Xs2U3YRmnrrxgPQB+wJiLpojEh/
+ LtVjzPJzEaGrDA6VxtlvNT0MReQQ0X91M4jWFNhcrVrxEng7shJbeEQXEwCzwExoj15DxEq2ZI
+ x6Pu3vNB99Q1d/9ae3Q39+r3Rvn8A/daZuHoAAAA=
+X-Change-ID: 20261218-b4-disp-8829d1e7-8e99ea577e11
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
+ Quan Zhou <quan.zhou@mediatek.com>, linux-wireless@vger.kernel.org, 
+ Deren Wu <deren.wu@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Xu Rao <raoxu@uniontech.com>, Hao Zhang <hao.zhang@mediatek.com>, 
- Nelson Yu <nelson.yu@mediatek.com>
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627910; l=25172;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797633862; l=2970;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=jcnZwdrmzKLPzeLUcsx5ZO1cHM4U761Cnv53KFrJlJY=;
- b=b0V8nEU6dFSHzS/yVSJorUM9jYQiPpxwdmNw7RuuqfNzHPesyYKzDZMa91EWE0feq7ksBV5cV
- SPYCxwL4WeGCYBFJzUXpotADGhmtGDY9Ve7Czpt0lwqhbxXHgZrzkEC
+ bh=uEN68/tz9YxEog/+yVJu+wT1TfwSgEWCJDQB6iXZs9k=;
+ b=p2DYSfeRbDArzF13172cLP5m+C0G4CxqVBWnbksVC9peXx8nNAo5SgdW0XktO0CUX0EJazXud
+ FtHPp3ugqDCDOb8jlqyqTrPftbgy9VT1YocV3jZpuTjUAHvlCjf87EL
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,631 +120,74 @@ Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+The cancel_remain_on_channel ops of mt7921, mt7925 and mt7615 drop the
+driver's ROC state, then return the error from the firmware abort
+command. On an error, ieee80211_cancel_roc() hits its WARN_ON_ONCE and
+keeps the ROC on its list. mt76 does not report the end of that ROC
+later. The next scan on the wiphy is then deferred: it is accepted but
+never ends. Later scans get -EBUSY. The ROC ends when its interface
+goes down, when the system suspends, or when a second cancel comes.
 
-mt792x-usb resets the USB device when its control path stops answering.
-A fault that comes back after each probe gets a reset each time, with
-no limit, and each one resets the Bluetooth function of a combo device.
+f04bac59c8c6 made mt792x report the end of a ROC that the driver drops
+on its own. A ROC that mac80211 cancels gets no report. As
+a5d0fd9d9799 puts it, "ieee80211_cancel_roc() ends the ROC itself".
+That holds only when the op returns 0.
 
-Count the resets that the driver asks for, in a record that outlives
-the unbind, keyed by the USB device's name. Ask for each one at least
-1 s after the error, and not before the device has been bound for 10 s
-(60 s for the third). At the next error after three resets, give up
-1 s later: print one line and close the interfaces, unless the device
-is gone or unbound by then.
+  1/2  mt7921 and mt7925: send the abort and return 0 whatever it
+       returns. Its notes have the mt7921u results, before and after
+  2/2  the same change for mt7615, whose ROC ops exist only with the
+       MT7663 offload firmware. By inspection, not run
 
-The count starts from zero at an error 10 minutes or more after the
-last reset request, when mt792x-usb is unloaded, and when the USB core
-removes the device while no reset asked for by the driver is still to
-be counted. Each teardown disables the reset work first.
+2/2 has no Cc: stable because no part of it was run.
 
-Fixes: 161596f033e8 ("wifi: mt76: mt7921u: escalate broken USB transport to device reset")
-Fixes: e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after bus hang")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Other cancel ops already return 0. mt76_cancel_remain_on_channel(),
+used by mt7996, always does. iwl_mld_cancel_roc() in iwlwifi logs a
+failed command and returns 0.
+
+Viktor Pashaiev's patch [1], for a deadlock on disconnect, makes
+mt7921_abort_roc() and mt7925_abort_roc() return 0 once MT76_REMOVED
+is set. A failed command transfer does not set that flag, so his
+patch does not change this case. 1/2's notes have a run with his
+mt7921 hunk. His patch and this series change different functions.
+
+Tested on a software model of the MT7921U (raw_gadget on dummy_hcd),
+under KASAN and lockdep. The kernel is 7.4-rc7, built from mainline at
+93204efc930b with its own cfg80211 and mac80211. I built the mt7921u
+modules from the mt76 tree (github.com/nbd168/wireless, branch mt76) at
+5b05cc15b1f4, with and without the series. A modified dummy_hcd makes
+the abort fail with -EPROTO. Before the series, the cancel returns
+-EPROTO and the WARNING fires. The next scan never ends, and the one
+after it gets -EBUSY. With the series, the cancel returns 0, and the
+scans work.
+
+Not tested: a real adapter, PCIe, SDIO, suspend, mt7925 and mt7615.
+W=1 and sparse on the whole mt76 directory, mt7925 and mt7615
+included, print no warning with or without the series.
+
+[1] https://lore.kernel.org/all/20260927180415.1498019-1-w.paszajew@gmail.com/
+
 ---
-Test setup as in the cover letter. "Before" is the mt76 tree at
-5b05cc15b1f4; "after" adds the fix this series is on top of, the
-series, and the two other fixes named in the cover letter. A "test
-build" is "after" with one change of v2 undone. Results marked (v1)
-are the "before" results of v1's notes, not run again.
+Bryam Vargas (2):
+      wifi: mt76: mt7921, mt7925: do not fail a ROC cancel
+      wifi: mt76: mt7615: do not fail a ROC cancel
 
-The MT7921U model stops answering vendor requests at the same
-register read after every SET_CONFIGURATION, so every binding ends in
-a control timeout and a USB reset:
-
-  before (v1):  58 resets in 240 s, and they keep coming
-  after:        resets 19.5 s, 10.0 s and 61.1 s after each bind (the
-                first error 18.4 s after the first bind), then "USB
-                transport access failed (-110) after 3 device resets,
-                giving up; replug the device to try again", once. No
-                reset in the next 180 s
-
-With -EPROTO on the command endpoint after every probe (3/3), the
-same with -71: resets 10.0 s, 10.4 s and 62.6 s after each bind (the
-timer wheel can make the 60 s wait up to 4 s longer). In all runs of
-"after" on this model, each reset was asked for at least 1.004 s
-after its error, and each give-up line came 1.005 s to 1.062 s after
-the error that gave up.
-
-The give-up with an interface up: the interface is down 14 ms after
-the line and stays registered; a scan then gives "Network is down",
-and "ip link set up" gives "Input/output error". No kernel report
-there, nor with a scan in flight (it returns 16 ms after the line), a
-scheduled scan running, two system sleeps (pm_test "devices") after
-the line, an unplug 20 ms after it (the next plug works, with no
-line), or rmmod 1 ms after it, while the close holds the RTNL. With
-the error that gives up in a resume: mac80211's two WARNINGs for
-hardware that does not come back (ieee80211_reconfig() and
-drv_stop()), then the line once, after tasks are thawed; no reset.
-
-An unplug can end a transfer with -EPROTO before the USB core sees
-it. So the give-up waits 1 s after the error, as a reset does, and
-then does nothing for a device that is gone. With the model unplugged
-200 ms after the error that gives up: no line, the reset work closes
-no interface, and the next plug works. v1, and a test build that
-gives up at once: the line and the close about 1 ms after the error.
-
-On the MT7925U model, with -EPROTO on a vendor request in each
-binding: three resets, then the line once, 1.04 s after the fourth
-error. After a replug, a new error gets a reset 1.04 s after it. With
-the unplug 200 ms after the error that gives up: no line, no run of
-the reset work, and a scan on the next plug ends.
-
-What clears the count. An unplug and a plug after the give-up: three
-resets again (10.2 s, 10.4 s and 61.1 s after each bind), then the
-line. It is cleared too when the interface was unbound in sysfs
-before the unplug (the next reset 10.3 s after the bind, no line),
-and when the host controller is bound again (the same name and
-address; three resets, then the line). mt792x-usb unloaded and loaded
-again: the next reset 10.2 s after the bind. 10 minutes from the last
-reset request: with two resets counted, an error 540 s after the
-third bind gets the third reset, and the next error gives the line.
-An error at 660 s instead gets a reset 1.01 s after it, and the next
-binding's reset waits until 10.1 s after its bind, as after one reset.
-
-Unbind and bind in sysfs do not clear it (by reading). In the run the
-model still does not answer after the give-up (a rebind does not
-configure it again): the new probe's first vendor request times out,
-the probe fails with -5, no reset. No line either: the give-up waits
-1 s, and the probe's error path cancels it; v1 printed the line here.
-With three resets counted and 610 s of work before the unbind and
-bind, the next error (626 s after the last request) gets a reset.
-
-When a reset fails, the USB core removes the device and enumerates it
-again. With the model enumerated again at each reset, v1 cleared the
-count there: 21 resets in 240 s, no line (v1's notes; the same with a
-test build of v2 that clears it at every removal). v2 keeps the count
-while a reset that the driver asked for is still to be counted: three
-resets, each with a new address, then the line, and no reset in the
-next 180 s. One error only, healed by the new enumeration: one reset,
-then 200 frames.
-
-An unplug after the driver asked for the reset, and before the reset
-unbinds the driver, is not counted: the teardown sees that the device
-is gone and does not count the request. In the run, the driver asks
-for the third reset while a test module holds the USB device lock for
-6 s. The model is unplugged 100 ms later and plugged in again 5 s after
-that. The reset does not run (the USB core's lock call returns -19),
-and the next error gets a reset 10.0 s after the bind. A test build
-without that step: the line at that error, no reset.
-
-An unplug while the USB core's reset runs, after the driver's
-disconnect has returned, is seen by no binding. Unplugged 200 ms
-after the third reset began and plugged in again 5 s or 70 s later,
-the device keeps the count: the line at its first error, no reset.
-The line then asks for a replug that was just done; the next replug
-starts from zero. The test build that clears the count at every
-removal: a reset at that error.
-
-While a reset waits, the bus stays marked hung, up to about a minute.
-The third reset due in a 50 s system sleep, the interface up: no
-reset in the sleep, the two WARNINGs named above at the resume, then
-the reset once when tasks are thawed, and a new interface.
-
-v2's disconnects disable the reset work first. v1's disabled it only
-after they waited for their own works [1], so a reset that came due
-then was asked for, dropped by the USB core and counted. In the run,
-the interface is unbound in sysfs 9.9 s after the bind, just before
-its reset is due at 10 s (a lab delay of 0.8 s comes before
-mt7921u_disconnect() waits for the scan work). It is then bound again,
-and the error comes after every probe. v1: the USB core drops that
-reset (-4), and the line comes after two resets. v2: no reset asked
-for in the unbind, the line after three. mt7925u: by reading. The
-probe error paths now disable the reset work before they free the
-queues; by reading that is not a fix, as the work waits at least 1 s.
-
-No kernel report in a plain run (plug, up, a scan, 200 frames, down,
-up, unplug). On both models, no BUG, KASAN or lockdep report, and
-lockdep was still on at the end of each run. No WARNING either,
-except mac80211's two in the three MT7921U runs where a resume meets
-a hung bus (two above, one in 2/3's notes).
-
-Why a record outside struct mt792x_dev: the driver has no pre_reset
-and post_reset, so each reset unbinds it. With them, a count in struct
-mt792x_dev would survive a reset that works, but not one that fails:
-the USB core then removes the device. r8152 has both, and clears its
-count at a register access that works; every probe here has such
-accesses, so a success cannot clear the count. The record, keyed by
-the device's name, follows iwlwifi's restart_data_list. Where three,
-60 s and 10 minutes (v1's 600 s) come from: as in v1's notes. The
-record is cleared, not freed, at the removal: when the USB device's
-own driver is unbound in sysfs, the notifier runs while a binding can
-still point to the record. Records, one for each device name, are
-freed when mt792x-usb is unloaded.
-
-What the limit costs, and where it does not hold, by reading except
-where a run above shows it:
-
-  - A device that each reset heals is given up on if it fails four
-    times, each less than 10 minutes after the request before it.
-    One error after 15 s of work: the reset 1.06 s after it, 200
-    frames on the new interface, no line.
-  - Each reset waits at least 1 s, and until the device has been
-    bound for 10 s (60 s for the third), while the unpatched tree
-    resets at once. Each data transfer that fails meanwhile gives a
-    "tx urb failed" line.
-  - The count is of requests: one that the USB core drops is still
-    counted, for example one made just before the USB device's own
-    driver is unbound in sysfs [1]. The work makes none if it finds
-    the interface being unbound or the device gone.
-  - A device that stays dead after a reset keeps the count across a
-    replug. One that drops off the bus by itself starts from zero
-    each time: no limit, but each reset waits for 10 s of binding.
-  - The USB core sends no removal for a device with no driver of its
-    own bound (the "usb" driver unbound in sysfs, or usbip-host): the
-    record keeps its count for the next device of that name.
-  - Unloading mt7921u alone does not clear the count. A device that
-    comes back under another name, for example on the USB 2 bus after
-    a SuperSpeed reset, gets a new record. If the record cannot be
-    allocated, the resets are spaced out but not counted.
-
-Not tested: this patch on a real adapter. A 32-bit kernel. A station
-that is associated at the give-up (the model cannot associate).
-WoWLAN.
-
-Changes in v2: in the cover letter (the lines that start with 1/3).
-v1: https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-1-3e4a4e9c9e3a@proton.me/
-
-[1] https://sashiko.dev/#/patchset/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=1
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c | 8 +++++---
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 6 +++++-
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 7 ++++++-
+ 3 files changed, 16 insertions(+), 5 deletions(-)
 ---
- drivers/net/wireless/mediatek/mt76/mt7921/usb.c |   9 +-
- drivers/net/wireless/mediatek/mt76/mt7925/usb.c |   8 +-
- drivers/net/wireless/mediatek/mt76/mt792x.h     |   6 +-
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 269 ++++++++++++++++++++++--
- 4 files changed, 275 insertions(+), 17 deletions(-)
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-8829d1e7-8e99ea577e11
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-index eb1038925ee5..1e74c63c9910 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-@@ -253,8 +253,8 @@ static int mt7921u_probe(struct usb_interface *usb_intf,
- 	return 0;
- 
- error:
--	mt76u_queues_deinit(&dev->mt76);
- 	mt792xu_reset_work_cleanup(dev);
-+	mt76u_queues_deinit(&dev->mt76);
- 
- 	usb_set_intfdata(usb_intf, NULL);
- 
-@@ -339,6 +339,13 @@ static void mt7921u_disconnect(struct usb_interface *usb_intf)
- 	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
- 
- 	if (dev) {
-+		/* The USB reset work may still be waiting to run. Disable it
-+		 * before the teardown: once the driver has given up, it would
-+		 * close the interfaces, and the reset record must not change
-+		 * after the cleanup has read the device's state.
-+		 */
-+		mt792xu_reset_work_cleanup(dev);
-+
- 		/* Same steps as PCIe and SDIO on removal. Reject unsolicited
- 		 * MCU events, then stop the work and the timer that earlier
- 		 * events armed. Free the scan events still queued.
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-index f1dffb5dddac..8c17f2f6331c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-@@ -269,8 +269,8 @@ static int mt7925u_probe(struct usb_interface *usb_intf,
- 	return 0;
- 
- error:
--	mt76u_queues_deinit(&dev->mt76);
- 	mt792xu_reset_work_cleanup(dev);
-+	mt76u_queues_deinit(&dev->mt76);
- 
- 	usb_set_intfdata(usb_intf, NULL);
- 
-@@ -370,6 +370,12 @@ static void mt7925u_disconnect(struct usb_interface *usb_intf)
- 	 * to go before it rather than after mt76_unregister_device() as on PCI.
- 	 */
- 	if (dev) {
-+		/* The USB reset work may still be waiting to run. Disable it
-+		 * before the teardown: once the driver has given up, it would
-+		 * close the interfaces, and the reset record must not change
-+		 * after the cleanup has read the device's state.
-+		 */
-+		mt792xu_reset_work_cleanup(dev);
- 		cancel_work_sync(&dev->nan_deferred_work);
- 		cancel_work_sync(&dev->clear_airtime_work);
- 	}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 2ece85a0022b..97a77c88095b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -453,8 +453,12 @@ struct mt792x_dev {
- 	wait_queue_head_t wait;
- 
- 	struct work_struct init_work;
--	struct work_struct usb_reset_work;
-+	struct delayed_work usb_reset_work;
-+	u64 usb_probe_jiffies;
-+	struct mt792xu_reset_rec *usb_reset_rec;
- 	atomic_t usb_reset_pending;
-+	int usb_reset_err;
-+	bool usb_reset_stop;
- 
- 	u8 fw_debug;
- 	u8 fw_features;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 024d0989caa8..9a3ef25c26b6 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -4,8 +4,16 @@
-  * Author: Lorenzo Bianconi <lorenzo@kernel.org>
-  */
- 
-+#include <linux/jiffies.h>
- #include <linux/kernel.h>
-+#include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/notifier.h>
-+#include <linux/rtnetlink.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/timekeeping.h>
- #include <linux/usb.h>
- 
- #include "mt792x.h"
-@@ -13,6 +21,135 @@
- 
- #define MT792X_USB_TX_TIMEOUT_LIMIT	50000
- #define MT792X_USB_UDMA_IDLE_TIMEOUT	1000
-+#define MT792X_USB_RESET_OK_TIME	600	/* s */
-+
-+/* How long the device must have been bound before the next USB reset,
-+ * indexed by the number of resets counted. After the last one the driver
-+ * stops resetting the device.
-+ */
-+static const unsigned long mt792xu_reset_wait[] = {
-+	10 * HZ, 10 * HZ, 60 * HZ,
-+};
-+
-+/* A USB reset unbinds the driver and probes the device again, so the
-+ * resets are counted here, in a record keyed by the name of the USB
-+ * device. The record is cleared when the USB core reports the device
-+ * removed, unless this driver asked for a reset that no probe has
-+ * followed yet: a reset that fails makes the USB core enumerate the
-+ * device again, and the next probe counts it. Records are freed when
-+ * the module is unloaded: there is one per device name.
-+ */
-+struct mt792xu_reset_rec {
-+	struct list_head list;
-+	time64_t reset_time;
-+	unsigned int count;
-+	bool issued;
-+	char name[];
-+};
-+
-+static LIST_HEAD(mt792xu_reset_recs);
-+static DEFINE_MUTEX(mt792xu_reset_lock);
-+
-+static struct mt792xu_reset_rec *mt792xu_reset_rec_find(const char *name)
-+{
-+	struct mt792xu_reset_rec *rec;
-+
-+	list_for_each_entry(rec, &mt792xu_reset_recs, list) {
-+		if (!strcmp(rec->name, name))
-+			return rec;
-+	}
-+
-+	return NULL;
-+}
-+
-+static struct mt792xu_reset_rec *mt792xu_reset_rec_get(struct usb_device *udev)
-+{
-+	const char *name = dev_name(&udev->dev);
-+	struct mt792xu_reset_rec *rec, *new;
-+	size_t len = strlen(name) + 1;
-+
-+	/* Allocated before the lock is taken: nothing waits for memory
-+	 * under it.
-+	 */
-+	new = kzalloc(struct_size(new, name, len), GFP_KERNEL);
-+
-+	mutex_lock(&mt792xu_reset_lock);
-+
-+	rec = mt792xu_reset_rec_find(name);
-+	if (!rec && new) {
-+		memcpy(new->name, name, len);
-+		list_add(&new->list, &mt792xu_reset_recs);
-+		rec = new;
-+		new = NULL;
-+	}
-+
-+	/* This driver asked for a reset that no probe has followed yet: the
-+	 * next probe counts it. A stuck device can take a long time to be
-+	 * enumerated again. The count is forgotten at the first error that
-+	 * comes MT792X_USB_RESET_OK_TIME or more after the request. A
-+	 * request that the USB core dropped counts the same way.
-+	 */
-+	if (rec && rec->issued) {
-+		rec->issued = false;
-+		if (rec->count < ARRAY_SIZE(mt792xu_reset_wait))
-+			rec->count++;
-+	}
-+
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	kfree(new);
-+
-+	return rec;
-+}
-+
-+static int mt792xu_usb_notify(struct notifier_block *nb, unsigned long action,
-+			      void *data)
-+{
-+	struct usb_device *udev = data;
-+	struct mt792xu_reset_rec *rec;
-+
-+	if (action != USB_DEVICE_REMOVE)
-+		return NOTIFY_DONE;
-+
-+	/* The next device bound under this name starts from zero, unless a
-+	 * reset asked for by this driver is still to be counted.
-+	 */
-+	mutex_lock(&mt792xu_reset_lock);
-+	rec = mt792xu_reset_rec_find(dev_name(&udev->dev));
-+	if (rec && !rec->issued)
-+		rec->count = 0;
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static struct notifier_block mt792xu_usb_nb = {
-+	.notifier_call = mt792xu_usb_notify,
-+};
-+
-+static unsigned int mt792xu_reset_count(struct mt792x_dev *dev)
-+{
-+	struct mt792xu_reset_rec *rec = dev->usb_reset_rec;
-+	unsigned int count;
-+
-+	if (!rec)
-+		return 0;
-+
-+	mutex_lock(&mt792xu_reset_lock);
-+
-+	/* An error MT792X_USB_RESET_OK_TIME or more after the last reset was
-+	 * asked for is a new failure: the earlier resets are forgotten. Time
-+	 * asleep counts.
-+	 */
-+	if (ktime_get_boottime_seconds() - rec->reset_time >=
-+	    MT792X_USB_RESET_OK_TIME)
-+		rec->count = 0;
-+	count = rec->count;
-+
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	return count;
-+}
- 
- static int mt792xu_read32(struct mt76_dev *dev, u32 addr, void *buf)
- {
-@@ -25,32 +162,95 @@ static int mt792xu_read32(struct mt76_dev *dev, u32 addr, void *buf)
- static void mt792xu_reset_work(struct work_struct *work)
- {
- 	struct mt792x_dev *dev =
--		container_of(work, struct mt792x_dev, usb_reset_work);
-+		container_of(work, struct mt792x_dev, usb_reset_work.work);
- 	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
- 
- 	/* usb_reset_pending stays set: the device is reset at most once for
- 	 * each binding. The USB core does not cancel the interface's reset
- 	 * when the driver is unbound, so a second request could reset the
--	 * device that is probed next. The next probe starts with the flag
--	 * clear.
-+	 * device that is probed next. Once the driver has given up, it
-+	 * prints that and closes the interfaces instead, but only for a
-+	 * device that is still attached; closing them also ends a scan in
-+	 * flight.
- 	 */
--	if (usb_intf && usb_get_intfdata(usb_intf) == dev)
-+	if (dev->usb_reset_stop) {
-+		if (interface_to_usbdev(usb_intf)->state ==
-+		    USB_STATE_NOTATTACHED)
-+			return;
-+
-+		dev_err(dev->mt76.dev,
-+			"USB transport access failed (%d) after %u device resets, giving up; replug the device to try again\n",
-+			dev->usb_reset_err,
-+			(unsigned int)ARRAY_SIZE(mt792xu_reset_wait));
-+		rtnl_lock();
-+		cfg80211_shutdown_all_interfaces(mt76_hw(dev)->wiphy);
-+		rtnl_unlock();
-+		return;
-+	}
-+
-+	if (usb_intf && usb_get_intfdata(usb_intf) == dev &&
-+	    usb_intf->condition != USB_INTERFACE_UNBINDING &&
-+	    usb_intf->condition != USB_INTERFACE_UNBOUND &&
-+	    interface_to_usbdev(usb_intf)->state != USB_STATE_NOTATTACHED) {
-+		if (dev->usb_reset_rec) {
-+			mutex_lock(&mt792xu_reset_lock);
-+			dev->usb_reset_rec->reset_time =
-+				ktime_get_boottime_seconds();
-+			dev->usb_reset_rec->issued = true;
-+			mutex_unlock(&mt792xu_reset_lock);
-+		}
-+		dev_warn(dev->mt76.dev,
-+			 "USB transport access failed (%d), queueing device reset\n",
-+			 dev->usb_reset_err);
- 		usb_queue_reset_device(usb_intf);
-+	}
- }
- 
- static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
- {
-+	u64 up = get_jiffies_64() - dev->usb_probe_jiffies;
-+	unsigned long delay = 0;
-+	unsigned int count;
-+
-+	might_sleep();
-+
-+	if (atomic_xchg(&dev->usb_reset_pending, 1))
-+		return;
-+
-+	dev->usb_reset_err = err;
-+
-+	/* A USB reset probes the device again. If the error comes back each
-+	 * time, wait before each reset, longest before the last, and then
-+	 * stop. usb_reset_pending stays set, so the driver asks for the reset,
-+	 * or gives up, once.
-+	 */
-+	count = mt792xu_reset_count(dev);
-+	if (count >= ARRAY_SIZE(mt792xu_reset_wait)) {
-+		/* Close the interfaces from the work: this caller may hold
-+		 * the wiphy lock or the device mutex.
-+		 */
-+		dev->usb_reset_stop = true;
-+		queue_delayed_work(system_freezable_wq, &dev->usb_reset_work,
-+				   HZ);
-+		return;
-+	}
-+
-+	if (up < mt792xu_reset_wait[count])
-+		delay = mt792xu_reset_wait[count] - up;
-+
-+	/* An unplug can show up as a failed transfer before the USB core
-+	 * sees it. Wait at least a second, so that the disconnect cancels
-+	 * the work first.
-+	 */
-+	delay = max_t(unsigned long, delay, HZ);
-+
- 	/* Use the freezable workqueue so that the reset does not run during
- 	 * a system sleep: a suspended device is not reset, and until the
- 	 * resume is over, the PM core holds the locks that the reset and its
--	 * unbind need. queue_work() fails once the teardown has disabled
--	 * the work.
-+	 * unbind need. queue_delayed_work() fails once the teardown has
-+	 * disabled the work.
- 	 */
--	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
--	    queue_work(system_freezable_wq, &dev->usb_reset_work))
--		dev_warn(dev->mt76.dev,
--			 "USB transport access failed (%d), queueing device reset\n",
--			 err);
-+	queue_delayed_work(system_freezable_wq, &dev->usb_reset_work, delay);
- }
- 
- static u32 mt792xu_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
-@@ -108,7 +308,13 @@ static void mt792xu_ctrl_timeout(struct mt76_dev *mdev, int err)
- 
- void mt792xu_reset_work_init(struct mt792x_dev *dev)
- {
--	INIT_WORK(&dev->usb_reset_work, mt792xu_reset_work);
-+	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
-+
-+	INIT_DELAYED_WORK(&dev->usb_reset_work, mt792xu_reset_work);
-+	dev->usb_probe_jiffies = get_jiffies_64();
-+	/* Without the record the resets are not counted, only spaced out. */
-+	dev->usb_reset_rec =
-+		mt792xu_reset_rec_get(interface_to_usbdev(usb_intf));
- 	atomic_set(&dev->usb_reset_pending, 0);
- 	dev->mt76.usb.ctrl_timeout = mt792xu_ctrl_timeout;
- }
-@@ -116,11 +322,23 @@ EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
- 
- void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
- {
-+	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
-+
- 	/* Every caller is tearing the device down. A control request that
- 	 * fails from here on must not queue the work again.
- 	 */
- 	atomic_set(&dev->usb_reset_pending, 1);
--	disable_work_sync(&dev->usb_reset_work);
-+	disable_delayed_work_sync(&dev->usb_reset_work);
-+
-+	/* An unplugged device: a reset asked for just before is not counted,
-+	 * so the device plugged in next starts from zero.
-+	 */
-+	if (dev->usb_reset_rec &&
-+	    interface_to_usbdev(usb_intf)->state == USB_STATE_NOTATTACHED) {
-+		mutex_lock(&mt792xu_reset_lock);
-+		dev->usb_reset_rec->issued = false;
-+		mutex_unlock(&mt792xu_reset_lock);
-+	}
- }
- EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
- 
-@@ -513,6 +731,9 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- {
- 	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
- 
-+	/* The callers have disabled the USB reset work:
-+	 * mt792xu_reset_work_cleanup().
-+	 */
- 	if (!dev)
- 		return;
- 
-@@ -531,7 +752,6 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- 
- 	cancel_work_sync(&dev->init_work);
- 	mt76_worker_disable(&dev->mt76.tx_worker);
--	mt792xu_reset_work_cleanup(dev);
- 
- 	/* Even if the init work did not run, probe has submitted the RX
- 	 * URBs, so the queues have to be torn down.
-@@ -559,6 +779,27 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- }
- EXPORT_SYMBOL_GPL(mt792xu_disconnect);
- 
-+static int __init mt792xu_init(void)
-+{
-+	usb_register_notify(&mt792xu_usb_nb);
-+
-+	return 0;
-+}
-+module_init(mt792xu_init);
-+
-+static void __exit mt792xu_exit(void)
-+{
-+	struct mt792xu_reset_rec *rec, *tmp;
-+
-+	usb_unregister_notify(&mt792xu_usb_nb);
-+
-+	list_for_each_entry_safe(rec, tmp, &mt792xu_reset_recs, list) {
-+		list_del(&rec->list);
-+		kfree(rec);
-+	}
-+}
-+module_exit(mt792xu_exit);
-+
- MODULE_DESCRIPTION("MediaTek MT792x USB helpers");
- MODULE_LICENSE("Dual BSD/GPL");
- MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
-
--- 
-2.56.1
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
 
