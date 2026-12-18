@@ -2,154 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2891F606A32E
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53843606A69B
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hOev0+VM;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cz57CAMX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bvsRvhMg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K68Sb1Dc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ho0+YW7d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=; b=hOev0+VM4K6NKD
-	SdxhDcubGKnvXG5i64kcfPuhoD79cms9q4S6g8Vl4BaxAww1IDXceSozhtGJrGROPDTFxr7TOIQnp
-	IixaoChltR9ue2WDafC3RdwnSzIfNMcRKPcjT1nZoJ/qTviAEqcneTv6M7dTCTBJjJGpGxHsUY2FE
-	sH4arQCl4lfoHmNdLDXqX+E3FpVBmwZdcbZ1UrcWdMdP2LLaCp+HrG+5Q/dg3f8hGciVo/nYmC5gI
-	DyebkCY/RMEqyoEy3TPDAipUGQAThxImGjtpRMdJfaFs8/S0xcJSqx7QFez9beX0iqrNkcnzFVfGz
-	3K45XCJvWtrlgYAx7SmA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=; b=K68Sb1Dc0Blc/DCUqIEv5n0YaX
+	hjenZuzLUgLMaKIgC47iTyUg42ioZv2GKvkqXdQ+hx4juQF18nM0AEjyj+ICn2NJ1g0aXL/uwUZa7
+	uzcJQ7ueAqR6E+tG0aqBNLUYYNJ3CQrEs0K5K6UwkhDrbPpRzxoQQDVzNALhWQcY2HluVOEu7KzI7
+	IQj/lRJ68A2N+xjVDiCdtew/vpyMzDjxlSZnBvdIIkdvb/kFOezyU40iaMqRa5PrVE4xJyv//8wvi
+	XFQQOCFtpi6R5gOezRw31wMlxkDxB3wIEC/suXHTwdFh4NW0C+Mn/CbJDtuJ/IFPd8xjptSb11YaU
+	DvW4twkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUMG-00000001qhJ-3fFF;
-	Fri, 18 Dec 2026 09:34:36 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeUOr-00000001rBG-49l5;
+	Fri, 18 Dec 2026 09:37:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUMD-00000001qfB-31av
-	for linux-mediatek@lists.infradead.org;
-	Fri, 18 Dec 2026 09:34:35 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PtgM2852082
-	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:34:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=; b=cz57CAMXl0RMor1U
-	g0BS+LOT79pGYais1unXh9fMeZB//RuFdBnjmgiIxCpfJeXtXVTV6BwZjofYaYgO
-	8NrMlyqKVZgwSwaPwJB/V/7IVaLaPMHBHuNQaSHUNP/QQfLVYCu7W3q53imiwR5D
-	ncq2aghpAerw4CogN6N01PqM2SemvIgWDzwZirncTBDniuZLJNa+s3Jg+2V3gwFU
-	uXx81XfHiDnlmsH427XsEso1eWIZbd2sBCfJA37ylDwuwN/bLQxzzj+4akxBXL8Q
-	N6FPS4NbMe3ElsIY+RhZHCUjFrw1r8bOv4y3rt/XDjREI8i0E8UlZNWaH/Dod+U8
-	1hb+xg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb8r2k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:34:32 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-943fffbc5dbso39511785a.0
-        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 01:34:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797586472; x=1798191272; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=;
-        b=bvsRvhMgUiWjQoTqY5wHgj5EM886ZHjiMozA+8aW8unfNxHXmONA/ZqzKB2w7zuRJT
-         NxMNYHbJQzJA6P1xvtcgt5Yd1NZUMWfmMRUi+T7JXNnS2JUSFYwmzQMUy4fQQAyyiZa2
-         7ZxZKsi4iEFuCFsiND2pgwEz+2JXW2mDr/Uw4+FbXL9MA3Oty17eAPvsM9sj3XUZWfSE
-         qBAIBxQJn2m2NLJ9/eZC+yaWtAGqS83KZ5HBdvap/81WGDrRhNfFNbXemrcfYuvDoYPH
-         I+ugGHcW9IiUHncQORbFhur1r/aSLzmeDwxjd2f39kf3YlNQawm9GPgLiztMXB5eGofq
-         MnhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586472; x=1798191272;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=;
-        b=grmY2gzOZ/7WxKVgxaRi6mktU/HWNu+4Ay03uR/Q7syPpBaREgD3Qsx3zHbEUCo9R9
-         N6b/hZh26ZO+jvJDbdtotySWEgKH8qdzim9U9HKaMSMT5PEI7iPhsihilAyank+l0Riq
-         9c1m51h4SvKu3agv986CClqUXTeeFoSIJY/DAQ6FuQru8bSETLyj9Ewyf9lFElqnWwHH
-         ywx3YTc+SckC2VONqVuTCDVlstRp7X6wmRoumSvayHHVPRH7uK5S2yYfw23NvNHpXfPO
-         OwHx07bv07q5OGaf0+k7VGZ5O71Z0Lfp6hN9a1mZwa4wFYSnnhSBLS/G9byHc3T/2ytZ
-         cSfw==
-X-Forwarded-Encrypted: i=1; AL+hErGJoG1EdpMUL1QPxFI1h89NmhyNnb1J9bVcKD2WqQh2ZpaHCDvW0KpPKwtFG0IY+1tPrP50FIyCw+3/J609uA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEOTAUUKY7iH5EMj21oDHItrn2ld0Rl0DPXGsGexvmEMMr2Ww4R
-	u+gEA4W+bbra+GeQzIPfdc2/squQ9Rb7Uf2K92By7S0wngHgBgoypI0F6EM/Oj47+vjmlEjhe2E
-	XnJ4Ybm+dlZb8gH3NjErCY+d2mGxRZCYiN2MhXpdQEzqGCHRsU0BiRKhXLI1EcMhlGvgHuGcwVY
-	s=
-X-Gm-Gg: AZFdTZfs55/VEGlrLKQTgf/jofHTFYAK+2kTXIqoPmN2aCo51scDyXMZ/9O757pD6ah
-	YNt4wwzLJpNGEffV8VDpcxu5hG5CDxL0ZTuq3gaMDzCv0++M+BEz/wxO1B/Y+6zle2octuXyFlM
-	Q8yl5OMdcWAUHbJyH2VJ222tnsXKtVnRrpCPZ+d+fQjLM2d+uY+KpuYTTCtQKpLqUeYKLEA8QFu
-	HarHZJxEDZPuNJP1GFMMoTkOHE5F3GwLZwJ1dRnZs03gK2NPqIq1zl40u5RmLOaP8Ql3SurjNYc
-	yC3jeBZF0TUXNvvAQYk+Bk8P3MzjJosm6fXlsolH3ukF/NcsQB5L2Fc7Dxdpaeqp8wp6qlVJUNM
-	3BJjzQvrJ37N5JJ6EASRYtFaoO+HUcvCIBfazWKCccnPlJ1hQDYktl+4AMAtQmaiyIqqynq+VIr
-	jTCVOgHg==
-X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr849226985a.3.1797586471916;
-        Fri, 18 Dec 2026 01:34:31 -0800 (PST)
-X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr849220785a.3.1797586471002;
-        Fri, 18 Dec 2026 01:34:31 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c77fb58esm28804966b.47.2026.12.18.01.34.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:34:30 -0800 (PST)
-Message-ID: <3d3f0b68-47b1-47eb-8021-20d9853f9553@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 10:34:27 +0100
+	id 1xeUOp-00000001r8d-1qsE;
+	Fri, 18 Dec 2026 09:37:15 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E0554438BC;
+	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797586634;
+	b=C9A8oF5IzNesc5HJ5jDSRKGsfQtQXpD9xQpmCVag0BvTor4HIMrMzyVpzmL42tykgw7S
+	 ZivgDi8OsLDG7+eEChHe1FDtsuBtlHB6OgIjqjS/B8WsL2ExKtSCqMeS2SX/LDzvZQ8V8
+	 UJ9u8+foC4Zg96ArLKvsIRNIcBdqFqWvxRXJhm/fW1zjzgZ9JubWerYiwyCUdwaQbD61K
+	 d6n17KMQG6GHfe8rT1cSx+sIcA+ltI4gPcOjxzO4wJv6QfOMeUoZZkkx8WKdm4Y8gPyhq
+	 pTfKjnnc0rQd3lvitIoMeALhFE3Ed4fC1Lu3v+lGM7784jtqxZTy/Tc+PJzcMM+QqAA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797586634;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
+	b=s6K/scXwQDlhzBALnl7kDDjmcxurObfcKuliX6tTLhbJr7MSyXZd1bis8e0XevUtjfEF
+	 jJriQfzLqnCo+gpfjjRXZZmHIF0DoB5nlCBL8QOEA/z4PhSH3PUDkWOWwo1Vo/O56QARk
+	 LmX3LYeiJKJwAdbcTcpo67hnoPn5xYunmCitok+f2a734u73dy5zSkEHEJLa7OsBxgBBy
+	 gqUv6E64x/mEK2dxGjKvBynnyZ2IwDWQoRV74zRmOzQ7H7WjfnimX2SjSL4tkurB3i44K
+	 2sycJAoLiCZGMILgXi75zveEr/qNRV38G6J441IXJ7RXn7SGjjzdd5gHiSG5e4GrLlw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D1341F000D9;
+	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586634;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ho0+YW7dgMYx5EuCz2LIpA888jgLrkFwgroL19iNLab0gJgdx4hx6pDZNpyiUYBkp
+	 dILzMZUewz8LfEIT0FTZDFH0W9V+8GT+2WcNW5aWeijLlRqbqjH1oqIuKZFEAJSOZo
+	 9uArfklXXSFh5hLu25a1lNT97XQLzCZUgxeFysTldVyLnXtWslo5U3msgU9ohqQLax
+	 p1C98pMHknhoAz7tUGRV6U1plJ2SSXgiPo8EAueG+D0+BkAhloxjvdOxVXkiG3RQEp
+	 iNOG8I56BSWYn4YsG+Im0OVg5TSxz0lFA82349fgoFgXWPyIzlpy3BjKVQOkExH82z
+	 IK8yRxiT321zA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7175754606;
+	Fri, 18 Dec 2026 09:37:13 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH mt76 0/3] wifi: mt76: mt792x: limit the USB resets, recover
+ from -EPROTO
+Date: Fri, 18 Dec 2026 04:37:12 -0500
+Message-Id: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 04/11] thunderbolt: Walk router subtree for
- rpm_complete
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
- <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: G20PyRKQlyRE6koGNYXh-Cm4eOF7tyFB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfXwq6ET0n+6zcy
- gZl7MHKKWu8K2UczrGacQOn24XiwDsiq+Kk8d7hT5RGP34IPKQEw2OAObjFR+D3k6DyBfu2MD+N
- L7IGCCNqTI7LYKRIKR4m1haYH/zV5oM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX6YVpx0spKhdp
- TB1o5jBTtEo9sDGqTPB4zfAS/cMHEV33UJUS7qdz66vKIK7HFuAmJ2lJlx43TaMSRH+E3jaKofH
- Gqxxxwd5eh+z4M02aywecQ48F+arZZXHPdXoMcsuPdj/QqJ2dQX8zI2/0eh8JjPWPTzUAV0jnwO
- UhB915cSU7XWRYLqcC+RWgWTq898hKyYNAgJR4cZtmWHCzdRMpj9Rhwcy7QHr0NupkKarVQL9ia
- kQ/kLHjQm2gqqlhDZdtNIFNV6+0xQv4yUfUi6Et05ey5cugDpO6lfAn6FFoUFUYr+7SqKknetmd
- zKWnAZKxL4X5HcqIWxvITggVg7+gg4Ju8Va37zjXNISeiHSexMzJ4vToyjBKIHx7PIqXqgI42vm
- t86J4yOg9qcao4E4ZTkAYgGOImnjKfzt65+2d+aKkMKVswBvCSs3YELwUS68BZMp5dr0qiGEjve
- EO6n/OfiaV8p/LYxKcg==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b24fe28 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=PQ7mStBXhqnSbPZw6d8A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: G20PyRKQlyRE6koGNYXh-Cm4eOF7tyFB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180037
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_013433_889628_B86B773B 
-X-CRM114-Status: GOOD (  12.27  )
-X-Spam-Score: -2.8 (--)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIDpStX9ytiDbaJmMCeNGwPx3
+ 9fNxzu428Akqxhcqg2yvNX0ORegUwVp6udRULkwuNoFctRi9MhqCxJT8IkYQ9c3tecuxnMLJVu
+ yDPr5L6/wWJsAt8PaK94lrb8b7PsXQSdbLnoAAAA=
+X-Change-ID: 20261218-b4-disp-1d164c1d-69a704d9bb38
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Sean Wang <sean.wang@mediatek.com>, 
+ WangYuli <wangyuli@uniontech.com>, linux-usb@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-mediatek@lists.infradead.org, Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
+ Xu Rao <raoxu@uniontech.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586632; l=5717;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=PjdYA85gxYHyvLntwupG12bRZWDWxwYGFX2PGczaLnI=;
+ b=URz98wEfu7IztLCQoe4jNKCLqMLiwFEiqD6w5cZ7vOXHv94QJax51NB02w/igZGmTI4imbQkQ
+ Q4jVvBJqXENAs95QZcDYbseoJkG5hsNAy45IaCyl21OPj5hNWrlE64Y
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,41 +114,126 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 7:13 AM, Chunfeng Yun wrote:
-> Currently, remove_unplugged_switch() in icm.c traverses all devices on
-> the bus using bus_for_each_dev(&tb_bus_type, ...) to signal rpm_complete
-> before calling tb_switch_remove().
-> 
-> This global bus walk has two drawbacks:
-> 1. It traverses all devices registered after the switch on the bus rather
->    than specifically targeting the child routers in the subtree being
->    removed.
-> 2. It creates a direct dependency on struct bus_type tb_bus_type in
->    icm.c, which would require exporting tb_bus_type when icm.c is
->    modularized into a separate driver.
-> 
-> Update complete_rpm() in icm.c to recursively traverse child routers
-> directly via tb_switch_for_each_port() and tb_port_has_remote(), matching
-> the pattern used by icm_unplug_children() and tb_switch_remove().
-> 
-> This eliminates the bus traversal and drops the tb_bus_type dependency
-> from icm.c. In addition, since tb_bus_type is now strictly private to
-> the driver, move its declaration from the public
-> include/linux/thunderbolt.h to the private tb.h header.
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
+In mt792x-usb, a control request that times out marks the bus hung and
+queues a USB reset of the device. Two things are missing:
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+  - Nothing limits the resets. A device that fails again after every
+    probe is reset every time: 58 resets in 240 s on the MT7921U
+    software model below, and they keep coming. Each one also resets
+    the Bluetooth function of a combo device.
+  - A transfer that fails with -EPROTO on a device that stays attached
+    gets no reset. A vendor request that fails this way marks the
+    device removed: no register access after that, and nothing resets
+    it. An MCU command that fails this way returns the error at once,
+    and so does every command after it while the endpoint keeps
+    failing.
 
-Konrad
+  1/3  limits the resets. A device that keeps failing gets three.
+       Before the first and the second reset, the driver waits until
+       the device has been bound for 10 s; before the third, for 60 s.
+       Then the driver gives up: it prints one line, closes the
+       interfaces and does not reset the device again. The count
+       starts from zero when the USB core removes the device (at an
+       unplug, for example), when mt792x-usb is loaded again, and when
+       an error comes 10 minutes or more after the last reset.
+  2/3  -EPROTO on a vendor request marks the bus hung and queues the
+       reset
+  3/3  -EPROTO on an MCU command does the same
+
+The limit comes first because 2/3 and 3/3 add new paths to the reset:
+with them and no limit, a device whose error comes back after every
+probe would be reset every time, as it is today after a control
+timeout. So 2/3 and 3/3 need 1/3.
+
+Outside a test, I have not seen -EPROTO on an mt792x device that stays
+attached. In every run with the patches here the error is injected: by
+the modified dummy_hcd below, or, on one real MT7921AU, by a kretprobe
+that replaced the return value of a request that worked. On real
+adapters, -EPROTO on the command endpoint showed up twice, each time
+after a test changed the state of the endpoint from the host side
+(3/3's notes). The case for 2/3 and 3/3 is what the driver does when
+the error does happen: no register access, or no command that works,
+and nothing in the driver recovers from it. Today the log has one
+line, or none.
+
+The series needs two fixes that are posted on their own, because it
+makes the faults they fix easier to reach:
+
+  https://lore.kernel.org/all/20261217-b4-disp-38642e5c-v1-1-b15c52eff956@proton.me/
+    wifi: mt76: mt7925: fail the hardware init when it stops on a
+    hung bus
+    (2/3 and 3/3 give mt7925u two more ways to mark the bus hung
+    during the init)
+  https://lore.kernel.org/all/20261218-b4-disp-4fdc6d7c-v1-1-1cd87a461e15@proton.me/
+    wifi: mt76: mt7921, mt7925: do not fail a scheduled scan stop
+    (1/3 closes the interfaces when it gives up, on a hung bus)
+
+Tested with software models of the MT7921U and the MT7925U (raw_gadget
+on dummy_hcd), under KASAN and lockdep. I built the mt76 directory
+from the mt76 tree (github.com/nbd168/wireless, branch mt76) at
+5b05cc15b1f4, with and without the patches, as modules for a 7.4-rc5
+kernel made from wireless-next at cf8d283d5db6. USB core, cfg80211
+and mac80211 are from wireless-next. A modified copy of dummy_hcd
+fails chosen transfers with -EPROTO while the model stays attached.
+Each patch's notes, below its --- line, give the before and after
+results. W=1 and sparse print no compiler or sparse warning for the
+mt76 directory, with or without the patches.
+
+The "after" runs have the series and the two fixes above. The
+scheduled-scan fix was there in an earlier form, which returned 0 only
+for a device that was gone or whose bus was hung. The one run with a
+scheduled scan has the posted form.
+
+The runs marked (-) in the notes were made in earlier rounds, on
+earlier versions of the series or on the tree without it, some under
+KASAN without lockdep. What changed in the code after them: how 1/3
+keeps its count and when it clears it, what the driver does when it
+gives up (it now closes the interfaces), the type of the time since
+the bind (64-bit jiffies), the log level of 2/3's line, and one more
+check in the branch that 2/3 adds to __mt76u_vendor_request(). A (-)
+run is given only where its result does not depend on that code. The
+other runs on the models are on the patches as posted, under lockdep.
+
+An earlier version of 2/3 was also run on one MT7921AU through QEMU
+USB passthrough, on the mt76 tree at b46b0a6506b6, without lockdep.
+2/3's notes say what was seen.
+
+Not tested: the series on a real adapter. A 32-bit kernel. WoWLAN.
+
+mt76x0u, mt76x2u and mt7663u keep their current handling of -EPROTO.
+The RX path is not changed in any driver: an RX URB that completes
+with -EPROTO is still dropped.
+
+---
+Bryam Vargas (3):
+      wifi: mt76: mt792x: limit the USB resets of a device that keeps failing
+      wifi: mt76: mt792x: mark the bus hung after -EPROTO on a vendor request
+      wifi: mt76: mt792x: reset the USB device when an MCU command gets -EPROTO
+
+ drivers/net/wireless/mediatek/mt76/mt76.h       |   1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/usb.c |   8 +
+ drivers/net/wireless/mediatek/mt76/mt7925/usb.c |   8 +
+ drivers/net/wireless/mediatek/mt76/mt792x.h     |   6 +-
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 246 ++++++++++++++++++++++--
+ drivers/net/wireless/mediatek/mt76/usb.c        |  13 ++
+ 6 files changed, 267 insertions(+), 15 deletions(-)
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-1d164c1d-69a704d9bb38
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
 
