@@ -2,74 +2,153 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B44606A32D
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:11:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFC7606A32D
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0hZWaeOI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRWP5Zb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qx7iJBMd;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lI3m+g7m;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kyuy0jZ9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=; b=0hZWaeOIeMkZfeo6Fr5r8EK/Ki
-	DpKfSCJUwaPCwJxfSx+2HEs2Fa2fbi2eMfR2SDcwF4QOsR4QVUVyxvnelxy6bEpIomjxoUjxllKk6
-	OcIxo+vnw+XhDD3CboOy33UK4YamZIhJKY5tCLdksTVFglvpsYH9TgpKlIzbBf4CP0peQvxSOr/yv
-	y81tBH7iVwvBSjFcpGLiadBxWcIPlOb/Zk9tYLc4hsDempnQsOuNBN9f6FG5cMnJAGy3GATNQn50D
-	tYqhEmlCwHXxdAgFii9gtGnCX0pCYTRiHRW17e+Umiw1vK/o8Y3cfJkE22gmU9gX7dJYXavapuOvJ
-	fPPp+K8A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pz1lCz6ozRz+uoMI2W6ejIPPfAVYB6sjZiHDHDpLb1A=; b=qx7iJBMdxcZfIc
+	FwehEWOnQiDkSFLfOX5GMEHmIDoV9uelDMVmV1+x7nnkZ0MmLrTRnDaPBWBdQv9F/CXj8ays2k74n
+	dsQce5cdGLFDmi/Q9jvyAip91m5aoqNe6OX/bfbz7EDwyEluzSE8PgtXLBCeA0eiq6wX3IXt77EgO
+	SFcwHl4UpcpRHOg15ieLGAez6XON3nRANJ/TucqJJ8X7DFPgb2sOk1yo8Ldudxkq19L1bv/pBKkxz
+	zzj09dRaf09wz4RhIoUKPq6lxxJRSF0TIVj1zImYi1o/3uqKUwhSiqZHGszZLBG/Q1Wzki2sSkqHK
+	dcIcRZhqlITucqTpUqHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTzw-00000001kYW-2K3W;
-	Fri, 18 Dec 2026 09:11:32 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeU4X-00000001lhT-1HPX;
+	Fri, 18 Dec 2026 09:16:28 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTzu-00000001kY3-3CVc;
-	Fri, 18 Dec 2026 09:11:30 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 75D63600EC;
-	Fri, 18 Dec 2026 09:11:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A310A1F000DA;
-	Fri, 18 Dec 2026 09:11:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585089;
-	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aRRWP5ZbR3rqXWDD73BrotIA3cK76ko0QPzBlPEf6uSSZf1BPsUNCKWM7L/WuerW6
-	 HjxUgW3X/55uKpdwy29tmRKFKOmG/mtB8hBC8FuJzZwDVwJZC8n08YN+Nn3492a3xE
-	 SYgdI99xoo2oCA1nzZOsLMX+r5STdaLKpzouQGZsLlid7f8RmsFriWZ6cwX+1wV2mu
-	 dVZxXp78PNZXKGa4SjUUXhWzfL03mofqeQFd4jcfJMEtcJ4MZEtvxKH2hmw0hNL/Z4
-	 L1zQPNbV1qmMkGT6pVW4sD5p73DsOWO2uUdGtkYLz65r/s/dQyS8Dbvrw/8ATcJS5m
-	 aGFmHhpfhbfGQ==
-Date: Fri, 18 Dec 2026 09:11:22 +0000
-From: Lee Jones <lee@kernel.org>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	"Tianping.Fang" <tianping.fang@mediatek.com>,
-	Sebastian Reichel <sre@kernel.org>, Ran Bi <ran.bi@mediatek.com>,
-	Yingjoe Chen <yingjoe.chen@mediatek.com>,
-	Nicolas Boichat <drinkcat@chromium.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device
- matching in probe
-Message-ID: <20261218091122.GA13269@kernel.org>
-References: <20261217202727.3810229-1-lee@kernel.org>
- <20261217202727.3810229-3-lee@kernel.org>
- <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
+	id 1xeU4L-00000001lg2-3AbR
+	for linux-mediatek@lists.infradead.org;
+	Fri, 18 Dec 2026 09:16:15 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QFZ81472715
+	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:16:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pz1lCz6ozRz+uoMI2W6ejIPPfAVYB6sjZiHDHDpLb1A=; b=lI3m+g7m50wVZBE6
+	OBWI3bfzwNT9e6PxsT0pD2HmBKmtTKQxgTt/wntTvJAr8KHCW5jazTzl2BZv5EN6
+	NFJYBzX6Ey87AuROINXaq5ju/Zi/lZuLs/6+diKwMFsV9K+4lh91uqjxvhuIzeFB
+	ES/lSABiUPhjhNi2eBTVruOsCmh8TiOiLfCrXbeMKc754jLhRkT6shexFj8FRoQl
+	kTxigOX3gAzmpsLMoQrzf8gKnV2hxW+GqhnBdXtfxflfdU57Tvlvm/6juiIwOyza
+	lChlD8KCsY9v3tB0wgJT2FIhjQ6fFl4sk0tkHfjBoz4zekRS3Yt5kx52n0vIS0Zk
+	fkEJvA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum59hk4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:16:05 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-530cd3dff25so3706481cf.0
+        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 01:16:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797585364; x=1798190164; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pz1lCz6ozRz+uoMI2W6ejIPPfAVYB6sjZiHDHDpLb1A=;
+        b=Kyuy0jZ9qYXFJ89iYmBsGtsMSsFNGzyTY2dgeWY6mGvBVN54w6tfemk0JkikNuwmAb
+         xDGQBZ53mEJ7Ap6gtfKajXodMYL2GvP55JE40sWGJwz4to7u/EwIcHJ+z9kxEwfaMGpz
+         HoAfig03mp+SfmscxxawjZ5+ZWFmIXZ1IGGl26irwWLEfsWdlM+C5lxMB8s30hv2korh
+         Tp98SXMdLxXP4W2gTdEyY9YO7wKPfS+FSp4SR3RRWHPXdu6yweEmpecTNUA6C4UVPPgQ
+         SGHsZRIgu67k6s1RFCNW5Ex7nrtA7MTkxson6qATQh0uunTJFnF9+OZBm4BuGBeCZXpa
+         nHYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797585364; x=1798190164;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pz1lCz6ozRz+uoMI2W6ejIPPfAVYB6sjZiHDHDpLb1A=;
+        b=tqdD09U4ynEWCtEmWOjLnw20Q2ZW2yRebOAve5GUu+WEByneHoxVN6ExW87gnO5ASX
+         QSDRwuTy7eeiMKRuK0+Acqr8K00zb4M7UTxQKhKgl/4ENM2sGMinAQVOOD8VSlqHhppS
+         N5N1Oz6F3Qcj5QMOrna1HDIS53XX+YkmqxrXpEMk8yc754zHy+Im4GF/vJgOH5M0XqBV
+         QIiye6QAbsb9e6ifznuZvz0oTGM2EAkjdfN1u/VEwQxoVQZ8lTePYbc2KeXjxVF2D4yv
+         Isu83Sf3gaVfX5eh3pOCo+u8fhPKZOE0tqWRFbH8BGAGxmT845nrYdczeM6Xc1hu4gIz
+         BedA==
+X-Forwarded-Encrypted: i=1; AL+hErFIz9YvLHUthqx5ZsD1CsUDY4OXkyUi3AHyALGQHChXDwwr6KKx6rLb4DWOWHEEyb7oimM8xlmROdjNIFCH6A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uF/8t4c1p0RFENkmxX9OWkcayjtbjGiFj0/+F22fDe69F2W/tUd
+	C++BUGvNAxoc1prcxPd7zcmW7GhxNZw2ftOipS+su0TxyWNOOU2yx4rMcamFetjw4GuB6WfEEd5
+	FUdo2TIaK4AgHRkMwGcqbXC70Z9RxyM/MMae8bU6GF71TO0DKXSyz/rjuJf9zyOmog/s4lIst+/
+	c=
+X-Gm-Gg: AZFdTZc58jnysQW9TtKzWRjj+0cjTG2hU+OA1xkXOUvNOyYcQpBHMsDRFzgy38SsePX
+	VHx0Nppfkb+5ogZnwcOD3d/NBFqpgBIVAtPQ2C+O4flnWQYYLsUIzp3sIIVgQvuiHUobpHA4ift
+	2FT7tpdrVg+Itsu80UV3Boo6+ovtqmkjCl/xIzfYFY2HKx58hk4+obNAlQunAvR0PgSiT3kocJB
+	fvchj+9hFtn3RuL2azcZKwDOpjGqzx39DKwghy3/pxBu5yNDUSC5MJDeTk4GOOYfKJINaS1Vlzs
+	AYmF/+CF95TIIzqFlNCCkpRZJg/SMpb3vutyr7Ir5AwRma4zFZOGPPUH6rpe+rWhXLz5s8Xvjtf
+	zHtfXfCv2y6iguT7vDyPVYUrKIGHv9zyAIezxM2eUKv9vhn8a/mQkM0UEGZDBp4utuEoQNhA1ho
+	v6i9BS1Q==
+X-Received: by 2002:a05:622a:a8c1:10b0:560:25fb:d98a with SMTP id d75a77b69052e-56050881af6mr78482371cf.2.1797585364221;
+        Fri, 18 Dec 2026 01:16:04 -0800 (PST)
+X-Received: by 2002:a05:622a:a8c1:10b0:560:25fb:d98a with SMTP id d75a77b69052e-56050881af6mr78482011cf.2.1797585363829;
+        Fri, 18 Dec 2026 01:16:03 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb55f0f2adsm1457104a12.32.2026.12.18.01.15.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:16:02 -0800 (PST)
+Message-ID: <6e6bcafe-8b62-4844-adc3-86e0d1f42b46@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 10:15:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 02/11] thunderbolt: Internalize non-MSI-X interrupt
+ request and work in NHI core
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
+ <20261218061406.2269472-3-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218061406.2269472-3-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXyGXaeeuESQTQ
+ 5hT4dDTwrEfcVjrSIvh3vmD1IrMnAhMVNcoioOJmYyG4C7m0iAgrmbxrfSMg2+qi2SEDV7dxaIq
+ ge7/DsFmAVz/mzj5bn1BPrz2Q1Ek1wZ5oO5JzpxsCTX+S/2NR4HltYBNPr1YWCXo1nN0xozItuF
+ tWJF4agBIZLXZzK+VG7uajtGXfnTBiIougWPcAlAYZ0iF52Bvh2ywJfcN1w337tFRwW3qB+0OTf
+ 1axq0jiMU+teJ8cn8gHY7y1s4l0r9LECi9NjGRFtuqTz5pZKzE37WfeKnZZNy4/8QAGodx1FT8t
+ cyasudXXBgtIZZCXfDKxkvRrEGa02FAxpjikm7oLNvl3Ks+oZQQVLVYmEZy2PIxjh5EcZY7TRIM
+ uu0na29GvdSat3HvMFCF2qjxvv0SXH37iTlGPKgN5I+QjPr8JBVeVubC5UDjYzM3kz1WsxrGZep
+ HV/sf+Hm7qIZh1QzODw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX05pdxZH752QC
+ 31irAodLbflQsh7lR+YA3aJWB8i1fhiu/ih9pf/bklhrYJgVNlV0EH50oQ9W9l6cmjrpVI4Mdr6
+ BI+3Hv0a3aCElFITbDMghMqsFEta4AU=
+X-Proofpoint-ORIG-GUID: UVCIwlE-1XB-zB3bZGDFmYidv-IWqEXE
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24f9d5 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=tT3uqtBeoT4Dnah8c6wA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-GUID: UVCIwlE-1XB-zB3bZGDFmYidv-IWqEXE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
+ clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180036
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_011614_471382_DB014AC9 
+X-CRM114-Status: GOOD (  13.93  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,46 +159,49 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026, Roman Vivchar wrote:
+On 12/18/26 7:13 AM, Chunfeng Yun wrote:
+> Currently, the primary interrupt request and work initialization are
+> handled inside the backend PCIe driver (pci.c), requiring nhi_msi(),
+> nhi_interrupt_work(), and nhi_disable_interrupts() to be exposed in
+> nhi.h, and requiring struct tb_nhi_ops to provide an .init_interrupts
+> hook.
+> 
+> Since the interrupt work and ISR only interact with NHI core rings and
+> locks, they can be made entirely private to nhi.c. Backend drivers only
+> need to discover and provide the IRQ number in struct tb_nhi.
+> 
+> Move the non-MSI-X interrupt handling into the NHI core, drop the
+> .init_interrupts callback from struct tb_nhi_ops, and clean up the
+> declarations in nhi.h.
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+> ---
 
-> Hi,
-> 
-> On Thursday, December 17th, 2026 at 10:28 PM, Lee Jones <lee@kernel.org> wrote:
-> 
-> > The parent MediaTek PMIC MFD driver instantiates RTC platform
-> > subdevices even when the optional RTC child Device Tree node is omitted,
-> > and devices can also be bound via sysfs driver_override.  In those
-> > cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
-> > succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
-> > subsequently crashes when dereferencing rtc->data->wrtgr.
-> > 
-> > Provide a platform_device_id table covering the MediaTek PMIC RTC cells
-> > and fall back to platform_get_device_id() when no OF match data is
-> > present, returning -ENODEV if neither match path provides driver data.
-> > 
-> > Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
-> > Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> 
-> I'm not really sure if this bug can be observed during normal usage,
-> since all mt6323, 6357, 6358, 6359 and 6397 have RTC nodes in their DTs,
-> but I have reproduced the issue by removing DT node and triggering RTC
-> alarm. The driver doesn't dereference NULL pointer anymore and alarm
-> works as expected.
-> 
-> Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6358
+[...]
 
-Thanks for taking the time to test it.
+> -	res = nhi->ops->init_interrupts(nhi);
+> -	if (res)
+> -		return dev_err_probe(dev, res, "cannot enable interrupts, aborting\n");
+> +	if (nhi->irq > 0) {
+> +		res = devm_request_irq(dev, nhi->irq, nhi_isr, IRQF_NO_SUSPEND,
+> +				       "thunderbolt", nhi);
+> +		if (res)
+> +			return res;
 
--- 
-Lee Jones
+Nit: this is now silent
+
+otherwise
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
+
 
