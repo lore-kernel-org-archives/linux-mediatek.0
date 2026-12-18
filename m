@@ -2,155 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2A9606A680
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1F8606A32E
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 09:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H7tT379D;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jwDKh+jA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jk8nKSeN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WsI9Z4f4;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=LzJd/Do7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T3GpRC5rtyZX/04aqIsgXF+abZpc1Jcw7pdxfR+D3/g=; b=H7tT379DTPLtpu
-	vUkB75kHanZkL3F0YqDoRJFEldIKGKkH4Q2h9K3qWSZmrkP5f64am+3jvzwee51XMjLRu8VKiZmPE
-	BG0Wg4JRNoHysnD3StTFAfKui6LLsoHzg7qBI9Si3hYhdCoEYX3Idplrbks7MPIYlm8SMLET67BE9
-	csskARV5UNr8LPyEqOSi5Kv8DYAUZgir3WSKC+Bg8QDx1EF/raTfK1j5H28a3Yq8KTlZ/Ho6wzKap
-	A0YH5a27hkiW2MZnYqyeUA9Dofieou39WBbkcanouHI9Uv37t8r8/4KBaAhl3fxHQike/ZjOcaYLt
-	3LEClqC9DZtsdM0z2Ahg==;
+	List-Owner; bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=; b=WsI9Z4f4yJIYeP
+	ckiZ4JDvjCGy0D++3c+3OV3stz3x1lqOQZwjgKCL9FSdjVgZg8StZsx6D9QCF38BeKAS4ZxRrv3fo
+	FlK6qno4isajDg8vUx3DySEt12aHnnXzffkX3OU8+YYW0Mah8EO+YKp0RDefR4msQSONjcRGcT74Z
+	pkYsSnvn90ipOJJqtF5OH0O9qhHsaObqTzWdKBcJzAzvfuxMSOUEWeNK+OTo7lK5hJ1zQapb89SXk
+	FnBlHueNzKIbWtJXBo0BuE9k166ZzFAGQDtDhzm1waMwla5TH8aCq+g+MJhrkVpMRIHStMaC8gbJz
+	8nFSK5EhY/cxowCsLTSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUP7-00000001rKy-2GqC;
-	Fri, 18 Dec 2026 09:37:33 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeUgG-00000001u9o-2aS7;
+	Fri, 18 Dec 2026 09:55:16 +0000
+Received: from mail-43102.protonmail.ch ([185.70.43.102])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUOe-00000001r79-2a9N
+	id 1xeUgA-00000001u7G-0FPe
 	for linux-mediatek@lists.infradead.org;
-	Fri, 18 Dec 2026 09:37:17 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PrfR1844128
-	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:37:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	T3GpRC5rtyZX/04aqIsgXF+abZpc1Jcw7pdxfR+D3/g=; b=jwDKh+jA+UCbAEkV
-	pyU7LcQq5btm6cerK3XLfRaHPm6oYCGd3AjauE15x9NsGjapcBvw9EyaI6OhFfTO
-	WXlOUdCnoU13sa593qsR7ubzbBer+niqAZFMNRMkp9gmlMurGJHO2Kh6emb72bmn
-	L1/Vr/5rtSdJwoX8uNzYsyMoDFOf5+Y+CWT7YeDzVx1oq1CDYP8HjkjXZjmFksgB
-	3AZjH8KYND8iBbHJkAmZ4PbLWmAK1uwD9QSM+ZM48O8PB/elDwLxCNuSzeUAKKs1
-	tFvFloz2i4zxEq3QHSZWC7XTL3TJD7GO2O73o87v12RCQrql/3+BcvtQ3WxU+Eaa
-	tHA9vQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0ss6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 09:37:03 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-56033a7dc23so3336581cf.3
-        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 01:37:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797586623; x=1798191423; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T3GpRC5rtyZX/04aqIsgXF+abZpc1Jcw7pdxfR+D3/g=;
-        b=Jk8nKSeNsAH7iO4dx3dtoGfJt3fmRAmUordDHKn1yGDLb5BrVaouk+jqENuQSL/pS5
-         tgf5Zbp5EX9Z1Y4L4JAZrIBfnfe24YabLXTL1T2Oj33xSduVjcTr0MmgU8sp4snDsGQf
-         6RUc0suYqJSCk969KwBIF7AK0p5lKKUKS+X1oILaFPQmTjiLCWau/MaGvPo1j4K6FIp8
-         8pYUmLy6g8fkWRkyWrtEeRUKIuyhn4NhLPQDE076Kj0ADvTD+HfZNIvE2W/0Pw4X57js
-         knnMbh0NVwIB5ju4mw17dJX6UT/lQi5vemF1A+ZBozjvbcoaZPZpOvuWmTUrXFXCFZ40
-         ExBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586623; x=1798191423;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T3GpRC5rtyZX/04aqIsgXF+abZpc1Jcw7pdxfR+D3/g=;
-        b=M6+B0dGFQgiL3R/Aaqz9/yR7gZwdfnw438tAxaOHqg0A5fnJ3JEL0Lbw9/q9Mr4BMb
-         qp2f66k0QWLhlKSrlOos3hGHRAgHD3ziohe+iB867w4WEWTBIXXLsfmzapLroGQD2h45
-         qW3cnMWzvE1c6nr4V+5Bes3ncCs5nIYtbrdkPDE1WIxknzqtKvp2HXGKBHddz6UdmjLD
-         5SOm9EwwWuraUsNacqhDFXL+0QhxDn8lE/UDiw6f6nnRvbTWV3Xf3MIJKEBpyULAVD8b
-         +qoBCCeXyo+ToApxR1JSBidmMnY/Q6RmbbNoCXwFWuDQaAypZ6Aa6ZhoFl5lbPSZnwiQ
-         0EYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyIDlyPshiVi5OvAqFRVY7Ui2UvANXiZ9oCY/PIM9kpGut9voVL/Fa+jSfkWvwZ+rCc1hXnEdSBZB3qD8Zxw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHx+7uLHnM8rFhmwuszXEZJFRU0wY8u15x65oqjV5n8uuvKFOGC
-	ndDkB9FB3Iq/4/WG+sgS0Njhz4D8OZfHaBuJDYrCAf8eyaOrr5TzRR7uctwmL6DctvpvxPdqT2S
-	BBi+87T7eymjJNAjVfUl1GqkXjQwwnSw32pTVctP4RLip9oIYj/4+EOktZmVXdwjHVfrSn/SAGV
-	s=
-X-Gm-Gg: AZFdTZcYzKYakdjaeJionaCk7yGjxK3Zjje6Z6PusuKon5XKssBlrmRJMJBpDM0KntI
-	EBn83cag6TLG2a6P/ScCivO5qvqMpziH7QB2xbgXhmSjctJSjcFgKbzhiyWmzHc+k7v6jj62Cds
-	rD+f/SSA4C/5soxfyOR197nWUdDizbi7ksTeCEvc2gwgV6pt0c1B8X3HKneEMacBJhgoKy7BAoM
-	sOl0DkGJbPzVAQQyO2ph//ytbYpfqkYehTBnIX9thbYSSMM3B55vI3Zh4uGgQv+NxSgfA4mJxB1
-	FjVIFu8ds/GGP2xzkKqEa2BrNTJ0u8yyCN1EGGjn8G/5ahHWaGkirCgPWw9kK2EIA46RQVuRKPH
-	WKYeXikWByNhlZoIRP9du+Sk9i98oqHm7lMS/DqQ753TyeDPUEgx6nQ5TlCOAn5y5l4T18zqXE3
-	euAtiKuA==
-X-Received: by 2002:a05:622a:1bab:b0:538:40e2:ba55 with SMTP id d75a77b69052e-560507f0b54mr103517841cf.0.1797586622936;
-        Fri, 18 Dec 2026 01:37:02 -0800 (PST)
-X-Received: by 2002:a05:622a:1bab:b0:538:40e2:ba55 with SMTP id d75a77b69052e-560507f0b54mr103517411cf.0.1797586622320;
-        Fri, 18 Dec 2026 01:37:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm2724180a12.27.2026.12.18.01.36.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:37:00 -0800 (PST)
-Message-ID: <92a79124-8478-46dd-b023-1fc8e0daf7f1@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 10:36:58 +0100
+	Fri, 18 Dec 2026 09:55:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797587704; x=1797846904;
+	bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=LzJd/Do7wEjZqI8IYVL7YsUqzZFd+GXij3IXa2TCAN0qeAsTmG/2LLUkiTMeVPo5r
+	 Mi/UYw5xA1vfvlrsMdeaJQ/83ItK5yMReL9xfbpdsR7sL/LCq8viqkjLPbhGYck4gq
+	 Ot8P4JnoFdc/NBogC24fQMMYLYUUSXhChWrxVh0b+rQ2eqo+oYKcUVCuSMbkK8o6ud
+	 V7EDiAnMN3rpM8h7dBS2KPfOWrxlDlxVbe9wkG//Nlnx51qmwp6YJ3D8dxDfwiv1me
+	 GCXXY5cQDwKNZOoM0xr3UeRdYtVe06VUDNgT5wYn/ko1+qSQbrESQPafAhzyXF+xY5
+	 5ZPCWsmSQuWow==
+Date: Fri, 18 Dec 2026 09:54:59 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 2/3] pinctrl: mediatek: add MT6835 pinctrl driver
+Message-ID: <-lpBAJCRI0_N6ClqJIl1uvgWQYsIas-dB4HAyVzIq5-Agaj5WI3KHGW7R2VP9DxCfTXzVueEFMnQNM2HgxuNc4QUfim98Up0R8JNCfUxaS8=@protonmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com> <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 6a9dab163d6d02c0181e45aaec6d5bfaf3fe48a9
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 04/11] thunderbolt: Walk router subtree for
- rpm_complete
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
- <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: GbM2urE8kPPA3OzAdJjg8WdrhNednm5h
-X-Proofpoint-ORIG-GUID: GbM2urE8kPPA3OzAdJjg8WdrhNednm5h
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfXwUtYetqGT04q
- l2BS/pVUV8mKGsK/h9vYJwt2pEfEJec6OS6CdT4ZCsMzvFeOBpO7O18v9d3t983ytVqr8TYQBhx
- GpJuZEEWZSqApdrMYH+DmklfmsDurs1RrbysG0gcOPlDKbMhje+9vPi4w/mTOoPxxhprkoWOThY
- U589nR8Yu4Z0fR5ugTHlyd5cm1r719WXRP2MSUSoYLi6s1aFS53dCjMhhGqd3ZeipZhHWh/pZYk
- AEr/4ABiQrLkO4CxX08tG7UmUVMGcD33qWxsZ5VJa5Mk33bZaU+dP/coJ2sf8soNJ5+J9l+L++M
- n7FU2CFI80y+6Dmeu9SbVTq5zI1YuJEQINsM7H/ubGRGuks3Pn0Gvvv4KIwhumnXLtsB9AyWbaG
- xdAaT/4BvhQYbEL0dDjcA3PGKN522NcMVP6KrlfflveXfIrg1CgxUlJzokwXMECADxQOv1vTkuZ
- 672rDyNbZBCcrspVSCA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX3y4RdDdlpS8e
- f+3hoP2LVg7hf75YsotcYtuHNIC3psJ0DiiF5CDIFOLMv27hV+4ifQG52e754qXe68EM8w9itkT
- 5sRzCOLWiwEEkBYlHgLiABbX800DHp8=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b24febf cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=jL7wghh38WZc512bbKEA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180038
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_013705_743503_92EAA115 
-X-CRM114-Status: UNSURE (   7.00  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_015510_251638_0DAF9967 
+X-CRM114-Status: GOOD (  25.96  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -161,20 +68,155 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 7:13 AM, Chunfeng Yun wrote:
-> Currently, remove_unplugged_switch() in icm.c traverses all devices on
-> the bus using bus_for_each_dev(&tb_bus_type, ...) to signal rpm_complete
-> before calling tb_switch_remove().
+On Thursday, December 17th, 2026 at 7:23 AM, Haipeng Lin via B4 Relay <devn=
+ull+jimmie.lin.gmail.com@kernel.org> wrote:
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>=20
+> Add a paris-based pin controller driver with EINT support for the
+> MediaTek MT6835 SoC.
+>=20
+> A LLM-generated script was used to convert from MediaTek's downstream
+> MT6835 driver and devicetree in Motorola's kernel-mtk tree [1]. The
+> license and MediaTek attribution are retained from the source.
+>
+> These sources provided the register field tables, pin descriptors, and
+> EINT mappings. Then the following changes were made for upstreaming:
+> - Assign mainline drive groups from each pin's DRV field width:
+>   3-bit fields use DRV_GRP4 (2-16 mA), 2-bit fields on GPIO79-84 use
+>   DRV_GRP2 (2-8 mA), and GPIO159 (no DRV field) uses DRV_FIXED.
+> - Omit PINCTRL_PIN_REG_SR. The vendor table aliases SR to the DIR
+>   range, which would toggle pin direction on slew-rate requests, and
+>   no dedicated slew-rate register table is present.
+> - Omit the vendor-only enhanced-drive (EH) table.
+> - Keep RSEL support on I2C pins GPIO127-146 using raw
+>   MTK_PULL_SET_RSEL_* values (no SI-unit ohm mapping is published).
 
-Konrad
+A large part of this should go under --- or to the cover letter. This is
+not v2 over vendor driver. You can say something like:
+
+'This driver is based on MediaTek's downstream [1], but uses proper
+drive strength groups, removes broken SR table, *other things*'.
+
+> EINTs 193-212 have no physical pins and carry internal block interrupts
+> (such as EINT 209 for SPMI PMIC requests). Following MT6878, they are
+> represented as pins with a single unnamed function so the common code
+> treats them as virtual GPIOs and skips pin configuration.
+>=20
+> [1] https://github.com/MotorolaMobilityLLC/kernel-mtk/tree/MMI-W1WEOS36.4=
+8-22-3-3-4-9/drivers/pinctrl/mediatek
+>=20
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
+>  drivers/pinctrl/mediatek/Kconfig              |   12 +
+>  drivers/pinctrl/mediatek/Makefile             |    1 +
+>  drivers/pinctrl/mediatek/pinctrl-mt6835.c     |  943 +++++++++++
+>  drivers/pinctrl/mediatek/pinctrl-mtk-mt6835.h | 2135 +++++++++++++++++++=
+++++++
+>  4 files changed, 3091 insertions(+)
+>=20
+> diff --git a/drivers/pinctrl/mediatek/Kconfig b/drivers/pinctrl/mediatek/=
+Kconfig
+> index 912d782fb6a5..71affa550c64 100644
+> --- a/drivers/pinctrl/mediatek/Kconfig
+> +++ b/drivers/pinctrl/mediatek/Kconfig
+> @@ -173,6 +173,18 @@ config PINCTRL_MT6797
+>  =09default ARM64 && ARCH_MEDIATEK
+>  =09select PINCTRL_MTK_PARIS
+>=20
+> +config PINCTRL_MT6835
+> +=09tristate "MediaTek MT6835 pin control"
+> +=09depends on OF
+> +=09depends on ARM64 || COMPILE_TEST
+> +=09default ARM64 && ARCH_MEDIATEK
+> +=09select PINCTRL_MTK_PARIS
+> +=09help
+> +=09  Say yes here to support the pin controller and GPIO driver on
+> +=09  the MediaTek MT6835 SoC, including pin multiplexing, pin
+> +=09  configuration, and EINT interrupt support. If built as a module,
+> +=09  it will be called pinctrl-mt6835.
+> +
+>  config PINCTRL_MT6858
+>  =09tristate "MediaTek MT6858 pin control"
+>  =09depends on OF
+> diff --git a/drivers/pinctrl/mediatek/Makefile b/drivers/pinctrl/mediatek=
+/Makefile
+> index 9982866359af..f25b27035ed3 100644
+> --- a/drivers/pinctrl/mediatek/Makefile
+> +++ b/drivers/pinctrl/mediatek/Makefile
+> @@ -23,6 +23,7 @@ obj-$(CONFIG_PINCTRL_MT6765)=09=09+=3D pinctrl-mt6765.o
+>  obj-$(CONFIG_PINCTRL_MT6779)=09=09+=3D pinctrl-mt6779.o
+>  obj-$(CONFIG_PINCTRL_MT6795)=09=09+=3D pinctrl-mt6795.o
+>  obj-$(CONFIG_PINCTRL_MT6797)=09=09+=3D pinctrl-mt6797.o
+> +obj-$(CONFIG_PINCTRL_MT6835)=09=09+=3D pinctrl-mt6835.o
+>  obj-$(CONFIG_PINCTRL_MT6858)=09=09+=3D pinctrl-mt6858.o
+>  obj-$(CONFIG_PINCTRL_MT6878)=09=09+=3D pinctrl-mt6878.o
+>  obj-$(CONFIG_PINCTRL_MT6893)=09=09+=3D pinctrl-mt6893.o
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt6835.c b/drivers/pinctrl/=
+mediatek/pinctrl-mt6835.c
+> new file mode 100644
+> index 000000000000..c40c05abd928
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mt6835.c
+> @@ -0,0 +1,943 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2022 MediaTek Inc.
+> + * Author: Will Shiu <Will.Shiu@mediatek.com>
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + *
+> + * MediaTek MT6835 pin controller.
+> + *
+> + * Register layout from MediaTek's MT6835 vendor driver.
+
+No need to reference downstream drivers.
+
+> The pin
+> + * configuration registers are spread over these bases (reg-names order)=
+:
+> + *   base      0x10005000
+> + *   lm        0x11b10000
+> + *   rb        0x11c40000
+> + *   bl        0x11d10000
+> + *   bm        0x11d30000
+> + *   br        0x11d40000
+> + *   lt        0x11e30000
+> + *   rm        0x11eb0000
+> + *   rt        0x11ec0000
+> + * The i_base argument of PIN_FIELD_BASE() indexes this list.
+> + */
+> +
+
+...
+
+> +static struct platform_driver mt6835_pinctrl_driver =3D {
+> +=09.driver =3D {
+> +=09=09.name =3D "mt6835-pinctrl",
+> +=09=09.of_match_table =3D mt6835_pinctrl_of_match,
+> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +=09},
+> +=09.probe =3D mtk_paris_pinctrl_probe,
+> +};
+> +
+> +static int __init mt6835_pinctrl_init(void)
+> +{
+> +=09return platform_driver_register(&mt6835_pinctrl_driver);
+> +}
+> +arch_initcall(mt6835_pinctrl_init);
+
+Perhaps use module_platform_driver like mt8163?
+
+I didn't check the pin or register tables since I can't verify them,
+but from a quick look the rest seems fine.
+
+Best regards,
+Roman
 
