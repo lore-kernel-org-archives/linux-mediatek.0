@@ -2,65 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F29606A683
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 16:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AD7606A339
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 16:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AUsnzvmf
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0PhpLuwn;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QieJ8Mkc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VZLhKZ+rxXgnCLHHfaYJ8/6TnKRqj8jZ3JOsp9xUGHE=; b=AUsnzvmfCzdNs8qYn/n1dvd556
-	6craVM2lmUyWt0ZW4TVZdXAXNxJQMeXovcVdIxaEwYiRaBkeugFySVPZCNI3CwKvWHg3oC1PE+t/G
-	Nge3tWvgsXTpmhNcHpKyYSsOBfw3ktsORaFIQyMAIGAS5VAxbR+v3Js0mcqCXygljBTZdok+9pzPN
-	gTcwQaTyQGtewLODyj2vB9Z7JjdH8Dt5sGVuVkGY7NM2R/6VXhDQeBMBacKQppOlRTuVyQKk9z6To
-	RobJMkJVN9xC6JW7za6Ec36jhrnNIfBbgQNHcBYuqaEU5L2gXZBrVnrNzCaMefVvT/M+KvG6tI8wM
-	sEuUHkFg==;
+	bh=8zWBDd8wFY88C84V6rwppxleB1Kypup8J+FE6htg5NQ=; b=0PhpLuwn+VDv4TnqC5rH++BcXJ
+	hzVSlp1uxGNlgZEB+eFW3UAO6zq6kXx52WPw9XhCrVgfoeN+j+QinHW7g4CmFaZsgEfCnzYOPy40U
+	ie1NOZeakcqxATngAVqtXvJeRFgKVaB0V6vJ0HrVXj+OqtwwfM9FTFUVkPN0Y9ObdP4kOHlwpSZ3y
+	RJYYZ0C6Tw83meiA+jkaaod05WsmwGL+68pln2A4uLBVZ1KfrmkzEbvqZTKv+teJsFtfgXxoTBXHd
+	RKMWwQN+jRX8M2dPtRRTe67ghM5c3C229Jur7zjQfYlQiLZk73rRuKO+RFHGxUWke5a98k5JUCoP0
+	V90Lm/oA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaqB-000000037ch-14vT;
-	Fri, 18 Dec 2026 16:29:55 +0000
-Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
+	id 1xeays-000000039tE-2rWc;
+	Fri, 18 Dec 2026 16:38:54 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaoX-000000036Bn-1xec;
-	Fri, 18 Dec 2026 16:28:18 +0000
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeZ6G-0000000045r-37CX;
-	Fri, 18 Dec 2026 16:28:03 +0000
-Date: Fri, 18 Dec 2026 16:27:59 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: dormancygrace@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>,
-	Ahmed Naseef <naseefkm@gmail.com>
-Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620
- embedded PHYs
-Message-ID: <ayVfD8McndngyXNe@makrotopia.org>
-References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
+	id 1xeayk-000000039oi-0zHp;
+	Fri, 18 Dec 2026 16:38:51 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 2089B1A1B15;
+	Fri, 18 Dec 2026 16:38:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DE74B6044E;
+	Fri, 18 Dec 2026 16:38:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D93A9103C1ABE;
+	Fri, 18 Dec 2026 17:38:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797611916; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=8zWBDd8wFY88C84V6rwppxleB1Kypup8J+FE6htg5NQ=;
+	b=QieJ8MkcOj1xy+ZrLybdmIdnPWsX4O81utalpHoFlb9/zXKwAXCuf8guhpqx/xzwkH7QXr
+	KSptXs5bqYlEcPm/2eOeAHKtkbsahTPg068GvuMlIA9DwNSwhDIhexlxUQ0/xVoum9APa/
+	LBknN4n9gCCtOI8Gso2ByWuNVEtWu9sR6VeJrDKFxBcjJxuOeFd5WxIdN4htUVHbuqxQVg
+	brYnfJMkvhRP8f/y9Sy8S/+YtHZiVhS2W/jX/tOwZZ2XVk3zsNQBjKKpizRyj6Id0qF6H1
+	d5FBakU1X972ObT4W9DRuQ7yk5/XKKDKuWw1tJB8uPXvaRFu2IXp0sIWZdKj4A==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 16:04:40 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 17:38:20 +0100
+Message-ID: <87a4m2bl37.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_082813_525997_BB4ECC6F 
-X-CRM114-Status: GOOD (  13.89  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261218_083846_425871_ADF0F1B2 
+X-CRM114-Status: GOOD (  25.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,48 +105,72 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 04:21:26PM +0000, Gleb Pesin via B4 Relay wrote:
-> From: Gleb Pesin <dormancygrace@gmail.com>
-> 
-> The five Fast Ethernet PHYs in MT7620 share analog registers at
-> PHY address 1. Several tuning values differ between the MT7620A
-> and MT7620N packages. Select them using the Ralink SoC bus ID.
-> 
-> The switch sets GPC1.PHY_BASE to zero before resetting the PHYs,
-> so MDIO addresses 0 through 4 select the per-port tuning values.
-> 
-> Serialize phy_package_init_once() and the shared tuning with the
-> package lock. The helper sets its flag before the register writes,
-> so a concurrent probe could otherwise start a port too early.
-> Keep the result in the package so that all probes sharing it see
-> the same MDIO error. Hold the bus lock across page selection,
-> tuning and page restoration. Program the per-port registers in
-> config_init() on each initialization.
-> 
-> Share the page accessors and module with MT7628. Keep its exact ID
-> match and initialization sequence. MT7620 has a separate model ID.
-> 
-> The tuning values come from the Ralink initialization sequence used
-> by OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
-> 
-> Sashiko flagged the probe race in v6. I reproduced it in a host
-> test with two threads and stubbed MDIO operations. Pausing the
-> first probe before it locked the bus let the second succeed before
-> any shared writes. With this change, the second probe waited and
-> got the same result even when I injected an MDIO error.
-> 
-> OpenAI Codex (GPT-6) assisted with the implementation, tests and
-> changelog.
-> 
-> Link: https://lore.kernel.org/r/af1e2928-07e2-4963-a326-8254076cd265@lunn.ch
-> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+On 18/12/2026 at 16:04:40 +01, "Michael Walle" <mwalle@kernel.org> wrote:
 
-Reviewed-by: Daniel Golle <daniel@makrotopia.org>
+> On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
+>> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+>>
+>>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>>>> That being said, there is another angle to this: mode bits. At the
+>>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>>>> assuming they are only used for xip, which we don't support or ever
+>>>>> intent to support. *But* the jedec standard says the controller
+>>>>> shall tristate their output during dummy cycles, so they are not
+>>>>> just wait states but also a turnaround time for bidirectional signal
+>>>>> lines (so you don't have two drivers on one signal line). So if a
+>>>>> controller will tristate it's output the (conflated) mode bits might
+>>>>> sample as random values. Thus I think we must not conflate the mode
+>>>>> cycles and the dummy cycles. During mode cycles the controller has
+>>>>> to drive a known value on the bus; that is also what the standard
+>>>>> says. If you prepare such a large series, I think it makes sense to
+>>>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>>>> both, buswidth and dtr should be ignored. If I read the standard
+>>>>> correct, it assumes the mode bit width follows the bit width of the
+>>>>> address phase.
+>>>>
+>>>> There are no users of those mode bits, so I didn't plan to describe use
+>>>> them. But if we ever have such a need, the conversion will be much
+>>>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>>>> this stage.
+>>>
+>>> Even if there are no users of the mode bits, they actively has to be
+>>> driven as either 0 or 1. While during the dummy cycles the IO lines
+>>> has to be tristate. Yes, we probably don't do this today either -
+>>> maybe some controllers do some magic - but that doesn't mean it is
+>>> correct. Thus we need do distinguish between the dummy cycles and
+>>> the mode cycles.
+>>
+>> Yes, but maybe not now? I honestly don't think controllers today make
+>> any use of it, because it is too easy to just turn the lines tristate
+>> sometimes during the dummy phase. If we ever need this, we can add a
+>> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+>> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
+>> SFDP data.
+>>
+>> But at this stage I would like to spare myself the need to think about
+>> those other possible use cases. It's already quite complex to stop using
+>> bytes, bus width and DTR information everywhere without breaking all
+>> those controller drivers. Let's not extend this 70-patch series with a
+>> feature nobody uses today?
+>
+> If I look at the NXP fspi driver (just because I know that driver),
+> I see that it's actually wrong and it uses the dummy bits for
+> everything. Honestly, not surprising as there are no mode cycles
+> available. I don't expect you to fix all the drivers, but at least
+> lay the ground work so that drivers can be fixed. I.e. split the
+> dummy cycles into dummy cycles and mode cycles. The spi-nor already
+> reads that from SFDP.
+
+Can you show me how to use those mode bits in the fspi driver? If you
+can give me a diff that can be applied and writes nmodes and ndummy cycles
+to the correct fields, I'll have a look. Don't bother about the external
+details, just assume you get those two u8 variables as part of the
+op->dummy structure, show me how you would use them.
 
