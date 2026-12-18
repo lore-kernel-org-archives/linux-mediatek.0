@@ -2,99 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18122606A337
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 06:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF0606A32D
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 06:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UYxiFTR1;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMP/F80M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hi6KsZ/W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1nCM3/3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=; b=UYxiFTR1PKZc6zEbsN46Zu4gxs
-	gQXjV3qwxjLBtSRu4X3EuhYpbWo1PHsxV0Ftkcu1w5aVSBNw7E/R5/n/g/NNM5ZdHd2P6Ob6VSQIu
-	6T8auH8hcSX2Jgrt+XM+P7QRzGd2pw1ZJzSipMi65aoLpwgTLh7wN/03m3rATdVNKue/FNIqz3n61
-	JcajtEUbMFkv6XH8wZv2wkq1AzbKUyl/kQ3c67oVRRF4VJ5PB0VlqFgCEKH5ePudBxLXfQQQqZ3sv
-	jaUkHF/gNgeeqNaCtckM937rw4Tcmr6m0cV5E8V1MDMG+JlraEteH61IWV0t0FcAbeUeHwbR18V+M
-	1uaQnQlQ==;
+	bh=zFTp+CPMsIss6lTPNvAHkLML9VuhGC2onUBQUKaAvGk=; b=hi6KsZ/WknvHDiijnkG7TA528G
+	W9ab49Imuqrcj4oEegAXvUCWvb1nIM8aoYzuwm1B4BB+pRwbvZM++VcRKZL/Q9DqF12gEBIxQmiIj
+	wepOx1swUGc5pE21SgIufxf175kX9cXEK0ZFSUuiuPJ7Vp9tNzAlAzChq5e6xfXH6g/eo0//KbwQY
+	PAz2mRld0nNzH7eDPJtD9LAQxZErBQnwy2X2eVRY/kMSEBBnCf0QwRRqb9RS2jd+AGk5lIfE4JDck
+	jAGbVhPj2JxCWrw8zaPR6A/eoqZiXEkrstS9UUi4w0naA1/esAIGbHwtZMz+w2QKenBcTK+O56M+Y
+	YZUaotwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRpt-00000001O4i-3DTf;
-	Fri, 18 Dec 2026 06:53:01 +0000
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+	id 1xeRr6-00000001ONI-0eiz;
+	Fri, 18 Dec 2026 06:54:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRpQ-00000001NvX-0Ubv
-	for linux-mediatek@lists.infradead.org;
-	Fri, 18 Dec 2026 06:52:34 +0000
-Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8b2f59de176so1126856b3a.2
-        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 22:52:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576743; x=1798181543; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
-        b=WMP/F80M7nLN+yoAdiqrLbOWZnZA4Pryb2INXR24+3gqhcLLNRyuhs7wPROBOAKP0w
-         RV2DzD7djh/J84SJWzdXf+GFuga4roGXCg9aJDzugc898+z346ELJ6Vnv+E9oBHhYiKC
-         SrGVDGGLocckndHHrfiqJ5AIv6et0qUXbqz89t5g5GLN91IH+xkAPQIuDKYbomKHrR2w
-         EcGk7NZ/w/THYp+jeGNFOLQxcnI9OJKtxIWJ+iNBWfnl4YD2mMpsH6yDvgywg6+Ep4E+
-         TSz2wD3xGowQxvC1A/ZCEB7QuXbQbIzxRQoqw1+12us3DX+scb2571Co/5bW+r8xRD9E
-         ZQTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576743; x=1798181543;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
-        b=Oucl863zKZmehaGD5uvAt9X6GjeCb0iqyqYVDfSxKei80Bsbse5F0lcxatedkee67U
-         x1CXhFNerZ1gpIKVfM5GepcRSEZqeCey4xtM82x7jBKZHc63qeBCEh43c+xHtGA+3o+A
-         jEI1OKUyecc/JWXWuKY1MBOhh64SpxHKWRgdZizPMYkWHj5n97u5gIjkkBARj/2G7+Mc
-         no7gJ1rKVhGjQPz+hOHlV/OtJbMBTfaE39XgtvbtrWGkienzph0Ed20bUfY2QEI9GdfA
-         5uWrH99WJlIu9VNIvbQlZBYVubtuuttPETo7WF7TZgSRTG6PoLG/DDrTl/jLEfnWUc8V
-         H7uQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaUgjW5m8U9NkpxIE3t2gsh1vwnOx6MOI0gVAYbtIqoqeaYVzIlmdiMJD4WezXfXamUTym9ztnM2EUeE3I5Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFj4yueV73xhfxI83NLXeeXkZkWtpdYj7M1HF/btDIloPY77tlg
-	/+CLf+Bx4qg3p656HXMjvxxsYR/H8j6hoJR20aEvQhCNrIzGVn3h9+3A
-X-Gm-Gg: AZFdTZcVlzk/AwfvftX6tVjINAamVIxq/Wo+YTNHSFJ1v5kB1r0tuMgJSlI7enB7vii
-	sKE2TaBjKADB9bm/Nf/A/Pw3uRso6hb37lM1gBRhjqWXf/MLIciDzt5TiclqOuZSRiQ5+PNsM5P
-	WIYjGlmnxYJOlFGRc+tu6/x4nEMSSDq1IdqBOfK7+YbNvAzI3oxoBxD3x9lC4AWUyfb4rZgOuii
-	jmmJJT2PjETmk4DiUYN72o8aIlWXgWXT36we8W3x321QNO93oEFVUdcLCQiZkxDkUrZ3jd3moKn
-	JQvT67lp0JjwG0uZ+OPht7TuPy2wNRl0fPmd0jBtZd8Y0rgJanVOAepRLpjIR9hsZ/0sc1WZoFf
-	E3SxUnvMTGtY+96546lPchvtDy2pSNeHyAMJqe7GO+QIoWxbiSw1gzNvc0fKz01cQVQMTN/aBS1
-	qFUttgnkA6hrw6+2qE+Pjut0j/azIP7oJV9y2EZR034lxz7dQGARuZDgxMosDtrF6kF8pSSG2eR
-	gQsUgEUldrTSMG9pAUP0tbcKXUfNgMNj4YH9WuJNci91kfgCQPc6B11G/I4SrJYWVrehqY+oiQJ
-	+okvhK0ekS4zYnNU/rYXBHA6TZXwVZ2w8GXjpdjVOC+gqT4McUaewKQPwoPDBO18NUeOLzZqD37
-	URrJI6ZFD0erbDBZ+MeDwQPf9Q5dL2+EbjvcV0sPwKHlFwmIjkd0=
-X-Received: by 2002:a17:90b:4a49:b0:3b8:90a5:9005 with SMTP id 98e67ed59e1d1-3b9701cd626mr3793998a91.15.1797576743026;
-        Thu, 17 Dec 2026 22:52:23 -0800 (PST)
-Received: from localhost.localdomain ([2409:40f0:102e:8543:af9b:e65e:5f52:824c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c514764sm1275137a91.3.2026.12.17.22.52.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:52:22 -0800 (PST)
-From: Torra Sowmya <sowmyatorra@gmail.com>
-To: kuba@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: kvalo@kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mt7601u: remove unused trace events
-Date: Fri, 18 Dec 2026 12:21:56 +0530
-Message-ID: <20261218065156.5637-1-sowmyatorra@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	id 1xeRqw-00000001OJy-0s7w;
+	Fri, 18 Dec 2026 06:54:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5AF4F61D46;
+	Fri, 18 Dec 2026 06:54:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6F71F000D9;
+	Fri, 18 Dec 2026 06:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797576845;
+	bh=zFTp+CPMsIss6lTPNvAHkLML9VuhGC2onUBQUKaAvGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=W1nCM3/3KtgbayjBPfIBDtMXNBDVipZoamBV2iA97xMK1C7NwJqtBO4w9ODK2xFsN
+	 RFeQQXdO6NBDd+OjWlwGHyCsnhxiZWeFX53FCB6pbwT2EAdTI4Wd1stYK5hby54NDs
+	 CcTf8lfSyknJ511Yw6RSrJXRV1bpKhse/4qOY9261U/2UPGq6sliOSe3qsyTmn3mdV
+	 wGDupae/6uAVlBJcVX92z7m7nuSjrBwqxE9WaSGrzB7uxRltdMxdcyAx834cwnaYsN
+	 or2+/8OFiw2AM8+ClBlnaI+ugVgL1uuhRu229PAcLIz7PmhxLRqaoqj4FHYE21z0FP
+	 aoApIcEUe3l9w==
+Date: Fri, 18 Dec 2026 07:54:01 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jiaxin Yu <jiaxin.yu@mediatek.com>, 
+	Shane Chien <shane.chien@mediatek.com>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	bui duc phuc <phucduc.bui@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+	David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v3 07/16] ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and
+ TFA9874
+Message-ID: <20261218-spectacular-dove-of-refinement-8c8e19@quoll>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_225233_358563_16B56918 
-X-CRM114-Status: UNSURE (   6.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,76 +76,43 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit c869f77d6abb ("add mt7601u driver") introduced the ee_read
-and mt_tx_status trace events, but no callers were added for them.
-Remove both events.
+On Thu, Dec 17, 2026 at 02:30:16AM +0530, Venkat Yadlapati wrote:
+>  description:
+> -  The TFA9865 is a mono class-D speaker amplifier with an integrated boost
+> -  converter and voltage/current sensing. It is controlled over I2C and
+> -  receives audio over I2S/TDM.
+> +  The TFA9865, TFA9873 and TFA9874 are mono class-D speaker amplifiers with
+> +  an integrated boost converter and voltage/current sensing, and no on-chip
+> +  DSP. They are controlled over I2C and receive audio over I2S/TDM. The
+> +  board specific settings of the TFA9873 and TFA9874 come from an NXP
+> +  container file.
+>  
+>  allOf:
+>    - $ref: dai-common.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: nxp,tfa9865
+> +    then:
+> +      properties:
+> +        firmware-name: false
 
-With the tested x86-64 configuration and CONFIG_MT7601U=m, size
-reports a reduction of 3588 bytes in trace.o: 2228 bytes in text
-and 1360 bytes in data.
+Please move entire allOf to the bottom, before
+additional/unevaluatedProperties.
 
-Fixes: c869f77d6abb ("add mt7601u driver")
-Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
----
- drivers/net/wireless/mediatek/mt7601u/trace.h | 29 -------------------
- 1 file changed, 29 deletions(-)
+With this fixed:
 
-diff --git a/drivers/net/wireless/mediatek/mt7601u/trace.h b/drivers/net/wireless/mediatek/mt7601u/trace.h
-index 07696b672161..615f300efc1f 100644
---- a/drivers/net/wireless/mediatek/mt7601u/trace.h
-+++ b/drivers/net/wireless/mediatek/mt7601u/trace.h
-@@ -123,20 +123,6 @@ TRACE_EVENT(mt_vend_req,
- 		  !!__entry->buf, __entry->buflen)
- );
- 
--TRACE_EVENT(ee_read,
--	TP_PROTO(struct mt7601u_dev *dev, int offset, u16 val),
--	TP_ARGS(dev, offset, val),
--	TP_STRUCT__entry(
--		DEV_ENTRY
--		__field(int, o) __field(u16, v)
--	),
--	TP_fast_assign(
--		DEV_ASSIGN;
--		__entry->o = offset;
--		__entry->v = val;
--	),
--	TP_printk(DEV_PR_FMT "%04x=%04x", DEV_PR_ARG, __entry->o, __entry->v)
--);
- 
- DECLARE_EVENT_CLASS(dev_rf_reg_evt,
- 	TP_PROTO(struct mt7601u_dev *dev, u8 bank, u8 reg, u8 val),
-@@ -327,21 +313,6 @@ TRACE_EVENT(mt_tx_status_cleaned,
- 	TP_printk(DEV_PR_FMT "%d", DEV_PR_ARG, __entry->cleaned)
- );
- 
--TRACE_EVENT(mt_tx_status,
--	TP_PROTO(struct mt7601u_dev *dev, u32 stat1, u32 stat2),
--	TP_ARGS(dev, stat1, stat2),
--	TP_STRUCT__entry(
--		DEV_ENTRY
--		__field(u32, stat1)	__field(u32, stat2)
--	),
--	TP_fast_assign(
--		DEV_ASSIGN;
--		__entry->stat1 = stat1;
--		__entry->stat2 = stat2;
--	),
--	TP_printk(DEV_PR_FMT "%08x %08x",
--		  DEV_PR_ARG, __entry->stat1, __entry->stat2)
--);
- 
- TRACE_EVENT(mt_rx_dma_aggr,
- 	TP_PROTO(struct mt7601u_dev *dev, int cnt, bool paged),
--- 
-2.47.3
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
 
 
