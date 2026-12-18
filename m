@@ -2,105 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F92C606A332
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 18:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 923AF606A32F
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 20:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hYj+roms;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRbAZljF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xS75PVsK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQpNiRrU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FV4r2z3s5nBfUvUNZv/R9925qEtYOhHKBR71MKCCaTg=; b=hYj+romssZz0KNcFpWUo5lEpnO
-	OonvIRi3PBzrQd8mftcrZlOIw0h+KODhdMI1IOsEeW1pstqfOmXEetw77b/JzXvgppPH4nI/5YxyP
-	SQJnl/lxMRrhUiKlrRsuwzYL9l5VFzrWd3smTdh4o9gVu6HyWgCl4Lw8eg7b7sHsI2daqPVi9CduG
-	VK+CABpknsRGOGQJ2P6L248q7FHO9mwB/NUofNuSF2iC8tymzFDRQOC3ea3iPBXbM2tc/yJRr/Lcs
-	3o6IhudONFlU/o24GYS+fC4VhvJ2MpairdfSScGSD6+cwgY/b0LPcoliaIVKB/r9CnSepPsIm2l1/
-	fF87JsQA==;
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=; b=xS75PVsKhEK3I4PraTH1unBYkB
+	U+yZaOQffN2lYreIz4fyEiIWvC3K3UjBsp2q2ieG+L2F42/tSTQkzt1haGClVQnqzk8r6qtZ5Smp0
+	+NGCpr3EeSNt2/D6+R1Z9Pfgek2oKjkCXw/HG1+HoslfVlQXUzhfXDvfBUIJlqMoWMO1kBz0x64Tu
+	O2SeEmyTj/D/hP2HNqfrtxKj3XC4TqR4fP1GcLiVosCqmWhGeXSRLySYKUNMJxdBdSuQWxIRwoPgx
+	0l9n50M8hRtMPeVc0FJVN11Ypaocz3QK6m0nW2VK8P6iawetWQ5+l9hK+WJTkapyy1QHu9F1luLlm
+	1qgJzl6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xed3V-00000003RRD-2pK8;
-	Fri, 18 Dec 2026 18:51:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeeNB-00000003bbn-0rkJ;
+	Fri, 18 Dec 2026 20:16:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xed3T-00000003RQ4-1M65;
-	Fri, 18 Dec 2026 18:51:47 +0000
+	id 1xeeNA-00000003bbT-15AD;
+	Fri, 18 Dec 2026 20:16:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C380D44270;
-	Fri, 18 Dec 2026 18:51:46 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5C8E3441D0;
+	Fri, 18 Dec 2026 20:16:11 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797619906;
-	b=B3iihXCbR4YgZFt++QG3azQnc8VcjOVwnT7bexDnQ0DHFkE9rgcDG238AP36GwwI5iKy
-	 uwysp17z7Gp24IeU7H1gfofb3F7y6koGOeYZH4CBaXcvCPEp7MXkz/p2CVPB/7vVMPIGX
-	 yOdNZ17i3bLkqyNmwFWZcxTFH3D2XpPyEdCx7Cw/LRjye3KXJAKJLDq0Nl2ufx8Jr+243
-	 G0NDKPbyJHc4Rtuc7c5m2HuFyR6skJHXMBOsQrglJbl8LijzywbQXE8A8/ADAhlo2LmCb
-	 KdovxJBTaw4lkyyW/HF0j8D40EO7GTh01w77+ghehoDtU4sR+37ojd8jd87Ao/WKUSA==
+	t=1797624971;
+	b=TsFHYqY7MDDxCVJpWCh2FlRFM0Lzf5JN6syj9IAImkgSjv6QNqIkvejVueXCvmGIGRRS
+	 teIMvf0jTU1zo0iHoSPHbXKgEaI8Phy9WGX0VF0x4rXD0OWeNiX7gdS6bnVXvovr/hvv2
+	 O11IGDkrbhaAnrHB2bi9EdB8gk0R8A09ln9hEXjAI0hRUCEOjjRbBkFHjm7DdTNpyUqGR
+	 fQMl37Dl9rOWG8Hs+2Y0vV/GfexoMntYMDtHtfBjX6bwGANI76lVcOEaPQFMmqpurznPQ
+	 V9MR2a1GLReEGEkDPX0Y2m2Ca8MgDIJrvcJZt5JHy9e9jY3r2njtX1t4/AzDSbfb3hg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797619906;
+	c=relaxed/relaxed; t=1797624971;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FV4r2z3s5nBfUvUNZv/R9925qEtYOhHKBR71MKCCaTg=;
-	b=q+NpTij0gcwFXznGsQh7vllQ/ngGH86helkxRmm9vOSdJbd8+LsrZokq2qgUcFWYmGPB
-	 /xx5dgyL/wyxjZc/+irWdYBKPX/t/7M1p9Yg4gjor0MSEcn6JE1pqBupkuAf5C8SKzPU3
-	 Jp6i4+B1gIUr1tGUWktQJa1n3qmZ+U8QN1tBeCDwJuzpUNth7dw8XqSfhhBYVnCfMcBzO
-	 QU5vTapHgiFgq4rFhTVM7Y6GhkGU6wW9ECtpUpu3NcYqu9XEUKZZ9El963fa08cGa0FUp
-	 EDPqs/7Pj7fPxd1YryLksWgTotaTpNzwlDJ7RIbwmxxqwbZxONrDTtJfAs8Y9KxB5gA==
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
+	b=3nsr+w7oH8e5EFJmWQzMPmhFlK7zoxHyIKbOsc0NnarL931a63aIzg9voGIQ30uA7voy
+	 EVqUPHiHEwZKCmZFd/jF35DbTdUUCs1JRawjqrCqUDg8dtDqTGBldbwfuvul0AaR0nqsa
+	 6wa/IHfH7S3jmMa0s81lvwYfAbGU3/je9lN4EeOSIGir7/P9a6mPMM+J9yIW4mZD4j2LM
+	 ipVT7d3JyEWkHEUXmlf8WsWJK4SLXMu3250GSdYNKJgGEFL7pdGfH2q+BE/duJ4SNNv9f
+	 86glLMqiUqTAiUVTcY+ZCj59Flk/mGzljTpiskACkiIk1g0CFAND0lq3DwWUWCDXzBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE8D91F000DA;
-	Fri, 18 Dec 2026 18:51:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 98C601F000D9;
+	Fri, 18 Dec 2026 20:16:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619906;
-	bh=FV4r2z3s5nBfUvUNZv/R9925qEtYOhHKBR71MKCCaTg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KRbAZljFI4rZXSuA+HWiS4Z3anyaKguOxQHPUKlichwCeC8sXz/Qogl0NQVhrfK48
-	 qRX9UJ8MpnuzE0BESnFCHkc2mW4RtWvPnINXBs9wDTS345W6m8EomrKzGfXV47W+tu
-	 d6nXTBiNZK+WNCzV1LDNmjIH0qIWefKcXMLrZ++ETXkS524jywsjEr3H4wMtKe6am1
-	 aHraGGcjdDD0M+M6uYWksG+CXHG0sXH1e2oAtLt4vQ3oyrpHV59ikCv2wfwhcZhVFo
-	 qxOpL9mIcl2xxlWbM5+70TyjAZpovBocAuHLVVBOmWehaGp9vvWpZ3ITyddDl8leVo
-	 D3w5IHc0Z/ycA==
+	s=k20260515; t=1797624971;
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iQpNiRrU4VtIdRNefrXp4++QdGthVDSiZa91JGMIzapUJCB2BEJykXT2gEsHMvxYP
+	 6Wc3LJKtaN2CFPVESwCWXuJAS794gNld5rDvgvMzty8RTc8pu05B8qEDv2fiVwG2AK
+	 mShndYEbnLWOJdv1hVhsJFdEW5+EdU9Pvujie5gQMtEoFKoxtkLB/4Z4zupZkqrKXr
+	 PVx6qMT1DOgYEJaFqjRzDMZbKboURGTTg1d6ezsdf31uWynskmjmHipIwo1pJ+DHgd
+	 ms2MC5md93ntpMUJzv0UQe+fAJHpew2MgU1WqWPwKLPhlYXzfSnbsbrDbZRIHwuvM+
+	 RDPhBWA9TVX4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6FB4655473;
-	Fri, 18 Dec 2026 18:51:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EF0B0554BD;
+	Fri, 18 Dec 2026 20:16:09 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 13:51:44 -0500
-Subject: [PATCH mt76 v2 1/2] wifi: mt76: mt7921, mt7925: do not fail a
- scheduled scan stop
+Date: Fri, 18 Dec 2026 15:16:10 -0500
+Subject: [PATCH mt76] wifi: mt76: mt792x: queue at most one USB reset per
+ binding
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-2d130fbf-v2-1-a7e077da80eb@proton.me>
-References: <20261218-b4-disp-2d130fbf-v2-0-a7e077da80eb@proton.me>
-In-Reply-To: <20261218-b4-disp-2d130fbf-v2-0-a7e077da80eb@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Nelson Yu <nelson.yu@mediatek.com>, 
- Soul Huang <Soul.Huang@mediatek.com>, linux-kernel@vger.kernel.org, 
- Shayne Chen <shayne.chen@mediatek.com>, Quan Zhou <quan.zhou@mediatek.com>, 
- linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
- linux-wireless@vger.kernel.org, Deren Wu <deren.wu@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, Sean Wang <sean.wang@mediatek.com>, 
- Hao Zhang <hao.zhang@mediatek.com>, Rong Yan <rong.yan@mediatek.com>, 
+Message-Id: <20261218-b4-disp-32b7c47a-v1-1-2c556564de70@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvICJxep+ZfjQ1rhlMCeNG4L47
+ +u2xzu428Ekqxicqx2yvNX0ORegUwXpFuaroI6FgWtuianD6HBUW7Dh6JPzAWNwXE8d90Q9lGz
+ JMun2W17gsfoWhr+1V7xLWr83OI4PCzplZnoAAAA=
+X-Change-ID: 20261218-b4-disp-32b7c47a-ba420f829119
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+ linux-mediatek@lists.infradead.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619904; l=9912;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624969; l=6582;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=6BkXyl1XzVf8IZlVe7O3pAlP+8jBRzDFaz/M4axjq20=;
- b=fXbcpYlgSSDN6Kag9LGhjDMEzcKYIXxmVGjR7X1inpndY3xXmPIdY0Bb02TKqu5xJc+RmelkM
- jIn5m2ZCk3QBYmE7MOY9nbqtbtGxo25F8YA5Ctn0PIqW9Ix5cnfxZZw
+ bh=0sy7K27S9dRfRdm8mHen43mkwL3QWB87O8+0ToleyVo=;
+ b=+L73ixKcEeeLTMAkCHYdkgtdIbFdVNzMyQWGUkCTW8c34SDkIX68zqJTfJmxnbpq+sLHkrjfe
+ fK1debFL7Z1Bb2mmkdc4to7KWtZHLSOSWta7zk4SqxATwVlNiazygDF
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -118,232 +115,152 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-mt7921_stop_sched_scan() and mt7925_stop_sched_scan() return the error
-from their MCU command. cfg80211 then keeps the scheduled scan request,
-and mac80211 keeps its pointer to the interface, until a later stop
-works: mt76 never reports the stop itself. cfg80211 refuses a new
-scheduled scan. If the stop fails when the interface is closed, the
-WARN_ON in cfg80211_netdev_notifier_call() fires. Once that interface
-is deleted, a later stop reads freed memory (KASAN: use-after-free in
-ieee80211_request_sched_scan_stop()).
+mt792xu_reset_work() sets usb_reset_pending back to 0 after it queues
+the USB reset, so a later mt792xu_queue_usb_reset() in the same binding
+queues the work again. The chip reset's bus check makes two such calls
+when its vendor request times out. If the work runs again while the USB
+core is resetting the device, it queues that reset once more. Unbinding
+does not cancel that reset. The device is reset a second time right
+after its new probe, and so is the Bluetooth function of a combo device.
 
-Send the command and return 0 whatever it returns, as wlcore, brcmfmac
-and wil6210 do. A device that still works and missed the command may
-go on scanning; cfg80211 ignores its results. On mt7925, also clear
-MT76_HW_SCHED_SCANNING: it stays set when the command cannot be allocated,
-and while it is set the driver does not put the device to sleep.
+Leave the flag set until the next probe, and in the teardown, set it
+before the work is disabled. Both callers of mt792xu_queue_usb_reset()
+mark the bus hung first, and every later register access and MCU
+command of the binding then returns at once. With or without this
+patch, a reset that the USB core drops leaves the binding hung until
+an unbind or a replug.
 
-Fixes: 29f9d8b08b8c ("mt76: mt7921: introduce schedule scan support")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
-Cc: stable@vger.kernel.org
+Fixes: d23353688dd0 ("wifi: mt76: mt792x: add common USB transport reset helpers")
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-The stop command fails when the device is unplugged, when a transfer
-fails or the bus is hung, when the command cannot be allocated, and
-on mt7925 when the firmware does not answer.
+Test setup: a software model of the MT7921U (raw_gadget on dummy_hcd),
+under KASAN and lockdep. The mt76 directory is from the mt76 tree
+(github.com/nbd168/wireless, branch mt76) at 5b05cc15b1f4. It is built
+as modules, with and without this patch, for a 7.4-rc5 kernel from
+wireless-next at cf8d283d5db6.
 
-Run on software models of the MT7921U and the MT7925U (lab copies of
-raw_gadget and dummy_hcd) under KASAN and lockdep. I built
-drivers/net/wireless/mediatek/mt76 from the mt76 tree at 5b05cc15b1f4
-as modules, with and without the patch, for a 7.4-rc5 kernel made
-from wireless-next at cf8d283d5db6. "Before" is the tree as it is;
-"after" is the tree with v1 of this patch. The last two mt7925u cases
-were also run on v2. A scheduled scan is started with "iw dev <if>
-scan sched_start interval 5000". The first value in each result is
-what the stop op returned.
+By reading, the window on the unpatched tree is narrow: the work has
+to run between the bus check's two calls, which are a few instructions
+and one dev_warn() apart. So the runs use two lab delays, the same in
+both trees. One is 1.5 s in mt792xu_reset_on_bus_error(), between the
+failed bus check and its own call; it widens that window. The other is
+2 s at the start of mt7921u_disconnect(), so that the second run of
+the work comes before the unbind disables it. The 2 s delay stands in
+for btusb's disconnect on a combo device. The driver stays bound to
+the model for 15 s. Then the model stops answering the next chip-id
+read, all ten tries of it. A chip reset is started through debugfs at
+once. That read is the chip reset's bus check. The run goes on
+for 60 s after the chip reset is started, about 57 s after the bus
+check's vendor request times out.
 
-mt7921u:
+  unpatched, with the delays:
+    the work runs again while the first reset is in progress: two
+    queued resets, two device resets, two probes. The second reset
+    starts as the probe that the first reset caused returns, 0.03 s
+    after that probe began; no kernel report
 
-  Unplug, 5 s after the start.
-    before:  -19. Two WARNINGs after the "USB disconnect" line:
-               net/wireless/core.c:1905 at
-               cfg80211_netdev_notifier_call
-               net/mac80211/driver-ops.h:333 at
-               ieee80211_request_sched_scan_stop
-             The second comes when cfg80211 tries the stop again,
-             for an interface that the driver no longer has
-    after:   0. No kernel report
+  with this patch, with the delays:
+    one queued reset, one device reset, one probe, and no reset in the
+    50 s after that probe; no kernel report
 
-  Hung bus. The model stops answering vendor requests. The control
-  timeout marks the bus hung, and the driver resets the USB device.
-  The reset closes the interface.
-    before:  -5. The same two WARNINGs
-    after:   0. The reset runs, a new interface comes up, no kernel
-             report
+  control, the model answers every request, both trees with the
+  delays:
+    the bus check passes, no reset is queued, the chip reset ends the
+    same way in both trees; no kernel report
 
-  One failed transfer. A modified dummy_hcd fails one transfer on
-  the command endpoint with -EPROTO. Then
-  "iw dev <if> scan sched_stop" and the same sched_start again.
-    before:  -71, and sched_stop fails with it. The second
-             sched_start fails with -EINPROGRESS, and the driver's
-             start op is not called
-    after:   0, and sched_stop returns 0. The second sched_start
-             returns 0, and the model gets the request and the
-             enable command again
+  unpatched, without the delays:
+    one queued reset, one device reset, one probe (the window was not
+    hit in this run); no kernel report
 
-  The read of freed memory. A monitor interface is added and brought
-  up alongside the station interface, and the scheduled scan runs on
-  the station interface. dummy_hcd fails every transfer on the
-  command endpoint with -EPROTO. Then "ip link set <if> down",
-  "iw dev <if> del" and "iw dev <mon> scan sched_stop".
-    before:  -71 on link down, and the two WARNINGs. At the
-             sched_stop, 5 ms after free_netdev() for the station
-             interface:
-               BUG: KASAN: use-after-free in
-               ieee80211_request_sched_scan_stop+0x6e7/0x7b0
-               Read of size 8 at addr ffff8881138e15a8 by task iw/2917
-                ieee80211_request_sched_scan_stop
-                cfg80211_stop_sched_scan_req
-                nl80211_stop_sched_scan
-             The address is in the freed net_device, 2024 bytes
-             into mac80211's data for that interface
-    after:   0 on link down. No kernel report. The sched_stop fails
-             with -ENOENT: no request is left
+The same run, with the same delays, on top of v1 of the
+mt792x-usb -EPROTO series as posted [1], without this patch: two
+resets, as above. No kernel report.
 
-  A device that answers. sched_stop, the same sched_start again,
-  then rmmod with the scan running.
-    before and after:  every command returns 0, no kernel report
+The USB core skips a queued reset while the interface is unbinding or
+unbound. The second reset is not skipped: it runs after the first
+reset, once the driver is bound again.
 
-mt7925u:
+How the USB core drops the reset (by reading, not run):
+__usb_queue_reset_device() skips the reset when
+usb_lock_device_for_reset() fails: -EBUSY after 1 s without the
+device lock, -EHOSTUNREACH for a suspended device, -EINTR for an
+interface that is being unbound. A system sleep that starts right
+after the work ran is one way for that to happen: the work is on a
+freezable workqueue, and the USB core's reset work is not. Nothing asks
+for the reset again, with or without this patch, because every register
+access and MCU command of the binding stops at the hung bus first.
 
-  Unplug, 5 s after the start.
-    before:  -19. The same two WARNINGs
-    after:   0. No kernel report
+In the mt76 tree, commit bc015c3f6723 ("wifi: mt76: mt792x: disable
+the USB reset work before the device is freed") already stops a request
+that fails after mt792xu_reset_work_cleanup() from queueing the work.
+This patch is on top of that commit. In the teardown, this patch sets
+the flag before the work is disabled, instead of clearing it after, so
+nothing clears the flag for the rest of the binding.
 
-  No answer. The model is set not to answer the command that stops
-  the scheduled scan. Then "ip link set <if> down", which sends it.
-    before:  "Message 00020016 (seq 5) timeout", and -110 after
-             3.0 s. The same two WARNINGs
-    after:   the same line, and 0 after 3.0 s. No kernel report
-  In both runs, the timeout queues a chip reset, and the reset loads
-  the firmware again.
+The Fixes tag names the commit that added the clear in
+mt792xu_reset_work(). At that commit, nothing queued the work. The
+bus check's two calls came with e137e5fd245c ("wifi: mt76: mt792x: stop
+USB register access after bus hang"), which made a vendor request that
+times out queue the reset.
 
-  A device that answers, with the patch only: sched_stop, the same
-  sched_start again and rmmod return 0, no kernel report.
+Not tested: a real adapter, mt7925u (the code is common to both), a
+32-bit kernel, and a second interface of the device (the 2 s delay
+stands in for btusb's disconnect).
 
-  The runs above are v1's. v2 adds a clear_bit() on mt7925. Of the
-  modules built, only mt7925-common.ko differs between v1 and v2. In
-  the mt7925u runs above, the command was allocated, so the bit was
-  already clear (by inspection). These two cases were run on v2:
-
-  A device that answers: sched_stop, the same sched_start again, and
-  a second sched_stop.
-    v1 and v2:  every command returns 0. MT76_HW_SCHED_SCANNING is
-                set after each start and clear after each stop. The
-                model gets each stop command. No kernel report
-
-  The stop command cannot be allocated (-ENOMEM). failslab (fail-nth
-  on the task that sends the stop) fails the allocation in
-  mt7925_mcu_sched_scan_enable(), and a test module reads
-  MT76_HW_SCHED_SCANNING.
-    before:  -12, and the bit stays set until a second stop, which
-             reaches the model and clears it
-    v1:      0, and the bit stays set to the end of the run
-    v2:      0, and the bit is clear
-  In all three, the failed stop sends nothing to the model. No kernel
-  report.
-
-By inspection, not run: that the set bit keeps the device awake.
-mt7925u does not use runtime power save, so the runs show only the
-bit.
-
-The read of freed memory was not run on mt7925u. The read is in
-mac80211, the same for both drivers.
-
-By inspection, not run: if a request is still listed when the wiphy
-goes away, it is leaked. wiphy_unregister() does not free it.
-
-What the patch gives up. After a failed stop on a device that still
-answers (one bad transfer, -ENOMEM), the firmware may go on with its
-scheduled scan while cfg80211 has no request. cfg80211 then ignores
-the result events: cfg80211_sched_scan_results() finds no request.
-In the -ENOMEM run above, with v1 and v2, the model's scheduled scan
-stayed on. The model was then made to send one scheduled scan result
-event (UNI_EVENT_SCAN_DONE_NLO). It reached
-ieee80211_sched_scan_results(), and cfg80211 found no request. No
-kernel report. The next sched_start sends a new request and a new
-enable command. User space also no longer gets the error from
-NL80211_CMD_STOP_SCHED_SCAN, and cannot try the stop again: the
-request is gone, so a second stop fails with -ENOENT.
-
-On mt7921, 0 from the stop never meant that the firmware had stopped:
-mt76_connac_mcu_sched_scan_enable() does not wait for an answer, and
-it clears MT76_HW_SCHED_SCANNING before it allocates and sends the
-command. With v2, the mt7925 stop also leaves the bit clear, whatever
-the command returns. mt7925 waits for the answer, and when none comes
-it queues a chip reset.
-
-Each case was run once, except the two cases added for v2, which were
-run twice. Not run: a system sleep with a scheduled scan running. Not
-tested: a real adapter, and PCIe and SDIO (mt7921e, mt7921s and
-mt7925e use the same two stop ops).
+[1] https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me/
 ---
- drivers/net/wireless/mediatek/mt76/mt7921/main.c |  8 +++++---
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 10 +++++++---
- 2 files changed, 12 insertions(+), 6 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 2cdaeece5b36..0a137685d18e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -1182,13 +1182,15 @@ mt7921_stop_sched_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt76_phy *mphy = hw->priv;
--	int err;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+index 32ab9139527d..024d0989caa8 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+@@ -28,10 +28,14 @@ static void mt792xu_reset_work(struct work_struct *work)
+ 		container_of(work, struct mt792x_dev, usb_reset_work);
+ 	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
  
- 	mt792x_mutex_acquire(dev);
--	err = mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
-+	mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
- 	mt792x_mutex_release(dev);
- 
--	return err;
-+	/* The driver does not report the stop later, so an error here would
-+	 * leave the scan active for cfg80211 and mac80211.
++	/* usb_reset_pending stays set: the device is reset at most once for
++	 * each binding. The USB core does not cancel the interface's reset
++	 * when the driver is unbound, so a second request could reset the
++	 * device that is probed next. The next probe starts with the flag
++	 * clear.
 +	 */
-+	return 0;
+ 	if (usb_intf && usb_get_intfdata(usb_intf) == dev)
+ 		usb_queue_reset_device(usb_intf);
+-
+-	atomic_set(&dev->usb_reset_pending, 0);
  }
  
- static int
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index d422ec6dd41e..9b3895563a75 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -2518,14 +2518,18 @@ mt7925_stop_sched_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt76_phy *mphy = hw->priv;
--	int err;
- 
- 	mt792x_mutex_acquire(dev);
--	err = mt7925_mcu_sched_scan_enable(mphy, vif, false);
-+	mt7925_mcu_sched_scan_enable(mphy, vif, false);
-+	/* still set if the command could not be allocated */
-+	clear_bit(MT76_HW_SCHED_SCANNING, &mphy->state);
- 	mt7925_sched_scan_dev_release(dev, vif);
- 	mt792x_mutex_release(dev);
- 
--	return err;
-+	/* The driver does not report the stop later, so an error here would
-+	 * leave the scan active for cfg80211 and mac80211.
-+	 */
-+	return 0;
+ static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
+@@ -115,8 +119,8 @@ void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
+ 	/* Every caller is tearing the device down. A control request that
+ 	 * fails from here on must not queue the work again.
+ 	 */
++	atomic_set(&dev->usb_reset_pending, 1);
+ 	disable_work_sync(&dev->usb_reset_work);
+-	atomic_set(&dev->usb_reset_pending, 0);
  }
+ EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
  
- static int
 
--- 
-2.56.1
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-32b7c47a-ba420f829119
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
 
