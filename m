@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F5E60A3824
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90A8606A33D
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kTWDWYPd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiHyPd0m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rd2DmuxF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSHEAnZs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vHNnFmIsdiP7jqWJcC16U2xtRp+Z/af6tgM0co7uf/s=; b=kTWDWYPdhRZYDS2biotkTJPeGH
-	I9ehtKff6VrFNP6GWkHxcQEqKF66ino53SuwocgD2SF7Cb8RQOFw9hqoIZSm82/EswFVVctCzxYjD
-	hPkmOTC/YwHbJ8re29rwZ93Y5fNuXmWaApNOnBp3JY/29cL7LGX5W9aeGbqVTVqLhigndKb9vG5Y9
-	tOQgZod8cRATzegx0JN0OzliKyOESHOWiHJckUuQDq+w097EaomCxH2bxc2/1PjWn/ZUPcq/MYKHb
-	I74cSsTKCaCiAYQkQBvLLcCseQsDWvK5z8T/Dp+aiATx1bBpK2+o/XjI/38Ac0mZsN138DVOOHyGW
-	PINho6qg==;
+	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=; b=Rd2DmuxFV6qQznauxX/KNUv6kl
+	7PdeIfndQV8c6WjA7lwECxFy+JmX8z6xrcNqvFlaxR9SyCw3+DnyecMBXnjXWs7JpRK216nc68n60
+	Br4Mig9jA36SjXmWDbwkOYCSG1qmWzbsa7hVdIjkpeVnHd20dHHCLESjkiRuHT85bf+lnvQva5mqq
+	HBZTi/jlalUqLC++SHpxieemNGbi9vplDNh3Dw7DGEkRpxDLvUZntYMXhbC07GzWts7seCaxQq742
+	wdvdkwFskW93lvnK15EMwOb2S+hZDK0FBDhNpZgrL0I01QxbivWFnbukRmPbqMwxgtmt9pY2BEJtX
+	ZJzsB33g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTZG-00000001eot-15Dy;
-	Fri, 18 Dec 2026 08:43:58 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeTZR-00000001exk-1gUe;
+	Fri, 18 Dec 2026 08:44:09 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTZE-00000001enH-2HGt;
-	Fri, 18 Dec 2026 08:43:56 +0000
+	id 1xeTZF-00000001enI-0QNA;
+	Fri, 18 Dec 2026 08:43:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 063F144330;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F58D605D2;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3639F1F000DB;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 347F41F000DA;
 	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797583435;
-	bh=vHNnFmIsdiP7jqWJcC16U2xtRp+Z/af6tgM0co7uf/s=;
+	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XiHyPd0mKiPu6MuWNKT+dvZ4t8J7YSsd1TUTxNNbCTSc4OLBWTJxnyeJa+pIrbIns
-	 vGG19gJ441TZo/OjUa0PudPDWgUr8iANaQfW+XAZqTFaZCgSmIwWRL06SZw3IJcisI
-	 8NcZH+2OjuW39Cma2wO09UdFFeASuMWljmDGQCvsA0rBUYu6sUJf9pcQpiV+exjyEM
-	 d4sGjz7HXFQ4vIG/4g70zWS9CAcdy2frfzLNjezxljzhO3GbwmTx67t7/MpZse6jvJ
-	 du+NAEyiQxuPlPsQHsxnuNbHKlgrrtRSocfPfxcQt6rE0CaRItmVRSzA/6flXlJDYo
-	 kr5HufoeMyooA==
+	b=kSHEAnZsIZov/783VCOSYYfOauxFx74dwd5U5k/0YqGJXiPduLuM0h0L/qgakGSpk
+	 5A9SB7AIP8lJcfg8kLdWYrx4vevWc8ArU24vHVU67Jz4ZRO3TsT/kp3b8vOVf5Jtfy
+	 0wInoT8Wm5G6P1KRzOCk0r2V2CRYS7K5+U5i9Y/xc9lBk9S0zzlr3oUE3yW9T4g+rp
+	 WkbByAkR4yBVjf4wRcGmh6JK4S1K1isyenR0rszwwVFs/neaEg2kJ7NmqHcGZZbZyE
+	 yUwZeps27zNI5no3Wgv1ggPAozqgnKA1zP8Q4KTsF60DaRppwLrSJpoum+1xH5yvX3
+	 aLqJE2dejGIrA==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, linux-mediatek@lists.infradead.org, 
-	Hector Yuan <hector.yuan@mediatek.com>, linux-pm@vger.kernel.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
-Message-ID: <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
-References: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
+Cc: Alexander Letuchiy <asalde.le1@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, linux-mediatek@lists.infradead.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, Sean Wang <sean.wang@kernel.org>, 
+	linux-gpio@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl:
+ Add MT6983
+Message-ID: <20261218-accelerated-tasteful-boobook-f5191f@quoll>
+References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
+ <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,34 +76,26 @@ Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 13 Dec 2026 22:20:37 +0530, Venkat Yadlapati wrote:
-> The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
-> Cortex-A710 and Cortex-X2, each with its own frequency domain and its
-> own register range in the CPUFREQ hardware.
+On Sun, 13 Dec 2026 22:20:39 +0530, Venkat Yadlapati wrote:
+> The MT6983 (Dimensity 9000) pin controller has the same register layout
+> as the MT6895 one: the same thirteen IO configuration groups and five
+> EINT blocks, with the same names, and the same pin configuration
+> properties.
 > 
-> Add a compatible for it, with the generic one as fallback, and allow it
-> three register ranges. The other SoCs keep at most two.
+> Add its compatible to the MT6895 binding. The MT6983 has fewer GPIOs,
+> 234 plus 11 virtual EINT pins, so limit its gpio-line-names to 245.
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
-> I used an LLM-based coding assistant to help write and split this
-> patch. I reviewed every change and tested it on the OnePlus Pad.
-> ---
-> Changes in v2:
-> - Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
->   and allow the third performance domain for it only, instead of for all
->   SoCs (Sashiko, Zhongqiu).
-> - Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
-> ---
->  .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
->  1 file changed, 21 insertions(+), 2 deletions(-)
-> [...]
+>  .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml   | 21 +++++++++++++++++----
+>  1 file changed, 17 insertions(+), 4 deletions(-)
+> 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
