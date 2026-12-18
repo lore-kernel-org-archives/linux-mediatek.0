@@ -2,101 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2648606A339
-	for <linux-mediatek@archiver.kernel.org>; Thu, 17 Dec 2026 23:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33A0606A33C
+	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 00:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YKYu3psA;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HlrMBDL6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4nRLGT/O;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SPdzX+OY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UG8cU/ynlwX/swLoI7Ch/nFXWkZe/94uEqNceeK8+No=; b=YKYu3psANjpcZT
-	o8bGjmN8ZfV++fc15S2Hb8gIoXf80S7EkTY5dZcJzAymiKbVRmhYQJDIAjhrzThtfUfLzBuEVhxxC
-	3S87WegXx/NEYJajh7X1O7O6OplitDC0FDXP/B9guDdUXSSpRtSgdOyMmQLC//ULqdtIBv5Xsh91x
-	yzWDulj1mSGQ8plrb2XafVleJJUTQu5YaFIAcfUHKOBZg1K5r7ouiJ33Zoc2pJYdhYiIZASSaJyRY
-	kSVXkjHjbjXYykeOP7WgcagtRuYOjxDvo2SXnW8ckE36wHWoMLICUqvlOLFuUqST2EfxoGriXvG2B
-	KH6JPFATYxaCIFHfmamg==;
+	List-Owner; bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=; b=4nRLGT/Oa0ydQM
+	G7m6Gp2Bj/8+pB5PNFH1KJaEQJvRrWhYG7nEcWdTF/swSJhLg9sAk1C2kf5RyC8yYfaGPJ39+1Cbj
+	2Jf0ybq+1Vf6B9PmUM3RPo17Nqqqkem5AiTvnO3VOw7TPYGYZIkhbvi4jWVyJvdbTDxW0yGKDv6Q7
+	riNpyCiTK0lW7h6Ykq1ppIVxwqJ26WNZYX3bfkwj7YeaRTby/Mho1AUcbvXbaqRW7QMHIVkhC6Kq7
+	GYOoGu0aDuW3pMIBmAPXSLrY82qab5PuseJlsG8NGCamOGii7OwFZo/3TybDByIVsfNiC9V8K5AM4
+	aNz85M8/MNzEU9SIQqWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKxT-00000000jkw-2ADl;
-	Thu, 17 Dec 2026 23:32:23 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xeLis-00000000pvW-2VKY;
+	Fri, 18 Dec 2026 00:21:22 +0000
+Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeKxJ-00000000jfm-41Tf
-	for linux-mediatek@lists.infradead.org;
-	Thu, 17 Dec 2026 23:32:16 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so2726f8f.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 17 Dec 2026 15:32:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797550332; x=1798155132; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UG8cU/ynlwX/swLoI7Ch/nFXWkZe/94uEqNceeK8+No=;
-        b=HlrMBDL6R89V6lM0HQUOx89xWTjND5efG2f0IccywPbO/Uga4MRyE6+B8n75HQ10qR
-         l0qdK0ep4pmFG6Do5MzCqkluEYJUMOmn6RbtOTjNFEFhN8BOrYAs1cfvVB6HK1YbzA+W
-         HURSkkh9+fX7YZA70w9jH4WzwJGDJnIOUpUafeu9qfng8hnqLYglsgID+5BpmaNxrKcQ
-         3YmZy1Cqj4o/+AAfsuLBJrQ1/a71b2i9JlmMsKv21OC//4H6ixaLa5+NXT8NCfO+BCIx
-         S3c7QG7Qs2oWhIz/WCK6m5HOxKrgIPg0rlqBVhB8RDt3a3duTm61ED/eDb6S1C+koQrz
-         R1ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550332; x=1798155132;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UG8cU/ynlwX/swLoI7Ch/nFXWkZe/94uEqNceeK8+No=;
-        b=bS8c6AI/pozTBHo2iIzTkyRt1x0YNhI04jqwEaFpg0zwJmfXGLKhLuuS1lQ3z/dRI1
-         N6+qD+qQ0sCGtS0rR/xXy27ONvkWHNkoMM6JAnK8T8ojL/OYiKIF4Df0bv94bD8fYNhL
-         tScyAtEwXfHoMRymFt9QeelaTtW6aj4+gIQ0qjQdxz03qi/8vDLltR8GeIupmUXnzheR
-         zHkUnn6H/8my25z6nUFRitATSIMmWtPU+IKJ7LKi82tz2/+vYVA7TVmYqKP6Gm2PkvdT
-         40y9BTmqO3psYVl4NYe88uIisRqRs7kXD7LmZfwDLqT/DwYqBPV2ONoRZ9K6jZ38JwHz
-         h3LQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7oQMeyWRWuUsRY+FKX5R0zk+Avy5fLwIRHCEIbHznhpR7KyOPT7gqzk2fQmhgCQDzAEjID5oTadNU8B0MuA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEMPmxcSeFSm7S/XAKx3b52eFL8Trs9GAsgQIHKJC9IzSH5b9Ly
-	6FkDfCIWstseM9+cmJzU3GE04579YmOK+SEUYbaofUez/ZXzDU+G217r7ItAIc8TZWY=
-X-Gm-Gg: AZFdTZetU3uvFLWPYGBpGymlQup/QP/JKDvRYTgCyE/vtwN8jU/EhT6VKhxFas2uQBo
-	M+yk0IuQ4N6l53LenJPw5ETxu5gb5iseOZ7vsEUHvs48zi8zsPDifydOAcF4k+BvmLmw/bAkUTB
-	EF+1wrgJLkIqf0ofr8kxin6PUY89SIcjYUgY8bKn0aWX0rT1m3FqB+I86iwp6HbItu33BLCfXiY
-	TTYT/QnQxPgMYypq0xXVegDSIwhaCIc5uvij1rtoXhYuC1oPYeEK2YW6zDJCCvjxPd1TzztCMSe
-	VzOeM9cXZrev887e03o1lDYlbRnz8KLkd6LEVHnXtLKk3c2FvhAK7SgKbVPEnQ42edpwspbGfPW
-	tfDEMkELfJLuf5vd7LRqYrEQjpkhPRlqc8N9i7qgWA4Eu6qp8JkU6JKGi0d1+HaG/28mg9iaAe/
-	YIcbKIVqjtlF59h3e4ywG/NP8HP0nmEDGPMxs+XWTf3Wv7YcBBArhTmOUEKss+H5Wq9eVaeR2PN
-	zKahdZVTzN2hVi8kRmBr2NJrwieko8icI3cNRgSBc090AIDyEoUinVEoThSf4SC4es6q9bkUvHN
-	TWACEd8KYYScy2MO7IkztQVQu4QT97zzMKNah0t0pjrpO3EOL7Nfg4FP7jn053eFIV10DPuTbOd
-	jHA==
-X-Received: by 2002:a05:6000:240e:b0:4eb:8af3:f44b with SMTP id ffacd0b85a97d-4ec1d0dd4d6mr6314059f8f.6.1797550332010;
-        Thu, 17 Dec 2026 15:32:12 -0800 (PST)
-Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm16111036f8f.40.2026.12.17.15.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 15:32:11 -0800 (PST)
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Thu, 17 Dec 2026 23:31:59 +0000
-Subject: [PATCH v2 2/2] irqchip: Add MediaTek SMMU wrapper driver
+	id 1xeLio-00000000puL-18R6;
+	Fri, 18 Dec 2026 00:21:20 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jDW9LhNpCGjY73lxTFv2Wt4cTe+guMQQ2sJ3M71+5b1Fckik8R6zO9gxbRGPLAP5vuxGZ7o2PLP3JfMkHApCHF5R8nRk94lU8dB5nJlcglo6G2eKbmmLz8GTi68pEkbgyril+WU+PnFK1F5fVVUJ8RUId7ORHJS70owaQ/pTs6A4bDDjLfhybeHeMhamkf3a03l+41UOmfsWnW3kn3fMX3uexNcu3QlAVIe3Ab39pz+s7iaJofO73/+f0co2F4jxcMFFpmSvjb7vl955OfcQktb26/d3kMhO76A+DdeHatRAjuG2Iy4YwNtAKw2HZ9ll7FVbK2bZ9jfGKDuB5NvYqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=;
+ b=tdHaftGNST5hNaZp+bwodnRguBUfkkYGLPBXl+ufs+yS+XT5MB8ilYyENyOrvdqgxuzF7vnTU5FGixqj5gZD2+g/ul7jG/fQRx03G13ad+HNfdla/Ggjj5cmOpSFV7FQFxf1N42clDJcNYJoVLYkAutmyhhseF2asGcGvqxnW2r462p1r5zEoxjCqGe298nOgkNutsyabQJ/FS6DVdm0UOVGioRQ9xWLgucXVnaE3bUvhJi6vymocLO3MOcGy/aOnmDE/700EFO2T3881WVxVUrBVIajKNGkK0G6rd9nxHLb0AefYwSvuVTFxMO1NPtREFTtjSWBj7c8B5ieV/up8Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=;
+ b=SPdzX+OYqIz3EbGUQEPGU/aKn9lpMhX0hGW9B5Z/oqOsS9v1GPyySKbtk6w4M5wslBulE9ozHEtz/3RzqJ0CoFUw2DVQBFeiG6SmSbHeDVhugMr6bQVo6Em6Ip20oCMcJaEHRdPolWH3yTlF7+15dGs1x4LigNRRuID1wxL4xAg4K57y+qYxqQNr8F7g8TIE8XeyAbcNNAJ8shbZaq2zdnNBr5NGlCoQWOAhJ62t/BU+PLsPjlFi9hxi2l8Ziw63QHT6gO8d8Lb4DMHT8WxUhU4JNsSYzDj5QmgYncUVpH+kjnHrtXqOrPz9sXoQEI+BhYFk8FkLlAMan1OK0cE77g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by MN2PR12MB4318.namprd12.prod.outlook.com (2603:10b6:208:1d8::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 00:21:09 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
+ 00:21:09 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: Trevor Wu <trevor.wu@mediatek.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
+Date: Thu, 17 Dec 2026 16:21:05 -0800
+Message-ID: <20261218002105.1141753-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
+References: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR13CA0135.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c6::20) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-mt8196-smmu-wrapper-v2-2-d96223b83c43@baylibre.com>
-References: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
-In-Reply-To: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- Alexandre Mergnat <amergnat@baylibre.com>
-X-Mailer: b4 0.16.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|MN2PR12MB4318:EE_
+X-MS-Office365-Filtering-Correlation-Id: e400cfa3-1f70-4fcd-c918-08df5c9cd06c
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|5023799004|11063799006|56012099006|6133799003|3023799007|22082099003|18002099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261022075727099003|10067099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: PHMhNoBC39bcKE0cGwIwuKmzhHsDtOYZ94BE6/lzfFO3s0mcGq3urMQbD8VC1nhjV2sEf9wJJsAWoBdfDF84iptV3TR4LbngzvlAyqBFCmc5fxGv5VO0BVWOmtNFBWaPWTbYhP4yB8arFAeqBDk6zhoMt2GhKGD88TkIWVzyGVE5GwFcmxE0eePq9UYD1XjyUi5DcszljqpEbTikhJxHzKsc+VHZcP1F2WmJjb1lRiqvBuE8pFysO0+rarsEcVQb/tTVvg4I0L7I60C2zEDEpCYbq+j7MvTDWZ24mvTbXXsSmNtPpN2N742yYiJQp0GdterdiSucmNx18EeUSgSyDQYOsOadtE9KrIGvpD0hdgLoEX3xZHacIVT+7MK6cSxMKX65dvAq7+MmVZtAcvK53uTGJ0XmsB4hEekuyGhk6QtuADLsvblk8mnm5N0vW6aX1MGuV00/Nff1YRQdigk+dqgFsx4XOsgEsJmD4jf0YUlWvUAhVr9rHSKWd8dz8mN4htQHfDrKu8a0twcGs9ZE5DLBON0/IuVlm9JvnEAbEu8czsdqh408lBtka9OV5A71bHvEFsozgEKAZf9PHunWTVLLjMyCK/jInYiK1yX85wykg5u6c6ojPibz5r1O79mFSs6cq/tuWUG5RytTsInrEM/XEqW19ZIwY09C9aa5snU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(5023799004)(11063799006)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UsDDGV1leeNaDDenwcDFv9OW8b77bX3nXDFvglbLfqBma6VI1J5p62ox8Ig2?=
+ =?us-ascii?Q?RrJQVAu9YOEg9+P8JK82yt7S3X5xI5XChGgnD6aXWIPeCl2PcC3z1am3cgzn?=
+ =?us-ascii?Q?C4kGdxfNhlzVe29mpJDj+b37fkzH7FAMaSac0ecaIrs93UnvWHztoO2MrD1M?=
+ =?us-ascii?Q?wk9VL8q/I62/TXq+AjYgeYQp/r+iCvGi6Le9A4Oo8kOsexVV8abuwXTjsXcT?=
+ =?us-ascii?Q?5rnpdabwJbLU6/+nUiPJbY4GGKqN4oHVS4+g/8q9nIxusRHx5J2UMmrBI4e/?=
+ =?us-ascii?Q?XCE1sVVydB37xduqZ1LsBpoUrrWWhN0Kmk2HVSAxSIicfrNj96s55jgRxJVV?=
+ =?us-ascii?Q?4Cx/zTIjd5k7sc2GU4qAyQN4sv2lS8p9Acd2HwIsbO2NaezW5q2H8xyuz5l/?=
+ =?us-ascii?Q?gn1VG1oTbtdMXAWphQx+xU3UGvCGh8SSRabVclKszUz4vAlAkgxDmJEFU2MX?=
+ =?us-ascii?Q?icjORYZpNwkD3aBVek7X2nr2JsqTs73sVgorIAcqI1Jv9VKZ5X/7zw7YX7vZ?=
+ =?us-ascii?Q?XShMuq2426igi/xC7fWWbXYcVUidsSm7oUuLSZfIgmmuaXWNzGNaorcxRo0j?=
+ =?us-ascii?Q?TwzqHkPhNe2ppCI5XIIoySuuBAxZuDdA5FgJj66QQ86D8em5Mh3ot73LhFvB?=
+ =?us-ascii?Q?BWI5tZRvXpnoptRWBnaDX+ExtYJ2lrWz70WK5z3OV7YlWbLWHpz67VUWATu7?=
+ =?us-ascii?Q?egyJap8PeeLwKowtkgMIGaIb2Aax9sOpB01nr80t76TKhGjJX8KotklobYCP?=
+ =?us-ascii?Q?zz0J7unJp5++0Gte2BWVSaSBnzq0axpD3pex/eWa3s3JapkT+CbrLvlBevJ/?=
+ =?us-ascii?Q?1FHzKUmuYZF08Hv2hIibeFP/4lQmJGWSUZyOhXuewSsRcSUucXOWebCxlypf?=
+ =?us-ascii?Q?ZzOkgV8MmDj3KgnI7YNr2d+3bqz9154r93Bg3Vdfh/iJMu9s9f3qQcpEM5/i?=
+ =?us-ascii?Q?fuBsQk5hhk1COroLaawjRW1vXKDjwOezSKeTXyOwOP2ItB/SCmwQ+pIBLqgP?=
+ =?us-ascii?Q?c/C8ipQp48W2aj8JTRg0Uef0gDL3ohqV1z00F83nze7fdAppuW56Nq4Apbz2?=
+ =?us-ascii?Q?uU3qpjGXwEKynGvdG/9tc4yBXN2v2QixynM9bWnYPJd9LNNEaAQL36cFs4kn?=
+ =?us-ascii?Q?t1rBNLxqSxM1a+r9TwGqAfP+jSCjh7hjmHQj0PejnVx12mJSuV8/7DBeR0oG?=
+ =?us-ascii?Q?nKofv9EB1bGKKa9yDhLrm2nh2+fOo9iMARnakN2OEitM15UR+YAq54X2TZjz?=
+ =?us-ascii?Q?w9iOifssjMZpREHigD70HyF8JXCqzF69Gq9Yf9NontYyawO0Rh/UiTrDIJqK?=
+ =?us-ascii?Q?B1TUfGfPlseI1WpLTrwZVx1YbQ2lN2p1G8QB+t7BoaRK1zhDuHy+SxzYz6NJ?=
+ =?us-ascii?Q?jRAuUOD8YS3E6CRdxFRLOqeKMj9dwJ5pC8uCR2l++19Nx3VGGXS3V3clmrVh?=
+ =?us-ascii?Q?A7ebkYlBuUpwNKwmi8iXVvehDzTq01hdlsj2AprDzhiRALpvPhdt02iJ+N1j?=
+ =?us-ascii?Q?WBCedRm1YuTDIYz6FdyKdFn3Fad7rF0v9qcdiWwPO7fB0SVOuXpoIlW+kUPj?=
+ =?us-ascii?Q?bYOlTMdlphVcFhT6w79Nzf+X1tBSUA/pmZf+ZY4psJlTiHaJCVNocrMofLOS?=
+ =?us-ascii?Q?XDC+Yf44IvghOSJ11aNR6HoaufKSwi8kpOsrXdGFs+l4ticLwbj2gb2jf4O5?=
+ =?us-ascii?Q?OMMt//bj88LcCOlH8kZ9lzsVj/51kYd7XEEBEQAYqAeopQqmc+25vBOOXUkq?=
+ =?us-ascii?Q?+ZbhDg3KsQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e400cfa3-1f70-4fcd-c918-08df5c9cd06c
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 00:21:09.3883
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dJDFx7nHjjpPVHT9AEhnQZDptwwQvekn+3WkZ7sefbxQ6WQxHzPA/2DZcDF5AuJwQDwj1z55QiXPGoOkNkowgg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4318
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_153214_516484_4AB7EEE9 
-X-CRM114-Status: GOOD (  22.73  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_162118_330004_14706E49 
+X-CRM114-Status: GOOD (  19.15  )
+X-Spam-Score: -3.1 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,245 +145,58 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On MT8196, each interrupt of the multimedia SMMUv3 must be acknowledged in
-a MediaTek wrapper, which otherwise keeps its GIC line asserted.
+Hi Akari,
 
-Add a driver for the wrapper as a chained interrupt controller. Each source
-is masked through the IRQ_DIS register of the wrapper, which drops the
-occurrences that come while the source is masked.
+Both links point to commits of mine in a downstream tree, written
+against an earlier version of this driver, so let me answer for those
+two. I repeated both tests today on a board with a CS42L43 and four
+CS35L56 on one link. The kernel was a downstream one, since the board
+needs platform code that is not upstream yet, but with the same PCM
+formats, the same AFE routes and the same DAI pin allocation as the
+applied series.
 
-Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
----
- drivers/irqchip/Kconfig           |  11 +++
- drivers/irqchip/Makefile          |   1 +
- drivers/irqchip/irq-mtk-smmu-wp.c | 175 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 187 insertions(+)
+On Thu, Dec 17, 2026 at 12:39 AM Akari Tsuyukusa <akkun11.open@gmail.com> wrote:
+> 2. What about S32_LE?
+>
+> NVIDIA reports that S32_LE causes severe distortion [2].
+> Have you tested it on your hardware?
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 2edf121c7841..9825745d4535 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -807,6 +807,17 @@ config MTK_IRQ
- 	  system suspend and resume when the primary interrupt controller
- 	  is powered down.
- 
-+config MTK_SMMU_WP
-+	bool "MediaTek SMMU wrapper interrupt controller"
-+	depends on (ARCH_MEDIATEK && ARM64) || COMPILE_TEST
-+	default ARCH_MEDIATEK && ARM64
-+	select IRQ_DOMAIN
-+	help
-+	  Support for the wrapper block that MediaTek integrates
-+	  with the multimedia SMMUv3 of MT8196.
-+	  The interrupts of that SMMU do not work without this
-+	  driver.
-+
- config WPCM450_AIC
- 	bool "Nuvoton WPCM450 Advanced Interrupt Controller"
- 	depends on ARCH_WPCM450
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index eb539d41251e..573b6c06fe06 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -73,6 +73,7 @@ obj-$(CONFIG_BRCMSTB_L2_IRQ)		+= irq-brcmstb-l2.o
- obj-$(CONFIG_KEYSTONE_IRQ)		+= irq-keystone.o
- obj-$(CONFIG_MIPS_GIC)			+= irq-mips-gic.o
- obj-$(CONFIG_MTK_IRQ)			+= irq-mtk-sysirq.o irq-mtk-cirq.o
-+obj-$(CONFIG_MTK_SMMU_WP)		+= irq-mtk-smmu-wp.o
- obj-$(CONFIG_ARCH_DIGICOLOR)		+= irq-digicolor.o
- obj-$(CONFIG_ARCH_SA1100)		+= irq-sa11x0.o
- obj-$(CONFIG_INGENIC_IRQ)		+= irq-ingenic.o
-diff --git a/drivers/irqchip/irq-mtk-smmu-wp.c b/drivers/irqchip/irq-mtk-smmu-wp.c
-new file mode 100644
-index 000000000000..3de2ba428c63
---- /dev/null
-+++ b/drivers/irqchip/irq-mtk-smmu-wp.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek SMMU wrapper interrupt controller
-+ *
-+ * Copyright (C) 2026 BayLibre, SAS
-+ * Author: Alexandre Mergnat <amergnat@baylibre.com>
-+ *
-+ * The wrapper latches each SMMUv3 interrupt source in IRQ_STA and keeps its
-+ * single output line asserted while a latched source is not acknowledged.
-+ * An acknowledgment clears every pending occurrence of the source, so each
-+ * source is handled as an edge, acknowledged before its handler reads the
-+ * SMMU state. IRQ_DIS masks a source before it is latched, so an occurrence
-+ * that comes while the source is masked is lost.
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/irqdomain.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/spinlock.h>
-+
-+#define MTK_SMMU_WP_IRQ_STA		0x80
-+#define MTK_SMMU_WP_IRQ_ACK		0x84
-+#define MTK_SMMU_WP_IRQ_ACK_CNT		0x88
-+#define MTK_SMMU_WP_IRQ_ACK_CNT_MASK	GENMASK(7, 0)
-+#define MTK_SMMU_WP_IRQ_DIS		0x8c
-+
-+#define MTK_SMMU_WP_NR_IRQS		8
-+
-+struct mtk_smmu_wp {
-+	struct device		*dev;
-+	void __iomem		*base;
-+	struct irq_domain	*domain;
-+	raw_spinlock_t		lock;
-+};
-+
-+static void mtk_smmu_wp_ack_source(struct mtk_smmu_wp *wp, unsigned int src)
-+{
-+	writel_relaxed(BIT(src), wp->base + MTK_SMMU_WP_IRQ_ACK);
-+	/* Flush the posted ACK before the SMMU is read */
-+	readl(wp->base + MTK_SMMU_WP_IRQ_STA);
-+}
-+
-+static void mtk_smmu_wp_irq_ack(struct irq_data *d)
-+{
-+	mtk_smmu_wp_ack_source(irq_data_get_irq_chip_data(d), d->hwirq);
-+}
-+
-+static void mtk_smmu_wp_irq_mask(struct irq_data *d)
-+{
-+	struct mtk_smmu_wp *wp = irq_data_get_irq_chip_data(d);
-+	u32 val;
-+
-+	guard(raw_spinlock)(&wp->lock);
-+	val = readl_relaxed(wp->base + MTK_SMMU_WP_IRQ_DIS);
-+	writel_relaxed(val | BIT(d->hwirq), wp->base + MTK_SMMU_WP_IRQ_DIS);
-+}
-+
-+static void mtk_smmu_wp_irq_unmask(struct irq_data *d)
-+{
-+	struct mtk_smmu_wp *wp = irq_data_get_irq_chip_data(d);
-+	u32 val;
-+
-+	guard(raw_spinlock)(&wp->lock);
-+	val = readl_relaxed(wp->base + MTK_SMMU_WP_IRQ_DIS);
-+	writel_relaxed(val & ~BIT(d->hwirq), wp->base + MTK_SMMU_WP_IRQ_DIS);
-+}
-+
-+static const struct irq_chip mtk_smmu_wp_chip = {
-+	.name		= "mtk-smmu-wp",
-+	.irq_ack	= mtk_smmu_wp_irq_ack,
-+	.irq_mask	= mtk_smmu_wp_irq_mask,
-+	.irq_unmask	= mtk_smmu_wp_irq_unmask,
-+};
-+
-+static void mtk_smmu_wp_handler(struct irq_desc *desc)
-+{
-+	struct mtk_smmu_wp *wp = irq_desc_get_handler_data(desc);
-+	struct irq_chip *chip = irq_desc_get_chip(desc);
-+	unsigned long pending;
-+	unsigned int src;
-+
-+	guard_chained_irq(chip, desc);
-+
-+	pending = readl_relaxed(wp->base + MTK_SMMU_WP_IRQ_STA);
-+	for_each_set_bit(src, &pending, MTK_SMMU_WP_NR_IRQS) {
-+		if (generic_handle_domain_irq(wp->domain, src)) {
-+			/* Release an unused source, which would hold the line */
-+			mtk_smmu_wp_ack_source(wp, src);
-+			dev_warn_ratelimited(wp->dev, "unexpected source %u\n", src);
-+		}
-+	}
-+}
-+
-+static int mtk_smmu_wp_map(struct irq_domain *d, unsigned int virq, irq_hw_number_t hwirq)
-+{
-+	irq_set_chip_and_handler(virq, &mtk_smmu_wp_chip, handle_edge_irq);
-+	irq_set_chip_data(virq, d->host_data);
-+	return 0;
-+}
-+
-+static const struct irq_domain_ops mtk_smmu_wp_domain_ops = {
-+	.map	= mtk_smmu_wp_map,
-+	.xlate	= irq_domain_xlate_onecell,
-+};
-+
-+static void mtk_smmu_wp_setup(struct mtk_smmu_wp *wp)
-+{
-+	u32 val;
-+
-+	/* Mask every source: they are unmasked at reset */
-+	writel_relaxed(~0U, wp->base + MTK_SMMU_WP_IRQ_DIS);
-+
-+	/* Make each IRQ_ACK write clear every pending occurrence */
-+	val = readl_relaxed(wp->base + MTK_SMMU_WP_IRQ_ACK_CNT);
-+	val |= MTK_SMMU_WP_IRQ_ACK_CNT_MASK;
-+	writel_relaxed(val, wp->base + MTK_SMMU_WP_IRQ_ACK_CNT);
-+}
-+
-+static int mtk_smmu_wp_probe(struct platform_device *pdev, struct device_node *parent)
-+{
-+	struct irq_domain_info info = {
-+		.fwnode		= dev_fwnode(&pdev->dev),
-+		.size		= MTK_SMMU_WP_NR_IRQS,
-+		.hwirq_max	= MTK_SMMU_WP_NR_IRQS,
-+		.ops		= &mtk_smmu_wp_domain_ops,
-+	};
-+	struct device *dev = &pdev->dev;
-+	struct mtk_smmu_wp *wp;
-+	unsigned long pending;
-+	unsigned int src;
-+	int parent_irq;
-+
-+	wp = devm_kzalloc_obj(dev, *wp);
-+	if (!wp)
-+		return -ENOMEM;
-+
-+	wp->dev = dev;
-+	raw_spin_lock_init(&wp->lock);
-+
-+	wp->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(wp->base))
-+		return PTR_ERR(wp->base);
-+
-+	parent_irq = platform_get_irq(pdev, 0);
-+	if (parent_irq < 0)
-+		return parent_irq;
-+
-+	mtk_smmu_wp_setup(wp);
-+
-+	/* Release the sources that an earlier boot stage left latched */
-+	pending = readl_relaxed(wp->base + MTK_SMMU_WP_IRQ_STA);
-+	for_each_set_bit(src, &pending, MTK_SMMU_WP_NR_IRQS)
-+		mtk_smmu_wp_ack_source(wp, src);
-+
-+	info.host_data = wp;
-+	wp->domain = devm_irq_domain_instantiate(dev, &info);
-+	if (IS_ERR(wp->domain))
-+		return PTR_ERR(wp->domain);
-+
-+	irq_set_chained_handler_and_data(parent_irq, mtk_smmu_wp_handler, wp);
-+
-+	return 0;
-+}
-+
-+IRQCHIP_PLATFORM_DRIVER_BEGIN(mtk_smmu_wp)
-+IRQCHIP_MATCH("mediatek,mt8196-mm-smmu-wp", mtk_smmu_wp_probe)
-+IRQCHIP_PLATFORM_DRIVER_END(mtk_smmu_wp)
+It still fails on this board. S16_LE and S24_LE play clean on the
+speakers and on the jack. With S32_LE the left channel is distorted and
+the right channel is very quiet, on both outputs.
 
--- 
-2.43.0
+The AFE is not the cause, and [2] is not the right fix. The SoundWire
+DAIs of these codecs declare S16_LE and S24_LE only
+(CS42L43_SDW_FORMATS, CS35L56_RX_FORMATS), while the front ends offer
+S32_LE, and the machine driver does not limit the front end to what
+the back end supports. That also explains why S32_LE was clean on
+boards with RT1320 amplifiers, which do declare it.
 
+With dpcm_merged_format set on the front end links, the PCMs on this
+board offer S16_LE and S24_LE only and S32_LE is refused, on the
+speakers and on the jack. I will send that as a patch on top of the
+applied series.
+
+> 3. What about jack playback routing?
+>
+> NVIDIA reports that the current DP allocation breaks jack playback on
+> single-link systems [3].
+
+This one needs no kernel change any more. [3] worked around an earlier
+version where the jack stream had to end on DP5. With the pin
+allocation of the applied series the jack is on DP2 on this board, and
+it plays on both channels once user space selects the route, either
+DL1 -> PDI5 -> DP2 or DL1 -> PDI2 -> DP2. A profile that always sends
+PDI5 to DP5 fails to open the jack PCM here, so the fix belongs in the
+UCM configuration. I will update the pending alsa-ucm-conf change.
+
+Regards,
+David
 
