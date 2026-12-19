@@ -2,83 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C571D606A32D
-	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 02:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B3606A339
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 04:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nVAVbPmw;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NqNjyQAE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BxoqnyQL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQW6jyA9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PeyFzXgptsb+/9zSJ8PKgExud6IXJ/VOmtNoh2DIPQM=; b=nVAVbPmwL+fvbRTlLUwgwx/w6b
-	CgE61E2tBGeax7KvTRboTuDeCoDbYY4pbgVs28aQTGibr9c17CMVXvA+RlNA07FuUNOSNspx3SV5V
-	wy/a7qWAgBlwb3WjZ/7r2kOH7V41+gAbNhdDXXnERMOK67nwhnM2UlcMflaaxTJjv2yiS716aO2RH
-	xvdQAfwzHuUg0ZP91OneZaT64j/UR8jPzkZuMwzC5otjUpJ8352P9L700PhOhtL9exLqWjizBzUAC
-	tvHQcVpzM9t4caGlO0PRVIbvXbkoI8lvcDFnS7Dli8AaH/XgBYKPbI5BTXirb4IHh4twiNuTcH2Yt
-	o6duqUPA==;
+	bh=CbXddPPCA8YpoM/NKxh3Y7a6d4u4Tik9NNKV3Usp1o8=; b=BxoqnyQLCpfp/5Jf7CZZKdPJIG
+	s27zcLDUnOTUqpEHr4jInG+bEwAls2E7J/XhmtLWR2VxLGJrRLZLxrvAFM49LRi3gbVq+LBnHC4dh
+	y5D/h77wyFRaHRRCRI2u7CrJKYJVfxaVaFTvKr1gqIutBZWeHo7F/unvdni2DtFp1uhstzTl0ujE/
+	9wx0BZCyDy2RXSztz2XOeTKV5czFf8Jd4uxyX8RhBNKV5Gtwz3MAVXv+2507pu6LlWAHS31cMrsd+
+	O2lGQh6ZPyvML0uWE9GYhL0c35aWOaNyktuTes2P9j8o7yYCO5pY2XKP2nDcRCsShCkzopNhHyQPP
+	C+PQa/Dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xejwk-00000003vC4-0iqc;
-	Sat, 19 Dec 2026 02:13:19 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xem87-000000041JQ-1ZWR;
+	Sat, 19 Dec 2026 04:33:11 +0000
+Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xejwF-00000003v5k-2Tys
+	id 1xem81-000000041GR-26nw
 	for linux-mediatek@lists.infradead.org;
-	Sat, 19 Dec 2026 02:13:03 +0000
-X-UUID: acdf2662fb5111f1a36277631523a8d6-20261218
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=PeyFzXgptsb+/9zSJ8PKgExud6IXJ/VOmtNoh2DIPQM=;
-	b=NqNjyQAE25u983h8xo+0pm8Pv1zPPlYpVRAPrMjuRoor5ePM6sVYub0I1YN+WsRsSOuT33Pgze+E7Ph9HKNko28EYZe0jDWxRvvt9o4juwocw2OUdCc/axeHnSWfPxzx73am3/oNUumA8H1nOz1PryOYPK1+DyrksXVYs2RlthI=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:b2a37c56-1e2d-42ad-aa15-e491eb8186a4,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:fcb8945d-015b-4567-a751-877975c3a545,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: acdf2662fb5111f1a36277631523a8d6-20261218
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
-	(envelope-from <chris.lu@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 537672843; Fri, 18 Dec 2026 19:12:43 -0700
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 10:12:41 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 10:12:41 +0800
-From: Chris Lu <chris.lu@mediatek.com>
-To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
-	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
-CC: Sean Wang <sean.wang@mediatek.com>, Will Lee <will-cy.Lee@mediatek.com>,
-	SS Wu <ss.wu@mediatek.com>, linux-bluetooth
-	<linux-bluetooth@vger.kernel.org>, linux-kernel
-	<linux-kernel@vger.kernel.org>, linux-mediatek
-	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
-Subject: [PATCH v4 2/2] Bluetooth: btmtk: Download firmware sections over the USB bulk endpoint
-Date: Sat, 19 Dec 2026 10:12:39 +0800
-Message-ID: <20261219021239.2253-3-chris.lu@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261219021239.2253-1-chris.lu@mediatek.com>
-References: <20261219021239.2253-1-chris.lu@mediatek.com>
+	Sat, 19 Dec 2026 04:33:08 +0000
+Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso1594620eaf.1
+        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 20:33:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797654784; x=1798259584; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CbXddPPCA8YpoM/NKxh3Y7a6d4u4Tik9NNKV3Usp1o8=;
+        b=DQW6jyA9EEg+yQuXh7wpymG2WeFadeIppZBkqY5eVmqYW6frj8h1pfDumlL7yt6YbV
+         VmCnySGm1Lxsnj8YCZFaDiKtIWVZDgbx/gAy1bPsB3Zh5jbcfcwdV2sscbH/flib89cH
+         T1Ji58l6a8FJE9W4kEKaQZbsw1Ug04PWEbAF/0BkP+kHtFpuyd/7ZdxxyIbTWlcNkQ1R
+         jzI+QiF2fpjEoZgVouwcyzi+6NyL+3uGL86jyUrqVNa8dncoISqMIMtdsHdBMD4qeeOZ
+         htezJK+bs9cnzY36T9yA1KpeLcE0CC3YyoOPPulICCcjrdYvJXIMWBj6yzzhWMmNrE9l
+         khKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797654784; x=1798259584;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CbXddPPCA8YpoM/NKxh3Y7a6d4u4Tik9NNKV3Usp1o8=;
+        b=v1XmoVp5Zzjib/e0e7Ml9ld0+NyubT2wfIvzcPJVIaTDwxD2h+mmH5sgybf2S+Rs4t
+         YTkeGgi4b3NKKr4yDmCihdGC8lTBaOF/kOoFIoOyTz4rGZ44LrSKAT4S2SLrnimDCjWW
+         agoKkq0Zwrvm2VwwiObYLUYrXG2HwFovDZat4+0gC7eiHTzibIZAmM9AjaLCTcOkngQ+
+         7gv8zzVHDXS0+LOGzzNKSqnis5dD8JQLn3Y/Tq9OQjTxJwVv1oW7U4auNDrHpC2glbMy
+         b/cA0cdogKrxoBxJPJDi3a5MXk+Y3DSk2H53Spr3MJ1a06uy3lWkQrmKBqcqPgCMPf2f
+         bNYg==
+X-Forwarded-Encrypted: i=1; AL+hErHMS9uAUNkifNwK2modKXT6rQk6OY+hmccHg9hCt14IXyfhnV+vWpYcp6xxW/nhOSJF3UGilFUvwnOthT4wMg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHsupx9Gn4+rLi0SdZtWBvLukKtlcYDm15T58pbboSTy7j57Mdu
+	MVNooGmoOLJ3E1xNEO+WBmpx0FiNyV/UfS7my9Q27Waa1X/KgwwAUQ/j
+X-Gm-Gg: AZFdTZcQ7EaK34FyS0g5R0F092p6DuI1Wi6WllKjL++BzCoaVz2851Aw3zIA3THJM5o
+	ZZ6ghx7hy6D8QWj9SRI5Dr8pKmOuDcslrHkXLF7YklMHMSojU7XwCD6jn21v1hrxdqpFD5mqEwV
+	QMdhHuuMpOmAqUJXWdXM929OlZBwDewJDZYmq3kGz4OfLU0y6MYp2+d16JzcZvNMAWeAHiF2+nD
+	5uHSOPdd6A3Yx1fYUy32gYNvZlIk0wASuGG89Xzgkx5gSU1IIkhcFZDtDCZn5iDmFkG7gXsEn3D
+	eMcJHMsK1XSps5wSBKLTDvNLm3PX8DgVr1NyYbAgwLO4LuoRkMB5LDOil2kFFe1916SLzg3vzrp
+	UUAKVXmhkTE70YppVoCxUULr+EZupfor207ERbUf/RSO4kHcpkf9iYeZmyAB+q0hbFjfh33dJ7j
+	s1nmn0KNfuNbxtUSN9YKzVaAfM/DXxGMgb8WpE62D+1UHY5pnU45qXDRjrAYfMollMlu7KBWBJQ
+	RarTQ0yBltCqeWGySZ486VcBhXoIioc0VdZo+Rf2sZc7DzxVsHOweZlEWFRyg/mYbvhsWCoVEyA
+	Vzb5KUPTht5rCNsXvotTvZ/LgXKz+aBu5mi6O/O+sKGY+hO3cI8J98rBb57xgwdStifiAPUCG40
+	nYfPLtKTGYvS93pGshAZtYcZLudPeQmFeBVrGkP8lCXn+Gn6T++ABMBW2KbMe3Z+qaHy46isS3g
+	NtWaf9AHhB5NAJNkaZqU3QVUMAJBVcupVhAoJtp9TYqaBZj/TTV0sUELd7iaKwOLOBgULjaywZR
+	H1o
+X-Received: by 2002:a05:6820:c3c5:10b0:71a:fb0f:8148 with SMTP id 006d021491bc7-72ecbd97398mr207846eaf.51.1797654783670;
+        Fri, 18 Dec 2026 20:33:03 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b81985csm798154fac.16.2026.12.18.20.33.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 20:33:02 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v18 00/15] serial: 8250: serialize DMA cancellation and
+ RS-485 shutdown
+Date: Fri, 18 Dec 2026 21:32:50 -0700
+Message-Id: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XTzY7bIBAA4FeJfK5jhj9DTn2Pqgd+BsfdxEltE
+ u1qlXcvJJVK7QsbOZawzcfAzHw2C84jLs1h99nMeB+X8TKlAahvu8YdzTRgO/r0oKGESiAU2uV
+ mz2Ns8zxzahUVpPVn0zozOTy1d2gtJSoojko7aBJznTGM7881fvx8jZPxC13Mbv7CmgVbOyfhm
+ B/F+NGlfxtxieM0/DVm/H1L4cUX9JoTZ8TD7hjjdTl03TDG/RvOE572l3norjfbLe7cncbp9t6
+ 9XuRvumHG4e2Yl9in4a5cKsd3HJd4mT+eR3KH52L1m08XaTEgtUoHygj7PpzNeNq7y/mJ32kJ0
+ gqQJpAohUYAMqVhDbISZBUgS6DvVdDIHdeMrkH+VZDnLfdCewTF0n0NihLkFaBIoEZBtVSaKr+
+ JUH4VlAmUgUkpNAQh5RrsS7CvAPscoRImHZA13PI1qEpQV4AqgSx4Ia1hgqJfg/ofmMQKUOcIQ
+ WhnTMoLV2sQSCmqmsomOc+S0t57q4XdVCJASdbsGnK3SCY5emck85vEQNEu6VdD0mfxMJ6O0lE
+ hxIZkJVlT35A7xirRhzSlR7cpcChahpKagoTcM1amakSniO43+QZRkjUlCblrlDaGeu4kcLchi
+ 7ahKZkVZO4bcDrYYKRyYrvxviRFDZk7h3IrJQMigvpv44/H4w8BOP3WkQYAAA==
+X-Change-ID: 20261021-submit-serial-8250-dma-cancel-v1-b208f84e89c1
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Tony Lindgren <tony@atomide.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Richard Genoud <richard.genoud@bootlin.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+ Timur Tabi <timur@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ John Keeping <jkeeping@inmusicbrands.com>, 
+ "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+ Lino Sanfilippo <l.sanfilippo@kunbus.com>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Peter Ujfalusi <peter.ujfalusi@ti.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
+ Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
+ Frank Li <Frank.Li@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linuxppc-dev@lists.ozlabs.org, linux-mediatek@lists.infradead.org, 
+ linux-rpi-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_181259_812830_FBAFB01F 
-X-CRM114-Status: GOOD (  38.87  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_203305_632338_CB38968C 
+X-CRM114-Status: GOOD (  20.42  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,645 +145,509 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ROM patch is sent as WMT vendor commands carrying at most 250 bytes
-each, which makes the download slow.
+A flush can let a writer overwrite data that the UART is still
+transmitting by DMA. A late DMA callback can restart a closing port,
+and an RS-485 transmitter can release the bus before the last byte
+has left the UART.
 
-When the patch header marks a section as bulk mode, send its payload over
-the bulk OUT endpoint through a new bulk_out callback that btusb passes
-to btmtk_setup_firmware_79xx(), and close it with the usual WMT END
-command. The controller needs 20 ms after the opening WMT command before
-it can take the bulk download, so wait that long first. As the payload is
-not acknowledged, wait for the controller to report the transfer done and
-then for a per-device time, both kept in a table. Other sections, devices
-and transports (btmtksdio) keep using WMT.
+This series supersedes the four 8250 fixes in v3 [3] and DMA
+cancellation v17 [5]. Please apply the 15 patches in order directly
+to tty-testing.
 
-A failed bulk download is handled like a failed WMT one: the controller is
-reset and set up again. The reset re-probes the device, so
-BTMTK_FIRMWARE_DL_RETRY does not carry over and its retry limit applies
-per probe, as it already does for WMT.
+Patch 1 lets the MediaTek UART query the receive ring before its
+DMA interrupt runs. Patch 2 needs that byte count to deliver DMA
+input before reading newer bytes from the UART FIFO.
 
-The interface is kept from autosuspending while the section is sent. Setup
-runs on a workqueue that a system suspend does not wait for, so the bulk
-transfers and the control transfers that poll the DMA engine go through a
-helper in btusb that keeps them on tx_anchor, which btusb_suspend() kills,
-and refuses them while BTUSB_SUSPENDING is set, checked under txlock like
-submit_or_queue_tx_urb() does. A download cut short by a system suspend
-fails with -ESHUTDOWN or -ENOENT and is not reset. Each URB is also killed
-once it has completed, as the core is not done with the anchor before then.
+Patches 2-6 keep the MediaTek RX ring private, stop DMA callbacks from
+restarting a closing port and keep RS-485 transmit direction until the
+UART drains. They also serialize live RS-485 changes with transmission
+and release the transmit runtime PM reference on close.
 
-Tested on USB 0x7961 (MT7921/MT7920), MT7922, MT7925 and MT7935 with 20
-replugs each; the controller powered on and an hci device was registered
-every time. The device setup time is reduced, as seen on MT7922:
+Patches 7-10 share TX completion with OMAP, serialize asynchronous
+write wakeups, and fix OMAP RX locking and shutdown ordering.
 
-  without bulk download:
-  [ 5332.412645] Bluetooth: hci0: Device setup in 2312669 usecs
-  with bulk download:
-  [ 4016.367883] Bluetooth: hci0: Device setup in 1125649 usecs
+Patches 11-12 restart pending output when the port is ready. On a
+flush, switch writers to a spare FIFO until the canceled transfer
+retires. This preserves the space already offered to writers. Retry
+failed stops even if the provider discarded the callback, and apply
+pending line settings before restarting TX.
 
-Signed-off-by: Chris Lu <chris.lu@mediatek.com>
+Patch 13 delivers stable RX data before switching to PIO. It defers
+buffer reuse until callbacks retire and masks RX interrupts while DMA
+still owns the FIFO. If a pause remains inconclusive for one second,
+the driver stops the transfer and reports the discarded data. Defer
+half-duplex transmission until RX releases the FIFO.
+
+Patches 14-15 disconnect callbacks on shutdown. When a channel fails to
+stop, retain its resources and retry from delayed work. Keep the port
+unavailable until DMA can no longer access it. Wait for cleanup on
+removal before releasing managed hardware resources.
+
+DMA providers must drain completion callbacks before the serial driver
+can release their storage. The classic DesignWare synchronization series
+[0], DW AXI stop and pause series [1], and Tegra pause capability fix [2]
+are tracked separately.
+
+Patches 8 and 11 also need commit 4a3ba07716bd ("Input: serport - defer
+write wakeups to a worker") [4] at runtime. It is already in input/next.
+Without it, a write wakeup can call back into uart_write() through
+serport and I-Force while the UART port lock is held, deadlocking on
+the same lock.
+
+[0] https://lore.kernel.org/r/20261121-submit-dw-dma-synchronize-v1-v12-0-f51eb635209d@gmail.com/
+[1] https://lore.kernel.org/r/20261215-submit-dw-axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com/
+[2] https://lore.kernel.org/r/20261109-submit-tegra186-dma-pause-caps-v1-v2-1-accf568bf0cc@gmail.com/
+[3] https://lore.kernel.org/r/20261217-submit-serial-8250-fixes-v1-v3-0-a80192238cd4@gmail.com/
+[4] https://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git/commit/?id=4a3ba07716bdedf0c0e1b9058b88d0bfac036637
+[5] https://lore.kernel.org/r/20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com/
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
+Changes in v18:
+- Fold the four outstanding fixes from 8250 fixes v3 into this series
+  and rebase directly onto tty-testing.
+- Report the live APDMA receive count and keep the descriptor
+  active on an empty interrupt.
+- Separate the MediaTek RX ring from generic DMA. Use PIO for input
+  modes requiring per-byte status. Mask receive interrupts on a failed
+  rearm and retry without blocking TX. Deliver the unread ring bytes
+  at the switch to PIO, even before the DMA interrupt, and respect
+  an explicit receiver stop.
+- Skip GPIO rollback after a rejected RS-485 disable request when no
+  GPIO was changed, including when the driver modifies request flags.
+- Reference the serport fix in input/next instead of listing the
+  posted patch as a prerequisite.
+- Handle JSM TX and modem changes under one port lock.
+- Preserve the OMAP autosuspend deadline on retry and correct the
+  shutdown fix's commit references.
+- Restart driver-owned output when CTS rises even if the core FIFO
+  is empty. Clear stale flow-control characters on final close.
+- Preserve write room across flush by switching to a spare FIFO.
+  Return only the submitted TX ranges to CPU ownership. Handle failed
+  submissions and retry cancellation without relying on a callback.
+- Serialize FIFO resets with RX DMA, stop RZ/N1 DMA requests on flush
+  and defer DesignWare register restoration until recovery completes.
+- Retry RX recovery from freezable delayed work with bounded backoff.
+  Keep half-duplex TX idle during recovery, collect stable RX data on
+  suspend and discard it on hangup. Check for stale OMAP completions
+  and keep RX masked until failed OMAP flushes retire.
+- Guard termios changes before updating the clock or CTS. Retry busy
+  DesignWare register restores even if the port stays idle. Preserve
+  the previous baud rate for validation when replaying line settings.
+- Report RS-485 GPIO errors and retry failed writes. Apply idle RTS
+  polarity from the new settings and keep the shifter delay on suspend.
+- Drain callbacks on shutdown, keep failed channels powered and block
+  reconfiguration and suspend until deferred cleanup completes.
+  Track retry deadlines per port and wait for cleanup on removal.
+  Refuse replacement while DMA owns the port and hang up an active
+  tty if DMA shutdown aborts suspend.
+- Replay the latest line settings after unpaused TX DMA retires.
+  Track applied RS-485 pin levels across disable and re-enable. Keep
+  TX stopped after a GPIO error until both pins have been reconciled.
+- Cover the TX restart window before runtime PM publishes active state.
+  Clear stale priority characters on failed startup and restore output
+  on a successful in-place restart.
+- Skip busy UART slots and exclude reconfiguration during replacement.
+  Drain IRQ handlers even when shutdown cannot stop DMA.
+- Keep temporary RX masking separate from stopping the receiver.
+  Restore OMAP receive interrupts after a flush and handle empty
+  timeout interrupts when falling back to PIO.
+- Link to v17: https://patch.msgid.link/20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com
+- Link to 8250 fixes v3: https://patch.msgid.link/20261217-submit-serial-8250-fixes-v1-v3-0-a80192238cd4@gmail.com
+
+DMA cancellation revision history:
+
+Changes in v17:
+- Keep full contiguous Atmel DMA and PDC TX spans on non-coherent
+  systems while synchronizing only the bytes to transmit.
+- Rebase on tty-next with the combined 8250 fixes v2 and serport v2.
+  Share the TX completion callback and extend the existing flush worker
+  to reserve FIFO storage on all DMA ports. Synchronize the occupied
+  ranges after preparing the descriptor and before submitting it.
+- Collect stable RX data under the port lock before shutdown and ignore
+  callbacks for terminated transfers. Keep DesignWare divisor changes
+  out of RX recovery while the channel still owns the FIFO.
+- Queue RX retirement on system_long_wq for sleepable retries.
+- Move DMA callback entry into 8250_base. Disconnect callbacks and
+  defer cleanup of channels that fail to stop instead of retrying
+  under the serial locks.
+- Link to v16: https://patch.msgid.link/20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com
+
+Changes in v16:
+- Batch Atmel PIO receive and release the port lock for SysRq. Allow two
+  TX writes on non-FIFO ports when TXRDY permits; limit DMA and PDC TX
+  spans only on mappings that require cache synchronization.
+- Retry OMAP runtime suspend after port-lock contention even when the
+  autosuspend delay is zero. Drain the retry work before removing the port.
+- Restart a queued XON/XOFF at startup or when a CTS stop is lifted,
+  even if ordinary output remains software-stopped.
+- Document what a permanently stuck DMA channel can block during teardown.
+- Rebase on tty-next. Drop the MA35D1 TX locking change: the upstream
+  interrupt handler now holds the port lock across transmit_chars().
+- Link to v15: https://patch.msgid.link/20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com
+
+Changes in v15:
+- Use irq_work for DECstation console TX restarts, let interrupts run
+  during the SB1250 drain, and narrow Atmel's IRQ-off sections. Keep
+  Atmel PDC RX interrupts masked when half-duplex TX has stopped RX.
+- Serialize OMAP RX with the port lock alone. Defer runtime suspend
+  before touching the UART if the lock is busy.
+- Gate CTS and runtime-PM TX restarts on FIFO ownership and port
+  readiness. Report no write room after port detachment.
+- Wake writers once per flushed transfer, after restoring OMAP
+  registers. Keep the RS485 console path independent of DMA state.
+- Link to v14: https://patch.msgid.link/20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com
+
+Changes in v14:
+- Rebase the TX reservation checks onto the split runtime-PM start path.
+  Keep high-priority flow-control characters on the upstream PM path.
+- Drop the independent BUSY-safe divisor fix from the prerequisites.
+- Refresh the references to the DesignWare DMA provider series.
+- Link to v13: https://patch.msgid.link/20261113-submit-serial-8250-dma-cancel-v1-v13-0-b857f2617ece@gmail.com
+
+Changes in v13:
+- Extract the locked RX flush retry step and tie the timeout diagnostic
+  directly to the failed attempt, following Andy's review.
+- Share the initial and repeated DMA termination calls in a do/while loop,
+  retaining each channel's successful retirement and the retry timing.
+- Group the serial-core transmit declarations after the write-wakeup helper
+  and add the requested spacing before the DZ port-lock guard.
+- Reference the posted DW AXI termination and pause fixes v5.
+- Link to v12: https://patch.msgid.link/20261111-submit-serial-8250-dma-cancel-v1-v12-0-9e3456bc2555@gmail.com
+
+Changes in v12:
+- Move the OMAP EFR2 clear after IRQ draining so DMA handlers and the PIO
+  timeout workaround cannot restore timeout behavior during shutdown.
+- Collect Raul's Reviewed-by for RX DMA retirement.
+- Link to v11: https://patch.msgid.link/20261109-submit-serial-8250-dma-cancel-v1-v11-0-6364edca63d6@gmail.com
+
+Changes in v11:
+- Bound ambiguous RX pause retries to one second, then stop and drain the
+  old transfer before permitting new RX DMA, following Raul's proposal.
+  Report the discarded payload without disabling DMA until reopen.
+- Retry failed synchronous RX termination with exponential backoff, keeping
+  FIFO and buffer ownership reserved and allowing shutdown to take over.
+- Handle explicitly unsupported pause immediately and reference the latest
+  posted provider synchronization, stop/pause and capability fixes.
+- Keep the SB1250 modem-change condition on one line and use __set_bit()
+  for the SCCNXP wakeup bitmap, following Andy's review.
+- Collect Raul's Reviewed-by for retaining DMA resources on termination
+  failure.
+- Link to v10: https://patch.msgid.link/20261108-submit-serial-8250-dma-cancel-v1-v10-0-e6227ddb95b1@gmail.com
+
+Changes in v10:
+- Rebase onto tty-next at 6628e7d4c6b2, retaining the latest posted versions
+  of the prerequisites.
+- Warn once per stalled RX flush without a shared rate limit, so concurrent
+  stalls on different ports and later stalls on the same port are reported.
+- Remove OMAP shutdown notifications for the unused generic RX pause worker.
+- Use consistent TX cancellation predicates and the shared RX-running helper,
+  simplify condition formatting, and describe OMAP locking with Context:.
+- Spell retry intervals as explicit multiples of the time-unit constants.
+- Use the public bitmap header for SCCNXP wakeup iteration and leave the
+  unrelated event-handler iterator type unchanged.
+- Share and document the low-water write-wakeup check used by serial-core
+  readiness and generic 8250/OMAP TX DMA completion.
+- Explain why ambiguous pause failures retain the transfer instead of using
+  timeout-triggered PIO recovery, distinguishing data preservation from
+  termination safety and documenting the possible indefinite RX stall.
+- Track final-termination progress reporting separately for each teardown,
+  reporting ongoing failures at five-second intervals without a shared
+  rate limiter. Keep the initial failure and recovery reports
+  unconditional.
+- Collect Raul's Reviewed-by tags for the first six patches.
+- Link to v9: https://patch.msgid.link/20261102-submit-serial-8250-dma-cancel-v1-v9-0-9159caade148@gmail.com
+
+Changes in v9:
+- Back off pending RX pause retries from 1 ms to one second, wake the worker
+  on completion and shutdown, and report prolonged stalls once per flush
+  through a rate-limited warning. Reset the delay for each new flush.
+- Lock ST ASC startup's transmit servicing and RX interrupt enable after
+  requesting the IRQ, covering write wakeups from an empty FIFO as well.
+- Wake logical-FIFO drain waiters after a flush even while TX storage is
+  reserved or the port is not ready, keeping line-discipline write-ready
+  callbacks deferred until writes are allowed.
+- Use plain port locking where interrupt context or an enclosing IRQ-saving
+  lock already supplies the required exclusion, retaining IRQ-saving locks
+  in workers, tasklets and mixed-context callers.
+- Separate OMAP RX completion/flush locking and shutdown IRQ draining into
+  two preparatory fixes, with their own rationale and Fixes tags.
+- Place the new delay header before the existing include block.
+- Back off failed final DMA termination retries from 1 ms to a one-second
+  cap. Report the initial failure, rate-limit ongoing failures with elapsed
+  time and current RX/TX errors, and report successful recovery.
+- Link to v8: https://patch.msgid.link/20261029-submit-serial-8250-dma-cancel-v1-v8-0-3fd56ba352ed@gmail.com
+
+Changes in v8:
+- Retain RX transfers after ambiguous pause failures and retry in the worker
+  until pause succeeds or completion is reported, preserving delayed data
+  while masking RX interrupts and allowing shutdown to take over.
+- Retain both DMA channels and their storage during final shutdown until
+  synchronous termination succeeds, retrying failures outside the port lock.
+- Update the serport write-wakeup prerequisite to the posted v2.
+- Cover DZ transmit servicing, DECstation ZS TX/modem handling and
+  JSM Classic modem notifications with the port lock.
+- Defer ZS console-triggered TX restart to a worker, preserving the
+  port-before-SCC lock order and draining work during teardown.
+- Release Lantiq's private hardware lock before write-wakeup callbacks.
+- Assert the port-lock contract in uart_write_wakeup().
+- Retain the tx_running guard in generic and OMAP TX callbacks.
+- Publish OMAP's shutdown gate before the final RX flush, serialize
+  RX completion and runtime-suspend flushes with port and RX DMA locks,
+  and drain its UART interrupt before releasing DMA state.
+- Link to v7: https://patch.msgid.link/20261027-submit-serial-8250-dma-cancel-v1-v7-0-985a023ba4b4@gmail.com
+
+Changes in v7:
+- Rebase onto tty-next at 6b4b543fa187.
+- Use v4 of the DesignWare BUSY-safe fractional-divisor prerequisite.
+- Use an unsigned long bitmap and for_each_set_bit() for SCCNXP
+  deferred write wakeups, with unsigned port indices.
+- Narrow SB1250 modem-status locking to shared-state updates and
+  avoid taking the port lock for RX-only interrupts. Keep TX FIFO
+  consumption and interrupt masking serialized with writers.
+- Link to v6: https://lore.kernel.org/r/20261024-submit-serial-8250-dma-cancel-v1-v6-0-6f366591f566@gmail.com
+
+Changes in v6:
+- Use v2 of the DesignWare BUSY-safe fractional-divisor prerequisite.
+- Serialize CLPS711x TX servicing and interrupt-enable state with the
+  port lock. Use non-waiting IRQ disable in stop_tx(), skip queued TX
+  interrupts after stopping, and drain the handler outside the lock
+  during shutdown.
+- Make the Atmel RX/TX tasklets and SB1250 termios locking IRQ-safe
+  alongside their interrupt-handler locking, preserving the caller's
+  interrupt state when releasing the port lock.
+- Report RX DMA recovery after releasing the port lock, keeping the
+  state changes and interrupt-enable restoration serialized.
+- Link to v5: https://patch.msgid.link/20261024-submit-serial-8250-dma-cancel-v1-v5-0-9e52968928d2@gmail.com
+
+Changes in v5:
+- Add the posted serport write-wakeup deferral as a prerequisite for the
+  caller-locking preparation.
+- Add a preparatory patch serializing asynchronous write-wakeup callers
+  with the port lock, including indirect CTS and transmit-helper calls.
+  Keep sleeping register accesses outside the lock and defer SCCNXP
+  notifications until its controller lock is released.
+- Use the separately posted DesignWare BUSY-safe fractional-divisor fix
+  and Intel MID RX DMA timeout locking fix as prerequisites, leaving five
+  patches in this series.
+- Separate serial-core write readiness from DMA storage reservations. Record
+  retirement during startup and shutdown while keeping writes and wakeups
+  gated until the port is ready.
+- Wake deferred writers after successful startup or resume, including when
+  reopening with a retained FIFO, and restart any retained queued output.
+- Keep the write-ready notification pending while retained output is at or
+  above the normal wakeup threshold, until TX completion drains it.
+- Publish resume readiness under the TX restart lock without releasing a
+  reservation that may belong to a newly flushed transfer.
+- Release 8250's TX reservation after shutdown has stopped DMA and unmapped
+  the source; serial core retains control of write readiness.
+- Link to v4: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+
 Changes in v4:
- - Drop patch 2 of v3 (setup_anchor); v4 is based on v2 again
- - Submit the bulk transfers and the control transfers that poll the DMA
-   engine through a helper that keeps them on btusb's tx_anchor and refuses
-   them while BTUSB_SUSPENDING is set, checked under txlock, so that
-   btusb_suspend() can kill them
- - Kill each URB once it has completed, so that tx_anchor is not used
-   after the helper returns
- - Do not reset the controller when a system suspend cut the download
-   short
+- Retain flushed TX reservations through shutdown and failed resume. Release
+  them after successful resume, or when allocating a new FIFO on reopen,
+  so retirement cannot wake writers into a closing port.
+- Treat RX flush as complete once the channel is inactive, and clear the
+  shutdown guard before startup configures the UART and tests interrupts.
+- Check completion after a failed pause so a transfer that finished before
+  its callback acquired the port lock is delivered and retired normally.
+- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
+  discovery, writing DLF and DLL/DLH only after confirming DLAB.
+- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
 
 Changes in v3:
- - Do not reset the controller when a system suspend cut the download short
+- Defer write-ready wakeups while flushed TX storage is reserved, and
+  serialize the flush wakeup with the reservation under the port lock.
+- Suppress ordinary TX starts during the reservation while preserving
+  high-priority flow-control characters, which use separate storage.
+- Separate RX FIFO access from callback retirement, allowing PIO and the
+  DesignWare empty-FIFO timeout workaround after a successful pause and
+  termination while keeping the receive buffer reserved.
+- Use the existing IER shadow for requested enables and a shared register
+  writer to keep receive interrupts masked throughout DMA error recovery,
+  including termios, RS485, modem-status and overrun-backoff updates.
+- Preserve the timeout-enable bit across stop_rx(), exclude late shutdown
+  interrupts from PIO, and avoid FIFO resets during RX DMA recovery.
+- Preserve the completion-path LSR read after stop_rx(), while gating DMA
+  resubmission on the receive interrupt enable.
+- Pack the cancellation flags after moving all their accesses under the
+  port lock, including the recovery worker's snapshot and initialization.
+- Apply the early-return, shared-helper and line-wrapping cleanups.
+- Link to v2: https://patch.msgid.link/20261022-submit-serial-8250-dma-cancel-v1-v2-0-088ea51e3891@gmail.com
 
 Changes in v2:
- - Hold a runtime PM reference while a section is sent over bulk
- - Fail the section if the WMT END event reports the patch still in progress
- - Mention the suspend behavior in the commit message
+- Add serial-core helpers to reserve flushed transmit storage until DMA
+  retirement. Apply write backpressure during that interval and keep normal
+  TX using the FIFO directly, replacing the private transmit buffer in v1.
+- Document the flush callback's reservation, writer backpressure and
+  retirement requirements, including release before shutdown returns.
+- Split the OMAP completion refactor into a preparatory patch and move
+  the RZ/N1 preparation-order and shutdown PM fixes to independent
+  submissions, keeping four patches in this series.
+- Take runtime PM references around worker UART accesses, and leave normal
+  RX retirement to release ownership without reading LSR or restarting DMA.
+- Synchronize the queued TX ranges before preparing the descriptor and
+  return the mapping to CPU ownership before releasing the reservation.
+- Keep the TX transfer length separate from FIFO cancellation, so a failed
+  termination can account completion without advancing the reset FIFO.
+- Exclude late RX flush work during shutdown, including Intel MID DMA
+  timeout interrupts which are independent of UART_IER.
+- Accept DMA_IN_PROGRESS after successful pause, and recover from failed
+  pause, termination or DMA_ERROR before handing the receiver to PIO.
+- Preserve stop_rx() and shutdown across recovery, and retain the
+  DesignWare empty-FIFO timeout workaround when receiving through PIO.
+- Apply the requested guard spacing and container_of() formatting.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-cancel-v1-v1-0-efe2b89f2303@gmail.com
 
- drivers/bluetooth/btmtk.c      | 271 ++++++++++++++++++++++++++++++++-
- drivers/bluetooth/btmtk.h      |  73 +++++++++
- drivers/bluetooth/btmtksdio.c  |   3 +-
- drivers/bluetooth/btusb_main.c |  95 ++++++++++++
- 4 files changed, 436 insertions(+), 6 deletions(-)
+8250 DMA and RS-485 fixes revision history:
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index 43e967a37869..f5bdeed5795f 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -67,6 +67,44 @@ struct btmtk_section_map {
- 	};
- } __packed;
- 
-+/* Per-device settings for waiting on a bulk download. Before every read of
-+ * @status_reg, @trigger_val is written to @trigger_reg; the controller clears
-+ * @busy in @status_reg once it has consumed the payload.
-+ */
-+struct btmtk_fw_dma_regs {
-+	u32 dev_id;
-+	u32 trigger_reg;
-+	u32 trigger_val;
-+	u32 status_reg;
-+	u32 busy;
-+	/* Time the firmware needs to process the payload after the closing WMT
-+	 * command, which is not reported by any event.
-+	 */
-+	u32 end_settle_ms;
-+};
-+
-+static const struct btmtk_fw_dma_regs btmtk_fw_dma_table[] = {
-+	{ 0x7961, MTK_GDMA_SEL_REG_CONNV2, MTK_GDMA_SEL_7961,
-+	  MTK_GDMA_STA_REG_CONNV2, MTK_GDMA_STA_BUSY_CONNV2, 20 },
-+	{ 0x7922, MTK_GDMA_SEL_REG_CONNV2, MTK_GDMA_SEL_CONNV2,
-+	  MTK_GDMA_STA_REG_CONNV2, MTK_GDMA_STA_BUSY_CONNV2, 200 },
-+	{ 0x7925, MTK_GDMA_SEL_REG_CONNV3, MTK_GDMA_SEL_CONNV3,
-+	  MTK_GDMA_STA_REG_CONNV3, MTK_GDMA_STA_BUSY_CONNV3, 200 },
-+	{ 0x7935, MTK_GDMA_SEL_REG_CONNV3, MTK_GDMA_SEL_7935,
-+	  MTK_GDMA_STA_REG_CONNV3, MTK_GDMA_STA_BUSY_7935, 200 },
-+};
-+
-+static const struct btmtk_fw_dma_regs *btmtk_fw_dma_find(u32 dev_id)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(btmtk_fw_dma_table); i++)
-+		if (btmtk_fw_dma_table[i].dev_id == dev_id)
-+			return &btmtk_fw_dma_table[i];
-+
-+	return NULL;
-+}
-+
- #if IS_ENABLED(CONFIG_BT_HCIBTUSB_MTK)
- static int btmtk_usb_uhw_reg_write(struct hci_dev *hdev, u32 reg, u32 val)
- {
-@@ -115,6 +153,196 @@ static int btmtk_usb_uhw_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
- 
- 	return 0;
- }
-+
-+/* Register access for the firmware DMA poll. Unlike btmtk_usb_uhw_reg_read()
-+ * and btmtk_usb_uhw_reg_write(), the control transfer goes through the
-+ * transport's submit_sync_urb() so that it is cancelled on suspend like the
-+ * bulk payload, and the caller's PM reference keeps it clear of runtime
-+ * suspend.
-+ */
-+static int btmtk_fw_dma_reg_xfer(struct hci_dev *hdev, bool in, u32 reg,
-+				 u32 *val)
-+{
-+	struct btmtk_data *data = hci_get_priv(hdev);
-+	struct usb_ctrlrequest *dr;
-+	struct urb *urb;
-+	int err, actual = 0;
-+	__le32 *buf;
-+
-+	dr = kmalloc_obj(*dr);
-+	buf = kmalloc_obj(*buf);
-+	urb = usb_alloc_urb(0, GFP_KERNEL);
-+	if (!dr || !buf || !urb) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	dr->bRequestType = in ? 0xDE : 0x5E;
-+	dr->bRequest = in ? 0x01 : 0x02;
-+	dr->wValue = cpu_to_le16(reg >> 16);
-+	dr->wIndex = cpu_to_le16(reg & 0xffff);
-+	dr->wLength = cpu_to_le16(sizeof(*buf));
-+
-+	if (in)
-+		*buf = 0;
-+	else
-+		*buf = cpu_to_le32(*val);
-+
-+	usb_fill_control_urb(urb, data->udev,
-+			     in ? usb_rcvctrlpipe(data->udev, 0) :
-+				  usb_sndctrlpipe(data->udev, 0),
-+			     (unsigned char *)dr, buf, sizeof(*buf), NULL, NULL);
-+
-+	err = data->submit_sync_urb(hdev, urb,
-+				    in ? USB_CTRL_GET_TIMEOUT :
-+					 USB_CTRL_SET_TIMEOUT, &actual);
-+	if (!err && actual != sizeof(*buf))
-+		err = -EIO;
-+	if (err) {
-+		bt_dev_err(hdev, "Failed to %s uhw reg(%d)",
-+			   in ? "read" : "write", err);
-+		goto out;
-+	}
-+
-+	if (in)
-+		*val = le32_to_cpu(*buf);
-+out:
-+	usb_free_urb(urb);
-+	kfree(buf);
-+	kfree(dr);
-+
-+	return err;
-+}
-+
-+static int btmtk_fw_dma_wait(struct hci_dev *hdev,
-+			     const struct btmtk_fw_dma_regs *regs)
-+{
-+	u32 val = 0;
-+	int i, err;
-+
-+	usleep_range(MTK_FW_DMA_DONE_LATENCY_US,
-+		     MTK_FW_DMA_DONE_LATENCY_US + 1000);
-+
-+	for (i = 0; i < MTK_FW_DMA_POLL_MAX; i++) {
-+		val = regs->trigger_val;
-+		err = btmtk_fw_dma_reg_xfer(hdev, false, regs->trigger_reg,
-+					    &val);
-+		if (err < 0)
-+			return err;
-+
-+		err = btmtk_fw_dma_reg_xfer(hdev, true, regs->status_reg,
-+					    &val);
-+		if (err < 0)
-+			return err;
-+
-+		if (!(val & regs->busy))
-+			return 0;
-+
-+		msleep(MTK_FW_DMA_POLL_MS);
-+	}
-+
-+	bt_dev_err(hdev, "Firmware DMA did not settle, status 0x%08x", val);
-+
-+	return -ETIMEDOUT;
-+}
-+
-+/* Hand one firmware section to the controller over the bulk endpoint. The
-+ * payload carries no framing of its own, so the section is only complete once
-+ * the DMA engine reports idle and the trailing WMT command has been accepted.
-+ */
-+static int btmtk_fw_send_bulk(struct hci_dev *hdev,
-+			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
-+			      const struct btmtk_fw_dma_regs *regs,
-+			      const u8 *fw_data, u32 dl_size)
-+{
-+	struct btmtk_data *data = hci_get_priv(hdev);
-+	struct btmtk_hci_wmt_params wmt_params;
-+	u32 sent_len;
-+	u32 status = 0;
-+	void *stage;
-+	int err;
-+
-+	/* The transfers and register polling below take no PM reference of
-+	 * their own, so keep the interface from autosuspending meanwhile.
-+	 */
-+	err = usb_autopm_get_interface(data->intf);
-+	if (err < 0)
-+		return err;
-+
-+	/* The event for the opening WMT command only confirms it was received;
-+	 * sending payload before the controller is ready for it can make the
-+	 * firmware fault.
-+	 */
-+	msleep(MTK_FW_BULK_START_DELAY_MS);
-+
-+	/* The firmware image is not guaranteed to be DMA capable, so each
-+	 * burst is copied into a buffer that is.
-+	 */
-+	stage = kmalloc(MTK_FW_BULK_UNIT, GFP_KERNEL);
-+	if (!stage) {
-+		err = -ENOMEM;
-+		goto err_put;
-+	}
-+
-+	while (dl_size > 0) {
-+		sent_len = min_t(u32, MTK_FW_BULK_UNIT, dl_size);
-+		memcpy(stage, fw_data, sent_len);
-+
-+		err = bulk_out(hdev, stage, sent_len);
-+		if (err < 0) {
-+			bt_dev_err(hdev, "Failed to send firmware payload (%d)",
-+				   err);
-+			goto err_free_stage;
-+		}
-+
-+		dl_size -= sent_len;
-+		fw_data += sent_len;
-+	}
-+
-+	err = btmtk_fw_dma_wait(hdev, regs);
-+	if (err < 0)
-+		goto err_free_stage;
-+
-+	wmt_params.op = BTMTK_WMT_PATCH_DWNLD;
-+	wmt_params.flag = BTMTK_WMT_PKT_END;
-+	wmt_params.dlen = 0;
-+	wmt_params.data = NULL;
-+	wmt_params.status = &status;
-+
-+	err = wmt_cmd_sync(hdev, &wmt_params);
-+	if (err < 0) {
-+		bt_dev_err(hdev, "Failed to close firmware section (%d)", err);
-+		goto err_free_stage;
-+	}
-+
-+	if (status == BTMTK_WMT_PATCH_PROGRESS) {
-+		bt_dev_err(hdev, "Firmware section is still in progress");
-+		err = -EIO;
-+		goto err_free_stage;
-+	}
-+
-+	/* The event only confirms the command was received; give the firmware
-+	 * time to process the data it was just handed.
-+	 */
-+	msleep(regs->end_settle_ms);
-+
-+err_free_stage:
-+	kfree(stage);
-+err_put:
-+	usb_autopm_put_interface(data->intf);
-+
-+	return err;
-+}
-+#else
-+static int btmtk_fw_send_bulk(struct hci_dev *hdev,
-+			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
-+			      const struct btmtk_fw_dma_regs *regs,
-+			      const u8 *fw_data, u32 dl_size)
-+{
-+	return -EOPNOTSUPP;
-+}
- #endif
- 
- /* Reject a firmware image whose header, global descriptor or section map
-@@ -257,8 +485,10 @@ EXPORT_SYMBOL_GPL(btmtk_fw_get_filename);
- 
- int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
- 			      u32 dev_id)
- {
-+	const struct btmtk_fw_dma_regs *dma_regs = NULL;
- 	struct btmtk_hci_wmt_params wmt_params;
- 	struct btmtk_patch_header *hdr;
- 	struct btmtk_section_map *sectionmap;
-@@ -268,7 +498,10 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 	int err, dlen, i, status;
- 	u8 flag, first_block, retry;
- 	u32 section_num, dl_size, section_offset;
--	u8 cmd[64];
-+	u8 cmd[64], dl_mode;
-+
-+	if (bulk_out)
-+		dma_regs = btmtk_fw_dma_find(dev_id);
- 
- 	err = request_firmware(&fw, fwname, &hdev->dev);
- 	if (err < 0) {
-@@ -312,9 +545,20 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			if (err < 0)
- 				goto err_release_fw;
- 
-+			/* Take the bulk route only when the section asks for
-+			 * it and the transport can carry it; the controller
-+			 * has to be told which one is coming before any
-+			 * payload is sent.
-+			 */
-+			dl_mode = MTK_FW_DL_MODE_WMT;
-+			if (dma_regs &&
-+			    (le32_to_cpu(sectionmap->bin_info_spec.dlmodecrctype) &
-+			     MTK_FW_DL_MODE_MASK) == MTK_FW_DL_MODE_BULK)
-+				dl_mode = MTK_FW_DL_MODE_BULK;
-+
- 			retry = 20;
- 			while (retry > 0) {
--				cmd[0] = 0; /* 0 means legacy dl mode. */
-+				cmd[0] = dl_mode;
- 				memcpy(cmd + 1,
- 				       fw_ptr + MTK_FW_ROM_PATCH_HEADER_SIZE +
- 				       MTK_FW_ROM_PATCH_GD_SIZE +
-@@ -357,6 +601,17 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			}
- 
- 			fw_ptr += section_offset;
-+
-+			if (dl_mode == MTK_FW_DL_MODE_BULK) {
-+				err = btmtk_fw_send_bulk(hdev, wmt_cmd_sync,
-+							 bulk_out, dma_regs,
-+							 fw_ptr, dl_size);
-+				if (err < 0)
-+					goto err_release_fw;
-+
-+				goto next_section;
-+			}
-+
- 			wmt_params.op = BTMTK_WMT_PATCH_DWNLD;
- 
- 			while (dl_size > 0) {
-@@ -1899,10 +2154,16 @@ int btmtk_usb_setup(struct hci_dev *hdev)
- 
- 		err = btmtk_setup_firmware_79xx(hdev, fw_bin_name,
- 						btmtk_usb_hci_wmt_sync,
--						dev_id);
-+						btmtk_data->bulk_out, dev_id);
- 		if (err < 0) {
--			/* retry once if setup firmware error */
--			if (!test_and_set_bit(BTMTK_FIRMWARE_DL_RETRY, &btmtk_data->flags))
-+			/* retry once if setup firmware error. The reset
-+			 * re-probes the device, so the limit is per probe. A
-+			 * failed bulk download is deliberately handled the
-+			 * same way as a failed WMT one, except that a download
-+			 * cut short by a system suspend is not reset.
-+			 */
-+			if (err != -ESHUTDOWN && err != -ENOENT &&
-+			    !test_and_set_bit(BTMTK_FIRMWARE_DL_RETRY, &btmtk_data->flags))
- 				btmtk_reset_sync(hdev);
- 			bt_dev_err(hdev, "Failed to set up firmware (%d)", err);
- 			return err;
-diff --git a/drivers/bluetooth/btmtk.h b/drivers/bluetooth/btmtk.h
-index 58643ec39667..68485d80b77a 100644
---- a/drivers/bluetooth/btmtk.h
-+++ b/drivers/bluetooth/btmtk.h
-@@ -45,6 +45,59 @@
- #define MTK_BT_RESET_REG_CONNV3	0x70028610
- #define MTK_BT_READ_DEV_ID	0x70010200
- 
-+/* GDMA completion status. It is reached through the UHW window: a select word
-+ * is written to one register and the status is then read from another. The
-+ * registers and the busy bit depend on the connectivity generation (CONNV2 is
-+ * CONNAC2, CONNV3 is CONNAC3), and so does the select word, except for the
-+ * chips that have a value of their own.
-+ */
-+#define MTK_GDMA_SEL_REG_CONNV2		0x74000a0c
-+#define MTK_GDMA_STA_REG_CONNV2		0x74000a08
-+#define MTK_GDMA_STA_BUSY_CONNV2	BIT(2)
-+#define MTK_GDMA_SEL_7961		0x00403fa9
-+#define MTK_GDMA_SEL_CONNV2		0x00403ea9
-+
-+#define MTK_GDMA_SEL_REG_CONNV3		0x18023a0c
-+#define MTK_GDMA_STA_REG_CONNV3		0x18023a10
-+#define MTK_GDMA_STA_BUSY_CONNV3	BIT(30)
-+#define MTK_GDMA_STA_BUSY_7935		BIT(16)
-+#define MTK_GDMA_SEL_CONNV3		0xc0040900
-+#define MTK_GDMA_SEL_7935		0xc0042603
-+
-+/* Download mode requested by a firmware section, held in the low byte of its
-+ * dlmodecrctype field. In bulk mode the payload bypasses WMT framing entirely
-+ * and the controller's DMA engine copies it straight into SRAM, which is far
-+ * faster than feeding it through the control endpoint 250 bytes at a time.
-+ */
-+#define MTK_FW_DL_MODE_MASK	0xff
-+#define MTK_FW_DL_MODE_WMT	0
-+#define MTK_FW_DL_MODE_BULK	1
-+
-+/* Payload per bulk transfer, kept a multiple of 16 bytes to satisfy the
-+ * controller's DMA alignment.
-+ */
-+#define MTK_FW_BULK_UNIT	1984
-+
-+/* Timeout of one bulk transfer, in milliseconds */
-+#define MTK_FW_BULK_TIMEOUT	5000
-+
-+/* The controller does not acknowledge bulk payload, so completion is read back
-+ * from a status register instead. Together these bound the wait at two seconds
-+ * per section.
-+ */
-+#define MTK_FW_DMA_POLL_MS	20
-+#define MTK_FW_DMA_POLL_MAX	100
-+
-+/* Grace period before the first status read, so the controller has time to
-+ * take in the bulk payload it was just sent.
-+ */
-+#define MTK_FW_DMA_DONE_LATENCY_US	10000
-+
-+/* Time the controller needs after the opening WMT command of a section before
-+ * it can take in bulk payload.
-+ */
-+#define MTK_FW_BULK_START_DELAY_MS	20
-+
- /* MediaTek ISO Interface */
- #define MTK_ISO_IFNUM		2
- 
-@@ -167,6 +220,22 @@ enum {
- 
- typedef int (*btmtk_reset_sync_func_t)(struct hci_dev *, void *);
- 
-+/* Writes an unframed byte stream to the transport. @buf must be suitable for
-+ * DMA, so a caller holding firmware data has to stage it in a kmalloc'd buffer
-+ * first. Transports without such a path leave this NULL, which keeps firmware
-+ * download on the WMT packet route.
-+ */
-+typedef int (*btmtk_bulk_out_func_t)(struct hci_dev *hdev, void *buf, int len);
-+
-+/* Submits @urb and waits up to @timeout ms for it, in a way the transport can
-+ * cancel on suspend. Returns the URB status, or a negative errno if it could
-+ * not be submitted or timed out. @actual_len, if given, gets the transferred
-+ * length.
-+ */
-+typedef int (*btmtk_submit_sync_urb_func_t)(struct hci_dev *hdev,
-+					    struct urb *urb, int timeout,
-+					    int *actual_len);
-+
- struct btmtk_coredump_info {
- 	const char *driver_name;
- 	u32 fw_version;
-@@ -179,6 +248,8 @@ struct btmtk_data {
- 	unsigned long flags;
- 	u32 dev_id;
- 	btmtk_reset_sync_func_t reset_sync;
-+	btmtk_bulk_out_func_t bulk_out;
-+	btmtk_submit_sync_urb_func_t submit_sync_urb;
- 	struct btmtk_coredump_info cd_info;
- 
- 	struct usb_device *udev;
-@@ -204,6 +275,7 @@ int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr);
- 
- int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
- 			      wmt_cmd_sync_func_t wmt_cmd_sync,
-+			      btmtk_bulk_out_func_t bulk_out,
- 			      u32 dev_id);
- 
- int btmtk_setup_firmware(struct hci_dev *hdev, const char *fwname,
-@@ -246,6 +318,7 @@ static inline int btmtk_set_bdaddr(struct hci_dev *hdev,
- static inline int btmtk_setup_firmware_79xx(struct hci_dev *hdev,
- 					    const char *fwname,
- 					    wmt_cmd_sync_func_t wmt_cmd_sync,
-+					    btmtk_bulk_out_func_t bulk_out,
- 					    u32 dev_id)
- {
- 	return -EOPNOTSUPP;
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index b6e16716b169..6381280321a0 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -924,7 +924,8 @@ static int mt79xx_setup(struct hci_dev *hdev, const char *fwname, u32 dev_id)
- 	u8 param = 0x1;
- 	int err;
- 
--	err = btmtk_setup_firmware_79xx(hdev, fwname, mtk_hci_wmt_sync, dev_id);
-+	err = btmtk_setup_firmware_79xx(hdev, fwname, mtk_hci_wmt_sync, NULL,
-+					dev_id);
- 	if (err < 0) {
- 		bt_dev_err(hdev, "Failed to setup 79xx firmware (%d)", err);
- 		return err;
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 1390dbd0988d..fc0617dd7a52 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3170,6 +3170,99 @@ static inline bool is_direct_child_of_root_hub(struct usb_device *udev)
- 	return udev->parent == udev->bus->root_hub;
- }
- 
-+struct btusb_mtk_sync_ctx {
-+	struct completion done;
-+	int status;
-+	int actual_len;
-+};
-+
-+static void btusb_mtk_sync_complete(struct urb *urb)
-+{
-+	struct btusb_mtk_sync_ctx *ctx = urb->context;
-+
-+	ctx->status = urb->status;
-+	ctx->actual_len = urb->actual_length;
-+	complete(&ctx->done);
-+}
-+
-+/* Submit @urb and wait for it, on the same terms as the driver's own transmit
-+ * path: BTUSB_SUSPENDING is checked under txlock and the URB sits on
-+ * tx_anchor, so btusb_suspend() can stop it. The URB is not deferred, a
-+ * transfer attempted while suspending fails with -ESHUTDOWN instead. It is
-+ * killed once more after it has completed, as the core is not done with the
-+ * anchor before then, and the caller may free the URB afterwards.
-+ */
-+static int btusb_mtk_submit_sync_urb(struct hci_dev *hdev, struct urb *urb,
-+				     int timeout, int *actual_len)
-+{
-+	struct btusb_data *data = hci_get_drvdata(hdev);
-+	struct btusb_mtk_sync_ctx ctx;
-+	unsigned long flags;
-+	int err;
-+
-+	init_completion(&ctx.done);
-+	urb->context = &ctx;
-+	urb->complete = btusb_mtk_sync_complete;
-+
-+	spin_lock_irqsave(&data->txlock, flags);
-+	if (test_bit(BTUSB_SUSPENDING, &data->flags)) {
-+		spin_unlock_irqrestore(&data->txlock, flags);
-+		return -ESHUTDOWN;
-+	}
-+
-+	usb_anchor_urb(urb, &data->tx_anchor);
-+	err = usb_submit_urb(urb, GFP_ATOMIC);
-+	if (err)
-+		usb_unanchor_urb(urb);
-+	spin_unlock_irqrestore(&data->txlock, flags);
-+
-+	if (err)
-+		return err;
-+
-+	if (!wait_for_completion_timeout(&ctx.done, msecs_to_jiffies(timeout))) {
-+		usb_kill_urb(urb);
-+		return -ETIMEDOUT;
-+	}
-+
-+	usb_kill_urb(urb);
-+
-+	if (actual_len)
-+		*actual_len = ctx.actual_len;
-+
-+	return ctx.status;
-+}
-+
-+/* Write an unframed byte stream to the bulk OUT endpoint. Firmware payload is
-+ * consumed directly by the controller's DMA engine, so this must not pick up
-+ * the H:4 frame type that alloc_bulk_urb() prepends in Bulk Serialization
-+ * Mode. @buf is required to be DMA capable.
-+ */
-+static int btusb_mtk_bulk_out(struct hci_dev *hdev, void *buf, int len)
-+{
-+	struct btusb_data *data = hci_get_drvdata(hdev);
-+	int err, actual = 0;
-+	struct urb *urb;
-+	unsigned int pipe;
-+
-+	if (!data->bulk_tx_ep)
-+		return -ENODEV;
-+
-+	urb = usb_alloc_urb(0, GFP_KERNEL);
-+	if (!urb)
-+		return -ENOMEM;
-+
-+	pipe = usb_sndbulkpipe(data->udev, data->bulk_tx_ep->bEndpointAddress);
-+	usb_fill_bulk_urb(urb, data->udev, pipe, buf, len, NULL, NULL);
-+
-+	err = btusb_mtk_submit_sync_urb(hdev, urb, MTK_FW_BULK_TIMEOUT,
-+					&actual);
-+	usb_free_urb(urb);
-+	if (err < 0)
-+		return err;
-+
-+	return actual == len ? 0 : -EIO;
-+}
-+
- static int btusb_mtk_setup(struct hci_dev *hdev)
- {
- 	struct btusb_data *data = hci_get_drvdata(hdev);
-@@ -3184,6 +3277,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
- 	btmtk_data->udev = data->udev;
- 	btmtk_data->ctrl_anchor = &data->ctrl_anchor;
- 	btmtk_data->reset_sync = btusb_mtk_reset;
-+	btmtk_data->bulk_out = btusb_mtk_bulk_out;
-+	btmtk_data->submit_sync_urb = btusb_mtk_submit_sync_urb;
- 
- 	/* Claim ISO data interface and endpoint */
- 	if (!test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
--- 
-2.45.2
+Changes in v3:
+- Rebase onto tty-testing and resend only the four outstanding DMA
+  and RS-485 patches.
+- Flush receive DMA before releasing it on shutdown and clear the
+  running flag before a late callback can consume terminated data.
+- Wait for an unpaused TX DMA cancellation before applying termios
+  changes so a DesignWare divisor update is not silently skipped.
+- Keep the existing console GPIO behavior where sleeping writes
+  cannot be fenced against atomic console output.
+- Link to v2: https://patch.msgid.link/20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com
+
+Changes in v2:
+- Keep DesignWare UARTs in loopback through divisor programming and
+  LCR restore. Pause DMA across the bank switch and avoid clearing
+  the FIFOs when the UART is idle.
+- Use the TXEN workaround for the final TX interrupt after DMA
+  completion, cancellation or a delayed start.
+- Check both THRE and TEMT before live RS-485 changes. Update GPIOs
+  under the port lock when possible and reject changes that would
+  need sleeping GPIO writes on a console.
+- Cap the shutdown drain at one second and avoid repeating the
+  serial core drain on suspend. Preserve the post-send delay.
+- Link to v1: https://patch.msgid.link/20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com
+
+Changes since the separate submissions:
+- Clear stale divisor callbacks on removal and direct replacement.
+- Pick up Leo's Tested-by for the DesignWare divisor fix. Try DLAB
+  first on fractional ports, retry the full update on BUSY and
+  preserve the console's interrupt mask.
+- Split RX trigger cleanup on removal from replacement on registration.
+- Keep a full aligned RZ/N1 buffer in one DMA block and synchronize
+  the buffer and arm the UART before submitting the descriptor.
+- Account for completed TX DMA blocks during shutdown on both generic
+  8250 and OMAP so resume does not retransmit them. Preserve RX data
+  from completed transfers and paused timeout flushes, and serialize
+  the final OMAP RX flush with its callback. Let an in-flight MediaTek
+  RX callback finish copying data without submitting another transfer.
+- Separate OMAP removal, RS-485 timer expiry, DMA flushes and live
+  configuration changes from the TX runtime PM fix.
+- Mask THRI and clear pending DMA retries when blocking TX at shutdown.
+  Honor the RS-485 post-send delay even when shutdown precedes the
+  final TX interrupt. Keep the original deadline if already armed.
+- Consume the RS-485 start timer before synchronous TX and ignore
+  stale callbacks when either timer has been rearmed.
+
+Previous submissions and their revision histories:
+
+DMA shutdown (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
+
+TX runtime PM (v4)
+https://lore.kernel.org/r/20261213-submit-serial-8250-tx-pm-shutdown-v1-v4-1-5047034d69be@gmail.com/
+
+Changes in v4:
+- Restore the RS-485 idle direction after masking IRQs and releasing DMA,
+  before the final FIFO reset.
+- Stop late TX interrupts and DMA callbacks from refilling the transmitter.
+- Link to v3: https://patch.msgid.link/20261210-submit-serial-8250-tx-pm-shutdown-v1-v3-1-4b7771301ee2@gmail.com
+
+Changes in v3:
+- Drain software RS-485 timers before generic or OMAP shutdown.
+- Serialize the final TX PM put with CTS changes and allow TX on reopen.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
+
+---
+James Hilliard (15):
+      dmaengine: mediatek: report unread UART RX bytes before the interrupt
+      serial: 8250_mtk: keep the APDMA receive ring private
+      serial: 8250: prevent DMA callbacks from restarting a closing port
+      serial: 8250: keep RS-485 direction through TX DMA completion and flush
+      serial: 8250: serialize live RS-485 changes with transmission
+      serial: 8250: release the transmit PM reference on shutdown
+      serial: 8250: share TX DMA completion with OMAP
+      serial: serialize asynchronous write wakeups with the port lock
+      serial: 8250_omap: serialize RX DMA completion and flushing
+      serial: 8250_omap: quiesce DMA IRQ handling before shutdown
+      serial: core: restart pending output when the port becomes ready
+      serial: 8250: drain canceled TX DMA before reusing its buffer
+      serial: 8250: retire canceled RX DMA before reusing the receive buffer
+      serial: 8250: centralize RX DMA callback entry in 8250_base
+      serial: 8250: defer DMA cleanup if a channel fails to stop
+
+ drivers/dma/mediatek/mtk-uart-apdma.c     |  33 +-
+ drivers/tty/serial/21285.c                |   2 +
+ drivers/tty/serial/8250/8250.h            | 188 ++++++-
+ drivers/tty/serial/8250/8250_bcm2835aux.c |   8 +-
+ drivers/tty/serial/8250/8250_core.c       | 175 +++++--
+ drivers/tty/serial/8250/8250_dma.c        | 832 ++++++++++++++++++++++++++----
+ drivers/tty/serial/8250/8250_dw.c         | 163 ++++--
+ drivers/tty/serial/8250/8250_dwlib.c      |   2 +
+ drivers/tty/serial/8250/8250_dwlib.h      |   1 +
+ drivers/tty/serial/8250/8250_fsl.c        |   2 +-
+ drivers/tty/serial/8250/8250_mtk.c        | 321 +++++++++---
+ drivers/tty/serial/8250/8250_mxpcie.c     |   2 +-
+ drivers/tty/serial/8250/8250_of.c         |   4 +-
+ drivers/tty/serial/8250/8250_omap.c       | 561 ++++++++++++--------
+ drivers/tty/serial/8250/8250_port.c       | 457 +++++++++++++---
+ drivers/tty/serial/Kconfig                |   1 +
+ drivers/tty/serial/atmel_serial.c         | 101 ++--
+ drivers/tty/serial/clps711x.c             |  23 +-
+ drivers/tty/serial/cpm_uart.c             |   2 +
+ drivers/tty/serial/dz.c                   |  10 +-
+ drivers/tty/serial/fsl_lpuart.c           |   2 +-
+ drivers/tty/serial/jsm/jsm_cls.c          |  11 +-
+ drivers/tty/serial/jsm/jsm_neo.c          |   9 +-
+ drivers/tty/serial/lantiq.c               |  17 +-
+ drivers/tty/serial/max3100.c              |   6 +-
+ drivers/tty/serial/max310x.c              |   9 +-
+ drivers/tty/serial/mux.c                  |  13 +-
+ drivers/tty/serial/mvebu-uart.c           |   2 +
+ drivers/tty/serial/mxs-auart.c            |   2 +
+ drivers/tty/serial/sb1250-duart.c         |  36 +-
+ drivers/tty/serial/sccnxp.c               |  43 +-
+ drivers/tty/serial/serial_base.h          |   7 +
+ drivers/tty/serial/serial_core.c          | 409 ++++++++++++---
+ drivers/tty/serial/serial_port.c          |  35 +-
+ drivers/tty/serial/st-asc.c               |   2 +
+ drivers/tty/serial/ucc_uart.c             |   6 +-
+ drivers/tty/serial/zs.c                   |  96 +++-
+ drivers/tty/serial/zs.h                   |   3 +
+ include/linux/serial_8250.h               |   7 +-
+ include/linux/serial_core.h               |  40 +-
+ 40 files changed, 2811 insertions(+), 832 deletions(-)
+---
+base-commit: c8b3ebc879ac946457c9c316eec02c249f79c07d
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-testing
+change-id: 20261021-submit-serial-8250-dma-cancel-v1-b208f84e89c1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
 
