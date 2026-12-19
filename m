@@ -2,109 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB8F606A332
-	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B9A606A32F
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxVLt/SM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d60bRqoo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJ5EkQGX;
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CzQG9G4S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=; b=zxVLt/SMQQGiWOX+wh2Fstuh/Q
-	t6w+awklOZUZpdrOwIeFyR+PickiEQk+wZywlLkMmHE9AAIQ7Yv5WV954T4w+d4zC8kbnwNNxLgNr
-	8DedMs/oFKjvuHTM2seCSZj6xWQs+MJaSLaqoTeC6/YTxkxr62XgV1Yoq1eJUQ55vWZ9+OBH6NYFU
-	qh1zlGWkvMs3GeCXrPh240nEp0+p6XhUxEYOH2x5Se5Cp30bV+Jo1766Krl0gS+ZzvmQKDENnZ/RH
-	GEuVHCXrXU4GdAI6F9Px6Xyda7lGdYQsw4E+7VALBzHsTesTIqYJ2DAykNfDVkMTyOmP0QuEwtOhg
-	IxTubc4A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=x3Mb2E71YdLFBxi5NF061Q1o51rNHV3CI3RtDWRWDZc=; b=JJ5EkQGXSk19Iq
+	MXcMC9JZNBN283kvOu0VXfD6+3i3Uf0j1mezKIfBDj9t3ol/yy8rEYKghOyFtG8KiVyU0NW4pJOJ0
+	WC3i2TyJGZ1Zw88Vs8FfH2SF4bwuqFLR7FwErWCVYjbkytCd1OV1R3vHBQQ32tVOzXr5S9Vq1i/SZ
+	gpWahc5soxTyZXHrBSY1DSzGRORr7qN5yrpNf8E6zOKWxtQC7i0lJfS0WUdHhAJuM1RcZXr+/eU08
+	zwvBk5oM4XfA7V3Te8akw/WkUhMk4wZFNp83N7CGnHo+LHSUG0fUp7OoFLV5jxBLNie4PK/seK7Ju
+	gbVmBzui32/nvFxLzBsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0z-000000050gj-1ZbM;
-	Sat, 19 Dec 2026 15:06:29 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xewDm-000000051U1-2lvR;
+	Sat, 19 Dec 2026 15:19:42 +0000
+Received: from mail.toke.dk ([45.145.95.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0Y-000000050Vw-0ili;
-	Sat, 19 Dec 2026 15:06:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE22A43724;
-	Sat, 19 Dec 2026 15:06:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797692761;
-	b=wEbujW/DLSNlGqAU7/LVnfH3QuL9MkT0YwqEBDIGI0r10SnG18uCSeziJ/ZpuOTDIaE5
-	 G9s+Y2AJtQijlrU11sfAT5XYbA1uYIyjfCZqt/kveb3xjtBd3SObNS4MM8XUtv4zjRucW
-	 fhSLwrbrla2oklIgYpJaARrHsgfB9nvVMWCqpx9EXVTUZ1fWVst4ZJEbhmE3dP8df1Yz7
-	 wgfzquLrudpHska7jHwaiWVQqTMykNroYQTeTC6neI270EzYKCMSXYqtBl/3sBlWwIoa1
-	 FxY6+66qbT1+nIbZNIe1dPxrk9+yerLMdh+YTS7rgQChnVctx6acJU3caerKKzjz1Pg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797692761;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=;
-	b=vPFdyyk7BQiusbf2KelWnoxEC7kvFiTcBFHc3QY80w/Kqir1IWZy2ELNLW7EQOJxUghx
-	 dwUX7GoLi3hKyRN88AantFO+uhP5eDJeShwdOPK1uGvf7MBWpYoGHaNxpXIh4DxcwkP+p
-	 wruiI/LBpOI3J4uehQpPwiDR7mvOkUv+WmQS+TeM6c96B0rvJ5hiRc5bFYaO8tnG9cPUS
-	 ZUhUtw+L7Ni5ULqZuwlpDKJdlJHnRdAEY9l7GlqXaw53tV/0vt4hw5s4S9No5t1H4kWnK
-	 DR0MbHaYUOenoqbl9VI8DiznXTuYIkU8vR1m0YENONR49LQsOHitR+W072eUjECDRew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 910E61F000DD;
-	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692761;
-	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d60bRqooKkM5JnZUoY3iseYZuO0oown+2rJX8lX2MaYhcXev+ZpfEQd54AuvM2Rsf
-	 R/yiHE/nSAbbG9Ky59ATbku11gYQlmJMBxZzyukl4TZbnBDJFGL08vls3kqufhmi6p
-	 KC1NVDftLuzLs29+h/Slyo615tkHkEqq9YGBUtMuImTbZG4qtE8HNyLgk/Qx6WMwbd
-	 O3Gf9Bz4Jm++TN4pQPK8irX8mjKUnYtbYVO/hjg4vW0DVrDzV2k/YpSaYvW/BWnTN9
-	 GDN30ZiLhj5/L6uuvhQ9LpYL2rwzwMw/GwSZjN6WkXAUnRQnOJLJiiqAdsyAxNeN80
-	 y5INhE+Oj9g1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A93455907;
-	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:04:59 +0200
-Subject: [PATCH 3/4] iio: adc: mt6577_auxadc: convert driver to modern APIs
+	id 1xewDh-000000051Sb-2TdN;
+	Sat, 19 Dec 2026 15:19:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1797693570; bh=KsxwJWFWV28rMQRT7cQmYCPKH0jBrNAirvyjexnDw84=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=CzQG9G4SBFXFlxUMrh7KIve9/WDgSR8nlLuCosXtyHQ21QJxQrrRTrozACP1QsqzY
+	 DgdOiB8mqexBoy7az9N6rM6eShuExzjLy6K5jurpnROVhi+7LtS0FDBbBsIjj8Uc3G
+	 EAbqDK/1qEbKdiMlfXD8v5J8ktbxDeRV5952/NvDDcRcjLXDYWbihzSTrAwyw125k9
+	 fLp6l58YQ35n3NOC39Yp27cIWtKglIE5exrkR6sD+bK4gn4xy8EBUyF5xkyZa1zO+N
+	 W7qyniekCqPha9QhhlEQ7tOrGqHZKCh8Ao+wkcekxg5szsiqO8JlwzIXL5rtT6s7S9
+	 eBi2Q31am+omw==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+ <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
+ Johnson <jjohnson@kernel.org>, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
+ <bk@simonwunderlich.de>
+Subject: Re: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
+ reusable
+In-Reply-To: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+ <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+Date: Sat, 19 Dec 2026 16:19:29 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <87a4m1cn7i.fsf@toke.dk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-6768-adc-v1-3-6f05e5eb6d37@protonmail.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Zhiyong Tao <zhiyong.tao@mediatek.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=4970;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=rnHXFEzKqXincWJplqamo3tjms+NVkTvhfi9XV5BSI8=;
- b=7l9WJtomcY7FzCKKdhsHbz7LeoGEKtUBF7zEMwugcYPWbkzg1QgMGIDU0ccegb4MF6sgbiw6J
- SPpJ+OZ66MMBAntFscd60Gv29kMKBF/SshgU+m+MmnHOxxwsbIlcmOy
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_071938_083737_4974EFD1 
+X-CRM114-Status: UNSURE (   7.15  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,166 +75,37 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: rva333@protonmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Vivchar <rva333@protonmail.com>
+Benjamin Koerner <bk@simonwunderlich.de> writes:
 
-This driver already partially uses devm_* APIs, except the mutex, which
-is initialized with mutex_init() and never destroyed. Replace it with
-devm_mutex_init for additional debugging features. Also replace manual
-locking with guard() macro to get rid of goto and return error in-place.
-Finally, replace &pdev->dev boilerplate with local 'dev' variable.
+> To be able to reuse the TLV-based spectrum capture format used for the
+> spectral scan feature of ath wifi driver family, move definitions to a
+> common header file and replace ath-specific naming.
+>
+> Generated with following coccinelle semantic patch:
+>
+> 	@@
+> 	@@
+> 	- struct fft_sample_tlv
+> 	+ struct spectrum_capture_tlv
+> 	@@
+> 	@@
+> 	- enum ath_fft_sample_type
+> 	+ enum spectrum_capture_type
+>
+> Moving the enum and struct definitions into their own header file was
+> added on top manually.
+>
+> No functional changes.
+>
+> Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
----
- drivers/iio/adc/mt6577_auxadc.c | 44 +++++++++++++++++++----------------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/iio/adc/mt6577_auxadc.c b/drivers/iio/adc/mt6577_auxadc.c
-index ecbae90ac2ed..bd856c6b8bbb 100644
---- a/drivers/iio/adc/mt6577_auxadc.c
-+++ b/drivers/iio/adc/mt6577_auxadc.c
-@@ -4,11 +4,13 @@
-  * Author: Zhiyong Tao <zhiyong.tao@mediatek.com>
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/iopoll.h>
-@@ -117,7 +119,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
- 	reg_channel = adc_dev->reg_base + MT6577_AUXADC_DAT0 +
- 		      chan->channel * 0x04;
- 
--	mutex_lock(&adc_dev->lock);
-+	guard(mutex)(&adc_dev->lock);
- 
- 	mt6577_auxadc_mod_reg(adc_dev->reg_base + MT6577_AUXADC_CON1,
- 			      0, 1 << chan->channel);
-@@ -131,7 +133,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
- 		dev_err(indio_dev->dev.parent,
- 			"wait for channel[%d] ready bit clear time out\n",
- 			chan->channel);
--		goto err_timeout;
-+		return -ETIMEDOUT;
- 	}
- 
- 	/* set bit to trigger sample */
-@@ -150,7 +152,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
- 		if (ret < 0) {
- 			dev_err(indio_dev->dev.parent,
- 				"wait for auxadc idle time out\n");
--			goto err_timeout;
-+			return -ETIMEDOUT;
- 		}
- 	}
- 
-@@ -163,21 +165,12 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
- 		dev_err(indio_dev->dev.parent,
- 			"wait for channel[%d] data ready time out\n",
- 			chan->channel);
--		goto err_timeout;
-+		return -ETIMEDOUT;
- 	}
- 
- 	/* read data */
- 	val = readl(reg_channel) & MT6577_AUXADC_DAT_MASK;
--
--	mutex_unlock(&adc_dev->lock);
--
- 	return val;
--
--err_timeout:
--
--	mutex_unlock(&adc_dev->lock);
--
--	return -ETIMEDOUT;
- }
- 
- static int mt6577_auxadc_read_raw(struct iio_dev *indio_dev,
-@@ -256,16 +249,17 @@ static void mt6577_power_off(void *data)
- static int mt6577_auxadc_probe(struct platform_device *pdev)
- {
- 	struct mt6577_auxadc_device *adc_dev;
-+	struct device *dev = &pdev->dev;
- 	unsigned long adc_clk_rate;
- 	struct iio_dev *indio_dev;
- 	int ret;
- 
--	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*adc_dev));
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc_dev));
- 	if (!indio_dev)
- 		return -ENOMEM;
- 
- 	adc_dev = iio_priv(indio_dev);
--	indio_dev->name = dev_name(&pdev->dev);
-+	indio_dev->name = dev_name(dev);
- 	indio_dev->info = &mt6577_auxadc_info;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 	indio_dev->channels = mt6577_auxadc_iio_channels;
-@@ -273,34 +267,36 @@ static int mt6577_auxadc_probe(struct platform_device *pdev)
- 
- 	adc_dev->reg_base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(adc_dev->reg_base))
--		return dev_err_probe(&pdev->dev, PTR_ERR(adc_dev->reg_base),
-+		return dev_err_probe(dev, PTR_ERR(adc_dev->reg_base),
- 				     "failed to get auxadc base address\n");
- 
--	adc_dev->adc_clk = devm_clk_get_enabled(&pdev->dev, "main");
-+	adc_dev->adc_clk = devm_clk_get_enabled(dev, "main");
- 	if (IS_ERR(adc_dev->adc_clk))
--		return dev_err_probe(&pdev->dev, PTR_ERR(adc_dev->adc_clk),
-+		return dev_err_probe(dev, PTR_ERR(adc_dev->adc_clk),
- 				     "failed to enable auxadc clock\n");
- 
- 	adc_clk_rate = clk_get_rate(adc_dev->adc_clk);
- 	if (!adc_clk_rate)
--		return dev_err_probe(&pdev->dev, -EINVAL, "null clock rate\n");
-+		return dev_err_probe(dev, -EINVAL, "null clock rate\n");
- 
--	adc_dev->dev_comp = device_get_match_data(&pdev->dev);
-+	adc_dev->dev_comp = device_get_match_data(dev);
- 
--	mutex_init(&adc_dev->lock);
-+	ret = devm_mutex_init(dev, &adc_dev->lock);
-+	if (ret)
-+		return ret;
- 
- 	mt6577_auxadc_mod_reg(adc_dev->reg_base + MT6577_AUXADC_MISC,
- 			      MT6577_AUXADC_PDN_EN, 0);
- 	mdelay(MT6577_AUXADC_POWER_READY_MS);
- 	platform_set_drvdata(pdev, indio_dev);
- 
--	ret = devm_add_action_or_reset(&pdev->dev, mt6577_power_off, adc_dev);
-+	ret = devm_add_action_or_reset(dev, mt6577_power_off, adc_dev);
- 	if (ret)
- 		return ret;
- 
--	ret = devm_iio_device_register(&pdev->dev, indio_dev);
-+	ret = devm_iio_device_register(dev, indio_dev);
- 	if (ret < 0)
--		return dev_err_probe(&pdev->dev, ret, "failed to register iio device\n");
-+		return dev_err_probe(dev, ret, "failed to register iio device\n");
- 
- 	return 0;
- }
-
--- 
-2.56.1
-
-
+Acked-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 
