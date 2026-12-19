@@ -2,70 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B9A606A32F
-	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408B7606A32F
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:56:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJ5EkQGX;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CzQG9G4S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JfxeKkSK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UD+StBPh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=x3Mb2E71YdLFBxi5NF061Q1o51rNHV3CI3RtDWRWDZc=; b=JJ5EkQGXSk19Iq
-	MXcMC9JZNBN283kvOu0VXfD6+3i3Uf0j1mezKIfBDj9t3ol/yy8rEYKghOyFtG8KiVyU0NW4pJOJ0
-	WC3i2TyJGZ1Zw88Vs8FfH2SF4bwuqFLR7FwErWCVYjbkytCd1OV1R3vHBQQ32tVOzXr5S9Vq1i/SZ
-	gpWahc5soxTyZXHrBSY1DSzGRORr7qN5yrpNf8E6zOKWxtQC7i0lJfS0WUdHhAJuM1RcZXr+/eU08
-	zwvBk5oM4XfA7V3Te8akw/WkUhMk4wZFNp83N7CGnHo+LHSUG0fUp7OoFLV5jxBLNie4PK/seK7Ju
-	gbVmBzui32/nvFxLzBsA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Type:MIME-Version:References:Message-ID:Subject:To:From:Date:Reply-To
+	:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=M65ka9bD7jjdZs7wUMiBgFB4/Y1o0K9lOECBeSiyEPA=; b=JfxeKkSK4mWGQIp16HQ1uDRBbN
+	LnPVn/54LXkRjEMAFLUiCfr1BpWE653l4TNJwQmNi2NMqfclr6bmCQB96r0+VY8o7EmkYXHKXEsXh
+	cHTuy6t10ShEKDcGCuV/nmIss65C0fs0E1DBonAlWEN66ukYAO/bpHGsgvrw0zCbDqBdts7afLCTO
+	nbE9GNfhYPWtfIbwA5ZT9YIhz00XRx31gzNmrrIzw7nN+uqUshv1r79XpNmdVmZzn/5bHJosyG8kq
+	VcZ2eNMlR8YofY0WGjEhPG2gqv0QcXphnmtp9MBEyoXGKkC39xmt6SsN3ghpqQNCBX0g5ezIKAfaO
+	Yu1Ehykg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewDm-000000051U1-2lvR;
-	Sat, 19 Dec 2026 15:19:42 +0000
-Received: from mail.toke.dk ([45.145.95.4])
+	id 1xewmw-000000054kk-3PVi;
+	Sat, 19 Dec 2026 15:56:02 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewDh-000000051Sb-2TdN;
-	Sat, 19 Dec 2026 15:19:39 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1797693570; bh=KsxwJWFWV28rMQRT7cQmYCPKH0jBrNAirvyjexnDw84=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=CzQG9G4SBFXFlxUMrh7KIve9/WDgSR8nlLuCosXtyHQ21QJxQrrRTrozACP1QsqzY
-	 DgdOiB8mqexBoy7az9N6rM6eShuExzjLy6K5jurpnROVhi+7LtS0FDBbBsIjj8Uc3G
-	 EAbqDK/1qEbKdiMlfXD8v5J8ktbxDeRV5952/NvDDcRcjLXDYWbihzSTrAwyw125k9
-	 fLp6l58YQ35n3NOC39Yp27cIWtKglIE5exrkR6sD+bK4gn4xy8EBUyF5xkyZa1zO+N
-	 W7qyniekCqPha9QhhlEQ7tOrGqHZKCh8Ao+wkcekxg5szsiqO8JlwzIXL5rtT6s7S9
-	 eBi2Q31am+omw==
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-To: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
- Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
- <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
- Johnson <jjohnson@kernel.org>, Loic Poulain
- <loic.poulain@oss.qualcomm.com>, Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
- <bk@simonwunderlich.de>
-Subject: Re: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
- reusable
-In-Reply-To: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
-References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
- <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
-Date: Sat, 19 Dec 2026 16:19:29 +0100
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <87a4m1cn7i.fsf@toke.dk>
+	id 1xewme-000000054fG-3ROg;
+	Sat, 19 Dec 2026 15:55:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2DAFE6193C;
+	Sat, 19 Dec 2026 15:55:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008BC1F000D9;
+	Sat, 19 Dec 2026 15:55:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797695743;
+	bh=M65ka9bD7jjdZs7wUMiBgFB4/Y1o0K9lOECBeSiyEPA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UD+StBPhiyJ1EMrd6r+7mtIseD6ZiVYHm/Sy4HI3cYem0HmHGug0KyPsaJyy/uO4S
+	 FrpJp0d0ip+55X7UdCI+GKlvwvjcoH97eFTQvO2h+EuqQu/gcLONLnQmdt82Sfr6K3
+	 il4YRLeeKOEnVd8RlFP7SH+klZvP/Ux6RLk94mAH34g3d2PvfLRVNhNPlrME5AC8KN
+	 TE2mjLVf20lE/c3hFF+9j4Zhk12L84ubJUZWkeUgTwtB1SzQJEVbnfB+hwgQ2mrTn+
+	 ZG7kQf1UDIbO4E5VDlk7Ch55J+xUoPAthjNLEUVDlLpq/fNja6wZIlyQe8Ioi3+oHs
+	 8Cp9GT9BXlQUQ==
+Date: Sat, 19 Dec 2026 16:55:41 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Subject: Re: [PATCH v11 08/14] media: dt-bindings:
+ mediatek,vcodec-subdev-decoder: Add MT8196
+Message-ID: <20261219-funny-sturdy-jellyfish-7a759a@quoll>
+References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+ <20261219093423.2468448-9-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_071938_083737_4974EFD1 
-X-CRM114-Status: UNSURE (   7.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261219093423.2468448-9-kyrie.wu@mediatek.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,37 +65,39 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Cc: Fan Wu <fanwu01@zju.edu.cn>, Andrew-CT Chen <andrew-ct.chen@mediatek.com>, Kees Cook <kees@kernel.org>, Yunfei Dong <yunfei.dong@mediatek.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Haoxiang Li <haoxiang_li2024@163.com>, Irui Wang <irui.wang@mediatek.com>, Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, Benjamin Gaignard <benjamin.gaignard@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, linux-media@vger.kernel.org, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-mediatek@lists.infradead.org, Matthias Brugger <matthias.bgg@gmail.com>, Tiffany Lin <tiffany.lin@mediatek.com>, Qianfeng Rong <rongqianfeng@vivo.com>, linux-arm-kernel@lists.infradead.org, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Hans Verkuil <hverkuil+cisco@kernel.org>, linux-kernel@vger.kernel.org, Tomasz Figa <tfiga@chromium.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, Ricardo Ribalda <ribalda@chromium.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Benjamin Koerner <bk@simonwunderlich.de> writes:
 
-> To be able to reuse the TLV-based spectrum capture format used for the
-> spectral scan feature of ath wifi driver family, move definitions to a
-> common header file and replace ath-specific naming.
->
-> Generated with following coccinelle semantic patch:
->
-> 	@@
-> 	@@
-> 	- struct fft_sample_tlv
-> 	+ struct spectrum_capture_tlv
-> 	@@
-> 	@@
-> 	- enum ath_fft_sample_type
-> 	+ enum spectrum_capture_type
->
-> Moving the enum and struct definitions into their own header file was
-> added on top manually.
->
-> No functional changes.
->
-> Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+On Sat, 19 Dec 2026 17:34:17 +0800, Kyrie Wu wrote:
+> Compared to previous ICs, the MT8196 supports a 10-bit decoder
+> and has a decoding capability of 4K@120fps. It also supports
+> 36-bit DRAM IOVA address and Video Power Control to optimize
+> bandwidth and voltage usage.
+> 
+> MT8196 uses VCP to run the decoder firmware, so require mediatek,vcp
+> for MT8196 and move the mediatek,scp requirement into the condition
+> for the existing SoCs.
+> 
+> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+> Acked-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+> ---
+>  .../media/mediatek,vcodec-subdev-decoder.yaml | 57 ++++++++++++++++++-
+>  1 file changed, 56 insertions(+), 1 deletion(-)
+> 
 
-Acked-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
+
 
