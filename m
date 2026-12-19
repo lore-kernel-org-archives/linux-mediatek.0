@@ -2,109 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9263B606A32F
-	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 05:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5307606A6A1
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 09:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OL3CH0Wv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CWUKW/c1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xjVEOQ5c;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=R1nnwCf9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OTbmcNqxm25RnJHwwQXO0dSr8GxxqWERUtZPdq3BRVI=; b=OL3CH0WvPtcu+O
-	4Gz590CZ62JSLaVtYDRWin3FzBHcjFQaPE2ueV75kyaM7vtcDJHMCUaox0kV6kNURJ0jOL2Ac+RZI
-	P4tLFNAXMfqAWmd1F0DZfO24Fs2bzbpeKFhlG6XAv8k0H43HwRoWSgsqIOqPoHWiz501CmFqxbtJo
-	ZtAVZ2KLPvg9SbYVtHHl94biQzIerEAXaZsH8BS7PaYulsopUNFZzrQbNNhDdGEC4Puj5qMhrJYKm
-	ecYWo/OQ4zzqiLWOswvOiLULQF4JXXQP1Kh2Nr7NeUTRf/XsB55ABNgvT1BG0eAKPfw9Zrgq/0qL0
-	Q0BbhQZmEfxaklYsqJXQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GewawEfJfJit/Feb2VRElevr97nnki3pU4VFqdGiss8=; b=xjVEOQ5cXbm9v3Um0Oe/budcW4
+	4GgJaLC0U/rbtutNcxRkCyAYY1LahsDgI9aupZS3QH0uGZYfcxdJ8QyWqd5m5iDPxSRrOm1v0nwiq
+	bOqcwcoE5cZWI7oaq+gqvth8GkYLySBR6zQ+1iVAVUIGlHU/7MdTwsrUVxs0Fupjro2z08ndEUN62
+	N5eERBvKsR1u4zAi+xWHiGtxpTW92LELXFBKSaeYyObJ+3USs/1nTWpy+cyxxomHsIk+Iy4Yp4ZLM
+	8wdcGeKFuDmkBOtgpY9PTwWser+azY10n75/a4vQOR72k19LCQtFJwg/ao0jW1iCiFV8S4CGnNq67
+	Tkqw1ITA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xen20-000000045zr-0taB;
-	Sat, 19 Dec 2026 05:30:56 +0000
-Received: from mail-oa2-x08.google.com ([2607:f8b0:4864:30::8])
+	id 1xeqpp-00000004VsR-3KM6;
+	Sat, 19 Dec 2026 09:34:37 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xen1H-000000045gi-2ccJ
-	for linux-mediatek@lists.infradead.org;
-	Sat, 19 Dec 2026 05:30:13 +0000
-Received: by mail-oa2-x08.google.com with SMTP id 586e51a60fabf-48f1c6a7779so1790893fac.0
-        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 21:30:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797658210; x=1798263010; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OTbmcNqxm25RnJHwwQXO0dSr8GxxqWERUtZPdq3BRVI=;
-        b=CWUKW/c1IjyJxkDXAysf0c6IwskueYE4SwSeZcHw4uIXh/m3achRbylDy1cJ4tZoib
-         W0U0ooO2XPQtWUJtmowYi0isEJOlOSpJ0GUglXQO7SnUVpFgKhUPITI+0kM2WlgK0ULi
-         0+74As92DatQQmzwZ+eUP8EJvlEyC7fvm6zWoyTXutP+goiwgomm8tJ21AhjGRBBLfw/
-         kXsmJ2zwDB1LHebDFPR5d0+LClx8CYxXL3aSCwjMu+gL8w7CwyL0c6ZQ40jhSgGt5c55
-         4i15VEUCE+EPoDH6vV6cg/nsuIOYSqxZKnX+NuUnfJaQorwST3JH0r/Rs0/RRceYiQ5T
-         eFyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797658210; x=1798263010;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OTbmcNqxm25RnJHwwQXO0dSr8GxxqWERUtZPdq3BRVI=;
-        b=AK9cT3FoZm2wvPxcaVnioohPD7iYKX9tNQdlcUh9FG7NgGL9dJaOfMNyF5PGojV1oq
-         reuHwOFY1ikYMs+dxDEkVoAE30v8AVfU2kuXkQ6qg1mOabLZJT0PquWYVxbCdTJEsWRH
-         H+eGWaTTQU5ky0IH5SOFj6Ji3wJc3Qkl9bUgKI0sxhOJOzFV98sd5Tnh5vTMco2x6aot
-         3v00oQHIZHjODyZiPW3vvnQXFoH9olzF+pf7LAGFPeDRjwNWPeeMW2zXn3XLf4IMxMAv
-         KKgYNy6RIEXAuvHbod214+s1VsmRR1aj5eCV0j69AJKo9lEyYvkwGuCtHm1bi1mi2mOf
-         +LiA==
-X-Forwarded-Encrypted: i=1; AL+hErG2TNMhETh7sOURmEVlM/+QU1hoybikrKlZ2GcJsOF6HEAk3wcP0udSb9q5KSUXlh9NizDGIN1pHjOmZjXWRw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGbIK6iDQvSkMWjsrR/4kGptfw6LJ14PRbpcNOHYeM21FafL2Lr
-	qzTA33nDPAjdjNX+K1H9PRMjbChW3nG3EY9YwUeFPn5XVByXaFgP7y/L
-X-Gm-Gg: AZFdTZeLJnd558w0msT/yPP5Ydr9PP2X11btd1Tl2k2qAP27IX8a0FG9lL6oJx6s2kf
-	mAi1AZo2TBNwIl2qMngO1AiM6kc8AxDIMY2DjTJKv+IhB0TzoDjkRq1yHxRR80YmDROuqxsbHHg
-	9a+t8/F5xkhhetnmmOky87GO6t70Oaf3K/kPvy7e/+s43leIuwYlY6FlF2ootBtyDLBFUC0bo/s
-	FElqWqhJCvEEGoYLgolBt4R2UBud8qslgc+UGuR+151v3DimRtpHiQFFIe2gH10/yG8kXz4oiHh
-	3S6GUeBSPwqePiOs+LHxk8xLIFnP0wIbrv0bUM3QxSsG9zrC50J9sD71iReNmrlzXoFonY1RbdF
-	X+PJMJESz9pwQjXe9NMpZNF6T1KgBRNl6zBj9Fre8S5suXuIF2dRlOfOU9FYcKi7+e28c9oXZ1z
-	GRboUcx3UVWg+VFRjsG+yHmLMhwE3/7rW8k3dIfUSkMwVSEhqK85D2jr8+yk+scupdOPDZApVix
-	Si4H9XgtqTDhoiC2/d4IUU6d0K+qb5PzoTWrpb+nQfmrXL8a5B+GsDK02Ylw3s8VHk9pmtWt4o3
-	sdF2erbrAlHZE5kJlsfGFk5Fc2ygUTi9/bjxBV0kq3DRJks=
-X-Received: by 2002:a4a:e907:0:b0:71a:17b:11e0 with SMTP id 006d021491bc7-72edf2c8a85mr310644eaf.42.1797658210634;
-        Fri, 18 Dec 2026 21:30:10 -0800 (PST)
-Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e5827905fsm817844eaf.0.2026.12.18.21.30.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:30:10 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:29:59 -0600
-Subject: [PATCH 3/4] wifi: mt76: mt7615: keep the rate and stats works off
- a suspended chip
+	id 1xeqpn-00000004VrI-0hTG;
+	Sat, 19 Dec 2026 09:34:36 +0000
+X-UUID: 6488cecafb8f11f1a36277631523a8d6-20261219
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=GewawEfJfJit/Feb2VRElevr97nnki3pU4VFqdGiss8=;
+	b=R1nnwCf9QwuOcW5/YxWZQsp1y9HRxpMZJnegBaK3+Uzrhj6phKKb+D40rRkhR9pB2NwqMr3KWNBvNyTJqj1CbZWPEnJukLUWSGcOvmeUwNPQjHK26LBwA/R8qHo7Ldscd/C29lgBRAEhHamD8nIDYLVqPFyPIj9SFZRd6Krn6u8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:39deb346-527b-4d97-b658-5c063fccdfe0,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:5f4e975d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
+	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6488cecafb8f11f1a36277631523a8d6-20261219
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 290276870; Sat, 19 Dec 2026 02:34:31 -0700
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 19 Dec 2026 17:34:28 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:26 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
+	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
+ Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Ricardo Ribalda
+	<ribalda@chromium.org>, Kees Cook <kees@kernel.org>, Hans Verkuil
+	<hverkuil+cisco@kernel.org>, Fei Shao <fshao@chromium.org>, Haoxiang Li
+	<haoxiang_li2024@163.com>, Chen-Yu Tsai <wenst@chromium.org>, Laurent
+ Pinchart <laurent.pinchart+renesas@ideasonboard.com>, Tomasz Figa
+	<tfiga@chromium.org>, Philipp Zabel <p.zabel@pengutronix.de>, Benjamin
+ Gaignard <benjamin.gaignard@collabora.com>, Qianfeng Rong
+	<rongqianfeng@vivo.com>, Irui Wang <irui.wang@mediatek.com>, Jacopo Mondi
+	<jacopo.mondi@ideasonboard.com>, Fan Wu <fanwu01@zju.edu.cn>,
+	<linux-media@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mediatek@lists.infradead.org>
+CC: Sakari Ailus <sakari.ailus@linux.intel.com>
+Subject: [PATCH v11 01/14] media: mediatek: vcodec: support vcp architecture
+Date: Sat, 19 Dec 2026 17:34:10 +0800
+Message-ID: <20261219093423.2468448-2-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-3-096e614051a9@gmail.com>
-References: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
-In-Reply-To: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Deren Wu <deren.wu@mediatek.com>, Wang Zhao <wang.zhao@mediatek.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658200; l=3112;
- i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=Zjb5iSQnP0G6WKzD8ParRo/U4aCt1pfkIaSZOM3r8DU=;
- b=XPCdc4qTQWW+zwMuYnjsgAwKIVeOBij3buIhVHpO7FHKCVZslLAZ+0JjlkG0bGzdJu5TZRSpB
- NuRBDakSfgYBtik+eJPDDEha5EP/N0yZTkrPCyZ0rUlUbET3FwegCyo
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_213012_040730_3632235D 
-X-CRM114-Status: GOOD (  13.60  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261219_013435_210810_795BDD16 
+X-CRM114-Status: GOOD (  12.87  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,99 +102,48 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware doesn't answer MCU commands during a WoWLAN suspend, but the
-rate work and the SDIO stat worker can still send some. Each waits 20 s
-with the driver mutex held, which blocks the resume. Skip both while
-suspended, and clear the flag if the suspend or the resume fails, so that
-they don't stay off.
+Some platforms expose the video codec through the VCP coprocessor.
+Use the VCP architecture when the VCP coprocessor is found.
 
-Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7615/main.c    |  4 ++++
- .../net/wireless/mediatek/mt76/mt7615/usb_sdio.c    | 21 +++++++++++++++++----
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h  | 1 +
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c      | 3 +++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-index f526e86021b2..f6b92022937c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-@@ -1288,6 +1288,9 @@ static int mt7615_suspend(struct ieee80211_hw *hw,
- 	if (!mt7615_dev_running(dev))
- 		err = mt76_connac_mcu_set_hif_suspend(&dev->mt76, true, true);
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+index 300363a40..c1642fb09 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+@@ -14,6 +14,7 @@ struct mtk_vcodec_enc_dev;
+ enum mtk_vcodec_fw_type {
+ 	VPU,
+ 	SCP,
++	VCP,
+ };
  
-+	if (err < 0)
-+		clear_bit(MT76_STATE_SUSPEND, &phy->mt76->state);
-+
- 	mt7615_mutex_release(dev);
- 
- 	return err;
-@@ -1319,6 +1322,7 @@ static int mt7615_resume(struct ieee80211_hw *hw)
- 
- 		err = mt76_connac_mcu_set_hif_suspend(&dev->mt76, false, true);
- 		if (err < 0) {
-+			clear_bit(MT76_STATE_SUSPEND, &phy->mt76->state);
- 			mt7615_mutex_release(dev);
- 			return err;
- 		}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c b/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-index 9525d8062b44..2a838eb30dcb 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-@@ -128,6 +128,11 @@ static int mt7663_usb_sdio_set_rates(struct mt7615_dev *dev,
- 	return 0;
- }
- 
-+static bool mt7663_usb_sdio_suspended(struct mt7615_dev *dev)
-+{
-+	return test_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
-+}
-+
- static void mt7663_usb_sdio_rate_work(struct work_struct *work)
- {
- 	struct mt7615_wtbl_rate_desc *wrd, *wrd_next;
-@@ -145,9 +150,13 @@ static void mt7663_usb_sdio_rate_work(struct work_struct *work)
- 	list_for_each_entry_safe(wrd, wrd_next, &wrd_list, node) {
- 		list_del(&wrd->node);
- 
--		mt7615_mutex_acquire(dev);
--		mt7663_usb_sdio_set_rates(dev, wrd);
--		mt7615_mutex_release(dev);
-+		/* MT76_STATE_SUSPEND changes under the mutex: check it again. */
-+		if (!mt7663_usb_sdio_suspended(dev)) {
-+			mt7615_mutex_acquire(dev);
-+			if (!mt7663_usb_sdio_suspended(dev))
-+				mt7663_usb_sdio_set_rates(dev, wrd);
-+			mt7615_mutex_release(dev);
-+		}
- 
- 		kfree(wrd);
- 	}
-@@ -157,8 +166,12 @@ bool mt7663_usb_sdio_tx_status_data(struct mt76_dev *mdev, u8 *update)
- {
- 	struct mt7615_dev *dev = container_of(mdev, struct mt7615_dev, mt76);
- 
-+	if (mt7663_usb_sdio_suspended(dev))
-+		return false;
-+
- 	mt7615_mutex_acquire(dev);
--	mt7615_mac_sta_poll(dev);
-+	if (!mt7663_usb_sdio_suspended(dev))
-+		mt7615_mac_sta_poll(dev);
- 	mt7615_mutex_release(dev);
- 
- 	return false;
-
--- 
-2.56.1
-
+ enum mtk_vcodec_fw_use {
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+index b4648ff6d..da051e8cb 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+@@ -379,6 +379,9 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	} else if (!of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+ 					 &rproc_phandle)) {
+ 		fw_type = SCP;
++	} else if (!of_property_read_u32(pdev->dev.of_node, "mediatek,vcp",
++					 &rproc_phandle)) {
++		fw_type = VCP;
+ 	} else {
+ 		dev_dbg(&pdev->dev, "Could not get vdec IPI device");
+ 		return -ENODEV;
 
