@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AC3606A333
-	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB8F606A332
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 15:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pcGkFM3t;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwKXdDrs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxVLt/SM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d60bRqoo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=; b=pcGkFM3tIlqVMLdKsyY8pAXgBr
-	ChxLgvabJgAUYZp5V9g0s14bZzV2dNON4+8fdVDoPgtLeSd2PbuJc/zfj7JZ3OpRoOZHDz9KZfufj
-	vn60kP61UslzgLvejVVl+QPh1zaI9ioo28yOzwexzKesJNvZaxmD1BGjDL8+1v3rXOEiSiKX9gnG2
-	SSIm+GlXZb2yu7DWXKsTvctMKwiFf9ju+y8fNDTVuA/dvFw1ocSwcbb6sKttDNtMQMVNCk28VSTmk
-	KBhnp/blgIJbJ/HXR/fpqGJ23RoqCBXEccMfj0x8saqs3DaOPWRl1+645/pcjkVIA9nv03rxXMPDv
-	oYLOrz3Q==;
+	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=; b=zxVLt/SMQQGiWOX+wh2Fstuh/Q
+	t6w+awklOZUZpdrOwIeFyR+PickiEQk+wZywlLkMmHE9AAIQ7Yv5WV954T4w+d4zC8kbnwNNxLgNr
+	8DedMs/oFKjvuHTM2seCSZj6xWQs+MJaSLaqoTeC6/YTxkxr62XgV1Yoq1eJUQ55vWZ9+OBH6NYFU
+	qh1zlGWkvMs3GeCXrPh240nEp0+p6XhUxEYOH2x5Se5Cp30bV+Jo1766Krl0gS+ZzvmQKDENnZ/RH
+	GEuVHCXrXU4GdAI6F9Px6Xyda7lGdYQsw4E+7VALBzHsTesTIqYJ2DAykNfDVkMTyOmP0QuEwtOhg
+	IxTubc4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0y-000000050f7-1lUp;
-	Sat, 19 Dec 2026 15:06:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xew0z-000000050gj-1ZbM;
+	Sat, 19 Dec 2026 15:06:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0Y-000000050Vy-2PAt;
-	Sat, 19 Dec 2026 15:06:04 +0000
+	id 1xew0Y-000000050Vw-0ili;
+	Sat, 19 Dec 2026 15:06:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AF21860F30;
+	by sea.source.kernel.org (Postfix) with ESMTP id AE22A43724;
 	Sat, 19 Dec 2026 15:06:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797692761;
-	b=nQWYNz8HQ39GW7EV5PFWvRSsQ6guZz8M3hmrMs/ofQg/X/R/J3EoT0vLHzghyEmegaaE
-	 fOJwVHBpnmgxBxMjkpxD/IzIpQ6ul+5WuCTpRe9nW9F5jIpzVGlGIEi7WwEUUys3lDts7
-	 sgDzL7RzeT6N6ukI44K43Hc5L3rtjgAoyOS/GpJ6sn2ZIZVfvP1/UZ1Oh6zU/KqG+v3e0
-	 Jflxg21N8rQ43OoonhQihNteqrVjc1qcCi6ftSmESZjYs0lFDFUthViiKAzNFsDxOUeW/
-	 CnO0u2UrUJ9IfDXL2UdhFSNrf4EbZwKbbsHOWI/6z3f+UPfxCeS/M73+m7hBCSbQFHg==
+	b=wEbujW/DLSNlGqAU7/LVnfH3QuL9MkT0YwqEBDIGI0r10SnG18uCSeziJ/ZpuOTDIaE5
+	 G9s+Y2AJtQijlrU11sfAT5XYbA1uYIyjfCZqt/kveb3xjtBd3SObNS4MM8XUtv4zjRucW
+	 fhSLwrbrla2oklIgYpJaARrHsgfB9nvVMWCqpx9EXVTUZ1fWVst4ZJEbhmE3dP8df1Yz7
+	 wgfzquLrudpHska7jHwaiWVQqTMykNroYQTeTC6neI270EzYKCMSXYqtBl/3sBlWwIoa1
+	 FxY6+66qbT1+nIbZNIe1dPxrk9+yerLMdh+YTS7rgQChnVctx6acJU3caerKKzjz1Pg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797692761;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=;
-	b=BlQMd4Volq9JEMlSw52/hHLGGLOKX+m8/AbgNC3j94QvIOVBgz1adN86i5C8x3tKxIqs
-	 kMVayh6/fw9gEd0dM98urD08UVJC0NHPRBBg3E9IJQrMEwsdQu9HQNDPiXEc6pzw//g1m
-	 af7sOzKsL9pSKIZIADldRC1XHQUftdyNA/HqjzlEYhxHe+4TqEktzYscT+5Fj3UqVfo5W
-	 Y4BsI1aV8fRUfyP4ZLYMb3VPHGI4dXxNiDXMh9znKjjQmu8drFhWKy5ARnDI7zkkieYkb
-	 CCjBgaddYsz9Xwyy8XOZG3FYbENeut/AG7a4Wshgcx4o2NcJgjwh68oo/e7cfeUqKCQ==
+	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=;
+	b=vPFdyyk7BQiusbf2KelWnoxEC7kvFiTcBFHc3QY80w/Kqir1IWZy2ELNLW7EQOJxUghx
+	 dwUX7GoLi3hKyRN88AantFO+uhP5eDJeShwdOPK1uGvf7MBWpYoGHaNxpXIh4DxcwkP+p
+	 wruiI/LBpOI3J4uehQpPwiDR7mvOkUv+WmQS+TeM6c96B0rvJ5hiRc5bFYaO8tnG9cPUS
+	 ZUhUtw+L7Ni5ULqZuwlpDKJdlJHnRdAEY9l7GlqXaw53tV/0vt4hw5s4S9No5t1H4kWnK
+	 DR0MbHaYUOenoqbl9VI8DiznXTuYIkU8vR1m0YENONR49LQsOHitR+W072eUjECDRew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5BEBB1F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 910E61F000DD;
 	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797692761;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=;
+	bh=Qo8Ss2P87TBNoyz2fglfu/XFBX1EUAQa6JLNFCnIqrc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OwKXdDrs8R+leipLUlWuNIg3BfiYq1ULhZyUqJpdy3V/0aF2kkno78g0XOQfNYbWG
-	 MXFnraFk+0EXUYKPKSFLKElXUUwGy1JGpycQA3qPNz9ALo19b9hlcUwjkaFAkeZ/0d
-	 ssAfBpkSbRgzmc+09DybeGnrVEz6Ubyri+tsPpFTE1bg6ihfCX6iQEMglzx6NtcQCC
-	 7F4ntVEFVtywe96D6XFnC/OOZ+5unALX9h6X1vTTvP8CUf376xL1c4Em9WwrA0Gbey
-	 zTcASn62WZJdjYWPhheq798OKhUM+2R1gUBRjeIY+8Q/9UIymf27sJrpzDCM1YEDQZ
-	 a79+72N4s8SCg==
+	b=d60bRqooKkM5JnZUoY3iseYZuO0oown+2rJX8lX2MaYhcXev+ZpfEQd54AuvM2Rsf
+	 R/yiHE/nSAbbG9Ky59ATbku11gYQlmJMBxZzyukl4TZbnBDJFGL08vls3kqufhmi6p
+	 KC1NVDftLuzLs29+h/Slyo615tkHkEqq9YGBUtMuImTbZG4qtE8HNyLgk/Qx6WMwbd
+	 O3Gf9Bz4Jm++TN4pQPK8irX8mjKUnYtbYVO/hjg4vW0DVrDzV2k/YpSaYvW/BWnTN9
+	 GDN30ZiLhj5/L6uuvhQ9LpYL2rwzwMw/GwSZjN6WkXAUnRQnOJLJiiqAdsyAxNeN80
+	 y5INhE+Oj9g1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8B2F55903;
-	Sat, 19 Dec 2026 15:05:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1A93455907;
+	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
 From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:04:58 +0200
-Subject: [PATCH 2/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: add
- mt6768
+Date: Sat, 19 Dec 2026 17:04:59 +0200
+Subject: [PATCH 3/4] iio: adc: mt6577_auxadc: convert driver to modern APIs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-6768-adc-v1-2-6f05e5eb6d37@protonmail.com>
+Message-Id: <20261219-6768-adc-v1-3-6f05e5eb6d37@protonmail.com>
 References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
 In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -95,11 +94,11 @@ Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=966;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=4970;
  i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=AaXBoF77QZkuNGvn5XzDWSJw9Ye8diSKfmSAQ3lZsgY=;
- b=cYNmdGqPmXrMA7QWC+esDBtbFAWzysvyRqfY35Z3ZjXTynxXJQfmdZWuCf8p9zhSI4iNyRSbm
- UAH6bx1ol4fChpcc7X5pYmggWcOpkkJYZKAB7ag2Hi/6YKszUEQOXRJ
+ bh=rnHXFEzKqXincWJplqamo3tjms+NVkTvhfi9XV5BSI8=;
+ b=7l9WJtomcY7FzCKKdhsHbz7LeoGEKtUBF7zEMwugcYPWbkzg1QgMGIDU0ccegb4MF6sgbiw6J
+ SPpJ+OZ66MMBAntFscd60Gv29kMKBF/SshgU+m+MmnHOxxwsbIlcmOy
 X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
  pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
 X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
@@ -127,29 +126,151 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Roman Vivchar <rva333@protonmail.com>
 
-Add a compatible string for mt6768 auxadc that is compatible with
-mt6765 IP.
+This driver already partially uses devm_* APIs, except the mutex, which
+is initialized with mutex_init() and never destroyed. Replace it with
+devm_mutex_init for additional debugging features. Also replace manual
+locking with guard() macro to get rid of goto and return error in-place.
+Finally, replace &pdev->dev boilerplate with local 'dev' variable.
 
 Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 ---
- Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/iio/adc/mt6577_auxadc.c | 44 +++++++++++++++++++----------------------
+ 1 file changed, 20 insertions(+), 24 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-index 7ca7a8cdce51..a5533643ed8a 100644
---- a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-@@ -28,6 +28,10 @@ properties:
-           - mediatek,mt7622-auxadc
-           - mediatek,mt7986-auxadc
-           - mediatek,mt8173-auxadc
-+      - items:
-+          - enum:
-+              - mediatek,mt6768-auxadc
-+          - const: mediatek,mt6765-auxadc
-       - items:
-           - enum:
-               - mediatek,mt7623-auxadc
+diff --git a/drivers/iio/adc/mt6577_auxadc.c b/drivers/iio/adc/mt6577_auxadc.c
+index ecbae90ac2ed..bd856c6b8bbb 100644
+--- a/drivers/iio/adc/mt6577_auxadc.c
++++ b/drivers/iio/adc/mt6577_auxadc.c
+@@ -4,11 +4,13 @@
+  * Author: Zhiyong Tao <zhiyong.tao@mediatek.com>
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/iopoll.h>
+@@ -117,7 +119,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
+ 	reg_channel = adc_dev->reg_base + MT6577_AUXADC_DAT0 +
+ 		      chan->channel * 0x04;
+ 
+-	mutex_lock(&adc_dev->lock);
++	guard(mutex)(&adc_dev->lock);
+ 
+ 	mt6577_auxadc_mod_reg(adc_dev->reg_base + MT6577_AUXADC_CON1,
+ 			      0, 1 << chan->channel);
+@@ -131,7 +133,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
+ 		dev_err(indio_dev->dev.parent,
+ 			"wait for channel[%d] ready bit clear time out\n",
+ 			chan->channel);
+-		goto err_timeout;
++		return -ETIMEDOUT;
+ 	}
+ 
+ 	/* set bit to trigger sample */
+@@ -150,7 +152,7 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
+ 		if (ret < 0) {
+ 			dev_err(indio_dev->dev.parent,
+ 				"wait for auxadc idle time out\n");
+-			goto err_timeout;
++			return -ETIMEDOUT;
+ 		}
+ 	}
+ 
+@@ -163,21 +165,12 @@ static int mt6577_auxadc_read(struct iio_dev *indio_dev,
+ 		dev_err(indio_dev->dev.parent,
+ 			"wait for channel[%d] data ready time out\n",
+ 			chan->channel);
+-		goto err_timeout;
++		return -ETIMEDOUT;
+ 	}
+ 
+ 	/* read data */
+ 	val = readl(reg_channel) & MT6577_AUXADC_DAT_MASK;
+-
+-	mutex_unlock(&adc_dev->lock);
+-
+ 	return val;
+-
+-err_timeout:
+-
+-	mutex_unlock(&adc_dev->lock);
+-
+-	return -ETIMEDOUT;
+ }
+ 
+ static int mt6577_auxadc_read_raw(struct iio_dev *indio_dev,
+@@ -256,16 +249,17 @@ static void mt6577_power_off(void *data)
+ static int mt6577_auxadc_probe(struct platform_device *pdev)
+ {
+ 	struct mt6577_auxadc_device *adc_dev;
++	struct device *dev = &pdev->dev;
+ 	unsigned long adc_clk_rate;
+ 	struct iio_dev *indio_dev;
+ 	int ret;
+ 
+-	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*adc_dev));
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc_dev));
+ 	if (!indio_dev)
+ 		return -ENOMEM;
+ 
+ 	adc_dev = iio_priv(indio_dev);
+-	indio_dev->name = dev_name(&pdev->dev);
++	indio_dev->name = dev_name(dev);
+ 	indio_dev->info = &mt6577_auxadc_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->channels = mt6577_auxadc_iio_channels;
+@@ -273,34 +267,36 @@ static int mt6577_auxadc_probe(struct platform_device *pdev)
+ 
+ 	adc_dev->reg_base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(adc_dev->reg_base))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(adc_dev->reg_base),
++		return dev_err_probe(dev, PTR_ERR(adc_dev->reg_base),
+ 				     "failed to get auxadc base address\n");
+ 
+-	adc_dev->adc_clk = devm_clk_get_enabled(&pdev->dev, "main");
++	adc_dev->adc_clk = devm_clk_get_enabled(dev, "main");
+ 	if (IS_ERR(adc_dev->adc_clk))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(adc_dev->adc_clk),
++		return dev_err_probe(dev, PTR_ERR(adc_dev->adc_clk),
+ 				     "failed to enable auxadc clock\n");
+ 
+ 	adc_clk_rate = clk_get_rate(adc_dev->adc_clk);
+ 	if (!adc_clk_rate)
+-		return dev_err_probe(&pdev->dev, -EINVAL, "null clock rate\n");
++		return dev_err_probe(dev, -EINVAL, "null clock rate\n");
+ 
+-	adc_dev->dev_comp = device_get_match_data(&pdev->dev);
++	adc_dev->dev_comp = device_get_match_data(dev);
+ 
+-	mutex_init(&adc_dev->lock);
++	ret = devm_mutex_init(dev, &adc_dev->lock);
++	if (ret)
++		return ret;
+ 
+ 	mt6577_auxadc_mod_reg(adc_dev->reg_base + MT6577_AUXADC_MISC,
+ 			      MT6577_AUXADC_PDN_EN, 0);
+ 	mdelay(MT6577_AUXADC_POWER_READY_MS);
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	ret = devm_add_action_or_reset(&pdev->dev, mt6577_power_off, adc_dev);
++	ret = devm_add_action_or_reset(dev, mt6577_power_off, adc_dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = devm_iio_device_register(&pdev->dev, indio_dev);
++	ret = devm_iio_device_register(dev, indio_dev);
+ 	if (ret < 0)
+-		return dev_err_probe(&pdev->dev, ret, "failed to register iio device\n");
++		return dev_err_probe(dev, ret, "failed to register iio device\n");
+ 
+ 	return 0;
+ }
 
 -- 
 2.56.1
