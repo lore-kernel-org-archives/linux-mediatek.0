@@ -2,110 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135EE606A32D
-	for <linux-mediatek@archiver.kernel.org>; Fri, 18 Dec 2026 22:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34801606A32D
+	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 00:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c699LZOw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj2VaBDl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wp3zpzgF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iYXfTV45
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=; b=c699LZOwETb9KXLBGKPHwSjdv7
-	GvlguUKO4amthRD9iQO5/qa+cmPdTax1Xm/uHg06BJ7r6Gb46+i5TM3PBRaxVs/pqrZGsJHgYGTqt
-	WRvPSdRBs/vWOS9r6Q898ZkX6XfL2Pqzzj53eXo7MmhPgTRFz06y/oOq6k1ko7ElTh8GTdvPh/lUD
-	naKr9kS9PHzwiEQ6r1z7a/N1oQIy8UQQTmY5pOEYSUwtONfFmOlGE2TLZ40SWTvmSgHYCdJIEnMgI
-	TrGtphLV2LsOy/ufl0DVVYNlZpmH4uwzN7IsKuNCExFiKXX+JgECxQZbOMCmRtb2jusBFAzYJTyQg
-	ZtPO7VfQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=; b=Wp3zpzgFTC/W7U
+	6cJAXShIm9m1VKLWdgdMu6pNAzwjSaBRkJhzSySzNAyeQwuT4yuVB4AxZdIruX4HWkiOmNXgYZSoS
+	+fIdOVxUNedoTD8bDOiaFadJSsKgtzzHbJv4ppPTwDyVk9MUXgI3zdYe04JZk/Sw1A112FVsVqsDL
+	jshTPMX2RQ0cKNsCAMGDYKeD9ve5EM/YACZzZ8zT7Rh7Nfs8KypyBKVOUkgyMTLu1hqqM/cb/Le+7
+	Lg5hG/ONmjmLX/5MM/Ycg0jZqMr3qh2KXSmCArHqkykPBI0fxauykXfam4iwsi9gsvDVNUi3xcses
+	lplTVjW+T2q/YKE35TqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegh9-00000003kQA-346f;
-	Fri, 18 Dec 2026 22:44:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xei3G-00000003o0p-2aEk;
+	Sat, 19 Dec 2026 00:11:54 +0000
+Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeggb-00000003kH7-2hUH;
-	Fri, 18 Dec 2026 22:44:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5B4860D3A;
-	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797633864;
-	b=YvNYJBVQxs6e6Tmqh4+HDBRvEk1DPSyjfmGXlb2Hb5+thi2isReZq0FVmBJfEDTU+ogz
-	 fPR7pVEnVzFwm9khUUsW2Zz2zbimRaGwT60SR+9CvrLQHnQqUMYUupNW1poIIEA76txUI
-	 3eLZfQmUz4twxOqjlf9nngSTKy6sVMuLe7xMhlWGkEIP52D45IKUKEHR6TGFLBUQoQ3sX
-	 BZ81coDaV5Pa3AT5eUFSqWbDYRfSxwq+5DD5IRgRVWglF8Wi/oB+kTn11CxvuWGUksAhA
-	 dmLQDH8ExaQUIZAAMPE25dsWZYMQ3oWGyudz5+Vg67cvMtOs7wNZJQj9R4kVgK4+JpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797633864;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=;
-	b=VHfr4Z1ux7nyn9HEE4GdStwBH8xlPQRb/019JYryFUr01hKu+z1+COasG3clg/MnE1F8
-	 QLwNRBL8ZQmC0IqJ0D2qzNVlLuk0i8uNyswxi3OqGb+nZQJno3YZFe90tgDCutwxoI+v9
-	 Vbc2A7HJA8Zlj0OZ1dHSlPb1/gqJikT7EFCG8CVE44rT5Na2OKgduXl38OUZq29YG+z3x
-	 kwi60VYkNvCpz58SwKQZcN5n8KtNq0zk0HPx8IqdfOOCG9GnU66oN8K1WD3eVaWa/Z5QI
-	 ruQY7VlfbxYYovNPXCvbCmvsi+CeG2RTvaVp7nparlKixv6XMH4eMGNZP6jsohSjkFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0FE31F000DA;
-	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797633864;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sj2VaBDlmyCjNPfIdnPzRhmddt0sQYESsvduk+zW9fzLoE7fmO/EYaHLrOIAlvkIs
-	 mDKIEkzuZ7jhWwRy8KWvX1KsgdBLJ3kwUd3+Kws5xgrFz84+QP02D7/YnaAeqK8q/Y
-	 Sw4WStB49quxNT8JE4oHeuN2vnDZWfXwQ/1hoowGzlMHp1yS+qn3zGn479cgWwiuYC
-	 fR83Mv21Oa7vmiJkcF7eZSy6P4FPFtp1Vkw/cdudAgPNKsv9P1Exc09sacwosgpSML
-	 k4Bz/XJErt6kZuP7EvY+W8v6NKXQV4sfI0HsXjT/cKDgzAtAHkMq0JUtlTrHG/lmKa
-	 tCKEYvuRby+Wg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D22A554F6;
-	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 17:44:23 -0500
-Subject: [PATCH mt76 1/2] wifi: mt76: mt7921, mt7925: do not fail a ROC
- cancel
+	id 1xei3D-00000003o09-2dqE
+	for linux-mediatek@lists.infradead.org;
+	Sat, 19 Dec 2026 00:11:53 +0000
+Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-5603d476bc8so28006221cf.1
+        for <linux-mediatek@lists.infradead.org>; Fri, 18 Dec 2026 16:11:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797639110; x=1798243910; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=iYXfTV45nvi51faj3Ev/cPqiJfqYHc7GIqaxoFWcy4bz7Rj1sI51ucCG9mvlhA0cx5
+         KJg/yh9KTmuK1/lj3u1sPwDNvd7MZgc/ccTAdFxHbh4aelI0VItGsMMt8YekCrQEAfCj
+         Bi6mFW74tl2pF18ndOZ2xcNBiiJCjJahMjuuCMUy7DoFcdSXyJOwCitHoQ72t+noD4xv
+         4Je60thiW5xFk7XK6gXCZqlTsqvgQPFxAYkULPpSec3JFQ0nOZy+/Gsm3XCmNQMBXPjR
+         GVQrP8DsFLtLU9KHJjPabKIvi2bn8kkXzFrYXrS3kCgUxCT/TOTuiflhoV2/Lf2qRSz9
+         BznQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797639110; x=1798243910;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=fVkFtNVDFt2I6zBwZmadW9ZtW//ZNNkXTsm56kbmJYQnulOJjC6iYMcJ58cRr2I7pQ
+         oXI6HSWumTLlN3u8kAJMzJp6O46nQYz4kBo6c++EHtqRB3lD1Sqs8PHXo94nC/D7HDHX
+         K5BS0IQtuLlHx1Vye5CvA6UB0nH6/zj2ZILX2DBeVk80BM9jvPmn7q/lficfZ2owud4A
+         uZSew6CHJzN2/1RQGGPZFIajvNdIC6/QSdTJRjDw0bjsPWu84DOyh0JIXgX/GzpKvVQ5
+         mzJN75vsnR00uZT8pg8heTVIrhF9Js7o2WjZm3hS+7rJU8BVLpG+xXpA4HkjA4dkW1Lj
+         GPXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHl2e+Daeq+Aj8zo/3wIUZDAb4M8CdEw51WJvD6AFMqtGry6JzwjOvYpMbAI+jDRJB7roMoXhKgU2urj1DLow==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHrU/wsK0BrY7HQ7/10WfQpHNMPXSngxSpYWr8qyBVa+B3e1fE8
+	UVJ9uOCpDLbWc5j5OsWC6wx+N6Xekf0pRAO4IWR756YXDrk+a0vgwAru
+X-Gm-Gg: AZFdTZfHZEJ26LIq9woqYjmdt1b3gBvgzVXudzimmGpWnyf2FHPMh/FfAxMBX1qrhVy
+	w4r/FtHn3mKb0v+LIKPv1LAXX+sazYP6pDJVd5P2FXU66DuBr4VmimChYbgXpFeN/73C6gYIiAz
+	Kd3XJ/eBfd8H4eU77X3+nlKFvmr8gTQBnE99VBdRVJAp0E29kSa/8cfcvXDMI5Ocipb05WlUt/g
+	JMb2gi2C9timSKeDDpW+brzayIzZPc1ZO9KcDoakdns+NJJMLqqC/oYRcHzYwFijTzjh8D5RQCN
+	8LbpQEaBEoewipZ96O6ZggmPwfr/uj2FrpIrT24L9Vx1r43cSxxA/JEstG071mwLw8mSXxDL8T6
+	le2N1p8l4XESovrOQvfK9kuPyAF6BYY5cf1BADTfxCbH0G2oS4lkuzRpdJq3kRuzyl+xoQ9NTrN
+	FW+uJ0F/71rtES2kyg+PfH3uK56GtEVTMswwNeqRdBjmvAqbcMOSf7zi7MY/SZepJU8HqJEUcne
+	LxzuxaRdhiLIbGRF5zh/+TFURBwS7IF+KfYZi1nt83x5xfuWEasQ6amu8iOf11LRiuih4Yuw27Z
+	LINLADsDmIcDcsj1N5gKAykfOcVu/S2o1dCbkLbCOqT9e+bNP7zXg9XNW0eoKC5OKBc3+AjE1wM
+	8udRUEziI3iJK8GlTtpwlcdSw7FJLEoIara1Vo9Xbkf7R9uhapj8YwNVS28crTzyWFYCUUFrav7
+	gkLxKOi9YXTiffjaNNzL5+Uo7Gkj4OXMw9Js6FF3Z7
+X-Received: by 2002:a05:622a:1390:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5606a63cb90mr4014641cf.72.1797639109689;
+        Fri, 18 Dec 2026 16:11:49 -0800 (PST)
+Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm1444861cf.19.2026.12.18.16.11.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 16:11:48 -0800 (PST)
+Message-ID: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
+Date: Fri, 18 Dec 2026 19:11:47 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-8829d1e7-v1-1-caf25d4010f6@proton.me>
-References: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-In-Reply-To: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, linux-wireless@vger.kernel.org, 
- Deren Wu <deren.wu@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797633862; l=6984;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=SiUqw/AeIDe5IHnUglFWqxhts4inUFE1wkmW4qpwb0I=;
- b=tv3eu/Vlwr7zw7IiVxMmSGLETuNVUDwEejOWlZCABFkmhy4/AKrkfsyciTqSxBQd2a84k0n0s
- +RsFsPYrbWpBL0k/QMSSoXDHERkI159cNUULdNnkRGFwwNWClz4gmds
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto
+ Pad 2026 (sycamore)
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-watchdog@vger.kernel.org
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+ <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_161151_689351_A52AAF53 
+X-CRM114-Status: GOOD (  21.05  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,160 +114,80 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: hexlabsecurity@proton.me
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Hi,
 
-mt7921_cancel_remain_on_channel() and mt7925_cancel_remain_on_channel()
-drop the driver's ROC state, then return the error from the firmware
-abort command. On an error, ieee80211_cancel_roc() hits its
-WARN_ON_ONCE and keeps the ROC on its list. The driver does not report
-the end of that ROC later, so it stays there. The next scan on the
-wiphy is then deferred: it is accepted but never ends. Later scans get
--EBUSY. The ROC ends when its interface goes down, when the system
-suspends, or when a second cancel comes.
+On 12/18/26 2:52 AM, Roman Vivchar wrote:
+> Hi,
+> 
+> On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
+> 
+...
+> ...
+> 
+>> Bootloader notes:
+>> Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
+>> certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
+>> and /product_region). Because those do not describe mainline kernel
+>> hardware, they are kept out of this series and merged at test time with
+>> fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
+>> dtbo partition (details in [5]).
+> 
+> If you want to stop LK from polluting dtb (with, say, their downstream
+> properties or android cmdline parameters) you can replace it or shim
+> with uniLoader or U-Boot. It should provide better experience than dtbo.
 
-Send the abort and return 0 whatever it returns.
-mt76_cancel_remain_on_channel() always returns 0 too. A device that
-missed the abort may stay on the ROC channel until the ROC time ends.
+Thanks for the tip!
 
-Fixes: 034ae28b56f1 ("wifi: mt76: mt7921: introduce remain_on_channel support")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-The abort command fails when the bus is hung (-EIO), when a USB
-transfer fails, when the command cannot be allocated, and on mt7925
-when the firmware does not answer (-ETIMEDOUT).
+> 
+>> Testing:
+>> This tablet has no accessible UART and the minimal series has no USB or
+>> display, so the series was tested headless with a small initramfs that
+>> checks at 50 s uptime that:
+>> - all 8 CPUs are online;
+>> - systimer is the broadcast timer;
+>> - both clusters enter the PSCI idle states;
+>> - cpufreq exposes both cluster policies;
+>> - mtk-wdt is bound;
+>> - both PMUs are registered;
+>> - sysfs cache topology matches the DT.
+>> Then it reboots the (originally Android) tablet into fastboot at 70 s
+>> on pass, or later on failure. It was observed that the tablet rebooted
+>> into fastboot at 70 s confirming all checks passed (and mtk-wdt was
+>> correct or the watchdog set up by LK would have restarted the device at
+>> ~31 s).
+> 
+> That's an interesting way to test things. I wonder if simplefb works
+> for this (unless you have a command mode panel).
+[...]
 
-Run on a software model of the MT7921U (raw_gadget on dummy_hcd) under
-KASAN and lockdep. The kernel is 7.4-rc7, built from mainline at
-93204efc930b, with its own cfg80211 and mac80211. I built the mt7921u
-modules from the mt76 tree at 5b05cc15b1f4, with and without this
-patch. The model answers a ROC request with a grant event and logs
-every ROC command it gets. A modified dummy_hcd fails one transfer on
-the command endpoint with -EPROTO. The fault is armed after
-READY_ON_CHANNEL. Kprobes show that the failed transfer is the abort
-sent from the cancel op. The first value in each result is what the
-cancel returned.
+Thanks for the suggestion. The panel is in video mode so simplefb does
+work, but needs a non-upstreamable patch. LK reserves the framebuffer
+as an ordinary reserved-memory region that arm64 refuses to ioremap(),
+and LK halts if the DTB adds a nomap reserved-memory node overlapping
+its own. So there's a hack early-boot patch to read the range LK passes
+in /chosen (atag,videolfb-*) and mark it no-map before the linear map 
+is built. All of this is of course not needed when there's a display
+driver but that will come as a later series.
 
-  The abort fails. A 3000 ms ROC on 2437 MHz, and its cancel about
-  0.5 s after READY_ON_CHANNEL. Then two scans, each with a wait of
-  up to 15 s for its end. Then "ip link set <if> down", up, and a
-  third scan.
-    before:  -71, and one WARNING inside the cancel:
-               WARNING: net/mac80211/offchannel.c:759 at
-               ieee80211_cancel_roc+0x3e9/0x540 [mac80211]
-             No expiry event for the ROC. The first scan returns 0,
-             never reaches the device, and has no end event in 15 s.
-             The second scan returns -16. Taking the link down sends
-             the expiry event, 22 s after the cancel, and reports the
-             first scan as aborted. The third scan works
-    after:   0. The abort itself still fails with -71. No kernel
-             report. The expiry event comes at once. The three scans
-             return 0 and end with results
+The interesting "headless" way to test probably is a remnant from my
+frustration where LK kept halting until a specific set of things were
+in the DTB and so on, so I asked a LLM work it overnight autonomously
+by booting blind and catching the device at preloader to read the LK 
+logs, and flash a new boot image to keep trying.
 
-  The same, without this patch but with the mt7921_abort_roc() hunk
-  from [1]. That hunk returns 0 early when MT76_REMOVED is set.
-    result:  the same as before. A failed command transfer does not
-             set the flag
+In hindsight, many of these quirks probably were already known, just
+not to me :-)
 
-  The cancel sent again, without the patch. The first cancel as
-  above, a second one with the same cookie 2.5 s later, then a scan.
-    result:  -71 and the WARNING, then 0. The second cancel sends
-             nothing to the device, since the driver's ROC bit is
-             already clear. The expiry event comes, and the scan works
-
-  A cancel that works, before and after: 0, the device gets the
-  abort, the expiry event comes, no kernel report, and the next scan
-  works.
-
-Each case was run once. KASAN and lockdep print nothing in any run.
-
-What the patch gives up. A device that still works and missed the
-abort may stay on the ROC channel until the ROC time ends, while
-mac80211 treats the ROC as ended. In the "after" run, the model never
-got the abort, and the cancel still returned 0. User space also no
-longer gets the error from the cancel. User space could not use the
-error to send the abort again: without the patch, a second cancel
-returns 0 and sends no new abort, as the run above shows.
-
-By inspection, not run:
-  - On mt7921, 0 from the cancel never meant that the firmware had
-    left the channel: mt7921_mcu_abort_roc() does not wait for an
-    answer. mt7925 waits for it, and when none comes it queues a
-    chip reset.
-  - mt7925_abort_roc() also stops the driver's ROC before it sends the
-    abort, and with "cancel" set it does not report the end.
-    a5d0fd9d9799 says that a cancel gets no report "since
-    ieee80211_cancel_roc() ends the ROC itself". That holds only when
-    the op returns 0.
-  - New ROCs and off-channel frames from NL80211_CMD_FRAME also go
-    through ieee80211_start_roc_work(). While the stuck ROC is on the
-    list, they are queued behind it or merged into it.
-  - A system suspend clears the stuck ROC through
-    ieee80211_roc_purge(). A chip reset does not: mt792x does not call
-    ieee80211_restart_hw().
-
-Not tested: a real adapter, PCIe, SDIO, mt7925, what real firmware
-does after it misses the abort, a frame TX with a wait and its cancel
-(NL80211_CMD_FRAME_WAIT_CANCEL reaches the same op), and a system
-suspend. W=1 and sparse on the whole mt76 directory, mt7925
-included, print no warning with or without this patch.
-
-[1] https://lore.kernel.org/all/20260927180415.1498019-1-w.paszajew@gmail.com/
----
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 6 +++++-
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 7 ++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 2cdaeece5b36..4f33d99595c5 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -560,8 +560,12 @@ static int mt7921_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
- 
- 	phy->roc_notify = false;
-+	mt7921_abort_roc(phy, mvif);
- 
--	return mt7921_abort_roc(phy, mvif);
-+	/* The ROC state is dropped and its end is not reported later, so an
-+	 * error here would leave the ROC on mac80211's list.
-+	 */
-+	return 0;
- }
- 
- int mt7921_set_channel(struct mt76_phy *mphy)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index d422ec6dd41e..926af07fe64a 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -938,7 +938,12 @@ static int mt7925_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
- 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
- 
--	return mt7925_abort_roc(phy, &mvif->bss_conf, true);
-+	mt7925_abort_roc(phy, &mvif->bss_conf, true);
-+
-+	/* The ROC state is dropped and its end is not reported later, so an
-+	 * error here would leave the ROC on mac80211's list.
-+	 */
-+	return 0;
- }
- 
- static int mt7925_set_link_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
-
--- 
-2.56.1
-
+Best regards,
+Haipeng
 
 
