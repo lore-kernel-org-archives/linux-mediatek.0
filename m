@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333C4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC394606A334
 	for <linux-mediatek@archiver.kernel.org>; Sat, 19 Dec 2026 09:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gar3pLgC;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=oQHecChB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sVNF4yPz;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IR9hGu0f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nogojK0YKLmvuuCrLC405j26Iz811XNjZTolSrxLXxQ=; b=gar3pLgCOMEbHpPkGbxWc5W5S2
-	Gs1fW0maHjJzNhvnX5GwN64Q6sei5P72OmEtjuo/m5vkjd3seZYbfB53GeuERdiPUHskQL0LG8IrB
-	1DUv7rgv6eVDPaoB3s5l9rP9ckeyhdfwksbNGZhTCVv/qmGFNxYwt8SPwUtmbmYxWP4KEuJPpEAO3
-	MVZlVhHNjCX8GU3fvPBXiNk+pQxaHyy6EyaT2tt22Be9rHk8l+AFHWOAkf0l784O/iVBZbQKr/j4o
-	5Gmd52flQlf3dHrTeUrdsiFht8jT1CeZO63bkQWx8dkuC83/liWQJe7aGuoIvJUG1uq837QAWOkTR
-	amUBBifg==;
+	bh=O8ZxyJ7tE6bGEu4CG74/CX6ZT2rMDIPfUkXdmTQXiDI=; b=sVNF4yPzFSMfE6kAaLc/u5kcla
+	StNj0R7wYqBmREVdi9k/tVZtcv7hdNbGvIc5Z34BTpp7fLCxv1cyZQwwfvA6w3+XlSD2q8/BDNpyJ
+	a6r18aXATyYUmA2E7opcTfDe7IFQ77Q9lAymN0bJfcToBCvGqJLy3ooXHAQ9a7k3dvPPg6RPZEFtP
+	wTS/Z3TAPoZff6LJ7oz/vyLu0sQPbGO0y09CIviQ8DqvJOyVh0CddhA1sPHQ3IB8kPw99FR0tDeiR
+	bdmpx2PH19lECz0umvehvjcwe9Ipl9SAxSoshfcUq/N/T4J6P4VSCVN7eesiOkJezjRWok7yIXedP
+	jNkanw7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqqU-00000004WT4-2Puu;
-	Sat, 19 Dec 2026 09:35:18 +0000
+	id 1xeqqV-00000004WTm-0ZVN;
+	Sat, 19 Dec 2026 09:35:19 +0000
 Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqq7-00000004W6i-0lym;
+	id 1xeqq6-00000004W6b-16K2;
 	Sat, 19 Dec 2026 09:34:58 +0000
-X-UUID: 6e8f3e22fb8f11f1a36277631523a8d6-20261219
+X-UUID: 7016e1befb8f11f1a36277631523a8d6-20261219
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=nogojK0YKLmvuuCrLC405j26Iz811XNjZTolSrxLXxQ=;
-	b=oQHecChBkk4UH/NdVYE2O7IYnoG2SNchXU2ZCWmjtR2SiBnx0Gb6+RKzpivPY8yVYV/XQ9Ha67OgJADxBKgp2nk+e8mpbwz0FEgeUnvcoLiYQM3PHjAYIKJ7BhFfeYDeLoG1vFN2e26jK4i8qx64JjhYVqiIE/IRhzn4a6O8nxY=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=O8ZxyJ7tE6bGEu4CG74/CX6ZT2rMDIPfUkXdmTQXiDI=;
+	b=IR9hGu0faAMbdlf3nWNrtXF92DzVtiUVDoJSYNZxTsRu6CPygBTN2Lhnov2uHcNsEJBqDkSm1zKtbaFjphoBMPAW3GQqWuZcxbwOKSIItPJPeZ1PyyXEhgwSw+WZdMg531OzM/ourbhQLNZZh9hRfVKG/pbSo9Ap6sYJJEW3HP8=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:dd666058-953a-4ffb-b0b6-d62a66e919bd,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:d2a83bdc-09c1-43c5-b164-87187da26606,IP:0,U
 	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
 	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:2f62a354-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-META: VersionHash:d36851b,CLOUDID:6e852322-bdbe-4947-90a2-b6d10ffcbddc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6e8f3e22fb8f11f1a36277631523a8d6-20261219
+X-UUID: 7016e1befb8f11f1a36277631523a8d6-20261219
 Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2144721355; Sat, 19 Dec 2026 02:34:47 -0700
+	with ESMTP id 1457785426; Sat, 19 Dec 2026 02:34:50 -0700
 Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
  mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 17:34:45 +0800
+ 15.2.2562.56; Sat, 19 Dec 2026 17:34:48 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:43 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:47 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
@@ -77,9 +76,9 @@ To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>
 CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH v11 11/14] media: mediatek: vcodec: support 36bit iova address
-Date: Sat, 19 Dec 2026 17:34:20 +0800
-Message-ID: <20261219093423.2468448-12-kyrie.wu@mediatek.com>
+Subject: [PATCH v11 13/14] media: mediatek: decoder: fill av1 buffer size with picinfo
+Date: Sat, 19 Dec 2026 17:34:22 +0800
+Message-ID: <20261219093423.2468448-14-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
 References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
@@ -89,8 +88,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_013456_933240_EFF24409 
-X-CRM114-Status: GOOD (  11.05  )
+X-CRM114-CacheID: sfid-20261219_013456_927292_00F6E586 
+X-CRM114-Status: GOOD (  11.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,31 +109,54 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Need to set dma mask to support 36bit iova address for decoder
-hardware can use 36bit address to decode for mt8196.
+The buffer size of y and c plane has been calculated in vcp/scp,
+can fill each frame buffer size with picinfo directly.
 
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c  | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c     | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-index 25adf181c..0296b39d9 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-@@ -388,6 +388,13 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 	}
- 	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
-+	if (dev->chip_name == MTK_VDEC_MT8196) {
-+		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(36));
-+		if (ret) {
-+			dev_err(&pdev->dev, "Failed to enable 36-bit DMA: %d\n", ret);
-+			return ret;
-+		}
-+	}
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
+index b99079a66..de3dc002c 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
+@@ -1812,18 +1812,19 @@ static int vdec_av1_slice_setup_core_buffer(struct vdec_av1_slice_instance *inst
+ {
+ 	struct vb2_buffer *vb;
+ 	struct vb2_queue *vq;
+-	int w, h, plane, size;
++	int plane;
+ 	int i;
  
- 	dev->fw_handler = mtk_vcodec_fw_select(dev, DECODER, dev->fw_init);
- 	if (IS_ERR(dev->fw_handler))
+ 	plane = instance->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
+-	w = vsi->frame.uh.upscaled_width;
+-	h = vsi->frame.uh.frame_height;
+-	size = ALIGN(w, VCODEC_DEC_ALIGNED_64) * ALIGN(h, VCODEC_DEC_ALIGNED_64);
+ 
+ 	/* frame buffer */
+ 	vsi->fb.y.dma_addr = fb->base_y.dma_addr;
++
++	vsi->fb.y.size = instance->ctx->picinfo.fb_sz[0];
++	vsi->fb.c.size = instance->ctx->picinfo.fb_sz[1];
++
+ 	if (plane == 1)
+-		vsi->fb.c.dma_addr = fb->base_y.dma_addr + size;
++		vsi->fb.c.dma_addr = fb->base_y.dma_addr + vsi->fb.y.size;
+ 	else
+ 		vsi->fb.c.dma_addr = fb->base_c.dma_addr;
+ 
+@@ -1846,8 +1847,10 @@ static int vdec_av1_slice_setup_core_buffer(struct vdec_av1_slice_instance *inst
+ 		}
+ 
+ 		vref->y.dma_addr = vb2_dma_contig_plane_dma_addr(vb, 0);
++		vref->y.size = vsi->fb.y.size;
++		vref->c.size = vsi->fb.c.size;
+ 		if (plane == 1)
+-			vref->c.dma_addr = vref->y.dma_addr + size;
++			vref->c.dma_addr = vref->y.dma_addr + vsi->fb.y.size;
+ 		else
+ 			vref->c.dma_addr = vb2_dma_contig_plane_dma_addr(vb, 1);
+ 	}
 
