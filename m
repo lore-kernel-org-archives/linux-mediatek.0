@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037E260A2617
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B2460A261C
 	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sp72+9vh;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XdF5peB1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MC/bWS+b;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gUkC/Kgi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pndq4GYykSCbph5SRukGCmfA7wKolxsYqxIgXJVt/Ts=; b=Sp72+9vh4u8F+NI26cqlTX/RXY
-	2VB7iUHsePpLzeiWsFxwEhQOasEilwNJL3QT2Ez0WWPxfExIvzVevTijO54BoefqNoGbtZI0rVsK9
-	XZDD5+9BnZWsXNxNb1LT+D269FA4+R3k9SdqNKmQxV8znO1xKE+Bi0FZ7YkufSpA1hWU9f1rPmgqz
-	iFCoAP777TWEmlPH8sr30xZh/50/1lWGuhNF7xm5mW6Hp6PV5AF/WUpN+BSRCJKz3u/FPXO0JOvFJ
-	DVjSnK+KTvMY5wDsbx3nZCWf+vMX1qvApiGIE3rDx1AyxkNKPdy8YNIMnLm0jLD+kqKmSiKc+I/fK
-	kuBuNQtg==;
+	bh=qbfvr8Pg+/JN7T8AcyDFa0F46sYqJ+I0/RvZ/1M3aW4=; b=MC/bWS+bEtMkdk53P6ZoecxYwh
+	08jW0f6f2yNVy91BeX3owY79QgoKLEgC/7uqGwMTVKjHUW78DomJUR/Yx6L3xLDMNHbBpcYmjXzcG
+	8fJZRkC0hk0LRHhFsYZ+2H2drGaLR0zAOhNMVWLEqmO/fGzYT01KL9XM4yNPfk2v9IJcrghcIs1MK
+	Nhv6hhW9f8L5tmyHq2h0SO3ShIWEv2NWri7RHUKKO3QWENQTI0T4hrYO9VnVYKI0EEuK6oV1YhYD7
+	4rAX/GxHWS3M03WdCByBeR7u+tJN/F3gmEODMQDEanZxQv6HwRCm1Jz3wc3gS40znfiKYHjnmIlUW
+	MUFj880g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDiq-00000005yTY-2H17;
+	id 1xfDiq-00000005yUG-3e7x;
 	Sun, 20 Dec 2026 10:00:56 +0000
 Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDid-00000005yKv-2bLi;
+	id 1xfDie-00000005yKt-30zT;
 	Sun, 20 Dec 2026 10:00:45 +0000
-X-UUID: 3364201afc5c11f1a36277631523a8d6-20261220
+X-UUID: 386455dafc5c11f1a36277631523a8d6-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From; bh=pndq4GYykSCbph5SRukGCmfA7wKolxsYqxIgXJVt/Ts=;
-	b=XdF5peB1wtLbcJqb92Ee+qrfyd7haAGhfnCMKrm60M1Mw+mCCh0uZZqpSX+Ng/tj+5drWywRPRhSjDDA8z/clLa+fu/IfvMzP/2ckz1DWmpdtdvODlmKly1/J/Gs6aAYEC1RAZYBuCV06735DotE7hBB9d8tCjdHsVPD6CjX5kA=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=HE1m0cjrU4h3dLkvmoaw4IXo2JmLsdRiDaP+7PCR6s0=;
+	b=gUkC/KgiyviMygDnmsyh1uiR+BGmDgTEKrqRTR5IRbRBjEw9csuxyfMS86OTKRSNChil8KGqBA5In7aljsbTSH4Qn607tohkyiqwry3W1fK1ETQNV2546jFmAFhlzRZTBn/VYBLVnqLRipveO2pL1v0YFDoOSU+Y2aqKRYO/Krk=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:a48e0cc2-81b2-49fc-8483-5d7b63366e01,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:74efaa54-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:2,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
-	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.22,REQID:fa20d757-d5fc-4b82-903b-ea5da272f04f,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:50de9e5d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3364201afc5c11f1a36277631523a8d6-20261220
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+X-UUID: 386455dafc5c11f1a36277631523a8d6-20261220
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1385535188; Sun, 20 Dec 2026 03:00:35 -0700
+	with ESMTP id 994661263; Sun, 20 Dec 2026 03:00:43 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:32 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:40 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:30 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:39 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,19 +78,21 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 00/34] media: mediatek: harden stateless decoder handling
-Date: Sun, 20 Dec 2026 17:59:54 +0800
-Message-ID: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+Subject: [PATCH 05/34] media: mediatek: vcodec: validate AV1 tile DMA ranges
+Date: Sun, 20 Dec 2026 17:59:59 +0800
+Message-ID: <20261220100028.2627682-6-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020043_713342_66F1CE38 
-X-CRM114-Status: GOOD (  10.48  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261220_020044_786584_31429FA7 
+X-CRM114-Status: GOOD (  15.65  )
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,164 +103,89 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The stateless decoder uses separate LAT and CORE work and keeps firmware
-and media-request callbacks across several lifetime boundaries. This
-series validates format, geometry, and buffer inputs. It completes
-requests on CORE errors and serializes firmware callbacks with
-instance and device teardown.
+AV1 tile-group controls provide the byte offset and size of each tile.
+The decoder copies these values into the firmware tile group and uses
+them to build DMA descriptors without validating the submitted bitstream
+range or the descriptor's 32-bit bit count. Checking only the flattened
+tile index also permits out-of-range row or column values to alias a
+valid index.
 
-The main changes are in the MediaTek vcodec driver. The VCP and VPU
-provider patches synchronize unregister with callbacks. The media
-controller patches keep the callback owner alive and finish request
-bookkeeping before the driver can free its request and media device.
+Pass the submitted bitstream to tile-group setup. Validate row and column
+independently, reject empty tiles and offsets outside the bitstream, and
+compare the tile size against the remaining bytes by subtraction. Bound
+the size before converting it to the descriptor's bit count.
 
-The integration tree built and linked on arm64 with Clang 20 and W=1.
-That configuration enables VPU, SCP, and VCP firmware support.
+Perform these checks for both the original and extended firmware layouts,
+before working-buffer allocation and tile-descriptor publication.
 
-The series passed 144 hardware decoder performance cases across H.264,
-HEVC, VP9, and AV1. In CtsMediaV2TestCases, simple decode, adaptive
-playback, and both maximum concurrent-instance tests passed on each of
-the four decoders.
-
-The final results from 10 video decode CTS groups were 1,710 passed,
-0 failed, and 800 skipped by test assumptions. Two groups were rerun
-after a CTS process crash and an ADB disconnect.
-
-The 38 prerequisites are based on the public series below. Apply VCP
-remoteproc support and the decoder binding fix before MT8196 decoder
-support, followed by MT8196 encoder support and MT8189 vcodec support.
-The prerequisite-patch-id trailers identify the versions used for the
-build and integration tests. The integration versions include rebases
-and the VCP mailbox slot-count correction.
-
-MediaTek VCP remoteproc support
-  https://lore.kernel.org/all/20260427111446.22955-1-xiangzhi.tang@mediatek.com/
-MediaTek decoder binding fix
-  https://lore.kernel.org/all/20261019212431.4109371-1-robh@kernel.org/
-MT8196 decoder v11
-  https://patchwork.linuxtv.org/project/linux-media/cover/20261219093423.2468448-1-kyrie.wu@mediatek.com/
-MT8196 encoder v8
-  https://lore.kernel.org/linux-media/20260914073423.16131-1-irui.wang@mediatek.com/
-MT8189 vcodec v14
-  https://patchwork.linuxtv.org/project/linux-media/cover/20261220091337.2622229-1-kyrie.wu@mediatek.com/
-
-Changes by patch
-
- 01. Match decoder fourccs to the OUTPUT or CAPTURE queue type.
- 02. Reject busy S_FMT requests before changing decoder state.
- 03. Complete AV1 and VP9 requests on CORE errors and honor the AV1
-     completion handoff to CORE.
- 04. Recheck CAPTURE plane counts, offsets, and capacity at decode time.
- 05. Validate AV1 tile coordinates, bitstream ranges, and DMA bit counts.
- 06. Bound AV1 coded and upscaled dimensions by the CAPTURE geometry.
- 07. Check VP9 frame dimensions before LAT setup and again in CORE.
- 08. Check HEVC SPS dimensions against the configured CAPTURE geometry.
- 09. Reject VP9 references with stale dimensions or insufficient capacity.
- 10. Validate H.264 SPS macroblock and map-unit dimensions on all paths.
- 11. Clear H.264 DPB descriptors and reject missing active references.
- 12. Join CORE work before freeing queue buffers and frame data.
- 13. Drain CORE before replacing VP9 motion-vector and segmentation buffers.
- 14. Drain CORE before replacing H.264 and HEVC motion-vector buffers.
- 15. Free partial H.264 and HEVC motion-vector allocations and retry.
- 16. Clear single-core H.264 motion-vector buffers and DMA slots on failure.
- 17. Keep H.264 request completion in CORE after the LAT handoff.
- 18. Initialize stateless H.264, HEVC, and VP8 DEC_START payloads.
- 19. Validate decoder IPI acknowledgements and serialize command results
-     per decoder instance.
- 20. Protect decoder IPI contexts through callback completion.
- 21. Serialize VCP IPC callback unregister with in-flight receive callbacks.
- 22. Synchronize VPU IPI and watchdog callback unregister with execution.
- 23. Separate last-close firmware release from final provider teardown.
- 24. Unregister SCP IPIs before shutdown and retain the provider for reopen.
- 25. Remove VPU callbacks before dropping the provider at final teardown.
- 26. Validate VCP receive lengths and drain receive state on final teardown.
- 27. Serialize debugfs instance publication and removal with readers.
- 28. Keep debugfs output offsets within the allocated buffer.
- 29. Hold the debugfs lock through output sizing and traversal.
- 30. Pin the media request callback module until the free callback returns.
- 31. Finish media request bookkeeping before invoking the driver free hook.
- 32. Retain decoder state across removal and flush per-instance CORE work
-     on ordinary close.
- 33. Serialize hardware child publication and removal with parent shutdown.
- 34. Retain decoder state across media requests and media devnode release.
-
+Fixes: 2f5d0aef37c6 ("media: mediatek: vcodec: support stateless AV1 decoder")
+Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- drivers/firmware/mtk-vcp-ipc.c                     |  55 ++-
- drivers/media/mc/mc-device.c                       |   9 +-
- drivers/media/mc/mc-request.c                      |  22 +-
- .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c      | 105 +++---
- .../mediatek/vcodec/common/mtk_vcodec_dbgfs.h      |   2 +-
- .../mediatek/vcodec/common/mtk_vcodec_fw.c         |  68 +++-
- .../mediatek/vcodec/common/mtk_vcodec_fw.h         |   2 +
- .../mediatek/vcodec/common/mtk_vcodec_fw_priv.h    |   9 +
- .../mediatek/vcodec/common/mtk_vcodec_fw_scp.c     |  30 +-
- .../mediatek/vcodec/common/mtk_vcodec_fw_vcp.c     | 123 ++++---
- .../mediatek/vcodec/common/mtk_vcodec_fw_vpu.c     |  43 ++-
- .../mediatek/vcodec/decoder/mtk_vcodec_dec.c       |  43 ++-
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c   | 381 +++++++++++++--------
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h   |  22 ++
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c    | 107 +++---
- .../vcodec/decoder/mtk_vcodec_dec_stateless.c      |  36 +-
- .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c      |  29 +-
- .../vcodec/decoder/vdec/vdec_h264_req_common.c     |  16 +-
- .../vcodec/decoder/vdec/vdec_h264_req_common.h     |  18 +-
- .../vcodec/decoder/vdec/vdec_h264_req_if.c         |  24 +-
- .../vcodec/decoder/vdec/vdec_h264_req_multi_if.c   |  76 ++--
- .../vcodec/decoder/vdec/vdec_hevc_req_multi_if.c   |  23 +-
- .../mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c |   2 +-
- .../vcodec/decoder/vdec/vdec_vp9_req_lat_if.c      |  46 ++-
- .../mediatek/vcodec/decoder/vdec_msg_queue.c       |   5 +-
- .../platform/mediatek/vcodec/decoder/vdec_vpu_if.c |  89 ++++-
- .../platform/mediatek/vcodec/decoder/vdec_vpu_if.h |   5 +
- drivers/media/platform/mediatek/vpu/mtk_vpu.c      |  19 +-
- include/media/media-request.h                      |   2 +
- 29 files changed, 1017 insertions(+), 394 deletions(-)
+ .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c  | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-prerequisite-patch-id: 39595072439e69b2d244a670da45507ce8ed1cf0
-prerequisite-patch-id: fdcd031b01e7814a6397f24ed5fab98c65465c2e
-prerequisite-patch-id: dee8633604fd7528e9ebcb9de25a3e42231f1f80
-prerequisite-patch-id: f464ff9a2860b4fc07c051961e26c10047a1731d
-prerequisite-patch-id: 80c1a36957f211e414604f8cb14663279bd9da13
-prerequisite-patch-id: a4abfe16fb9cfd55e44707491259f72f50783a33
-prerequisite-patch-id: 472784c2603c63038b064dd36d867b9105a23eda
-prerequisite-patch-id: b9bb46522b73329d7f2d92a42fc028bc520c50f3
-prerequisite-patch-id: 3e9f9d5336485e4bd3be2a8726d2c2428619e286
-prerequisite-patch-id: a3018f0ed76fe3308db195cb6c3992eb0912a9c2
-prerequisite-patch-id: 051092a8424afa3002442799fb016651eb80f79f
-prerequisite-patch-id: 0053f4a078d3c5436fac542ed7d1098575ccf475
-prerequisite-patch-id: c263a79890cb2c7cc4160b723c55de905361db36
-prerequisite-patch-id: d8a3b0e7f634d02d3ef0625a9ad0d7f2fcc20b31
-prerequisite-patch-id: 2129e8aec7acd498dd7badbaa5610d03df7dc52d
-prerequisite-patch-id: 6659ecd9b8bb8c38e13edadee8fa0003362ad45c
-prerequisite-patch-id: 7d41207a5d2d040ef77700c1d8a8bfca933ce040
-prerequisite-patch-id: 1e5eb8ffad8ac92cea848342d2dec1b73683e75a
-prerequisite-patch-id: 4489e714c6a152266194fdef803ba5fb48a685c6
-prerequisite-patch-id: 341fd7d3230b150b3e17f298d1c06cfb2ad3ad5a
-prerequisite-patch-id: de717dc84d8be3c25942021a48b8c26ba714a432
-prerequisite-patch-id: 263c52d86ef675aff8c1b6c348e9ecc3ac75d7cd
-prerequisite-patch-id: 2b0b00b672f448f333e9def6b9864afc11df991a
-prerequisite-patch-id: 9fbf014b290db330f44f6702777acdef8ed5d76f
-prerequisite-patch-id: acac610274fe76d67cedcd2d9729659132ab891f
-prerequisite-patch-id: afa01b367b18eebac4bded1729931f4b1d1fc2ae
-prerequisite-patch-id: 2844bb2bbd9328add841f4b13bdbdd3c120ffa5f
-prerequisite-patch-id: e7405e261fde65f2cbe4f9d78d15fd411fb749bb
-prerequisite-patch-id: 0c447a1386c5e03b31bc0847425646109cd690c7
-prerequisite-patch-id: cc7feed0c27dfea626f7b4f52a448ba44ee42671
-prerequisite-patch-id: 63ae5551833d7cf13f82eb4e8c92ca2dc8d08da0
-prerequisite-patch-id: b5a53bd79b1c508f0030bda3ce35f9f987e78f3b
-prerequisite-patch-id: 7fdb1f5f7e1715b70ada5625f96166ded461446e
-prerequisite-patch-id: 4a7dd91d4a0739a41a071b57c440b60d063195d5
-prerequisite-patch-id: 5a545bd8b6808120991ca7cd9f3cbf26e1e881bd
-prerequisite-patch-id: 01e211eaef1150048d8c15c418b7142281395ef8
-prerequisite-patch-id: 7b9ec6a660633100a66b2db3f29ccf6f04bda933
-prerequisite-patch-id: feee24616bbb6fe1d8a38cbb8db681085a85c2a6
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
+index ccd72deb3303..289fa3cf0531 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
+@@ -4,6 +4,7 @@
+  * Author: Xiaoyong Lu <xiaoyong.lu@mediatek.com>
+  */
+ 
++#include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
+ #include <media/videobuf2-dma-contig.h>
+@@ -1424,7 +1425,8 @@ struct vdec_av1_slice_tile_group *vdec_av1_get_tile_group(struct vdec_av1_slice_
+ }
+ 
+ static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *instance,
+-					   struct vdec_av1_slice_vsi *vsi)
++					   struct vdec_av1_slice_vsi *vsi,
++					   const struct mtk_vcodec_mem *bs)
+ {
+ 	struct v4l2_ctrl_av1_tile_group_entry *ctrl_tge;
+ 	struct vdec_av1_slice_tile_group *tile_group;
+@@ -1453,13 +1455,23 @@ static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *insta
+ 	}
+ 
+ 	for (i = 0; i < tge_size; i++) {
+-		if (i != ctrl_tge[i].tile_row * vsi->frame.uh.tile.tile_cols +
++		if (ctrl_tge[i].tile_row >= tile->tile_rows ||
++		    ctrl_tge[i].tile_col >= tile->tile_cols ||
++		    i != ctrl_tge[i].tile_row * vsi->frame.uh.tile.tile_cols +
+ 		    ctrl_tge[i].tile_col) {
+ 			mtk_vdec_err(instance->ctx, "invalid tge info %d, %d %d %d\n",
+ 				     i, ctrl_tge[i].tile_row, ctrl_tge[i].tile_col,
+ 				     vsi->frame.uh.tile.tile_rows);
+ 			return -EINVAL;
+ 		}
++		if (!ctrl_tge[i].tile_size || ctrl_tge[i].tile_offset >= bs->size ||
++		    ctrl_tge[i].tile_size > bs->size - ctrl_tge[i].tile_offset ||
++		    ctrl_tge[i].tile_size > (U32_MAX >> 3)) {
++			mtk_vdec_err(instance->ctx, "invalid tile %d offset %u size %u bs size %zu\n",
++				     i, ctrl_tge[i].tile_offset, ctrl_tge[i].tile_size,
++				     bs->size);
++			return -EINVAL;
++		}
+ 		tile_group->tile_size[i] = ctrl_tge[i].tile_size;
+ 		tile_group->tile_start_offset[i] = ctrl_tge[i].tile_offset;
+ 	}
+@@ -1789,7 +1801,7 @@ static int vdec_av1_slice_setup_lat(struct vdec_av1_slice_instance *instance,
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = vdec_av1_slice_setup_tile_group(instance, vsi);
++	ret = vdec_av1_slice_setup_tile_group(instance, vsi, bs);
+ 	if (ret)
+ 		return ret;
+ 
 
