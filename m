@@ -2,97 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87E6606A32F
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6606606A333
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 11:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hbQL97Gs;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=u+jAQy9O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OJtnPlgW;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKlU9p/t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L+mX2Xl8KIUgRAXYE8a+93Grhu/SF3w3ya8Cg+VLsQ8=; b=hbQL97Gset1G97Z0lh8LBNXu3p
-	8n0h1OHduXyEPCedPvmdlxXGGR1H84zo+BiUlEzLxJ0tS9utKdWFuTYOMq6Cj2Ynv+NcqqumDeBC5
-	+HEQDbFtwzfXlS3fYftXvJQp4WUUL37fOQ2ROfQ0u6DowBqTvUVpSSDtK0s67/lthbAT7AOJQPftw
-	ojDGLhS64a5N0AXSSAREzPO8cfSiplmKRUt0HbQcc8HlQ3bZoXs0NwmVQtjawZqxy0LmqZQzF/i6q
-	PTcSdx82U0y+SQrq5cY0HGzZtVy6aXTKe1Z6QC3h0xsNJyBFRVYtkEtmd+ShxUMXqeNAxPXbqf/6f
-	O9izESNA==;
+	bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=; b=OJtnPlgWb8vm7nHA08J8NZzoqR
+	MT6YNPZmbUwi6nzcERJGrHDP4mRWtNefm5DMoOdO8Q5fSlhO5G1yVhGpIGCXo4b8nK+F1NGHr6xCJ
+	5X7G4Md0rNAUe+UelIxgqpWSGzIFZ9MYKFJnD8IIj/1oAVhhFXGWNl/FPJ1Ae4vbs/1zoU93ZdB/o
+	S51vp6dy4+ry46fvWVvGxj+8yilzbeGTwCyKxvaCRufAtM5xIOn+qKlCFvXixxMGzOMd10SBc5ndN
+	OEzvDtV/ASyKPvAH1dW/o3DPZYdbP/8zjU99FAVcOTSFnhjYrUBxZTe3ci7f9qUmqLH2hFOQGQmzQ
+	C2C+hiqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDyJ-000000062VD-2FgD;
-	Sun, 20 Dec 2026 10:16:55 +0000
-Received: from [216.200.240.185] (helo=mailgw02.mediatek.com)
+	id 1xfEm1-000000066V5-1nLC;
+	Sun, 20 Dec 2026 11:08:17 +0000
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDy7-000000062FP-3R66;
-	Sun, 20 Dec 2026 10:16:45 +0000
-X-UUID: 4af37ff0fc5c11f1a170bf5142e12a73-20261220
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=L+mX2Xl8KIUgRAXYE8a+93Grhu/SF3w3ya8Cg+VLsQ8=;
-	b=u+jAQy9OV1dt70XY7CiF90WqVNOHkfoaL8q5vZti0QUGEy6NtgXdSgemzJp9sookFY8DmvZH9PG6O0lmtIkuCsox0oTHqqdtnL+I76gwbPGnsvvhhHmxQHy+deIniSjTcM5LqgKeulL4gmu3WVdBYTB6KtCT8wPHHs+17sMf4OA=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:069fbf9e-8aec-450b-b97f-5821a069d74d,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:-50
-X-CID-META: VersionHash:d36851b,CLOUDID:7d172b22-bdbe-4947-90a2-b6d10ffcbddc,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
-	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4af37ff0fc5c11f1a170bf5142e12a73-20261220
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 142078515; Sun, 20 Dec 2026 03:01:14 -0700
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:11 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:10 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
-	<sakari.ailus@linux.intel.com>, Laurent Pinchart
-	<laurent.pinchart@ideasonboard.com>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
-	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>, Houlong Wei
-	<houlong.wei@mediatek.com>, Nathan Chancellor <nathan@kernel.org>, "Nick
- Desaulniers" <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>, "Hans
- Verkuil" <hverkuil+cisco@kernel.org>, Sebastian Fricke
-	<sebastian.fricke@collabora.com>, Guangshuo Li <lgs201920130244@gmail.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>, Haoxiang Li
-	<lihaoxiang@isrc.iscas.ac.cn>, Qianfeng Rong <rongqianfeng@vivo.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>, Alexandre Courbot
-	<acourbot@chromium.org>, Xiaoyong Lu <xiaoyong.lu@mediatek.com>, George Sun
-	<george.sun@mediatek.com>, <linux-remoteproc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
-	<llvm@lists.linux.dev>
-Subject: [PATCH 23/34] media: mediatek: vcodec: separate runtime firmware release from final teardown
-Date: Sun, 20 Dec 2026 18:00:17 +0800
-Message-ID: <20261220100028.2627682-24-kyrie.wu@mediatek.com>
+	id 1xfEly-000000066UD-2vNx
+	for linux-mediatek@lists.infradead.org;
+	Sun, 20 Dec 2026 11:08:16 +0000
+Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b95ca1837dso1535671a91.3
+        for <linux-mediatek@lists.infradead.org>; Sun, 20 Dec 2026 03:08:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797764894; x=1798369694; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=;
+        b=KKlU9p/tDGy3YvbOK6dPMk/vrptJqJFFZ+7iN6L5jdOObYPJpUWRANuy6HGBqoQwHz
+         TitXLvHgtkrr8TaMjr4aw+VPW6UQUP6MUBdLcMUNQSuiaq/WX3V6Ryn7Ivs+2PeDSL0v
+         5TNChYl74jLebtVI9Z4WuxVVmqxYiWp5x0VIM5LtP0Y7UIe8N731A+7VL/Kw/riGKwFq
+         yshYTanyPBV9AKgnW3WzHXfj+NHf9md4o/MAAMFaGiLxAwmC3k7Y0RaaGRgTt39Xrsz8
+         wEmnK0OzftnliNBxxMHGUBGcwTpk8I/4cj+wdklLbuqp/u3k8FTaHztJocHV2iKwP984
+         a/pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797764894; x=1798369694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=;
+        b=1gKRr0pwgLLQqgDu3b359fOYx4Cy3N1bE3VbXc+NgvKl60viRYEaiZkMMMit2Kecyv
+         SV3lBTOUiksiB9hXTJZnLWdFWv0UEHkaUKugribJu56zFSpt1wOrFHHn03lGJ40aKKMs
+         k8yhT5NV1+lM3ARo58/19CUygh8vwVjnKJlG/JoSEqlG64EWL/LRG+Two/4iEtB1kFWZ
+         h8HOycZvrPhQAjDWVMcYV7vjPdB3ONWV/+onWEcO5srxX1/mvbwJurNdfjfVspYIgvi3
+         U7WreU2yqmJI6aNJ4IsSxkRwfVTSDcdlDZ/cyTPzetGdgw7s4erepqrrIQSsfezkD+rB
+         aKtw==
+X-Forwarded-Encrypted: i=1; AL+hErFBRvhwPWFjpa6/q4sgxJB2nKDqumu+bdTgrj6pQ5BHDqleI0rSwbYCo+OqIoHqvO0OMST+Zzh+cl7JhBj5UA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGg/M2o5XVndui7Pm08ehUFT/nOSvBPV/1gP//zJFgjo+9Jwpw5
+	nDL6vjBE7irTMa9vpF+uMOoPZW/LkQlDAz94K95UM7v7i7RML+p0jq0LlbVIOI6paXwz6w==
+X-Gm-Gg: AZFdTZdegyAT32Cl2oxmKV17TIv8Wvv8jFM9xwl2K5uaROOj6leKLc8N/2MaltpLIaU
+	m7U+7gWEc0M7YlpyKS1XpXycD+T3YTt1bKEuWba7+amIloqNZgSrrHLF2suUSUkgiHFzZ7FqvR3
+	t9Mvwg4rFJdr9UM+2uJjXPgHal8+Kgb30Y37jrw9zEftACq2DKho3DicOu4//zTe/1+GItMhasd
+	vWtnwdvfgpQlBWe1yZ2PbNbMThQu2YzUgGIUhsHhMSZxgX9m0xeEKJA4/13NxD4+lQU3as/zacw
+	UqoJuUkRq+A3fZg47HIyU100FBfiBQZii+vKGUsSPa3d+PDJ8lpWnEap+KITfV227RAMpT4pQy/
+	RnQI4V3MoW4pDgp3T3VKOW0AHMBteN1h/ezAj11iMYFFRL26WbUA/wsgYTWbyd4983Gudg+fVT6
+	FVId3Z2jtJ94WhYMavvRjZ3+3qLyQSxDLROyUk3tuQSnTYtXDWWuUhYsqBBnuM5EHDx8GVYokAx
+	RHJvrQyK5Z3YL0RJF+YqOCwna3LABpAoi1prdi6Ba4akZSwiwacFmRJ6Vd0baPS0pmXS0ArY9jq
+	WSWxjDKO8DYZ1yCLbaCPBGhp1y/tMovVMPlBQgQwxL61xLBf/CrWBtnVwG1vCw==
+X-Received: by 2002:a17:90b:2804:b0:3b9:ba79:fcd0 with SMTP id 98e67ed59e1d1-3b9ba7a017dmr2329503a91.15.1797764893615;
+        Sun, 20 Dec 2026 03:08:13 -0800 (PST)
+Received: from localhost ([47.82.67.168])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm6482141a91.6.2026.12.20.03.08.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:08:13 -0800 (PST)
+From: Guangshuo Li <lgs201920130244@gmail.com>
+To: nicolas.dufresne@collabora.com,
+	tiffany.lin@mediatek.com,
+	andrew-ct.chen@mediatek.com,
+	yunfei.dong@mediatek.com,
+	mchehab@kernel.org
+Cc: hverkuil+cisco@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-media@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2] media: mediatek: vcodec: fix decoder child device leaks
+Date: Sun, 20 Dec 2026 19:08:04 +0800
+Message-ID: <20261220110804.47045-1-lgs201920130244@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
-References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_021643_877513_4EE08E8F 
-X-CRM114-Status: GOOD (  19.73  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20261220_030814_791750_83E7FB5C 
+X-CRM114-Status: GOOD (  10.41  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,214 +108,76 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Separate decoder last-context runtime release from final firmware provider
-teardown. Preserve the existing final-release API and firmware-selection
-callback while adding an optional runtime operation for adapters.
+mtk_vcodec_probe() populates decoder hardware child platform devices via
+of_platform_populate() when dev->vdec_pdata->is_subdev_supported is set,
+but neither the probe error path (err_reg_cont) nor
+mtk_vcodec_dec_remove() calls of_platform_depopulate().
 
-Track successful decoder loads, skip duplicate loads while legacy adapters
-retain firmware, and reject operations after final teardown. Record
-successfully registered IPI IDs for adapter cleanup. Use runtime release
-after the last decoder context closes and final teardown on probe unwind
-and device removal.
+If a later probe step such as video_register_device() or media
+controller registration fails, or when the parent decoder driver is
+removed, the child platform devices remain registered with
+subdev_dev->main_dev pointing to the torn-down parent state.
 
-Adapters without the new operations retain their previous final-release
-behavior until their follow-up patches add balanced runtime cleanup.
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Call of_platform_depopulate() in err_reg_cont after destroying
+decode_workqueue, and in mtk_vcodec_dec_remove() after destroying the
+workqueues and unregistering the media and V4L2 devices so no queued
+decode work or open file handle can access the child subdevices during
+teardown.
+
+Fixes: c05bada35f01 ("media: mtk-vcodec: Add to support multi hardware decode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
 ---
- .../mediatek/vcodec/common/mtk_vcodec_fw.c    | 68 +++++++++++++++++--
- .../mediatek/vcodec/common/mtk_vcodec_fw.h    |  2 +
- .../vcodec/common/mtk_vcodec_fw_priv.h        |  9 +++
- .../vcodec/decoder/mtk_vcodec_dec_drv.c       |  6 +-
- 4 files changed, 79 insertions(+), 6 deletions(-)
+Changes in v2:
+  - Rebase onto mainline after commit ceb6e96122e1 ("media: mediatek:
+    vcodec: destroy core workqueue on remove").
+  - Keep destroy_workqueue() first in mtk_vcodec_dec_remove() (and
+    before of_platform_depopulate() in err_reg_cont) as requested by
+    Nicolas Dufresne, depopulating the child subdevices after V4L2
+    unregistration.
+  - Compile-tested with W=1 (CONFIG_VIDEO_MEDIATEK_VCODEC=m); not tested
+    on MediaTek hardware.
+  - Link to v1: https://lore.kernel.org/linux-media/20260921090808.336112-1-lgs201920130244@gmail.com/
 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
-index 962fb2a776f9..7eda25ee04fa 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
-@@ -21,6 +21,8 @@ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_get_ipi);
- struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw_use,
- 					   mtk_vcodec_fw_init_func fw_init)
- {
-+	struct mtk_vcodec_fw *fw;
-+
- 	if (!fw_init)
- 		return ERR_PTR(-EINVAL);
- 
-@@ -29,19 +31,63 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	return fw_init(priv, fw_use);
-+	fw = fw_init(priv, fw_use);
-+	if (!IS_ERR(fw))
-+		fw->fw_use = fw_use;
-+	return fw;
- }
- EXPORT_SYMBOL_GPL(mtk_vcodec_fw_select);
- 
-+void mtk_vcodec_fw_runtime_release(struct mtk_vcodec_fw *fw)
-+{
-+	if (IS_ERR_OR_NULL(fw) || fw->deinitialized ||
-+	    fw->fw_use != DECODER || !fw->loaded)
-+		return;
-+
-+	/* Legacy adapters retain firmware until their final release. */
-+	if (!fw->ops->runtime_release)
-+		return;
-+
-+	fw->ops->runtime_release(fw);
-+	fw->loaded = false;
-+}
-+EXPORT_SYMBOL_GPL(mtk_vcodec_fw_runtime_release);
-+
-+void mtk_vcodec_fw_deinit(struct mtk_vcodec_fw *fw)
-+{
-+	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
-+		return;
-+
-+	if (fw->ops->deinit) {
-+		fw->ops->deinit(fw);
-+	} else {
-+		mtk_vcodec_fw_runtime_release(fw);
-+		fw->ops->release(fw);
-+	}
-+	fw->loaded = false;
-+	fw->deinitialized = true;
-+}
-+EXPORT_SYMBOL_GPL(mtk_vcodec_fw_deinit);
-+
- void mtk_vcodec_fw_release(struct mtk_vcodec_fw *fw)
- {
--	fw->ops->release(fw);
-+	mtk_vcodec_fw_deinit(fw);
- }
- EXPORT_SYMBOL_GPL(mtk_vcodec_fw_release);
- 
- int mtk_vcodec_fw_load_firmware(struct mtk_vcodec_fw *fw)
- {
--	return fw->ops->load_firmware(fw);
-+	int ret;
-+
-+	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
-+		return -ENODEV;
-+	if (fw->fw_use == DECODER && fw->loaded)
-+		return 0;
-+
-+	ret = fw->ops->load_firmware(fw);
-+	if (!ret)
-+		fw->loaded = true;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(mtk_vcodec_fw_load_firmware);
- 
-@@ -67,7 +113,21 @@ int mtk_vcodec_fw_ipi_register(struct mtk_vcodec_fw *fw, int id,
- 			       mtk_vcodec_ipi_handler handler,
- 			       const char *name, void *priv)
- {
--	return fw->ops->ipi_register(fw, id, handler, name, priv);
-+	int ret;
-+
-+	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
-+		return -ENODEV;
-+	if (id < 0 || id >= MTK_VCODEC_MAX_IPIS)
-+		return -EINVAL;
-+
-+	ret = fw->ops->ipi_register(fw, id, handler, name, priv);
-+	if (!ret) {
-+		if (handler)
-+			set_bit(id, fw->registered_ipis);
-+		else
-+			clear_bit(id, fw->registered_ipis);
-+	}
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(mtk_vcodec_fw_ipi_register);
- 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
-index 7428b5d6fe3c..4e4abdc9e3a0 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
-@@ -32,6 +32,8 @@ typedef void (*mtk_vcodec_ipi_handler) (void *data,
- struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw_use,
- 					   mtk_vcodec_fw_init_func fw_init);
- void mtk_vcodec_fw_release(struct mtk_vcodec_fw *fw);
-+void mtk_vcodec_fw_runtime_release(struct mtk_vcodec_fw *fw);
-+void mtk_vcodec_fw_deinit(struct mtk_vcodec_fw *fw);
- 
- int mtk_vcodec_fw_load_firmware(struct mtk_vcodec_fw *fw);
- unsigned int mtk_vcodec_fw_get_vdec_capa(struct mtk_vcodec_fw *fw);
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
-index 710c83c871f4..8a0a778f88b6 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
-@@ -3,7 +3,11 @@
- #ifndef _MTK_VCODEC_FW_PRIV_H_
- #define _MTK_VCODEC_FW_PRIV_H_
- 
-+#include <linux/bitmap.h>
-+
- #include "mtk_vcodec_fw.h"
-+
-+#define MTK_VCODEC_MAX_IPIS 64
- #include "mtk_vcodec_fw_vcp.h"
- 
- struct mtk_vcodec_dec_dev;
-@@ -16,6 +20,9 @@ struct mtk_vcodec_fw {
- 	struct mtk_scp *scp;
- 	struct mtk_vcp *vcp;
- 	enum mtk_vcodec_fw_use fw_use;
-+	bool loaded;
-+	bool deinitialized;
-+	DECLARE_BITMAP(registered_ipis, MTK_VCODEC_MAX_IPIS);
- };
- 
- struct mtk_vcodec_fw_ops {
-@@ -29,6 +36,8 @@ struct mtk_vcodec_fw_ops {
- 	int (*ipi_send)(struct mtk_vcodec_fw *fw, int id, void *buf,
- 			unsigned int len, unsigned int wait);
- 	void (*release)(struct mtk_vcodec_fw *fw);
-+	void (*runtime_release)(struct mtk_vcodec_fw *fw);
-+	void (*deinit)(struct mtk_vcodec_fw *fw);
- 	struct device *(*get_fw_dev)(struct mtk_vcodec_fw *fw);
- };
- 
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c   | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
 diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-index 83f7cd19cead..c18ea95595b5 100644
+index 426d060d937c..9ba38ef3982f 100644
 --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
 +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-@@ -317,6 +317,8 @@ static int fops_vcodec_release(struct file *file)
- 	spin_lock_irqsave(&dev->dev_ctx_lock, flags);
- 	list_del_init(&ctx->list);
- 	spin_unlock_irqrestore(&dev->dev_ctx_lock, flags);
-+	if (list_empty(&dev->ctx_list))
-+		mtk_vcodec_fw_runtime_release(dev->fw_handler);
- 	kfree(ctx);
- 	mutex_unlock(&dev->dev_mutex);
- 	return 0;
-@@ -508,7 +510,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 	if (!dev->vdec_pdata->is_subdev_supported)
- 		pm_runtime_disable(dev->pm.dev);
- err_dec_pm:
--	mtk_vcodec_fw_release(dev->fw_handler);
-+	mtk_vcodec_fw_deinit(dev->fw_handler);
- 	return ret;
- }
+@@ -520,6 +520,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	if (dev->vdec_pdata->uses_stateless_api)
+ 		media_device_cleanup(&dev->mdev_dec);
+ 	destroy_workqueue(dev->decode_workqueue);
++	if (dev->vdec_pdata->is_subdev_supported)
++		of_platform_depopulate(&pdev->dev);
+ err_event_workq:
+ 	v4l2_m2m_release(dev->m2m_dev_dec);
+ err_dec_alloc:
+@@ -587,7 +589,9 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
  
-@@ -574,7 +576,7 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
+ 	mtk_vcodec_dbgfs_deinit(&dev->dbgfs);
  	v4l2_device_unregister(&dev->v4l2_dev);
- 	if (!dev->vdec_pdata->is_subdev_supported)
+-	if (!dev->vdec_pdata->is_subdev_supported)
++	if (dev->vdec_pdata->is_subdev_supported)
++		of_platform_depopulate(&pdev->dev);
++	else
  		pm_runtime_disable(dev->pm.dev);
--	mtk_vcodec_fw_release(dev->fw_handler);
-+	mtk_vcodec_fw_deinit(dev->fw_handler);
+ 	mtk_vcodec_fw_release(dev->fw_handler);
  }
- 
- static struct platform_driver mtk_vcodec_dec_driver = {
+
+base-commit: d89e1d186ec9271bf78e62771779e9fc03bf0fc3
+-- 
+2.43.0
+
 
