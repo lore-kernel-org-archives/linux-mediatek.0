@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDCA60A2625
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09805606B46D
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0wMgwar7;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=imDnWwm4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ONX/ixCX;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=OBVg5F7S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z99mYxLbyTpYMK4VG5lpYLC+YmWB8BXhm79twyf0Ai8=; b=0wMgwar7yF9r7STUzoDD1qtUuB
-	H8HFnxZoQLHbWLYokIAP4cTcitHUC3iQ7AtsTt1OKnHp3XuzlzGWaBd1YUv1BlCX5I6p/WYfPq18B
-	CvU6rmn0hEmhZCq73So9hQRFOulgDMZSOt/4+2UiwL4YXFcNtOC/aRVXGu7t1Iaqk+JzD7xXFaHMv
-	3pB5afX0RIB/c/nqjifh8deGL15ynN0D88MOp2EgDoGysUc7c326Z3tuWX6BHw4Hjb9uVteSba7/c
-	4kXKIIDDoBL0jgqEqhhMXQsdhQDIFXVFLc/fiRgeTiV/LnQudfEEhGY5MQZxj73AvAiL0Z0P4ilp5
-	1EDSQWcA==;
+	bh=iSBOJbateGhNyM5+ictllJ+CY1pVqMLu8BfxjZK2EV8=; b=ONX/ixCXkgPWxXwQQXmS5suqYZ
+	090Zhno2Hx3bYoM2dY3CWGquH9CrHEyFGg1Nl2TTH6qKZMKngNwbJf6m+XInioa/zW2o3IUy7miR/
+	IT6I4lG6+OM1Nw7dkmBuozmCg7zmvN3h/sp/TP/6LrhVmDll8u3pvoBNdN7pXdYbS6XtlE4cuzTnP
+	BMR7yGyJdpLUIDwY8jwyrvrt/H+u2SujPkqydjs4Z1xS5MblIB+GcbZ/ynLJLePp3zK1TRu6OjEc+
+	m6GtYeHSLoipjhWjuFnGJ58BXKSJKUAAMr2/gjmQ8k86Rs+4QxQ29HyJB893X4kiOuteL2y8jzJi4
+	aOBws3jA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDjU-00000005zRH-0q8I;
-	Sun, 20 Dec 2026 10:01:36 +0000
+	id 1xfDjc-00000005zZF-2k0p;
+	Sun, 20 Dec 2026 10:01:44 +0000
 Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDiu-00000005yd9-2cdc;
-	Sun, 20 Dec 2026 10:01:03 +0000
-X-UUID: 3fb1ba08fc5c11f1a170bf5142e12a73-20261220
+	id 1xfDiv-00000005yaM-1VIe;
+	Sun, 20 Dec 2026 10:01:04 +0000
+X-UUID: 3fc8439afc5c11f1a170bf5142e12a73-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=z99mYxLbyTpYMK4VG5lpYLC+YmWB8BXhm79twyf0Ai8=;
-	b=imDnWwm4ePifY2F4yqdOpGwUwVcOL2KiEuVAMMW+LffiPzkoSAljJ41GXC/ax1y0hdlOo8zTlKAhS0q6iEypYi7AomaQx51ciazNkWM7DhkcVkqdxzM5ZlUyq32ZYauskiASYWsjCBp2TCQ2TP3yu5zgcqkeLpBZr+f325l4l4w=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=iSBOJbateGhNyM5+ictllJ+CY1pVqMLu8BfxjZK2EV8=;
+	b=OBVg5F7STzPTHFiTTvF5yMkIW75stqKRqYWRCJulIX/FLU8L7wlPe3sXWeKec8iMeytaB/R39pv6hZHHhW81/n9Vk0JLZGEhRac6ofC9ugph3StnozwHxJ1pb2hV0Ydv24+AagrRSMVYi6HmsUc4KH7BTcDH5UFwmYPHnNe2Ork=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:4906cb4d-ddba-4f2f-8d8c-6abd793dcd26,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:3bf0aa54-9102-4070-9a67-1b2d072c6e82,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:56f520f7-8cda-42a6-99af-672443a50883,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:-30
+X-CID-META: VersionHash:d36851b,CLOUDID:ca162b22-bdbe-4947-90a2-b6d10ffcbddc,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3fb1ba08fc5c11f1a170bf5142e12a73-20261220
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+X-UUID: 3fc8439afc5c11f1a170bf5142e12a73-20261220
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1527638175; Sun, 20 Dec 2026 03:00:56 -0700
+	with ESMTP id 1306101691; Sun, 20 Dec 2026 03:00:56 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:53 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:54 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:51 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:53 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,9 +78,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 12/34] media: mediatek: vcodec: join CORE work before freeing queue buffers
-Date: Sun, 20 Dec 2026 18:00:06 +0800
-Message-ID: <20261220100028.2627682-13-kyrie.wu@mediatek.com>
+Subject: [PATCH 13/34] media: mediatek: vcodec: drain CORE before VP9 buffer reallocation
+Date: Sun, 20 Dec 2026 18:00:07 +0800
+Message-ID: <20261220100028.2627682-14-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -90,8 +90,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020100_868860_05B7375F 
-X-CRM114-Status: GOOD (  10.92  )
+X-CRM114-CacheID: sfid-20261220_020101_494699_6BCBDC06 
+X-CRM114-Status: GOOD (  11.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,43 +111,33 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Join initialized CORE work before releasing queue DMA buffers and per-frame
-private data. Checking wdma_addr.size after its destructor clears it can
-skip synchronization while CORE still accesses released memory.
+Drain pending CORE work before reallocating VP9 motion-vector and
+segmentation buffers when the resolution level changes. CORE can otherwise
+retain DMA references to storage freed by LAT.
 
-Move cancel_work_sync ahead of every buffer destructor, retaining the
-existing initialization guard. Queue initialization installs core_work
-before allocating wdma_addr. Allocation failure clears the size guard.
-Extracted destructor tests cover full and partial initialization and
-synchronization before frees.
+Use the existing LAT-buffer drain only on LAT architectures with an
+initialized message queue. Preserve single-core behavior and avoid a drain
+when the resolution level is unchanged.
 
-Fixes: b199fe46f35c ("media: mtk-vcodec: Add msg queue feature for lat and core architecture")
+Fixes: 5d418351ca8f ("media: mediatek: vcodec: support stateless VP9 decoding")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../media/platform/mediatek/vcodec/decoder/vdec_msg_queue.c  | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c        | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_msg_queue.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec_msg_queue.c
-index f283c4703dc6..52d911cfcc23 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_msg_queue.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_msg_queue.c
-@@ -205,6 +205,9 @@ void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
- 	struct mtk_vcodec_mem *mem;
- 	int i;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+index 818366f6d282..86bb26847b07 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+@@ -596,6 +596,10 @@ static int vdec_vp9_slice_alloc_working_buffer(struct vdec_vp9_slice_instance *i
+ 	 * use released buffers
+ 	 */
  
-+	if (msg_queue->wdma_addr.size)
-+		cancel_work_sync(&msg_queue->core_work);
++	if (IS_VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) &&
++	    ctx->msg_queue.wdma_addr.size)
++		vdec_msg_queue_wait_lat_buf_full(&ctx->msg_queue);
 +
- 	mem = &msg_queue->wdma_addr;
- 	if (mem->va)
- 		mtk_vcodec_mem_free(ctx, mem);
-@@ -231,8 +234,6 @@ void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
- 		lat_buf->private_data = NULL;
- 	}
- 
--	if (msg_queue->wdma_addr.size)
--		cancel_work_sync(&msg_queue->core_work);
- }
- 
- static void vdec_msg_queue_core_work(struct work_struct *work)
+ 	size = (max_sb_w * max_sb_h + 2) * 576;
+ 	for (i = 0; i < 2; i++) {
+ 		if (instance->mv[i].va)
 
