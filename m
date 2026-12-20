@@ -2,67 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A0B606A31A
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 07:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3EF606A31A
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 09:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m9zJ76Ag;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzSA4fHV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RoifI52v;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=FEiBYWOC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EF4xkx6mScwbqalSZwuHkn1nGM68NDOMOCqIf6fk5Fk=; b=m9zJ76Agv0PF9eESYucKRkSY5P
-	4aAkqonW+r8ZDDDVbqdgaUHtpTAMRkxvPcfxA/ZBkKUVGZPAAGuHR4RRZjIiKHvgsaDkaHA3bPtji
-	+LbpLbOoN5XN/2KNjUYMmRurAGEq7fS4WU/jll7c+8mT8X1n7bktD5xrhnUGtx1Yl0eTVBgH7X/N5
-	+NzCFXH3J6AyfDdpII/ag5CykyKlFPK8yRxYqYyF6Xz604NfSL+CXqFDatoRPQ+l7Fj3iq3S6zywB
-	mujGsvV3IgDPEQOkNZaMYvutZzm20tFnepeGoxh3eMWNYjpLzdayQJcQK04VilCSosIKLS3gtN+MD
-	J4H1cY8Q==;
+	bh=X93diLv1qjuAMZncao+c3IHgQbWD/6WvY0CjepwpINQ=; b=RoifI52varW7M8H20yiscH0hWp
+	KpiggtcR5IRi2Ei8AsmANyVYvXTjLUcQEGiYbDhobAQhinfcqHdQ6Q1Vr27xpkh4sh3ibCuYipG8t
+	bR2oQkyyw8gFAvE/uXYDRTRG8yDIhklWTyjilSb2ho52uWvjpOj6YkbIcjMcyBL55n9cPo87eHtoc
+	YkrU9J+SdJLGOu3C6rFDisYfuaJztJLLE/SIQ6Ds4lozZYoTPyfWi/EQxWpHHqByDPsCOKtQNwsg8
+	tnjNE8Ry/syF0HTTUADTKkhE3Jw9m+DB0wTGfAt9Mu/DSQAT23GV/vP4lHIwZ+LOCNXI6kYM5k7YU
+	u9aVyrzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBhI-00000005pO1-2Anc;
-	Sun, 20 Dec 2026 07:51:12 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfCzH-00000005uU8-16Qp;
+	Sun, 20 Dec 2026 09:13:51 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBgh-00000005p7N-1ke6;
-	Sun, 20 Dec 2026 07:50:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D33584397B;
-	Sun, 20 Dec 2026 07:50:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FA71F000D9;
-	Sun, 20 Dec 2026 07:50:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797753034;
-	bh=EF4xkx6mScwbqalSZwuHkn1nGM68NDOMOCqIf6fk5Fk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bzSA4fHVEbMHmtq2HR8SupwrT+kDxeUm9hXNyCzp9/Yq+Q7u08It0zqQnky1PWtac
-	 +eD/G6e95AtVRmDBn6TZluihGWDnqEfVmsgWRlIS7G7bC5XCQmwkDDhECmk/SnRFDc
-	 vTWiTKSmgrFQFSqJ2QTjP/YOn9Afeu7DGqtyu2qRM5FvT1M3oPI1NU0J0YZRJYP3+r
-	 0y8RtzwIvqowliR2EQDd2zo7YoTNO4718YdgzUVZpDRiJHrotvN2+52bZWwSa7NxEu
-	 BN/qj7OvPYCoewDWWSCNMSSjNddAD7Je22+lEw6gAvxmGcwUtLjNXtv07ZwrWMbLfE
-	 avNotY5f2PeiQ==
-Subject: Re: [PATCH net-next v8 7/7] net: phy: mediatek: add calibration logic
- for AN7583
-From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
- linux@armlinux.org.uk, daniel@makrotopia.org, dqfext@gmail.com,
- SkyLake.Huang@mediatek.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, joey@tinyisr.com, naseefkm@gmail.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Sun, 20 Dec 2026 07:50:33 +0000
-Message-ID: <179775303329.3147.17860824129147162384@kernel.org>
-In-Reply-To: <20261216065812.1788737-8-ansuelsmth@gmail.com>
-References: <20261216065812.1788737-8-ansuelsmth@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xfCzE-00000005uSb-2okt;
+	Sun, 20 Dec 2026 09:13:50 +0000
+X-UUID: a6f1c034fc5511f1a36277631523a8d6-20261220
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=X93diLv1qjuAMZncao+c3IHgQbWD/6WvY0CjepwpINQ=;
+	b=FEiBYWOCAkn3nmq/b2WebPb2PnGWXexJPbrsVhgiQI7g5miwX9pw6W1hrrwUjRGtSQtW6AfiVoc5ZfIQfGrJ3cNYsnP4oRXmja+gKOctGdnQmczSK4dwiWAuL22ABl/wMK7v068SvX9fELgHX6Nb75pXhB/54J8igTaL0aiucWM=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:9da543a2-5e0e-4cdd-b70d-ba451549b665,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:4fb5aa54-9102-4070-9a67-1b2d072c6e82,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
+	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a6f1c034fc5511f1a36277631523a8d6-20261220
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1848341264; Sun, 20 Dec 2026 02:13:42 -0700
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 20 Dec 2026 17:13:40 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:39 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
+	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
+ Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>, Nicolas Dufresne
+	<nicolas.dufresne@collabora.com>, Nathan Hebert <nhebert@chromium.org>, Arnd
+ Bergmann <arnd@arndb.de>, Irui Wang <irui.wang@mediatek.com>, George Sun
+	<george.sun@mediatek.com>, <linux-media@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Pietrasiewicz
+	<andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
+Subject: [PATCH v14 00/10] Enable video decoder & encoder for MT8189
+Date: Sun, 20 Dec 2026 17:13:27 +0800
+Message-ID: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_011348_768854_607999DF 
+X-CRM114-Status: GOOD (  15.24  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,593 +94,195 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 · Medium: 6 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] airoha_phy_auto_select_transformer() calls
-  phy_package_lock(phydev), which is…
-- [High] net: phy: leaked phy_package_lock() in
-  airoha_phy_auto_select_transformer()
-- [Medium] The commit message says only that AN7583 gets calibration and
-  tuneup "to make EEE correctly work".
-- [Medium] an7583_phy_package_config_init_once() always sets
-  shared->mdi_resister_type = MDI_5R (the code has a 'FIXME: Read SoC…
-- [Medium] an7583_phy_package_config_init_once() stores
-  shared->mdi_resister_type, shared->r50_cal_tbl and…
-- [Medium] net: phy: an7583_phy_config_init() leaves base PHY 0 in
-  BMCR_PDOWN
-- [Medium] net: phy: an7583_phy_config_init() mis-gates idle mode power
-  writes
-- [Medium] net: phy: unchecked MDIO/page errors corrupt PHY registers in
-  calibration
-- [Low] an7583_phy_config_init() now ignores the return value of
-  phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN).
-- [Low] The block comment above an7583_tx_amp_compensation_tbl starts
-  with "2 chip revision", but the table has no revision dimension.
-- [Low] In an7583_phy_config_init(), the comment "/* RX setting for
-  5R_TXMR before AN setting */" sits in the `else` branch of `if…
-- [Low] net: phy: mediatek: duplicate MTK_PHY_PAGE_EXTENDED_3 definition
-  in mtk.h
-
---
-
-net: phy: mediatek: add calibration logic for AN7583
-
-This commit adds AN7583-specific TX amp compensation and R50 calibration
-tables. It also extends an7583_phy_config_init() to run the shared Airoha
-calibration, transformer detection and TX amp compensation, followed by
-AN7583 tuneup writes and EEE setup. The AN7583 probe is switched to
-an7581_phy_probe() and paged register access callbacks are added.
-
-> diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
-> index 2aa9e6b2e0b27..e83c4cd236b9c 100644
-> --- a/drivers/net/phy/mediatek/airoha-ge-soc.c
-> +++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
-> @@ -162,6 +162,107 @@ static const u8 an7581_zcal_to_r45ohm[64] = {
->  	 52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
->  };
->  
-> +/*
-> + * 2 chip revision
-> + * TXMR or discrete
-> + * 2 MDI type
-> + * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
-> + * 4 PHY
-> + */
-> +static const int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX]
-> +					       [MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
-
-[Severity: Low]
-This isn't a bug, but is the "2 chip revision" line right here? The table
-has no revision dimension. an7583_phy_package_config_init_once() also
-assigns &an7583_tx_amp_compensation_tbl directly and never looks at
-shared->soc_pdidr.
-
-The comment looks like it was copied from an7581_tx_amp_compensation_tbl,
-which does have a leading per-revision dimension.
-
-[ ... ]
-
-> @@ -896,7 +997,9 @@ static int airoha_rx_offset_cal_sw(struct phy_device *phydev)
->  	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x100, 0x0);
->  	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1000);
->  
-> -	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x1);
-> +	if (phydev->drv->phy_id == AIROHA_GPHY_ID_AN7581)
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1,
-> +			      MTK_PHY_RG_ANA_CAL_RG6, 0x1);
->  
->  	phy_package_unlock(phydev);
->  
-> @@ -1760,10 +1863,131 @@ static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
->  			      MTK_PHY_LED_ON_POLARITY, val);
->  }
->  
-> +static int an7583_phy_package_config_init_once(struct phy_device *phydev)
-> +{
-> +	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-> +
-> +	/* FIXME: Read SoC MDI Resister Type if available or default to 5R */
-> +	shared->mdi_resister_type = MDI_5R;
-
-[Severity: Medium]
-mdi_resister_type is hardcoded to MDI_5R here. Can any of the MDI_0R data
-added by this patch ever be selected? That data is:
-
-  - an7583_zcal_to_r50ohm_0R
-  - the [MDI_0R] rows of an7583_tx_amp_compensation_tbl, for both DISCRETE
-    and TXMR
-  - the MDI_0R branches in an7583_phy_config_init() (VEND1 0x05 = 0x0200
-    for TXMR, and the 0R "100M sharp" block for DISCRETE)
-
-A board that really uses 0R MDI resistors would get the 5R R50 table, the
-5R TX amp/R50 offsets and the 5R tuneup values. For example, DISCRETE/0R
-has R50 offsets of +4/+4/+6/+4, but 0 is applied instead.
-
-The commit message doesn't say that MDI type detection is missing. Could
-it mention this?
-
-> +
-> +	if (shared->mdi_resister_type == MDI_0R)
-> +		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_0R;
-> +	if (shared->mdi_resister_type == MDI_5R)
-> +		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_5R;
-> +	shared->tx_amp_compensation_tbl = &an7583_tx_amp_compensation_tbl;
-> +
-> +	return 0;
-> +}
-> +
->  static int an7583_phy_config_init(struct phy_device *phydev)
->  {
-> +	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-> +	u8 phy_offset;
-> +	int ret;
-> +
->  	/* BMCR_PDOWN is enabled by default */
-> -	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-> +	phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-
-[Severity: Medium]
-This only clears BMCR_PDOWN on phydev itself. Is that enough when
-phydev isn't package offset 0?
-
-The helpers run from airoha_phy_calib() drive the shared analog block
-through the base PHY. airoha_rext_cal_sw() enables the bandgap output
-with VEND2 0x100 = 0xc000 on offset 0. airoha_cal_cycle() also works
-on offset 0: it sets MTK_PHY_DA_CALIN_FLAG, polls
-MTK_PHY_RG_AD_CAL_CLK and reads MTK_PHY_RG_AD_CAL_COMP.
-
-config_init runs per port from phy_attach_direct(). If port 0 is
-marked unused in DT, dsa_port_setup() never creates a user port for
-it, and an7583_phy_config_init() never runs on offset 0. In that case,
-or when ports 1-3 attach before port 0, the base PHY still has
-BMCR_PDOWN set from reset while a sibling calibrates.
-
-airoha_rext_cal_sw() already prepares VEND1 0x5c on offset 0 for the
-case where another port starts calibration first, so that ordering
-seems to be expected.
-
-If BMCR_PDOWN on the base PHY gates the bandgap or the calibration
-clock, airoha_cal_cycle() would time out and fail the attach.
-Otherwise the calibration would latch bogus values. Does AN7583 need
-BMCR_PDOWN cleared on offset 0 before the other ports calibrate, for
-example from the init_once path?
-
-[Severity: Low]
-Should the return value of phy_clear_bits() still be checked here?
-
-Before this patch, an MDIO error while clearing BMCR_PDOWN was returned to
-phy_init_hw(). Now a failed write leaves the PHY powered down, and the
-function still runs the full calibration, transformer detection and
-compensation sequence.
-
-> +
-> +	phy_offset = phy_package_offset(phydev);
-> +
-> +	if (phy_package_init_once(phydev)) {
-> +		ret = an7583_phy_package_config_init_once(phydev);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Can a sibling PHY use shared->r50_cal_tbl or
-shared->tx_amp_compensation_tbl before they are set?
-
-phy_package_init_once() is just a test_and_set_bit() on shared->flags.
-an7583_phy_package_config_init_once() then stores the pointers with plain
-writes and no lock. A PHY that loses the init_once race does not wait for
-those stores and goes straight to:
-
-an7583_phy_config_init()
-  airoha_phy_calib()
-    airoha_start_cal(phydev, TX_R50, ...)
-      airoha_tx_r50_cal_sw()
-        zcal_ctrl = shared->r50_cal_tbl[zcal_ctrl];
-
-Later, airoha_phy_tx_amp_compensation() dereferences
-*shared->tx_amp_compensation_tbl.
-
-Suppose two sibling AN7583 PHYs run their first config_init at the same
-time, and the winner is preempted right after setting the bit. Would the
-loser then dereference NULL?
-
-The phy_package_lock() taken later in airoha_phy_calib() doesn't help,
-because the winner's stores are not made under that lock.
-
-The mt7530 DSA switch attaches its ports one after another, so this
-ordering seems unlikely in practice. The same pattern also exists for
-AN7581 from the earlier series commit. Could these constant pointers be
-assigned in every PHY, or the init_once work be done under
-phy_package_lock()?
-
-> +
-> +	ret = airoha_phy_calib(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = airoha_phy_auto_select_transformer(phydev);
-
-[Severity: High]
-airoha_phy_auto_select_transformer() takes phy_package_lock() and then
-returns directly if any of the phy_read_mmd() calls for VEND2 0x271,
-0x269 or 0x26f fails. Only the exit label calls phy_package_unlock().
-
-phy_package_lock() is mutex_lock(&phydev->mdio.bus->shared_lock), so
-a single MDIO read error here leaves the bus-wide mutex held. Every
-later phy_package_lock() on that bus would then hang:
-
-  - the sibling ports in airoha_phy_calib() and
-    airoha_rx_offset_cal_sw()
-  - the same PHY on resume or re-init
-  - phy_package_join() and phy_package_leave(), including the devm
-    teardown
-
-The early returns can't simply jump to exit, since bmcr_tmp hasn't
-been saved and nothing has been modified yet. Should they drop the
-lock before returning, for example through a separate unlock label?
-
-These returns came in with the earlier AN7581 calibration patch in the
-series, but this call makes them reachable from AN7583 for the first
-time.
-
-[Severity: High]
-This call makes an existing error path in
-airoha_phy_auto_select_transformer() reachable for AN7583. Does that path
-leave the package lock held?
-
-drivers/net/phy/mediatek/airoha-ge-soc.c:airoha_phy_auto_select_transformer() {
-	...
-	phy_package_lock(phydev);
-
-	reg_271 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x271);
-	if (reg_271 < 0)
-		return reg_271;
-
-	reg_269 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x269);
-	if (reg_269 < 0)
-		return reg_269;
-
-	reg_26f = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x26f);
-	if (reg_26f < 0)
-		return reg_26f;
-	...
-}
-
-phy_package_lock() is mutex_lock(&phydev->mdio.bus->shared_lock). If any
-of these reads fails, the bus-wide shared_lock is never released.
-
-After that, every phy_package_lock() on that bus would block forever. That
-includes airoha_phy_calib() and airoha_rx_offset_cal_sw() for sibling
-PHYs, and the same PHY on resume or re-init. phy_package_join() and
-phy_package_leave() on that bus take the same mutex, so they would block
-too.
-
-The early returns came in with the earlier series commit "net: phy:
-mediatek: add calibration logic for AN7581". Before this patch, the AN7583
-config_init only cleared BMCR_PDOWN and never reached this code.
-
-Should these error paths call phy_package_unlock() before returning?
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = airoha_phy_tx_amp_compensation(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-
-[Severity: Medium]
-airoha_phy_calib(), airoha_phy_auto_select_transformer() and this
-function now run on AN7583. Their MDIO error handling looks like it
-can corrupt registers rather than fail.
-
-In airoha_phy_tx_amp_compensation(), the ten phy_read_mmd() results
-are stored in u16 locals such as reg_1e_12_read without a < 0 check.
-On an MDIO error, -EIO becomes 0xfffb. That value is combined with the
-an7583_tx_amp_compensation_tbl offsets and written back to VEND1 0x12,
-0x16 to 0x19, 0x20 to 0x22, 0x174 and 0x175. The function still
-returns 0.
-
-The same problem exists with bmcr_tmp and dev1e_145_tmp in
-airoha_tx_offset_cal_sw(), airoha_tx_r50_cal_sw() and
-airoha_phy_auto_select_transformer(). The phy_read(phydev, MII_BMCR)
-result is truncated to u16 and written back unconditionally on exit.
-An error therefore becomes a MII_BMCR write with BMCR_RESET,
-BMCR_LOOPBACK, BMCR_PDOWN and BMCR_ISOLATE set.
-
-airoha_phy_auto_select_transformer() also calls __mtk_tr_modify()
-right after phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5)
-without checking that oldpage >= 0. If the page select fails, the
-token ring writes to registers 0x10-0x12 land on whatever page is
-currently selected. phy_write_paged() shows the expected pattern. The
-phy_restore_page() return value is ignored as well.
-
-Could these reads and page selects be checked and the errors
-propagated, instead of writing back truncated errnos?
-
-[ ... ]
-
-> +	if (shared->transformer_type[phy_offset] == TXMR) {
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0881);
-> +
-> +		if (shared->mdi_resister_type == MDI_5R)
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-> +		else
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0200);
-> +	} else {
-> +		if (shared->mdi_resister_type == MDI_5R) {
-> +			/* RX setting for 5R_TXMR before AN setting */
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x6666);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0003);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0006);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-
-[Severity: Low]
-The comment says 5R_TXMR, but this branch only runs when
-transformer_type[phy_offset] is not TXMR.
-
-airoha_phy_auto_select_transformer() sets transformer_type = val < 0xe0,
-where DISCRETE is 0 and TXMR is 1. So these RX writes only happen on 5R
-DISCRETE ports.
-
-In an7581_phy_config_init(), the same comment covers writes that run for
-every transformer type. Is the comment stale here, or are the TXMR and
-DISCRETE branches swapped?
-
-[ ... ]
-
-> +	/* EEE setting */
-> +	phy_write_mmd(phydev, MDIO_MMD_AN, MDIO_AN_EEE_ADV, 0);
-
-[ ... ]
-
-> +	return an7581_phy_config_init_eee(phydev);
->  }
->  
->  static int en7528_phy_config_init(struct phy_device *phydev)
-> @@ -1812,13 +2036,15 @@ static struct phy_driver mtk_socphy_driver[] = {
->  		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583),
->  		.name		= "Airoha AN7583 PHY",
->  		.config_init	= an7583_phy_config_init,
-> -		.probe		= airoha_phy_probe,
-> +		.probe		= an7581_phy_probe,
-
-[Severity: Medium]
-The commit message describes this as adding calibration and tuneup "to
-make EEE correctly work". The patch also seems to make three user-visible
-changes for AN7583 that the message doesn't mention.
-
-First, EEE is now off by default. an7583_phy_config_init() writes
-MDIO_AN_EEE_ADV = 0 and then returns an7581_phy_config_init_eee(). On the
-first init, that function does:
-
-	if (!priv->eee_default_set) {
-		linkmode_zero(phydev->advertising_eee);
-		phydev->eee_cfg.eee_enabled = false;
-		priv->eee_default_set = true;
-	}
-
-Before, the AN7583 config_init only cleared BMCR_PDOWN, so EEE followed
-the phylib default.
-
-Second, switching .probe from airoha_phy_probe to an7581_phy_probe adds
-this:
-
-	phydev->master_slave_set = MASTER_SLAVE_CFG_MASTER_PREFERRED;
-
-As a result, every AN7583 port now advertises a master preference in
-1000BASE-T autoneg.
-
-Third, the airoha_rx_offset_cal_sw() hunk above now does the
-MTK_PHY_RG_ANA_CAL_RG6 = 0x1 write only for AIROHA_GPHY_ID_AN7581. No
-reason is given for why AN7583 has to skip it.
-
-Could the commit message describe these changes?
-
-[ ... ]
-
-> @@ -1760,10 +1863,131 @@ static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
->  			      MTK_PHY_LED_ON_POLARITY, val);
->  }
->  
-> +static int an7583_phy_package_config_init_once(struct phy_device *phydev)
-> +{
-> +	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-> +
-> +	/* FIXME: Read SoC MDI Resister Type if available or default to 5R */
-> +	shared->mdi_resister_type = MDI_5R;
-> +
-> +	if (shared->mdi_resister_type == MDI_0R)
-> +		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_0R;
-> +	if (shared->mdi_resister_type == MDI_5R)
-> +		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_5R;
-> +	shared->tx_amp_compensation_tbl = &an7583_tx_amp_compensation_tbl;
-> +
-> +	return 0;
-> +}
-> +
->  static int an7583_phy_config_init(struct phy_device *phydev)
->  {
-> +	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-> +	u8 phy_offset;
-> +	int ret;
-> +
->  	/* BMCR_PDOWN is enabled by default */
-> -	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-> +	phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-> +
-> +	phy_offset = phy_package_offset(phydev);
-> +
-> +	if (phy_package_init_once(phydev)) {
-> +		ret = an7583_phy_package_config_init_once(phydev);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret = airoha_phy_calib(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = airoha_phy_auto_select_transformer(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = airoha_phy_tx_amp_compensation(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable Idle Mode Power Setting */
-> +	if (phy_offset == 0) {
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07F1);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x703, 0x3111);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x3C24);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x701, 0x1023);
-> +	}
-> +
-> +	if (shared->transformer_type[phy_offset] == TXMR) {
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0881);
-> +		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0881);
-> +
-> +		if (shared->mdi_resister_type == MDI_5R)
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-> +		else
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0200);
-> +	} else {
-> +		if (shared->mdi_resister_type == MDI_5R) {
-> +			/* RX setting for 5R_TXMR before AN setting */
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x6666);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0003);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0006);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-> +			/* 100M sharp */
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0c86);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0c86);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0c86);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0c86);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c8);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-> +		} else {
-> +			/* 100M sharp */
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0886);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0886);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0886);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0886);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0195);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c3);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0010);
-> +			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-> +		}
-> +	}
-> +
-> +	/* RX Setting */
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-> +
-> +	/* EEE setting */
-> +	phy_write_mmd(phydev, MDIO_MMD_AN, MDIO_AN_EEE_ADV, 0);
-> +
-> +	/* 10M settings */
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-> +
-> +	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_3, 0x14, 0x190);
-> +	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_1, 0x14, 0x3a18);
-> +
-> +	/* EEE keep only Pair A ON */
-> +	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x630, 0x006E);
-> +
-> +	return an7581_phy_config_init_eee(phydev);
->  }
->  
->  static int en7528_phy_config_init(struct phy_device *phydev)
-
-[Severity: Medium]
-Are all four of these registers really package global?
-
-They are only written when phy_offset == 0, and through phy_write_mmd()
-on phydev itself. VEND2 0x271 is treated as per-port elsewhere:
-airoha_phy_auto_select_transformer() reads, modifies and restores it
-on every PHY, and an7581_phy_config_init() writes both 0x271 and 0x268
-unconditionally for each port. If 0x268 and 0x271 are per-port on
-AN7583 as well, ports 1-3 never get the idle mode power setting.
-
-Some of these registers may really be package global (0x701 and
-0x703?). Those are only written when port 0 itself is attached. If
-port 0 is unused in DT, its config_init never runs and the setting is
-skipped for the whole package. If ports 1-3 attach first, they run
-before it is applied.
-
-Should the per-port registers be written on every PHY? The global
-ones could be written to offset 0 from the init_once path, similar to
-how airoha_rext_cal_sw() prepares the base PHY with
-__phy_package_write_mmd(phydev, 0, ...).
-
-[ ... ]
-
-> diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
-> --- a/drivers/net/phy/mediatek/mtk.h
-> +++ b/drivers/net/phy/mediatek/mtk.h
-> @@ -13,6 +13,7 @@
->  
->  #define MTK_EXT_PAGE_ACCESS			0x1f
->  #define MTK_PHY_PAGE_EXTENDED_1			0x0001
-> +#define MTK_PHY_PAGE_EXTENDED_3			0x0003
->  #define MTK_PHY_PAGE_STANDARD			0x0000
->  #define MTK_PHY_PAGE_EXTENDED_52B5		0x52b5
->  
-
-[Severity: Low]
-This isn't a bug, but is this define needed? airoha-ge-soc.c already
-includes mtk-ge-soc.h, which defines MTK_PHY_PAGE_EXTENDED_3 as 0x0003.
-mtk-ge.c also has its own local definition with the same value, and it
-includes mtk.h too.
-
-An identical redefinition is legal C, so nothing breaks, but the
-value now lives in three places. When MTK_PHY_PAGE_EXTENDED_1 was
-moved into mtk.h, the local copy in mtk-ge.c was removed at the same
-time.
-
-Could this either drop the mtk.h hunk, or remove the copies from
-mtk-ge-soc.h and mtk-ge.c?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216065812.1788737-1-ansuelsmth%40gmail.com
+This series enables the MT8189 video decoder and encoder. It adds the decoder
+and encoder bindings and compatible data, updates decoder capability data,
+and fixes two existing decoder issues. Patch 3 moves decoder firmware
+selection from optional DT properties into platform data, matching the
+encoder implementation.
+
+Patch layout:
+  1  Add the MT8189 decoder binding.
+  2  Add decoder platform-data support.
+  3  Move decoder firmware selection to platform data.
+  4-5  Refactor decoder profile, level, and VP9 probability-size data.
+  6  Fix VP9 4K profile-2 decoding.
+  7  Add the MT8189 decoder compatible data.
+  8  Fix the media-device node number.
+  9-10  Add the MT8189 encoder binding and compatible data.
+
+The dependency bundle contains 28 patches, applied in this order: seven VCP
+remoteproc patches [4], Rob's child-schema fix [3], the specified MT8196
+decoder v11 series [1] (14 patches), and MT8196 encoder v8 [2] (6 patches).
+[1] https://patchwork.linuxtv.org/project/linux-media/cover/20261219093423.2468448-1-kyrie.wu@mediatek.com/
+[2] https://patchwork.linuxtv.org/project/linux-media/cover/20260914073423.16131-1-irui.wang@mediatek.com/
+[3] https://lore.kernel.org/20261019212431.4109371-1-robh@kernel.org/
+[4] https://patchwork.kernel.org/project/linux-mediatek/cover/20260427111446.22955-1-xiangzhi.tang@mediatek.com/
+
+H.264:
+  ./fluster.py run -d GStreamer-H.264-V4L2SL-Gst1.0 -j2 -t 90
+  JVT-AVC_V1: 96/135 tests passed
+
+VP9:
+  ./fluster.py run -d GStreamer-VP9-V4L2SL-Gst1.0 -j2 -t 90
+  VP9-TEST-VECTORS: 276/305 tests passed
+
+v4l2-compliance:
+  mtk-vcodec-enc (/dev/video2): 46/47 passed, 1 failed, 0 warnings
+  mtk-vcodec-dec (/dev/video3): 48/48 passed, 0 failed, 0 warnings
+
+SCP upstream link:
+https://patchwork.kernel.org/project/linux-mediatek/patch/20250811015922.32680-1-huayu.zong@mediatek.com/
+
+DTSI upstream link:
+https://lore.kernel.org/linux-mediatek/20251030134541.784011-12-jh.hsu@mediatek.com/T/#m847e35de0a5b18fac0ca0624a8559d84964ad5c7
+
+Changes in v14:
+  - Rebased on mainline b40f3b02059978d0628f383f24ce8f74e74d3a2b.
+  - Use the specified MT8196 decoder v11 series [1] instead of decoder
+    v10; keep all fourteen decoder prerequisite diffs unchanged.
+  - Patch 1: remove the redundant parent clock conditional, following
+    Rob Herring's review and the author's existing reply. Keep MT8189's
+    soc-vdec/vdec clock-name pair in the child oneOf, the common child
+    clock constraints, and the existing SCP/VCP requirements.
+  - Patch 3: trace the VCP property selection to decoder v11 patch 1 and
+    correct its Fixes SHA from c3da5e939cbc to ca28d05f8549. Restore and
+    retain all three firmware-selection Fixes associations; the other
+    four references were independently confirmed in mainline.
+  - Preserve all ten target patch boundaries, original authors and dates,
+    signoffs and review tags. All other commit-message text is unchanged.
+    Patch 1 retains both
+    original Reviewed-by tags as requested by the submitter.
+
+Changes in v13:
+  - Rebased on mainline 4dce97c6c265544342e716e62fd24bbb232590c5 with
+    the 28 prerequisites above, using MT8196 decoder v10.
+  - Rebase patch 1 on Rob's corrected child schema: keep the existing
+    clock-name alternatives and add MT8189's soc-vdec/vdec pair. Require
+    exactly two MT8189 clocks/names while preserving the existing SoC
+    constraints, including exactly four clocks on MT8196.
+  - Patch 1: require SCP and reject VCP for MT8189, which uses SCP to run
+    the decoder firmware. Keep MT8196's separate VCP requirements.
+  - Patch 4: restore the pre-refactor VP9 limits for existing platforms:
+    MT8192 profile 1, and MT8195 level 5.2/profile 2. These limits had
+    changed in earlier MT8189 revisions. The MT8189 data stays separate.
+  - Keep the 10 target patch boundaries, authors and existing review tags.
+
+Changes in v12:
+  - Rebased on mainline 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4,
+    using the published MT8196 decoder v9 and its VCP prerequisite.
+  - Require two MT8189 decoder child clocks named soc-vdec and vdec.
+    Correct the clock description and remove Rob Herring's withdrawn
+    Acked-by from patch 1.
+
+Changes in v11:
+  - Rebased on the latest media tree.
+
+Changes in v10:
+  - Rebased on the latest media tree.
+  - Reordered the compatible string for DT bindings.
+  - Rebased on MT8196 decoder/VCP v7 and encoder v8.
+  - Add a separate decoder firmware-platform-data patch following review.
+
+Changes in v9:
+--Rebased on top of the latest media tree
+
+Changes in v8:
+--relocate the patches set
+--refactor decoder platform data patch
+--fix commit message errors
+
+Changes in v7:
+--refactor the patches of set compatible data, profile and level
+--add reviewer to commit messages
+--fix commit message errors
+
+Changes in v6:
+--move default decoder parameters to compatible data structure
+--add reviewer to commit messages
+--Rebased on top of the latest media tree
+
+Changes in v5:
+--update H264 & vp9 fluster test results
+--update vp9 single core decoder prob size setting and commit messages
+
+Changes in v4:
+--add reviewer to commit messages
+--Rebased on top of the latest media tree
+
+Changes in v3:
+--add H264 fluster test results
+--reorder compatible string for dt-bindings
+
+Changes in v2:
+  - Added v4l2-compliance test results.
+  - Added the SCP upstream link.
+  - Added hardware difference descriptions to the DT binding commit messages.
+
+Changes in v1:
+  - Initial submission.
+
+Kyrie Wu (10):
+  dt-bindings: media: mediatek: decoder: Add MT8189
+    mediatek,vcodec-decoder
+  media: mediatek: decoder: Add a new platform data member
+  media: mediatek: decoder: Move firmware selection to platform data
+  media: mediatek: vcodec: Refactor Decoder profile & level Handling
+  media: mediatek: vcodec: Add VP9 Probability Size Configuration
+  media: mediatek: vcodec: Fix vp9 4096x2176 fail for profile2
+  media: mediatek: vcodec: add decoder compatible to support MT8189
+  media: mediatek: vcodec: Fix media device node number
+  dt-bindings: media: Add MT8189 mediatek,vcodec-encoder
+  media: mediatek: encoder: Add MT8189 encoder compatible data
+
+ .../media/mediatek,vcodec-encoder.yaml        |   2 +
+ .../media/mediatek,vcodec-subdev-decoder.yaml |   9 +-
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec.c  |   2 +-
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec.h  |   6 +
+ .../vcodec/decoder/mtk_vcodec_dec_drv.c       |  64 ++---
+ .../vcodec/decoder/mtk_vcodec_dec_drv.h       |  42 +--
+ .../vcodec/decoder/mtk_vcodec_dec_hw.c        |   2 +-
+ .../vcodec/decoder/mtk_vcodec_dec_stateful.c  |  16 ++
+ .../vcodec/decoder/mtk_vcodec_dec_stateless.c | 253 ++++++++++++------
+ .../vcodec/decoder/vdec/vdec_vp9_req_lat_if.c |  14 +-
+ .../vcodec/encoder/mtk_vcodec_enc_drv.c       |  17 ++
+ 11 files changed, 284 insertions(+), 143 deletions(-)
+
+
+base-commit: b40f3b02059978d0628f383f24ce8f74e74d3a2b
+prerequisite-patch-id: 9f5a680ff9c58918d53c09c15d48e6ac33c643fc
+prerequisite-patch-id: af540a1d2093ff0b635f96f3257fbf768302925e
+prerequisite-patch-id: dee8633604fd7528e9ebcb9de25a3e42231f1f80
+prerequisite-patch-id: f464ff9a2860b4fc07c051961e26c10047a1731d
+prerequisite-patch-id: 1b9295ecd3895c60f6d5ab690f9c05987e1a551f
+prerequisite-patch-id: a4abfe16fb9cfd55e44707491259f72f50783a33
+prerequisite-patch-id: 472784c2603c63038b064dd36d867b9105a23eda
+prerequisite-patch-id: b9bb46522b73329d7f2d92a42fc028bc520c50f3
+prerequisite-patch-id: 3e9f9d5336485e4bd3be2a8726d2c2428619e286
+prerequisite-patch-id: 239117262da6d2eddbd9fdc78224fa27b08d96fc
+prerequisite-patch-id: 051092a8424afa3002442799fb016651eb80f79f
+prerequisite-patch-id: 0053f4a078d3c5436fac542ed7d1098575ccf475
+prerequisite-patch-id: c263a79890cb2c7cc4160b723c55de905361db36
+prerequisite-patch-id: d8a3b0e7f634d02d3ef0625a9ad0d7f2fcc20b31
+prerequisite-patch-id: 2129e8aec7acd498dd7badbaa5610d03df7dc52d
+prerequisite-patch-id: 6659ecd9b8bb8c38e13edadee8fa0003362ad45c
+prerequisite-patch-id: 7d41207a5d2d040ef77700c1d8a8bfca933ce040
+prerequisite-patch-id: 1e5eb8ffad8ac92cea848342d2dec1b73683e75a
+prerequisite-patch-id: 4489e714c6a152266194fdef803ba5fb48a685c6
+prerequisite-patch-id: 341fd7d3230b150b3e17f298d1c06cfb2ad3ad5a
+prerequisite-patch-id: de717dc84d8be3c25942021a48b8c26ba714a432
+prerequisite-patch-id: 263c52d86ef675aff8c1b6c348e9ecc3ac75d7cd
+prerequisite-patch-id: 2b0b00b672f448f333e9def6b9864afc11df991a
+prerequisite-patch-id: 9fbf014b290db330f44f6702777acdef8ed5d76f
+prerequisite-patch-id: acac610274fe76d67cedcd2d9729659132ab891f
+prerequisite-patch-id: afa01b367b18eebac4bded1729931f4b1d1fc2ae
+prerequisite-patch-id: 2844bb2bbd9328add841f4b13bdbdd3c120ffa5f
+prerequisite-patch-id: e7405e261fde65f2cbe4f9d78d15fd411fb749bb
 
