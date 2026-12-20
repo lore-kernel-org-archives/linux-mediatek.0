@@ -2,106 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B813606A339
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 11:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0125D606A325
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=znCcZ0lW;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbUjKMo3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lXX4R4a4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7FX5xJa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LVKdQsNmk2W035XBlnLMKfnkAogBRpuSq7BHRZBqQFw=; b=znCcZ0lWc9ifPK
-	8bbNm4TZ7jaE8A5noI4U3iwzWUHXJfSPi8/yYPvRNbRMddjavZ39d0AH1H54bh3hCTHur/0bKMiwm
-	X0/LqTTxH6FDdS7CbK89RfllRt2M+eqPJWvhIefCA3DWx6feYf368qD+U1EwxpRcb+B8WXoxUPviF
-	EHLu6MfbDhQn2sq1PouGA041OWTOmwTDplWZCAuvHDu99MS00sz0Z6yoFGriVa1WIbYwc4KmVCoSz
-	p94xTtNlLfUU7RRYrUqmr2cZHVYmCgd4PVL4smQzeYo626rZULPPmDq9TRwztK6Tj/CcbSrh6n181
-	ZrMpmv/BcyaJVe3Xaidw==;
+	List-Owner; bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=; b=lXX4R4a4zi3YoI
+	VtdQXIh3Y7BRu5dw1jvt30YvSq4x6q1yjcEiuMombx2F1Kyxs9egX5W5JTnyPKcAjJg6MuSAxtjOh
+	NwSXL9vrbcGeCKPZ5VUB2y99OhZ3pacUW8BxU6mPkNLpLhUWB8v29eUbBD8K/xA6oJxpv6ZxvJ5OV
+	Km3zV4Q+MXC12Wl181Vn5cyHqJZpE9MCPyLykkLq8zhgY1SmBFdY45nN5trbRvIwkARA7jW4Lyy4h
+	Dgw3pIteq/V6MkrwmNSCltBNz2H7pA7bO8OMGSQXhcJCnCAlgFbyicg4irLBBrYaiezqP4nPcLkm9
+	maS6ux+PaGYe8W87jNdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfEmG-000000066Zz-0OwN;
-	Sun, 20 Dec 2026 11:08:32 +0000
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+	id 1xfIYL-00000006QBW-3gCK;
+	Sun, 20 Dec 2026 15:10:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfEmD-000000066Ye-1zrb
-	for linux-mediatek@lists.infradead.org;
-	Sun, 20 Dec 2026 11:08:30 +0000
-Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b9ad194012so497067a91.0
-        for <linux-mediatek@lists.infradead.org>; Sun, 20 Dec 2026 03:08:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797764908; x=1798369708; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LVKdQsNmk2W035XBlnLMKfnkAogBRpuSq7BHRZBqQFw=;
-        b=TbUjKMo3SwXOWeJtqQ/T/1sCjZwvAhRWnn7uy83Kodd9+PBDX2uc9bUIRRepmfcrvJ
-         Yo4yQAcaSME/D7/A6XnB2/vieUVsT1x8tSN+1cRuNy6CNyEdraHa15AXZL4izqBkS29N
-         dQ526C+6FU8d+Go7wW2HVL1BPsA5HTwOrt847qQRCSaQR9594k8Un+jJ6BV5uB1LLTpn
-         mfikEVmvN2uCuAvsRWh8Vogc5GHkOJVNFSYeulUdVJlliwg8E+/Bg/dos3r7jzGBcFEY
-         bas+ZP1z71tvFoZB0wR1PwFxuPuJcK01kT9WIeT7zh2kKMrH5ilOw2KFIIqRy32fuZv4
-         Dlpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797764908; x=1798369708;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LVKdQsNmk2W035XBlnLMKfnkAogBRpuSq7BHRZBqQFw=;
-        b=Z+UxUqCxgaPN7trGJLlFzcBA+82fr0rW4KYG6nwL0zB210EUacq/gNKw+cDWXzkt29
-         kpCEdvJordv7PLuBPod+nHDL9BW1Q6ER9nZ68h56fLGXDQv15iTVdj8yiP7m03Zzx9Dw
-         a3STwPosIOpJ+wUdRUwiy4CHOey0E/7aQwGpRArM/OUO18C2bzIGbXghlTXIYyN1Qo6G
-         5KLfy6ejBlyzc/B/A3D1/KVzTTItGw4+S782rbKRNBw9pdVZaLK7tZE9b5oq4PHANqWC
-         jt0Q+ZQBzpWgptn6BQRzGLSSYnS7DEHtbdnAvuqQ9ECVae8P+qElsONSIa9ldbPBuDQ3
-         NkeQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2Bx4IZAN2HrDi4c7yYW2wL1X4ubZYIfpkZ7S1kPVv63Bno42k3TMMqqo691IhJI20XnrSAvUc8FtutbsN+Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEvI3K7fAysMiChkevRtFb3TnsNCsdy8+yFq+r1d6T6Qo0DAtE8
-	yfDJ/MBoeqtrwXOvtnuuHF0qcOLi5wKKVp423MYAMS4Efpy20Uj7D5e/8Ly1mA==
-X-Gm-Gg: AZFdTZcCCfUfnRzmulYjoFrQfbGGCe3S4vIh2YtauCwGoB7EfM8mfo/W5GFiTJugdC8
-	JbrkELjBlg3cEqLscN5KExa75EDXQ3lGDURUk3yLnLdmk/yLk9NMrZahKdTwuWuJ+wJD+l/dA5u
-	My7mjKvPzBjaGaG8DpTtvfn4bMcZC7s1Ut07jfTA+Rb4uy2CZZ8C+j525ugg8lMeQYQrtcoymF5
-	tes0qNjG0h2KpxpCShI4WO5kWZAfMchNtIu6ULXqO9ksqqaKuQ1C6z/eMORZ+2Ep7Lu9pIVcm05
-	5DX7Q17q4gcC8sxLY77e0/kk7rl+nYYb7BeuKaj/UwD2Wv/bmhS57uiFvXOe0C2xA/ljv74SntV
-	FFowWOnT0XD5puF+Ap1TPqc8L3NBv5w+DqDg9zbjmgph8JwOw+tQnmCILBD+PchILurqUs9p2C9
-	5EQu6diha3jtRqqd2ZddpsoFGc7YXGBgkNR1MHbQmQ+cq9nJjQQC5O3cIh5dwmWw35i+CTWsnvg
-	f74rpAEV6GN23jpCEv7RTuV3SFXoc3zXv7yCO3RqRK4joVpTnQw5q3BIA2CzcVSPyDOB2tLgpeu
-	IbJBjYiQoxXXv2kQuCUel4FEzInDl14mzKSXpn/OMcDIW2FchHGBLyK7eY5YXQE=
-X-Received: by 2002:a17:90a:2cf:b0:3b9:b78b:d10b with SMTP id 98e67ed59e1d1-3b9b78bd12dmr2096696a91.0.1797764908563;
-        Sun, 20 Dec 2026 03:08:28 -0800 (PST)
-Received: from localhost ([47.82.67.168])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm3710154a91.10.2026.12.20.03.08.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 03:08:27 -0800 (PST)
-From: Guangshuo Li <lgs201920130244@gmail.com>
-To: nicolas.dufresne@collabora.com
-Cc: tiffany.lin@mediatek.com,
-	andrew-ct.chen@mediatek.com,
-	yunfei.dong@mediatek.com,
-	mchehab@kernel.org,
-	hverkuil+cisco@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH] media: mediatek: vcodec: fix decoder child device leaks
-Date: Sun, 20 Dec 2026 19:08:18 +0800
-Message-ID: <20261220110818.47820-1-lgs201920130244@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <90a604622a614a2de95820bdc73372a3e1d7fb41.camel@collabora.com>
-References: <20260921090808.336112-1-lgs201920130244@gmail.com> <90a604622a614a2de95820bdc73372a3e1d7fb41.camel@collabora.com>
+	id 1xfIYK-00000006QB4-1bYI;
+	Sun, 20 Dec 2026 15:10:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 877876181C;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF911F000DA;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797779423;
+	bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=S7FX5xJa84Z/HRFt2ggkSdWVnw0x3X7G7UX74vWmc8RqUo4S1PBKF5ehwfnOyiT3I
+	 /n7xyr81Kixbr6l9SLBxFGoosQKuvx0BG2nEMK21MdTcdu0EwTd0xA88KtEC1lhNc/
+	 +7fptwvmGnEPBdhsgs5/3RAvGXMqpgDoUlT3rPzhFnXiQvwOmt8iDNfSn+LH/UY4G4
+	 euJY2oV7xiDtbMQ3ilbUKrkhr1di1mZ5dmv0YwUSvuSy/VpNEPvQ/jhUfrCx1+crKf
+	 EE81nlyxKbjLJ+lxNPJhUtGSraEG3hHVNBkox2zm1FclKDizCZujEopwrELV29L0p6
+	 BplL5FKTHlR2A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D473809A18;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_030829_511745_6AC4C5A6 
-X-CRM114-Status: GOOD (  10.73  )
-X-Spam-Score: -1.8 (-)
+Subject: Re: [PATCH net-next v2 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
+ flow accounting setup
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179777942174.2821431.6437568195617781584.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:21 +0000
+References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+To: coderbri coderbri <coderbri@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,40 +72,39 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nicolas,
+Hello:
 
-On Tue, Sep 29, 2026 at 04:26:54PM -0400, Nicolas Dufresne wrote:
-> > @@ -569,6 +571,9 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
-> >  {
-> >  	struct mtk_vcodec_dec_dev *dev = platform_get_drvdata(pdev);
-> >  
-> > +	if (dev->vdec_pdata->is_subdev_supported)
-> > +		of_platform_depopulate(&pdev->dev);
-> > +
-> >  	destroy_workqueue(dev->decode_workqueue);
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Wed, 16 Dec 2026 12:05:52 -0500 you wrote:
+> Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
+> both dating from the commit that added them, 3fbe4d8c0e53 ("net:
+> ethernet: mtk_eth_soc: ppe: add support for flow accounting").
 > 
-> This was first for a reason, please keep first.
+> Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
+> enable but leaves off, and turns it off again in mtk_ppe_stop(). On
+> MT7986 that takes about 150 ns off each packet the PPE forwards.
+> 
+> [...]
 
-Good point -- queued decode work can still access the child hardware
-subdevices until decode_workqueue and core_workqueue are drained.
+Here is the summary with links:
+  - [net-next,v2,1/2] net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+    https://git.kernel.org/netdev/net-next/c/161d2c41746b
+  - [net-next,v2,2/2] net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
+    https://git.kernel.org/netdev/net-next/c/6ed628e598a2
 
-I have sent a v2 rebased onto current mainline (after commit
-ceb6e96122e1) that keeps the destroy_workqueue() calls first:
-- in mtk_vcodec_dec_remove(), of_platform_depopulate() now runs after
-  the workqueues are destroyed and v4l2_device_unregister() completes,
-  paired as the subdev branch alongside pm_runtime_disable();
-- in err_reg_cont, of_platform_depopulate() now runs after
-  destroy_workqueue(dev->decode_workqueue) as well.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Thanks for the review,
-Guangshuo
+
 
