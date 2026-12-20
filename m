@@ -2,66 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0125D606A325
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8778606A335
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lXX4R4a4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7FX5xJa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4G2BeIzT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/4kjAA2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=; b=lXX4R4a4zi3YoI
-	VtdQXIh3Y7BRu5dw1jvt30YvSq4x6q1yjcEiuMombx2F1Kyxs9egX5W5JTnyPKcAjJg6MuSAxtjOh
-	NwSXL9vrbcGeCKPZ5VUB2y99OhZ3pacUW8BxU6mPkNLpLhUWB8v29eUbBD8K/xA6oJxpv6ZxvJ5OV
-	Km3zV4Q+MXC12Wl181Vn5cyHqJZpE9MCPyLykkLq8zhgY1SmBFdY45nN5trbRvIwkARA7jW4Lyy4h
-	Dgw3pIteq/V6MkrwmNSCltBNz2H7pA7bO8OMGSQXhcJCnCAlgFbyicg4irLBBrYaiezqP4nPcLkm9
-	maS6ux+PaGYe8W87jNdg==;
+	List-Owner; bh=LwCKu9CjKoO0+arvAuRhk6Ueds2rosRoBNRnprfKyUg=; b=4G2BeIzTagzEdx
+	bjStb55la5fek112m/uCAoKhV+eiZJ1sNSjDhZBqM7x0jl/j109cQ/6iC3sYMyPROmjRIb1GuIO7E
+	CjpjlRwfToNznGr4s0q5nDgGezW2JPJoBo0EEZEAWkyrnYJkRlR1llcLaKUaHQH6GsnOIm1/sedJO
+	AduYdIsdxvQw7oU3wTEBWE2Ke0RJZjJnAlfHO7iLq2uK+VutHlbRgCgAQKh6k7opfWU92sJXikkrT
+	kn7VhF00NwVS4G9Z3vZCNDX/Vw91HmM07pHwq5YZdYanMPZ1VoPWcxFoymkkrBWsOepXQc1ZiXgP+
+	vgD5FRUaNv/CAJ85x1NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIYL-00000006QBW-3gCK;
-	Sun, 20 Dec 2026 15:10:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfIZp-00000006QQS-1kMS;
+	Sun, 20 Dec 2026 15:11:57 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIYK-00000006QB4-1bYI;
-	Sun, 20 Dec 2026 15:10:24 +0000
+	id 1xfIZo-00000006QPr-1QnM;
+	Sun, 20 Dec 2026 15:11:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 877876181C;
-	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF911F000DA;
-	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9BE4D60CBF;
+	Sun, 20 Dec 2026 15:11:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7AB1F000D9;
+	Sun, 20 Dec 2026 15:11:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779423;
-	bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=S7FX5xJa84Z/HRFt2ggkSdWVnw0x3X7G7UX74vWmc8RqUo4S1PBKF5ehwfnOyiT3I
-	 /n7xyr81Kixbr6l9SLBxFGoosQKuvx0BG2nEMK21MdTcdu0EwTd0xA88KtEC1lhNc/
-	 +7fptwvmGnEPBdhsgs5/3RAvGXMqpgDoUlT3rPzhFnXiQvwOmt8iDNfSn+LH/UY4G4
-	 euJY2oV7xiDtbMQ3ilbUKrkhr1di1mZ5dmv0YwUSvuSy/VpNEPvQ/jhUfrCx1+crKf
-	 EE81nlyxKbjLJ+lxNPJhUtGSraEG3hHVNBkox2zm1FclKDizCZujEopwrELV29L0p6
-	 BplL5FKTHlR2A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D473809A18;
-	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797779515;
+	bh=LwCKu9CjKoO0+arvAuRhk6Ueds2rosRoBNRnprfKyUg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=G/4kjAA2p+o3Opa+soTor3IJ6q1a1fVngUXxFcayJ4F8a9ykz7V2ujPHtRfupPAM0
+	 lClz8iMqcn3xss7n251pW70T1IF/Kb9BJg7M7lPncdDrs/O8/XyFLd4azYwvV823FD
+	 PEUbDeticIThuH9TntK1Q+aR2r+7FbyZJqFAjVsG4lTeuIieCM0MAmHDgcn1FIq1fU
+	 LXT9KfarlswYyMphivpDI7BtCGygVfYcSA8+2okc+78zE4IlNmY/exbbfV8pQ4Qtwu
+	 +hLWtFoeOqyGPD791RYpgvx+0K0jb5vXGyUaI47Xn8rJy67B1apUj444UApCtWqIG+
+	 A5w1qMRacaqvg==
+Date: Sun, 20 Dec 2026 15:11:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+ <angelogioacchino.delregno@collabora.com>, Zhiyong Tao
+ <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Ben Grisdale <bengris32@protonmail.ch>
+Subject: Re: [PATCH 1/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add
+ support for calibration
+Message-ID: <20261220151144.64c99dd0@jic23-hlaptop>
+In-Reply-To: <20261219-6768-adc-v1-1-6f05e5eb6d37@protonmail.com>
+References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
+	<20261219-6768-adc-v1-1-6f05e5eb6d37@protonmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
- flow accounting setup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179777942174.2821431.6437568195617781584.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:10:21 +0000
-References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
-In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
-To: coderbri coderbri <coderbri@gmail.com>
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,39 +76,69 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+On Sat, 19 Dec 2026 17:04:57 +0200
+Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wrote:
 
-This series was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed, 16 Dec 2026 12:05:52 -0500 you wrote:
-> Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
-> both dating from the commit that added them, 3fbe4d8c0e53 ("net:
-> ethernet: mtk_eth_soc: ppe: add support for flow accounting").
+> From: Ben Grisdale <bengris32@protonmail.ch>
 > 
-> Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
-> enable but leaves off, and turns it off again in mtk_ppe_stop(). On
-> MT7986 that takes about 150 ns off each packet the PPE forwards.
+> Document nvmem-cells property that provides calibration data on SoCs
+> compatible with the mt6765 auxadc.
+
+If you end up doing a v2 for other reasons, mention the move of
+additionalProperties to expected location just before examples.
+
 > 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v2,1/2] net: ethernet: mtk_eth_soc: enable the PPE MIB cache
-    https://git.kernel.org/netdev/net-next/c/161d2c41746b
-  - [net-next,v2,2/2] net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
-    https://git.kernel.org/netdev/net-next/c/6ed628e598a2
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> [rva333: drop nvmem-cell-names, add nvmem-cells bounds, reword commit]
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> ---
+>  .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml       | 18 +++++++++++++++++-
+>  1 file changed, 17 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
+> index 750e1e837fb8..7ca7a8cdce51 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
+> @@ -60,7 +60,10 @@ properties:
+>    "#io-channel-cells":
+>      const: 1
+>  
+> -additionalProperties: false
+> +  nvmem-cells:
+> +    maxItems: 1
+> +    description:
+> +      Phandle to the NVMEM cell containing the AUXADC calibration data.
+>  
+>  required:
+>    - compatible
+> @@ -69,6 +72,19 @@ required:
+>    - clock-names
+>    - "#io-channel-cells"
+>  
+> +allOf:
+> +  - if:
+> +      not:
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              const: mediatek,mt6765-auxadc
+> +    then:
+> +      properties:
+> +        nvmem-cells: false
+> +
+> +additionalProperties: false
+> +
+>  examples:
+>    - |
+>      #include <dt-bindings/clock/mt8183-clk.h>
+> 
 
 
