@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ED0606A333
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A1B606A31A
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 10:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hb+Ch0Sy;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=F7j8W3Ya
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NM53c7pQ;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Q8FrTqRo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aletETT5/3Axv9Slu3QeQORyOCOUOa6murvVGa3/Qb0=; b=hb+Ch0SyIZs8/pn37NzjxHgFQz
-	C/hgndHr4NMYEycpm2HHghkn/aMoRYjc3b7RFTu0ig2JJB6jMOsrIRzYbv22a8oevmZrAj2Mj96jt
-	9GVkGOnRZmrktPWqs3fHLxHeFjS80BJjx9vG4kOjFQbjbQ2W75ciOK+Z0Lu8FTW0o98s0A4kZBsk7
-	xZyME7debtH+hLuL/pwiYxeYcJhwggbZXUUvnhBo+47rSyHKGJ4W6zU4g/ygbkCmXXZJ0W2448huw
-	9qdJSr1I1ZGSqLalK2Xc+o3zRiXGCWwu0csudVWcjmVwJhymMndxML8MtNcy6ZgsKWQg866lvO54l
-	NpTZnEBA==;
+	bh=Fmo8YYrSjQtK0xs1HT2cUQcZxN81oCO8+uGorldaUEQ=; b=NM53c7pQGVcCPwREKuThi7xxti
+	gQpeqh0cll7QchqHATrBB96XCUQrqu5ewSSXc53xAZ/4M53g5r3ieJLnbSJQqaq9I7s7JYqhxqQZ6
+	KR7s28cLjj1XaY2XjOwo/9Nvdd1RF+ofgt1haPNbKExdZiWmkBzUKBHCXEIQf27nWZLHrP14bxwoF
+	8E9Udn7W7Pz3UYcGm7ehths1TN1ezQb6B+3DQutmTcmJGouDLVr/ncGMV+PINd1CfSzGqpnk5Yea4
+	JYkWzVNJrt6sy9K6z5Qh9MyHh800uW/Jj1OAU4oWMiOKDSW1uqGx8oHqH74B9D4gOFiQhm0KHwTNf
+	zcFTFG6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDjt-00000005zmA-38ia;
-	Sun, 20 Dec 2026 10:02:01 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xfDk1-00000005zsQ-0S6g;
+	Sun, 20 Dec 2026 10:02:09 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDj0-00000005yqd-1kOe;
-	Sun, 20 Dec 2026 10:01:07 +0000
-X-UUID: 43bb6644fc5c11f1a36277631523a8d6-20261220
+	id 1xfDj2-00000005yut-2RcC;
+	Sun, 20 Dec 2026 10:01:09 +0000
+X-UUID: 42d0690afc5c11f1a170bf5142e12a73-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=aletETT5/3Axv9Slu3QeQORyOCOUOa6murvVGa3/Qb0=;
-	b=F7j8W3YaGDLrPWnzgw81Is2SVYz7jc4bR8dqO90rCfnAMQOpnoVZevulOjcxzeb6TcLQrAWGncKGp1HzUbng5bTlZOMoNojGwPNlsGHv5ETv+WxtFpqjHBPQ6qFAPKsxCWno7UbBODBHE4nKKIJ0ZMfzR11PfZqOajNvzzB3U0Q=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=Fmo8YYrSjQtK0xs1HT2cUQcZxN81oCO8+uGorldaUEQ=;
+	b=Q8FrTqRoCUK+Lhq/Dyi9nl2dUC+4jYTPYcLsR1J0Mq/KyMq87MSHCA2WB7z6fSCtmBZgLbXU6gSiGExyWYZ7BBX99CtVCQVaEQM1w/zWs/RG9HTocBEXyH/99XMTsjT2MRBXzVjm1Oac0DNnzyx1HKL6SZr9mEsTvvM4xIaqUpU=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:82fffbba-cabe-4750-98f7-e9fc74518f8d,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:-50
-X-CID-META: VersionHash:d36851b,CLOUDID:79f0aa54-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:2|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil
-	,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.22,REQID:1e90c0ca-bce5-4733-86fa-ed98298969b8,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:-30
+X-CID-META: VersionHash:d36851b,CLOUDID:03df9e5d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 43bb6644fc5c11f1a36277631523a8d6-20261220
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+X-UUID: 42d0690afc5c11f1a170bf5142e12a73-20261220
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1932984233; Sun, 20 Dec 2026 03:01:02 -0700
+	with ESMTP id 1493222647; Sun, 20 Dec 2026 03:01:01 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:59 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:58 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:58 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:56 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,9 +78,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 16/34] media: mediatek: vcodec: unwind single-core H264 MV allocation failures
-Date: Sun, 20 Dec 2026 18:00:10 +0800
-Message-ID: <20261220100028.2627682-17-kyrie.wu@mediatek.com>
+Subject: [PATCH 15/34] media: mediatek: vcodec: unwind partial H264 and HEVC MV reallocations
+Date: Sun, 20 Dec 2026 18:00:09 +0800
+Message-ID: <20261220100028.2627682-16-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -90,8 +90,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020106_518042_DF9DA2FC 
-X-CRM114-Status: GOOD (  13.85  )
+X-CRM114-CacheID: sfid-20261220_020108_669587_8E5AA2FF 
+X-CRM114-Status: GOOD (  15.44  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,55 +111,119 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unwind the complete single-core H.264 motion-vector array after allocation
-failure. Clear every published DMA slot, including untouched old
-allocations, and reset failed sizes and the reallocation flag.
+Free the complete motion-vector array after any H.264 or HEVC allocation
+failure, including untouched old allocations. Clear failed allocation sizes
+and the reallocation flag while leaving the resolution change pending.
 
-Leave the resolution change pending and recognize an empty array on retry
-so decoding cannot resume with a partially rebuilt array.
+Recognize an empty array on the next LAT or single-core attempt and rebuild
+it before decoding. This prevents mixed old and new buffers from being used
+after a partial allocation failure.
 
-Fixes: 06fa5f757dc5 ("media: mtk-vcodec: vdec: support stateless H.264 decoding")
+Fixes: 59fba9eed5a7 ("media: mediatek: vcodec: support stateless H.264 decoding for mt8192")
+Fixes: 2674486aac7d ("media: mediatek: vcodec: support stateless hevc decoder")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../vcodec/decoder/vdec/vdec_h264_req_if.c        | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ .../decoder/vdec/vdec_h264_req_multi_if.c     | 20 ++++++++++++++-----
+ .../decoder/vdec/vdec_hevc_req_multi_if.c     | 14 +++++++++++--
+ 2 files changed, 27 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
-index 0e69228a3e7f..c1e8780bad21 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
-@@ -200,12 +200,23 @@ static int alloc_mv_buf(struct vdec_h264_slice_inst *inst,
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
+index 1405b1e84d8c..f890b81cf9e9 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
+@@ -430,11 +430,21 @@ static int vdec_h264_slice_alloc_mv_buf(struct vdec_h264_slice_inst *inst,
  		err = mtk_vcodec_mem_alloc(inst->ctx, mem);
  		if (err) {
  			mtk_vdec_err(inst->ctx, "failed to allocate mv buf");
 -			return err;
 +			goto err_free_mv_buf;
  		}
- 		inst->vsi_ctx.mv_buf_dma[i] = mem->dma_addr;
  	}
  
  	return 0;
 +
 +err_free_mv_buf:
 +	for (i = 0; i < H264_MAX_MV_NUM; i++) {
-+		inst->vsi_ctx.mv_buf_dma[i] = 0;
 +		mem = &inst->mv_buf[i];
 +		if (mem->va)
 +			mtk_vcodec_mem_free(inst->ctx, mem);
 +		mem->size = 0;
 +	}
-+	inst->vsi_ctx.dec.realloc_mv_buf = false;
++	inst->realloc_mv_buf = false;
 +	return err;
  }
  
- static void free_mv_buf(struct vdec_h264_slice_inst *inst)
-@@ -390,7 +401,7 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
- 	*res_chg = inst->vsi_ctx.dec.resolution_changed;
- 	if (*res_chg) {
+ static void vdec_h264_slice_free_mv_buf(struct vdec_h264_slice_inst *inst)
+@@ -802,7 +812,7 @@ static int vdec_h264_slice_lat_decode_ext(void *h_vdec, struct mtk_vcodec_mem *b
+ 	*res_chg = inst->resolution_changed;
+ 	if (inst->resolution_changed) {
  		mtk_vdec_debug(inst->ctx, "- resolution changed -");
--		if (inst->vsi_ctx.dec.realloc_mv_buf) {
-+		if (inst->vsi_ctx.dec.realloc_mv_buf || !inst->mv_buf[0].va) {
- 			err = alloc_mv_buf(inst, &inst->ctx->picinfo);
- 			inst->vsi_ctx.dec.realloc_mv_buf = false;
+-		if (inst->realloc_mv_buf) {
++		if (inst->realloc_mv_buf || !inst->mv_buf[0].va) {
+ 			err = vdec_h264_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
+ 			inst->realloc_mv_buf = false;
+ 			if (err)
+@@ -938,7 +948,7 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
+ 	*res_chg = inst->resolution_changed;
+ 	if (inst->resolution_changed) {
+ 		mtk_vdec_debug(inst->ctx, "- resolution changed -");
+-		if (inst->realloc_mv_buf) {
++		if (inst->realloc_mv_buf || !inst->mv_buf[0].va) {
+ 			err = vdec_h264_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
+ 			inst->realloc_mv_buf = false;
+ 			if (err)
+@@ -1072,7 +1082,7 @@ static int vdec_h264_slice_single_decode_ext(void *h_vdec, struct mtk_vcodec_mem
+ 	*res_chg = inst->resolution_changed;
+ 	if (inst->resolution_changed) {
+ 		mtk_vdec_debug(inst->ctx, "- resolution changed -");
+-		if (inst->realloc_mv_buf) {
++		if (inst->realloc_mv_buf || !inst->mv_buf[0].va) {
+ 			err = vdec_h264_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
+ 			inst->realloc_mv_buf = false;
+ 			if (err)
+@@ -1176,7 +1186,7 @@ static int vdec_h264_slice_single_decode(void *h_vdec, struct mtk_vcodec_mem *bs
+ 	*res_chg = inst->resolution_changed;
+ 	if (inst->resolution_changed) {
+ 		mtk_vdec_debug(inst->ctx, "- resolution changed -");
+-		if (inst->realloc_mv_buf) {
++		if (inst->realloc_mv_buf || !inst->mv_buf[0].va) {
+ 			err = vdec_h264_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
+ 			inst->realloc_mv_buf = false;
+ 			if (err)
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
+index 522f1532e819..e7d796debb17 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
+@@ -664,11 +664,21 @@ static int vdec_hevc_slice_alloc_mv_buf(struct vdec_hevc_slice_inst *inst,
+ 		err = mtk_vcodec_mem_alloc(inst->ctx, mem);
+ 		if (err) {
+ 			mtk_vdec_err(inst->ctx, "failed to allocate mv buf");
+-			return err;
++			goto err_free_mv_buf;
+ 		}
+ 	}
+ 
+ 	return 0;
++
++err_free_mv_buf:
++	for (i = 0; i < HEVC_MAX_MV_NUM; i++) {
++		mem = &inst->mv_buf[i];
++		if (mem->va)
++			mtk_vcodec_mem_free(inst->ctx, mem);
++		mem->size = 0;
++	}
++	inst->realloc_mv_buf = false;
++	return err;
+ }
+ 
+ static void vdec_hevc_slice_free_mv_buf(struct vdec_hevc_slice_inst *inst)
+@@ -755,7 +765,7 @@ static int vdec_hevc_slice_setup_lat_buffer(struct vdec_hevc_slice_inst *inst,
+ 	*res_chg = inst->resolution_changed;
+ 	if (inst->resolution_changed) {
+ 		mtk_vdec_debug(inst->ctx, "- resolution changed -");
+-		if (inst->realloc_mv_buf) {
++		if (inst->realloc_mv_buf || !inst->mv_buf[0].va) {
+ 			err = vdec_hevc_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
+ 			inst->realloc_mv_buf = false;
  			if (err)
 
