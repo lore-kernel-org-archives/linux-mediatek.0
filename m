@@ -2,67 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69CA5606A688
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801D8606A33A
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 16:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QrIWCMib;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQvJ8EF2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=euVJLZ+M;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlINDPS6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CRodYml3hPeC94kXj3reP3qSfo5Af5GJSs5R6+H/BXM=; b=QrIWCMibSvCPnO
-	xbgNgf2zmfsOx7q38c8A57bcRv2rIn4Syi6TPzBY+aQ7GCLmURJh2IHq93WMMfBAlo29Cd5lxF6LU
-	Esggk1hYZMoD305f/F0jLqHZmwSgR5ze+Ku3Oj3mtrjso+1r/cjrnHUdjHtMKStkZJ/WfKsMjhYLv
-	9zXlOp3KXYJRj15qXqK+wqwt+o9sagsmGBNB8M4Rq3JfKLWN167qWAZyxHFbK/xZtMDkZKnNO7dEJ
-	0Dk4xojRIxdMhwlU7XyQ762/QeUwt9eJPC9eC61Loeu3KhSmcFbsiwLv/nh75vgbXGZKUOxAznHDp
-	xMV5a40hU7Axt+6YY8WA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0YMWnfuGssHLuC81ItSk8y3FQqNxd8zv3x3WmL31mlc=; b=euVJLZ+MhzoQdruEWs+NZnjHge
+	cWjzKVYJaCOsZWj4zLKlLKJrLOVOJZl+5Hn8KmTaQIVplDQGny3Su68Gh0YOlXAOK9y/VoFEt98CD
+	GSFVpgzS1k8e+F+VOJ4Dn97PFSZdLPwdgaA1BC8Uyfqo2GTrJN6JA55BlO4Z16dq+IdKxMM0e2k67
+	hCMG3MMOrPXBwReOHQcUH9xNbViqYM8FOojxjUoyEbvlSBeN3Q5MOIgvfKIr7NfbruQhAiatl7B3U
+	dx5Z86vCodIWwrblgCwSRuvUpEzzhKiQpV+kiLdEejUKkb8Nd2Ghz5LMJM4VTOcxvFQq/0VygfYMA
+	eokP40uA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJIc-00000006VXM-0Rot;
-	Sun, 20 Dec 2026 15:58:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfJNN-00000006W6j-0QbP;
+	Sun, 20 Dec 2026 16:03:09 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJIa-00000006VWd-2qbp;
-	Sun, 20 Dec 2026 15:58:12 +0000
+	id 1xfJNL-00000006W5i-1RxT;
+	Sun, 20 Dec 2026 16:03:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9B7704364E;
-	Sun, 20 Dec 2026 15:58:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086C61F000D9;
-	Sun, 20 Dec 2026 15:58:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 76EA2605D9;
+	Sun, 20 Dec 2026 16:03:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797782586;
+	b=nQtTQmE+79L547JxC3BTGqC+aSovfHyYsiWUwB3AZ1tUbsOQgt63UdQxUWd9dr7J1Zpc
+	 iFHH83FqqU5RCSsrTC9Z+3jiqyih02GZ0/8EesP9YU1q3gGP6NbWp4cqcpVEYtE2fB/z6
+	 PoYSXIDXDOaHvDbcq3xwAwuAPUsPPkyZZt9qVwo3Ow5a0ru7hEAZa+GPfZFxT8dUDP7Kx
+	 7PxF5eeXa9HEP5ss9MsnEC/u8rsX0/5Vw+ModLLIE16hui2XJCDzNuwxZMT4xgIbtK37B
+	 D9ZyleYK4IMA8D65ysJeKN4D6xmYl/P9AlFDniIF/CJGjs7DvOt2Gq0e8PDuTZNGB9g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797782586;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0YMWnfuGssHLuC81ItSk8y3FQqNxd8zv3x3WmL31mlc=;
+	b=rUl4MdB+NrBFmGrY11WqtFuCv54LpF7hgQcU6v1kUf4O71yGa/fPuMwSiugUArjfFwob
+	 GjAJxFBxezBUZcOl6vhnCnZTgx55GwjjLHajAvdlPVeaWShEwEuFklpxXkKMv5UmX3szE
+	 M0QQ96v4SgcQa6hyiS6AVtJPCsZr5YCg9YnTMvSHPP0HWqHLMRR2ql+9/P4cTyOv0K3lJ
+	 wcyW2OSC04HZhZDNYRPAZtHisGHPicJvfs6dyt6scrykpF2AD7zsVMQfxsmllmO5nTVjY
+	 hqWSHt2MvLmV3BFEXSIAF1c3bVImkWbYlQZcMsMo+ide1Qc+6NdHjBS+OmDamF9ftHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AA7D21F000D9;
+	Sun, 20 Dec 2026 16:03:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782291;
-	bh=CRodYml3hPeC94kXj3reP3qSfo5Af5GJSs5R6+H/BXM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OQvJ8EF2ZFTN2g9hcQGqF4omOfO/kMav9pcf6ACLRbuS88HF8XwYcZChHhrx9F/Y8
-	 NlZN6px9HLC+Xt9Scs7hzQMW0I8VwHrehXgkS+BFjGscD/UqxOpKqH03yClL0C8nqz
-	 4ygQiIfPoq7uRgbo7ABr0XHRKDiS5JUnuUEjRMjvhfrWHe1z/du+9+O4rr0VAx6ohA
-	 ofSicogcGuSqyxrLgGWjQakSjaLzyQyqdovdoY9o+pZBo4+eSB2Ytm6uLzVO+6ScNV
-	 yNNL9MMn5cnBcT84SzWybtIyOrYKats/cf06ymPnYVF1dC8zktFrmG+Bcib3hevuhO
-	 tgFNOs0as8KgA==
-Date: Sun, 20 Dec 2026 07:58:10 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Cc: dormancygrace@gmail.com, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>, Daniel
- Golle <daniel@makrotopia.org>, Ahmed Naseef <naseefkm@gmail.com>
-Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620
- embedded PHYs
-Message-ID: <20261220075810.6a44138b@kernel.org>
-In-Reply-To: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
-References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
+	s=k20260515; t=1797782586;
+	bh=0YMWnfuGssHLuC81ItSk8y3FQqNxd8zv3x3WmL31mlc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nlINDPS62dcW006gdhrI62rSW+pjW2BCFzaAmtnVEoDbalMKmbPtsuW0A3hpnOmOw
+	 gmjJNhX5v67imruIzXOdoGnW9Kw77uuQF4C7XU28b10Uy89ItUnodaiQIUgaXJNh9e
+	 Eyxp5hCEgx5LYGyAEBebqocqXEW1Gyjz57ljebx97+eHlY1Bw4lU6LLfC4b/x2MdFe
+	 +2ObCqwyRYrn97XxNLaobgwRnzJ4woCR4xWlEirxBMTW7e/Oi4e7D2f3xq4SJ/OEI8
+	 4Sd2J2mhakXbew1dWT8c65rvlwojlkBOrxeKw/Ie5KzayL0lQ/rLwnH1QSMTMklfeo
+	 cLl7vIcT6FZfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F6B255D4B;
+	Sun, 20 Dec 2026 16:03:05 +0000 (UTC)
+From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
+Subject: [PATCH net-next 0/2] net: ethernet: mtk_eth_soc: flush the PPE
+ cache as MediaTek's driver does
+Date: Sun, 20 Dec 2026 11:03:04 -0500
+Message-Id: <20261220-mtk-ppe-cache-flush-v1-0-a5451d7e5269@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQrCMBBG4auUWTvgzKJQryIuQvLHDNUYkiiF0
+ rs3uPwW7+3UUA2NbtNOFT9r9skDcpnIJ5efYAvDpFedRUX43VcuBeydT+D4+rbECItGCU40zjT
+ KUhFt+1/vlNE5Y+v0OI4T+QKLwm8AAAA=
+X-Change-ID: 20261211-mtk-ppe-cache-flush-ed92f1da12f6
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Brien Oberstein <coderbri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797782584; l=1684;
+ i=coderbri@gmail.com; h=from:subject:message-id;
+ bh=aUDCDBpKzxfo3baO1VU75UgaBPn0KivPiNJuAKKLKLQ=;
+ b=7Eb/pJL0Bq0eb5nw9rFR8V/GhS1xFGDzMa6wSz+aDAWaaR1SZkjZRbqem0SxUDUo/Mi7MHABC
+ YXDfCSCETlGC2pYvvzZf5AfQCilyBCvHXEmy+lGkyd7eNMcpWVVJ4sb
+X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
+ pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
+X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
+ auth_id=1844
+X-Original-From: Brien Oberstein <coderbri@gmail.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,21 +115,54 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: coderbri@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 16:21:26 +0000 Gleb Pesin via B4 Relay wrote:
-> The five Fast Ethernet PHYs in MT7620 share analog registers at
-> PHY address 1. Several tuning values differ between the MT7620A
-> and MT7620N packages. Select them using the Ralink SoC bus ID.
+Two changes to when and how mtk_eth_soc flushes the PPE's entry cache,
+both bringing it in line with MediaTek's own SDK driver. With flows
+binding at a high rate, the current flushing makes the PPE relearn
+long-lived bound flows: it starts one over as a new unbound entry and
+sends its packets to the CPU until it binds again.
 
-The sashiko review comment looks new, don't have time to investigate
-so please repost in 2 weeks (after net-next reopens again)
+Patch 1 stops flushing after binding an entry. Only an unbound slot is
+ever bound, so the cache holds no bound copy to drop.
+
+Patch 2 makes the flushes that remain, after an entry is invalidated,
+clear the cache only while the PPE is idle, and lock the cache's
+reserved line again afterwards, which needs the cache enabled after
+the PPE.
+
+On MT7986 the two together ended the relearns in a test that provoked
+them; which of the two does it was not separated. Each patch says how
+it was tested. Both were found by an AI coding assistant (Claude)
+comparing this driver with MediaTek's SDK driver, and the patches and
+their messages were written with it.
+
+Patch 1 relies on commit 6ed628e598a2 ("net: ethernet: mtk_eth_soc: set
+MIB counting before a PPE entry binds").
+
+---
+Brien Oberstein (2):
+      net: ethernet: mtk_eth_soc: do not flush the PPE cache after binding an entry
+      net: ethernet: mtk_eth_soc: clear the PPE cache only while the PPE is idle
+
+ drivers/net/ethernet/mediatek/mtk_ppe.c      | 85 +++++++++++++++++++++++++++-
+ drivers/net/ethernet/mediatek/mtk_ppe_regs.h | 26 +++++++++
+ 2 files changed, 108 insertions(+), 3 deletions(-)
+---
+base-commit: 08e870ac6066dad19bf644aba63d5c8660f02212
+change-id: 20261211-mtk-ppe-cache-flush-ed92f1da12f6
+
+Best regards,
 -- 
-pw-bot: cr
+Brien Oberstein <coderbri@gmail.com>
+
+
 
