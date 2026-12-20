@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6995606A332
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 06:55:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CA0606A333
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 07:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lnGVQvjT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7D9Mjia
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XADCMtlb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5BrXUsP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,48 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xr8e585Vu4VEIH2b4fhgSe0f4gUTrJmldS2qXFtXVBA=; b=lnGVQvjTk+Yy9D0JWAlO+h//YI
-	BurLlg2JnBBLRnsxV3+w/Ypl7CGUBkNL9rNBUHP0ULrKP8Cx0oE59S4ddMsW1zblUsSsy8+YFlrzv
-	ZbOUqZX2EiTr0/LfpOftdNiFecHfYd9rae/uDqckud94wCFAOdKcYuPprHh2Z7dbk11C1P8Y148nd
-	rbFbYJP9AhJNxI6TD+XHoiN3Az4skCqp5VMBvG5+fDJOtMvO9N4Vn4DnKuXzmjmXAWi2H2WhhYquq
-	7djJUcvfXZwRZbPUBihSmdepDhZ/Rjz/yVv7E1KKa7I+90bHt37wbDSd06SiQ1GkB0ZPbtnzRuCkd
-	ytCdM6OQ==;
+	bh=l8rKz1UCuENMHbZ04l53om1WoHzRyROeLOfi1qbxbSs=; b=XADCMtlbhIf+YzJIscam0WwAAg
+	azC76tGjBahYOcF1ocswKmnx1nMOhV0u21DC7PFz3z5DQCMzHXGAp5tASuXvMWI/5Do+COwxr/U2t
+	KI3JgVa9IUx9jXlGGF6f6+E/aDjar5JtvA11cDAK+tJ5AKUAip3V7oWotEw2T9RDax2i9WZyddGJR
+	u1N10JExZBbtU+bOYlq/wR9rNK443dZ6h+m7qH712v/TyTw76AiCIpdtvpDsIoH8CuQ/9+JwN4yxA
+	rWYmevxuKGZEkOTNB+cyZPduV/gP/sVHjhNKlGanP/M+I8c3rRXM1ErldB/BQy59B6rWyqF5jQerj
+	Cwmwfw5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfApn-00000005lQf-0exq;
-	Sun, 20 Dec 2026 06:55:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfBgc-00000005p5X-2UQE;
+	Sun, 20 Dec 2026 07:50:30 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfApl-00000005lQQ-2ay4;
-	Sun, 20 Dec 2026 06:55:53 +0000
+	id 1xfBga-00000005p51-2uwG;
+	Sun, 20 Dec 2026 07:50:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5A75B43C56;
-	Sun, 20 Dec 2026 06:55:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CEEF1F000D9;
-	Sun, 20 Dec 2026 06:55:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F196B42BB1;
+	Sun, 20 Dec 2026 07:50:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E511F000D9;
+	Sun, 20 Dec 2026 07:50:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797749752;
-	bh=xr8e585Vu4VEIH2b4fhgSe0f4gUTrJmldS2qXFtXVBA=;
+	s=k20260515; t=1797753027;
+	bh=l8rKz1UCuENMHbZ04l53om1WoHzRyROeLOfi1qbxbSs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A7D9MjiaiHHCW+CuLAEDYxEZzQw4JTxFA4fGNDWqlnZ1IVLdks2mf05QC75UmSaGC
-	 XNrx2YyM0gaYhN3gb1HY/aEZVFpE7lVYFoGD6hR7K/9FaS3aslLMsckQCiB9wWLJih
-	 UnXnh4Z/oam0OGGXjoVazxeg3jVkCBubhtFPM0XY0FwaHr9dbQaByQ9zAQlkUVU2ra
-	 swRBxznUNJHFQ978jS3szmp94dge2jBJi0XpKL8kth0qY3jFLqAWxhmVvZD1iPMTqA
-	 Wbdltw7sIYEBELFMFl/ZV/PbXTvoKj/aNuOnzppjHglnA0Fw0jyA+4MycfD0sO+IdX
-	 GsgSzrKBg6XFg==
-Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive devfreq scaling
+	b=Q5BrXUsPvaYBaaRxg5TvZDqv/PNULoJRf6cHkYVxuHmKchzlV1Qi8lCCSUBH2pKN4
+	 VS1T66w5ydAIkxkVcaYFX8swdG4nZjkd2jDYEHZw4isJrYzEBne55RRet/wykLHytc
+	 38VROn/F+3xQ/iapMiBVeie6Ep+NZzULAdV52pGneG7uyA5zItADZ9241UCM6jiz6o
+	 FAIXIhi9LwUs0u1ZWnMEyMqbbb3jqQXRhRnXrHy6XJl6c+1+oy2JSe1nI7okapxRTE
+	 H31n0ZgxZK/g/OpdiYTIAakKZlaVsEPwkbtGtHK9KU62icyXecYjRQGaa1uS6aMt2W
+	 0ypKDJLmD8XmQ==
+Subject: Re: [PATCH net-next v8 2/7] net: phy: mediatek: move MTK GE SoC
+ registers define to dedicated header
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, lorenzo@kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, daniel@makrotopia.org, dqfext@gmail.com,
+ SkyLake.Huang@mediatek.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, joey@tinyisr.com, naseefkm@gmail.com,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Sun, 20 Dec 2026 06:55:50 +0000
-Message-ID: <179774975086.3147.17406308906679081652@kernel.org>
-In-Reply-To: <20261216063717.1771359-3-ansuelsmth@gmail.com>
-References: <20261216063717.1771359-3-ansuelsmth@gmail.com>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 07:50:26 +0000
+Message-ID: <179775302631.3147.11572213343308152364@kernel.org>
+In-Reply-To: <20261216065812.1788737-3-ansuelsmth@gmail.com>
+References: <20261216065812.1788737-3-ansuelsmth@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -77,282 +80,89 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 2 · Medium: 4 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] This patch makes devfreq a hard requirement for the NPU to
-  probe.
-- [High] airoha_npu_probe() publishes npu with platform_set_drvdata(pdev,
-  npu) at line 863.
-- [Medium] airoha_npu_devfreq_probe() runs as the last step of
-  airoha_npu_probe().
-- [Medium] airoha_npu_devfreq_target()
-  (drivers/net/ethernet/airoha/airoha_npu.c:670-676) breaks the struct…
-- [Medium] The NPU clock is obtained and enabled with
-  devm_clk_get_optional_enabled() in airoha_npu_devfreq_probe() (line…
-- [Medium] airoha_npu_devfreq_target() returns whatever clk_set_rate()
-  returns as success.
+- [Low] The new shared header drivers/net/phy/mediatek/mtk-ge-soc.h
+  includes the wrong header.
+- [Low] net: phy: mediatek: mtk-ge-soc.h narrows SPDX license from
+  GPL-2.0+ to GPL-2.0
 
 --
 
-net: airoha: npu: attach passive devfreq scaling
+net: phy: mediatek: move MTK GE SoC registers define to dedicated header
 
-This commit adds a passive devfreq device to the Airoha NPU driver. The
-NPU clock is meant to follow the CPU through an OPP table with
-required-opps. A new helper, airoha_npu_devfreq_probe(), gets the clock,
-registers the OPP table and adds the devfreq device, and airoha_npu_probe()
-now returns its result.
+This commit moves the MTK GE SoC register defines and calibration enums
+out of mtk-ge-soc.c into a new header, mtk-ge-soc.h. This prepares for
+Software Calibration support on the Airoha PHY, which will share the
+same defines.
 
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-> index edec6b1118956..533c97b74dfdf 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
+> new file mode 100644
+> index 0000000000000..008efd148a2c7
+> --- /dev/null
+> +++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
+> @@ -0,0 +1,357 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +
+> +#ifndef _MTK_GE_SOC_H_
+> +#define _MTK_GE_SOC_H_
+> +
+> +#include <linux/bitfield.h>
+
+[Severity: Low]
+Is the license change here intentional?
+
+Everything in this new header is moved verbatim out of mtk-ge-soc.c.
+That covers the MTK_GPHY_ID_* values, the Token Ring and MDIO_MMD_VEND1
+register and mask defines, and the NO_PAIR, calibration_mode, CAL_ITEM
+and CAL_MODE enums. mtk-ge-soc.c carries GPL-2.0+ on its first line,
+but the new header declares GPL-2.0.
+
+GPL-2.0 is the GPL-2.0-only identifier. As written, this patch narrows
+the license of about 340 lines of existing code from GPL-2.0-or-later to
+GPL-2.0-only. The commit message doesn't mention it.
+
+This has no runtime effect. Relicensing other contributors' code isn't
+something a code-move patch should do silently, though. The later
+airoha-ge-soc.c in this series, which will include this header, is also
+GPL-2.0+.
+
+Could the header keep the original GPL-2.0+ identifier so the moved
+code stays under the license it already had? If the narrowing is
+intended, it should be called out and justified in the commit message.
+
+[Severity: Low]
+This isn't a bug, but should this header include <linux/bits.h> instead
+of, or as well as, <linux/bitfield.h>?
+
+Nothing in mtk-ge-soc.h uses FIELD_PREP(), FIELD_GET() or any other
+bitfield.h macro. Every mask in it is built from GENMASK() and BIT(),
+and those come from <linux/bits.h>.
+
+<linux/bitfield.h> doesn't pull in bits.h directly. Its own usage example
+lists both includes:
+
+include/linux/bitfield.h:
+ *  #include <linux/bitfield.h>
+ *  #include <linux/bits.h>
+
+The commit message says the header is meant to be shared by multiple
+source files. Each of those files would then get GENMASK() and BIT() only
+through whatever it included before this header.
+
+The current users include <linux/phy.h> and "mtk.h" first, so this builds
+fine today.
+
+> +
+> +#define MTK_GPHY_ID_MT7981			0x03a29461
+> +#define MTK_GPHY_ID_MT7988			0x03a29481
 
 [ ... ]
-
-> @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
-
-[ ... ]
-
-> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
-> +				     u32 flags)
-> +{
-> +	struct airoha_npu *npu = dev_get_drvdata(dev);
-> +
-> +	return clk_set_rate(npu->clk, *freq);
-> +}
-
-[Severity: Medium]
-Does this callback meet the target() contract in include/linux/devfreq.h?
-
- * @target:		The device should set its operating frequency at
- *			freq or lowest-upper-than-freq value. If freq is
- *			higher than any operable frequency, set maximum.
- *			Before returning, target function should set
- *			freq at the current frequency.
-
-Here the raw *freq goes straight to clk_set_rate() without rounding
-through devfreq_recommended_opp(). The flags argument is ignored. *freq is
-never updated with the rate that was actually applied.
-
-Frequencies that are not OPPs can reach this callback. When the CPU OPPs
-have no required-opps entry for the NPU, get_target_freq_with_cpufreq()
-in the passive governor interpolates:
-
-		freq = dev_min + mult_frac(dev_max - dev_min, cpu_percent, 100);
-
-devfreq_update_target() can also clamp to arbitrary QoS or sysfs min/max
-values. devfreq_set_target() then stores the unrounded value in
-previous_freq and in the transition stats. devfreq_update_status() can
-then warn because the value matches no level.
-
-An OPP table was just registered with devm_pm_opp_of_add_table(). Would
-dev_pm_opp_set_rate() be a better fit here? As written, OPP voltage,
-regulator, required-opps and power-domain settings are never applied on
-transitions.
-
-[Severity: Medium]
-Does this change the NPU frequency at all with the in-tree clock provider?
-
-On EN7581, en7581_register_clocks() in drivers/clk/clk-en7523.c registers
-the NPU clock (EN7523_CLK_NPU) as a fixed-rate clock:
-
-		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
-
-The rate is read once from REG_NPU_CLK_DIV_SEL. The clock has no
-set_rate, round_rate or determine_rate ops. For such a clock,
-clk_core_round_rate_nolock() returns the current rate for any request, so
-clk_set_rate() returns 0 without programming anything.
-
-Because *freq is not written back, devfreq records the requested OPP
-frequency as applied, but the divider never changes.
-
-If the DT has no clocks property, npu->clk is NULL. Both
-clk_set_rate(NULL) and clk_get_rate(NULL) return 0. devfreq would then
-report transitions that never happened and a current frequency of 0 Hz.
-
-Can the idle/normal/turbo scaling described in the commit message reach
-the hardware with the current clock driver?
-
-[ ... ]
-
-> +static int airoha_npu_devfreq_probe(struct device *dev)
-> +{
-> +	struct airoha_npu *npu = dev_get_drvdata(dev);
-> +	struct devfreq *devfreq;
-> +	int ret;
-> +
-> +	npu->clk = devm_clk_get_optional_enabled(dev, NULL);
-
-[Severity: Medium]
-Is this clock enabled too late? airoha_npu_devfreq_probe() runs at the
-very end of airoha_npu_probe(), after all hardware access is done:
-
-- the regmap writes to REG_CR_NPU_MIB, REG_CR_BOOT_BASE,
-  REG_CR_BOOT_CONFIG and REG_CR_BOOT_TRIGGER
-- the memcpy_toio() of the firmware into NPU SRAM in
-  airoha_npu_run_firmware()
-- the mailbox transaction
-
-If this clock gates the NPU, all of that MMIO runs before the clock is
-known to be on. One example is a modular driver loaded after
-clk_disable_unused has run.
-
-Also, if devm_pm_opp_of_add_table() or devm_devfreq_add_device() fails
-below, devres calls clk_disable_unprepare(). That could gate the clock
-under NPU cores that were started a few lines earlier.
-
-The in-tree EN7581 provider registers the npu clock as fixed-rate with no
-gate ops, so enable and disable do nothing today. Should the clock still
-be acquired before the first register access?
-
-> +	if (IS_ERR(npu->clk))
-> +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n");
-> +
-> +	ret = devm_pm_opp_of_add_table(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
-> +
-> +	npu->gov_data.parent_type = CPUFREQ_PARENT_DEV;
-> +	devfreq = devm_devfreq_add_device(dev, &airoha_npu_devfreq_profile,
-> +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
-> +
-> +	return PTR_ERR_OR_ZERO(devfreq);
-> +}
-
-[Severity: High]
-Can this break NPU probe on setups that worked before? Before this patch,
-airoha_npu_probe() always returned 0 at the end. Now any of these makes
-the whole NPU probe fail:
-
-- A DT without an OPP table, so devm_pm_opp_of_add_table() fails. The
-  airoha,en7581-npu.yaml binding only requires compatible, reg,
-  interrupts and memory-region. Both clocks and operating-points-v2 are
-  optional, and the binding example has no OPP table.
-
-- CONFIG_PM_OPP=n. The devm_pm_opp_of_add_table() stub returns
-  -EOPNOTSUPP.
-
-- CONFIG_PM_DEVFREQ=n. The devm_devfreq_add_device() stub returns
-  ERR_PTR(-ENOSYS).
-
-- DEVFREQ_GOV_PASSIVE not built, so the governor lookup in
-  devfreq_add_device() fails.
-
-- CPU_FREQ=n, or any possible CPU without a cpufreq policy. With
-  CPUFREQ_PARENT_DEV, cpufreq_passive_register_notifier() does:
-
-		policy = cpufreq_cpu_get(cpu);
-		if (!policy) {
-			ret = -EPROBE_DEFER;
-			goto err;
-		}
-
-  so the NPU would defer forever.
-
-NET_AIROHA_NPU in drivers/net/ethernet/airoha/Kconfig neither depends on
-nor selects PM_OPP, PM_DEVFREQ, DEVFREQ_GOV_PASSIVE or CPU_FREQ, and
-NET_AIROHA selects NET_AIROHA_NPU.
-
-When the NPU fails to bind, airoha_npu_get() returns -ENODEV.
-airoha_ppe_npu_get() and mt76_npu_init() then lose PPE flow offload and
-WLAN offload.
-
-The clock is requested as optional, but the OPP table, the governor and
-the cpufreq parent are all mandatory. Should devfreq setup failures be
-non-fatal, for example by skipping devfreq when there is no OPP table?
-
-The commit message describes an added feature and doesn't mention this
-compatibility change.
-
-[ ... ]
-
-> @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
->  
->  	platform_set_drvdata(pdev, npu);
->  
-> -	return 0;
-> +	return airoha_npu_devfreq_probe(dev);
->  }
-
-[Severity: Medium]
-What happens to the NPU cores when airoha_npu_devfreq_probe() fails here?
-By this point airoha_npu_run_firmware() has copied the firmware into the
-reserved region and NPU SRAM, and the cores have been started:
-
-	regmap_write(npu->regmap, REG_CR_BOOT_CONFIG, 0xff);
-	regmap_write(npu->regmap, REG_CR_BOOT_TRIGGER, 0x1);
-
-Before this patch, nothing after the boot trigger could fail probe. Now a
-devfreq or OPP error fails probe while the cores keep running firmware.
-Nothing stops or resets them, and EN7581_NPU_RST is never asserted.
-
-On failure, devres frees the IRQF_SHARED mailbox and watchdog handlers
-and unmaps the firmware region while the cores are still running.
-
--EPROBE_DEFER can come from the passive governor when cpufreq is not
-ready yet. The retried probe then calls airoha_npu_run_firmware() again.
-memcpy_toio() overwrites the image and SRAM the live cores are executing
-from. REG_CR_BOOT_BASE is then rewritten and the cores are triggered
-again.
-
-Could the cores end up running a partly written image?
-
-[Severity: High]
-Does this open a use-after-free window for NPU consumers?
-platform_set_drvdata() now publishes npu before a step that can fail.
-
-airoha_npu_get() hands out npu whenever drvdata is non-NULL. It does not
-take device_lock and does not check that the driver is bound:
-
-	npu = platform_get_drvdata(pdev);
-	if (!npu) {
-		npu = ERR_PTR(-ENODEV);
-		goto error_module_put;
-	}
-
-A possible sequence:
-
-CPU0 (NPU probe, e.g. a deferred-probe retry)
-airoha_npu_probe()
-  platform_set_drvdata(pdev, npu);
-  airoha_npu_devfreq_probe()       <- still running
-
-CPU1 (airoha_ppe_offload_setup() from a tc/flowtable offload request,
-      or mt76_npu_init())
-airoha_npu_get()                   <- returns the non-NULL npu
-npu->ops.ppe_init(npu) ...
-
-CPU0
-  airoha_npu_devfreq_probe() fails
-really_probe()
-  device_unbind_cleanup()
-    devres_release_all(dev);       <- frees npu
-    ...
-    dev_set_drvdata(dev, NULL);
-
-CPU1 then keeps using freed memory: the npu->ops function pointers,
-npu->cores[i].lock and npu->regmap, and later put_device(npu->dev) in
-airoha_npu_put().
-
-airoha_npu_get() creates its device link while the supplier is still
-probing. The link stays dormant, so the consumer is not unbound when the
-supplier's probe fails.
-
-Before this patch, platform_set_drvdata() was immediately followed by
-return 0, so this window did not exist. Each -EPROBE_DEFER retry opens it
-again.
-
-Should npu be published only after the last step that can fail?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216063717.1771359-1-ansuelsmth%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216065812.1788737-1-ansuelsmth%40gmail.com
 
