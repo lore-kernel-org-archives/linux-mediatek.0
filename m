@@ -2,62 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41637606A325
-	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC74A606A333
+	for <linux-mediatek@archiver.kernel.org>; Sun, 20 Dec 2026 15:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K48LY9C0;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VWuqyVPc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EAj0yqCI;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRgvzIHq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=; b=K48LY9C0bRebzm
-	8w1yWevLUgrzO9pqxD4h3QKa8WXXin53p0yQDkD9jP16HFY9r9cTH8mbBgqRBPVBJTszBjUtb5P2N
-	SQB+112N96ZxeSLz3BBbFuIAXoV0bsQfwWdu0b1btU/OMfnHdXY9Xhux3mHIhBH26d/W0yNwf5SM0
-	iqCRMj+ZNi1pUwyKJMF2tRgv0t2HTxwfWKKRTRokSTnGAIhOFJ26vhAf3GfQYX83U/fmj+X8AUEGK
-	TJf8Hr8gf0GK7iv+rzzjzA96Fxa0vffbnmAk8j9OmmwdRpIoW0KBzeYkQMTHorOy/RUHGKY7+rOmV
-	S9gBXYNgi1s5lcl4Y+MQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=u4AK+znKvwX1tLK5t3nKD399mv2DeCKlaAntx3Neumk=; b=EAj0yqCIF/WinxA503Mrdl4JpF
+	fWdkK0wGKFIvkk3Gx/w+PBVS+5JMsNxmFbNjXw3L87LUm7Ydk/XQVZXe6R4QbtGQLlz/R2lFy2MiL
+	2ZvljiR/hH7Dhn6aDF906TMQy5WP+dky3m+hK4YGKhsas/LjEBLgVzQ/UT4XLQRJ7rRu/SFge1CPO
+	quMJssAI+2ngovPnfqBoEwWVg1TaRvEbBZZBohLNQ6eaZQLI1mIKppAv2Tu0oWk0Q4ag31xqBsGE4
+	Z1NEEIvqDcVtRWUTCYuIy9C2Na+3Kn0aVRUPO6ELIPDxWYmEaAfCLGKXR3Yx0GijI/h4PNzP9fJOF
+	ozxKn7/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIv3-00000006SQl-3jnd;
-	Sun, 20 Dec 2026 15:33:53 +0000
-Received: from mail-43102.protonmail.ch ([185.70.43.102])
+	id 1xfIzW-00000006StF-22iI;
+	Sun, 20 Dec 2026 15:38:30 +0000
+Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIv0-00000006SPU-0mcr
+	id 1xfIzT-00000006SsE-3hLo
 	for linux-mediatek@lists.infradead.org;
-	Sun, 20 Dec 2026 15:33:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797780827; x=1798040027;
-	bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VWuqyVPcnx/J3y8CuPC/zm3PuY8ReWL5CXQyYBoXFHlzVBgiivN7lYbthaHdEGj07
-	 /hP3HYEC4Itd1VHLTaXUHsAizILxheUkssAtrRF34ezg36i53e+H/mGPjL7gGtayXp
-	 U4FgxBkjoZTkk9ThC57Z59WuK69IzTPtk8Abdqmq/GmXK3F6hJ9+jLPpIRaXUnnr66
-	 WXbRDUdVFUK3JsB2oWU2lWcesr+VbVzcPbK+CQBAmJuOpJbcmOhew1+91nLCwWsbSG
-	 UQ+3zfd/T6HzthSqpmcpl6SMpXlzoFsvvkl3Au5zmydYaAhvYuOneaJTOvuDviX+uB
-	 u0SHTFKqPY78Q==
-Date: Sun, 20 Dec 2026 15:33:41 +0000
-To: Jonathan Cameron <jic23@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
-Subject: Re: [PATCH 4/4] iio: adc: mt6577_auxadc: Add efuse calibration support
-Message-ID: <eSv9h5c86zKNMnW3kEqw0h7onEFEkKsyeVCglDtxKjEaYDMHxl5xXK-4SOm_tvd6b8v3FUXPJ2TauL-Tkdm70x25ukRJANfnAtKzCWmH1rs=@protonmail.com>
-In-Reply-To: <20261220151955.2032643b@jic23-hlaptop>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com> <20261220151955.2032643b@jic23-hlaptop>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: e28de1915873a82aa9361a22ebfe52e8ed8af075
+	Sun, 20 Dec 2026 15:38:28 +0000
+Received: by mail-vk1-xa32.google.com with SMTP id 71dfb90a1353d-5f1ce55e584so1635047e0c.0
+        for <linux-mediatek@lists.infradead.org>; Sun, 20 Dec 2026 07:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797781107; x=1798385907; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u4AK+znKvwX1tLK5t3nKD399mv2DeCKlaAntx3Neumk=;
+        b=QRgvzIHqiub0+OO8r6DWXVEPk7viam7B2Gv5c7fhJ1aLnXkisDzvmthmCJHj+VsUhT
+         dusJVzYozDzqXs1VxqiW0uBG6snXMnZUqAmz2bUAxypbfA43UyfLPUM3R7OvVLYuQCFO
+         InwtXQgzNxCm0n+w+UKHRjK0WKzvBCzFNFt4V+0N2+0tTHsmUItbI2K4NQQtBl6RjjnL
+         NHNwaZfZkHsBjDO6og81thiv/9rop5OA/aJT8kuRGqSExJ2+rEclLoe84xNumZmO8O+x
+         KLpfCHGOR8TDwqX0XqWinoQxSrgU9uN1JSm+L9oh2vIiy0eU6S+gX/kTiaSvri5d07Jk
+         80QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797781107; x=1798385907;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u4AK+znKvwX1tLK5t3nKD399mv2DeCKlaAntx3Neumk=;
+        b=wJFhr0YTuVM53PiTQFRf9H5g/k+vatbh0kkFo5XjPxiXCK8KmoIzQHmZlADWhyJIj7
+         fNmvKc96irWFhIpCmWF5QJqeEJXipiMhK4jyi8Alp2sIg4h82/zRPGgaNHHcJFnYSlmj
+         EFSi+xeNDICCrjWD0XlGMdPmiZev4u5NrMskS/7yzJFGWOeAF03rX4LSwwuNF/xea3k3
+         9MVTp3T/9ljsuKAKfxWoEJ9Dszgmkipd5RjZwLuqHC47dMJ+pa6Kg7ZoBgrvdkVlYEgq
+         Cz7Tx9njizEZGFcLgB6bvt6eMYQIIqrb1E7lD+ozCC+U67nJG0YADTzE7Af1o7D0s5QV
+         6A9Q==
+X-Forwarded-Encrypted: i=1; AL+hErENY8hCbKWvekXDkE1CupPdrG7lQhFUMFpjUYT/Y1E2XsZBEVg3A2EDNI+smLn6WMYUjVZKPi3FaSh7ix515w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEo12Vgo4ODdW80gC3xCNblZtnzC73KABx2/Aq+mWx7zIp8Nod5
+	41YsFtSbA5AcQRzYpAW6far+Z9maaunr4+WR7Wa0uWWHZ0aWDHH7oS0w
+X-Gm-Gg: AZFdTZfRpYzOiP/oh75C6tCsnje87YE8dqjHkaENbU/m2ackCr2XSTzosYNd/9s8Oyw
+	pxQMYOryLsH6YP2it0msiItKRpH61pZNwJWrWtVMR6hdCboaafYr6x+lZqtIOzKdyAB2YA0d/zf
+	cUFmMYgbSCcgiNQ5aUp3KTpZb4ovi1dLBamEhxRxBRz6KVCeXGi3HD2j+P+L2m/sUcrTWvhtITf
+	zsI331cyGA/xzlrH8te3UYnH5b1TnMk1CGTO3pk3xXJ86/OZ7kF8PJSNRVSiswQYCgph9juEu++
+	XIoYYNp7+PqlgcZsCKbVKd7+9uqGo8oMtmn0jFsJ/R/5XRvUfV42/fYguaMudGkdEdAumn9tNpL
+	IdAKmPXOo+ZBjRjQ8mKQmjE/czEx6MX1CNYXuMXzkp93ZoFMfN1OZw4JOhUI3KInE6Wbb9i603t
+	yMBSoHximmJQc+GalWbw4cZ5DQNUxJWKCe2qxneSYoQzv3GMsHLRqXDU5wM+kTFfnIrLoeFRQI3
+	w10DJvVlW0gozoRWuDfeUXkvaX8xcCEsWleaeMsf6r3tvDVsq6/k8GnNuQxcVOAFZCextoWNxys
+	QIrIjb6F2bdYq84X3UbQFRI7hBl1CFiFwKFI6uQRL2xF/UdlAmm6KfaYc3aDXxdbslK/32GlsQv
+	OLLkpYaWXjtcC7OjZOfxoGfw5NmSriWUSESPzlFSx+YIYRv1cmmYVYTzroQuDH6gr946RlZ1hYv
+	zTQTWORU9xStYSgGCASyP3SQ==
+X-Received: by 2002:a05:6122:e22a:b0:5f0:464f:32dd with SMTP id 71dfb90a1353d-5f1d9f308ffmr1397085e0c.15.1797781106633;
+        Sun, 20 Dec 2026 07:38:26 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9029133sm1207866e0c.9.2026.12.20.07.38.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 07:38:26 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] ARM: mediatek: check ioremap() return value before writel()
+Date: Sun, 20 Dec 2026 15:38:03 +0000
+Message-ID: <20261220153805.26011-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_073350_377120_37D491B8 
-X-CRM114-Status: GOOD (  16.62  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261220_073827_918226_5C539060 
+X-CRM114-Status: UNSURE (   9.17  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 1.2 (+)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,82 +104,45 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 20th, 2026 at 5:20 PM, Jonathan Cameron <jic23@kernel.o=
-rg> wrote:
+In mediatek_timer_init(), if ioremap() fails and returns NULL,
+writel(GPT_ENABLE, gpt_base) dereferences a NULL pointer.
 
-> On Sat, 19 Dec 2026 17:05:00 +0200
-> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
-te:
->=20
-> > From: Ben Grisdale <bengris32@protonmail.ch>
-> >
-> > Commit 6d97024dce23 ("iio: adc: mediatek: mt6577-auxadc, add mt6765
-> > support") added mt6765 support with mt_auxadc_get_cali_data() that
-> > returned passed parameter as-is, without any processing. However, SoCs
-> > compatible with the mt6765 auxadc support calibration for better voltag=
-e
-> > reporting. Add support for efuse calibration in the auxadc driver.
-> >
-> > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> > Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6768
-> > [rva333: reword commit, clamp result to 0, use FIELD_* APIs]
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> One question inline.  I'd rather not generally add prints to the kernel
-> log.  I guess there is no other way of telling if we are calibrated
-> or not, but it would be good to understand if expectation is that almost
-> all production devices will have this calibration.
->=20
-> > +static int mt6577_auxadc_update_cali(struct device *dev,
-> > +=09=09=09=09     struct mt6577_auxadc_device *adc_dev)
-> > +{
-> > +=09struct mt6577_adc_cali_info *adc_cali =3D &adc_dev->cali;
-> > +=09u32 val;
-> > +=09int ret;
-> > +
-> > +=09if (!device_property_present(dev, "nvmem-cells"))
-> > +=09=09return 0;
-> > +
-> > +=09ret =3D nvmem_cell_read_u32(dev, NULL, &val);
-> > +=09if (ret) {
-> > +=09=09if (ret =3D=3D -EOPNOTSUPP)
-> > +=09=09=09return 0;
-> > +
-> > +=09=09return dev_err_probe(dev, ret, "failed to read calibration data\=
-n");
-> > +=09}
-> > +
-> > +=09adc_cali->cali_en =3D FIELD_GET(MT6765_AUXADC_CALI_EN_MASK, val);
-> > +=09if (adc_cali->cali_en) {
-> > +=09=09adc_cali->cali_oe =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_OE_MASK,=
- val) -
-> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
-> > +=09=09adc_cali->cali_ge =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_GE_MASK,=
- val) -
-> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
-> > +=09} else {
-> > +=09=09dev_info(dev, "Device not calibrated, using default calibration =
-values\n");
->=20
-> That's a little noisy but I assume we don't expect to ever see this on pr=
-oduction
-> devices?
+Warn and skip enabling GPT6 if ioremap() fails.
 
-Ideally yes, production devices should have calibration fused, though
-in practice it depends on the ODM. One ODM may decide to fuse, other
-may not (especially on relatively old devices).
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+ arch/arm/mach-mediatek/mediatek.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-This behavior mirrors auxadc_thermal.c driver, which also prints dev_info
-for uncalibrated efuse values. If you prefer dev_dbg instead, let me know.
+diff --git a/arch/arm/mach-mediatek/mediatek.c b/arch/arm/mach-mediatek/mediatek.c
+index fd3a8834f..b3d22eb3b 100644
+--- a/arch/arm/mach-mediatek/mediatek.c
++++ b/arch/arm/mach-mediatek/mediatek.c
+@@ -26,12 +26,15 @@ static void __init mediatek_timer_init(void)
+ 	    of_machine_is_compatible("mediatek,mt8127")) {
+ 		/* turn on GPT6 which ungates arch timer clocks */
+ 		gpt_base = ioremap(GPT6_CON_MT65xx, 0x04);
++		if (WARN_ON(!gpt_base))
++			goto out;
+ 
+ 		/* enable clock and set to free-run */
+ 		writel(GPT_ENABLE, gpt_base);
+ 		iounmap(gpt_base);
+ 	}
+ 
++out:
+ 	of_clk_init(NULL);
+ 	timer_probe();
+ };
+-- 
+2.43.0
 
-Best regards,
-Roman
 
