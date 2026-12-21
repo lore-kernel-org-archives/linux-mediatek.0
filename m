@@ -2,54 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D0A606A688
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425B7606A31A
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zf4CNCab;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aLOkebO2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E8uBQGVw;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HIK/LmDu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=w03dhdUwJy7tEuYDSGaHWP/5sd+6Gglb4FWdBglI4f8=; b=zf4CNCab0GjqlP
-	UekcAwhesSaTACIkcpWwXC3NEL+aGM1ySJTzhkxvUF4FRAGvMgvLii/OjITrkog/R/7l5KYUDG/dz
-	agzJRAaLdFSykpogX0Eto306WlUzJULZyXQxu4wc+PF5P3KY100zndT8oiuqDyenqdNMyqIX1CvXu
-	FEnYNqLubJfjWQHLMiQAnpPd4/zIpt5zRDHq/GYGxREcCco99YykKoeJLqxtTFruYRXVNZyzhV4sH
-	RJJy4VkSH0y2DB9dr19eh3WoACO/Btit1fu//SxkK6ue8wxteld3Gu2ZlMHxLTrHoiKpMM76oKmc/
-	yQOEJdtnLJ9Yr1oBtVgw==;
+	List-Owner; bh=5nBe+UGchuWcfDesk7J3twW8+zSzgfJIhEDRDhOHBdg=; b=E8uBQGVwTO3Ydr
+	1++dwrl1xzgpLPdJiiMRGkkiRT+/axIEfe+3/D6slPzFV7cLQsRfy83JSI3chu8a0kLxfKJEmGayc
+	V1RXa3BeNcNUdVBrsXZdN0vatnuFFXZfy1HiHnaLe5xC8dCDKq91UWxDSvNRnthZykpdURJLr/Rht
+	87ZvNdF1Lbie3iR6aw79EDGDt5XmHSExKIPMy7hEXHYB/Bx8DRkkt+ha+Mn4gdpbeeAGJ0PAj9iLh
+	Wacd6ltuo+yDicaPL9/Aw5W+1msjbbLUxVbxvfiwxPTNGE7x5tQxNgXL2ENWDH++88qheL9jswjNh
+	uOX7BELMoneYfjZRCd+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcF6-00000007xOu-4C5y;
-	Mon, 21 Dec 2026 12:11:53 +0000
+	id 1xfcFN-00000007xVu-0Kfr;
+	Mon, 21 Dec 2026 12:12:09 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcF4-00000007xNq-3Ohb;
-	Mon, 21 Dec 2026 12:11:52 +0000
+	id 1xfcF5-00000007xNy-1H2v;
+	Mon, 21 Dec 2026 12:11:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797855108;
-	bh=Im+xclHM+a4Tl3CzlHX58LXzIoV+4wbXw+QdQ6clB0I=;
+	s=mail; t=1797855109;
+	bh=2Zc+ztpqdvvegO3Yk7oZWx+OzNlLFl5t9M78ASGhNw0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=aLOkebO2ogJZBjUcxTvjFKIz3jwxJgelkQdFux8wjwIarHJqg/P06UgxnC+Jp3twn
-	 gz4cZ6YUkkjs0FkoVNe4KG8iDWDvXdPxv+4uZAaPQgqVWxkNIC/bv1ofaJGLJGvByB
-	 TBMVmyNLX4oVZsVMhiHyjFvnY3VH5QxJULwUxif+MB+d8ckk8WFpsDodwMMGDzTZiE
-	 YjPudaftMddmmS+K1qNNLJ9goF3AkTJyQHgFrgOo7iehfq/uRK4I6gqlD4dc0rh4hG
-	 mHwuC8vVMItjdGLQo37ctZ83zdocRQirFu45e7mCjnKKHEzIZJi0omr3uupffQn4H+
-	 bha9VbIXvrpnA==
+	b=HIK/LmDu/YeJF9DOEjgV0owXALuyFOyeqxfga/twrZOuvwiW+t0ALswTfypjMkXwu
+	 ZWKDhOFc1KW5FhWYReeG7EbyKkpvYp21/z1feAYtSPrYqDs2zg7NcI019PwBU0FDNc
+	 DIeGhk/U7kIaxTFKOUWPyfbZN6Zo6GoYXp6dSAPDBgPh0Tuu6JgYotBsNtoXzMgXW7
+	 f2t6Isa8LMOqHvofOLOCJSdW7BqqPHf9t9LKBaq8ATDtb81yMEKP6v9yCg4vrdyeMz
+	 HqvgH6mVZnXZpiQqJ+5j5GEi/S0CG4fF/eM0d3JDIUVesW2fzjMqTzQ1Czbw7BZSx2
+	 /dZl2lkIthRTQ==
 Received: from [100.64.1.21] (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0D2E17E0311;
-	Mon, 21 Dec 2026 13:11:47 +0100 (CET)
-Message-ID: <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
-Date: Mon, 21 Dec 2026 13:11:47 +0100
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E290517E034F;
+	Mon, 21 Dec 2026 13:11:48 +0100 (CET)
+Message-ID: <ea9e87e4-624f-4f4c-9fc3-783fbc9577eb@collabora.com>
+Date: Mon, 21 Dec 2026 13:11:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/8] watchdog: mediatek: add mt6768
+Subject: Re: [PATCH 5/8] dt-bindings: interrupt-controller:
+ mediatek,mt6577-sysirq: add mt6768
 To: rva333@protonmail.com, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
@@ -64,15 +65,15 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
 References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-6-abc364a2447e@protonmail.com>
+ <20261126-6768-init-v1-5-abc364a2447e@protonmail.com>
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-In-Reply-To: <20261126-6768-init-v1-6-abc364a2447e@protonmail.com>
+In-Reply-To: <20261126-6768-init-v1-5-abc364a2447e@protonmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_041150_999179_1F8795B0 
-X-CRM114-Status: UNSURE (   7.25  )
+X-CRM114-CacheID: sfid-20261221_041151_489136_DB7F47E4 
+X-CRM114-Status: UNSURE (   7.71  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -96,17 +97,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
 > From: Roman Vivchar <rva333@protonmail.com>
 > 
-> Add support for mt6768 watchdog, which provides 12 software resets.
+> Add a compatible string for the mt6768 sysirq that is compatible with
+> the mt6577.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
-This commit and the watchdog bindings should go in a separate series.
-Please split.
-
-Anyway, for the code:
-
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-Cheers,
-Angelo
 
