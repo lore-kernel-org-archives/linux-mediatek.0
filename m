@@ -2,64 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988E2606F653
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040B16071CA9
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KUVRkL4N;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emgSs0n+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rfq53X18;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUV3zygz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=l4OeVFsUWV7wT0rJyCS1ZYEfHLACbg1dns2IzsEku2w=; b=KUVRkL4NkzXH9H
-	t6I+Ll3QhA00uoU8Ky/rhbR6wxgQbGS6PZH6xO+JNQt3SwbRFlUc3hwi6Pz8WF0Hs74uzdIjh59CX
-	4F21+8/ayMTum6TKnKkpCifpRVlIAaNvJvD9Gve+DJFYWHBggA0AxCD8kWpo5qv9IQVCUG+KvtKey
-	qKU9i/HMwPie8Ys741oCI3v0ESixhWi9dmk3lqH7YrUw6qOyLftI06bqPhrJ2XDdhBwG5PURTIYqm
-	GLnv53URnlvh4yiSR5mgK3QSuqpZxnVbosqAAVK65c5vFQ0SK1xwdvrC78sf4s4Lf1VmMJ8S25QMC
-	QzIHOJom1a1pDszmwXtQ==;
+	List-Owner; bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=; b=rfq53X18/owaLd
+	Xf7iFBuh2pjJSRx6iQXknp0AY1JJsHQtnL/ZlGS1RMFMQYmxfjppVk4ltO3w86kxSAA9T4DlEoKdk
+	BVNnAL02L2tWvzBpWxvjflm1WFv4LSxOmViBJNjVuouHy9qYPsjB2fJLcLjOaeT9p5y8x3txNeoFz
+	5ifQlwIh0Lc2DWRbDFa7a3Ejty3Rc+2o8rOWgaiaducBbFErlhu1XYiJ99ttWi3IXD/2WM/p84OWJ
+	84SWFAGDsE9ea5+TtaUwGAkwxfGfen0DPoDoLWsq5X5Wwljd4S3/g7Bx44xJtYXCcyQaFLsuKDIOb
+	T4y2UICrKhBwMwyDI6+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh5J-00000008gTJ-1C9I;
-	Mon, 21 Dec 2026 17:22:05 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfh6C-00000008gkF-2qwh;
+	Mon, 21 Dec 2026 17:23:00 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh5F-00000008gRl-0Ady;
-	Mon, 21 Dec 2026 17:22:03 +0000
+	id 1xfh67-00000008gis-3HKx;
+	Mon, 21 Dec 2026 17:22:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 662EE62209;
-	Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FC831F000E7;
-	Mon, 21 Dec 2026 17:21:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6115945330;
+	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C8A1F000D9;
+	Mon, 21 Dec 2026 17:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873720;
-	bh=l4OeVFsUWV7wT0rJyCS1ZYEfHLACbg1dns2IzsEku2w=;
+	s=k20260515; t=1797873775;
+	bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=emgSs0n+/TFniRnv5xBtiYL35WcPtFDApa8HWRQkZVMwzKpl75Fm27OLAeIb1SXjB
-	 9vRbdvsb0d/c53VDDhPwlPwP9hV6sBBGz4DKOfIGchsuvS+eZcsRXI9IhIajbb4j0X
-	 Rw7wpOEdi7xDfbcvHXa0gMKbSN1vGQMA5pyFzjk20t3fIovwHtIM1xTP+xxXcCXdPT
-	 JNT+Gxe0+RCkVrj+fo0724qZUIKxEu52MNnmwQzg2GosmBP10w2+JD34XvuMWDVBRT
-	 OE980iAnhNLjHEVM2PvEhVOSgOUBWfJW4P6swMXmVXFFOsrRxkHvjjhWcxb737JzWh
-	 Hxu/BrRmcKCmw==
+	b=WUV3zygzaEsxqvjtCoKh9ODLGeP9OlQg1JToLYgzsHDGPKFFOk/UfcsCXaggOLNL7
+	 rtzuYYWUbc+1eVosD2BnLF1/vTHojCAcMj8j4yD3DU03lCKiHR/SdcPSSUAdfq9UE3
+	 srA8EZ98kl4rtWsvJW1wWI8hm2Kf4nhbcG2lbPXjyNPZ/3ithdfdFNwK5jz32FmKV7
+	 wCW2cZUiT5GW/elbOAe2Xeemy+m8LacIezJo+YDvqaDtsae327EfFxY3kC4tmYxkik
+	 zOaPmHwJMJiD4DbazgrgSJ65oc/yW/aDU7dwVE+K9ofyzvC/USuX8wYW3c9G8b8UmO
+	 YQ8jnfLAA8Pmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	p.zabel@pengutronix.de,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
 	matthias.bgg@gmail.com,
-	dri-devel@lists.freedesktop.org,
-	linux-mediatek@lists.infradead.org,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/mediatek: ovl: Report coverage blending on older SoCs
-Date: Mon, 21 Dec 2026 11:53:19 -0500
-Message-ID: <20261221171316.1184659-284-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:53:50 -0500
+Message-ID: <20261221171316.1184659-315-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -88,451 +94,322 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 7f98ed92a6938cc40e20fae551ab8c2fa7db40cc ]
+[ Upstream commit 6b006d357f03993da15cfa0f3e618ab09f22a12d ]
 
-Since commit 860e748bddcc ("drm: ensure blend mode supported if pixel
-format with alpha exposed"), every OVL plane on MT2701, MT8167, MT8173
-and MT8183 warns at boot:
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-  [drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend
-  mode not setup. Please fix.
-
-These OVLs expose ARGB formats but don't have blend_modes in their driver
-data, so no "pixel blend mode" property is created. They can't blend
-premultiplied pixels: mtk_ovl_fmt_convert() always selects the
-non-premultiplied color formats for them, which is the DRM "Coverage"
-equation. Since commit 9813e158d13d ("drm/drm_blend: allow blend mode
-property without PREMULTI") a coverage-only property is allowed, so
-advertise it and drop the comment saying it couldn't be created.
-
-The plane state then defaults to Coverage (1) instead of Pre-multiplied
-(0), and mtk_ovl_layer_config() enables alpha blending for any non-zero
-blend mode. On these SoCs that would set OVL_CON_AEN for XRGB formats
-too, which they can't ignore the pixel alpha of, the breakage fixed by
-commit 995d4d558eea ("drm/mediatek: ovl: Fix XRGB format breakage for
-blend_modes unsupported SoCs"). Only look at the blend mode on SoCs that
-support premultiplied blending, as mtk_ovl_fmt_convert() does, so these
-SoCs keep enabling alpha blending for formats with alpha only.
-
-Tested on MT8173 (Amazon Fire HD 10 2017). The warning is gone, every
-plane reports a "pixel blend mode" of Coverage, and the OVL0 layer
-registers are unchanged.
-
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261123-rbrue-suez-mtk-ovl-coverage-v2-1-4149e2ed5fee@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This checkout is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`).
-The OVL warning is already in that release, and the fix applies to the
-driver as it exists here.
+**Backport `6b006d357f03` to the checked-out Linux v7.3.6 tree.** On the
+MT8186 Corsola and MT8188 Geralt device trees, the SOF driver leaves its
+coherent DMA pool attached after unbind. The next probe of the same
+device can then fail with `-EBUSY`, preventing the audio DSP driver from
+binding again. The one-line fix applies cleanly, uses a helper already
+in v7.3.6, and passed a focused ARM64 build and an isolated lifecycle
+test.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message forensics
 
-**Step 1.1.** Record: `[drm/mediatek: ovl]` `[Report]` `coverage
-blending on older SoCs`. The verb is “report”; the body is a driver-
-contract fix for a boot warning.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `ASoC: SOF: mediatek: mt8186`. Action verb `Use`. The
+stated intent is to make reserved-memory cleanup automatic on device
+removal. |
+| 1.2 | All four trailers, in order: `Signed-off-by: Mukesh Ojha
+<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+by`, or stable `Cc` appears. [Commit’s Link trailer](https://patch.msgid
+.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com) |
+| 1.3 | The author identifies a successful reserved-memory
+initialization with no matching cleanup on removal. The message gives no
+affected version, trace, reproducer, or observed user symptom. The
+`-EBUSY` consequence comes from the local code and test. |
+| 1.4 | This is a resource-lifetime fix. The neutral subject understates
+it, but the body explicitly identifies the missing cleanup. |
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:` and no syzbot.
-- `Reviewed-by: CK Hu <ck.hu@mediatek.com>`
-- `Link:` patchwork / msgid `20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com`
-- `Signed-off-by: Ryan Brue`, `Signed-off-by: Chun-Kuang Hu
-  <chunkuang.hu@kernel.org>` (MediaTek DRM maintainer)
-- Upstream commit `7f98ed92a693` (2026-12-03). Pipeline `Signed-off-by`
-  ignored.
+### Phase 2 — Diff analysis
 
-**Step 1.3.** Record: Since `860e748bddcc`, every OVL plane on MT2701,
-MT8167, MT8173, and MT8183 logs at boot:
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, **+1/−1**. Only `platform_parse_resource()`
+changes. [MT8186 call site](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52) |
+| 2.2 | Before the change, probe assigns `memory-region` index 0
+directly. Afterward, the managed helper performs the same assignment and
+registers a release callback on the platform device. The subsequent
+index-1 resource lookup and the driver’s error checks are identical.
+[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
+|
+| 2.3 | A successful assignment allocates an `rmem_assigned_device` and
+links it into the OF core’s list. For the coherent pool, it also sets
+`dev->dma_mem`. Release removes the list entry, calls the pool’s release
+operation to clear that pointer, and frees the entry. Without release,
+the next assignment finds `dev->dma_mem` occupied and returns `-EBUSY`.
+The leaked allocation is the assignment record. The board’s physical
+carveout remains reserved by design. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) · [DMA
+assignment](/home/sasha/linux-cve/kernel/dma/coherent.c:87) · [Pool
+release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) |
+| 2.4 | The fix is surgical. The helper allocates devres before
+assigning the pool, frees that allocation if assignment fails, and
+registers cleanup only on success. Its additional allocation can return
+`-ENOMEM` before any assignment takes place. The existing error message
+still names the old helper, a diagnostic issue raised in review. |
 
-`[drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend mode
-not setup. Please fix.`
+### Phase 3 — Git history
 
-Those OVLs expose ARGB but leave `blend_modes` unset, so no “pixel blend
-mode” property is created. `mtk_ovl_fmt_convert()` always picks non-
-premultiplied formats, which is DRM Coverage. `9813e158d13d` allows a
-coverage-only property. Advertising it changes the plane default from
-Pre-multiplied (0) to Coverage (1). `mtk_ovl_layer_config()` treats any
-non-zero blend mode as “enable alpha”, which would set `OVL_CON_AEN` on
-XRGB and reintroduce the breakage fixed by `995d4d558eea`. The patch
-advertises Coverage and only consults the blend mode on SoCs that
-support premultiplied blending. Tested on MT8173 (Amazon Fire HD 10
-2017): warning gone, property is Coverage, OVL0 registers unchanged.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the call to `1f0214a86de87`, “ASoC: SOF: mediatek:
+Add mt8186 hardware support.” The original driver had the initialization
+and a remove callback with no matching release. Ancestry checks place
+the introduction in v5.19, present by v5.19-rc1 and present in this
+checkout. |
+| 3.2 | There is no `Fixes` trailer to follow. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | `bc163baef5700` changed the index-1 resource lookup.
+`24489150c5d9a` consolidated MediaTek helpers. Neither supplied index-0
+teardown. The candidate was submitted in a series but works
+independently in this tree. |
+| 3.4 | Mukesh Ojha also authored the corresponding MT8195 conversion,
+`3531143e9cec`, and signed off on the OF helper introduction. The local
+ASoC and SOF maintainer entries list Mark Brown as an ASoC maintainer
+and do not list Ojha as a maintainer of this driver.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | The prerequisite is `b71ace1a003e5`, which introduced
+`devm_of_reserved_mem_device_init()`. It is an ancestor of `HEAD`. Its
+declaration, implementation, and GPL export are present. |
 
-**Step 1.4.** Record: This is a bug fix written as “report”. It
-satisfies a DRM core requirement already in this tree and guards the
-XRGB path so the new default does not change hardware programming.
+### Phase 4 — Mailing-list research
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. Revision history showed v1
+patch 38/42 and v2 patch 10/12. The v2 cover letter reports a rebase and
+carried review tags. V2 was the latest matching revision found. Mark
+Brown asked for the error message to be updated. The retrieved MT8186
+discussion contained no technical objection to the cleanup or stable
+nomination. [V2 submission](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112573.html) · [Brown’s
+review](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112643.html) |
+| 4.2 | `b4 dig -w` confirmed inclusion of Brown, Liam Girdwood, the SOF
+maintainers, and the sound, SOF, and MediaTek lists. The committed patch
+carries Dudau’s review trailer. His public v1 reply expressly limited
+his review to three display drivers, and the posted v2 MT8186 patch
+lacks that trailer. I therefore give it no independent weight as
+evidence of MT8186 review or testing. [Dudau’s
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 | The commit link leads to the patch submission. I found no
+separate MT8186 incident report, hardware test result, or affected-user
+count. |
+| 4.4 | The other v2 patches convert separate drivers, including the
+MT8186 AFE and MT8195 SOF drivers. None is needed for this call-site
+change. [Series cover
+letter](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112563.html) |
+| 4.5 | The completed stable-list subject search returned no matches.
+Some broader archive queries returned HTTP 403 or 503, so a definitive
+claim about all prior stable discussion is unverified. |
 
-**Step 2.1.** Record: `drivers/gpu/drm/mediatek/mtk_disp_ovl.c`, +11/−9.
-Functions: comment in `mtk_ovl_fmt_convert()`, condition in
-`mtk_ovl_layer_config()`, and `blend_modes` on `mt2701`, `mt8167`,
-`mt8173`, `mt8183`, and `mt8183_ovl_2l` driver data. Single-file
-surgical change.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.2.** Record:
-- Comment hunk: documents that non-premultiplied SoCs advertise Coverage
-  only. No behavior change.
-- `mtk_ovl_layer_config()`: `OVL_CON_AEN` is set when `(blend_mode &&
-  premultiplied support) || format has alpha`. On coverage-only SoCs
-  this is `has_alpha` only.
-- Driver data: those five structs gain `.blend_modes =
-  BIT(DRM_MODE_BLEND_COVERAGE)`. MT8192/MT8195 already advertise
-  Premulti + Coverage + None and are left alone.
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified function is the file-local
+`platform_parse_resource()`. |
+| 5.2 | Its sole direct caller in this driver is `mt8186_dsp_probe()`.
+Both the MT8186 and MT8188 descriptors reach that probe because MT8188
+copies the MT8186 operations. [Direct caller](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:203) · [Shared operations and
+device matches](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:504) |
+| 5.3 | The parser assigns the pool, looks up the second region, checks
+DRAM alignment and size, then obtains and maps MMIO resources. Several
+of those later operations can return an error after assignment. The
+caller also has a later `-EPROBE_DEFER` path. [Resource
+parsing](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:58) · [Probe
+deferral](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:270) |
+| 5.4 | The call chain is `sof_of_probe()` → `snd_sof_device_probe()` →
+`sof_probe_continue()` → `sof_init_environment()` → `snd_sof_probe()` →
+`mt8186_dsp_probe()` → `platform_parse_resource()`. Driver core releases
+devres on unbind and when a probe error propagates to it. With optional
+SOF workqueue probing, a later worker error is logged and cleanup occurs
+on eventual unbind. [SOF probe dispatch](/home/sasha/linux-
+cve/sound/soc/sof/core.c:714) · [Driver-core cleanup](/home/sasha/linux-
+cve/drivers/base/dd.c:594) |
+| 5.5 | The local MT8195 SOF driver has the same unmanaged call. The
+i.MX SOF code provides a comparison with an explicit reserved-memory
+release. [MT8195](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) ·
+[i.MX](/home/sasha/linux-cve/sound/soc/sof/imx/imx-common.c:335) |
 
-**Step 2.3.** Record: Logic/correctness fix plus hardware capability
-advertisement. `DRM_MODE_BLEND_PREMULTI` is 0, `COVERAGE` is 1,
-`PIXEL_NONE` is 2. With no property, atomic state stays 0, so the old
-`if (blend_mode || has_alpha)` enabled alpha only for alpha formats.
-Creating a coverage-only property makes the default 1
-(`drm_plane_create_blend_mode_property()` /
-`__drm_atomic_helper_plane_state_init()`). Without the extra `PREMULTI`
-check, XRGB would get `OVL_CON_AEN`. These SoCs cannot ignore pixel
-alpha (`995d4d558eea`). `mtk_ovl_fmt_convert()` already ignores
-`pixel_blend_mode` unless `PREMULTI` is in `blend_modes`, so color-
-format selection stays on the coverage encodings. The unchanged
-`ignore_pixel_alpha` test (`blend_mode == PIXEL_NONE || !has_alpha`)
-still keys off `!has_alpha` when the mode is Coverage.
+### Phase 6 — Local-tree applicability
 
-**Step 2.4.** Record: Obviously correct for both classes of SoC. On
-MT8192/MT8195, `blend_modes` includes `PREMULTI`, so the new condition
-is the old `blend_mode || has_alpha`. On the older SoCs, `AEN` follows
-`has_alpha`, which is what the zero default already did. Regression risk
-is low: one file, no locking, no new API, and the author checked that
-OVL0 registers do not change. v1 omitted this guard; v2 added it before
-merge.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, at `1a0388846138e`. The
+unmanaged call is present at line 52. `mt8186_dsp_remove()` unregisters
+the IPC device, shuts down the DSP, powers off SRAM, and disables
+clocks. It leaves the reserved-memory assignment in place. [Remove
+callback](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:291) |
+| 6.2 | **Clean apply.** The local driver file matches the upstream
+parent blob exactly. `git apply --check --index` succeeded. The patched
+ARM64 driver object compiled against this tree and references the symbol
+defined by the separately compiled OF object. |
+| 6.3 | File history and inspection of the SOF, platform DMA, and
+driver-core teardown paths found no equivalent release for this
+assignment. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1.** Record: `git blame v7.3.6 --
-drivers/gpu/drm/mediatek/mtk_disp_ovl.c` puts the `AEN` condition in
-`995d4d558eea` (Jason-JH.Lin, 2024-10-09). Older driver-data structs
-date from 2017–2021 (MT2701/MT8173/MT8183) and `e1c3bc324407e` (MT8167,
-2026-02-23). `blend_modes` for MT8192/MT8195 came from `333ab43616ff4`
-(2024-10-09). The missing entries are long-standing; the warning is new
-in 7.3.
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, platform-specific.** The change affects the
+MediaTek audio-DSP platform driver under ASoC/SOF. Its scope includes
+both supported DSP compatibles. |
+| 7.2 | The broader SOF subsystem has recent fixes in the checkout. The
+MediaTek directory has lower churn, and the most recent local change to
+this particular file was the July 2025 resource-lookup conversion. |
 
-**Step 3.2.** Record: No `Fixes:` tag. The commits named in the body are
-all in `v7.3` and in `v7.3.6`:
-- `860e748bddcc` warns when an alpha format is exposed without a blend-
-  mode property. Message: drivers that hit it must be fixed. In `v7.3`,
-  not in the fix’s release.
-- `9813e158d13d` allows a blend-mode property without `PREMULTI`. In
-  `v7.3`.
-- `995d4d558eea` stops forcing `OVL_CON_AEN` on XRGB for SoCs that
-  cannot ignore pixel alpha. In `v7.3`. It has its own `Fixes:` tag.
+### Phase 8 — Impact and risk
 
-Upstream fix `7f98ed92a693` is `v7.4-rc6~18^2^2` (`v7.4-rc1-15`). It is
-not an ancestor of `v7.3` or `v7.4-rc1`.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use `CONFIG_SND_SOC_SOF_MT8186` and a matching
+device. Two concrete in-tree examples are MT8186 Corsola and MT8188
+Geralt. Both enable the DSP and name a non-reusable `shared-dma-pool` as
+its first memory region. [Corsola](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:176) ·
+[Geralt](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:195) |
+| 8.2 | A successful assignment followed by unbind, or a later
+synchronous probe failure, leaves the same device vulnerable to failed
+reassignment. This is a lifecycle event, with no timing race required.
+The verified manual bind and unbind interfaces are owner-write-only,
+mode `0200`. Frequency in deployed systems and an unprivileged trigger
+are unverified. [Bus attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 | **Medium severity.** The concrete functional failure is loss of
+SOF DSP availability on reprobe. The OF assignment record also remains
+allocated. I found no evidence of a kernel crash, corruption, or
+privilege escalation. |
+| 8.4 | **High benefit for an affected reprobe, low regression risk.**
+One call-site substitution restores a usable device lifecycle. The
+additional allocation and its early `-ENOMEM` return are the principal
+implementation cost. |
 
-**Step 3.3.** Record: Recent history on this file is the blend-mode
-series (`1f66fe62cc092`, `a3f7f7ef4bfef`, `995d4d558eea`,
-`333ab43616ff4`, `e6411bf2aea87`) plus the MT8167 entry. `git diff
-v7.3.6 3f3583e18b34c^ -- drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is
-empty, so this tree’s pre-fix file matches 7.3.6. Standalone patch, not
-“patch X/Y”.
+### Phase 9 — Final synthesis
 
-**Step 3.4.** Record: Ryan Brue has this one Mediatek commit in the
-tree. CK Hu reviewed it. Chun-Kuang Hu, listed in `MAINTAINERS` for
-`drivers/gpu/drm/mediatek/`, applied it to `mediatek-drm-fixes`.
+**9.1 Record:** The technical case rests on a demonstrable failed second
+assignment, two matching board descriptions, a missing release in this
+checkout, an existing helper, and a clean one-line backport. The
+limitations are the narrow trigger, the extra allocation, and the
+absence of an on-board test or field report. The verdict does not depend
+on an inferred crash, a review trailer, or prior stable-list activity.
 
-**Step 3.5.** Record: Depends on `blend_modes` in driver data,
-`mtk_plane_init()` creating the property, and coverage-only properties
-being legal. All three are in `v7.3.6` (`333ab43616ff4`,
-`e6411bf2aea87`, `9813e158d13d`). No later helper is required. Applies
-on its own.
+**9.2 Record:**
 
-## Phase 4: Mailing list
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Inspected acquisition and
+release, cross-compiled both ARM64 objects, and exercised the lifecycle
+in an isolated host test. Hardware execution remains unverified. |
+| Fixes a real user-affecting bug | PASS | A stale pool assignment can
+prevent the DSP driver from binding again. |
+| Important issue | PASS | Loss of the affected device’s functionality
+on reprobe is a concrete, medium-severity failure. |
+| Small and contained | PASS | One replacement line in one driver
+function. |
+| No new feature or API | PASS | Uses an existing exported helper. |
+| Applies to the local tree | PASS | Exact parent-file match, successful
+apply check, and successful focused build. |
 
-**Step 4.1.** Record: `b4 dig` found a single patch, two revisions.
-- v1 (2026-11-20): https://patch.msgid.link/20261120-rbrue-suez-mtk-ovl-
-  coverage-v1-1-35040085fc37@gmail.com
-- v2 (2026-11-23): https://patch.msgid.link/20261123-rbrue-suez-mtk-ovl-
-  coverage-v2-1-4149e2ed5fee@gmail.com
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver resource-lifetime fix.
 
-v1 only added `blend_modes`. Review flagged that Coverage (1) would make
-`mtk_ovl_layer_config()` set `OVL_CON_AEN` on XRGB. v2 added the
-`PREMULTI` guard. That is the version that was applied. CK Hu replied
-`Reviewed-by`. Chun-Kuang Hu: “Applied to mediatek-drm-fixes”. No NAK.
-The v2 changelog notes the warning has existed since 7.3. No reviewer
-added `Cc: stable`.
+**9.4 Record:** The verified reprobe failure and low backport risk
+justify taking the commit unchanged for v7.3.6.
 
-**Step 4.2.** Record: To/Cc included Chun-Kuang Hu, Philipp Zabel, David
-Airlie, Simona Vetter, Matthias Brugger, AngeloGioacchino Del Regno,
-dri-devel, linux-mediatek, linux-arm-kernel. The subsystem maintainers
-were on the patch.
+### Verification
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
-is the DRM core warning, reproduced by the author on MT8173 at boot.
-
-**Step 4.4.** Record: Not a multi-patch series. v2 is self-contained.
-
-**Step 4.5.** Record: lore.kernel.org stable search returned HTTP 403
-via both WebFetch and curl. No stable discussion was retrieved.
-UNVERIFIED whether anyone later asked stable to drop it.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: `mtk_ovl_fmt_convert()`, `mtk_ovl_layer_config()`,
-and the five `mtk_disp_ovl_data` tables.
-
-**Step 5.2.** Record:
-- `mtk_ovl_layer_config` is `mtk_ddp_comp_funcs.layer_config` for OVL
-  (`mtk_ddp_comp.c`). Callers: `mtk_crtc_ddp_hw_init()` during CRTC
-  hardware init, and `mtk_crtc_ddp_config()` from
-  `mtk_crtc_update_config()`, which runs from plane disable, async
-  update, atomic disable, and atomic flush. Also from the DDP IRQ path.
-- The warning is `validate_blend_mode_for_alpha_formats()` in
-  `drm_mode_config_validate()`, called from `drm_dev_register()` when
-  the driver has no legacy `.load`. One `drm_warn` per plane that
-  exposes an alpha format and has no blend-mode property.
-- `mtk_ovl_get_blend_modes()` feeds `mtk_plane_init()` from
-  `mtk_crtc_init_comp_planes()`.
-
-**Step 5.3.** Record: `mtk_ovl_fmt_convert()` chooses
-`OVL_CON_CLRFMT_*`. `mtk_ovl_layer_config()` writes overlay control,
-including `OVL_CON_AEN` and `OVL_CONST_BLEND`. Property creation is
-`drm_plane_create_blend_mode_property()`.
-
-**Step 5.4.** Record: Reachable on every boot that registers a Mediatek
-DRM device with these OVLs, and on every plane update after that.
-Userspace DRM clients see the new property. The warning itself is not a
-syscall trigger; it fires at device registration. `mt8173_formats[]`
-includes `DRM_FORMAT_ARGB8888`, `BGRA8888`, and `ABGR8888`.
-`DRM_FORMAT_ARGB8888` has `has_alpha = true` in `drm_fourcc.c`, so the
-warning matches those tables.
-
-**Step 5.5.** Record: MT8192 and MT8195 already publish a full blend-
-mode mask. The same gap was only on the five older tables. No sibling
-driver in this patch.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is in this tree. `v7.3` and
-`v7.3.6` contain `860e748bddcc` and the OVL driver with alpha formats
-and empty `blend_modes` on MT2701, MT8167, MT8173, and both MT8183
-entries. The warning has been present since v7.3, not introduced after
-this series branched. Upstream fix is not in v7.3.
-
-**Step 6.2.** Record: Clean apply. The file at the parent of the
-candidate matches `v7.3.6` byte for byte on this path. Context (structs,
-`blend_modes` field, `AEN` condition) is the same code the patch was
-written against.
-
-**Step 6.3.** Record: No earlier fix for this warning in `v7.3.6`.
-`995d4d558eea` is a different bug (XRGB `AEN` on SoCs with no blend-mode
-mask) and is already present. This patch keeps that behavior while
-adding the property.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: DRM Mediatek display overlay. Criticality:
-IMPORTANT for those SoCs, peripheral for everyone else. MT8173 and
-MT8183 are shipping tablet and Chromebook parts; the author reproduced
-it on a Fire HD 10.
-
-**Step 7.2.** Record: The OVL file is actively maintained (blend modes,
-AFBC, rotation, MT8167 through 2026). The bug is a 7.3 core change
-hitting older, stable driver data.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Every device using these OVL
-blocks with `CONFIG_DRM_MEDIATEK`: MT2701, MT8167, MT8173, MT8183.
-MT8192/MT8195 already advertise blend modes and are unchanged.
-
-**Step 8.2.** Record: The warning happens on every DRM device register,
-once per affected plane. Not a race and not limited to an error path.
-Any DRM client can read the property afterward. Unprivileged users do
-not have a special trigger; the log line is unconditional at startup.
-
-**Step 8.3.** Record: Failure mode is a `drm_warn` at every boot, plus
-planes that expose alpha formats without telling userspace the equation.
-Core commit `860e748bddcc` says that missing property is what made
-userspace assume Pre-multiplied, and that assumption is now wrong. These
-SoCs blend Coverage. Severity: MEDIUM for the log line, and real for
-compositing clients that still assume premultiplied alpha. Not an oops,
-hang, or memory-safety bug. Leaving it unfixed keeps the registers as
-they are; the user-visible defects are the warning and the missing
-property.
-
-**Step 8.4.** Record: Benefit is high for affected boards (guaranteed
-boot warning removed, blend mode reported as the hardware actually
-behaves) and low globally. Risk is low: 20 lines, maintainer-applied,
-hardware-tested, and the v2 condition preserves `OVL_CON_AEN` and format
-selection. Benefit outweighs risk on this tree because the warning
-commit is already in 7.3 and explicitly requires this driver fix.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: regression from `860e748bddcc`, which is in v7.3;
-coverage-only properties are legal here; fix is small, tested on MT8173,
-reviewed by CK Hu, and applied by the maintainer to the fixes tree; v2
-blocks the XRGB `AEN` regression; premultiplied SoCs keep the old
-condition; file matches 7.3.6 so it applies cleanly.
-
-Against: not a crash, leak, or security bug; kernel register programming
-is intentionally unchanged; it exposes one existing DRM enum value that
-userspace can see.
-
-Unresolved: stable-list discussion (lore returned 403).
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. v2 logic matches `fmt_convert`
-   and the XRGB fix; tested on MT8173 with unchanged OVL registers;
-   maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Every boot warns on these
-   planes, and userspace cannot see that the blend equation is Coverage.
-3. Important? PASS as an “oh, that’s not good” driver regression in this
-   release, with a wrong userspace blend contract. Severity is below a
-   panic.
-4. Small and contained? PASS. +11/−9, one file.
-5. No new features or APIs? PASS. Fills in driver data so an existing
-   property is created. No new ioctl or format.
-6. Applies to this tree? PASS. Prerequisites are in v7.3.6 and the pre-
-   fix file matches.
-
-**Step 9.3.** Record: Not a device-ID, quirk-table, DT, build, or docs
-exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The core warning that
-demands the fix is already here, the older OVL blocks still omit
-`blend_modes`, and the patch reports Coverage without bringing back the
-XRGB alpha breakage.
-
-Verification:
-- [Phase 1] Parsed the commit body: boot `drm_warn` on
-  MT2701/MT8167/MT8173/MT8183; Coverage vs Pre-multiplied default; XRGB
-  `OVL_CON_AEN` interaction with `995d4d558eea`; tested on MT8173.
-- [Phase 1] Tags: `Reviewed-by: CK Hu`, maintainer `Signed-off-by: Chun-
-  Kuang Hu`, Link to the v2 msgid. No `Fixes:` / `Reported-by`.
-- [Phase 2] Diff is `mtk_disp_ovl.c` +11/−9: comment, `AEN` predicate,
-  five `.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE)` lines.
-- [Phase 2] `include/drm/drm_blend.h`: `PREMULTI` 0, `COVERAGE` 1,
-  `PIXEL_NONE` 2. `drm_blend.c` defaults to Coverage when Premulti is
-  absent. `drm_atomic_state_helper.c` copies that default into
-  `pixel_blend_mode`.
-- [Phase 2] `mt8173_formats[]` includes ARGB/BGRA/ABGR. `drm_fourcc.c`:
-  `DRM_FORMAT_ARGB8888` has `has_alpha = true`.
-- [Phase 3] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`.
-- [Phase 3] `860e748bddcc`, `9813e158d13d`, and `995d4d558eea` are
-  ancestors of `v7.3` and `v7.3.6`. `7f98ed92a693` is not
-  (`v7.4-rc6~18^2^2`).
-- [Phase 3] `git blame v7.3.6` on the `AEN` condition is `995d4d558eea`.
-  Older SoC tables have no `blend_modes` in v7.3.6.
-- [Phase 3] `git diff v7.3.6 3f3583e18b34c^ --
-  drivers/gpu/drm/mediatek/mtk_disp_ovl.c` is empty.
-- [Phase 3] `git log --author='Ryan Brue' -- drivers/gpu/drm/mediatek/`:
-  only this commit.
-- [Phase 4] `b4 dig -c 7f98ed92a693 -a`: v1 then v2; applied version is
-  v2.
-- [Phase 4] `b4 dig -w`: maintainers and dri-devel/linux-mediatek were
-  addressed.
-- [Phase 4] v2 mbox: CK Hu `Reviewed-by`; Chun-Kuang Hu applied it to
-  `mediatek-drm-fixes`. v1 mbox: review that v1 would set `OVL_CON_AEN`
-  on XRGB; v2 adds the guard.
-- [Phase 5] `drm_dev_register()` calls `drm_mode_config_validate()` →
-  `validate_blend_mode_for_alpha_formats()` (`drm_warn`, then `break`).
-- [Phase 5] `mtk_ovl_layer_config` is the OVL `layer_config` op, used
-  from `mtk_crtc_ddp_hw_init` and `mtk_crtc_ddp_config` (atomic flush,
-  disable, async update, IRQ).
-- [Phase 6] Bug present in v7.3.6; fix not in v7.3; clean context match.
-- [Phase 7] `MAINTAINERS`: Chun-Kuang Hu and Philipp Zabel for
-  `drivers/gpu/drm/mediatek/`.
-- [Phase 8] Failure mode: boot `drm_warn` on every affected plane, and
-  no blend-mode property for Coverage hardware. Not an oops.
-- UNVERIFIED: stable-list archive (lore HTTP 403). No evidence in the
-  patch thread of a NAK or a stable objection.
+- **Phase 1.** Located the exact commit with a path-limited subject
+  search and read `git show --no-patch --format=fuller`. Confirmed the
+  author, committer, complete trailers, and scope of the author’s claim.
+- **Phase 2.** Read the patch with `git show --numstat --patch`, then
+  inspected the local driver, OF assignment list, devres wrapper, and
+  coherent DMA callbacks. Confirmed the single hunk, region index,
+  allocation ordering, release behavior, and `-EBUSY` check.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  helper commits, checked ancestry with `git merge-base --is-ancestor`,
+  and reviewed path-limited file and author history plus `MAINTAINERS`.
+  Confirmed the introduction, prerequisite, sibling conversion, and
+  maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
+  thread, the v1 review, and the v2 submission and reply from the
+  MediaTek archive. Direct lore access and some searches failed with
+  HTTP 403/503. The completed stable-list search produced no match.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and direct
+  source reads to trace probe, removal, optional workqueue dispatch,
+  driver-core unwind, and sibling implementations. Confirmed that both
+  DSP compatibles use the affected probe.
+- **Phase 6.** Checked the Makefile version, HEAD, driver blob,
+  upstream-parent diff, apply check, and affected-file status. Built
+  `mt8186.o` and `of_reserved_mem.o` from a temporary patched v7.3.6
+  source copy with ARM64 defconfig. `nm` confirmed the driver reference
+  and helper definition. Temporary-space exhaustion and two incomplete
+  source subsets interrupted earlier attempts. The final build completed
+  successfully.
+- **Phase 7.** Reviewed dated, path-limited logs for the target file,
+  MediaTek SOF directory, and broader SOF subsystem. Confirmed the
+  activity assessment.
+- **Phase 8.** Checked both board device trees, Kconfig, DMA pool
+  selection, sysfs permissions, and teardown code. A host-side test
+  exercised the checkout’s OF and DMA functions with mocked device-tree
+  lookup and devres dispatch. The unmanaged second assignment returned
+  `-EBUSY`. Two managed assignment/cleanup cycles succeeded and emptied
+  the assignment list. A simulated devres allocation failure left the
+  device unassigned.
+- **Phase 9.** Compared the evidence against the checkout’s stable
+  rules. **Unverified:** physical-board execution, field incidence, and
+  exhaustive stable-list history. [Local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
 **YES**
 
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ sound/soc/sof/mediatek/mt8186/mt8186.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index 97a899e4bd99c..cc5e2367bb8e1 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -412,12 +412,8 @@ static unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl,
- 	 * and supports premultiplied color formats, such as OVL_CON_CLRFMT_PARGB8888.
- 	 *
- 	 * Check blend_modes in the driver data to see if premultiplied mode is supported.
--	 * If not, use coverage mode instead to set it to the supported color formats.
--	 *
--	 * Current DRM assumption is that alpha is default premultiplied, so the bitmask of
--	 * blend_modes must include BIT(DRM_MODE_BLEND_PREMULTI). Otherwise, mtk_plane_init()
--	 * will get an error return from drm_plane_create_blend_mode_property() and
--	 * state->base.pixel_blend_mode should not be used.
-+	 * If not, the hardware only blends in coverage mode, which is the only mode
-+	 * those platforms advertise.
- 	 */
- 	if (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))
- 		blend_mode = state->base.pixel_blend_mode;
-@@ -516,10 +512,11 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
- 		con |= state->base.alpha & OVL_CON_ALPHA;
+diff --git a/sound/soc/sof/mediatek/mt8186/mt8186.c b/sound/soc/sof/mediatek/mt8186/mt8186.c
+index c1bea967737d5..a5ccee87e684e 100644
+--- a/sound/soc/sof/mediatek/mt8186/mt8186.c
++++ b/sound/soc/sof/mediatek/mt8186/mt8186.c
+@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
+ 	struct mtk_adsp_chip_info *adsp = data;
+ 	int ret;
  
- 		/*
--		 * For blend_modes supported SoCs, always enable alpha blending.
--		 * For blend_modes unsupported SoCs, enable alpha blending when has_alpha is set.
-+		 * For SoCs supporting premultiplied blending, always enable alpha blending.
-+		 * For coverage-only SoCs, enable alpha blending when has_alpha is set.
- 		 */
--		if (blend_mode || state->base.fb->format->has_alpha)
-+		if ((blend_mode && (ovl->data->blend_modes & BIT(DRM_MODE_BLEND_PREMULTI))) ||
-+		    state->base.fb->format->has_alpha)
- 			con |= OVL_CON_AEN;
- 
- 		/*
-@@ -667,6 +664,7 @@ static const struct mtk_disp_ovl_data mt2701_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = false,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -677,6 +675,7 @@ static const struct mtk_disp_ovl_data mt8167_ovl_driver_data = {
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
- 	.smi_id_en = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -686,6 +685,7 @@ static const struct mtk_disp_ovl_data mt8173_ovl_driver_data = {
- 	.gmc_bits = 8,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -695,6 +695,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
-@@ -704,6 +705,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_2l_driver_data = {
- 	.gmc_bits = 10,
- 	.layer_nr = 2,
- 	.fmt_rgb565_is_0 = true,
-+	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
- };
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_err(dev, "of_reserved_mem_device_init failed\n");
+ 		return ret;
 -- 
 2.53.0
 
