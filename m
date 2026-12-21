@@ -2,70 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040B16071CA9
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05CD60730CA
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rfq53X18;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUV3zygz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EBcExn7D;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0/Lhvkh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=; b=rfq53X18/owaLd
-	Xf7iFBuh2pjJSRx6iQXknp0AY1JJsHQtnL/ZlGS1RMFMQYmxfjppVk4ltO3w86kxSAA9T4DlEoKdk
-	BVNnAL02L2tWvzBpWxvjflm1WFv4LSxOmViBJNjVuouHy9qYPsjB2fJLcLjOaeT9p5y8x3txNeoFz
-	5ifQlwIh0Lc2DWRbDFa7a3Ejty3Rc+2o8rOWgaiaducBbFErlhu1XYiJ99ttWi3IXD/2WM/p84OWJ
-	84SWFAGDsE9ea5+TtaUwGAkwxfGfen0DPoDoLWsq5X5Wwljd4S3/g7Bx44xJtYXCcyQaFLsuKDIOb
-	T4y2UICrKhBwMwyDI6+w==;
+	List-Owner; bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=; b=EBcExn7Dkv6CKf
+	LiiVDPrTux6tMYUY8g+kdYXs9U9Gn1VC5WlMdnIYZC+oPFtx+/adHEhJkHicUDFaFO7zphn3kJ0B3
+	BlA/DEeeUMm+g8wcpyJKUnBGOT8CJmqLTx2C1/4XdNhPpiUs0/DVuXWYyMEW2Q/nzvuVJO1E8Iu1q
+	nGIPKAgAKFl7zkE2MHdN4v0aKOaK8r34zGoCVzjIzSo+6rSR8tMBagaGUGsBvo8QgrBEoJPQOZKMc
+	5cDm36c69du/f8ivDKf0HEe90dO4GkFNyJw7/xxi6oVGYqBvPjI++g/zNRdCIYP7aN4UrS3Pf/05D
+	ADN/DmUSoVzA1eGPMTPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh6C-00000008gkF-2qwh;
-	Mon, 21 Dec 2026 17:23:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfh7O-00000008h9l-26lD;
+	Mon, 21 Dec 2026 17:24:14 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh67-00000008gis-3HKx;
-	Mon, 21 Dec 2026 17:22:59 +0000
+	id 1xfh7N-00000008h8y-0zX2;
+	Mon, 21 Dec 2026 17:24:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6115945330;
-	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C8A1F000D9;
-	Mon, 21 Dec 2026 17:22:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BE5B6440FB;
+	Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4568D1F000DA;
+	Mon, 21 Dec 2026 17:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873775;
-	bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=;
+	s=k20260515; t=1797873852;
+	bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUV3zygzaEsxqvjtCoKh9ODLGeP9OlQg1JToLYgzsHDGPKFFOk/UfcsCXaggOLNL7
-	 rtzuYYWUbc+1eVosD2BnLF1/vTHojCAcMj8j4yD3DU03lCKiHR/SdcPSSUAdfq9UE3
-	 srA8EZ98kl4rtWsvJW1wWI8hm2Kf4nhbcG2lbPXjyNPZ/3ithdfdFNwK5jz32FmKV7
-	 wCW2cZUiT5GW/elbOAe2Xeemy+m8LacIezJo+YDvqaDtsae327EfFxY3kC4tmYxkik
-	 zOaPmHwJMJiD4DbazgrgSJ65oc/yW/aDU7dwVE+K9ofyzvC/USuX8wYW3c9G8b8UmO
-	 YQ8jnfLAA8Pmw==
+	b=V0/LhvkhP/9uenp9jyoAYExYd9dNNEK8K2dCoP6wOei4FlV//jlB0vB82QVPSWLcn
+	 CMX98e9LWcXTIRyadcJP3pt5tbk+0xIUwkbjBJZapCMqH5CT9gHV0V+psx8e3GPb1R
+	 lZUv7/458sPekvQXPbSjevqVA4drPYXWY4tl1wTS3M4hdKuEksEJ4lA4/PDD9TV/QM
+	 MNSMNyw0gNyhNYlbmjIBUwJKW0yH5kuml1zFCXk7AejjXHo2zrx2cKmY274tV+aZI2
+	 jHshafrJhkp37FxaRxiZH8HD6juM/7+uTgzjx27Qm0Vnn3tsSCWrnz16zpFQV37t8h
+	 8PybWeKAYmFXA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Nikolai Burov <nikolai.burov@jolla.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
+	chunfeng.yun@mediatek.com,
+	kishon@kernel.org,
 	matthias.bgg@gmail.com,
-	sound-open-firmware@alsa-project.org,
-	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:53:50 -0500
-Message-ID: <20261221171316.1184659-315-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] phy: mediatek: xsphy: clear U2 DTM0 force bits during init
+Date: Mon, 21 Dec 2026 11:54:33 -0500
+Message-ID: <20261221171316.1184659-358-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -94,322 +87,318 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Nikolai Burov <nikolai.burov@jolla.com>
 
-[ Upstream commit 6b006d357f03993da15cfa0f3e618ab09f22a12d ]
+[ Upstream commit 02df7fe1297d35d33c9841f345f61bf10f969300 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+On mobile SoCs, the USB PHY is completely powered off during bootup.
+As a result, various bits in the DTM0 register are set that prevent
+the USB 2.0 PHY from functioning. Clear them as part of the
+initialization sequence.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Nikolai Burov <nikolai.burov@jolla.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260711-mt6858-xsphy-poweron-v1-1-dee2fb71c7d5@jolla.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6b006d357f03` to the checked-out Linux v7.3.6 tree.** On the
-MT8186 Corsola and MT8188 Geralt device trees, the SOF driver leaves its
-coherent DMA pool attached after unbind. The next probe of the same
-device can then fail with `-EBUSY`, preventing the audio DSP driver from
-binding again. The one-line fix applies cleanly, uses a helper already
-in v7.3.6, and passed a focused ARM64 build and an isolated lifecycle
-test.
+**Backport `02df7fe1297d` unchanged to the checked-out Linux v7.3.6
+tree.** On affected mobile SoCs, a fully powered-off PHY can start with
+six USB 2.0 controls forced, leaving the port unusable. The local driver
+never clears those controls. The patch adds one masked register write to
+USB 2.0 initialization. It applies cleanly, compiles for arm64, and
+passed a register-level test. Recovery on physical hardware remains
+unverified. [Original patch
+submission](https://lists.openwall.net/linux-kernel/2026/07/11/414)
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ASoC: SOF: mediatek: mt8186`. Action verb `Use`. The
-stated intent is to make reserved-memory cleanup automatic on device
-removal. |
-| 1.2 | All four trailers, in order: `Signed-off-by: Mukesh Ojha
-<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`, `Acked-
-by`, or stable `Cc` appears. [Commit’s Link trailer](https://patch.msgid
-.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com) |
-| 1.3 | The author identifies a successful reserved-memory
-initialization with no matching cleanup on removal. The message gives no
-affected version, trace, reproducer, or observed user symptom. The
-`-EBUSY` consequence comes from the local code and test. |
-| 1.4 | This is a resource-lifetime fix. The neutral subject understates
-it, but the body explicitly identifies the missing cleanup. |
+- **1.1 Record:** Subsystem `phy: mediatek: xsphy`. Action verb `clear`.
+  The stated intent is to release USB 2.0 DTM0 overrides during
+  initialization.
+- **1.2 Record:** The four trailers are `Signed-off-by: Nikolai Burov
+  <nikolai.burov@jolla.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers.
+  [Commit Link trailer](https://patch.msgid.link/20260711-mt6858-xsphy-
+  poweron-v1-1-dee2fb71c7d5@jolla.com)
+- **1.3 Record:** Burov reports that complete PHY power-off during boot
+  leaves DTM0 bits set and prevents USB 2.0 operation. The message
+  identifies that starting condition and symptom. It gives no kernel
+  version, named board, stack trace, or test result. [Author’s
+  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
+- **1.4 Record:** The functional fix is explicit. Clearing the overrides
+  addresses a reported loss of USB service on hardware the driver
+  already supports.
 
 ### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, **+1/−1**. Only `platform_parse_resource()`
-changes. [MT8186 call site](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52) |
-| 2.2 | Before the change, probe assigns `memory-region` index 0
-directly. Afterward, the managed helper performs the same assignment and
-registers a release callback on the platform device. The subsequent
-index-1 resource lookup and the driver’s error checks are identical.
-[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
-|
-| 2.3 | A successful assignment allocates an `rmem_assigned_device` and
-links it into the OF core’s list. For the coherent pool, it also sets
-`dev->dma_mem`. Release removes the list entry, calls the pool’s release
-operation to clear that pointer, and frees the entry. Without release,
-the next assignment finds `dev->dma_mem` occupied and returns `-EBUSY`.
-The leaked allocation is the assignment record. The board’s physical
-carveout remains reserved by design. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) · [DMA
-assignment](/home/sasha/linux-cve/kernel/dma/coherent.c:87) · [Pool
-release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) |
-| 2.4 | The fix is surgical. The helper allocates devres before
-assigning the pool, frees that allocation if assignment fails, and
-registers cleanup only on success. Its additional allocation can return
-`-ENOMEM` before any assignment takes place. The existing error message
-still names the old helper, a diagnostic issue raised in review. |
+- **2.1 Record:** One file, `drivers/phy/mediatek/phy-mtk-xsphy.c`, with
+  13 additions and zero deletions. Two hunks affect register definitions
+  and one existing function, `u2_phy_instance_init()`.
+- **2.2 Record:** The first hunk defines DTM0 at offset `0x068` in the
+  USB 2.0 common bank and names six force bits. The second clears those
+  bits before the existing BC1.1 and `INTR_EN` writes. Previously,
+  initialization went straight to those two writes. [Local
+  initialization function](/home/sasha/linux-
+  cve/drivers/phy/mediatek/phy-mtk-xsphy.c:179)
+- **2.3 Record:** This is a hardware initialization bug. The mask covers
+  data input, D− pulldown, D+ pulldown, transceiver selection, suspend,
+  and termination selection. The helper reads DTM0, clears mask
+  `0x00be0000`, and writes the result back. [Register
+  helper](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-io.h:14)
+- **2.4 Record:** The change is contained and uses an existing helper.
+  The main regression consideration is that every XS-PHY USB 2.0
+  instance executes the write, including boards where firmware already
+  cleared the overrides. The mask preserves every other bit in the value
+  written.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the call to `1f0214a86de87`, “ASoC: SOF: mediatek:
-Add mt8186 hardware support.” The original driver had the initialization
-and a remove callback with no matching release. Ancestry checks place
-the introduction in v5.19, present by v5.19-rc1 and present in this
-checkout. |
-| 3.2 | There is no `Fixes` trailer to follow. I inspected the
-introducing commit identified by blame instead. |
-| 3.3 | `bc163baef5700` changed the index-1 resource lookup.
-`24489150c5d9a` consolidated MediaTek helpers. Neither supplied index-0
-teardown. The candidate was submitted in a series but works
-independently in this tree. |
-| 3.4 | Mukesh Ojha also authored the corresponding MT8195 conversion,
-`3531143e9cec`, and signed off on the OF helper introduction. The local
-ASoC and SOF maintainer entries list Mark Brown as an ASoC maintainer
-and do not list Ojha as a maintainer of this driver.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 | The prerequisite is `b71ace1a003e5`, which introduced
-`devm_of_reserved_mem_device_init()`. It is an ancestor of `HEAD`. Its
-declaration, implementation, and GPL export are present. |
+- **3.1 Record:** Blame and the original source trace the omission to
+  `c1eb8f83845b6` (`phy: mediatek: add XS-PHY driver`). The
+  initialization function shipped in v4.18. This dates the code
+  omission; the first hardware or release on which someone observed the
+  symptom is unknown.
+- **3.2 Record:** No `Fixes` target was supplied. I inspected the
+  driver-introduction commit directly and verified it is an ancestor of
+  local `HEAD`.
+- **3.3 Record:** `9520bbf3cb2c1` converted the existing register
+  accesses to helpers. Later local changes included pericfg type
+  switching and an allocation change. None added the DTM0 clear.
+  Upstream’s optional USB 2.0 repeater support came **after** this fix.
+- **3.4 Record:** The author-filtered history of `drivers/phy/mediatek/`
+  returned this patch upstream and no earlier matching commit in local
+  `HEAD`. `MAINTAINERS` lists Chunfeng Yun for the MediaTek PHY driver,
+  Vinod Koul as generic PHY maintainer, and Manivannan Sadhasivam as a
+  generic PHY reviewer. [MediaTek entry](/home/sasha/linux-
+  cve/MAINTAINERS:3175) · [Generic PHY entry](/home/sasha/linux-
+  cve/MAINTAINERS:10996)
+- **3.5 Record:** No missing prerequisite. The target already has the
+  register helper, port mapping, type dispatch, and initializer. The
+  candidate defines every new register constant it uses.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Revision history showed v1
-patch 38/42 and v2 patch 10/12. The v2 cover letter reports a rebase and
-carried review tags. V2 was the latest matching revision found. Mark
-Brown asked for the error message to be updated. The retrieved MT8186
-discussion contained no technical objection to the cleanup or stable
-nomination. [V2 submission](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112573.html) · [Brown’s
-review](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112643.html) |
-| 4.2 | `b4 dig -w` confirmed inclusion of Brown, Liam Girdwood, the SOF
-maintainers, and the sound, SOF, and MediaTek lists. The committed patch
-carries Dudau’s review trailer. His public v1 reply expressly limited
-his review to three display drivers, and the posted v2 MT8186 patch
-lacks that trailer. I therefore give it no independent weight as
-evidence of MT8186 review or testing. [Dudau’s
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 | The commit link leads to the patch submission. I found no
-separate MT8186 incident report, hardware test result, or affected-user
-count. |
-| 4.4 | The other v2 patches convert separate drivers, including the
-MT8186 AFE and MT8195 SOF drivers. None is needed for this call-site
-change. [Series cover
-letter](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112563.html) |
-| 4.5 | The completed stable-list subject search returned no matches.
-Some broader archive queries returned HTTP 403 or 503, so a definitive
-claim about all prior stable discussion is unverified. |
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  `-a` found one revision, v1. The retrieved thread contains the patch,
+  Sadhasivam’s review, and Koul’s upstream application notice. It
+  contains no objection, requested revision, hardware test result, or
+  reviewer nomination for stable. [Original
+  thread](https://lore.kernel.org/all/20260711-mt6858-xsphy-
+  poweron-v1-1-dee2fb71c7d5@jolla.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Chunfeng Yun, Vinod Koul,
+  Neil Armstrong, and the Linux PHY, MediaTek, ARM, and kernel lists
+  were included. Sadhasivam supplied the explicit review. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/07/11/414) ·
+  [Review reply](https://lists.openwall.net/linux-kernel/2026/09/26/758)
+- **4.3 Record:** The `Link` resolves to the patch submission. The
+  author describes complete loss of USB 2.0 operation. I found no
+  separate earlier report in the targeted archive search. The affected-
+  user count is unknown.
+- **4.4 Record:** The application reply identifies the patch as `1/1`,
+  consistent with the single revision and the standalone diff.
+  [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/10/03/484)
+- **4.5 Record:** The stable archive returned “No results found” for
+  `xsphy AND DTM0`. No stable-specific technical objection or nomination
+  surfaced in the searches performed.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified function is the file-local
-`platform_parse_resource()`. |
-| 5.2 | Its sole direct caller in this driver is `mt8186_dsp_probe()`.
-Both the MT8186 and MT8188 descriptors reach that probe because MT8188
-copies the MT8186 operations. [Direct caller](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:203) · [Shared operations and
-device matches](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:504) |
-| 5.3 | The parser assigns the pool, looks up the second region, checks
-DRAM alignment and size, then obtains and maps MMIO resources. Several
-of those later operations can return an error after assignment. The
-caller also has a later `-EPROBE_DEFER` path. [Resource
-parsing](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:58) · [Probe
-deferral](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:270) |
-| 5.4 | The call chain is `sof_of_probe()` → `snd_sof_device_probe()` →
-`sof_probe_continue()` → `sof_init_environment()` → `snd_sof_probe()` →
-`mt8186_dsp_probe()` → `platform_parse_resource()`. Driver core releases
-devres on unbind and when a probe error propagates to it. With optional
-SOF workqueue probing, a later worker error is logged and cleanup occurs
-on eventual unbind. [SOF probe dispatch](/home/sasha/linux-
-cve/sound/soc/sof/core.c:714) · [Driver-core cleanup](/home/sasha/linux-
-cve/drivers/base/dd.c:594) |
-| 5.5 | The local MT8195 SOF driver has the same unmanaged call. The
-i.MX SOF code provides a comparison with an explicit reserved-memory
-release. [MT8195](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) ·
-[i.MX](/home/sasha/linux-cve/sound/soc/sof/imx/imx-common.c:335) |
+- **5.1 Record:** `u2_phy_instance_init()` is the only function
+  modified.
+- **5.2 Record:** Its sole caller in XS-PHY is `mtk_phy_init()`, through
+  the `PHY_TYPE_USB2` case after `clk_prepare_enable()` succeeds. The
+  generic PHY core invokes the driver's `.init` callback with the PHY
+  mutex held when `init_count` is zero. [Driver
+  dispatch](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
+  xsphy.c:380) · [PHY core](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:225)
+- **5.3 Record:** The changed function calls `mtk_phy_clear_bits()` for
+  DTM0 and ACR6, then `mtk_phy_set_bits()` for ACR0. Both helpers use
+  `readl()` and `writel()`. The new operation needs no allocation,
+  delay, or additional lock. [I/O helpers](/home/sasha/linux-
+  cve/drivers/phy/mediatek/phy-mtk-io.h:14)
+- **5.4 Record:** A concrete local path is `xhci_mtk_probe()` →
+  `usb_add_hcd()` → `usb_phy_roothub_init()` → `phy_init()` →
+  `mtk_phy_init()` → `u2_phy_instance_init()`. The Banana Pi BPI-R4 Pro
+  device tree enables the controller and assigns its rear USB port this
+  USB 2.0 XS-PHY. That verifies reachability. A cold-boot failure on
+  that board was not established. [Board wiring](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi:498)
+  · [Host controller](/home/sasha/linux-cve/drivers/usb/host/xhci-
+  mtk.c:639) · [USB core](/home/sasha/linux-
+  cve/drivers/usb/core/hcd.c:2815) · [Root-hub PHY
+  initialization](/home/sasha/linux-cve/drivers/usb/core/phy.c:150)
+- **5.5 Record:** The sibling MediaTek T-PHY driver defines the same six
+  bit positions at common-bank offset `0x068` and clears them during USB
+  2.0 initialization. Its initialization sequence also handles other
+  T-PHY-specific fields. [Bit definitions](/home/sasha/linux-
+  cve/drivers/phy/mediatek/phy-mtk-tphy.c:92) · [T-PHY
+  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
+  tphy.c:821)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**, at `1a0388846138e`. The
-unmanaged call is present at line 52. `mt8186_dsp_remove()` unregisters
-the IPC device, shuts down the DSP, powers off SRAM, and disables
-clocks. It leaves the reserved-memory assignment in place. [Remove
-callback](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:291) |
-| 6.2 | **Clean apply.** The local driver file matches the upstream
-parent blob exactly. `git apply --check --index` succeeded. The patched
-ARM64 driver object compiled against this tree and references the symbol
-defined by the separately compiled OF object. |
-| 6.3 | File history and inspection of the SOF, platform DMA, and
-driver-core teardown paths found no equivalent release for this
-assignment. |
+- **6.1 Record:** Local `HEAD` is `1a0388846138e`, tagged exactly
+  `v7.3.6`. The driver still contains the initializer that omits DTM0.
+  The candidate is not an ancestor of `HEAD`.
+- **6.2 Record:** Clean apply. The target file and upstream parent have
+  the identical blob `cc1d66954212a`. `git apply --check` succeeded.
+  Applying the diff to a temporary copy produced the exact upstream
+  result, `b29220bc55928`.
+- **6.3 Record:** The local file history and register-access search
+  found no equivalent DTM0 reset in XS-PHY. The nearby DTM1 accesses
+  control different fields. [Local register definitions and
+  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
+  xsphy.c:65)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral, platform-specific.** The change affects the
-MediaTek audio-DSP platform driver under ASoC/SOF. Its scope includes
-both supported DSP compatibles. |
-| 7.2 | The broader SOF subsystem has recent fixes in the checkout. The
-MediaTek directory has lower churn, and the most recent local change to
-this particular file was the July 2025 resource-lookup conversion. |
+- **7.1 Record:** **PERIPHERAL** by scope. This is the MediaTek XS-PHY
+  driver. Its Kconfig entry explicitly supports USB 2.0 ports and
+  selects the generic PHY framework. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/phy/mediatek/Kconfig:52)
+- **7.2 Record:** The latest 20 local MediaTek PHY history entries show
+  active development, including HDMI PHY fixes. The XS-PHY file itself
+  has eight local history entries extending back to its introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+- **8.1 Record:** The affected population is systems using
+  `CONFIG_PHY_MTK_XSPHY` with a USB 2.0 port whose force bits are set at
+  initialization.
+- **8.2 Record:** The reported trigger is PHY initialization after full
+  power-off during boot. The traced path runs at controller probe. How
+  commonly firmware leaves the bits set is unknown. No unprivileged
+  trigger was established.
+- **8.3 Record:** **HIGH for the affected port.** The reported
+  consequence is loss of USB 2.0 functionality. The report provides no
+  evidence of a kernel crash, corruption, or security impact. [Author’s
+  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
+- **8.4 Record:** **High benefit on affected hardware, low regression
+  risk.** Restoring a nonfunctional port warrants one masked write in
+  its initialization path. The main uncertainty is physical behavior
+  across XS-PHY variants, since the write applies to every USB 2.0
+  instance.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes a reported hardware
+  failure, the exact pre-fix source in v7.3.6, matching register
+  definitions in a sibling driver, PHY review, a clean apply, and
+  successful software tests. The outstanding evidence gap is physical
+  cold-boot validation and its coverage across boards.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
+
+| Criterion | Assessment |
 |---|---|
-| 8.1 | Affected systems use `CONFIG_SND_SOC_SOF_MT8186` and a matching
-device. Two concrete in-tree examples are MT8186 Corsola and MT8188
-Geralt. Both enable the DSP and name a non-reusable `shared-dma-pool` as
-its first memory region. [Corsola](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:176) ·
-[Geralt](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:195) |
-| 8.2 | A successful assignment followed by unbind, or a later
-synchronous probe failure, leaves the same device vulnerable to failed
-reassignment. This is a lifecycle event, with no timing race required.
-The verified manual bind and unbind interfaces are owner-write-only,
-mode `0200`. Frequency in deployed systems and an unprivileged trigger
-are unverified. [Bus attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 | **Medium severity.** The concrete functional failure is loss of
-SOF DSP availability on reprobe. The OF assignment record also remains
-allocated. I found no evidence of a kernel crash, corruption, or
-privilege escalation. |
-| 8.4 | **High benefit for an affected reprobe, low regression risk.**
-One call-site substitution restores a usable device lifecycle. The
-additional allocation and its early `-ENOMEM` return are the principal
-implementation cost. |
+| 1. Obviously correct and tested | **PASS** for the register operation.
+Reviewed, arm64 compile-tested, and exercised against simulated
+registers. Physical recovery remains unverified. |
+| 2. Fixes a real user-visible bug | **PASS**. The author reports that
+USB 2.0 fails following the specified power-off condition. |
+| 3. Important issue | **PASS**. Complete loss of port functionality is
+significant for affected users. |
+| 4. Small and contained | **PASS**. One driver, 13 added lines, one new
+register operation. |
+| 5. No new feature or API | **PASS**. The change corrects
+initialization of an existing USB 2.0 PHY. |
+| 6. Applies to this tree | **PASS**. Exact preimage, clean application,
+matching postimage, successful arm64 object build. |
 
-### Phase 9 — Final synthesis
-
-**9.1 Record:** The technical case rests on a demonstrable failed second
-assignment, two matching board descriptions, a missing release in this
-checkout, an existing helper, and a clean one-line backport. The
-limitations are the narrow trigger, the extra allocation, and the
-absence of an on-board test or field report. The verdict does not depend
-on an inferred crash, a review trailer, or prior stable-list activity.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Inspected acquisition and
-release, cross-compiled both ARM64 objects, and exercised the lifecycle
-in an isolated host test. Hardware execution remains unverified. |
-| Fixes a real user-affecting bug | PASS | A stale pool assignment can
-prevent the DSP driver from binding again. |
-| Important issue | PASS | Loss of the affected device’s functionality
-on reprobe is a concrete, medium-severity failure. |
-| Small and contained | PASS | One replacement line in one driver
-function. |
-| No new feature or API | PASS | Uses an existing exported helper. |
-| Applies to the local tree | PASS | Exact parent-file match, successful
-apply check, and successful focused build. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver resource-lifetime fix.
-
-**9.4 Record:** The verified reprobe failure and low backport risk
-justify taking the commit unchanged for v7.3.6.
+- **9.3 Record:** The applicable category is a hardware initialization
+  workaround for an existing driver.
+- **9.4 Record:** Apply the upstream commit verbatim to this checkout.
+  There is no prerequisite or adaptation to carry with it.
 
 ### Verification
 
-- **Phase 1.** Located the exact commit with a path-limited subject
-  search and read `git show --no-patch --format=fuller`. Confirmed the
-  author, committer, complete trailers, and scope of the author’s claim.
-- **Phase 2.** Read the patch with `git show --numstat --patch`, then
-  inspected the local driver, OF assignment list, devres wrapper, and
-  coherent DMA callbacks. Confirmed the single hunk, region index,
-  allocation ordering, release behavior, and `-EBUSY` check.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  helper commits, checked ancestry with `git merge-base --is-ancestor`,
-  and reviewed path-limited file and author history plus `MAINTAINERS`.
-  Confirmed the introduction, prerequisite, sibling conversion, and
-  maintainer roles.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
-  thread, the v1 review, and the v2 submission and reply from the
-  MediaTek archive. Direct lore access and some searches failed with
-  HTTP 403/503. The completed stable-list search produced no match.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and direct
-  source reads to trace probe, removal, optional workqueue dispatch,
-  driver-core unwind, and sibling implementations. Confirmed that both
-  DSP compatibles use the affected probe.
-- **Phase 6.** Checked the Makefile version, HEAD, driver blob,
-  upstream-parent diff, apply check, and affected-file status. Built
-  `mt8186.o` and `of_reserved_mem.o` from a temporary patched v7.3.6
-  source copy with ARM64 defconfig. `nm` confirmed the driver reference
-  and helper definition. Temporary-space exhaustion and two incomplete
-  source subsets interrupted earlier attempts. The final build completed
-  successfully.
-- **Phase 7.** Reviewed dated, path-limited logs for the target file,
-  MediaTek SOF directory, and broader SOF subsystem. Confirmed the
-  activity assessment.
-- **Phase 8.** Checked both board device trees, Kconfig, DMA pool
-  selection, sysfs permissions, and teardown code. A host-side test
-  exercised the checkout’s OF and DMA functions with mocked device-tree
-  lookup and devres dispatch. The unmanaged second assignment returned
-  `-EBUSY`. Two managed assignment/cleanup cycles succeeded and emptied
-  the assignment list. A simulated devres allocation failure left the
-  device unassigned.
-- **Phase 9.** Compared the evidence against the checkout’s stable
-  rules. **Unverified:** physical-board execution, field incidence, and
-  exhaustive stable-list history. [Local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+| Phase | Actions performed and results |
+|---|---|
+| 1 | Checked the Makefile and exact `HEAD` tag. Located the candidate
+with a path-limited subject search on `origin/master` and read its
+complete Git message and trailers. The local `master` lookup returned no
+match. |
+| 2 | Inspected both diff hunks, `--numstat`, the register-bank layout,
+and both I/O helpers. `git show --check` passed. |
+| 3 | Blamed the definition and initializer ranges, read the original
+initializer, and checked ancestry against v4.17, v4.18-rc1, v4.18, and
+`HEAD`. Ran path-limited file, function-name, and author histories.
+Inspected the later repeater commit and both maintainer entries. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read the three-
+message mbox. Direct web access to lore failed, so I cross-checked
+archived copies and queried the public-inbox mail endpoint. The author
+search returned the thread. The earlier-report and stable searches
+returned explicit empty results. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace the callback, reference clock, root-hub and MTU3
+consumers, board wiring, and sibling T-PHY masks. Verified the BPI-R4
+Pro device-tree include through its `4e` and `8x` variants. |
+| 6 | Compared Git blobs, checked ancestry, ran `git apply --check`, and
+hashed the patched temporary copy. Cross-compiled `phy-mtk-xsphy.o` with
+`CONFIG_PHY_MTK_XSPHY=y`. Two preliminary builds of the temporary source
+subset lacked kernel build inputs. After restoring those inputs from
+`HEAD`, the build succeeded and produced an AArch64 object containing
+`mtk_phy_init`. |
+| 7 | Read Kconfig, the driver Makefile, `MAINTAINERS`, the last 20
+MediaTek PHY history entries, and the complete eight-entry local XS-PHY
+file history. |
+| 8 | Ran the original and patched initializers with their actual bit
+helpers against simulated MMIO. Each passed 256 cases covering all 64
+combinations of the six force bits against four background patterns.
+Compared the full simulated register bank. The baseline retained the
+overrides, and the patched initializer cleared exactly the six targeted
+bits while preserving the existing ACR operations. |
+| 9 | Read the checkout’s stable rules and verified upstream ancestry.
+**Unverified:** physical cold-boot recovery, the exact affected board
+population, and failure frequency. The recommendation relies on the
+author’s documented failure, local applicability, and verified scope of
+the fix. |
 
 **YES**
 
- sound/soc/sof/mediatek/mt8186/mt8186.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/mediatek/phy-mtk-xsphy.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/sound/soc/sof/mediatek/mt8186/mt8186.c b/sound/soc/sof/mediatek/mt8186/mt8186.c
-index c1bea967737d5..a5ccee87e684e 100644
---- a/sound/soc/sof/mediatek/mt8186/mt8186.c
-+++ b/sound/soc/sof/mediatek/mt8186/mt8186.c
-@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
- 	struct mtk_adsp_chip_info *adsp = data;
- 	int ret;
+diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/phy-mtk-xsphy.c
+index cc1d66954212a..b29220bc55928 100644
+--- a/drivers/phy/mediatek/phy-mtk-xsphy.c
++++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
+@@ -62,6 +62,14 @@
+ #define P2A6_RG_BC11_SW_EN	BIT(23)
+ #define P2A6_RG_OTG_VBUSCMP_EN	BIT(20)
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_err(dev, "of_reserved_mem_device_init failed\n");
- 		return ret;
++#define XSP_U2PHYDTM0		((SSUSB_SIFSLV_U2PHY_COM) + 0x068)
++#define P2D_FORCE_DATAIN	BIT(23)
++#define P2D_FORCE_DM_PULLDOWN	BIT(21)
++#define P2D_FORCE_DP_PULLDOWN	BIT(20)
++#define P2D_FORCE_XCVRSEL	BIT(19)
++#define P2D_FORCE_SUSPENDM	BIT(18)
++#define P2D_FORCE_TERMSEL	BIT(17)
++
+ #define XSP_U2PHYDTM1		((SSUSB_SIFSLV_U2PHY_COM) + 0x06C)
+ #define P2D_FORCE_IDDIG		BIT(9)
+ #define P2D_RG_VBUSVALID	BIT(5)
+@@ -181,6 +189,11 @@ static void u2_phy_instance_init(struct mtk_xsphy *xsphy,
+ {
+ 	void __iomem *pbase = inst->port_base;
+ 
++	mtk_phy_clear_bits(pbase + XSP_U2PHYDTM0,
++			   P2D_FORCE_DATAIN | P2D_FORCE_DM_PULLDOWN |
++			   P2D_FORCE_DP_PULLDOWN | P2D_FORCE_XCVRSEL |
++			   P2D_FORCE_SUSPENDM | P2D_FORCE_TERMSEL);
++
+ 	/* DP/DM BC1.1 path Disable */
+ 	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_BC11_SW_EN);
+ 
 -- 
 2.53.0
 
