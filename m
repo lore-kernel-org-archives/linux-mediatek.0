@@ -2,105 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BF3606A332
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 09:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B7A606A687
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 10:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EkQHvCbQ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0B3Yz4V
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxVj3Jpq;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TO+q8Q7C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=; b=EkQHvCbQsuCeWw
-	+ijoKX9qAtW0Zm5yb466P1dnm5rLnVEs3gsOedBAF/PejX5r3jHzDblkt9TsRLKfO9IldjyYiTUy3
-	NdUDvk/xCe5u0Gy4AvcGSlsvszqKgqQo9iz0wPlLzD6BA6Qo1z2nvTdx6l9MtfOR77Q8acJIO6+9+
-	f44fXAtEs5e1uFCJvtpWExfgBQKCel1/IgB3edVbJVVGs3ErUkZDN4NWWoT35FLtMWgtF3gMtr7mI
-	bvLuJyXIW1d7GeInW7UwUuvitvM86PUTFOu+6TnFnIN+Xsx65ozTfMxCleU4Et/GSh7UVl9C/KGc4
-	n1RUJmMT2KViNeuLPe9w==;
+	List-Owner; bh=8j90FeRuRKq4nWVQHPon5wBm3/S4ENvjr1DhnxJxkNY=; b=zxVj3Jpq6IYoNe
+	0WGpHDKiJ1egnG0W9TNeYkF/wHzVm2dLBpH70xdBZ/3SanN46DS2oM2nIjdnaVghSYrs3/Tkzkjzw
+	w9NqGBCAWTPpG+/mpMPbCcY5I1DodPMDV8ga5vOgMLHF2ZV0FKfDg0ve0wL8g7R9Hj1msRxbt9iEq
+	DXeHX2e38fnS9gsAAFtG/FhYk05xaYcgxNPEGlzIOSJ8c/yK6ARZK51/wxRVZeGH3H2tmtaCk33nl
+	l6s98vAt4Wm1lyYrPeB2WVgyP3ypPPfXeugMLM8SCwfz88RU99b0mD5fNRh3sPI2ibXB02dMZ3Ear
+	ek1i8BTbu7XBmU7HoaZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZtb-00000007eQ8-3HkS;
-	Mon, 21 Dec 2026 09:41:31 +0000
-Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
+	id 1xfalb-00000007jTK-2KdU;
+	Mon, 21 Dec 2026 10:37:19 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZtV-00000007eOV-3yR0
-	for linux-mediatek@lists.infradead.org;
-	Mon, 21 Dec 2026 09:41:31 +0000
-Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1b546061d58so10187628c88.1
-        for <linux-mediatek@lists.infradead.org>; Mon, 21 Dec 2026 01:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797846085; x=1798450885; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=;
-        b=j0B3Yz4VY3W6Bmuc6ufyTJ0g0ma2YXaUuTREI96Oke859f9tfxjLtF61Rjt5r5CXcK
-         nSsSdc3bMy4pMK3NTROP1qSm0DZfkpg6ZQH+nnnFItqSLBxpTbc3uFiEz66ddhml4EBL
-         79t0WzmjdYuBdKzhSseYkqTGlxa99UzohKJa74pmxvldalho0QtYgjfI6nZ/+WZmTqQM
-         hbUbrumCu0FtLPgJ3sl+jS22tum2b5afFLtOpIYFPpvvFGTSslcNRNRAdnA3e3eF70cj
-         A+XwdLs0p3NPoeEzr6ReHKwUjcyTKsmb0/scEJm7g1foAvBTWHGJ+hAwXOUp63aUh3CS
-         hAng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797846085; x=1798450885;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=;
-        b=vsX37U5iU1gTMPT+5PDM21BMjaMc4OP4JGzPHlDfC0xIMNUdObVDocrnonncNH4g2s
-         9FvenmOQ9yRiJzRxRKKq+ULa1kxS/Gquojjl9aQ07xixF1fvONynTxYiGfhaC27/0sSF
-         q2CRwnarYP+4cWbXl6EPQBhR6NppP4oK5ibiGs1MujWf+MpsBqltM3OcIWW5sYYiHK6n
-         EdQfoN3+ur16PJ902/hMdtb1xzItGaoglgkZUOwoTsAbvZfk26hPyAaMyK8P4LtBpr4W
-         JXLpTrhqEiCj1fbNAF7qac97j3uCBl9klPrA2zxhMgnyAKDBrNTxARxUcl1nEbwnAAwH
-         eWeQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJ7RcKGeG4N4yO3Udx0yHdhin6elcmLQavF/WrXVHS6d0y5R1SwCVjZfQrAgnaE20m75kxZcy5kaOL5QTlXA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEaylMXK58qONpExPbhFJQVl/oVdVb2NHmoUT5vzxd75zOa1Vpx
-	ZhEurRhfKCZwcEvZloCwNEn6v2l/KV57jpm2M3XDs7JS5aqhX4NI2s5e
-X-Gm-Gg: AZFdTZfyLi2Iim0Ap/wAdr4tlXKvR27pg0PVf7Sn2T3zEBOKwySQVFC7if0EJn68lRY
-	3PyCFBNSd9Yue/PMQVBOg1cyHUP9P7VqJONyvDnQDeEtK36aemg9aGqj6b1y4q6YPjIVhXr4dp3
-	8m+QmEku2J3SSy74DdkVJHJxQY149egYvGVQzONcLEFCyu8anfxR4aEY+w41L1usPrW2HR7BHUv
-	BLV2q8QetZRhVTZjxvYZ0mphJ19klUXg47/5r1PDsI31nPFERIamPXJqS0+nkhys07f0K13Q84i
-	/SAKpN6Xdk7jKQffmT2WFeJu5aUUHxW9TLCHM+pYFzNLSiDmjhM8R/qPVUReh4KyDprYcRS0gTL
-	XXULc58HwtkvcvD0qYkTHbXE+QBM7F2jDIot2fJS4SD/g9lO/mQfLEghbiyFeQ9CINZVIhXiiFZ
-	1vlguxRKebhUS70reOYOHvlGud6EXaEPX1uC22umuQxCudNU2CkQxf9eO0NPWW6ZXobGVEXGscY
-	07+G2SS5CyE8CuCsmOSqKI89olhufW8BRRVFucYc8axjvB0I8qBlh1/crVJXrD0hsBRSTW1TDVS
-	ur7sv38HyfAZwXiqPalptypzg8KrSJAjfmrozGqG3eAkw223krns1aJt5Qg89xWJIkUHOsJciwV
-	m
-X-Received: by 2002:a05:701a:cc85:20b0:1c6:3104:b9df with SMTP id a92af1059eb24-1c63104bcd1mr1791365c88.27.1797846084936;
-        Mon, 21 Dec 2026 01:41:24 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm25486154c88.8.2026.12.21.01.41.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:41:24 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Ryder Lee <ryder.lee@mediatek.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Hans Zhang <18255117159@163.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH 2/2] PCI: mediatek-gen3: Clarify DT max-link-speed handling
-Date: Mon, 21 Dec 2026 01:41:18 -0800
-Message-ID: <20261221094118.1843133-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218182801.2254782-1-rathodpriyank@google.com>
-References: <20261218031834.2719139-1-yyh94306@gmail.com> <20261218031834.2719139-3-yyh94306@gmail.com> <20261218182801.2254782-1-rathodpriyank@google.com>
+	id 1xfalY-00000007jRn-0AUc;
+	Mon, 21 Dec 2026 10:37:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797849432;
+	bh=7SSexROLgg/7IUD4DiqOK0ArlNxTu+pEdCx/mzkdlN8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TO+q8Q7CIDN35K5vpKG1oJMKpWVXvh+/1SzffhzaXlpvoHtxyAnxI6c1UtywWC1B+
+	 weNkPpGF4Eh6Ewu6hTQumhI2Aja64CX5h+I91Z0sjzNmvA8g3+EkwqfVCCl2mxsmvb
+	 i/8YQMumk+hq2GAOLLWVi3TYtV9QPNZw83kuXpjp+DoX+nhDUipEwQaKUPQvKmuv7x
+	 n5B2pSBaraPw98XAD8TItV1G4G9LgN+AWSSG0rHMZ684s9Xuaguo4mlsy1CeCbqqEF
+	 ygC1vhFY+GUaaqqf7zQwMQKSKIouSONuiq1o3rcpI8HcyhqUwNFJKBI/7Ca8yuLD7+
+	 /iz/rQ1RxaKBg==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 16DF017E04DD;
+	Mon, 21 Dec 2026 11:37:12 +0100 (CET)
+Message-ID: <356b7373-61ea-4a96-999d-6b0224f8516f@collabora.com>
+Date: Mon, 21 Dec 2026 11:37:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
+ limit
+To: emcp@enser.io, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+References: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_014129_315029_EC23E878 
-X-CRM114-Status: UNSURE (   5.41  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261221_023716_267338_54850452 
+X-CRM114-Status: GOOD (  31.11  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,32 +77,112 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> - If a DT sets max-link-speed to an invalid value or higher than
->   `max_speed` (excluding -EINVAL when absent), it's currently ignored
->   silently — a dev_warn() there would help catch broken DTs.
+On 12/21/26 09:11, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+> 
+> The driver limits every Vproc request to the SoC's proc_max_volt. For an
+> OPP with a higher voltage it asks the regulator core for min_uV > max_uV,
+> and regulator_check_voltage() answers with BUG_ON().
+> 
+> Such an OPP is a device tree mistake, but it should not crash the kernel.
+> Disable these OPPs when the table is loaded and print a warning for each,
+> so that the rest of the table stays usable.
+> 
+> No in-tree MediaTek OPP table has an entry above its SoC's limit, so
+> nothing changes for them.
+> 
+> Found while adding support for MT8135, which is not in mainline yet and
+> has a limit of 1.25 V. An OPP at 1.275 V crashed the kernel during boot.
+> With this patch the kernel boots and disables that OPP.
+> 
+> Prepared with help from an AI coding assistant.
+> 
+> Fixes: bffcd33313dc ("cpufreq: mediatek: Record previous target vproc value")
 
-Will gate on of_property_present() and warn separately on
-invalid/overspeed DT values and on mtk_pcie_get_controller_max_link_speed()
-failure.
+That's not a fix, you can definitely remove that Fixes tag.
 
-> - When `dt_speed == max_speed`, setting `pcie->max_link_speed = dt_speed`
->   reprograms PCIE_SETTING_REG and LNKCTL2 even though hardware defaults
->   already match; leaving `pcie->max_link_speed` at 0 when `dt_speed >=
->   max_speed` matches the "0 for hardware defaults" doc comment from
->   patch 1/2.
+I have some doubts, because you're talking about something that is not upstream,
+and that needs a wrong devicetree in order to actually crash the system... this
+looks like being defensive programming and nothing else, and this is really then
+a nested loop that goers through all OPPs for each CPU...
 
-Keeping `dt_speed <= max_speed`: PCIE_BASE_CFG_SPEED only reports
-capability, and with optional mac_reset, EN7581's SKIP_PCIE_RSTB path,
-and sticky TLS across resume (PCIe r6.0 sec 7.5.3.19), register contents
-aren't guaranteed to match max_speed. Will update the @max_link_speed doc
-to "or 0 to leave controller speed settings unchanged" and only log
-dev_info() when `dt_speed < max_speed`.
+I'm a bit undecided honestly, but still...
+
+I will leave the decision to the cpufreq maintainers: if you are okay with this,
+the code looks good to me.
+
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+
+> Signed-off-by: Erik Peterson <emcp@enser.io>
+> ---
+> Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+> further MT8135 patches that are not posted yet. The kernel was started by
+> kexec from the vendor 3.10 kernel; a cold boot was not tested.
+> ---
+>   drivers/cpufreq/mediatek-cpufreq.c | 29 +++++++++++++++++++++++++++++
+>   1 file changed, 29 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/mediatek-cpufreq.c b/drivers/cpufreq/mediatek-cpufreq.c
+> index b3d059a2e42d..cefc644e7962 100644
+> --- a/drivers/cpufreq/mediatek-cpufreq.c
+> +++ b/drivers/cpufreq/mediatek-cpufreq.c
+> @@ -381,6 +381,33 @@ static struct device *of_get_cci(struct device *cpu_dev)
+>   	return &pdev->dev;
+>   }
+>   
+> +/*
+> + * Every Vproc request is bounded above by proc_max_volt, and the regulator core
+> + * treats a target above its bound as a bug, from the cpufreq governor's thread
+> + * with the regulator lock held. Refuse such an OPP when the table is loaded.
+> + */
+> +static void mtk_cpufreq_disable_overvolt_opps(struct mtk_cpu_dvfs_info *info)
+> +{
+> +	unsigned long max_uv = info->soc_data->proc_max_volt;
+> +	struct dev_pm_opp *opp;
+> +	unsigned long rate, uv;
+> +
+> +	for (rate = 0;; rate++) {
+> +		opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &rate);
+> +		if (IS_ERR(opp))
+> +			break;
+> +		uv = dev_pm_opp_get_voltage(opp);
+> +		dev_pm_opp_put(opp);
+> +
+> +		if (uv <= max_uv)
+> +			continue;
+> +		dev_warn(info->cpu_dev,
+> +			 "%lu Hz needs %lu uV, above the %lu uV limit: disabled\n",
+> +			 rate, uv, max_uv);
+> +		dev_pm_opp_disable(info->cpu_dev, rate);
+> +	}
+> +}
+> +
+>   static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   {
+>   	struct device *cpu_dev;
+> @@ -464,6 +491,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   		goto out_disable_sram_reg;
+>   	}
+>   
+> +	mtk_cpufreq_disable_overvolt_opps(info);
+> +
+>   	ret = clk_prepare_enable(info->cpu_clk);
+>   	if (ret) {
+>   		dev_err_probe(cpu_dev, ret, "cpu%d: failed to enable cpu clk\n", cpu);
+> 
+> ---
+> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+> change-id: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
+> 
+> Best regards,
+> --
+> Erik Peterson <emcp@enser.io>
 
