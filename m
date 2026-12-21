@@ -2,71 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA9606A31A
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E7C606A334
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vi8TijRH;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l3Tiloj5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rUGUUfpH;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e7JVYjy7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=66oCQE4jXGKYwCw2zLlbklsCdraEky5yuSE//MJC+0Y=; b=Vi8TijRHvsdROC
-	82oky6eRC+YMUno421Ye2Ek2TqcmKJ1Y+laS8MMaB6m1X6MjL/bcDY0dHThO5xD9Mj4FPbfbjvKOX
-	kp9TubRevZzQD51yXjJzQ7Sfav4UmlcfwD+KBX4pjj89ueT5ULUxBFIpgHlySHygR947ThhIUjWBM
-	ff1CIDRiUuCFJnxIDC9LwmGYDaOm1x+//+n5Ir9mapkB1zYXsNsxCZ0G6W2iaeW1SasFJNwLfZEMm
-	zXl9aci6F24Y4XyF/HjxYp0qRO81uY1Ycv2i1icIcRsUUMFXCUX2tj8oljKhDQHheVhA1xDUbadfE
-	Q72Np5JN3rZUyffidi5g==;
+	List-Owner; bh=Nl9Q+sJx6OUUaIyl3nAqhkGt3MiwigG9t74utKMLE7w=; b=rUGUUfpHf1v0S5
+	HkA/fUwkjjE7PL20X/xm595Xk3hq5k171RXGr1zeRIT7FOUWwIT0cRBqNtyXE4YsVsQfcoC2XooOH
+	alZ06NIDpZOAICzQ41wsS5/2kubwKlijoe58kzCI8ygVyHgdYZZBoOTRRYITnWASON/5NEGx5MGO5
+	WPbwlKCwmVGldv6TbSX1JOu5gUQROMs89yimu1EsOG6YjedGDotUYFSj7v/mJKpuQ8jptYbbLwQUA
+	/pZc7wVfWGD5pAn1rs2I/Ar3MIQu/7UCnwCShoXW3UQKNrJV3GHBiJK9RXE86SE4Qhc1VaOWqWGbq
+	wqLWfUMBE0FfFcmygsug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc87-00000007wGR-09nE;
-	Mon, 21 Dec 2026 12:04:39 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xfc8v-00000007wXx-2HEI;
+	Mon, 21 Dec 2026 12:05:29 +0000
+Received: from mail-244123.protonmail.ch ([109.224.244.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc7i-00000007wAH-2BhV;
-	Mon, 21 Dec 2026 12:04:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797854652;
-	bh=caEEf8clZD3RASejT0zfmb6H5YwZY6Z/ZK4cV8/5Mig=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=l3Tiloj5HWoGujD0eXACZc/Ikdy14w8yCu+2iMri2qp37nhH4+iv45ka5y9eFCyzb
-	 pZPpU4dRrgLLy7V8uMl3B6vYlJCoPsP7fzEalicY3zRK9gh4ZBYmDepZvtdlYFo3yZ
-	 jpPcuQgqYZdR94YecoMZeYFayMoSFXHrSBQCDVb1X3chOG2+fkeuPQOAupswDZ7S8N
-	 rPWOgaqPowL3TPMqk+0xoQ0H4GU40ovNp6xB3uqP0wJwV3zh+kbQu5j1w6Do0T2n1u
-	 QJODIlB3XVPjTgOfvKx3IP4/nFawQkc3GBcu9zOUNaMSnOxVxid/f47dgBpfiBw7/w
-	 WD2SwK05mBS1Q==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5CD1A17E101E;
-	Mon, 21 Dec 2026 13:04:12 +0100 (CET)
-Message-ID: <d747d7f7-7f7f-4ff1-80db-b51c9d81833e@collabora.com>
-Date: Mon, 21 Dec 2026 13:04:12 +0100
+	id 1xfc8Q-00000007wN3-3MuG
+	for linux-mediatek@lists.infradead.org;
+	Mon, 21 Dec 2026 12:05:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797854696; x=1798113896;
+	bh=Nl9Q+sJx6OUUaIyl3nAqhkGt3MiwigG9t74utKMLE7w=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=e7JVYjy7O1Ha2UyYULgK4ivfFWmABQ7//uM0DXm2n06KlR1/0Mw/Xj6NbWvRQz49D
+	 fINIIJ+HQ4gy2dOrdQcFEWKFuesBUQD9yilz4KE5rAttlQT7fRapBcDF5vKbX+WFiD
+	 92uuhp98hbufUnFAdKEZwV3t7Iv/qrmUzVDNJxt59BBu+uX9z7N1MI+1/n91kqplFe
+	 KE4fSPB0ji/NQ1Ct42zce4aaE18QAf44SF5qY5Yvc25oHPDCTpGhKDUK81vwk67ZYL
+	 MMNmIu3B7Y2+7xdJ2QkzU9WbAMt9wvpwyWD9KfOLtP88Ar9/UHHo1MOJzW6lPiiZcG
+	 DgkKVLhszBvPA==
+Date: Mon, 21 Dec 2026 12:04:50 +0000
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Wenbin Mei <wenbin.mei@mediatek.com>, linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
+Message-ID: <z8H_7NNeeshPlh2dI_gORI8dGCSOq3YlBWwlNF7VGMEfz1OWFFzUAP95USwKzye8xPK53kA1k8Z59cLuqEfgOP58v9s4m4jKshEc-reDUcY=@protonmail.com>
+In-Reply-To: <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
+References: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com> <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: a47b904548bb960568f96b733499e833eb8ee88c
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] dt-bindings: memory-controllers: mediatek,smi-larb:
- add mt6797
-To: rva333@protonmail.com, Yong Wu <yong.wu@mediatek.com>,
- Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
- <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_040414_731978_3C7826FC 
-X-CRM114-Status: GOOD (  12.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_040505_300191_268C779D 
+X-CRM114-Status: UNSURE (   9.64  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,42 +69,38 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 19:11, Roman Vivchar via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add compatible string for the mt6797 SMI LARB that is compatible with
-> the mt8167.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Hi Angelo,
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+On Monday, December 21st, 2026 at 1:57 PM, AngeloGioacchino Del Regno <ange=
+logioacchino.delregno@collabora.com> wrote:
 
-> ---
->   .../devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml     | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-> index 79ef73e52c5d..fbccb1bea277 100644
-> --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-> +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-> @@ -31,6 +31,10 @@ properties:
->             - mediatek,mt8192-smi-larb
->             - mediatek,mt8195-smi-larb
->   
-> +      - items:
-> +          - const: mediatek,mt6797-smi-larb
-> +          - const: mediatek,mt8167-smi-larb
-> +
->         - description: for mt7623
->           items:
->             - const: mediatek,mt7623-smi-larb
-> 
+> On 12/15/26 20:54, Roman Vivchar via B4 Relay wrote:
+> > From: Roman Vivchar <rva333@protonmail.com>
+> >
+> > Add compatible string for the mt6572 MMC that is compatible with the
+> > mt8135 IP, but doesn't have a source_cg clock input.
+>=20
+> I bet (and I'm 95% sure) that it does have one and that you did not find =
+it yet :-)
+
+I'm pretty sure it's correct and this SoC has no source_cg. Unlike
+newer SoCs, topckgen muxes are pure muxes without gate. I have checked
+a lot of downstream code, but I wasn't able to find any topckgen mux
+with gate bit.
+
+> Please add it along with the other ones that have it as optional - you ca=
+n thank
+> me later for that :-P
+
+Do you mean add other SoCs in the same series instead of per-SoC patch?
+
+Best regards,
+Roman
 
