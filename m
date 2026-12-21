@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FC2606A332
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA9606A31A
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 12:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tNO/Tl1b;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=i/lLxugM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vi8TijRH;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l3Tiloj5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=A3ZZsL4Sg58B+cTN2TmVCaC+sk/UWfmJwSeBtUquTNQ=; b=tNO/Tl1baMFCno
-	UgtrR0VQEgaLQXii1czoOm2f/Co+j9uogEYlnUS4Olr0mJZ+qx7/rkPoSi9MYIjL7Uy22dvbFDOug
-	TxVzrPlUZW2kUhvFPuA+iPSwZiAeqHxAKpLMnLWhT+KRyV275a43pZbtg0R+CD3Zu5MP0kFvNw9Rm
-	ozkoGQSIGsVlGVr0csYN87gI0sbfJhfn9iapSuMy+jtmqw+P8w3nW41BWEjgjhF9CG+wI9XpjqSyp
-	FkQ2GS8q5U8nb+eoEp9aZjAxrFug9d0KRkH/h4QVHQxf+0L+fjvaXLMXMAR6zPhrewZjOoGB2mylf
-	M259JU9/9F1FKWlFVzOg==;
+	List-Owner; bh=66oCQE4jXGKYwCw2zLlbklsCdraEky5yuSE//MJC+0Y=; b=Vi8TijRHvsdROC
+	82oky6eRC+YMUno421Ye2Ek2TqcmKJ1Y+laS8MMaB6m1X6MjL/bcDY0dHThO5xD9Mj4FPbfbjvKOX
+	kp9TubRevZzQD51yXjJzQ7Sfav4UmlcfwD+KBX4pjj89ueT5ULUxBFIpgHlySHygR947ThhIUjWBM
+	ff1CIDRiUuCFJnxIDC9LwmGYDaOm1x+//+n5Ir9mapkB1zYXsNsxCZ0G6W2iaeW1SasFJNwLfZEMm
+	zXl9aci6F24Y4XyF/HjxYp0qRO81uY1Ycv2i1icIcRsUUMFXCUX2tj8oljKhDQHheVhA1xDUbadfE
+	Q72Np5JN3rZUyffidi5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc7w-00000007wEQ-46nE;
-	Mon, 21 Dec 2026 12:04:28 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xfc87-00000007wGR-09nE;
+	Mon, 21 Dec 2026 12:04:39 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc7h-00000007wA3-3xwE;
+	id 1xfc7i-00000007wAH-2BhV;
 	Mon, 21 Dec 2026 12:04:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797854651;
-	bh=0g3ahJKHmIFU0HvnH5Qn3Zv33fRW5J9QUlZdyLzcI1Y=;
+	s=mail; t=1797854652;
+	bh=caEEf8clZD3RASejT0zfmb6H5YwZY6Z/ZK4cV8/5Mig=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=i/lLxugMXOMnTK184ACKNReN7vpgNLVxV76BzKJKAO+o/jvyhB9tSgsH+FUTgtHqG
-	 vzPRowRH9vz01/qwgGxe3U38FUKvHCIRMF3scqwsa83kPouBFNsKpKBnYEz/PT525H
-	 jXM2BGc0T+K/gYcaSZT4zytiwIhev0rS4PUe4mrat+pYMSEJOoFGyKMqdCeBIJLSQa
-	 k16jLz8BnpQiBZUjp+PSXQ3jPoeH9RPoZx+wzaY0q59xfkYUsEKzJKVXm4QU/oYydr
-	 F661YS0x5NfN2kb8BGGNmfjW+Yyf2cP/YTVNmQ9575Iqz+CVB1uXNNdBtJyizoOi7s
-	 cleRKVQA3MaWg==
+	b=l3Tiloj5HWoGujD0eXACZc/Ikdy14w8yCu+2iMri2qp37nhH4+iv45ka5y9eFCyzb
+	 pZPpU4dRrgLLy7V8uMl3B6vYlJCoPsP7fzEalicY3zRK9gh4ZBYmDepZvtdlYFo3yZ
+	 jpPcuQgqYZdR94YecoMZeYFayMoSFXHrSBQCDVb1X3chOG2+fkeuPQOAupswDZ7S8N
+	 rPWOgaqPowL3TPMqk+0xoQ0H4GU40ovNp6xB3uqP0wJwV3zh+kbQu5j1w6Do0T2n1u
+	 QJODIlB3XVPjTgOfvKx3IP4/nFawQkc3GBcu9zOUNaMSnOxVxid/f47dgBpfiBw7/w
+	 WD2SwK05mBS1Q==
 Received: from [100.64.1.21] (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3E6C117E0F3F;
-	Mon, 21 Dec 2026 13:04:11 +0100 (CET)
-Message-ID: <43481919-016b-4794-989d-33595a94eab3@collabora.com>
-Date: Mon, 21 Dec 2026 13:04:11 +0100
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5CD1A17E101E;
+	Mon, 21 Dec 2026 13:04:12 +0100 (CET)
+Message-ID: <d747d7f7-7f7f-4ff1-80db-b51c9d81833e@collabora.com>
+Date: Mon, 21 Dec 2026 13:04:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dt-bindings: memory-controllers: mediatek,smi-common:
+Subject: Re: [PATCH 1/3] dt-bindings: memory-controllers: mediatek,smi-larb:
  add mt6797
 To: rva333@protonmail.com, Yong Wu <yong.wu@mediatek.com>,
  Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -57,15 +57,15 @@ To: rva333@protonmail.com, Yong Wu <yong.wu@mediatek.com>,
 Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
 References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
- <20261202-6797-smi-v1-2-993ac3c36b8e@protonmail.com>
+ <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-In-Reply-To: <20261202-6797-smi-v1-2-993ac3c36b8e@protonmail.com>
+In-Reply-To: <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_040414_159556_A21787E0 
-X-CRM114-Status: GOOD (  13.45  )
+X-CRM114-CacheID: sfid-20261221_040414_731978_3C7826FC 
+X-CRM114-Status: GOOD (  12.35  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,36 +88,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/2/26 19:11, Roman Vivchar via B4 Relay wrote:
 > From: Roman Vivchar <rva333@protonmail.com>
 > 
-> Add compatible string for mt6797 SMI common.
-> 
-> While here, also wrap 'generation 2' list to 80 characters.
+> Add compatible string for the mt6797 SMI LARB that is compatible with
+> the mt8167.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> ---
->   .../devicetree/bindings/memory-controllers/mediatek,smi-common.yaml  | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-> index 65931adcc6fc..a2544f5685fa 100644
-> --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-> +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-> @@ -16,7 +16,8 @@ description: |
->     MediaTek SMI have two generations of HW architecture, here is the list
->     which generation the SoCs use:
->     generation 1: mt2701 and mt7623.
-> -  generation 2: mt2712, mt6779, mt8167, mt8173, mt8183, mt8186, mt8188, mt8189, mt8192 and mt8195.
-> +  generation 2: mt2712, mt6779, mt6797, mt8167, mt8173, mt8183, mt8186, mt8188,
-> +  mt8189, mt8192 and mt8195.
-
-Minor nitpick here.
-
-generation 2: xyz
-               mt8189, mt8192 and mt8195
-
-(in other words: indent it!)
-
-Besides...
 
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
+> ---
+>   .../devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml     | 4 ++++
+>   1 file changed, 4 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> index 79ef73e52c5d..fbccb1bea277 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> @@ -31,6 +31,10 @@ properties:
+>             - mediatek,mt8192-smi-larb
+>             - mediatek,mt8195-smi-larb
+>   
+> +      - items:
+> +          - const: mediatek,mt6797-smi-larb
+> +          - const: mediatek,mt8167-smi-larb
+> +
+>         - description: for mt7623
+>           items:
+>             - const: mediatek,mt7623-smi-larb
+> 
 
