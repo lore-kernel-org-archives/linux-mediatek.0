@@ -2,63 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD1560C218C
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B9C60C7BBF
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0c+RwGTV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pu44r9+2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AmIrZHFS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSS/upB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=; b=0c+RwGTVBCp68A
-	oQziT03Niagy4ixARx3gUPw+tz9QOrjTR+TTgzUldjUPcxUIZA/JTS2JFCjOd6xD/1eIrYC7Kfb4S
-	Q8f9m0e6Zpc+9h2OcLo3jHRqvuVvIFTuTK13tXgNLN1i5nrW7cCQEu6AyI3F7AMA0PYsCpwW4HXPW
-	4yByYxo8Ra2jOV8kiHJFZXwVW+PI+uRXcXGgUsQuTMkcH5OMGyRnSXY89cfRfHybUem9sQaQmslH0
-	VpUhLjiso/3LTFQSst8nXA/o2DGfT1DYB/fLUSESJbmcfMd3LdupbQoJxVu9N9VYO+6i8VaD+JAHs
-	0KgW5gi1I2uNIgmGq0RQ==;
+	List-Owner; bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=; b=AmIrZHFSCNNbuC
+	QtBRKo5M/M2RfZKfLqIiwgTYPdrUx++rI5+nZW2a8X+4WXohytNyjZjzCqG9e5x9US86xAK+u1kyH
+	d4kM0PryBHpPqmeZlCzNRuV+dB4Dyf6PlFcwRdIpmAHcMbJOTefOzL2Mft169AYEPZ2Z8HAYRSsN0
+	0tT2OrXNkhssQDoAv1liBtYFx9w33CbAGtpE7zs0UA+lMHSTHCDSiqRFZPMpMyy1zhgmdtsI6FLWN
+	fjfgewG+NAEW/5gBaboyP2Bfrt9PfAocFGPJL4/IG+wbyVb+AwB/DKCaG1vF/cAHhnNs0t8LL5cOr
+	6i1nLiuKJJ04Z04UwI4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhOq-00000008nPr-2ab1;
-	Mon, 21 Dec 2026 17:42:16 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfhQC-00000008nnp-0aHp;
+	Mon, 21 Dec 2026 17:43:40 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhOo-00000008nPI-3Fx3;
-	Mon, 21 Dec 2026 17:42:14 +0000
+	id 1xfhQ9-00000008nmn-3Psh;
+	Mon, 21 Dec 2026 17:43:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5F730457F9;
-	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF311F000D9;
-	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 32615626E2;
+	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1683A1F000E7;
+	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874934;
-	bh=T2VIPhfHtzJavdcTZ3HJyt+/HIdmzkBzKEZeLkierY4=;
+	s=k20260515; t=1797875016;
+	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pu44r9+2bLtXbQ3pF5OaP3Qe27XKtYhYe52juQhQeFE+jEUN8QiP6q7fVwNzfGBo7
-	 9YFWMSMJ2VH5QBwLvd+qb9Dla78H6KcgFFyJt6hpWMnrNnoOxvqM7/m6O7fqyKS9LH
-	 O2pNBweB3yzCbQQ1AJLocA97+G5v5gC12K0dYKedTajzLEe2d53i/Esg6flnne7zvp
-	 YEGI3hDlolNilk2i7NBETUd4clOqkPwPyrPsJtDfBcinJqDD+WzS2XvcIehY6FeznE
-	 4qWCvyfSnX6aTA/AAFyqRr/7qa6l9ulVcpbzgmiGFdGIfwWGDcfT4Xgsgc2Q0txwLD
-	 NzMGAAOPETCDQ==
+	b=RbSS/upBWHjfr7arDOtC8aBm2SxOZuzpl1TPkv4BDSCxW3sCJE4poPpvdP8M7gXo9
+	 ul+3I90FCow5GJuQaeD0ccJ3OGnVYu4P0FNWhwdA0F15ISvdR1u+NjTWrJjWU3r5qh
+	 DV44AGRnXGGKV7jvYleIMgOj4rlFNRAWeuIbg8VsSKFAm4acceKfe2DTSIMvIdelOK
+	 afOG5fX3r6AfI3MNMh5sNLJRXgxX1gUy2fRTLKHZuAYCvb8RXV3MAHpT5gXq/JtCvC
+	 AFhv4T708jJ6esuWk+yKihOHrFBXCRA53RLyB4L9C/nfVamnyIAalRXIN8dFdgkOeY
+	 LhPj3XZqvruCg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chris Lu <chris.lu@mediatek.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
 	matthias.bgg@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] Bluetooth: btmtk: Route firmware debug event to the diag channel
-Date: Mon, 21 Dec 2026 12:04:21 -0500
-Message-ID: <20261221171316.1184659-946-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8173: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:05:09 -0500
+Message-ID: <20261221171316.1184659-994-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,314 +88,293 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Lu <chris.lu@mediatek.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 13095bb5ce1f3b5d720de252e1410d178cf1155b ]
+[ Upstream commit f33929d53089f03b1c879466b451bd0e21778de2 ]
 
-MediaTek controllers may emit a firmware debug event on the ACL channel
-using the reserved handle 0x0efd, which shows up in the ACL header as
-0x2efd once the start fragment flag is included.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Neither btmtk_usb_recv_acl() nor btmtksdio_recv_acl() recognizes it, so
-the packet is passed to the HCI core, which has no connection with that
-handle and complains:
-
-  Bluetooth: hci0: ACL packet for unknown connection handle 3837
-
-Handle it the same way as the existing firmware debug logging packets and
-forward it to the diagnostic channel instead.
-
-Confirmed with MTK internally that this event's wire format is fixed:
-firmware always sends it as a single ACL_START packet and never splits
-it into a continuation (ACL_CONT, which would show up as 0x1efd). Add a
-comment above the switch spelling that out for this and the other
-vendor-reserved handles already handled here (0xfc6f, 0x05ff, 0x05fe),
-so review tooling doesn't keep flagging the apparent lack of a matching
-continuation case.
-
-Verified on MT7922: under the condition that triggers this firmware
-debug event, it is now routed to the diag channel instead of reaching
-the host as an unknown ACL packet.
-
-Signed-off-by: Chris Lu <chris.lu@mediatek.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I have what I need. My recommendation for 7.3.6 is **YES**: it's a two-
-line change with no realistic risk, it applies cleanly, and the error
-message it silences on popular MediaTek Bluetooth chips has been
-reported by many users. It's a borderline call, because the bug causes
-log noise and lost debug data, not a crash or corruption. The full
-walkthrough follows.
-
-## Phase 1: Commit message
-
-**1.1 Subject.** Subsystem `Bluetooth: btmtk:`; verb "Route" (no "fix").
-Intent: send the MediaTek firmware debug event (ACL handle 0x2efd) to
-the diag channel instead of the HCI core.
-
-**1.2 Tags.**
-- Signed-off-by: Chris Lu (MediaTek, the author) and Luiz Augusto von
-  Dentz (Bluetooth maintainer, who applied it).
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
-  stable. That's expected for a commit under review.
-
-**1.3 Body.**
-- MTK firmware sends a debug event on the ACL channel using reserved
-  handle 0x0efd (0x2efd with the start-fragment flag).
-- Neither `btmtk_usb_recv_acl()` nor `btmtksdio_recv_acl()` recognises
-  it, so it reaches the HCI core, which logs `Bluetooth: hci0: ACL
-  packet for unknown connection handle 3837`.
-- MTK confirms the event is always one ACL_START packet. The new comment
-  documents that for all the vendor-reserved handles.
-- Verified on MT7922.
-
-Record: symptom is a spurious error-level kernel message, and the
-firmware debug data never reaches the diag/monitor channel.
-
-**1.4 Hidden fix?** Yes, in a mild sense: it's quirk-style handling of a
-vendor-reserved handle, not a feature.
-
-## Phase 2: Diff
-
-**2.1 Inventory.**
-- `drivers/bluetooth/btmtk.c`: +8 lines (7 comment, 1 `case 0x2efd:`) in
-  `btmtk_usb_recv_acl()`.
-- `drivers/bluetooth/btmtksdio.c`: +8 lines, same shape, in
-  `btmtksdio_recv_acl()`.
-
-Record: two files, one real line each, surgical.
-
-**2.2 Flow.**
-- Before: handle 0x2efd → `hci_recv_frame()` → `hci_acldata_packet()` →
-  `l2cap_recv_acldata()` finds no connection → `kfree_skb` →
-  `bt_dev_err(... 3837)`.
-- After: handle 0x2efd → `hci_recv_diag()` → marked `HCI_DIAG_PKT` →
-  `hci_rx_work` sends it to the monitor (btmon "vendor diag") →
-  `default: kfree_skb`.
-
-**2.3 Mechanism.** Category (h), hardware workaround: a missing vendor-
-reserved handle in an existing quirk table. It is handled exactly like
-0x05ff and 0x05fe.
-
-**2.4 Quality.** Obviously correct and identical to the neighbouring
-cases. The only theoretical risk is a real link that the controller
-assigns handle 0x0efd. MTK says the handle is reserved, and this path
-runs only for MTK controllers (`btusb_main.c:4393`, `btmtksdio.c:489`).
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The `btmtk.c` switch comes from 6dc22ab9f085a (Chris
-  Lu, 2024, moved from btusb). The `btmtksdio.c` switch comes from
-  db57b625912ab (Sean Wang, 2021). Both are in 7.3.6.
-- **3.2 Fixes: tag.** None.
-- **3.3 Series.** Patch 1/3 of v2 "firmware debug event routing and WMT
-  FUNC_CTRL status fixes". The cover letter calls the three patches
-  "independent fixes". Patches 2/3 (78b6abd6c7a75) and 3/3
-  (8879e3e0a84a8) carried Fixes: tags and are already in this tree.
-- **3.4 Author.** Chris Lu is MediaTek's Bluetooth driver engineer and a
-  regular contributor to these files (he also wrote 857bb01373d39 here).
-- **3.5 Prerequisites.** None. `git apply --check` of upstream
-  13095bb5ce1f3 on v7.3.6 succeeds for both files.
-
-## Phase 4: Mailing list
-
-- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-08-26, standalone, only
-  bluez.test.bot replied), v1 as 1/3 (2026-09-11), and v2 1/3
-  (2026-09-14, applied). The only v1→v2 change is the comment, added
-  after a review question about the missing ACL_CONT case. No NAKs.
-- **4.2 Recipients.** marcel, johan.hedberg, luiz.dentz, sean.wang
-  (MTK), linux-bluetooth, linux-mediatek, LKML. The patchwork bot
-  confirms it was applied to bluetooth-next.
-- **4.3 Bug reports.** `lei` on lore found the exact message on MediaTek
-  hardware in many reports:
-  - bugzilla 80791, comments 2023–2026 (one titled `must be hidden
-    behind "debug"`)
-  - bugzilla 220564, "ACL packet for unknown connection handle 3837 and
-    sound interruption", MT7925 0489:e111, several reporters
-  - bugzilla 221706/221707 (MT7921), where the reporter blamed the
-    message as the "root cause"
-  - bugzilla 222151 (MT7925), where the reporter notes it "doesn't
-    correlate with the failures"
-  - an MT7925 HFP report that ties 0x0EFD to firmware diag data
-
-  Frequency ranges from a few per minute to every few minutes. It's
-error level and not rate-limited, and it repeatedly sends people looking
-at the wrong cause.
-- **4.4** Siblings are independent and already in this tree.
-- **4.5** No stable-specific discussion found. Lore web search hit an
-  anti-bot page; `lei` worked.
-
-## Phase 5: Semantics
-
-- **Callers.** `btmtk_usb_recv_acl` is reached through `data->recv_acl`
-  for every MTK USB controller (MT7921/7922/7925 and others), on the RX
-  path for every ACL packet. `btmtksdio_recv_acl` is reached through the
-  H4 receive table.
-- **Callees.** `hci_recv_diag()` (hci_core.c:2953) only queues to `rx_q`
-  as a diag packet; `hci_rx_work` copies it to the monitor and frees it.
-- **Reachability.** The firmware emits it on its own; no user action is
-  needed beyond normal Bluetooth use.
-- **Similar pattern.** Qualcomm 0x2EDC (0b00bee940cb1, "Reclassify
-  Qualcomm WCN6855 debug packets"). It is not in the 6.18.y, 6.12.y,
-  6.6.y or 6.1.y stable branches, so that precedent was not backported.
-
-## Phase 6: Local tree
-
-- `git describe` gives v7.3.6. Both switch statements exist without
-  0x2efd, so the bug is present.
-- The patch applies cleanly. The sibling fixes are already here; no
-  other fix for 0x2efd exists in the tree.
-
-## Phase 7: Subsystem
-
-Bluetooth driver for very common laptop Wi-Fi/BT combo chips. Importance
-is IMPORTANT. The driver is actively maintained, with many recent btmtk
-fixes in 7.3.y.
-
-## Phase 8: Impact and risk
-
-- **Who is affected:** users of MediaTek MT79xx Bluetooth (USB and
-  SDIO), common in current laptops (Lenovo Legion and others).
-- **Trigger:** firmware-initiated during normal use; frequency varies by
-  firmware and conditions.
-- **Failure mode:** a spurious error-level dmesg line, plus lost diag
-  data for btmon. Severity LOW-MEDIUM: no crash and no corruption, but
-  widely reported and it misleads debugging.
-- **Risk:** extremely low. One `case` label is added, behaviour is
-  identical to the existing debug handles, and the rest is a comment.
-
-## Phase 9: Synthesis
-
-**For:**
-- Many user reports of the spurious error on popular hardware.
-- Quirk-like hardware handling with a one-line functional change.
-- Tested by the vendor on MT7922.
-- Clean apply; siblings from the same series are already in 7.3.y.
-- It also makes the firmware debug data visible to btmon again.
-
-**Against:**
-- Cosmetic in effect: the packet was dropped either way.
-- No stable nomination from the author or maintainer.
-- The comparable Qualcomm fix was not taken into stable.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (vendor-verified, mirrors the
-   existing cases).
-2. Fixes a real bug that bothers people: PASS (multiple bugzilla
-   reports).
-3. Important issue: FAIL in the strict sense. It's log noise and lost
-   diagnostics, not a crash.
-4. Small and contained: PASS (2 functional lines).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
-
-**Exception category:** close to a hardware quirk (a vendor-reserved
-handle filtered for one chip family).
-
-**Decision:** borderline. The near-zero risk, the many real user reports
-on common hardware, and the quirk-like nature outweigh the low severity.
+**Backport `f33929d53089` to the checked-out v7.3.6 tree.** MT8173 probe
+attaches the device to its reserved DMA pool, but removal and later
+probe failures leave that assignment in place. On a subsequent probe of
+the same device, the coherent DMA allocator returns `-EBUSY`, and the
+audio driver incorrectly selects its buffer-preallocation fallback. The
+one-line fix applies cleanly, uses a helper already present in v7.3.6,
+and passed a targeted ARM64 cross-build.
 
 ## Verification
 
-- [Phase 1] Read the upstream commit 13095bb5ce1f3 message: no Fixes,
-  Reported-by or stable tags.
-- [Phase 2] Diff read: one `case 0x2efd:` in each driver, plus a
-  comment.
-- [Phase 3] `git blame`: the switch statements come from 6dc22ab9f085a
-  and db57b625912ab, both in the tree.
-- [Phase 3] `git log` on both files: sibling patches 78b6abd6c7a75 and
-  8879e3e0a84a8 are already in 7.3.6.
-- [Phase 3] `git describe --contains`: first upstream release is
-  v7.4-rc1.
-- [Phase 3] `git apply --check` on v7.3.6: clean.
-- [Phase 4] `b4 dig -a`: v1 (08-26), v1 1/3 (09-11), v2 1/3 (09-14,
-  applied); v2 changes only the comment.
-- [Phase 4] v1 and v2 thread mboxes: only CI bot replies, no NAKs;
-  patchwork bot confirms the bluetooth-next apply; cover letter says the
-  three patches are independent.
-- [Phase 4] `lei` search found reports of "handle 3837" in bugzilla
-  80791, 220564, 221706/221707 and 222151 and in an MT7925 HFP report.
-- [Phase 5] `hci_acldata_packet` (hci_core.c:3843) and
-  `l2cap_recv_acldata` (l2cap_core.c:7985) confirmed: an unknown handle
-  means free plus `bt_dev_err`.
-- [Phase 5] `hci_recv_diag` and `hci_rx_work` confirmed: copy to
-  monitor, then free.
-- [Phase 5] `btmtk_usb_recv_acl` is wired only for MTK devices
-  (btusb_main.c:4393).
-- [Phase 5] Qualcomm precedent 0b00bee940cb1 is not present in the
-  stable 6.18.y, 6.12.y, 6.6.y or 6.1.y branches.
-- [Phase 6] `git describe HEAD` gives v7.3.6; the code without 0x2efd is
-  present at btmtk.c:1063 and btmtksdio.c:472.
-- UNVERIFIED: exact frequency of the event on any given firmware
-  version. It's based only on user reports, which range from several per
-  minute to roughly every 10 minutes.
-- UNVERIFIED: the "sound interruption" in bugzilla 220564 is not caused
-  by this. One reporter fixed it with a speaker factory reset, and the
-  bugzilla 222151 reporter found the message doesn't correlate with
-  their failures, so the fix is not claimed to fix audio.
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: mediatek: mt8173`. The verb is **Use**. The
+stated intent is to give device-managed resources responsibility for
+releasing the reserved-memory assignment. |
+| 1.2 Tags | `git show` found `Signed-off-by: Mukesh Ojha
+<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. [Commit’s message link](https://patc
+h.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com) |
+| 1.3 Body | The author identifies missing cleanup on removal. The
+message gives no affected version, user report, crash trace, or test
+result. Local code inspection also establishes the probe-failure case. |
+| 1.4 Hidden fix | The subject reads like an API conversion. The body
+and diff identify a concrete lifetime bug: successful acquisition has no
+matching release in the original driver. |
+
+### Phase 2 — Diff and fix quality
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the blob diff confirmed one
+file, one hunk, **+1/−1**, entirely within `mt8173_afe_pcm_dev_probe()`.
+[MT8173 probe](​/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) |
+| 2.2 Before and after | Both helpers initialize reserved-memory index
+zero. The new helper also registers a devres callback on success. If
+initialization fails, probe still sets `afe->preallocate_buffers` and
+continues. [OF helper implementation](/home/sasha/linux-
+cve/drivers/of/of_reserved_mem.c:804) |
+| 2.3 Mechanism | Successful pool attachment allocates an
+`rmem_assigned_device` and links it into the OF assignment list. The
+missing release leaves that record and the coherent pool’s
+`dev->dma_mem` pointer in place. Release removes and frees the record
+and invokes the pool callback, which clears the pointer. The 1 MiB
+device-tree reservation itself persists by design. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+[Coherent pool release](/home/sasha/linux-cve/kernel/dma/coherent.c:358)
+|
+| 2.4 Quality and risk | Devres unwinds in reverse registration order.
+The driver registers the memory action before its managed audio
+component and IRQ, so those later resources unwind first. The additional
+devres allocation can fail with `-ENOMEM` before attachment, which takes
+the driver’s existing fallback. [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
+
+### Phase 3 — Git history and prerequisites
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` attributes the current spelling to
+`b2c090c9f6aa`, a local `dev` pointer conversion. Inspecting the
+preceding change identifies **`ec4a10ca4a68`** as the commit that added
+the unmanaged acquisition. Ancestry checks placed it after v6.16, in
+v6.17-rc1 and v6.17, and in local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes` trailer. `git
+show ec4a10ca4a68` independently confirmed that it added reserved-memory
+initialization and the fallback without adding teardown. Its report of
+playback failures concerned the earlier buffer-allocation problem and
+supplies no field report for this cleanup bug. |
+| 3.3 File history | The path-limited history from the introduction to
+local `HEAD` contains the pointer conversion and a debugfs-prefix
+change. Neither supplies cleanup. The upstream submission was part of a
+series of driver conversions. |
+| 3.4 Author | Author-filtered ASoC history shows Mukesh Ojha submitted
+corresponding MT8183, MT8186, MT8188, and MT8195 changes. `MAINTAINERS`
+lists Liam Girdwood and Mark Brown for ASoC. Brown is the candidate’s
+committer. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | Blame and `git merge-base --is-ancestor` confirmed
+that **`b71ace1a003e`**, which introduced and exported the managed
+helper, is in local `HEAD`. Its declaration and disabled-configuration
+stub are present. No sibling conversion is required. [Helper declaration
+and stub](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:43) |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c f33929d53089` matched **v2
+6/12**. `-a` found the July v1 and September v2. The v2 cover letter
+records a rebase and carried review credit. The posted hunk matches the
+commit. I found no later MT8173 revision or objection to this hunk in
+the retrieved discussion. [Posted
+patch](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112569.html) · [v2 cover
+letter](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112563.html) |
+| 4.2 Review | `b4 dig -w` and the saved message headers confirmed that
+both ASoC maintainers, both MediaTek SoC maintainers, and the sound and
+MediaTek lists received the patch. **Dudau’s public review explicitly
+covered the HDLCD, Komeda, and Mali-DP drivers.** I could not verify a
+separate MT8173 review from him, so his commit trailer carries no
+independent weight in this decision. [Reviewer’s original
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither the submission nor the retrieved thread supplies an MT8173
+teardown incident, reporter count, or hardware test. |
+| 4.4 Series | The cover letter and `b4 dig -m` thread show independent
+conversions in separate drivers. Brown’s requests about an error message
+and subject wording concerned other patches. His series reply identifies
+patch 6 by its upstream hash. [Maintainer’s
+reply](https://lists.openwall.net/linux-kernel/2026/09/18/3129) |
+| 4.5 Stable discussion | The stable-list mirror returned no results for
+`mt8173 devm_of_reserved_mem_device_init`. Direct lore searches returned
+HTTP 403, some `b4` requests returned 503, and another mirror timed out.
+A separate stable nomination or objection remains unverified. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | The hunk changes only
+`mt8173_afe_pcm_dev_probe()`. Semcode was unavailable, so I used the
+diff, `git grep`, and the local function bodies. |
+| 5.2 Callers | `git grep` found one callback registration:
+`mt8173_afe_pcm_driver.probe`. The platform bus invokes it during driver
+binding. [Callback registration](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1196) · [Platform probe
+dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | The managed helper allocates devres bookkeeping, calls
+`of_reserved_mem_device_init_by_idx()`, and registers the release
+callback after success. Later IRQ lookup, MMIO mapping, clock
+initialization, and component registration can each fail after
+attachment. [Managed helper](/home/sasha/linux-
+cve/drivers/of/of_reserved_mem.c:804) · [Probe error
+paths](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
+pcm.c:1081) |
+| 5.4 Call chain | `really_probe()` dispatches to platform probe. Both
+failed-probe unwind and driver detach reach `device_unbind_cleanup()`
+and `devres_release_all()`. Administrative sysfs unbind also reaches
+detach. The bind and unbind attributes have mode `0200`. I found no
+direct unprivileged PCM operation that invokes this path. [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Sysfs bind and
+unbind](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Sibling pattern | Local MT8183 code already pairs successful
+reserved-memory initialization with `devm_add_action_or_reset()` and a
+release callback. This independently confirms the intended lifetime in a
+sibling AFE driver. [MT8183 probe](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The local probe still uses the
+unmanaged helper, and its remove callback only unregisters components
+and handles runtime PM. [Probe](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) ·
+[Remove](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
+pcm.c:1174) |
+| 6.2 Application and build | `git apply --check --verbose` passed
+against the checkout. I applied the exact hunk to an isolated copy of
+`HEAD` and cross-compiled the MT8173, OF reserved-memory, and coherent
+DMA objects with the relevant ARM64 config options enabled. `nm`
+confirmed the driver references the symbol defined by the OF object.
+Initial scratch builds omitted build-support files. The completed build
+included them and passed. Hardware runtime behavior was not tested. |
+| 6.3 Equivalent fixes | Path-limited history searches and inspection of
+the MT8173 remove, probe-unwind, and platform DMA cleanup paths found no
+equivalent release. [Platform DMA cleanup](/home/sasha/linux-
+cve/drivers/base/platform.c:1564) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the MediaTek MT8173 ASoC
+audio front end. Kconfig gates the driver on `ARCH_MEDIATEK`, and its
+Makefile builds it under `CONFIG_SND_SOC_MT8173`.
+[Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:89) |
+| 7.2 Activity | The last 20 path-limited MediaTek ASoC commits include
+multiple clock, probe, and stream error-handling fixes. The MT8173
+file’s own history shows only two subsequent local changes after
+reserved-memory support arrived. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | MT8173 systems whose AFE successfully attaches a
+reserved pool. The local SoC device tree explicitly defines a 1 MiB
+`shared-dma-pool` with `no-map` and points the audio controller’s
+`memory-region` at it. [Pool definition](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:322) · [AFE pool
+reference](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:898) |
+| 8.2 Trigger | Successful pool attachment followed by driver detach or
+a later probe error. Reprobing the same device exposes the stale
+pointer. This follows directly from the bind lifecycle and requires no
+timing race. Field frequency is unverified. |
+| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown.
+`dma_assign_coherent_memory()` then returns `-EBUSY` if the device still
+has `dma_mem` set. MT8173 treats that failure as an unavailable pool and
+requests buffer preallocation. A crash, loss of playback, or fresh 1 MiB
+leak per rebind was not established. [Busy check](/home/sasha/linux-
+cve/kernel/dma/coherent.c:88) · [PCM fallback
+consumer](/home/sasha/linux-cve/sound/soc/mediatek/common/mtk-afe-
+platform-driver.c:145) |
+| 8.4 Risk and benefit | **Moderate benefit for affected systems, low
+regression risk.** One call restores a valid assignment on reprobe and
+covers both removal and probe failure. The added allocation and its
+fallback are the identifiable behavior change under memory pressure. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the reachable cleanup
+omission, the stale state’s concrete effect on reprobe, the existing
+local helper, the clean application, and the ARM64 build. The limits are
+the platform-specific trigger, the extra devres allocation, and the
+absence of a hardware test or field report.
+
+**9.2 Record:** I checked the six requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — acquisition and release
+match in the inspected code. The patched objects passed an ARM64 compile
+test. Runtime testing remains unverified. |
+| Fixes a real bug | **PASS** — the old path retains both an OF record
+and a device pool pointer across teardown. |
+| Important issue | **PASS** — a repeatable driver-lifecycle error
+changes buffer policy on reprobe. Severity is medium. |
+| Small and contained | **PASS** — one replacement in one driver
+function. |
+| No new feature or API | **PASS** — the driver consumes an existing
+exported helper. |
+| Applies to this tree | **PASS** — the exact patch applies and compiles
+without adjustment. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+resource-lifetime fix.
+
+**9.4 Record:** The technical benefit justifies the one-line change on
+v7.3.6.
 
 **YES**
 
- drivers/bluetooth/btmtk.c     | 8 ++++++++
- drivers/bluetooth/btmtksdio.c | 8 ++++++++
- 2 files changed, 16 insertions(+)
+ sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
-index ed53e1d8902ca..3ea0d1ef90168 100644
---- a/drivers/bluetooth/btmtk.c
-+++ b/drivers/bluetooth/btmtk.c
-@@ -1061,6 +1061,13 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 	struct btmtk_data *data = hci_get_priv(hdev);
- 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+index b4c6ef6f0845a..cd09e2909024a 100644
+--- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
++++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+@@ -1072,7 +1072,7 @@ static int mt8173_afe_pcm_dev_probe(struct platform_device *pdev)
  
-+	/* The handles below are vendor-reserved values MTK firmware uses to
-+	 * tag out-of-band debug/dump data on the ACL channel rather than a
-+	 * real connection. Each is always sent as a single, complete
-+	 * ACL_START packet, so unlike genuine connection data they never
-+	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
-+	 * continuation, 0x1efd).
-+	 */
- 	switch (handle) {
- 	case 0xfc6f:		/* Firmware dump from device */
- 		/* When the firmware hangs, the device can no longer
-@@ -1082,6 +1089,7 @@ int btmtk_usb_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 		fallthrough;
- 	case 0x05ff:		/* Firmware debug logging 1 */
- 	case 0x05fe:		/* Firmware debug logging 2 */
-+	case 0x2efd:		/* Firmware debug event */
- 		return hci_recv_diag(hdev, skb);
- 	}
+ 	afe->dev = dev;
  
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index 4d996d18652c0..f7bdaebf660d1 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -469,6 +469,13 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
- 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
- 
-+	/* The handles below are vendor-reserved values MTK firmware uses to
-+	 * tag out-of-band debug/dump data on the ACL channel rather than a
-+	 * real connection. Each is always sent as a single, complete
-+	 * ACL_START packet, so unlike genuine connection data they never
-+	 * arrive fragmented (e.g. 0x2efd is never followed by an ACL_CONT
-+	 * continuation, 0x1efd).
-+	 */
- 	switch (handle) {
- 	case 0xfc6f:
- 		/* Firmware dump from device: when the firmware hangs, the
-@@ -478,6 +485,7 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
- 		fallthrough;
- 	case 0x05ff:
- 	case 0x05fe:
-+	case 0x2efd:		/* Firmware debug event */
- 		/* Firmware debug logging */
- 		return hci_recv_diag(hdev, skb);
- 	}
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
+ 		afe->preallocate_buffers = true;
 -- 
 2.53.0
 
