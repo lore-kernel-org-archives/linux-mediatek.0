@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A511606A336
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A46606A31A
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Khxf57m2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw1bFH9P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfKTP67w;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDQwWgWS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,93 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=; b=Khxf57m23ztEj3xHP2tFGicbjM
-	hOVNs20uGWWmxUeYY0EglqlO8Bj4iPZTA5n3nDgFkVEGR7Tz3EY7R3sArEBWFH2YrhjiDuYbYCeMn
-	XgqS+ucLaV/j6+9APwDw76058c1GmQFxrG46i8lO4OSF6P4eDMPpe9r7zRIpOTJtOlWBLSaIzBR5e
-	DtB5z1fHMUV+l5CD5qH1nR+rSatANkSus0I0wqxMTHI+FFSXFHZUgGiYkN9VkhVer75B7oYR8NOLx
-	Zjs9T0W/N5PnD2w8ZhcYvMSSRaPxulj7fmKA1zJO36bpJdJF6aVNwmPfp1A+b8q/CUf69sMIwq4Wx
-	B8/OBHGQ==;
+	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=; b=TfKTP67wClN6y7hlhd7c6VoFWX
+	YKg0J4JUMJ/Z14CyTy6A2hxYQWzZlen9KaAded6XNQfQrJ3UWea/9DZPHEmQyqm/n4RACAvmh46N2
+	SVI0aPrvAHezzZ+x1xEZmYzhnCdh7Pd6qWY5MUc1a2qW0CL49tQgzI57GHQJGceareKYPnksKBY6X
+	5J1nNG2OAOqom1oD7Mn0vURlvEeeuugsUMTko6O3Pb6kW2xNj0PKK0r2r6BxgpfSO2Gw1Xh40DZKi
+	/GmKAvRCAm38aLA/Vb5x7tIENzSgDGAKfOsiKB2/zmrq7dzG5lAe7kmUNCKG+HMA0IP3J6A4yVto0
+	BnH3ogwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYU6-00000007QlH-3iy6;
-	Mon, 21 Dec 2026 08:11:06 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfYUm-00000007RBE-3ofT;
+	Mon, 21 Dec 2026 08:11:48 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYTv-00000007QcD-0KtE;
-	Mon, 21 Dec 2026 08:10:57 +0000
+	id 1xfYUh-00000007R7d-2PuO;
+	Mon, 21 Dec 2026 08:11:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D213D4168C;
-	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 105C543D62;
+	Mon, 21 Dec 2026 08:11:43 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840654;
-	b=c9FqvqcFqfxPCPp4nN0AEC7Gck2bg7GXPzratr04BecxU5KFNkR6n/1piD6XqA+goG/8
-	 oT2o+4+FSf0l/b9dvOHPhSu+IKJiMOChDtcFwOZwYHnt/jPbb6Dg6V7Cr1NNkL/dlIcp3
-	 /tujmLMYdxNmhV+sVF6+vbFxyfW4owbyO1tMy0VkiyuoUBsxrk7gdZonnjZ+20ttUZ/Lm
-	 xht4RdnNqcMWg54Ccev8XijKuLyb187MUm51ksaNkX8WlPd1kDkTyLnTEHVKEWb6pnKVS
-	 X+6BC6ht+ndo6WxzymFW9Km0w7tX4XAdzj7yCK4MFfSwkFzorMsnC2ja/CHIe3gu5tw==
+	t=1797840702;
+	b=QkuQzeOekNaP0SYhoV7dLooaOlTM6NPxzVDHEkiEEHBWe8+rlRsAx/eV8k0FaWRIwR9H
+	 jQB9XF5WLC9ESJtZV4cE6tmteYcgEavcWX69kYxvjdN3YEaov+ftL7NOd+jpMJElOQcyZ
+	 Vmaaxp8Zw+lpl38CxKGcUP47RAx+9ETCgl0ldd1Ngn95+WhXE0hUTuJTBZ906DK9gPGH+
+	 3q+Gl6HkGd/D7nz86ug9u+ySaokxL8U0et6ipexFHR9EesOmNOlHf+2dsX4cjq8G4/0a8
+	 ZyBuZ8lDrX/LmzcBy7th+zQ9wnU8EyL4NnOxQ6S4UtBJfdbDvzUs0Unsye1HQvUlzkA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840654;
+	c=relaxed/relaxed; t=1797840702;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
-	b=hBU284V5Q41kaFc+m3QvMnkRl2OLM3dM6x5UpPZryMaZIUaTRGR96ExIIWLRtPgNy2Uc
-	 hS8AjE7vnvDAY2Y8mCGBOrqJxH1P4YfcdTwPxF/DZBTxW90vdjEMDDs6FAqQwIxEaPm9X
-	 MG/7msSSlc6dWCx24fdw413SuFPbMXpCZ91CwnHYCbH7imK647sE9n9Wk+XaNSLQZSrLp
-	 Bkf4oFvSfJKR6Z6ujUCo8wpUpKdAjZbVzGRD2EHHJCQX6PZAVlMwNGrWCGfArdAbCYkSO
-	 f9Gir+8VoSnciNI7OoDLMBn+R30etIyVaVuUcah8i3W2vecNTcVpg2fGi3aTL1pwVfg==
+	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=;
+	b=qVZFdPNGPK6dr3ke1hTEAoizow3GX01SLr3dMqNxOjvLfHwKU7Blu6dm89iMUt9Nucem
+	 l9wywGmw4CAhAB4pxZLbAdjMnDwtWZRs/OAh9JGvEeTP+ePn8HpXVVK3nc+PZJK2zuOoG
+	 Wp6Y2EhZvvuSBK9O8XAEOdr07ZzXOije1wjSf3KJJowrmRqeVf9JfE3lq5wdOVQ3pQ/ra
+	 HzWYZ3f86hS/m2tQe2O/mLZZKG2EHDIJ9f/iiqNVLYL3NW/NUjfOBN8FEhgt05J60xSj9
+	 xTBLPx2vclsMRL4tTOvlugXtWTQNb0Ocyd8iyElVNBEBhhy6a998QEDU1Q3HB1ZSzjQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 44EA01F000E4;
-	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D39F1F000DB;
+	Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840654;
-	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
+	s=k20260515; t=1797840702;
+	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dw1bFH9PCdnpayluH54gsvq/ja7XQNCV/DoYn17/QRi+aAfj1Dzh3UX58xMvU1LYn
-	 Z+ae8wVBysWL1E3h6i+KjJvNgoDDKvYDYF6KfI4NWVkLbv72FCMa3PPZyBZPon2Jm9
-	 zGr6JBse2j1+/H2WrdV6zTvK9DingPMNdBiP1l9p9tDAK4hxRKknIqp3vQxf83rudq
-	 ThmMUVqAnWHkW1dMIruWrampm67fv1QrXt+MI907ps52a1xIr+q/53sPLA+XBQrSpm
-	 ttqMZJlgGaYcKI8RvgFdtnh8IINykm/AoLkKzH8ROJVyR4wmgo5DuGdL7ccmkusPqT
-	 P9FHEeHytZ+4g==
+	b=nDQwWgWSSOW+bTpw6cI2+HGUITrp8y5ksBFSBK6gSobM7XIctuQPk94JqsaNV3dJi
+	 sx02RGaIqfxnK0aMbJy1m0wN36jGqyeFOCSGbIVfZOX2qVtCKHEAq67e/barw9Fqrc
+	 8IEf4ZUqiRXJmTdbbBYyYstgBD+QCKmcVaDn7HGbxX/MXR2VADusqOJcUVaogkaMbe
+	 +tx7bc433N/oEkNc55dXJhRVCLPAZthM8iYzawI53WBgA2cGCLR00amBksGtzQWgXq
+	 ot1eIay3hBRuIBALp0DfZqmsWiZ8tJtT41EnsUAIYzGBZ/20JE0/JEG4vEn+btNXj7
+	 +gIQUSC9iOlyA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEB4656065;
-	Mon, 21 Dec 2026 08:10:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 022F556061;
+	Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 08:10:53 +0000
-Subject: [PATCH] phy: mediatek: hdmi: Make the bias current properties
- optional
+Date: Mon, 21 Dec 2026 08:11:31 +0000
+Subject: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
+ limit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-mtk-hdmi-phy-bias-v1-1-0854a5a1a80e@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw6CMBBFf4V07URogIC/Ylz0MdjRUEinGgjpv
- 9tqXJ6b+zoEYyBkcakOEfBNTIvP0JwqYZzydwSymYWsZd/IZgDdwhyf4OxMsLodNCmGXtV26Ka
- x7UYrcnQNONH2rb3efswv/UATS1dxaMUIOihvXJEKnj1uEf5DxeSI4xL2ci6l9AFKbwIQrAAAA
- A==
-X-Change-ID: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
+Message-Id: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw7CIBBFf6WZtRMtwUf8FeMCcCqjFhCoqWn4d
+ 0Hj8tzc1wKJIlOCY7dApBcn9q5Cv+rAWOWuhHypDGIjdr3oD6gljvmOJkxDpCf6EPDBI2ckI/V
+ WStqTNlDjIdLA87f6dP5xmvSNTG59zaFVItRROWOb1HDtaM74H2smyyn7+G4HSykfBvjuD7AAA
+ AA=
+X-Change-ID: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840653; l=1885;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840701; l=2984;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=G3Gs92+/1TlR3PBMGTNDxbMAtOlg9A+9eyvnwfYnDjk=;
- b=SreJQoUVEBMWsMzf90Y5z8LRYccg8gvplxSCaGEwyH3OZQWf4kXpUxwrycokl2VjgaOJGC4Vk
- XOXzyRP0/O1B1rCr0miyOxuqKZevgE3952Cl7/cCr8wC6ERL58lHn7Z
+ bh=3MLUcjsv0beOD9BqLJxp/wBPpzDpqB7ssTIenWqH4jc=;
+ b=CbnIWWh67tGoI4URJ1KnQwbkSgV0HH5dDMvs4fEcxjsDSZa4k41K2EWXx7igFzqqTCbcWpPzl
+ KzEBM/DAqPSDo7P/lehvOXBjoZfszrL5hcg1KBBCcskhHRiW/Xo0+EX
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -127,51 +125,84 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Erik Peterson <emcp@enser.io>
 
-The binding lists mediatek,ibias and mediatek,ibias_up as optional, with
-defaults, but the driver fails to probe without them. Use the defaults.
+The driver limits every Vproc request to the SoC's proc_max_volt. For an
+OPP with a higher voltage it asks the regulator core for min_uV > max_uV,
+and regulator_check_voltage() answers with BUG_ON().
+
+Such an OPP is a device tree mistake, but it should not crash the kernel.
+Disable these OPPs when the table is loaded and print a warning for each,
+so that the rest of the table stays usable.
+
+No in-tree MediaTek OPP table has an entry above its SoC's limit, so
+nothing changes for them.
+
+Found while adding support for MT8135, which is not in mainline yet and
+has a limit of 1.25 V. An OPP at 1.275 V crashed the kernel during boot.
+With this patch the kernel boots and disables that OPP.
 
 Prepared with help from an AI coding assistant.
 
-Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
+Fixes: bffcd33313dc ("cpufreq: mediatek: Record previous target vproc value")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
 Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
 further MT8135 patches that are not posted yet. The kernel was started by
-kexec from the vendor 3.10 kernel; a cold boot was not tested. The
-PHY now probes without the two properties. HDMI output was not tested with
-a display.
+kexec from the vendor 3.10 kernel; a cold boot was not tested.
 ---
- drivers/phy/mediatek/phy-mtk-hdmi.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/cpufreq/mediatek-cpufreq.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/drivers/phy/mediatek/phy-mtk-hdmi.c b/drivers/phy/mediatek/phy-mtk-hdmi.c
-index d063fc787c28..a5034e96d04c 100644
---- a/drivers/phy/mediatek/phy-mtk-hdmi.c
-+++ b/drivers/phy/mediatek/phy-mtk-hdmi.c
-@@ -142,14 +142,17 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(hdmi_phy->pll),
- 				    "Failed to register PLL\n");
+diff --git a/drivers/cpufreq/mediatek-cpufreq.c b/drivers/cpufreq/mediatek-cpufreq.c
+index b3d059a2e42d..cefc644e7962 100644
+--- a/drivers/cpufreq/mediatek-cpufreq.c
++++ b/drivers/cpufreq/mediatek-cpufreq.c
+@@ -381,6 +381,33 @@ static struct device *of_get_cci(struct device *cpu_dev)
+ 	return &pdev->dev;
+ }
  
-+	/* Both are optional; these are the defaults in the binding */
-+	hdmi_phy->ibias = 0xa;
- 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias",
- 				   &hdmi_phy->ibias);
--	if (ret < 0)
-+	if (ret < 0 && ret != -EINVAL)
- 		return dev_err_probe(dev, ret, "Failed to get ibias\n");
++/*
++ * Every Vproc request is bounded above by proc_max_volt, and the regulator core
++ * treats a target above its bound as a bug, from the cpufreq governor's thread
++ * with the regulator lock held. Refuse such an OPP when the table is loaded.
++ */
++static void mtk_cpufreq_disable_overvolt_opps(struct mtk_cpu_dvfs_info *info)
++{
++	unsigned long max_uv = info->soc_data->proc_max_volt;
++	struct dev_pm_opp *opp;
++	unsigned long rate, uv;
++
++	for (rate = 0;; rate++) {
++		opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &rate);
++		if (IS_ERR(opp))
++			break;
++		uv = dev_pm_opp_get_voltage(opp);
++		dev_pm_opp_put(opp);
++
++		if (uv <= max_uv)
++			continue;
++		dev_warn(info->cpu_dev,
++			 "%lu Hz needs %lu uV, above the %lu uV limit: disabled\n",
++			 rate, uv, max_uv);
++		dev_pm_opp_disable(info->cpu_dev, rate);
++	}
++}
++
+ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+ {
+ 	struct device *cpu_dev;
+@@ -464,6 +491,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+ 		goto out_disable_sram_reg;
+ 	}
  
-+	hdmi_phy->ibias_up = 0x1c;
- 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias_up",
- 				   &hdmi_phy->ibias_up);
--	if (ret < 0)
-+	if (ret < 0 && ret != -EINVAL)
- 		return dev_err_probe(dev, ret, "Failed to get ibias_up\n");
- 
- 	dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
++	mtk_cpufreq_disable_overvolt_opps(info);
++
+ 	ret = clk_prepare_enable(info->cpu_clk);
+ 	if (ret) {
+ 		dev_err_probe(cpu_dev, ret, "cpu%d: failed to enable cpu clk\n", cpu);
 
 ---
 base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
+change-id: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
 
 Best regards,
 --  
