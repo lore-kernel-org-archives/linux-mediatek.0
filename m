@@ -2,51 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC08960A5BDA
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF46F606B859
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MW9nRkMI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C9vBop00;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpnNAwIe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=; b=MW9nRkMIn02lOF
-	U1vARZVVZAlVnwiYW5UYpnJSy2iPhR5vayttkYE06Yhj4mglYInkdpNePjBnDIN0jbokuui8mX6Nr
-	1xwzt2eqLaIrta1KQrjDgcvtRknyt6UHP5dOpyMsrPUGe2VxJAUdXaY8zctngqzgepNBn6IThs57J
-	FmbHwP0CThfeBKh8df834BXERM4SGG4NGwofnm4E5QBpIkOXZWA31dW21Z6pKfSJf+caKBx4f8nC0
-	IsiV3OCvF5TbhTp8p83pKyose2dBvo/QUWsNPZf3X/k3Pwftp+shSBZENGRjZfM/4NJnz6J89C/7Y
-	awTHcTUbwdr1CA0jVwMw==;
+	List-Owner; bh=jAVXRSRjYU68u0rDnAvw3ON0UKfE2cLGL0MiQSII4FE=; b=C9vBop00L07tGi
+	tNsKZ02GLJM+GMEzSZg4OD5V/8lf9nZ7JoJHA5pXkxRKdYkF/qNJ+vjxmTDO2RJec+HnwFbVjnQFn
+	K/vj4HqJttQrQUige1/PDgEeca7MR43ew/8y3aWXxyiwAZYnCUI/k/9WWec3wHUqOfFENtS0LhQMc
+	JaUxwUicHGmFvGQWCSsfYZB52R2B6ticNGWpH3pW+5o0Ea0DpeMv2MNQxub+IiYpeUce06vVbqAXs
+	wltfX5VRqK3gqFnoA/Rb7msKcTAk0d8FmgobZbqhsIdL8U6CN5l8YQOEuYUKvrIg9Ws6xtyoc0rHa
+	kY/wi8v/AHZxTxHv+jtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh0E-00000008efJ-27aX;
-	Mon, 21 Dec 2026 17:16:50 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfh0s-00000008f1B-1pL9;
+	Mon, 21 Dec 2026 17:17:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh08-00000008ecI-32PY;
-	Mon, 21 Dec 2026 17:16:44 +0000
+	id 1xfh0r-00000008f0L-0is0;
+	Mon, 21 Dec 2026 17:17:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1B42B62230;
-	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
-	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CF79E4456A;
+	Mon, 21 Dec 2026 17:17:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543301F000D9;
+	Mon, 21 Dec 2026 17:17:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873403;
-	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
+	s=k20260515; t=1797873448;
+	bh=jAVXRSRjYU68u0rDnAvw3ON0UKfE2cLGL0MiQSII4FE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
-	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
-	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
-	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
-	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
-	 KFbHaTczjPmFA==
+	b=XpnNAwIeu0X9KlpKv7dkKvpZzOorhovLdYz3ldYCDXuNnU+XoUF1oiucRpkCzkXWJ
+	 2BOgD1Aj6IKlUR//6sCLZEgzmUnPNjeqBk1/RUdxLeRWoSxFH8JaMOcEBwtcih/NnM
+	 3UfxyIB/hwaaCiro4f3iK7HaEggAmQ5K+FUjfiF1G8jyxseUQICJWRax/wD4UdrkoI
+	 Lm+Uy3FJNjTyFJzAoAXiOqpzzGeP2jt93OsO/wdXkRqc5TQJk6OUqSk9HSkV57Af6i
+	 Xd1r3D7BsKcX2/EbBGb5Urh//xKYLlasY4PtxDRC74ihQa1HF7rmdFAhmUeOFVYPHo
+	 6v1z8l/qcBKUw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
+Cc: bui duc phuc <phucduc.bui@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lgirdwood@gmail.com,
@@ -57,9 +56,9 @@ Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:50:26 -0500
-Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: mediatek: mt8173: Fix clock error handling
+Date: Mon, 21 Dec 2026 11:50:49 -0500
+Message-ID: <20261221171316.1184659-134-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -88,316 +87,360 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
+[ Upstream commit 7635a23cd6e7417a981c398cc5196dfac4afec6c ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+The error handling paths in mt8173_afe_runtime_resume() use incorrect
+labels, specifically err_i2s1_m and err_i2s2_m.
+When clk_prepare_enable() fails, the code jumps to a label that calls
+clk_disable_unprepare() on the clock that failed to enable. Instead,
+it should call clk_disable_unprepare() on the clock that was successfully
+enabled before the failure.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
+Fix the labels and clk_disable_unprepare() calls to ensure the error
+cleanup is handled correctly.
+
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
-On MT8195 Cherry boards, unbinding the audio front end, or failing probe
-after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
-next probe of the same device returns `-EBUSY` before the driver can
-register the audio component. The one-line fix applies cleanly, and its
-managed helper is already present in v7.3.6. [MT8195
-probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
-pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
-assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
+The clock-cleanup change belongs in this tree. Linux 7.3.6 still has the
+bad `mt8173_afe_runtime_resume()` labels, and the patch corrects them
+without depending on the rest of its series.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
-  *Use*. The claimed intent is to release the device’s reserved-memory
-  assignment on removal by using managed initialization.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
-  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
-  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The author identifies a missing release on removal.
-  The message gives no affected version, user report, stack trace, or
-  observed symptom. The failed-reprobe consequence comes from the local
-  code.
-- **1.4 Record:** This is a resource-lifetime fix under a helper-
-  conversion subject. The original probe acquires an assignment that
-  neither its error exits nor its remove callback release.
+**Step 1.1.** Record: [ASoC: mediatek: mt8173] [Fix] [runtime-resume
+clock error labels unwind the wrong clocks]. The lore copy is `[PATCH
+1/3]`; patches 2/3 and 3/3 are separate logging edits.
 
-### Phase 2 — Diff and correctness
+**Step 1.2.** Record: Tags present are `Signed-off-by: bui duc phuc
+<phucduc.bui@gmail.com>`, `Link:
+https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com`,
+and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
+`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
+`Cc: stable`. That absence is expected for this review and is not a
+reason to reject the patch.
 
-- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
-  pcm.c`, changes by `+1/−1`. The only modified function is
-  `mt8195_afe_pcm_dev_probe()`.
-- **2.2 Record:** The single hunk changes
-  `of_reserved_mem_device_init(dev)` to
-  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
-  index zero. The managed helper allocates a cleanup record, performs
-  the assignment, and registers the record on success. The probe keeps
-  its existing error check. [Managed helper](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful attachment to an active region allocates an
-  `rmem_assigned_device` and puts it on the OF assignment list. Release
-  removes the entry, invokes the backend’s release callback, and frees
-  the entry. For the coherent pool used on Cherry, the callback clears
-  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
-  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
-  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
-  [Coherent-pool release](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:358)
-- **2.4 Record:** The cleanup covers both unbind and later probe
-  failure. Devres releases resources in reverse registration order, so
-  the pool stays attached while subsequently registered audio resources
-  unwind. The additional allocation can return `-ENOMEM` before
-  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
-  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [Configuration
-  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
+**Step 1.3.** Record: On `clk_prepare_enable()` failure for
+`MT8173_CLK_I2S1_M` or `MT8173_CLK_I2S2_M`, resume jumps to a label that
+disables the clock that just failed, and it never disables
+`MT8173_CLK_BCK1`, which did enable. No stack trace, reproducer, or
+version range is given. The author describes the label mismatch; the
+failure mode is wrong cleanup after a failed enable.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is an explicit bug fix, not a disguised
+cleanup. The other two patches in the series (`dev_err_probe()`,
+dropping probe `dev_err()`s) are logging-only and are not part of this
+commit.
 
-- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
-  mediatek: mt8195: support reserved memory assignment*. Its diff added
-  initialization without teardown. Ancestry checks place it after v5.16,
-  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  blame-identified commit and the subsequent history of this file.
-  `863da1c17616` changed probe error reporting. Later remove-path fixes
-  addressed clock or runtime-PM cleanup.
-- **3.3 Record:** Recent local changes include IRQ lookup error
-  propagation (`ab550348af9d`) and runtime-resume error handling
-  (`7f031d2077ff`). Neither supplies the missing release. The candidate
-  was posted in a series and works independently of the sibling driver
-  conversions.
-- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
-  MT8188 conversions, among others. The path-limited author search
-  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
-  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
-  the managed OF helper. It is an ancestor of HEAD. The local header
-  declares it, the core exports it, and the patched driver object
-  references that symbol.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1.** Record: One file, `sound/soc/mediatek/mt8173/mt8173-afe-
+pcm.c`, about 4 lines changed inside `mt8173_afe_runtime_resume()`.
+Single-function, surgical.
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
-  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
-  rebase and carried review credit. Mark Brown’s v1 feedback concerned
-  splitting the cross-subsystem submission. The saved 16-message v2
-  thread contains no objection or stable nomination specific to patch 9.
-  V2 was the latest matching revision found. [V1 patch](https://patch.ms
-  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
-  patch](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/112572.html) · [V2 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
-  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
-  sound and MediaTek lists were included. Brown committed the patch. **I
-  did not count Dudau’s trailer as independent MT8195 review evidence.**
-  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
-  display drivers. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html)
-- **4.3 Record:** The commit links to the patch submission. I found no
-  MT8195 hardware failure report, affected-user count, or hardware test
-  result. Two targeted lore bug-report queries returned HTTP 404.
-- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
-  the existing core helper and changes one driver. The separately posted
-  MT8195 SOF patch is for a different driver. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
-- **4.5 Record:** I found no stable-specific nomination, objection, or
-  rationale for this fix. Direct archive access was incomplete. A
-  broader stable-inbox query returned 379 messages, with no matching
-  MT8195 audio fix in the filtered results. This search result carries
-  no weight in the verdict.
+**Step 2.2.** Record: Enable order is infra, top bus, top aud, BCK0,
+BCK1, I2S1_M, I2S2_M.
 
-### Phase 5 — Call paths and reachability
+- Before: I2S1_M failure goes to `err_i2s1_m`, which disables I2S1_M
+  (not enabled) and then falls through and disables I2S2_M (never
+  attempted). BCK1 stays enabled. I2S2_M failure goes to `err_i2s2_m`,
+  which disables I2S2_M (not enabled) and skips both I2S1_M and BCK1.
+  Earlier failures (through BCK1) already unwind correctly and are
+  unchanged.
+- After: I2S1_M failure goes to `err_bck1` and disables BCK1, then BCK0
+  and the clocks enabled before it. I2S2_M failure goes to `err_i2s1_m`
+  and disables I2S1_M, then BCK1, then the rest. The success path is
+  untouched.
 
-- **5.1 Record:** The sole modified function is
-  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
-  conditionally suspends the AFE and returns. [Remove
-  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
-  pcm.c:3225)
-- **5.2 Record:** The driver registers the function as its platform
-  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
-  it through `really_probe()` → `call_driver_probe()` →
-  `platform_probe()`. This is a binding operation, outside the PCM
-  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
-  setup, and component registration follow reserved-memory assignment.
-  Errors at these stages can unwind probe. Both failed probe and unbind
-  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
-  [Probe body](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
-  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
-  rejects a second assignment to the same device while `dev->dma_mem` is
-  set. Administrative sysfs unbind and bind can reach that path. [Pool
-  description](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
-  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
-  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **5.5 Record:** The local MT8192 driver pairs its unmanaged
-  initialization with `devm_add_action_or_reset()` and a reserved-memory
-  release callback. This provides an in-tree example of the same
-  lifetime requirement. [MT8192 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
+**Step 2.3.** Record: Error-path resource bug. `clk_disable_unprepare()`
+runs on clocks whose `clk_prepare_enable()` failed, and clocks that did
+enable (always BCK1; also I2S1_M if I2S2_M fails) are left enabled. In
+`drivers/clk/clk.c`, `clk_core_disable()` and `clk_core_unprepare()`
+`WARN` and return when the count is already 0, so the bad disable does
+not drive the count negative. It does emit `already disabled` / `already
+unprepared`. The leaked enables are not repaired by runtime PM:
+`snd_soc_pcm_component_pm_runtime_get()` uses `pm_runtime_put_noidle()`
+on failure, so `runtime_suspend` is not called to drop those counts. A
+later successful resume/suspend pair only drops each count by one, so
+BCK1 (and I2S1_M in the I2S2 failure case) can stay on.
 
-### Phase 6 — Local applicability
+**Step 2.4.** Record: The fix matches the enable order and is obviously
+correct. It does not change the success path, add locking, or change an
+API. Regression risk is low. Suspend still disables BCK0 before BCK1;
+that order predates this patch and is outside the hunk.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The unmanaged call is present at line 3066, and the
-  driver file matches HEAD.
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
-  offset and no edits. In a temporary export of HEAD, I applied the
-  exact upstream diff and cross-built the ARM64 AFE composite object,
-  the OF reserved-memory object, and the coherent DMA object.
-- **6.3 Record:** Driver inspection, platform cleanup inspection, and
-  path-limited history found no equivalent release in this tree. The
-  prerequisite helper is present, but the local MT8195 driver still
-  calls the unmanaged initializer.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1.** Record: `git blame` attributes the bad gotos to
+`33d919bd51ad12` ("ASoC: mediatek: Change the order of MCLK clock
+configuration", PC Liao, 2016-05-26). That commit is an ancestor of
+`HEAD`. The file later moved in `6b1e19d91d0bf3` (2016-06-17). The bug
+has been in this lineage since the 4.8 era.
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
-  MediaTek MT8195 ASoC audio front end, selected by
-  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
-  cve/sound/soc/mediatek/Kconfig:316)
-- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
-  show active maintenance, including MT8195 clock, IRQ, startup, and
-  probe-error fixes. Blame separately establishes the age of this
-  particular omission.
+**Step 3.2.** Record: No `Fixes:` tag. The introducing commit was read
+directly. Its resume hunk added `err_i2s1_m` / `err_i2s2_m` in the wrong
+order and never added a BCK1 unwind label.
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Record: Recent history of this file is unrelated (debugfs
+prefix, local `dev` pointer, buffer preallocation, `RUNTIME_PM_OPS`).
+`git log --grep` on this path found no earlier fix for these labels. Not
+a multi-patch dependency. Lore shows a 3-patch series, but patches 2 and
+3 only change probe logging and are not required for this hunk.
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. The
-  in-tree Acer Tomato and HP Dojo descriptions include the affected
-  Cherry configuration.
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure, then another probe of the same
-  device. The sysfs bind controls are mode `0200`. I verified an
-  administrative path. Field frequency and an unprivileged trigger
-  remain unverified.
-- **8.3 Record:** **HIGH functional impact on an affected device:** the
-  second assignment returns `-EBUSY`, the AFE probe exits, and audio
-  component registration cannot complete. The OF assignment entry also
-  remains allocated. I found no evidence of a kernel crash, data
-  corruption, or security impact.
-- **8.4 Record:** The benefit is restoring audio-driver recovery after a
-  failed probe or rebind. Regression risk is low. The patch changes one
-  initialization call, uses an existing helper, and leaves the streaming
-  path untouched. The additional allocation and disabled-config errno
-  difference are the identified costs.
+**Step 3.4.** Record: Author is bui duc phuc, not the MediaTek ASoC
+maintainer. The same author has a run of mt8195/mt8196 clock error-
+handling fixes already applied in this tree. Mark Brown, the ASoC
+maintainer, committed this patch upstream.
 
-### Phase 9 — Decision
+**Step 3.5.** Record: No prerequisite commit. The local blob of
+`mt8173-afe-pcm.c` is `69cadc91c97f`, the same index as the submitted
+patch, so it applies as written. `mt8173_afe_runtime_resume()`, the
+clock enums, and `clk_prepare_enable()` / `clk_disable_unprepare()` are
+all present.
 
-- **9.1 Record:** The evidence for backporting is the verified stale
-  assignment, the resulting `-EBUSY` on a board configuration present in
-  this tree, the available prerequisite, clean application, and
-  successful targeted tests. The limits are lack of an on-board run,
-  unknown field incidence, and unverified driver-specific independent
-  review.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
+## Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Release ordering checked,
-patched ARM64 objects built, isolated assignment and managed-release
-test passed. Hardware testing remains unverified. |
-| Fixes a real bug affecting users | PASS | A stale pool attachment
-prevents the AFE from rebinding on the identified board configuration. |
-| Important issue | PASS | The affected device loses audio-driver
-availability on reprobe. |
-| Small and contained | PASS | One function, one file, `+1/−1`. |
-| No new feature or API | PASS | Calls a helper already declared and
-exported by v7.3.6. |
-| Applies to this tree | PASS | Exact diff applied and compiled without
-adjustment. |
+**Step 4.1.** Record: Thread is https://lore.kernel.org/linux-
+sound/20260818104344.37824-1-phucduc.bui@gmail.com/ (msgid
+`20260818104344.37824-1-phucduc.bui@gmail.com`). One revision only. No
+NAK and no review discussion. Mark Brown applied the series on 30 Aug
+2026 to `broonie/sound.git for-7.4` (`7635a23cd6e7` for this patch). No
+`Cc: stable` in the thread.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-cleanup and recovery fix.
-- **9.4 Record:** Backport the upstream change as written to v7.3.6.
+**Step 4.2.** Record: To Mark Brown and Matthias Brugger. Cc Liam
+Girdwood, AngeloGioacchino Del Regno, Jaroslav Kysela, Takashi Iwai,
+`linux-sound`, `linux-arm-kernel`, `linux-mediatek`, `linux-kernel`. The
+ASoC maintainer applied it. No separate `Reviewed-by` from the MediaTek
+maintainer appears in the thread.
 
-### Verification
+**Step 4.3.** Record: No bug-report `Link:` or `Reported-by:`. This was
+found by inspection, not by a user report or syzbot.
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact commit by a file-limited subject search. `git
-show` confirmed the author, committer, body, four trailers, and blob
-IDs. |
-| 2 | Read the full patch, local probe and remove functions, both header
-configurations, OF bookkeeping, and devres implementation. Confirmed the
-one-line scope, allocation failure behavior, and cleanup order. |
-| 3 | Ran line-limited blame, inspected the introducing and helper
-commits, checked release and HEAD ancestry, and searched path-limited
-file, author, and helper history. Confirmed introduction in v5.17 and
-helper availability in HEAD. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-saved thread, cover letters, and review replies. Direct web and mailbox
-requests encountered 403/503 responses. `b4` recovered the submission
-and thread. The narrow stable query returned 404, and the broader
-archive search yielded no relevant discussion. |
-| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
-OF attachment and release, coherent and CMA backend selection, Cherry
-board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
-return and its propagation before audio registration. |
-| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
-application, ARM64 configuration, object architecture, and helper
-reference/definition with `nm`. The first scratch build lacked an
-internal scheduler include dependency. After exporting the missing HEAD
-headers, all targeted objects built successfully. The checkout’s driver
-file remained unchanged. |
-| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
-`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
-| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
-coherent assignment/release functions and managed-wrapper code, with
-mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
-assignment and successful reuse across two managed release cycles. An
-actual MT8195 bind/unbind run and real-world incidence remain
-**unverified**. |
-| 9 | Compared the verified failure, prerequisite, patch scope, build,
-and test results with the local stable rules. The decision rests on the
-local code and verified recovery behavior. |
+**Step 4.4.** Record: Patch 2/3 replaces `dev_err()` with
+`dev_err_probe()` on `devm_clk_get()` failure. Patch 3/3 drops redundant
+probe `dev_err()`s. Neither is needed for the resume fix, and neither is
+stable material on its own.
+
+**Step 4.5.** Record: The patch thread has no stable discussion. A
+stable-list subject search did not turn up this patch.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: Only `mt8173_afe_runtime_resume()` is modified.
+
+**Step 5.2.** Record: Callers in this tree:
+
+- `RUNTIME_PM_OPS` on the `mt8173-afe-pcm` platform driver, so runtime
+  resume of that device.
+- Direct call from `mt8173_afe_pcm_dev_probe()` only when runtime PM is
+  not enabled.
+- `afe->runtime_resume`, invoked from `mtk_afe_resume()` during
+  component system resume. Both the PCM and HDMI components set `.resume
+  = mtk_afe_resume`. `mtk_afe_resume()` calls it only when the device is
+  not runtime-suspended and `afe->suspended` is set, and it ignores the
+  return value. That ignored return is a separate issue and is not what
+  this patch changes.
+
+**Step 5.3.** Record: The function calls `clk_prepare_enable()`,
+`clk_disable_unprepare()`, and `regmap_update_bits()`. The regmap writes
+sit after the last clock enable and are not touched.
+
+**Step 5.4.** Record: Reachable from userspace. Opening a PCM calls
+`__soc_pcm_open()` → `snd_soc_pcm_component_pm_runtime_get()` →
+`pm_runtime_get_sync()` on the component device, which runs this resume
+callback. The bad cleanup runs only if `clk_prepare_enable()` fails for
+I2S1_M or I2S2_M. Those clocks are topckgen muxes (`i2s1_m_ck_sel`,
+`i2s2_m_ck_sel`); BCK1 is `apll2_div0`. Enable failure there is uncommon
+(parent enable or clock-controller runtime PM failure), not the normal
+playback path. Anyone who can open the sound device can reach the resume
+call; hitting the bug still requires that enable to fail.
+
+**Step 5.5.** Record: The same wrong-label pattern is local to this
+function. I2S3 clocks are enabled on the HDMI DAI path via
+`mt8173_afe_dais_enable_clks()`, not in this resume sequence. No second
+copy of this bug in the file.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`, tagged 2026-11-23). The buggy function
+is at `sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` lines 998–1022, still
+using `goto err_i2s1_m` / `goto err_i2s2_m` and still missing a BCK1
+disable on those paths. The bug dates from 2016 and is in this tree. The
+fix was applied upstream to the 7.4 branch and is not in 7.3.6.
+
+**Step 6.2.** Record: Clean apply. The file blob prefix is
+`69cadc91c97f`, matching the patch index. The surrounding resume code
+matches the pre-image line for line.
+
+**Step 6.3.** Record: No other commit in this file fixes these labels.
+`git log --grep='clock error' -- sound/soc/mediatek/mt8173/` is empty.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: ASoC platform driver for MediaTek MT8173 audio,
+`CONFIG_SND_SOC_MT8173`, which depends on `ARCH_MEDIATEK`. Criticality
+is peripheral: one SoC’s audio frontend, used on MT8173 boards (the DT
+node is `mediatek,mt8173-afe-pcm`).
+
+**Step 7.2.** Record: The driver is old and lightly touched. The last
+substantive clock change in this function was 2016. Recent commits are
+small mechanical updates. The bug is long-standing, not a regression
+from a recent refactor.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific and config-specific. Only MT8173
+systems with this AFE driver built in or loaded.
+
+**Step 8.2.** Record: Trigger is `clk_prepare_enable()` failing for
+`i2s1_m` or `i2s2_m` during runtime resume (PCM open) or during the
+system-resume path that calls `mtk_afe_resume()`. That failure is rare.
+An unprivileged user who can open the PCM can invoke resume; they cannot
+force the clock enable to fail by themselves.
+
+**Step 8.3.** Record: On that failure, the clock core emits `WARN`
+(`already disabled` / `already unprepared`), and BCK1 (and I2S1_M if
+I2S2_M failed) stays prepared and enabled. Runtime PM does not run the
+suspend callback to balance it, so a later successful cycle leaves the
+extra enable in place. That is a persistent audio-clock leak and a
+kernel warning, not an oops, hang, data corruption, or privilege
+escalation. Severity is medium.
+
+**Step 8.4.** Record: Benefit is real but limited to a rare error path
+on one old audio driver: it stops the warning and the stuck clock. Risk
+is very low: four lines, success path unchanged, no new API, patch
+applies cleanly. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the labels are wrong and have been wrong since 2016;
+the local file still has them; failure produces a clock-core `WARN` plus
+an enable leak that PM will not undo; the fix is tiny and correct; the
+ASoC maintainer applied it; it does not need patches 2/3.
+
+Against: no user or syzbot report in the thread; the trigger is an
+uncommon `clk_prepare_enable()` failure; impact is a warning and a stuck
+clock, not a crash or corruption; the driver is MT8173-only.
+
+Unresolved: no separate test report beyond the maintainer applying the
+patch. No evidence in the thread that this failure has been seen on
+hardware.
+
+**Step 9.2.** Stable-rules checklist from `Documentation/process/stable-
+kernel-rules.rst`:
+
+1. Obviously correct and tested? **PASS** on correctness by inspection.
+   **FAIL** on an independent `Tested-by`; Mark Brown applied the v1
+   patch as written.
+2. Fixes a real bug that affects users? **PASS**. The cleanup is wrong
+   whenever those enables fail, and that path is reachable from PCM open
+   and from system resume.
+3. Important issue? **PASS** as an "oh, that's not good" issue: `WARN`
+   plus a clock enable that stays on. Not an oops, hang, or corruption.
+4. Small and contained? **PASS**. One function, four lines.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS**. Blob `69cadc91c97f` matches, and the
+   pre-image is present.
+
+**Step 9.3.** Record: Not a device ID, quirk, DT update, build fix, or
+documentation fix. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport this commit to 7.3.6. Do not pull patches 2/3
+with it; they only change probe log text.
+
+`mt8173_afe_runtime_resume()` enables BCK1 and then the two I2S master
+clocks, but its error labels were written backwards in 2016. If `i2s1_m`
+or `i2s2_m` fails to enable, the driver disables a clock that never
+turned on (`WARN` in `clk_core_disable()` / `clk_core_unprepare()`) and
+leaves BCK1 running. Runtime PM then drops the usage count with
+`pm_runtime_put_noidle()`, so nothing disables that clock later. The
+replacement labels unwind only the clocks that actually enabled. The
+change is confined to that error path, matches the file in this checkout
+exactly, and does not depend on the logging patches that followed it.
+
+Verification:
+- [Phase 1] Parsed the supplied message and the lore copy: subject is a
+  fix; only SOB and Link tags; no Fixes/Reported-by/stable tag.
+- [Phase 2] Read `mt8173_afe_runtime_resume()` at lines 973–1032 and
+  compared it to the diff. Confirmed wrong gotos and the missing BCK1
+  disable.
+- [Phase 2] Read `clk_core_disable()` (`drivers/clk/clk.c` around line
+  1258) and `clk_core_unprepare()` (around line 1116): count of 0 warns
+  and returns.
+- [Phase 2] Read `snd_soc_pcm_component_pm_runtime_get()`: failure uses
+  `pm_runtime_put_noidle()`, so suspend is not invoked.
+- [Phase 3] `git blame -L 960,1060` and `git show 33d919bd51ad12`: bad
+  labels added 2016-05-26. `git merge-base --is-ancestor 33d919bd51ad12
+  HEAD` succeeded.
+- [Phase 3] `git log --oneline -30 --
+  sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` and a path-limited grep:
+  no prior fix for these labels.
+- [Phase 4] Fetched the lore mbox for
+  `20260818104344.37824-1-phucduc.bui@gmail.com`. Single revision; Mark
+  Brown applied 1/3–3/3 to `for-7.4`; patches 2 and 3 are logging only;
+  no NAK and no stable nomination.
+- [Phase 4] Stable-list subject search did not contain this patch. No
+  user bug report was linked.
+- [Phase 5] Callers: `RUNTIME_PM_OPS` and probe in `mt8173-afe-pcm.c`;
+  `mtk_afe_resume()` in `mtk-afe-fe-dai.c`; component `.resume` hooks at
+  lines 677 and 686. PCM open path confirmed in `sound/soc/soc-pcm.c`
+  `__soc_pcm_open()`.
+- [Phase 5] DT and clk driver: `i2s1_m` / `i2s2_m` / `bck1` in
+  `mt8173.dtsi`; mux/div in `clk-mt8173-topckgen.c`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Blob prefix of the file is
+  `69cadc91c97f`, matching the patch. Buggy gotos still present. Fix is
+  not in this tree.
+- [Phase 7] `SND_SOC_MT8173` depends on `ARCH_MEDIATEK`
+  (`sound/soc/mediatek/Kconfig`).
+- [Phase 8] Failure mode verified as clock-core `WARN` plus a leaked
+  enable, not a crash. Trigger is a failed `clk_prepare_enable()` on an
+  uncommon error path.
+- UNVERIFIED: No hardware test report and no user report that this
+  enable has actually failed in the field. That did not decide the
+  verdict; the wrong cleanup is visible in the code and the warning
+  behavior is in `clk.c`.
 
 **YES**
 
- sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-index 8e38c50a8bd44..5bbac0e6ccf87 100644
---- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
- 	struct reset_control *rstc;
- 	int i, irq_id, ret;
- 
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
+diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+index 69cadc91c97fe..b4c6ef6f0845a 100644
+--- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
++++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
+@@ -997,10 +997,10 @@ static int mt8173_afe_runtime_resume(struct device *dev)
+ 		goto err_bck0;
+ 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S1_M]);
  	if (ret)
- 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
+-		goto err_i2s1_m;
++		goto err_bck1;
+ 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S2_M]);
+ 	if (ret)
+-		goto err_i2s2_m;
++		goto err_i2s1_m;
  
+ 	/* enable AFE clk */
+ 	regmap_update_bits(afe->regmap, AUDIO_TOP_CON0, AUD_TCON0_PDN_AFE, 0);
+@@ -1018,8 +1018,8 @@ static int mt8173_afe_runtime_resume(struct device *dev)
+ 
+ err_i2s1_m:
+ 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S1_M]);
+-err_i2s2_m:
+-	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S2_M]);
++err_bck1:
++	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK1]);
+ err_bck0:
+ 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK0]);
+ err_top_aud:
 -- 
 2.53.0
 
