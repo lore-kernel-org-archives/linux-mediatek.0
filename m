@@ -2,63 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05CD60730CA
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38FB5608A8C2
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EBcExn7D;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0/Lhvkh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M9DQUQXH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltYqLXuR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=; b=EBcExn7Dkv6CKf
-	LiiVDPrTux6tMYUY8g+kdYXs9U9Gn1VC5WlMdnIYZC+oPFtx+/adHEhJkHicUDFaFO7zphn3kJ0B3
-	BlA/DEeeUMm+g8wcpyJKUnBGOT8CJmqLTx2C1/4XdNhPpiUs0/DVuXWYyMEW2Q/nzvuVJO1E8Iu1q
-	nGIPKAgAKFl7zkE2MHdN4v0aKOaK8r34zGoCVzjIzSo+6rSR8tMBagaGUGsBvo8QgrBEoJPQOZKMc
-	5cDm36c69du/f8ivDKf0HEe90dO4GkFNyJw7/xxi6oVGYqBvPjI++g/zNRdCIYP7aN4UrS3Pf/05D
-	ADN/DmUSoVzA1eGPMTPg==;
+	List-Owner; bh=FRarFcub01HHdFt3Z6jNQ8kFx97GW8sjSXnu6usIHRU=; b=M9DQUQXHj0Tsoc
+	IRA61ogH0utEDKTwipK8Z/gqUMFV+4Jyl5tGG4J70SGVgLwhNbJCNx/4EOTGY9EBFjE4WrsJzjREB
+	gOXqVLkfQBnL4OZEjcqRYEvlBdU/jSC120h4kJKkY2H21VLWEB7CObu9dkPNrYSCceBwBCt4xKd40
+	VvfcTXWxOuJKrT9RKp9qkarDxgmKOlw3KQ8Sl9eyQmt0p8BXOU0S94WQgkxBENivgJQDQZAU4ZDZ9
+	CSqG0j9Y+1WuTEf2lsw/aaGDl+SXO7e69sS7A0NqTZsQcMRpB72lppCT17xShuz0F2w48yJNklxxE
+	qmjyH3LqTqsoyG21rTnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh7O-00000008h9l-26lD;
-	Mon, 21 Dec 2026 17:24:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfh8l-00000008hte-3PGe;
+	Mon, 21 Dec 2026 17:25:39 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh7N-00000008h8y-0zX2;
-	Mon, 21 Dec 2026 17:24:13 +0000
+	id 1xfh8k-00000008hsZ-09vk
+	for linux-mediatek@lists.infradead.org;
+	Mon, 21 Dec 2026 17:25:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE5B6440FB;
-	Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4568D1F000DA;
-	Mon, 21 Dec 2026 17:24:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 49BC4623D4;
+	Mon, 21 Dec 2026 17:25:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60171F008B4;
+	Mon, 21 Dec 2026 17:25:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873852;
-	bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=;
+	s=k20260515; t=1797873937;
+	bh=FRarFcub01HHdFt3Z6jNQ8kFx97GW8sjSXnu6usIHRU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V0/LhvkhP/9uenp9jyoAYExYd9dNNEK8K2dCoP6wOei4FlV//jlB0vB82QVPSWLcn
-	 CMX98e9LWcXTIRyadcJP3pt5tbk+0xIUwkbjBJZapCMqH5CT9gHV0V+psx8e3GPb1R
-	 lZUv7/458sPekvQXPbSjevqVA4drPYXWY4tl1wTS3M4hdKuEksEJ4lA4/PDD9TV/QM
-	 MNSMNyw0gNyhNYlbmjIBUwJKW0yH5kuml1zFCXk7AejjXHo2zrx2cKmY274tV+aZI2
-	 jHshafrJhkp37FxaRxiZH8HD6juM/7+uTgzjx27Qm0Vnn3tsSCWrnz16zpFQV37t8h
-	 8PybWeKAYmFXA==
+	b=ltYqLXuRvubsf/hArZTi1ggbvT4Dmgea2ZzmOeO926bOAidpCxHPTic6seksvv6Kf
+	 1T8beUPMtRO4Wwcbd4sGef0m5ULBGNzlGfI9yRAShHfjDd51hBkbB9GzT5YpdwwF7q
+	 rixucoTgVsoZQQ+LW0ULLxcBCxfxxcRXLczs3jvbHrVAK7Fz4hToH6VgmuWMUbs2Gm
+	 MuNwM2Dq3Pt3aWN/1pu0NYNH63wwKz8epuY9oIEXNH+7iHJbgOco8HR5GSJyvFOvkD
+	 MDsWz0dsW2LyQDSBs1VbRbjT81zPCjLJVgNWVqtylud5NxxwSK6Dca6F+Py3f7DKhS
+	 wZ1o8iZ8lM1+w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nikolai Burov <nikolai.burov@jolla.com>,
+Cc: Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
 	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	chunfeng.yun@mediatek.com,
-	kishon@kernel.org,
-	matthias.bgg@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
+	ryder.lee@mediatek.com,
+	jianjun.wang@mediatek.com,
+	lpieralisi@kernel.org,
+	bhelgaas@google.com,
+	linux-pci@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
-	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] phy: mediatek: xsphy: clear U2 DTM0 force bits during init
-Date: Mon, 21 Dec 2026 11:54:33 -0500
-Message-ID: <20261221171316.1184659-358-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] PCI: mediatek-gen3: Fix 64-bit type truncation in mtk_pcie_set_trans_table()
+Date: Mon, 21 Dec 2026 11:55:13 -0500
+Message-ID: <20261221171316.1184659-398-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,318 +87,344 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nikolai Burov <nikolai.burov@jolla.com>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 02df7fe1297d35d33c9841f345f61bf10f969300 ]
+[ Upstream commit 13335fca4c23b1a6736ec9c7efc3750154a2ca24 ]
 
-On mobile SoCs, the USB PHY is completely powered off during bootup.
-As a result, various bits in the DTM0 register are set that prevent
-the USB 2.0 PHY from functioning. Clear them as part of the
-initialization sequence.
+The variables cpu_addr, pci_addr, and remaining in
+mtk_pcie_set_trans_table() are of type resource_size_t, which is 64-bit
+on 64-bit architectures.
 
-Signed-off-by: Nikolai Burov <nikolai.burov@jolla.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260711-mt6858-xsphy-poweron-v1-1-dee2fb71c7d5@jolla.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Using 32-bit helpers fls(), ffs(), and BIT() causes 64-bit integer
+truncation when computing window sizes and address alignments above 4GB.
+
+Fix this by switching to fls64(), __ffs64(), and BIT_ULL(). Note that
+__ffs64() uses 0-based indexing, so the '- 1' offset is removed.
+Additionally, return -ENOMEM when translation tables are exhausted to
+prevent silent failure.
+
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260728122810.3475-1-sreekuttan2156239@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `02df7fe1297d` unchanged to the checked-out Linux v7.3.6
-tree.** On affected mobile SoCs, a fully powered-off PHY can start with
-six USB 2.0 controls forced, leaving the port unusable. The local driver
-never clears those controls. The patch adds one masked register write to
-USB 2.0 initialization. It applies cleanly, compiles for arm64, and
-passed a register-level test. Recovery on physical hardware remains
-unverified. [Original patch
-submission](https://lists.openwall.net/linux-kernel/2026/07/11/414)
+**Backport commit `13335fca4c23b` to the checked-out Linux v7.3.6
+tree.** The local driver can misprogram a PCIe outbound window at the 4
+GiB boundary and can report success with part of a host-bridge range
+unmapped. The patch applies exactly, the patched driver cross-compiles
+for arm64, and all 12 focused tests passed. The main compatibility risk
+is that a configuration requiring more than eight translation entries
+will now fail probe or resume.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `phy: mediatek: xsphy`. Action verb `clear`.
-  The stated intent is to release USB 2.0 DTM0 overrides during
-  initialization.
-- **1.2 Record:** The four trailers are `Signed-off-by: Nikolai Burov
-  <nikolai.burov@jolla.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers.
-  [Commit Link trailer](https://patch.msgid.link/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com)
-- **1.3 Record:** Burov reports that complete PHY power-off during boot
-  leaves DTM0 bits set and prevents USB 2.0 operation. The message
-  identifies that starting condition and symptom. It gives no kernel
-  version, named board, stack trace, or test result. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **1.4 Record:** The functional fix is explicit. Clearing the overrides
-  addresses a reported loss of USB service on hardware the driver
-  already supports.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `PCI: mediatek-gen3`, action `Fix`. The stated intent is
+to preserve 64-bit values when sizing and aligning outbound translation
+windows. |
+| 1.2 Tags | `Signed-off-by: Sreeraj S Kurup
+<sreekuttan2156239@gmail.com>` and `Signed-off-by: Manivannan Sadhasivam
+<manivannan.sadhasivam@oss.qualcomm.com>`. The only other trailer is the
+`Link` to the [v3 submission](https://patch.msgid.link/20260728122810.34
+75-1-sreekuttan2156239@gmail.com). |
+| 1.3 Body | The author describes truncated window calculations and
+success after translation entries run out. The message gives no affected
+kernel version, board report, or crash trace. |
+| 1.4 Hidden fix | Both fixes are explicit. The old exhaustion path
+already logged a warning. The defect was the success return to the
+caller. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One file, `drivers/phy/mediatek/phy-mtk-xsphy.c`, with
-  13 additions and zero deletions. Two hunks affect register definitions
-  and one existing function, `u2_phy_instance_init()`.
-- **2.2 Record:** The first hunk defines DTM0 at offset `0x068` in the
-  USB 2.0 common bank and names six force bits. The second clears those
-  bits before the existing BC1.1 and `INTR_EN` writes. Previously,
-  initialization went straight to those two writes. [Local
-  initialization function](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-xsphy.c:179)
-- **2.3 Record:** This is a hardware initialization bug. The mask covers
-  data input, D− pulldown, D+ pulldown, transceiver selection, suspend,
-  and termination selection. The helper reads DTM0, clears mask
-  `0x00be0000`, and writes the result back. [Register
-  helper](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **2.4 Record:** The change is contained and uses an existing helper.
-  The main regression consideration is that every XS-PHY USB 2.0
-  instance executes the write, including boards where firmware already
-  cleared the overrides. The mask preserves every other bit in the value
-  written.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One driver file, **10 insertions and 5 deletions**.
+The only function changed is `mtk_pcie_set_trans_table()`. |
+| 2.2 Hunk behavior | The four hunks add bit-helper headers, widen the
+window-size and CPU-alignment calculations, widen the size calculation
+used for the hardware register, and return `-ENOMEM` with an error log
+when bytes remain after the last slot. |
+| 2.3 Mechanism | For a 4 GiB window, the 32-bit argument to `fls()`
+becomes zero. `fls(0) - 1` is `-1`, an invalid shift count for `BIT()`.
+A nonzero CPU base aligned to 4 GiB has the analogous `ffs()` problem.
+`BIT()` itself is `unsigned long` and is already 64-bit on arm64. The
+PCI target address is already written in separate low and high halves. |
+| 2.4 Quality and risk | `remaining` is nonzero inside the loop, and
+`cpu_addr` is checked before `__ffs64()`. The one-based `fls64()` and
+zero-based `__ffs64()` are used correctly. A 4 GiB window now gives
+exponent 32 and hardware size-field value 31. The behavior change on
+genuine exhaustion is intentional and observable. [Local translation
+routine and register writes](/home/sasha/linux-
+cve/drivers/pci/controller/pcie-mediatek-gen3.c:322) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the original source trace the omission to
-  `c1eb8f83845b6` (`phy: mediatek: add XS-PHY driver`). The
-  initialization function shipped in v4.18. This dates the code
-  omission; the first hardware or release on which someone observed the
-  symptom is unknown.
-- **3.2 Record:** No `Fixes` target was supplied. I inspected the
-  driver-introduction commit directly and verified it is an ancestor of
-  local `HEAD`.
-- **3.3 Record:** `9520bbf3cb2c1` converted the existing register
-  accesses to helpers. Later local changes included pericfg type
-  switching and an allocation change. None added the DTM0 clear.
-  Upstream’s optional USB 2.0 repeater support came **after** this fix.
-- **3.4 Record:** The author-filtered history of `drivers/phy/mediatek/`
-  returned this patch upstream and no earlier matching commit in local
-  `HEAD`. `MAINTAINERS` lists Chunfeng Yun for the MediaTek PHY driver,
-  Vinod Koul as generic PHY maintainer, and Manivannan Sadhasivam as a
-  generic PHY reviewer. [MediaTek entry](/home/sasha/linux-
-  cve/MAINTAINERS:3175) · [Generic PHY entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **3.5 Record:** No missing prerequisite. The target already has the
-  register helper, port mapping, type dispatch, and initializer. The
-  candidate defines every new register constant it uses.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `9ccc1318cf4b` introduced the current splitting loop,
+alignment calculation, and warning-only exhaustion path. It first
+appeared in the v6.8 development cycle. The original driver already used
+`fls(size)` for register encoding in `d3bf75b579b9`, first released in
+v5.13. |
+| 3.2 Introducing commit | The candidate has no `Fixes` trailer.
+Inspecting the blame target showed that `9ccc1318cf4b` split non-power-
+of-two windows across entries. That commit is an ancestor of local
+`HEAD`. |
+| 3.3 File history | Subsequent changes included startup sequencing,
+power-down on setup failure, and resume error handling. The local
+function retains the three narrow bit scans and the warning followed by
+success. |
+| 3.4 Author | The path-limited `drivers/pci` author search found this
+candidate and no other change by Sreeraj S Kurup in the histories
+checked. `MAINTAINERS` lists Ryder Lee for the MediaTek PCIe driver and
+Manivannan Sadhasivam among the PCI host-bridge maintainers. |
+| 3.5 Dependencies | No prerequisite is missing. The local headers
+supply the helpers, the existing callers propagate errors, and the
+candidate builds as a standalone change. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1. The retrieved thread contains the patch,
-  Sadhasivam’s review, and Koul’s upstream application notice. It
-  contains no objection, requested revision, hardware test result, or
-  reviewer nomination for stable. [Original
-  thread](https://lore.kernel.org/all/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Chunfeng Yun, Vinod Koul,
-  Neil Armstrong, and the Linux PHY, MediaTek, ARM, and kernel lists
-  were included. Sadhasivam supplied the explicit review. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/07/11/414) ·
-  [Review reply](https://lists.openwall.net/linux-kernel/2026/09/26/758)
-- **4.3 Record:** The `Link` resolves to the patch submission. The
-  author describes complete loss of USB 2.0 operation. I found no
-  separate earlier report in the targeted archive search. The affected-
-  user count is unknown.
-- **4.4 Record:** The application reply identifies the patch as `1/1`,
-  consistent with the single revision and the standalone diff.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/10/03/484)
-- **4.5 Record:** The stable archive returned “No results found” for
-  `xsphy AND DTM0`. No stable-specific technical objection or nomination
-  surfaced in the searches performed.
+| Step | Record: |
+|---|---|
+| 4.1 Revisions and review | `b4 dig` initially matched v2 by patch ID.
+Revision lookup found v1, two postings labeled v2, and v3. The v1 review
+identified the nonexistent `ffs64()`, the indexing issue, and the
+exhaustion path. Intel’s kernel test robot independently reported the v1
+build error. V2 corrected these points. V3 reported formatting changes
+and is the revision identified by the maintainer’s reply. No v3
+objection or reviewer stable nomination appeared in the retrieved
+thread. [Original discussion](https://lore.kernel.org/linux-
+pci/20260728101413.4575-1-sreekuttan2156239@gmail.com/) · [V3
+discussion](https://lore.kernel.org/linux-
+pci/20260728122810.3475-1-sreekuttan2156239@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Ryder Lee, the PCI host-
+bridge maintainers, Bjorn Helgaas, and the PCI, MediaTek, ARM, and
+kernel lists were included. Manivannan replied on v3. The positive
+review reply came from Sashiko, an automated reviewer. |
+| 4.3 Bug report | The linked threads contain a build report against v1.
+I found no physical-board failure report, hardware test result, or
+affected-user count for the underlying bug. [Kernel test robot
+report](https://lore.kernel.org/oe-kbuild-
+all/202608050123.GZC7hug7-lkp@intel.com/) |
+| 4.4 Series | The maintainer identified the patch as `1/1`. The
+revisions are replacements for the same change. [Maintainer
+reply](https://lore.kernel.org/linux-
+pci/178902783731.2684.801323745956768589.b4-ty@b4/) |
+| 4.5 Stable archive | Searches by candidate subject and by function
+plus `truncation` returned no matches. A broader function search found
+the earlier window-splitting fix. I found no stable-specific technical
+objection to this candidate. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `u2_phy_instance_init()` is the only function
-  modified.
-- **5.2 Record:** Its sole caller in XS-PHY is `mtk_phy_init()`, through
-  the `PHY_TYPE_USB2` case after `clk_prepare_enable()` succeeds. The
-  generic PHY core invokes the driver's `.init` callback with the PHY
-  mutex held when `init_count` is zero. [Driver
-  dispatch](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:380) · [PHY core](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:225)
-- **5.3 Record:** The changed function calls `mtk_phy_clear_bits()` for
-  DTM0 and ACR6, then `mtk_phy_set_bits()` for ACR0. Both helpers use
-  `readl()` and `writel()`. The new operation needs no allocation,
-  delay, or additional lock. [I/O helpers](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **5.4 Record:** A concrete local path is `xhci_mtk_probe()` →
-  `usb_add_hcd()` → `usb_phy_roothub_init()` → `phy_init()` →
-  `mtk_phy_init()` → `u2_phy_instance_init()`. The Banana Pi BPI-R4 Pro
-  device tree enables the controller and assigns its rear USB port this
-  USB 2.0 XS-PHY. That verifies reachability. A cold-boot failure on
-  that board was not established. [Board wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi:498)
-  · [Host controller](/home/sasha/linux-cve/drivers/usb/host/xhci-
-  mtk.c:639) · [USB core](/home/sasha/linux-
-  cve/drivers/usb/core/hcd.c:2815) · [Root-hub PHY
-  initialization](/home/sasha/linux-cve/drivers/usb/core/phy.c:150)
-- **5.5 Record:** The sibling MediaTek T-PHY driver defines the same six
-  bit positions at common-bank offset `0x068` and clears them during USB
-  2.0 initialization. Its initialization sequence also handles other
-  T-PHY-specific fields. [Bit definitions](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-tphy.c:92) · [T-PHY
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  tphy.c:821)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mtk_pcie_set_trans_table()` is the sole modified
+function. |
+| 5.2 Callers | Its sole direct caller is `mtk_pcie_startup_port()`,
+which shares one table index across the host bridge’s I/O and memory
+ranges and checks each return value. [Startup window
+loop](/home/sasha/linux-cve/drivers/pci/controller/pcie-mediatek-
+gen3.c:547) |
+| 5.3 Callees | The function computes a power-of-two window, limits it
+to CPU-address alignment, enforces the 4 KiB minimum, and uses
+`writel_relaxed()` to program the source, destination, size, and
+transaction type. |
+| 5.4 Reachability | Probe calls `mtk_pcie_setup()` →
+`mtk_pcie_startup_port()` → the translation routine before
+`pci_host_probe()` scans the bus. System resume also calls
+`mtk_pcie_startup_port()`. Both paths propagate setup errors and power
+the controller down on startup failure. I found no direct unprivileged
+interface for supplying these ranges. [Probe](/home/sasha/linux-
+cve/drivers/pci/controller/pcie-mediatek-gen3.c:1224) ·
+[Resume](/home/sasha/linux-cve/drivers/pci/controller/pcie-mediatek-
+gen3.c:1371) |
+| 5.5 Similar code | The Aardvark PCIe driver also uses `fls64()` and
+`__ffs64()` when calculating outbound windows. [Aardvark window
+setup](/home/sasha/linux-cve/drivers/pci/controller/pci-aardvark.c:1784)
+|
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** Local `HEAD` is `1a0388846138e`, tagged exactly
-  `v7.3.6`. The driver still contains the initializer that omits DTM0.
-  The candidate is not an ancestor of `HEAD`.
-- **6.2 Record:** Clean apply. The target file and upstream parent have
-  the identical blob `cc1d66954212a`. `git apply --check` succeeded.
-  Applying the diff to a temporary copy produced the exact upstream
-  result, `b29220bc55928`.
-- **6.3 Record:** The local file history and register-access search
-  found no equivalent DTM0 reset in XS-PHY. The nearby DTM1 accesses
-  control different fields. [Local register definitions and
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:65)
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The affected routine is present with all three narrow
+scans and the warning-only exhaustion path. |
+| 6.2 Apply check | The complete local driver blob, `bcbd08c82a5ce`,
+matches the upstream patch preimage. `git apply --check` passed. No
+backport adjustment is needed. |
+| 6.3 Equivalent fixes | The local file history contains the earlier
+splitting fix. Inspection of the current function confirms neither
+defect has an equivalent local fix. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by scope. This is the MediaTek XS-PHY
-  driver. Its Kconfig entry explicitly supports USB 2.0 ports and
-  selects the generic PHY framework. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/phy/mediatek/Kconfig:52)
-- **7.2 Record:** The latest 20 local MediaTek PHY history entries show
-  active development, including HDMI PHY fixes. The XS-PHY file itself
-  has eight local history entries extending back to its introduction.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** This code programs
+the outbound address space for devices behind a matching MediaTek or
+Airoha PCIe host bridge. |
+| 7.2 Activity | The last 20 changes under `drivers/pci/controller/`
+include active probe, power-management, and outbound-window work. The
+MediaTek driver itself has recent startup and error-path fixes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using
-  `CONFIG_PHY_MTK_XSPHY` with a USB 2.0 port whose force bits are set at
-  initialization.
-- **8.2 Record:** The reported trigger is PHY initialization after full
-  power-off during boot. The traced path runs at controller probe. How
-  commonly firmware leaves the bits set is unknown. No unprivileged
-  trigger was established.
-- **8.3 Record:** **HIGH for the affected port.** The reported
-  consequence is loss of USB 2.0 functionality. The report provides no
-  evidence of a kernel crash, corruption, or security impact. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** Restoring a nonfunctional port warrants one masked write in
-  its initialization path. The main uncertainty is physical behavior
-  across XS-PHY variants, since the write applies to every USB 2.0
-  instance.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes a reported hardware
-  failure, the exact pre-fix source in v7.3.6, matching register
-  definitions in a sibling driver, PHY review, a clean apply, and
-  successful software tests. The outstanding evidence gap is physical
-  cold-boot validation and its coverage across boards.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
-
-| Criterion | Assessment |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | **PASS** for the register operation.
-Reviewed, arm64 compile-tested, and exercised against simulated
-registers. Physical recovery remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS**. The author reports that
-USB 2.0 fails following the specified power-off condition. |
-| 3. Important issue | **PASS**. Complete loss of port functionality is
-significant for affected users. |
-| 4. Small and contained | **PASS**. One driver, 13 added lines, one new
-register operation. |
-| 5. No new feature or API | **PASS**. The change corrects
-initialization of an existing USB 2.0 PHY. |
-| 6. Applies to this tree | **PASS**. Exact preimage, clean application,
-matching postimage, successful arm64 object build. |
+| 8.1 Population | Systems using `CONFIG_PCIE_MEDIATEK_GEN3` with a
+matching controller. The local arm64 defconfig builds the driver as a
+module. [Driver configuration](/home/sasha/linux-
+cve/drivers/pci/controller/Kconfig:220) |
+| 8.2 Trigger | The arithmetic defect depends on the firmware window
+size and CPU-base alignment. A high PCI target address alone is
+insufficient. Exhaustion occurs when the ranges collectively require
+more than eight entries. These are deterministic probe or resume
+conditions. Their prevalence on deployed boards is unverified. |
+| 8.3 Severity | **HIGH for an affected controller.** The driver can
+program the wrong outbound window or let PCI resource assignment proceed
+with part of the advertised range untranslated. The evidence establishes
+a device-access correctness issue. A panic, data loss, or security
+impact is unverified. |
+| 8.4 Balance | Benefit is high on affected configurations. Regression
+risk is low and concentrated in systems that previously continued with
+partial coverage. Those systems can lose use of the controller when
+probe or resume now returns an error. Exactly eight entries still
+succeed when they cover the entire range. |
 
-- **9.3 Record:** The applicable category is a hardware initialization
-  workaround for an existing driver.
-- **9.4 Record:** Apply the upstream commit verbatim to this checkout.
-  There is no prerequisite or adaptation to carry with it.
+### Phase 9 — Synthesis
+
+**9.1 Record:** The exact preimage match, verified arithmetic defect,
+existing error propagation, successful arm64 build, and passing boundary
+tests favor backporting. The evidence against is the loss of partial
+operation for over-capacity configurations. Physical-board behavior and
+field prevalence remain unverified.
+
+**9.2 Record:** The requested stable criteria are assessed against the
+[local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — arm64 cross-build and 12
+executed tests of the patched function with simulated register writes. |
+| Fixes a real bug affecting users | **PASS** — valid 64-bit resource
+values lose significant bits, and incomplete mappings return success to
+PCI setup. |
+| Important issue | **PASS** — incorrect outbound address translation
+compromises access to resources behind the controller. |
+| Small and contained | **PASS** — one file, one function, +10/−5 lines.
+|
+| No new feature or API | **PASS** — the patch corrects the existing
+window programming and error return. |
+| Applies to the local tree | **PASS** — identical preimage, clean apply
+check, successful object build. |
+
+**9.3 Record:** No exception category is needed. This is a runtime
+driver correctness fix.
+
+**9.4 Record:** Backport the complete candidate to v7.3.6, including the
+exhaustion error.
 
 ### Verification
 
-| Phase | Actions performed and results |
-|---|---|
-| 1 | Checked the Makefile and exact `HEAD` tag. Located the candidate
-with a path-limited subject search on `origin/master` and read its
-complete Git message and trailers. The local `master` lookup returned no
-match. |
-| 2 | Inspected both diff hunks, `--numstat`, the register-bank layout,
-and both I/O helpers. `git show --check` passed. |
-| 3 | Blamed the definition and initializer ranges, read the original
-initializer, and checked ancestry against v4.17, v4.18-rc1, v4.18, and
-`HEAD`. Ran path-limited file, function-name, and author histories.
-Inspected the later repeater commit and both maintainer entries. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read the three-
-message mbox. Direct web access to lore failed, so I cross-checked
-archived copies and queried the public-inbox mail endpoint. The author
-search returned the thread. The earlier-report and stable searches
-returned explicit empty results. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace the callback, reference clock, root-hub and MTU3
-consumers, board wiring, and sibling T-PHY masks. Verified the BPI-R4
-Pro device-tree include through its `4e` and `8x` variants. |
-| 6 | Compared Git blobs, checked ancestry, ran `git apply --check`, and
-hashed the patched temporary copy. Cross-compiled `phy-mtk-xsphy.o` with
-`CONFIG_PHY_MTK_XSPHY=y`. Two preliminary builds of the temporary source
-subset lacked kernel build inputs. After restoring those inputs from
-`HEAD`, the build succeeded and produced an AArch64 object containing
-`mtk_phy_init`. |
-| 7 | Read Kconfig, the driver Makefile, `MAINTAINERS`, the last 20
-MediaTek PHY history entries, and the complete eight-entry local XS-PHY
-file history. |
-| 8 | Ran the original and patched initializers with their actual bit
-helpers against simulated MMIO. Each passed 256 cases covering all 64
-combinations of the six force bits against four background patterns.
-Compared the full simulated register bank. The baseline retained the
-overrides, and the patched initializer cleared exactly the six targeted
-bits while preserving the existing ACR operations. |
-| 9 | Read the checkout’s stable rules and verified upstream ancestry.
-**Unverified:** physical cold-boot recovery, the exact affected board
-population, and failure frequency. The recommendation relies on the
-author’s documented failure, local applicability, and verified scope of
-the fix. |
+- **Phase 1:** Checked the repository identity, Makefile version,
+  project-memory location, and candidate commit message. The project had
+  no memory index. The subject lookup found the upstream object on
+  `v7.4-rc4`.
+- **Phase 2:** Read `git show`, `--numstat`, the register definitions,
+  the arm64 bit helpers, and the `resource_size_t` typedef. These
+  establish the line counts, operand widths, index conventions, zero
+  guards, and register encoding.
+- **Phase 3:** Ran line-limited `git blame`, inspected both introducing
+  commits, and checked release boundaries with `git merge-base --is-
+  ancestor`. Path-limited file, function-name, and author histories
+  supplied the chronology and contributor evidence.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the
+  revision mailboxes and maintainer reply. Browser access and some
+  archive queries failed. The `b4` mailboxes and direct Lore mailbox
+  searches supplied the reported thread and stable-list results.
+- **Phase 5:** Used `git grep` and source inspection to trace the driver
+  callbacks, firmware ranges, resource assignment, register writes, and
+  sibling implementation. No semcode tool was available.
+- **Phase 6:** Compared local and upstream preimage hashes, ran `git
+  apply --check`, searched for equivalent fixes, and verified the
+  patched source hash. The working tree had no tracked changes after
+  verification.
+- **Phase 7:** Checked `MAINTAINERS`, Kconfig, the OF match table, and
+  the last 20 path-limited subsystem commits.
+- **Phase 8:** Cross-compiled the patched driver object with the local
+  arm64 defconfig. Under QEMU AArch64, ran the extracted patched
+  function with real kernel bit helpers and memory-backed register
+  writes. All 12 cases passed, including the local MT8195 I/O and memory
+  ranges, 4 GiB and 8 GiB windows, alignment-limited splitting, an exact
+  eight-entry fit, and exhaustion. [MT8195 test
+  inputs](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195.dtsi:1606)
+- **Phase 9:** Compared those results with the local stable rules.
+  Hardware execution, a deployed-board incident, and the number of
+  affected users remain **unverified**.
 
 **YES**
 
- drivers/phy/mediatek/phy-mtk-xsphy.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/pci/controller/pcie-mediatek-gen3.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/phy-mtk-xsphy.c
-index cc1d66954212a..b29220bc55928 100644
---- a/drivers/phy/mediatek/phy-mtk-xsphy.c
-+++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
-@@ -62,6 +62,14 @@
- #define P2A6_RG_BC11_SW_EN	BIT(23)
- #define P2A6_RG_OTG_VBUSCMP_EN	BIT(20)
+diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
+index bcbd08c82a5ce..e2fb6e372ede5 100644
+--- a/drivers/pci/controller/pcie-mediatek-gen3.c
++++ b/drivers/pci/controller/pcie-mediatek-gen3.c
+@@ -7,6 +7,8 @@
+  */
  
-+#define XSP_U2PHYDTM0		((SSUSB_SIFSLV_U2PHY_COM) + 0x068)
-+#define P2D_FORCE_DATAIN	BIT(23)
-+#define P2D_FORCE_DM_PULLDOWN	BIT(21)
-+#define P2D_FORCE_DP_PULLDOWN	BIT(20)
-+#define P2D_FORCE_XCVRSEL	BIT(19)
-+#define P2D_FORCE_SUSPENDM	BIT(18)
-+#define P2D_FORCE_TERMSEL	BIT(17)
-+
- #define XSP_U2PHYDTM1		((SSUSB_SIFSLV_U2PHY_COM) + 0x06C)
- #define P2D_FORCE_IDDIG		BIT(9)
- #define P2D_RG_VBUSVALID	BIT(5)
-@@ -181,6 +189,11 @@ static void u2_phy_instance_init(struct mtk_xsphy *xsphy,
- {
- 	void __iomem *pbase = inst->port_base;
+ #include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/bits.h>
+ #include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/delay.h>
+@@ -334,10 +336,10 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
  
-+	mtk_phy_clear_bits(pbase + XSP_U2PHYDTM0,
-+			   P2D_FORCE_DATAIN | P2D_FORCE_DM_PULLDOWN |
-+			   P2D_FORCE_DP_PULLDOWN | P2D_FORCE_XCVRSEL |
-+			   P2D_FORCE_SUSPENDM | P2D_FORCE_TERMSEL);
-+
- 	/* DP/DM BC1.1 path Disable */
- 	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_BC11_SW_EN);
+ 	while (remaining && (*num < PCIE_MAX_TRANS_TABLES)) {
+ 		/* Table size needs to be a power of 2 */
+-		table_size = BIT(fls(remaining) - 1);
++		table_size = BIT_ULL(fls64(remaining) - 1);
  
+ 		if (cpu_addr > 0) {
+-			addr_align = BIT(ffs(cpu_addr) - 1);
++			addr_align = BIT_ULL(__ffs64(cpu_addr));
+ 			table_size = min(table_size, addr_align);
+ 		}
+ 
+@@ -349,7 +351,8 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
+ 		}
+ 
+ 		table = pcie->base + PCIE_TRANS_TABLE_BASE_REG + *num * PCIE_ATR_TLB_SET_OFFSET;
+-		writel_relaxed(lower_32_bits(cpu_addr) | PCIE_ATR_SIZE(fls(table_size) - 1), table);
++		writel_relaxed(lower_32_bits(cpu_addr) |
++		PCIE_ATR_SIZE(fls64(table_size) - 1), table);
+ 		writel_relaxed(upper_32_bits(cpu_addr), table + PCIE_ATR_SRC_ADDR_MSB_OFFSET);
+ 		writel_relaxed(lower_32_bits(pci_addr), table + PCIE_ATR_TRSL_ADDR_LSB_OFFSET);
+ 		writel_relaxed(upper_32_bits(pci_addr), table + PCIE_ATR_TRSL_ADDR_MSB_OFFSET);
+@@ -375,9 +378,11 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
+ 		(*num)++;
+ 	}
+ 
+-	if (remaining)
+-		dev_warn(pcie->dev, "not enough translate table for addr: %#llx, limited to [%d]\n",
++	if (remaining) {
++		dev_err(pcie->dev, "not enough translate table for addr: %#llx, limited to [%d]\n",
+ 			 (unsigned long long)cpu_addr, PCIE_MAX_TRANS_TABLES);
++		return -ENOMEM;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
