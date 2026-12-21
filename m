@@ -2,76 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65D2606A31A
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 09:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BF3606A332
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 09:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E83NOvi5;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i3wtuF/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EkQHvCbQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0B3Yz4V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CqygBk87JoFaE7xaqa29O5ZqmNx7M+jl41q8kWzeGFk=; b=E83NOvi5+lyARo
-	nA3RdBMAZtNgy5k1Lonbmzu0eff9fU+Bhkvcx5CVa2XmybAwZycS2nlyULDvml1JnD7nY3aGzg/79
-	6tD5JazuQ0kWx0a8jlFa7+ox/hokCJKLHwBMBAF0Va7bh0yiUVi7jIfDWnTM6Yas4ZHvLmQbw2rDv
-	6Jo704BGOf1djbJD14FPSHZwaTRMH08558utd3D5StytyMha+++z4STCU2SHefW35WGuQyj5EGJNl
-	7F1I4uzJrogsE6bJA77U6EFrMltLTWV0TTNjgWS1vWtJZD6q3geLSH+EpLmZyCCrdIMet7tg6CPmx
-	CMC/MPLcdYII/Bs+vbRg==;
+	List-Owner; bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=; b=EkQHvCbQsuCeWw
+	+ijoKX9qAtW0Zm5yb466P1dnm5rLnVEs3gsOedBAF/PejX5r3jHzDblkt9TsRLKfO9IldjyYiTUy3
+	NdUDvk/xCe5u0Gy4AvcGSlsvszqKgqQo9iz0wPlLzD6BA6Qo1z2nvTdx6l9MtfOR77Q8acJIO6+9+
+	f44fXAtEs5e1uFCJvtpWExfgBQKCel1/IgB3edVbJVVGs3ErUkZDN4NWWoT35FLtMWgtF3gMtr7mI
+	bvLuJyXIW1d7GeInW7UwUuvitvM86PUTFOu+6TnFnIN+Xsx65ozTfMxCleU4Et/GSh7UVl9C/KGc4
+	n1RUJmMT2KViNeuLPe9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZtR-00000007eLq-0IWv;
-	Mon, 21 Dec 2026 09:41:21 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xfZtb-00000007eQ8-3HkS;
+	Mon, 21 Dec 2026 09:41:31 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZtO-00000007eL6-3HUI
+	id 1xfZtV-00000007eOV-3yR0
 	for linux-mediatek@lists.infradead.org;
-	Mon, 21 Dec 2026 09:41:20 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38ab5b0184aso2562072eec.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 21 Dec 2026 01:41:18 -0800 (PST)
+	Mon, 21 Dec 2026 09:41:31 +0000
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1b546061d58so10187628c88.1
+        for <linux-mediatek@lists.infradead.org>; Mon, 21 Dec 2026 01:41:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797846078; x=1798450878; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CqygBk87JoFaE7xaqa29O5ZqmNx7M+jl41q8kWzeGFk=;
-        b=i3wtuF/dT2W/hwRHz3ZtKe4WVrHTM2o7BCOdS4ypMF9g3LBEBpaMJsDzVZwb0SRE3h
-         jVuoWWNEOs4dUnzHyI2BvVhFynuM/wofYpTtfIAc3tbdyyYWBzUWJsbVT8wTqSB2UmKh
-         y9XIrQVrrfnojn7PSDcu5cF0VuBMzRH68OYe4ie4btxllWbloa9PmLTFxzX/MjZ5tDys
-         EcU93Q/p0pArUBbaVe4BXBpiyIxH9JcKKEH7ehcwFoZNs2CdxlUUpqOtMsCDzWimbzu3
-         uOyKBZMZdZnL8F/uZm4g/kZXfV2z30vZQuN4hG96xR7cM5rkv1SBjCt2vcCErSEPmDti
-         U5WQ==
+        d=gmail.com; s=20260707; t=1797846085; x=1798450885; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=;
+        b=j0B3Yz4VY3W6Bmuc6ufyTJ0g0ma2YXaUuTREI96Oke859f9tfxjLtF61Rjt5r5CXcK
+         nSsSdc3bMy4pMK3NTROP1qSm0DZfkpg6ZQH+nnnFItqSLBxpTbc3uFiEz66ddhml4EBL
+         79t0WzmjdYuBdKzhSseYkqTGlxa99UzohKJa74pmxvldalho0QtYgjfI6nZ/+WZmTqQM
+         hbUbrumCu0FtLPgJ3sl+jS22tum2b5afFLtOpIYFPpvvFGTSslcNRNRAdnA3e3eF70cj
+         A+XwdLs0p3NPoeEzr6ReHKwUjcyTKsmb0/scEJm7g1foAvBTWHGJ+hAwXOUp63aUh3CS
+         hAng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797846078; x=1798450878;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CqygBk87JoFaE7xaqa29O5ZqmNx7M+jl41q8kWzeGFk=;
-        b=Y5DVU3bGWeRSp1F5OUXCFpIgdP/FDB2nGy70W2nwibEIbRl4mm6n8ncaovA9euxh1n
-         RoK3pGMniB7twfb6/NJyGuoVZJ3tzx0hS/FfqVj78Tfr9ge5rAf518ZWUox31BHJBDeU
-         bIQuh/U76IAxZio4Uk1EcJq11LEWXjZKYsJljA8p2mgFIA4gpvT6WKfumZLRBJo14qBl
-         fQE3lxKH0AqG6tjsMnZjOI6T25GneFG6b9wXN21RkSLwfgCS6s3a3y9ze6SXRpQt6ARL
-         sScgCh1qsyhGj9kzexhLihDNY4rtJ8nxADtqE9iLn+dFAJ8WWH/+F1+JZAEWDV51HX3e
-         9uqg==
-X-Forwarded-Encrypted: i=1; AL+hErHijqImShzxLmkswWFtZcX6BPPHt/B1xN1yOvVOBJffrgUJVUYmlhzg0b1NODPrt58rPI7vbQQYFJtxdFAAQA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEuwUPu08JVAYZf+9BBUkb+3p30FCZa7kWDx08N5w3JtcJm9qsS
-	EbKA+YjB98rpkgYudDksN61Apw3gZQjC3BGvSqC6mXbdEIUJHyMWfURg
-X-Gm-Gg: AZFdTZfq2xk6d69VmqGMoaczzTLP20/o37nGFpRQ4OyzKvn3xRr6P3PrqpAOh0nh8nz
-	CZno5ByClq8rkL9J5nFI0XU0wFGLGeACD9xxL5UuqXbUHqoX+huHGgheBtCjqg35Bfu+kzRjcvm
-	R8GkoWAAsVTbVDB5hPBr+6ahvj2mGPrcK2LB0hgnuRv8hHZGa+MD/NkzPfTBFFgZ6cSyfkJDzNL
-	M1oa4Vtw0TEDkVoL9Rd/45NhLqXBDDpqdJenYP3owvf2BIfAbDlFO08Vf6UCL++rWLlLwj9ib8u
-	livth9v/Zeil0YQLr5Uev0JGUYv/XKYMmG3SM2XObTQgMjmolaebSU9L5xilhNQOras5qXBv85f
-	PzoaWWkUEaLKRCu16bh0BAfy1LmGHPrEJKkVFPqfzW6C4jk9oyqbBGZn9rvQTExS7qADp6qOxdT
-	zliMNtflYKP3q6kq11KwfExgqqFiUc12yM6tdIJwX6HSzbhBIMfQYsCKeNJuxRYDcQimjpX30Mz
-	266Pnhgqx6Acv9wcxvRSaeZNFeafv9+CHF/ICwfifIrS1vPMsAk2E78uP8Zlx6DKTnpDozpy+3b
-	GeTH+vMNAaMSnPk9BZO8W2J/8jP3S96fBI7G1mu714q/frU+XkBejlY=
-X-Received: by 2002:a05:7301:2f9b:b0:387:1be3:2c1b with SMTP id 5a478bee46e88-38a9a04596dmr9361537eec.15.1797846077621;
-        Mon, 21 Dec 2026 01:41:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797846085; x=1798450885;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v7oMAoSr9zZjiqpcnY56+9M2V/xAHdOb7pbl6Aj0l6M=;
+        b=vsX37U5iU1gTMPT+5PDM21BMjaMc4OP4JGzPHlDfC0xIMNUdObVDocrnonncNH4g2s
+         9FvenmOQ9yRiJzRxRKKq+ULa1kxS/Gquojjl9aQ07xixF1fvONynTxYiGfhaC27/0sSF
+         q2CRwnarYP+4cWbXl6EPQBhR6NppP4oK5ibiGs1MujWf+MpsBqltM3OcIWW5sYYiHK6n
+         EdQfoN3+ur16PJ902/hMdtb1xzItGaoglgkZUOwoTsAbvZfk26hPyAaMyK8P4LtBpr4W
+         JXLpTrhqEiCj1fbNAF7qac97j3uCBl9klPrA2zxhMgnyAKDBrNTxARxUcl1nEbwnAAwH
+         eWeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJ7RcKGeG4N4yO3Udx0yHdhin6elcmLQavF/WrXVHS6d0y5R1SwCVjZfQrAgnaE20m75kxZcy5kaOL5QTlXA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEaylMXK58qONpExPbhFJQVl/oVdVb2NHmoUT5vzxd75zOa1Vpx
+	ZhEurRhfKCZwcEvZloCwNEn6v2l/KV57jpm2M3XDs7JS5aqhX4NI2s5e
+X-Gm-Gg: AZFdTZfyLi2Iim0Ap/wAdr4tlXKvR27pg0PVf7Sn2T3zEBOKwySQVFC7if0EJn68lRY
+	3PyCFBNSd9Yue/PMQVBOg1cyHUP9P7VqJONyvDnQDeEtK36aemg9aGqj6b1y4q6YPjIVhXr4dp3
+	8m+QmEku2J3SSy74DdkVJHJxQY149egYvGVQzONcLEFCyu8anfxR4aEY+w41L1usPrW2HR7BHUv
+	BLV2q8QetZRhVTZjxvYZ0mphJ19klUXg47/5r1PDsI31nPFERIamPXJqS0+nkhys07f0K13Q84i
+	/SAKpN6Xdk7jKQffmT2WFeJu5aUUHxW9TLCHM+pYFzNLSiDmjhM8R/qPVUReh4KyDprYcRS0gTL
+	XXULc58HwtkvcvD0qYkTHbXE+QBM7F2jDIot2fJS4SD/g9lO/mQfLEghbiyFeQ9CINZVIhXiiFZ
+	1vlguxRKebhUS70reOYOHvlGud6EXaEPX1uC22umuQxCudNU2CkQxf9eO0NPWW6ZXobGVEXGscY
+	07+G2SS5CyE8CuCsmOSqKI89olhufW8BRRVFucYc8axjvB0I8qBlh1/crVJXrD0hsBRSTW1TDVS
+	ur7sv38HyfAZwXiqPalptypzg8KrSJAjfmrozGqG3eAkw223krns1aJt5Qg89xWJIkUHOsJciwV
+	m
+X-Received: by 2002:a05:701a:cc85:20b0:1c6:3104:b9df with SMTP id a92af1059eb24-1c63104bcd1mr1791365c88.27.1797846084936;
+        Mon, 21 Dec 2026 01:41:24 -0800 (PST)
 Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm22809319eec.28.2026.12.21.01.41.14
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm25486154c88.8.2026.12.21.01.41.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:41:17 -0800 (PST)
+        Mon, 21 Dec 2026 01:41:24 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Priyank Rathod <rathodpriyank@google.com>
 Cc: Ryder Lee <ryder.lee@mediatek.com>,
@@ -79,24 +81,24 @@ Cc: Ryder Lee <ryder.lee@mediatek.com>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Bjorn Helgaas <helgaas@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	linux-pci@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Hans Zhang <18255117159@163.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH 1/2] PCI: mediatek-gen3: Use controller max link speed for link training delay
-Date: Mon, 21 Dec 2026 01:41:10 -0800
-Message-ID: <20261221094110.1842877-1-yyh94306@gmail.com>
+Subject: Re: [PATCH 2/2] PCI: mediatek-gen3: Clarify DT max-link-speed handling
+Date: Mon, 21 Dec 2026 01:41:18 -0800
+Message-ID: <20261221094118.1843133-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218182759.2254562-1-rathodpriyank@google.com>
-References: <20261218031834.2719139-1-yyh94306@gmail.com> <20261218031834.2719139-2-yyh94306@gmail.com> <20261218182759.2254562-1-rathodpriyank@google.com>
+In-Reply-To: <20261218182801.2254782-1-rathodpriyank@google.com>
+References: <20261218031834.2719139-1-yyh94306@gmail.com> <20261218031834.2719139-3-yyh94306@gmail.com> <20261218182801.2254782-1-rathodpriyank@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_014118_819933_BEA0F39F 
-X-CRM114-Status: UNSURE (   5.97  )
+X-CRM114-CacheID: sfid-20261221_014129_315029_EC23E878 
+X-CRM114-Status: UNSURE (   5.41  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -117,25 +119,24 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> - mtk_pcie_get_controller_max_link_speed() returns -EINVAL if
->   PCIE_BASE_CFG_SPEED reads 0. Passing that straight into
->   pci_host_common_link_train_delay() will evaluate -EINVAL > 2 as
->   false and silently skip the delay. Handling < 0 explicitly (or
->   failing/warning) would make that clear.
->
-> - On <= 5.0 GT/s controllers without SKIP_PCIE_RSTB,
->   mtk_pcie_devices_power_up() runs msleep(PCIE_T_PVPERL_MS) *before*
->   deasserting PCIE_PE_RSTB, and pci_host_common_link_train_delay(<= 2)
->   sleeps 0 ms. If the link comes up quickly in readl_poll_timeout(),
->   enumeration can start less than 100 ms after PERST# deassertion
->   (PCIe r6.0 sec 6.6.1).
+> - If a DT sets max-link-speed to an invalid value or higher than
+>   `max_speed` (excluding -EINVAL when absent), it's currently ignored
+>   silently — a dev_warn() there would help catch broken DTs.
 
-Handling both `< 0` and `<= 2` without `SKIP_PCIE_RSTB` leaves almost
-every path sleeping 100 ms after link-up anyway (except a SKIP_PCIE_RSTB
-port capped to <= 5.0 GT/s).
+Will gate on of_property_present() and warn separately on
+invalid/overspeed DT values and on mtk_pcie_get_controller_max_link_speed()
+failure.
 
-How about replacing pci_host_common_link_train_delay() with an
-unconditional msleep(PCIE_RESET_CONFIG_WAIT_MS) after
-readl_poll_timeout()? That covers both PCIe r6.0 sec 6.6.1 clauses and
-unknown capability directly.
+> - When `dt_speed == max_speed`, setting `pcie->max_link_speed = dt_speed`
+>   reprograms PCIE_SETTING_REG and LNKCTL2 even though hardware defaults
+>   already match; leaving `pcie->max_link_speed` at 0 when `dt_speed >=
+>   max_speed` matches the "0 for hardware defaults" doc comment from
+>   patch 1/2.
+
+Keeping `dt_speed <= max_speed`: PCIE_BASE_CFG_SPEED only reports
+capability, and with optional mac_reset, EN7581's SKIP_PCIE_RSTB path,
+and sticky TLS across resume (PCIe r6.0 sec 7.5.3.19), register contents
+aren't guaranteed to match max_speed. Will update the @max_link_speed doc
+to "or 0 to leave controller speed settings unchanged" and only log
+dev_info() when `dt_speed < max_speed`.
 
