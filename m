@@ -2,63 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38FB5608A8C2
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2076102345
+	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M9DQUQXH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltYqLXuR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3QITTfVg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FRarFcub01HHdFt3Z6jNQ8kFx97GW8sjSXnu6usIHRU=; b=M9DQUQXHj0Tsoc
-	IRA61ogH0utEDKTwipK8Z/gqUMFV+4Jyl5tGG4J70SGVgLwhNbJCNx/4EOTGY9EBFjE4WrsJzjREB
-	gOXqVLkfQBnL4OZEjcqRYEvlBdU/jSC120h4kJKkY2H21VLWEB7CObu9dkPNrYSCceBwBCt4xKd40
-	VvfcTXWxOuJKrT9RKp9qkarDxgmKOlw3KQ8Sl9eyQmt0p8BXOU0S94WQgkxBENivgJQDQZAU4ZDZ9
-	CSqG0j9Y+1WuTEf2lsw/aaGDl+SXO7e69sS7A0NqTZsQcMRpB72lppCT17xShuz0F2w48yJNklxxE
-	qmjyH3LqTqsoyG21rTnA==;
+	List-Owner; bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=; b=3QITTfVgX8ufDp
+	VFkbY+qe+mvSJyNkf7MmR/c/wKuqdwme4uSjL/ncIV9lLfm3Gg6xFVn/wdxZVWVsZmluKk1EHp2/b
+	D17DQvJOBC2p5OsCSrcSaYTFca0Z5A9nlLiDAyDTx+YDoBOhYxCznI98uCKJL0hpVI+oXI7usmFjK
+	OoClfQDJsjFfjz3n1he2jELJFf0hh69hRAkFec+cxYUw5Q7RNme2UHxmrwznSWYK2QxNn1wseDEQu
+	DCZm9mw0a8Dtt31qYEc1zsLqIfpwRBZURJzS2g97Oc3rUNx4sYn/gMFRb3k7V3NrxuOv882ABTocQ
+	+PXSPyjs/JgPRSzPpQvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh8l-00000008hte-3PGe;
-	Mon, 21 Dec 2026 17:25:39 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfhEK-00000008jI9-0NVU;
+	Mon, 21 Dec 2026 17:31:24 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh8k-00000008hsZ-09vk
-	for linux-mediatek@lists.infradead.org;
-	Mon, 21 Dec 2026 17:25:38 +0000
+	id 1xfhEI-00000008jHQ-43UV;
+	Mon, 21 Dec 2026 17:31:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 49BC4623D4;
-	Mon, 21 Dec 2026 17:25:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60171F008B4;
-	Mon, 21 Dec 2026 17:25:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2D1DD61CCF;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
+	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873937;
-	bh=FRarFcub01HHdFt3Z6jNQ8kFx97GW8sjSXnu6usIHRU=;
+	s=k20260515; t=1797874281;
+	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ltYqLXuRvubsf/hArZTi1ggbvT4Dmgea2ZzmOeO926bOAidpCxHPTic6seksvv6Kf
-	 1T8beUPMtRO4Wwcbd4sGef0m5ULBGNzlGfI9yRAShHfjDd51hBkbB9GzT5YpdwwF7q
-	 rixucoTgVsoZQQ+LW0ULLxcBCxfxxcRXLczs3jvbHrVAK7Fz4hToH6VgmuWMUbs2Gm
-	 MuNwM2Dq3Pt3aWN/1pu0NYNH63wwKz8epuY9oIEXNH+7iHJbgOco8HR5GSJyvFOvkD
-	 MDsWz0dsW2LyQDSBs1VbRbjT81zPCjLJVgNWVqtylud5NxxwSK6Dca6F+Py3f7DKhS
-	 wZ1o8iZ8lM1+w==
+	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
+	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
+	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
+	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
+	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
+	 FSqvPKhbOTpDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ryder.lee@mediatek.com,
-	jianjun.wang@mediatek.com,
-	lpieralisi@kernel.org,
-	bhelgaas@google.com,
-	linux-pci@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] PCI: mediatek-gen3: Fix 64-bit type truncation in mtk_pcie_set_trans_table()
-Date: Mon, 21 Dec 2026 11:55:13 -0500
-Message-ID: <20261221171316.1184659-398-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:58:13 -0500
+Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,344 +88,325 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 13335fca4c23b1a6736ec9c7efc3750154a2ca24 ]
+[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
 
-The variables cpu_addr, pci_addr, and remaining in
-mtk_pcie_set_trans_table() are of type resource_size_t, which is 64-bit
-on 64-bit architectures.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Using 32-bit helpers fls(), ffs(), and BIT() causes 64-bit integer
-truncation when computing window sizes and address alignments above 4GB.
-
-Fix this by switching to fls64(), __ffs64(), and BIT_ULL(). Note that
-__ffs64() uses 0-based indexing, so the '- 1' offset is removed.
-Additionally, return -ENOMEM when translation tables are exhausted to
-prevent silent failure.
-
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260728122810.3475-1-sreekuttan2156239@gmail.com
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `13335fca4c23b` to the checked-out Linux v7.3.6
-tree.** The local driver can misprogram a PCIe outbound window at the 4
-GiB boundary and can report success with part of a host-bridge range
-unmapped. The patch applies exactly, the patched driver cross-compiles
-for arm64, and all 12 focused tests passed. The main compatibility risk
-is that a configuration requiring more than eight translation entries
-will now fail probe or resume.
+**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
+audio driver leaves its reserved DMA pool attached after unbind or a
+later probe failure. On a Corsola board, a second probe of the same
+device then gets `-EBUSY` when it tries to attach the pool and switches
+to buffer preallocation. The one-line fix applies cleanly, its helper is
+present locally, and the patched arm64 driver builds. I verified the
+rebind behavior from source and the compiled board device tree. An on-
+hardware bind/unbind test remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `PCI: mediatek-gen3`, action `Fix`. The stated intent is
-to preserve 64-bit values when sizing and aligning outbound translation
-windows. |
-| 1.2 Tags | `Signed-off-by: Sreeraj S Kurup
-<sreekuttan2156239@gmail.com>` and `Signed-off-by: Manivannan Sadhasivam
-<manivannan.sadhasivam@oss.qualcomm.com>`. The only other trailer is the
-`Link` to the [v3 submission](https://patch.msgid.link/20260728122810.34
-75-1-sreekuttan2156239@gmail.com). |
-| 1.3 Body | The author describes truncated window calculations and
-success after translation entries run out. The message gives no affected
-kernel version, board report, or crash trace. |
-| 1.4 Hidden fix | Both fixes are explicit. The old exhaustion path
-already logged a warning. The defect was the success return to the
-caller. |
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
+  The stated intent is to release the reserved-memory assignment when
+  the audio device is removed.
+- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
+  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
+  scope of the review tag.
+- **1.3 Record:** The author identifies a missing release on device
+  removal. The message gives no affected version, user report, crash
+  trace, or reproducer. The additional failed-probe and rebind
+  consequences below come from the local code.
+- **1.4 Record:** The subject reads like a helper conversion, but the
+  old driver acquires a resource without arranging its release. This is
+  a lifetime bug.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff and mechanism
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One driver file, **10 insertions and 5 deletions**.
-The only function changed is `mtk_pcie_set_trans_table()`. |
-| 2.2 Hunk behavior | The four hunks add bit-helper headers, widen the
-window-size and CPU-alignment calculations, widen the size calculation
-used for the hardware register, and return `-ENOMEM` with an error log
-when bytes remain after the last slot. |
-| 2.3 Mechanism | For a 4 GiB window, the 32-bit argument to `fls()`
-becomes zero. `fls(0) - 1` is `-1`, an invalid shift count for `BIT()`.
-A nonzero CPU base aligned to 4 GiB has the analogous `ffs()` problem.
-`BIT()` itself is `unsigned long` and is already 64-bit on arm64. The
-PCI target address is already written in separate low and high halves. |
-| 2.4 Quality and risk | `remaining` is nonzero inside the loop, and
-`cpu_addr` is checked before `__ffs64()`. The one-based `fls64()` and
-zero-based `__ffs64()` are used correctly. A 4 GiB window now gives
-exponent 32 and hardware size-field value 31. The behavior change on
-genuine exhaustion is intentional and observable. [Local translation
-routine and register writes](/home/sasha/linux-
-cve/drivers/pci/controller/pcie-mediatek-gen3.c:322) |
+- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
+  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **2.2 Record:** Before the change, probe assigns the first `memory-
+  region` with `of_reserved_mem_device_init()`. Afterward, the managed
+  helper assigns the same region and registers a release callback on
+  success. If initialization returns an error, the driver still sets
+  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful assignment allocates a `struct
+  rmem_assigned_device` and links it into the OF assignment list.
+  Release removes the entry, calls the pool’s device-release callback,
+  and frees the entry. For the Corsola coherent pool, that callback
+  clears `dev->dma_mem`. The leak is the per-device assignment and its
+  bookkeeping. The physical pool stays reserved by design. [OF
+  assignment and release](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
+  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
+- **2.4 Record:** The cleanup order is correct. The driver registers the
+  ASoC component after attaching the pool, and devres releases in
+  reverse order, so component teardown precedes pool detachment. The
+  helper adds one small devres allocation. If it fails, the existing
+  fallback handles the error. I found no competing MT8186 release that
+  could cause double cleanup. [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [ASoC component
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `9ccc1318cf4b` introduced the current splitting loop,
-alignment calculation, and warning-only exhaustion path. It first
-appeared in the v6.8 development cycle. The original driver already used
-`fls(size)` for register encoding in `d3bf75b579b9`, first released in
-v5.13. |
-| 3.2 Introducing commit | The candidate has no `Fixes` trailer.
-Inspecting the blame target showed that `9ccc1318cf4b` split non-power-
-of-two windows across entries. That commit is an ancestor of local
-`HEAD`. |
-| 3.3 File history | Subsequent changes included startup sequencing,
-power-down on setup failure, and resume error handling. The local
-function retains the three narrow bit scans and the warning followed by
-success. |
-| 3.4 Author | The path-limited `drivers/pci` author search found this
-candidate and no other change by Sreeraj S Kurup in the histories
-checked. `MAINTAINERS` lists Ryder Lee for the MediaTek PCIe driver and
-Manivannan Sadhasivam among the PCI host-bridge maintainers. |
-| 3.5 Dependencies | No prerequisite is missing. The local headers
-supply the helpers, the existing callers propagate errors, and the
-candidate builds as a standalone change. |
+- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
+  reserved memory or enable buffer pre-allocation,” as the introduction
+  of the unpaired call. Ancestry checks place it in the v6.17
+  development cycle and confirm it is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  `ec4a10ca4a68` directly. It added both the assignment and the
+  fallback. The audio playback failures described in that older commit
+  concerned MT8173 and MT8183 under memory pressure, so they do not
+  establish a playback failure for this MT8186 bug.
+- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
+  changed this file in local history. They changed control access and
+  PCM callback naming, respectively. The older remove-path fix
+  `a93d2afd3f77` addressed clock teardown. None supplies the missing
+  pool release.
+- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
+  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
+  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
+  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
+  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
+  ancestor of local `HEAD`. The caller, declaration, implementation, and
+  disabled-configuration stub are present. No sibling conversion is
+  required. [Local header](/home/sasha/linux-
+  cve/include/linux/of_reserved_mem.h:43) · [Exported
+  implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:837)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Revisions and review | `b4 dig` initially matched v2 by patch ID.
-Revision lookup found v1, two postings labeled v2, and v3. The v1 review
-identified the nonexistent `ffs64()`, the indexing issue, and the
-exhaustion path. Intel’s kernel test robot independently reported the v1
-build error. V2 corrected these points. V3 reported formatting changes
-and is the revision identified by the maintainer’s reply. No v3
-objection or reviewer stable nomination appeared in the retrieved
-thread. [Original discussion](https://lore.kernel.org/linux-
-pci/20260728101413.4575-1-sreekuttan2156239@gmail.com/) · [V3
-discussion](https://lore.kernel.org/linux-
-pci/20260728122810.3475-1-sreekuttan2156239@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Ryder Lee, the PCI host-
-bridge maintainers, Bjorn Helgaas, and the PCI, MediaTek, ARM, and
-kernel lists were included. Manivannan replied on v3. The positive
-review reply came from Sashiko, an automated reviewer. |
-| 4.3 Bug report | The linked threads contain a build report against v1.
-I found no physical-board failure report, hardware test result, or
-affected-user count for the underlying bug. [Kernel test robot
-report](https://lore.kernel.org/oe-kbuild-
-all/202608050123.GZC7hug7-lkp@intel.com/) |
-| 4.4 Series | The maintainer identified the patch as `1/1`. The
-revisions are replacements for the same change. [Maintainer
-reply](https://lore.kernel.org/linux-
-pci/178902783731.2684.801323745956768589.b4-ty@b4/) |
-| 4.5 Stable archive | Searches by candidate subject and by function
-plus `truncation` returned no matches. A broader function search found
-the earlier window-splitting fix. I found no stable-specific technical
-objection to this candidate. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
+  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
+  the same in both postings. The v2 cover letter describes a rebase and
+  carried review credit. V2 was the latest revision found. The retrieved
+  thread contains no objection or stable nomination specific to 7/12.
+  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
+  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
+  mukesh.ojha@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
+  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
+  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
+  and Mali-DP display drivers.** The committed trailer is genuine, but I
+  could not verify a personal MT8186 review from him. Brown’s maintainer
+  response expressly lists patch 7/12. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html) · [Brown’s
+  response](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/113608.html)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  MediaTek archive search found series discussion and no separate MT8186
+  incident report. User count, field frequency, and reporter-assessed
+  severity are unverified.
+- **4.4 Record:** The v2 series contains twelve driver conversions.
+  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
+  update an error message concerned that patch. Patch 7/12 can stand
+  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
+  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
+- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
+  stable-list mirror returned no results for the exact subject or for
+  MT8186 with the helper name. I found no stable-specific technical
+  objection or nomination and give that search result no weight in the
+  verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `mtk_pcie_set_trans_table()` is the sole modified
-function. |
-| 5.2 Callers | Its sole direct caller is `mtk_pcie_startup_port()`,
-which shares one table index across the host bridge’s I/O and memory
-ranges and checks each return value. [Startup window
-loop](/home/sasha/linux-cve/drivers/pci/controller/pcie-mediatek-
-gen3.c:547) |
-| 5.3 Callees | The function computes a power-of-two window, limits it
-to CPU-address alignment, enforces the 4 KiB minimum, and uses
-`writel_relaxed()` to program the source, destination, size, and
-transaction type. |
-| 5.4 Reachability | Probe calls `mtk_pcie_setup()` →
-`mtk_pcie_startup_port()` → the translation routine before
-`pci_host_probe()` scans the bus. System resume also calls
-`mtk_pcie_startup_port()`. Both paths propagate setup errors and power
-the controller down on startup failure. I found no direct unprivileged
-interface for supplying these ranges. [Probe](/home/sasha/linux-
-cve/drivers/pci/controller/pcie-mediatek-gen3.c:1224) ·
-[Resume](/home/sasha/linux-cve/drivers/pci/controller/pcie-mediatek-
-gen3.c:1371) |
-| 5.5 Similar code | The Aardvark PCIe driver also uses `fls64()` and
-`__ffs64()` when calculating outbound windows. [Aardvark window
-setup](/home/sasha/linux-cve/drivers/pci/controller/pci-aardvark.c:1784)
-|
+- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
+  function. The patch adds no function.
+- **5.2 Record:** The only local reference to the function outside its
+  definition is the platform driver’s `.probe` initializer. Platform
+  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
+  invokes the callback during binding. [Driver
+  registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
+  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** After assigning the pool, probe can still fail during
+  register mapping, clock setup, IRQ setup, or component registration.
+  Driver core calls `device_unbind_cleanup()` after a failed probe and
+  during normal detach. Both paths therefore execute the new devres
+  callback. [Probe error paths](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** Automatic platform binding reaches the probe.
+  Userspace can also request driver bind and unbind through owner-write-
+  only sysfs attributes, mode `0200`. The affected function is a device-
+  lifecycle callback. I found no direct unprivileged PCM operation that
+  invokes it. [Bind and unbind handlers](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
+  assignment with an explicit devres cleanup action. Commits
+  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
+  identify `ec4a10ca4a68` as the origin. They provide a direct
+  comparison for the intended MT8186 lifetime. [MT8183
+  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
+  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The affected routine is present with all three narrow
-scans and the warning-only exhaustion path. |
-| 6.2 Apply check | The complete local driver blob, `bcbd08c82a5ce`,
-matches the upstream patch preimage. `git apply --check` passed. No
-backport adjustment is needed. |
-| 6.3 Equivalent fixes | The local file history contains the earlier
-splitting fix. Inspection of the current function confirms neither
-defect has an equivalent local fix. |
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
+  `1a0388846138`. The local driver calls the unmanaged initializer at
+  line 2839 and has no reserved-memory release action or `.remove`
+  callback. [Local call site](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **6.2 Record:** The entire driver file at local `HEAD` has the same
+  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
+  --check` passed without adjustments. In a disposable checkout of this
+  exact `HEAD`, the patched arm64 AFE object and OF helper object
+  compiled, and the complete AFE relocatable object linked.
+- **6.3 Record:** Path-limited history and a search of the MT8186 driver
+  found no equivalent local fix. The sibling cleanups operate on their
+  own devices.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** This code programs
-the outbound address space for devices behind a matching MediaTek or
-Airoha PCIe host bridge. |
-| 7.2 Activity | The last 20 changes under `drivers/pci/controller/`
-include active probe, power-management, and outbound-window work. The
-MediaTek driver itself has recent startup and error-path fixes. |
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to the MediaTek MT8186 ASoC audio front end.
+  `CONFIG_SND_SOC_MT8186` controls the driver.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
+- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
+  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
+  file’s own history establishes the age of this particular bug.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_PCIE_MEDIATEK_GEN3` with a
-matching controller. The local arm64 defconfig builds the driver as a
-module. [Driver configuration](/home/sasha/linux-
-cve/drivers/pci/controller/Kconfig:220) |
-| 8.2 Trigger | The arithmetic defect depends on the firmware window
-size and CPU-base alignment. A high PCI target address alone is
-insufficient. Exhaustion occurs when the ranges collectively require
-more than eight entries. These are deterministic probe or resume
-conditions. Their prevalence on deployed boards is unverified. |
-| 8.3 Severity | **HIGH for an affected controller.** The driver can
-program the wrong outbound window or let PCI resource assignment proceed
-with part of the advertised range untranslated. The evidence establishes
-a device-access correctness issue. A panic, data loss, or security
-impact is unverified. |
-| 8.4 Balance | Benefit is high on affected configurations. Regression
-risk is low and concentrated in systems that previously continued with
-partial coverage. Those systems can lose use of the controller when
-probe or resume now returns an error. Exactly eight entries still
-succeed when they cover the entire range. |
+- **8.1 Record:** The affected population is MT8186 systems whose audio
+  front end successfully attaches a reserved-memory pool. I built the
+  Google Starmie SKU0 device tree and checked the compiled phandles. Its
+  enabled audio controller points to the 1 MiB `shared-dma-pool`
+  declared by Corsola. [Board pool](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
+  connection](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure. On rebind of the same device,
+  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
+  returns `-EBUSY`. The driver then enables preallocation, and
+  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
+  follows directly from the code and requires no timing race. [DMA
+  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
+  [PCM preallocation](/home/sasha/linux-
+  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
+- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
+  assignment record, stale device attachment, and incorrect buffer
+  policy on reprobe. A crash, security impact, or loss of playback on
+  MT8186 remains unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  restores correct behavior for both teardown paths on a board
+  configuration present in this tree. It changes one call, uses the
+  existing release order, and preserves the driver’s fallback. The
+  additional devres allocation is the identifiable cost.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The exact preimage match, verified arithmetic defect,
-existing error propagation, successful arm64 build, and passing boundary
-tests favor backporting. The evidence against is the loss of partial
-operation for over-capacity configurations. Physical-board behavior and
-field prevalence remain unverified.
+- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
+  mismatch, concrete reprobe consequence, matching sibling fixes,
+  existing prerequisite, clean application, and successful arm64 build.
+  The limitations are platform-specific impact, unknown field frequency,
+  and lack of a hardware runtime test. None changes the verified
+  ownership error.
+- **9.2 Record:** Applying the requested checklist to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:** The requested stable criteria are assessed against the
-[local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9).
+| Criterion | Result | Basis |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Acquisition and release match
+on both teardown paths. Patched arm64 code build-tested. Hardware
+runtime testing is unverified. |
+| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
+tree configuration reaches the unpaired assignment and the incorrect
+reprobe fallback. |
+| 3. Important issue | PASS | Persistent driver state survives teardown
+and changes the next probe’s DMA-buffer policy. Severity is medium. |
+| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
+driver. |
+| 5. No new feature or API | PASS | Uses an existing exported helper. |
+| 6. Applies to the local tree | PASS | Identical preimage, successful
+apply check, and successful patched build. |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — arm64 cross-build and 12
-executed tests of the patched function with simulated register writes. |
-| Fixes a real bug affecting users | **PASS** — valid 64-bit resource
-values lose significant bits, and incomplete mappings return success to
-PCI setup. |
-| Important issue | **PASS** — incorrect outbound address translation
-compromises access to resources behind the controller. |
-| Small and contained | **PASS** — one file, one function, +10/−5 lines.
-|
-| No new feature or API | **PASS** — the patch corrects the existing
-window programming and error return. |
-| Applies to the local tree | **PASS** — identical preimage, clean apply
-check, successful object build. |
-
-**9.3 Record:** No exception category is needed. This is a runtime
-driver correctness fix.
-
-**9.4 Record:** Backport the complete candidate to v7.3.6, including the
-exhaustion error.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** Recommend backporting this commit by itself to the
+  checked-out tree.
 
 ### Verification
 
-- **Phase 1:** Checked the repository identity, Makefile version,
-  project-memory location, and candidate commit message. The project had
-  no memory index. The subject lookup found the upstream object on
-  `v7.4-rc4`.
-- **Phase 2:** Read `git show`, `--numstat`, the register definitions,
-  the arm64 bit helpers, and the `resource_size_t` typedef. These
-  establish the line counts, operand widths, index conventions, zero
-  guards, and register encoding.
-- **Phase 3:** Ran line-limited `git blame`, inspected both introducing
-  commits, and checked release boundaries with `git merge-base --is-
-  ancestor`. Path-limited file, function-name, and author histories
-  supplied the chronology and contributor evidence.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the
-  revision mailboxes and maintainer reply. Browser access and some
-  archive queries failed. The `b4` mailboxes and direct Lore mailbox
-  searches supplied the reported thread and stable-list results.
-- **Phase 5:** Used `git grep` and source inspection to trace the driver
-  callbacks, firmware ranges, resource assignment, register writes, and
-  sibling implementation. No semcode tool was available.
-- **Phase 6:** Compared local and upstream preimage hashes, ran `git
-  apply --check`, searched for equivalent fixes, and verified the
-  patched source hash. The working tree had no tracked changes after
-  verification.
-- **Phase 7:** Checked `MAINTAINERS`, Kconfig, the OF match table, and
-  the last 20 path-limited subsystem commits.
-- **Phase 8:** Cross-compiled the patched driver object with the local
-  arm64 defconfig. Under QEMU AArch64, ran the extracted patched
-  function with real kernel bit helpers and memory-backed register
-  writes. All 12 cases passed, including the local MT8195 I/O and memory
-  ranges, 4 GiB and 8 GiB windows, alignment-limited splitting, an exact
-  eight-entry fit, and exhaustion. [MT8195 test
-  inputs](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195.dtsi:1606)
-- **Phase 9:** Compared those results with the local stable rules.
-  Hardware execution, a deployed-board incident, and the number of
-  affected users remain **unverified**.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located the exact upstream subject by path-limited `git log`. `git
+show --format=fuller` confirmed the hash, author, committer, body, and
+four trailers. |
+| 2 | `git show --numstat --patch` confirmed the single replacement.
+Read the full probe, OF initializer and release routine, coherent-pool
+callbacks, ASoC component release, and reverse-order devres walk. |
+| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
+history, and `git merge-base --is-ancestor` identified the introduction
+and prerequisite. The introducing commit is outside v6.16, present in
+v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
+`MAINTAINERS` and the intervening file changes. |
+| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
+initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
+July review, and archive searches. Direct lore access was intermittent.
+The stable mirror returned no exact match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+verified the platform callback, probe failures, driver-core cleanup,
+sysfs permissions, PCM policy, and sibling cleanup actions. |
+| 6 | `git describe`, Makefile version fields, and `git rev-parse`
+verified v7.3.6 and the matching file blobs. `git apply --check` passed.
+Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
+`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
+symbol defined by the OF object. Temporary-space and sparse-checkout
+build issues were resolved before the successful builds. The reviewed
+checkout’s driver file still matches `HEAD`. |
+| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
+the last 20 path-limited subsystem commits. |
+| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
+controller’s `memory-region` phandle matched the coherent pool. Traced
+attachment, `-EBUSY`, preallocation, and release in local source.
+**Unverified:** hardware bind/unbind execution, field frequency,
+affected-user count, and playback failure. |
+| 9 | Read the checkout’s stable rules, confirmed the commit is in
+upstream history, and assessed the six criteria using the local code and
+build results. |
 
 **YES**
 
- drivers/pci/controller/pcie-mediatek-gen3.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
-index bcbd08c82a5ce..e2fb6e372ede5 100644
---- a/drivers/pci/controller/pcie-mediatek-gen3.c
-+++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -7,6 +7,8 @@
-  */
+diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+index 44a521c3a6104..60576f885acdb 100644
+--- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
++++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe_priv = afe->platform_priv;
+ 	afe->dev = &pdev->dev;
  
- #include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/delay.h>
-@@ -334,10 +336,10 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
- 
- 	while (remaining && (*num < PCIE_MAX_TRANS_TABLES)) {
- 		/* Table size needs to be a power of 2 */
--		table_size = BIT(fls(remaining) - 1);
-+		table_size = BIT_ULL(fls64(remaining) - 1);
- 
- 		if (cpu_addr > 0) {
--			addr_align = BIT(ffs(cpu_addr) - 1);
-+			addr_align = BIT_ULL(__ffs64(cpu_addr));
- 			table_size = min(table_size, addr_align);
- 		}
- 
-@@ -349,7 +351,8 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
- 		}
- 
- 		table = pcie->base + PCIE_TRANS_TABLE_BASE_REG + *num * PCIE_ATR_TLB_SET_OFFSET;
--		writel_relaxed(lower_32_bits(cpu_addr) | PCIE_ATR_SIZE(fls(table_size) - 1), table);
-+		writel_relaxed(lower_32_bits(cpu_addr) |
-+		PCIE_ATR_SIZE(fls64(table_size) - 1), table);
- 		writel_relaxed(upper_32_bits(cpu_addr), table + PCIE_ATR_SRC_ADDR_MSB_OFFSET);
- 		writel_relaxed(lower_32_bits(pci_addr), table + PCIE_ATR_TRSL_ADDR_LSB_OFFSET);
- 		writel_relaxed(upper_32_bits(pci_addr), table + PCIE_ATR_TRSL_ADDR_MSB_OFFSET);
-@@ -375,9 +378,11 @@ static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
- 		(*num)++;
- 	}
- 
--	if (remaining)
--		dev_warn(pcie->dev, "not enough translate table for addr: %#llx, limited to [%d]\n",
-+	if (remaining) {
-+		dev_err(pcie->dev, "not enough translate table for addr: %#llx, limited to [%d]\n",
- 			 (unsigned long long)cpu_addr, PCIE_MAX_TRANS_TABLES);
-+		return -ENOMEM;
-+	}
- 
- 	return 0;
- }
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
+ 		afe->preallocate_buffers = true;
 -- 
 2.53.0
 
