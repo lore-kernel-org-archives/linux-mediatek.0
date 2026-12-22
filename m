@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A088A606A339
-	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 16:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED00606A686
+	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 16:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vViCUDtG;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRme+amG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jl7Kk0sh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bi5MvdS5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ogca4tbRctcqcDu9SbjZ31/+HwH6wce2UV7urabHqI0=; b=vViCUDtGDtMcJl
-	WNYF90XNSAsK23hI+QeGv4CSMEWaNgt/46XjXVqpzffyaTiWUb9+haOdcSPpnxT3K3ToZC1XjPN6Z
-	kiZGoKwOwrUQ6Np/LcyRFIPL27gnUJmfyj8uV4/34tnUM+CjDZxPjQ9CoXkXkMh2VeagBMRO2s+cM
-	md6AvlMTJTVETXcbR1aY2JQLfwdV4R5MLBcyVsnoUeFYcGVEAE+8FHWq/7W5jM4VgrGNZsCaCF3vM
-	I6K8sFcWvjjfC7525Ls+e/1Wulb+Ecx/3pLJXZu+EwQiZnDi3/FM391O873ZOifADP2t/m5zama6n
-	HJtoMRK9vsgBnJYNPKkQ==;
+	List-Owner; bh=O9vHUQWouopqqZxORgubTX8nCsn0ubLPm8o1MiKi3Ek=; b=Jl7Kk0sh7fiRds
+	sxv8TQXPvR52O/lPJ1DBEDgagFdyYFuTdG82CSXLeCD6X9Y55auDKGvMcZ4WrUvVXF+HqI8cgj0Za
+	sqfguBMydQ3u/H8ONoNC35PusP9QNyj2/AtwpM45Ks2ReVk4YKWVsZadsfylX8ii0HaSzwakz1Ac9
+	u+mglFfL7vz/WnZIdJhpqTkoKqi3a1UMK0YBGQvfAoUfHqTpbPu63050gv9H/BPCCfPC8TuP9EQWl
+	7cn/rXjUoH087tg/NOjaLqxqWo+ozSACKcWVd8jJiO2cbctamKbM7u+EcYT7N8wjj99ky/VjbUvtv
+	GCFe8IUo05p8SsvuJsfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2Zn-0000000B21G-1Lla;
-	Tue, 22 Dec 2026 16:18:59 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xg2Zt-0000000B28E-1FS1;
+	Tue, 22 Dec 2026 16:19:05 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2ZT-0000000B1kc-3Nhe
+	id 1xg2Zg-0000000B1uS-0daL
 	for linux-mediatek@lists.infradead.org;
-	Tue, 22 Dec 2026 16:18:41 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so9140285e9.1
-        for <linux-mediatek@lists.infradead.org>; Tue, 22 Dec 2026 08:18:39 -0800 (PST)
+	Tue, 22 Dec 2026 16:18:53 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso597591f8f.2
+        for <linux-mediatek@lists.infradead.org>; Tue, 22 Dec 2026 08:18:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797956318; x=1798561118; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797956330; x=1798561130; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ogca4tbRctcqcDu9SbjZ31/+HwH6wce2UV7urabHqI0=;
-        b=zRme+amG5RENVwjruYKBsZpS/hSKLr0Zlg+JJh5c/j/UXnImX/5DTXLV+FSTeW8vEV
-         sjDeDFR89VVaKOFK/u6xCo6Xon1DF8kutfFxnWf3KvT1baQ3oqCcNVdZQ6NCC6MX5/Y+
-         JyY69NYlXDtlXEgi5mC1L7vQi6ZFnmdYWACPwrS73c/f3kCihA2VOF9z/aDcFwxbHyp0
-         fYwhjP2p1N8O/mlZhv5WD58TiyaPE99bJFd0ngQX0hFKfI0PdlRz/2CvJvw6pCB3J7Hh
-         CImYSd0t2ODVD4CsaZlrsinBPJB4iUDc86oArpYxS367mRhRyHwT+cbiqHBpBDm8Ss2e
-         t2Hg==
+        bh=O9vHUQWouopqqZxORgubTX8nCsn0ubLPm8o1MiKi3Ek=;
+        b=Bi5MvdS5Tn9jX0a3qSwFiOe2NJVuV7MCmJg+Wkm0VzpXK8xF3hFkM1xRil5yqB6Uby
+         IwGSeXoQbzCKv0RRyln+LN/kO36TMySBwQO+mNeFjSOTQoOfduRio44D1L1QDmfMAwyO
+         YhJMkuSFGvj+hjYsODxiI06Qabrd7z16bh5xVXzg7dFDKMYod7uPnc8i8fqd1EnDipxd
+         OLUAjIAUmIGlcBptkD/Uwcg9JW886CCIsFCzlBsR9UzpZn06Yj3qo2cSvdOQ8CpDOe+W
+         HI27a6EXH7T5VrflG4jL6RPQZTtzDEo9jG3tQJsOm+Tp+wx3XfhOxb1Dj94NH4j710QY
+         Ksrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956318; x=1798561118;
+        d=1e100.net; s=20260707; t=1797956330; x=1798561130;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ogca4tbRctcqcDu9SbjZ31/+HwH6wce2UV7urabHqI0=;
-        b=KZQwHMY7V7NXaaeXXOkhxmHjeJKR3V0Y0T+vESJW/pHcz4O+gzgJ8iQYu8GOrW17v/
-         5XeKilP2hgTxez721cep8RDmB+Y+urx7HBD0kbTFfvYR7jk+EZV3zyAct1NFAu4ogXWX
-         n9VJNzTVA9d7BfqBTBj0/cjxnZBvr6ivmbfcdroq7xiFl9kByOY0G6cnAD7Oc2UyR8XT
-         a5q1Sy9b6xKfi5b45aSmjQUNWoukJvCRGnAF+jKR3g2iCHO5Kel0eVxhmvYRNOgso3+j
-         xVkh6gKvm9eoALWFlKjAuHyfXtc12HHKB2butamSakfKzBxO/YgY8NhAPC4q79lC0ZJF
-         CqQA==
-X-Forwarded-Encrypted: i=1; AL+hErFixmf7+5zHLiDOmgf9VZVafIF8WOLojyhkBbyLG2tNTlCP5eI3hPmHzbbEWto9l3pvJ+o3RIgcZHMUJK4RVw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFSw+WWJfLqsEpVD0CuS5Q/T21qzF8nQnpryNCz/WniZrEQKued
-	77DtFwEAUpYu/0W7esDUruSusYoW410mobxPyFsDX/1/hYprxWa5ygXk
-X-Gm-Gg: AZFdTZexy2t8j4XW8GQ6Te4uBtfLOO8Trcdpnne1xg1i4Jldf39Iy/D7zK/ouqBQdgM
-	jZAry9K08nxi3eqbSo8wu0tSGSgIfdlIANQaPUONCQUwQpvgJV1b9x2Gsom5WNg+1kjFRew9b/z
-	9ImF3rhTSinZynmtHIzjqlhjjBRZZbMnlXjQ8AFCTX4v9Iu8T8YTVmdW5wrnBstCu1ffcQK1AL9
-	2l6LaY6zKEwSj0NwcoGS9gQMSbIWW18j+g/6PGAs1gqFmTJN/bgNRuvLKeUFhm/YL+hD1vhRMLV
-	7PPPSQrBpIGTQePLU5DjYyZMzJeAwTcflg+ZLwxeLDByCoyz85y26ec/xwctL7tTqCuHKNiu9G3
-	jvjxvziRr+jyq7a9KMxOFDK2j5TtRNoSlW+OeHC8EkbTl/sQd6+d01Lau1Q2lPmbGfKAKppjBck
-	COAOh0IPclyCit2t8bNmXSFAV48kxFvOcwE7TbvVxSHvVraHm1c8KFkzRRdLL9IyaXRWQmu/Mny
-	kk1x8BsS/IGTda0M8nGBk+qQrCk7sDvmpBEkmFh7nk3ooc3dQYGpSBRVeujwVOVTqQ1vAdv8Wqe
-	ucdiA+NPvSUOtiJtXr+tuIEJ/RhMv+V4CPkevsPZZBB1l1YwxY70gQPb9Rr5+lY8qTXsyguvhVb
-	bFu7c49WatKNZfkbaKx3Vtdh3
-X-Received: by 2002:a05:600c:8715:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bdcf8be67fmr47466585e9.29.1797956317723;
-        Tue, 22 Dec 2026 08:18:37 -0800 (PST)
+        bh=O9vHUQWouopqqZxORgubTX8nCsn0ubLPm8o1MiKi3Ek=;
+        b=S9eLByH/Tkx4Dd98dg5ueT0VB5oiQpi9CJjV1nvp+SkkDESzxIGUfIpfEfSVBcgmZU
+         yHzYjet3JgqunSriqPtU4taY8fXpG5+eygUhoIOokM5iXXqw5QG4yyLtKwf2VhoXxm7D
+         dxMUaku+MmwnpMyeVQH+24z5pzxxm53HZqToXT/S/q5k9SioFwPsV3d1TSPEcP9LCqgq
+         lTchK9ocArAmK585fQmIXysFMebbHIBflPapTj3Hc3zBS4ukK7uySntFN8mCLNjn5Fae
+         fv9UPYlxBhw2UegpCccLmXCquJoGFV4t3yYnTZWCTbMU47fm2Rl6JgchjYW72+oRLf06
+         HlpA==
+X-Forwarded-Encrypted: i=1; AL+hErFEHst1kGI3G6xAJ/W8psRJjf2JZZW8raPMxTA+wwRxaxGM0BlhJ4eLap5QTITVBtKfrvwVQxWoA3zMQrxbcQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uG1iFMN0n5Z81krPW3rcM5bm25KqiSDdsxzDeQKCr1hdAuKKKSb
+	ZGO9w+ubLyyGkEs8k9kAUVeGkGpQHt0cnan1kwEPsLtLzHfaOh949UJ7
+X-Gm-Gg: AZFdTZeh0F6Df6eze3sZrYhRiBuI5tkhTKkyb2IoDeY1K3GQqww7D4Hk5YEGpnUBVD3
+	nBH66QfwSPrOD2W1vV0mQrv7ZtggXwG7A+NI2FhNaX4wi6YW4mflRS+NWuLwbT7mPlQ5JHdslRR
+	LzKBiC+akNBHlL9foI2YmiAS+BODUhr0bHLY+A8qHIA15mFUeoKi45TLYOpaDLzLqR5eX4u/SWj
+	h77ELYf3z92TCY7sFU73DP3bmJJ3ZpqQeQKnP+Xk9CB3nkl8doJQLpbrCF72MTJpJBGl+AfWh7D
+	whP4qs7H+r73q6rsF5Ygjo6oGiv1F68DXDjXc9IzJua10J1D1LUFRxnjs57J0FnRSQbxVrdk3Sl
+	z43jrLUY5gttkFe/iBIAurs0R5dDSWN38Oy7953iml19ceU4xSq4FhyNFOGYIgQyGYU6Kx2xvBY
+	uCZtrvKueLIvslS4t2c/9QP0COfzUch4/l2hAXDPXJCmMA5TrVRr6fZ0lLMGY2Vmau5lHAXdTNw
+	rF3TpxB2so/U6PuMt/zShH2ACQ4JL+530Y76HlU8PIY4yHjy7JmScVDHxKt0n6flihKFQet7VPU
+	1WJrnNfryBIwhhfNbY86ONjUjey9ZvYnCeJt04qJGP75JFPusUDIbmlegw4RmQ1VRlvnXswxoEv
+	7jCsfwyQfs89tCGgJDDnS4leK
+X-Received: by 2002:a05:6000:1889:b0:4a6:60b2:afed with SMTP id ffacd0b85a97d-4f0066a8a8amr4776356f8f.11.1797956330445;
+        Tue, 22 Dec 2026 08:18:50 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain ([109.52.225.136])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.18.32
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.18.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:18:37 -0800 (PST)
+        Tue, 22 Dec 2026 08:18:50 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Tue, 22 Dec 2026 17:18:01 +0100
-Subject: [PATCH net-next v27 05/15] net: phylink: make phylink_validate
- state locked
+Date: Tue, 22 Dec 2026 17:18:03 +0100
+Subject: [PATCH net-next v27 07/15] net: sfp: support deferred module
+ insertion
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phylink-generic-pcs-v27-5-b8ad23a7bcc1@gmail.com>
+Message-Id: <20261222-phylink-generic-pcs-v27-7-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
 In-Reply-To: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
 To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
@@ -102,20 +102,20 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Christian Marangi <ansuelsmth@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16110; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=H/N1M6TCb3zyvUXn/B8QrtGfp4Oy7sVTlvsa8XNIUNA=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrKqLATQ1YUhlVgknHHI3DbJgNaIzKQfvUoZ5bE
- EThbdSzxIGJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCayqiwAAKCRCsAB0Jrb/q
- 14V1B/9Ku2yRRSqpg5ZktuXE+v9+7U6Fq+V2/spwlQv0cHpvxpleWHfzGpDfUvfgkGMeVUwEL9V
- tjOcdcJUsWsc71aCG3NNehWMNIp4R2nzlN+omAfjWLEeXxfPuxmWazRWFylZJTrkKZcZcqsFu3y
- qOpMmY8g6QpfTGEw9JD/kNdGhtexxIMspuPYoG2KDu2+xCXkah2S88SAhl9PtKoayRk3RsNTcKs
- OdixANOaM1HTVZ8JogCf5LX06bguGMmWG9wZC9COizF1Bxwop7hTwYdC8H0L46lnASiOGXa52j6
- shwYw8ZiILknIyGODHWR0oQYPUjJtbLgnc5kE6uaoy4NQKxU
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6105; i=ansuelsmth@gmail.com;
+ h=from:subject:message-id; bh=IpRI5xtKm6z8dPfIUrucczUi0e8d4S4CS00V3PrOkPk=;
+ b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrKqLBQis1Maam5v1+7E1B/0Rhxe/c4xUZ8paD8
+ yiWUpRK+GeJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCayqiwQAKCRCsAB0Jrb/q
+ 16BTB/4tuu8yuWbjDYTRxr4JpiR4DfQvh3i/NTSaTvB2WJ9PUsvxIwF3kMV55w68SxPWgyv0TP2
+ LrHG8qVADBIv47LrYMoETf1Xsadphfbw1kNU7a3UJAr9CiTI3KriB/ow+D5j4mf8XDLDGk+8D0d
+ FSBHZQ2ES1yJEFjqqu7gBOCNS5K2bnOJKX++PnwyAwJ3o+9+ZHzBmN82J/Oldpykmkoj6AJd6bd
+ GC8sRGS+FD3BvUHDuy4roS0+64JQxq4FR5MVr7Wn6PqXSAknTH+nxTj6Mu8rZ5bqDK3pPJRRb7s
+ S2DvWoqfnCzJn74HI5fh3CZ23fUq+AJpqhzjIy9tcjTnm3co
 X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
  fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_081840_002155_E24440D2 
-X-CRM114-Status: GOOD (  27.14  )
+X-CRM114-CacheID: sfid-20261222_081852_248875_4D9279A2 
+X-CRM114-Status: GOOD (  22.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -135,473 +135,163 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for support for PCS release and late attach, rework the
-phylink validation functions to run under the state mutex.
+Add support for deferring SFP module insertion when the upstream
+device needs a dependency that is not yet available. If module_insert()
+returns -EAGAIN, keep the module in SFP_MOD_WAITDEV with its transmitter
+disabled. Other insertion errors still move the module to SFP_MOD_ERROR.
 
-The PCS notifier can recalculate supported interfaces and capabilities
-while phylink_create() or interface mode validation is running. Validation
-can then see inconsistent state.
+Add sfp_upstream_retry_module() to let the upstream retry insertion
+once the dependency becomes available. A successful retry continues
+through the normal module power and link startup sequence.
 
-To handle this, make phylink_validate() and phylink_validate_mask() take
-the phylink state mutex. Add __phylink_validate() and
-__phylink_validate_mask() for callers that already hold the mutex, and add
-lockdep assertions to the inner validation functions.
-
-Update phylink_update_mac_pause_capabilities() to use __phylink_validate()
-since it already holds the state mutex.
-
-Take the state mutex when querying PCS in-band capabilities and when
-applying the initial major configuration.
-
-When validating an attached PHY, take the PHY mutex before the state
-mutex and call __phylink_validate_phy(). Add __phy_get_rate_matching()
-in phy-internal.h for callers that already hold the PHY mutex.
-phy_get_rate_matching() takes that mutex before calling the same helper.
+This is needed by phylink when an optical SFP is inserted before the
+PCS provider for its host interface registers.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/phy-internal.h |  22 ++++
- drivers/net/phy/phy.c          |  11 +-
- drivers/net/phy/phylink.c      | 238 +++++++++++++++++++++++++----------------
- 3 files changed, 175 insertions(+), 96 deletions(-)
+ drivers/net/phy/sfp-bus.c | 16 ++++++++++++++++
+ drivers/net/phy/sfp.c     | 17 +++++++++++++++++
+ drivers/net/phy/sfp.h     |  1 +
+ include/linux/sfp.h       | 10 ++++++++--
+ 4 files changed, 42 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/phy-internal.h b/drivers/net/phy/phy-internal.h
-new file mode 100644
-index 000000000000..56d87495e1f0
---- /dev/null
-+++ b/drivers/net/phy/phy-internal.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#ifndef __PHY_INTERNAL_H
-+#define __PHY_INTERNAL_H
-+
-+#include <linux/lockdep.h>
-+#include <linux/phy.h>
-+
-+static inline int __phy_get_rate_matching(struct phy_device *phydev,
-+					  phy_interface_t iface)
+diff --git a/drivers/net/phy/sfp-bus.c b/drivers/net/phy/sfp-bus.c
+index 8679d27bf1ba..66ac02f91bc0 100644
+--- a/drivers/net/phy/sfp-bus.c
++++ b/drivers/net/phy/sfp-bus.c
+@@ -563,6 +563,22 @@ void sfp_upstream_stop(struct sfp_bus *bus)
+ }
+ EXPORT_SYMBOL_GPL(sfp_upstream_stop);
+ 
++/**
++ * sfp_upstream_retry_module() - Retry deferred module insertion
++ * @bus: a pointer to the &struct sfp_bus for the module
++ *
++ * Ask the socket to retry insertion of a module whose upstream
++ * module_insert() callback returned -EAGAIN. Call with RTNL held.
++ */
++void sfp_upstream_retry_module(struct sfp_bus *bus)
 +{
-+	int ret = RATE_MATCH_NONE;
++	ASSERT_RTNL();
 +
-+	lockdep_assert_held(&phydev->lock);
++	if (bus->registered && bus->socket_ops->retry_module)
++		bus->socket_ops->retry_module(bus->sfp);
++}
++EXPORT_SYMBOL_GPL(sfp_upstream_retry_module);
 +
-+	if (phydev->drv->get_rate_matching)
-+		return phydev->drv->get_rate_matching(phydev, iface);
+ static void sfp_upstream_clear(struct sfp_bus *bus)
+ {
+ 	bus->upstream_ops = NULL;
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index b667cf4db1b3..1a5504ba86e9 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -43,6 +43,7 @@ enum {
+ 	SFP_E_DEV_DETACH,
+ 	SFP_E_DEV_DOWN,
+ 	SFP_E_DEV_UP,
++	SFP_E_UPSTREAM_RETRY,
+ 	SFP_E_TX_FAULT,
+ 	SFP_E_TX_CLEAR,
+ 	SFP_E_LOS_HIGH,
+@@ -111,6 +112,7 @@ static const char * const event_strings[] = {
+ 	[SFP_E_DEV_DETACH] = "dev_detach",
+ 	[SFP_E_DEV_DOWN] = "dev_down",
+ 	[SFP_E_DEV_UP] = "dev_up",
++	[SFP_E_UPSTREAM_RETRY] = "upstream_retry",
+ 	[SFP_E_TX_FAULT] = "tx_fault",
+ 	[SFP_E_TX_CLEAR] = "tx_clear",
+ 	[SFP_E_LOS_HIGH] = "los_high",
+@@ -2841,6 +2843,10 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
+ 		sfp_sm_mod_next(sfp, SFP_MOD_WAITDEV, 0);
+ 		fallthrough;
+ 	case SFP_MOD_WAITDEV:
++		if (event != SFP_E_TIMEOUT && event != SFP_E_DEV_ATTACH &&
++		    event != SFP_E_UPSTREAM_RETRY)
++			break;
 +
-+	return ret;
+ 		/* Ensure that the device is attached before proceeding */
+ 		if (sfp->sm_dev_state < SFP_DEV_DOWN)
+ 			break;
+@@ -2848,6 +2854,8 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
+ 		/* Report the module insertion to the upstream device */
+ 		err = sfp_module_insert(sfp->sfp_bus, &sfp->id,
+ 					sfp->quirk);
++		if (err == -EAGAIN)
++			break;
+ 		if (err < 0) {
+ 			sfp_sm_mod_next(sfp, SFP_MOD_ERROR, 0);
+ 			break;
+@@ -3109,6 +3117,14 @@ static void sfp_stop(struct sfp *sfp)
+ 	sfp_sm_event(sfp, SFP_E_DEV_DOWN);
+ }
+ 
++static void sfp_retry_module(struct sfp *sfp)
++{
++	mutex_lock(&sfp->sm_mutex);
++	if (sfp->sm_mod_state == SFP_MOD_WAITDEV)
++		__sfp_sm_event(sfp, SFP_E_UPSTREAM_RETRY);
++	mutex_unlock(&sfp->sm_mutex);
 +}
 +
-+#endif /* __PHY_INTERNAL_H */
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 079c53516f42..a6d6a7c1a96d 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -38,6 +38,7 @@
- 
- #include "phylib-internal.h"
- #include "phy-caps.h"
-+#include "phy-internal.h"
- 
- #define PHY_STATE_TIME	HZ
- 
-@@ -146,13 +147,11 @@ EXPORT_SYMBOL(phy_print_status);
- int phy_get_rate_matching(struct phy_device *phydev,
- 			  phy_interface_t iface)
+ static void sfp_set_signal_rate(struct sfp *sfp, unsigned int rate_kbd)
  {
--	int ret = RATE_MATCH_NONE;
-+	int ret;
- 
--	if (phydev->drv->get_rate_matching) {
--		mutex_lock(&phydev->lock);
--		ret = phydev->drv->get_rate_matching(phydev, iface);
--		mutex_unlock(&phydev->lock);
--	}
-+	mutex_lock(&phydev->lock);
-+	ret = __phy_get_rate_matching(phydev, iface);
-+	mutex_unlock(&phydev->lock);
- 
- 	return ret;
- }
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index a2c0a1d177dc..7aa980a05b0a 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -9,6 +9,7 @@
- #include <linux/ethtool.h>
- #include <linux/export.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/lockdep.h>
- #include <linux/netdevice.h>
- #include <linux/of.h>
- #include <linux/of_mdio.h>
-@@ -24,6 +25,7 @@
- #include <linux/workqueue.h>
- 
- #include "phy-caps.h"
-+#include "phy-internal.h"
- #include "sfp.h"
- #include "swphy.h"
- 
-@@ -581,6 +583,8 @@ static int phylink_validate_mac_and_pcs(struct phylink *pl,
- 	struct phylink_pcs *pcs;
- 	int ret;
- 
-+	lockdep_assert_held(&pl->state_mutex);
-+
- 	pcs = phylink_select_pcs(pl, state->interface);
- 	if (IS_ERR(pcs))
- 		return PTR_ERR(pcs);
-@@ -641,13 +645,15 @@ static void phylink_validate_one(struct phylink *pl, struct phy_device *phy,
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(tmp_supported);
- 	struct phylink_link_state tmp_state;
- 
-+	lockdep_assert_held(&pl->state_mutex);
-+
- 	linkmode_copy(tmp_supported, supported);
- 
- 	tmp_state = *state;
- 	tmp_state.interface = interface;
- 
- 	if (phy)
--		tmp_state.rate_matching = phy_get_rate_matching(phy, interface);
-+		tmp_state.rate_matching = __phy_get_rate_matching(phy, interface);
- 
- 	if (!phylink_validate_mac_and_pcs(pl, tmp_supported, &tmp_state)) {
- 		phylink_dbg(pl, " interface %u (%s) rate match %s supports %*pbl\n",
-@@ -661,15 +667,17 @@ static void phylink_validate_one(struct phylink *pl, struct phy_device *phy,
- 	}
- }
- 
--static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
--				 unsigned long *supported,
--				 struct phylink_link_state *state,
--				 const unsigned long *interfaces)
-+static int __phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
-+				   unsigned long *supported,
-+				   struct phylink_link_state *state,
-+				   const unsigned long *interfaces)
+ 	unsigned int set;
+@@ -3207,6 +3223,7 @@ static const struct sfp_socket_ops sfp_module_ops = {
+ 	.detach = sfp_detach,
+ 	.start = sfp_start,
+ 	.stop = sfp_stop,
++	.retry_module = sfp_retry_module,
+ 	.set_signal_rate = sfp_set_signal_rate,
+ 	.module_info = sfp_module_info,
+ 	.module_eeprom = sfp_module_eeprom,
+diff --git a/drivers/net/phy/sfp.h b/drivers/net/phy/sfp.h
+index 19fe29d844a1..de0b89f6fbca 100644
+--- a/drivers/net/phy/sfp.h
++++ b/drivers/net/phy/sfp.h
+@@ -20,6 +20,7 @@ struct sfp_socket_ops {
+ 	void (*detach)(struct sfp *sfp);
+ 	void (*start)(struct sfp *sfp);
+ 	void (*stop)(struct sfp *sfp);
++	void (*retry_module)(struct sfp *sfp);
+ 	void (*set_signal_rate)(struct sfp *sfp, unsigned int rate_kbd);
+ 	int (*module_info)(struct sfp *sfp, struct ethtool_modinfo *modinfo);
+ 	int (*module_eeprom)(struct sfp *sfp, struct ethtool_eeprom *ee,
+diff --git a/include/linux/sfp.h b/include/linux/sfp.h
+index 5c71945a5e4d..7fd4ebf1c74f 100644
+--- a/include/linux/sfp.h
++++ b/include/linux/sfp.h
+@@ -550,8 +550,9 @@ struct sfp_module_caps {
+  * @detach: called when the sfp socket driver is unbound from the upstream
+  *   (mandatory).
+  * @module_insert: called after a module has been detected to determine
+- *   whether the module is supported for the upstream device.
+- * @module_remove: called after the module has been removed.
++ *   whether the module is supported for the upstream device. Return
++ *   -EAGAIN to defer insertion until sfp_upstream_retry_module() is called.
++ * @module_remove: called after a successfully inserted module is removed.
+  * @module_start: called after the PHY probe step
+  * @module_stop: called before the PHY is removed
+  * @link_down: called when the link is non-operational for whatever
+@@ -588,6 +589,7 @@ int sfp_get_module_eeprom_by_page(struct sfp_bus *bus,
+ 				  struct netlink_ext_ack *extack);
+ void sfp_upstream_start(struct sfp_bus *bus);
+ void sfp_upstream_stop(struct sfp_bus *bus);
++void sfp_upstream_retry_module(struct sfp_bus *bus);
+ void sfp_upstream_set_signal_rate(struct sfp_bus *bus, unsigned int rate_kbd);
+ void sfp_bus_put(struct sfp_bus *bus);
+ struct sfp_bus *sfp_bus_find_fwnode(const struct fwnode_handle *fwnode);
+@@ -635,6 +637,10 @@ static inline void sfp_upstream_stop(struct sfp_bus *bus)
  {
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(all_adv) = { 0, };
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(all_s) = { 0, };
- 	int interface;
- 
-+	lockdep_assert_held(&pl->state_mutex);
-+
- 	for_each_set_bit(interface, interfaces, PHY_INTERFACE_MODE_MAX)
- 		phylink_validate_one(pl, phy, supported, state, interface,
- 				     all_s, all_adv);
-@@ -680,14 +688,30 @@ static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
- 	return phylink_is_empty_linkmode(supported) ? -EINVAL : 0;
  }
  
--static int phylink_validate(struct phylink *pl, unsigned long *supported,
--			    struct phylink_link_state *state)
-+static int phylink_validate_mask(struct phylink *pl,
-+				 unsigned long *supported,
-+				 struct phylink_link_state *state,
-+				 const unsigned long *interfaces)
++static inline void sfp_upstream_retry_module(struct sfp_bus *bus)
 +{
-+	int ret;
-+
-+	mutex_lock(&pl->state_mutex);
-+	ret = __phylink_validate_mask(pl, NULL, supported, state, interfaces);
-+	mutex_unlock(&pl->state_mutex);
-+
-+	return ret;
 +}
 +
-+static int __phylink_validate(struct phylink *pl, unsigned long *supported,
-+			      struct phylink_link_state *state)
+ static inline void sfp_upstream_set_signal_rate(struct sfp_bus *bus,
+ 						unsigned int rate_kbd)
  {
- 	const unsigned long *interfaces = pl->supported_interfaces;
- 
-+	lockdep_assert_held(&pl->state_mutex);
-+
- 	if (state->interface == PHY_INTERFACE_MODE_NA)
--		return phylink_validate_mask(pl, NULL, supported, state,
--					     interfaces);
-+		return __phylink_validate_mask(pl, NULL, supported, state,
-+					       interfaces);
- 
- 	if (!test_bit(state->interface, interfaces))
- 		return -EINVAL;
-@@ -695,6 +719,96 @@ static int phylink_validate(struct phylink *pl, unsigned long *supported,
- 	return phylink_validate_mac_and_pcs(pl, supported, state);
- }
- 
-+static int phylink_validate(struct phylink *pl, unsigned long *supported,
-+			    struct phylink_link_state *state)
-+{
-+	int ret;
-+
-+	mutex_lock(&pl->state_mutex);
-+	ret = __phylink_validate(pl, supported, state);
-+	mutex_unlock(&pl->state_mutex);
-+
-+	return ret;
-+}
-+
-+static int __phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
-+				  unsigned long *supported,
-+				  struct phylink_link_state *state)
-+{
-+	DECLARE_PHY_INTERFACE_MASK(interfaces);
-+
-+	/*
-+	 * If the PHY provides a bitmap of the interfaces it will be using
-+	 * depending on the negotiated media speeds, use this to validate
-+	 * which ethtool link modes can be used.
-+	 */
-+	if (!phy_interface_empty(phy->possible_interfaces)) {
-+		/*
-+		 * We only care about the union of the PHY's interfaces and
-+		 * those which the host supports.
-+		 */
-+		phy_interface_and(interfaces, phy->possible_interfaces,
-+				  pl->supported_interfaces);
-+
-+		if (phy_interface_empty(interfaces)) {
-+			phylink_err(pl, "PHY has no common interfaces\n");
-+			return -EINVAL;
-+		}
-+
-+		if (phy_on_sfp(phy)) {
-+			/*
-+			 * If the PHY is on a SFP, limit the interfaces to
-+			 * those that can be used with a SFP module.
-+			 */
-+			phy_interface_and(interfaces, interfaces,
-+					  phylink_sfp_interfaces);
-+
-+			if (phy_interface_empty(interfaces)) {
-+				phylink_err(pl, "SFP PHY's possible interfaces becomes empty\n");
-+				return -EINVAL;
-+			}
-+		}
-+
-+		phylink_dbg(pl, "PHY %s uses interfaces %*pbl, validating %*pbl\n",
-+			    phydev_name(phy),
-+			    (int)PHY_INTERFACE_MODE_MAX,
-+			    phy->possible_interfaces,
-+			    (int)PHY_INTERFACE_MODE_MAX, interfaces);
-+
-+		return __phylink_validate_mask(pl, phy, supported, state,
-+					      interfaces);
-+	}
-+
-+	phylink_dbg(pl, "PHY %s doesn't supply possible interfaces\n",
-+		    phydev_name(phy));
-+
-+	/*
-+	 * Check whether we would use rate matching for the proposed interface
-+	 * mode.
-+	 */
-+	state->rate_matching = __phy_get_rate_matching(phy, state->interface);
-+
-+	/*
-+	 * Clause 45 PHYs may switch their Serdes lane between, e.g. 10GBASE-R,
-+	 * 5GBASE-R, 2500BASE-X and SGMII if they are not using rate matching.
-+	 * For some interface modes (e.g. RXAUI, XAUI and USXGMII) switching
-+	 * their Serdes is either unnecessary or not reasonable.
-+	 *
-+	 * For these which switch interface modes, we really need to know which
-+	 * interface modes the PHY supports to properly work out which ethtool
-+	 * linkmodes can be supported. For now, as a work-around, we validate
-+	 * against all interface modes, which may lead to more ethtool link
-+	 * modes being advertised than are actually supported.
-+	 */
-+	if (phy->is_c45 && state->rate_matching == RATE_MATCH_NONE &&
-+	    state->interface != PHY_INTERFACE_MODE_RXAUI &&
-+	    state->interface != PHY_INTERFACE_MODE_XAUI &&
-+	    state->interface != PHY_INTERFACE_MODE_USXGMII)
-+		state->interface = PHY_INTERFACE_MODE_NA;
-+
-+	return __phylink_validate(pl, supported, state);
-+}
-+
- static void phylink_fill_fixedlink_supported(unsigned long *supported)
- {
- 	linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, supported);
-@@ -1012,12 +1126,20 @@ static unsigned int phylink_inband_caps(struct phylink *pl,
- 					 phy_interface_t interface)
- {
- 	struct phylink_pcs *pcs;
-+	int ret = 0;
-+
-+	mutex_lock(&pl->state_mutex);
- 
- 	pcs = phylink_select_pcs(pl, interface);
- 	if (IS_ERR_OR_NULL(pcs))
--		return 0;
-+		goto exit;
-+
-+	ret = phylink_pcs_inband_caps(pcs, interface);
- 
--	return phylink_pcs_inband_caps(pcs, interface);
-+exit:
-+	mutex_unlock(&pl->state_mutex);
-+
-+	return ret;
- }
- 
- static void phylink_pcs_poll_stop(struct phylink *pl)
-@@ -1552,7 +1674,9 @@ static void phylink_mac_initial_config(struct phylink *pl, bool force_restart)
- 	phylink_apply_manual_flow(pl, &link_state);
- 	if (phy)
- 		mutex_lock(&phy->lock);
-+	mutex_lock(&pl->state_mutex);
- 	phylink_major_config(pl, force_restart, &link_state);
-+	mutex_unlock(&pl->state_mutex);
- 	if (phy)
- 		mutex_unlock(&phy->lock);
- }
-@@ -2140,7 +2264,7 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
- 	else if (pl->sfp_bus)
- 		linkmode_and(pl->supported, pl->supported, pl->sfp_support);
- 
--	phylink_validate(pl, pl->supported, config);
-+	__phylink_validate(pl, pl->supported, config);
- 
- 	pause_state = config->pause;
- 
-@@ -2161,6 +2285,8 @@ static void phylink_parse_supported_interfaces(struct phylink *pl)
- {
- 	struct phylink_pcs *pcs;
- 
-+	lockdep_assert_held(&pl->state_mutex);
-+
- 	/*
- 	 * A mode supported by the MAC may still require a PCS. Start with
- 	 * the modes that can operate without a dedicated PCS.
-@@ -2313,11 +2439,12 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	if (ret < 0)
- 		goto free_pl;
- 
-+	mutex_lock(&pl->state_mutex);
- 	phylink_parse_supported_interfaces(pl);
--
- 	linkmode_fill(pl->supported);
- 	linkmode_copy(pl->link_config.advertising, pl->supported);
--	phylink_validate(pl, pl->supported, &pl->link_config);
-+	__phylink_validate(pl, pl->supported, &pl->link_config);
-+	mutex_unlock(&pl->state_mutex);
- 
- 	ret = phylink_parse_mode(pl, fwnode);
- 	if (ret < 0)
-@@ -2427,84 +2554,11 @@ static void phylink_phy_change(struct phy_device *phydev, bool up)
- 		    phydev->enable_tx_lpi ? "" : "no");
- }
- 
--static int phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
--				unsigned long *supported,
--				struct phylink_link_state *state)
--{
--	DECLARE_PHY_INTERFACE_MASK(interfaces);
--
--	/* If the PHY provides a bitmap of the interfaces it will be using
--	 * depending on the negotiated media speeds, use this to validate
--	 * which ethtool link modes can be used.
--	 */
--	if (!phy_interface_empty(phy->possible_interfaces)) {
--		/* We only care about the union of the PHY's interfaces and
--		 * those which the host supports.
--		 */
--		phy_interface_and(interfaces, phy->possible_interfaces,
--				  pl->supported_interfaces);
--
--		if (phy_interface_empty(interfaces)) {
--			phylink_err(pl, "PHY has no common interfaces\n");
--			return -EINVAL;
--		}
--
--		if (phy_on_sfp(phy)) {
--			/* If the PHY is on a SFP, limit the interfaces to
--			 * those that can be used with a SFP module.
--			 */
--			phy_interface_and(interfaces, interfaces,
--					  phylink_sfp_interfaces);
--
--			if (phy_interface_empty(interfaces)) {
--				phylink_err(pl, "SFP PHY's possible interfaces becomes empty\n");
--				return -EINVAL;
--			}
--		}
--
--		phylink_dbg(pl, "PHY %s uses interfaces %*pbl, validating %*pbl\n",
--			    phydev_name(phy),
--			    (int)PHY_INTERFACE_MODE_MAX,
--			    phy->possible_interfaces,
--			    (int)PHY_INTERFACE_MODE_MAX, interfaces);
--
--		return phylink_validate_mask(pl, phy, supported, state,
--					     interfaces);
--	}
--
--	phylink_dbg(pl, "PHY %s doesn't supply possible interfaces\n",
--		    phydev_name(phy));
--
--	/* Check whether we would use rate matching for the proposed interface
--	 * mode.
--	 */
--	state->rate_matching = phy_get_rate_matching(phy, state->interface);
--
--	/* Clause 45 PHYs may switch their Serdes lane between, e.g. 10GBASE-R,
--	 * 5GBASE-R, 2500BASE-X and SGMII if they are not using rate matching.
--	 * For some interface modes (e.g. RXAUI, XAUI and USXGMII) switching
--	 * their Serdes is either unnecessary or not reasonable.
--	 *
--	 * For these which switch interface modes, we really need to know which
--	 * interface modes the PHY supports to properly work out which ethtool
--	 * linkmodes can be supported. For now, as a work-around, we validate
--	 * against all interface modes, which may lead to more ethtool link
--	 * modes being advertised than are actually supported.
--	 */
--	if (phy->is_c45 && state->rate_matching == RATE_MATCH_NONE &&
--	    state->interface != PHY_INTERFACE_MODE_RXAUI &&
--	    state->interface != PHY_INTERFACE_MODE_XAUI &&
--	    state->interface != PHY_INTERFACE_MODE_USXGMII)
--		state->interface = PHY_INTERFACE_MODE_NA;
--
--	return phylink_validate(pl, supported, state);
--}
--
- static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 			       phy_interface_t interface)
- {
--	struct phylink_link_state config;
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
-+	struct phylink_link_state config;
- 	char *irq_str;
- 	int ret;
- 
-@@ -2517,12 +2571,16 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
- 	 */
- 	phy_support_asym_pause(phy);
- 
-+	mutex_lock(&phy->lock);
-+	mutex_lock(&pl->state_mutex);
- 	memset(&config, 0, sizeof(config));
- 	linkmode_copy(supported, phy->supported);
- 	linkmode_copy(config.advertising, phy->advertising);
- 	config.interface = interface;
- 
--	ret = phylink_validate_phy(pl, phy, supported, &config);
-+	ret = __phylink_validate_phy(pl, phy, supported, &config);
-+	mutex_unlock(&pl->state_mutex);
-+	mutex_unlock(&phy->lock);
- 	if (ret) {
- 		phylink_warn(pl, "validation of %s with support %*pb and advertisement %*pb failed: %pe\n",
- 			     phy_modes(config.interface),
-@@ -4183,7 +4241,7 @@ static int phylink_sfp_config_optical(struct phylink *pl)
- 	/* For all the interfaces that are supported, reduce the sfp_support
- 	 * mask to only those link modes that can be supported.
- 	 */
--	ret = phylink_validate_mask(pl, NULL, pl->sfp_support, &config,
-+	ret = phylink_validate_mask(pl, pl->sfp_support, &config,
- 				    pl->sfp_interfaces);
- 	if (ret) {
- 		phylink_err(pl, "unsupported SFP module: validation with support %*pb failed\n",
 
 -- 
 2.55.0
