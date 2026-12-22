@@ -2,138 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3CF606A680
-	for <linux-mediatek@archiver.kernel.org>; Mon, 21 Dec 2026 23:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FD5606A31A
+	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 02:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HoG4zyak;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=azqaljj2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gIYOP4/M;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P8jKRvtf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=; b=HoG4zyakhic7qdUQ/zIsIr/8z+
-	y1wU41E42gz3pOUqid4ZHKHSDvbaDnPAwRiyUN1T5Qrs6PRaxH6+FMQRobGeMNPtY+aKetbkfc0XA
-	RaqnwwR1VvFv/NoRhbQZq7Ds0BzMffiKpc6cIIwbzaHD1sKbGEha5FlcvIJR0z9R7nogHf98pXPW9
-	3dt23EuarnxkYoZ84Mrgv2+Uea7bZTvWrHnZRqzt1qDByZIH1JaleLMFdAwPygz1EFrIBto1GsJpF
-	ipBJtUnxegsDsvb0FBusZxlUjDd86yDYLr5JjYf/pHbKWfODowUF64Zp9/vkPjwrBrgL4qxqVFCMw
-	4XHE1WCw==;
+	bh=S/6JG1K43j+doIV9r2miKFbxs9K9LSq+wgTA60aJziY=; b=gIYOP4/MNZT5vN53Nsl5hvWvSb
+	Ph/VYWqboQqR0iFLsld9d9M4m0lPyaYPcfZ4mLi4XM8zrw8yP03Jqs4LtdnWOQibI29xugfuwL6WD
+	V8RW6wlPJ8V5oILK+iFL07qZbj93pFMA5JOYvzMqDmnE8c9yb/lDX2a7crxzX/3rd67uLobdUDIQP
+	WJKdOru4/265Tq1UAFgJO74u5r2aeBUmDUl9foXjRTO86raBUQctNBigMvj9Q6ZG0kCP7MM4IWFmc
+	quFjIJ8hSaSpSxxSTHAD3zZdMjYW6Pien/j/BkB0PMKkwYKu7anKXpGaACV2FRngolOLdcS2shXqc
+	6O1atxjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfn4q-00000009M5W-088A;
-	Mon, 21 Dec 2026 23:46:00 +0000
-Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
+	id 1xfpU8-00000009UJU-1vfy;
+	Tue, 22 Dec 2026 02:20:16 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfn4n-00000009M53-14dB;
-	Mon, 21 Dec 2026 23:45:58 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lJB1EjO3GKDNtAGxgTAoXmEXR+LYWYqta0AaZZNIZ5GRIXlTnIUN+W1JaUCk0u/bK+xjehQ/BoDqO+kfP5JNVV1X+E7LXETEzCkKii0JYnV+Sl8D//ZdQQnjeTqmOKVzB3E2OT/wdDlzrYhUx0QzCG6gMPUERjAjHbbnYydU6rAA+GI22uFVoeVZ2EhZkDfeB9X57aAnt1oIx4gYiLBduO1NDSkJZtBMWAS+pv+ZWY036xSgJPz1q1R/KUZPYsStwDlEIK1ZAMUcx7Fj6HXfvsqMCFzk/ehdr4nx40QzbOneNJLRmJUcKQG3E8h6j5GtfUdhZ85xEO5Eanq9vGWG5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
- b=dzv+rmGOxdMhAsfM6hzyLoLD293FRURZFKMetvdWqdvGwOEmUJBGnPFKVcNC9NrufP3AHdZAVvuHLh9cwjQfhgyPiSzkN4v5u594vL0BWPt0y9TMedGdKZlKReRTNWC81lm1UCVfqOD1FfSo9MZst1TgWRUIzmIBc7pmgVy31mZqXXhalhcg6igK7ljNJa2aYq6MM6MwJnvYZh/tY5FS5nugfBgOcbW+39SBmSQ976sn+IhOI3mEZFiHJOlBTu+CUOrk7KXPqw/k/sq8QluP/cImNI2dZCs+SsE12YOKggLHNlNahTo24FW1Kup03L8XeIrt1Q05baiguroz1eiLnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
- b=azqaljj2etiYTVBpowryg9r3tlnspZA28xH5lHwGceOlvcvXn/4X/uGGYE5det9R7ldmC6uw8mcS/QdpD7FMghJ80GAMSEChqLj107NJMf1heU1yaKFavVGWmbDUMF5Q7jNN/J9yiQy5zG/uYYJrNd/+cdAWZyYC59gbTEZIeDjSfocuYNBONvcjjCOwleHTG/4Qf+lsUOOnuIPJJslfkKilaN1+bjEjUjLkL6B0z15fJykdkFqappQw886da5KspoUaHpy3Ny8sB4GhKaGQ0qgMW2RVpVxBfOF/VKFrY4era8hHJL4/RIOJ3p0AVgB11FU5NU60f+F2luhWsOpwig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by MW6PR12MB8997.namprd12.prod.outlook.com (2603:10b6:303:23e::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 23:45:48 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Mon, 21 Dec 2026
- 23:45:47 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Trevor Wu <trevor.wu@mediatek.com>,
-	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
-	Akari Tsuyukusa <akkun11.open@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] ASoC: mediatek: mt8901: limit the front end formats to the back end codecs
-Date: Mon, 21 Dec 2026 15:45:42 -0800
-Message-ID: <20261221234542.759762-1-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR13CA0199.namprd13.prod.outlook.com
- (2603:10b6:a03:2c3::24) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	id 1xfpU6-00000009UIe-0lOV
+	for linux-mediatek@lists.infradead.org;
+	Tue, 22 Dec 2026 02:20:15 +0000
+X-UUID: 3412600afdae11f1a170bf5142e12a73-20261221
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=S/6JG1K43j+doIV9r2miKFbxs9K9LSq+wgTA60aJziY=;
+	b=P8jKRvtf7ANDh1MmT2L5eFK0XhAIaQih1+hpfxR+SA4Zqs3hBidnc8qFuvx4vPkMdnNWBtJ2uH5B4lxSf/PwPVC2fQBN2HIyuvEopB1cclxHgiRyPYkulHFrLRSiy/AAMpH0tJeeuTXMcmsHU9Ytb1fNjKrwp0waC+dIt/yGQw8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:67e33186-db4d-4dfd-8a25-98049633d5ca,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:9992ced7-0ce3-4f9d-aca4-d3fde8347a08,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3412600afdae11f1a170bf5142e12a73-20261221
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw02.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 417877771; Mon, 21 Dec 2026 19:20:06 -0700
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 10:20:04 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 10:20:04 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Evan-ym.Li@mediatek.com>, <jb.tsai@mediatek.com>,
+	Evan <evan-ym.li@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
+Subject: [PATCH] wifi: mt76: cancel CSA timer and work on interface removal
+Date: Tue, 22 Dec 2026 10:20:03 +0800
+Message-ID: <20261222022003.428005-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|MW6PR12MB8997:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|18002099003|261026140227099003|10067099003|261102123227099003|261009223027099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|56012099006|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: AnaDscYWq84BW9FvNM9tGqbmJwvA+cyscqjQR4YtUlTL8kC1R454d0Mz7txBnVHtTw07rQBimUAyvOojdEFKe2kHLbxKyzoK/bG1mzjBPkmag5soZ3p8LV9IyQWG8caANPq5nWPQVLV2+kILKnnM1ow7lsIcabA2m3fXNVCEwhN9sKDF6TugbNEiO6qZslsqksaJ26P4bTXG7V7cXWIJIWc3zw5rhmyzD6X1kZ3nSR9KcnJaY5jzZkeiLffqH6vf4MVl4bv3Ajqu/0ifNSMXli9wrXQxEcb6Gf/Z7lRZmJa/crp+/QjJLEdQHxBoWch0viImSVVTOS+Hah7gNxIQ6z2Yk6+VMbSFQCxELMJTSmLrPffF3/cgIDVaH4HxkEx8h8zAAfVBTcfKC/V4dgLiV6YaP59TlBrXa1DNfREGWjK1eCS5YitGa+4Th/PHlct6BGuCv5Ff3etqPD7EWM881Qx2Qykiej5zgwVLJq5K6rjPsHkXgxxT6jBtv+epM3Fys4/JQOXRIElpucgwNNTECfdzYjPnYD5xyRwXYuc2svGtBOxuGmpY2wNB+4IcshNep8xz7uyeRWiXMusEvekFETpKCIl+XE/KjVfO3l9ppKeH1jKsAWVsfz+xRmvIKNrSsoO+T0f46yaZaMsM8TJsf774NS9uMdAz/3OWU5fCR0s=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(18002099003)(261026140227099003)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?o8iMjUAWkFoJgbe0w/lSY0MR5w+by2+9B942OIeoWUM+K+P4bk/4iXtehENi?=
- =?us-ascii?Q?9H0YVzBcPDya30pFv3t0B3SGFtJcLp4kxtAqWZ36m7ewZZfU70FdOZbqd2Nt?=
- =?us-ascii?Q?r5fEuShk7HrGKc24u2hII7bxPhgd20GYE88ACB4lStb+nO8v+SVQ7er+KuLr?=
- =?us-ascii?Q?KrGlVhYUKus9yrsQWv2glRwIv8g/yPWbLyfkfH+BORmr4h4tEZDtybSnf285?=
- =?us-ascii?Q?rqIPOWKxaqk/cMUELcOXWMVN5DywD1in0QEv1iAUrTIDJNa9b3eFEkKb62Ty?=
- =?us-ascii?Q?AbTDqPv96wZa/l88hLlxtQM43fEmgpDcT3jtz6RYe8qF+lGZ9wr7Sf65IdI1?=
- =?us-ascii?Q?2GCRd6vRcBYViUbd5oFo70VsUUCkw82HZ1F4Wq/0sRio+468wM+/5CAFMT2r?=
- =?us-ascii?Q?QMNkIooP16RVIUxzJThHJeuMygg1hPYEn/Y8oH89hBJSuaw4p6nUe4hKiTPY?=
- =?us-ascii?Q?VBFGTjsxdiAWSjctdiUwHtV0NX1e2n1+p8KzNFCZdxxxtimfxzxE3NskfK93?=
- =?us-ascii?Q?fLwQ6UBUrPrHwV+vXQKPQE6y7vy4Qjy2P0zwCkiKyNaYC7ZdJeJotG21xYIl?=
- =?us-ascii?Q?P94I6Jab+Aa74ys6935VtWrLFiKvxTFyyj2+9vqDoolPYiThvNZaFZxQME06?=
- =?us-ascii?Q?SDU404MK8L5OtcB3wHaLRcWujlYoX4eR6v3FSb3Qr0L97aIcIdRK8CmuJeGX?=
- =?us-ascii?Q?h+zHB2FWe/9mehs00UajBDduTnoNzikmIKsdnTezglBlW17iNQ8vgGBSvXJ6?=
- =?us-ascii?Q?0GHnQtq08nscsHF1HrMm/Yz5ccxqqiiatjndPpV3PW5XMZWnUAyX8mQITTCx?=
- =?us-ascii?Q?ImlRAlId/nsyuwjBLF3G7ywi03x86Nigx1OdG4/9VGIkFab6HAtaJvEaqnX0?=
- =?us-ascii?Q?/5yHGkzHehbQoTiCyWcvtepMMsatRASZmIHXlpsflnX5btIN7Kkuchu4Ha1n?=
- =?us-ascii?Q?EI1YQhsC1XGav8JhfL0hSk7N3/FsMm1CutieInd7SiV4kI2kACDbMYwbzhZ9?=
- =?us-ascii?Q?Vaf/VblYpvhiJHaCWtliy62p3NWjUSA1nWQ2HcT1Au9ffRR0sYT0uZoF/r8L?=
- =?us-ascii?Q?LyNrqZzNQVtmsfLYeLfBTOE3JUUfsxC1kwfSg00dNrsAkIe3bEKchh941hgP?=
- =?us-ascii?Q?3R2G5F2hQz5TS6QAVLT0UGyssoj+Y/uJPSAGb/7PQ9bWjz6/9Txaukds7Mzg?=
- =?us-ascii?Q?sZMoD0XuSPIoL5np6Mib1PtN9rTsZQwlkCTH5Or22GeTJdy+z6jhU3opopjd?=
- =?us-ascii?Q?jRrnI57SPG4Bvi9rJPhuQzciaNPtc5MxmwOroIkVkjhV7RYIZFxNiAzrEQ6w?=
- =?us-ascii?Q?P/BBYkRQckywyWMBJfTorDxjFw35a4KfvwfUqUx2uYK5+g/5qiCdvnSTfbXT?=
- =?us-ascii?Q?yZjB21hjVyIAg1xSkt1krIUVvqJXOcK7aAlvOdQhGlyYKcriFdeaFTrav74o?=
- =?us-ascii?Q?EM3Bj0Qq/fGZ7ZAIRmy8KFUV8sMxl55ihrXZXkzKqVFBJR4nnGGnG3B3aGsL?=
- =?us-ascii?Q?HKAQ1fafFZf+RzGif+3m4MNoeVD0/5+qVr/xEOYJcuNRxHnyQFAHl276c+5p?=
- =?us-ascii?Q?xR2GgaJ9XwTbjVe00uEVoKDhaat9yHbr6AfGTpEJeMOqETeDsysxha4bu4bd?=
- =?us-ascii?Q?jCUJBwGQpTZ3URtXR2Zb8slQ1McemBlM9OXiCYPnFwRb7lOZxXhmgPP0cHDC?=
- =?us-ascii?Q?UtIoP/5JesLZJV08kArxNXhHcJdYqn+ry3cNK03YEo1o8spDeRFic5/cfs8e?=
- =?us-ascii?Q?qW5rxq1Dcg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:45:47.6832
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mCyLN6HvTmI7AGzSyewyWuUjX66NtsfSrtTA2eWNQ3KrfNtnIxenzKN8LyhEHZlM9wPmIHZMfoDSCs+TwyCMiw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8997
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_154557_300938_8FD82CFC 
-X-CRM114-Status: GOOD (  14.58  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261221_182014_244358_6BDB4AEE 
+X-CRM114-Status: UNSURE (   9.86  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,56 +86,66 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AFE front ends offer S16_LE, S24_LE and S32_LE. The codec on the
-SoundWire back end may accept less: the SoundWire DAIs of the CS42L43
-and the playback DAI of the CS35L56 only declare S16_LE and S24_LE.
-Nothing limits the front end to that, so user space can open S32_LE on
-such a board, and PipeWire picks it by default. The stream then starts
-without an error, but the left channel is distorted and the right
-channel is very quiet, on the speakers and on the jack.
+From: Evan <evan-ym.li@mediatek.com>
 
-Set dpcm_merged_format on the front end links, so that the PCM only
-offers the formats of the codecs on the connected back end. S32_LE is
-then refused on those boards. It should stay available where the codecs
-declare it, for example with the RT1320 amplifiers, but that
-combination was not tested.
+Both drivers initialise the per-vif CSA timer and work in add_interface,
+but removal does not drain them. Channel-context unassignment only
+cancels them while csa_active is set, and the callback is disabled for
+firmware without CNM support. A pending timer or queued work can therefore
+outlive removal and access driver private data after mac80211 clears,
+reinitialises or frees it.
 
-Tested on a board with one CS42L43 and four CS35L56, on a downstream
-kernel with the same front end formats and the same machine driver
-logic: before the change S32_LE is offered and plays as described
-above, after it the PCMs offer S16_LE and S24_LE only and S32_LE is
-refused, on both the speaker and the jack PCM.
+Synchronously delete the timer before cancelling its work in both
+interface removal paths. Do this before acquiring the device mutex
+because the work also takes it. Keep the existing CSA abort and
+channel-context cleanup for earlier cancellation.
 
-Fixes: 1113b44d452f ("ASoC: mediatek: mt8901: add SoundWire legacy machine driver")
-Signed-off-by: David Cemin <dcemin@nvidia.com>
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
+Co-developed-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Evan <evan-ym.li@mediatek.com>
 ---
- sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt792x_core.c | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-index 5b57c6bae878..7da488c594e7 100644
---- a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-+++ b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-@@ -197,6 +197,8 @@ static int create_FE_dailinks(struct snd_soc_card *card,
- 		link->num_platforms = 1;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 387e0b898661..155c0cfe626b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -536,6 +536,9 @@ mt7925_remove_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
  
- 		link->dynamic   = 1; /* DPCM front end */
-+		/* only offer the formats that the codecs on the back end accept */
-+		link->dpcm_merged_format = 1;
- 		link->nonatomic = 1; /* same as BE */
- 		link->trigger[0] = SND_SOC_DPCM_TRIGGER_POST;
- 		link->trigger[1] = SND_SOC_DPCM_TRIGGER_POST;
-
-base-commit: 4d035c8bc1f893589a801a206c3821b3893e70f9
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
++
+ 	mt792x_mutex_acquire(dev);
+ 
+ 	if (dev->nan_vif == vif)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+index fc96ea5805c5..87ca1098d9d9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+@@ -325,6 +325,9 @@ void mt792x_remove_interface(struct ieee80211_hw *hw,
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
+ 
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
++
+ 	mt792x_mutex_acquire(dev);
+ 
+ 	mconf = mt792x_link_conf_to_mconf(&vif->bss_conf);
 -- 
-2.56.1
-
+2.45.2
 
