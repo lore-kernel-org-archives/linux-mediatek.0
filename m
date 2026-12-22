@@ -2,157 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88781606A31A
-	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 09:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB175606A333
+	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 09:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cg4CoWm3;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3jbVz05m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k/2japae;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNV8MOKd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=; b=cg4CoWm3d0fCetOsPqAU1F3JAp
-	7BxisHBxI0fI7jvdAWpa3yMZFczdSjQToqJEgVuwsmj+mKZseAnHrNt3uOkzsbFHOHazJusraepz/
-	Dq8mKC07McZTmLBymp9AP8wJOX2fp45xgm/Po+W2r1oeB0QQ1p1t1ng/+4SENP7tPwP4PhK+0Q9fY
-	7+9x88n9Sy30QOdfJXJ/Z8wRPXfm06Mpp3WwO/nrhZYqcXKP3/aqznHShwXxXKYu0RjNAy3zjS2Vj
-	Gps05IgCpsKotNNrxRVefLlqLcbMWwCeNJl/ALLVRMfN1fZZXW8o7jjkICAxEXZZB5PsSTGjLTCUM
-	oHDrVi5w==;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=; b=k/2japaecj65tv02v3+XlvGAv0
+	NfAGmlvxaWlzOJnsra01bLrFZyP1tQXUL0CwBarXI3/QJUAVCHYImvCbzrBEQucFeS4TU2LY5eusL
+	FBnSoEu+hU3qDPdEitucbLUgJD8c6GhcNWigCWPWD0KIFK2a3YootGETIkj9XmkLBn+/9nrEYQHGJ
+	S4UnnQnHAM7XKzj3i1bXFmXhXCCUbmyUTTZUjqWAmsW1KUIu3SWvdFW2NpGUXpAy6n2JSWQhRfpAn
+	GPXAkqpCGMkFpQzbCW0Am9r34kgrcvC5U9Wo4nj5H6y0fiD4+3EOPRCrNYs1Md5aK4AT3lyuGDjQ3
+	RwZ/zuvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwPT-0000000AIsn-087j;
-	Tue, 22 Dec 2026 09:43:55 +0000
-Received: from mail-westusazlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c001::2] helo=SJ2PR03CU001.outbound.protection.outlook.com)
+	id 1xfwTx-0000000AJMK-3vkp;
+	Tue, 22 Dec 2026 09:48:34 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwPP-0000000AIsL-2zRE
-	for linux-mediatek@lists.infradead.org;
-	Tue, 22 Dec 2026 09:43:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xMXO1TTAgsGK4kFBh3tjN4NpFptXZ2jfjZ9yyNZmxVReLPJW3+1YV+10SlIcuHSusHqZ1R2900oLOxSLhbCRKSWomuWxgNcdKzLqbHC2WdaLdb/I50UJgxwHbGDjrgQ/2JSSE3iJfXpwvM3b8T82mLtABOXGojkpw3QD0yWa/5ppIzgn/V+tD5aF4dV/vRLOwrFJrVC5CmzFmKFP6G2kwNzkiWcWtzSiFpoS7KND/rJZEP4O3prVFXjYC0XkWAyJ4I6/DW50U40hV6g3TTKsoKTknLeDKg1xLVlGzl51xriA8HWXbMDqoEQ1ILz1IhiXE6EEUuIkGNwZp7gmVR0mBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=;
- b=i0ZVHRsFhPLpleJFvk2J22xot7yyxpk0El9onu0eqjLde3yQDdKCCy/E2VEzFDjKxp0RKIsbaJTx7LBevwV4aSZYjo31gv6rdLs0qS9b8wwHGEMRMoiXHpx85BgahrAj03bcW4laWqj2STIA+eeJ1WrvdTtAV1z8LD+f0mE7zO8mSOqB2o+CFzRuMB3csyg5e3H7m7G6f7qtoGxeEhQ2R4PZgbngp+0XmeX9aNKxfA0lVc6YnlOf1T2S9ictTHI1qeG/HHj7RaLPztHywVyCrKYvXtjcG7jLAZUl0lrCDPsPtaD+QlfcjWji1hEPtOuJAghX/UdIPg0YPweM92hrUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=;
- b=3jbVz05mN4dGAueDvpdQmHt+tvxggICG0pbZR/Sqn3MTFZeGfSDGYDTxiUjy/+foA/4oQE5o1bpfCUwPQNWmHbcMzZo8Hb2LUVb6ESqHs50jfihsv6SvA89+gOz4JxJdivemq6cFu+FbEKt0XmNi9QFaGuehXb0PTPwpm/4bKL8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- IA3PR12MB499095.namprd12.prod.outlook.com (2603:10b6:208:711::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 09:43:46 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 09:43:46 +0000
-Message-ID: <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-Date: Tue, 22 Dec 2026 03:43:41 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Content-Language: en-US
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- Cristian Pacheco <cristianpacheco@fastmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
- <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
- <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
- <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
- <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com>
- <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BN9PR03CA0484.namprd03.prod.outlook.com
- (2603:10b6:408:130::9) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	id 1xfwTv-0000000AJLi-3bkK;
+	Tue, 22 Dec 2026 09:48:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0D48760108;
+	Tue, 22 Dec 2026 09:48:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE401F000D9;
+	Tue, 22 Dec 2026 09:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797932910;
+	bh=FAxcfHReFvOzp+tx3ge8d4i+knA2I7OGOYoTCGGNtDs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BNV8MOKdpdTmJAq1uZDQeScYJj0LVBfRgEWuHcpAb+87EKpO7POf9nFOeKSyTJ6ys
+	 KeOhCW5HNDfoeNjTaMAu6q6c2+eALyTKWYjNdygOUtXEEK92TibnZJ9O6nEUUKwN0Z
+	 QE9BflX2bE6fbWesCow7Zt+B4mPm8xB9PhodREAzKv8FVI74d6p2WLSlyU3xhE7Rxw
+	 ULNTalSUc6rePOJ+0GTQMXsj1AEYG5xQ7uw47/nQmW9Iox6wL0IhGcr/4OJWRZikdN
+	 S64wL717wGkWV4zm6Tv3fZ+vrNS4n1CSrtwPRJ7zCX678+z3rGyfmdMkU4PvppQHqA
+	 QLkoD0JIUBmXg==
+Date: Tue, 22 Dec 2026 10:48:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+	Inochi Amaoto <inochiama@gmail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Maxime Ripard <mripard@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
+	Claudiu Beznea <claudiu.beznea@microchip.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Gerhard Engleder <gerhard@engleder-embedded.com>, Po-Yu Chuang <ratbert@faraday-tech.com>, 
+	Shawn Guo <shawnguo@kernel.org>, NXP Linux Team <linux-imx@nxp.com>, 
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	David Wu <david.wu@rock-chips.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	Joseph Telaak <joseph@telaak.dev>
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+Message-ID: <20261222-enigmatic-blond-vole-19f7cb@quoll>
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+ <willemb.17d233ba165a1@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|IA3PR12MB499095:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09f10c70-0778-46da-8333-08df601012ce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|4143699003|5023799004|11063799006|56012099006|6133799003|22082099003|18002099003|261026121527099003|261021121427099003|261028144727099003|261009223027099003|261102123227099003|261021123027099003|261022075727099003|261021135927099003|261022105027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: XDyLxiCNjRQzgfd19+xFIhms5Uok3KBS2jVdlTYbOa3zp0vydBpHChAm/M+lvA0DOuFfXgx2UD866yOj5vfX8eXxMMO5CJluH8Q2Ubxtehx5YzmJkQR2ZpuQiIKDupIhYzg6NlBdLKJNn2KY27weLd0hTJNq1RZanns1yVFIzZKE/zSusJAi0KXfNaYd30HQSpdtgM0hvqp64/NcYkSjzweBjWDxCSMIp1/fTfNuEkUYfcM4fAyXUiEIjH7S5wE2qE7CHvgb66DQG+oNmHexPiwj5Wc006rnluZyoZ3hzT1z4I0Bogp1hwoo/4BECh7ixh8OD+EOlefM9VRFzU2u6bIS22GVNZkFbV8+kfyBzNCei2Ntc3NfeATk0SQpM1SLr7JWcxAgR6ErDdlaH5kGo9DF7iVwCRO1MEh/plyLvXYy/M7RVYo/BPOBBMoj7zkrzUgIQ7YXNjjjioKUWHzT1aXAqpwcJHyMWLFSXzx9lsjnD+X6LkuG4vE8yIhyCh76rkEFuPbu5b77meAyjeaOEZOI0Tw0ooAxP9UOm12i75JgbMA/UblHmnNy9UUWKa8fTus/LNgPbosEWigkkOd0TYUChV0HhK4YJzKf6d0gZ02hvS7cJ08SdgJ9yQaio+t0lpO4UTKm6pvjxv9///JyKs2vd5kZj3i74GLsHOa+fE0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(4143699003)(5023799004)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261026121527099003)(261021121427099003)(261028144727099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261021135927099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U0tteGZEWDYrS0pocnFLTGRlZHllS0dCVkJVbEx5WVc5Ymp2SFdqbUFIdDFS?=
- =?utf-8?B?bHh3eU13dTl4dHV1dWRvN0VaM2pQQVNIcUlTTVJDNlV5MCtSMkVEQUY5NmFt?=
- =?utf-8?B?Z3NLT3oxVEI4VnhhejBlWXlFeEhFcG9LWGhEV09KOWJXWnJNQlRHRCs4RmJp?=
- =?utf-8?B?QnprTU9XcVpPQUptWkxBRjVWRkMzakE1a0UvblFNOXFNdjRobXBkNjBmdDBm?=
- =?utf-8?B?SGZsaDdoZTBMQks0dTVjMXVRNjArSmpzTGQyY05yRGpxMmlITWdWNmc2L0dt?=
- =?utf-8?B?Ukh5b0d2SWI2aGlKZm5TYU5LZzhuc3h5ZmVMdS81S1hUNW4xZlFDU2tDMGRM?=
- =?utf-8?B?c3MwcmpuWnV4YjBEeXJKMnQ0UHZSUVhPYUJQQWt4b1Bac1J5UklkRTJhN200?=
- =?utf-8?B?V2ZaVC9ER1RPUWcrUytmTERXLzFoNGFRZ0N6azdPcm83cjJmRThHeXU1c0cz?=
- =?utf-8?B?L0VyKytJTHFvcWZCZUJzNjJ0cHg1djBaUmtEc2dFVXVCbyttUUFPMlJCS1o2?=
- =?utf-8?B?VHFUQmxzT0MwbENyT2cxbEg0WWNVOFd5K2hwUTE0VTBGVTJOb3REbEFVUm1w?=
- =?utf-8?B?ZmtZaEFIcWprcG9QRXcwQldTZ2ZKTVJlREhaTTA4REJuNDFxT2RhenhhZDdR?=
- =?utf-8?B?RHptQWFNVy9XU1hjTFlJaU5hUFprd0V1STZQM3dJSG9vMXlNZTlyYnc2WVJI?=
- =?utf-8?B?RkkrQlZEcDcrQi9xZnhtWVJEOXdlcFB0bzVVVi9QVE1BVG1ZbS9WQ0xBRjBM?=
- =?utf-8?B?YkhDSkVrRnd4TGRnQklYRjNmUkRpTy9TUnJCMmRoVXorU3Z2a3FPU0lrdW4z?=
- =?utf-8?B?TURWdUxMT25sTzhUZW9Vcm9TNXJEcm1uUnIvVTdUbTBXNGlZS3k2aDVLMG8z?=
- =?utf-8?B?a2g0b2U5T2dPU1Q5b2Z4NFFYVmo4VmNNT1ZRQ29DTmR4VUlOeW9LMHVvZkZl?=
- =?utf-8?B?a1hXY1ZtQ3NlWXdYYVE1dUQrdkVsQ3JPRmV1Q2NGc2FpdWQ1dzJvWGhCOVk5?=
- =?utf-8?B?djFKT1RtV3d1TjBkeFdyMTJpcDNCVTRYNkpnbW5qQjc0aFcweXFDNkIvb0VE?=
- =?utf-8?B?Nmd3cUFoRHdvdExla05PRXJIOFJQTlFNbno2YWxzeklSbk5ValRST2tnUll2?=
- =?utf-8?B?U09yck1lVERVaW1SL09DMFdDMnZQQ05RQlJ3MlAycnAyYktEeG1DbkYzT1po?=
- =?utf-8?B?QTlEVEh0OFphalRQYnhMZXVYQWlpK3o0cmFybVQwVDFsSG5RM2VRR0lIVk5D?=
- =?utf-8?B?NW5tRUlnWHA1MFZtamJWRW9ldjNDaUZUejZZRDliNHlUSXNDbkltR25LQ09j?=
- =?utf-8?B?RUcvTUd5L3FOSWxORy9DZzEwb212c21aOEJJdjI5QkwyMnI4RHJVUUtWVHpZ?=
- =?utf-8?B?MHdMUFltQnFVYXJJVm5IQ1RNOW95OVBDaUNQOTJGaERBNzVmckIzY3NoK2VQ?=
- =?utf-8?B?UVVlWHlWcmxkdjhVOEZmWE1PQkZQQjh6b2xyWGlBQk1Fc0JRbHRmQkpyN1Iv?=
- =?utf-8?B?NGozUE9nN1h0TGpBZjQyeFg5d1JiR1d6ZGluVzFTMytBRXF2T0dRWFFERUFn?=
- =?utf-8?B?V2I0cHJiZSs1WTBGR1NSbTJOSTRLUFhaR0JheTFqNlNLYlovUVRHMGo3K2M1?=
- =?utf-8?B?a3pxOHRqVlRDeFdXWStVdzFUdnA5LzcySU1MVEVpUFNoU1hnRE1pcXJaQ0hB?=
- =?utf-8?B?MFMzanN5amRLN0dQTmREajZqbFA5Z0JMSlJwTytQU3NISUl1UjVjaXk4bzVl?=
- =?utf-8?B?OGY0aUtNbzkzNXlyek9EcFNUb3VFVnlBZkd5c1k1VXgxQ2VYMkk5MVBtRWtl?=
- =?utf-8?B?TlpIK3NYTExKbC9sMm84ZnZHSkdvTzd6NTRrZ2pNUmVsWkdpUXFIb0NNUXlB?=
- =?utf-8?B?SDYyek9nUVpXQ3JGcW9ndEg4Z0ZtSk1yblNJWXpIUXFtOVhDdkM1aEpwaWdL?=
- =?utf-8?B?eUYwRGdQOHhoQjdkTThGRFZCZ21Gb0NiOEFnbG8zdk1oZytCS3ZnQXhJdW9Y?=
- =?utf-8?B?NnZvRlMxNlIreUp1Z2RnQnJYQXc1RDNNbDREUitndWRadnBtR0V3alZHaHI3?=
- =?utf-8?B?Q0s4MUYrbXBOUW4wQ1F2RWl1RXdqNHpOQVFUcGZhZ3RPekRxZmhIUFhWdUoz?=
- =?utf-8?B?eXhsaWNaWmVCWm5UdE5LMk5qZnJoekx0dmJQdUhGV29mZjF0K21GcWc5c1Vq?=
- =?utf-8?B?RGJQMXZtYm9QR3V6UTdtWUtGaVZvQ055eGJkS3EyQVJDYTZXQWtkTElncVZ0?=
- =?utf-8?B?U2lDRWN1K3ZPNDJVblJ0UktSL2V2WmxIK0F5OEN0ZDZUdjFyUlhBMnN6bEx2?=
- =?utf-8?Q?FwLSVxCQPr55/CZ2fv?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09f10c70-0778-46da-8333-08df601012ce
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 09:43:46.2865
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: g7Y5wAcMhzt/UgmdaY7eU4myuCmedxh7seQayO84jfhEU1XWCF2eKm7aGhYnHM8Z/8An/9hzgB4okCUDzecvJg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB499095
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_014351_779748_A03E8954 
-X-CRM114-Status: GOOD (  25.33  )
-X-Spam-Score: -3.2 (---)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <willemb.17d233ba165a1@google.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -163,90 +102,51 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/22/26 03:40, Thorsten Leemhuis wrote:
-> On 14.12.26 14:41, Mario Limonciello wrote:
->> On 12/14/26 04:39, Thorsten Leemhuis wrote:
->>> On 12/4/26 15:22, Mario Limonciello wrote:
->>>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
->>>>> On 12/2/26 21:46, Cristian Pacheco wrote:
->>>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
->>>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
->>>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
->>>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->>>>>>> Thx for the report. In case there is no reply here soon, please
->>>>>>> report
->>>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>>>>> for a revert while describing the problem, as this from what I should
->>>>>>> not happen, as explained in
->>>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
->>>>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
->>>>> Ohh, that must have changed recently, as I think the path I outlined
->>>>> worked a few months ago for two other reverts (or I'm confused).
->>>>     I accepted pull requests from the robot from
->>>> Mediatek requested firmware changes.
->>>>
->>>> If a revert is needed and Mediatek agrees; send a PR with a revert.
->>>
->>> Well, a week went by and Mediatek afaics didn't even react from what I
->>> see in this thread and the recent comment from Cristian in the following
->>> draft with a revert (or am I missing something?):
->>> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
->>>
->>> What now? Wait longer? Or revert to enforce our rules?
->>
->> Has anyone figured out why 6.18.y is OK and 7.3 isn't?
+On Wed, Dec 16, 2026 at 07:15:47PM -0500, Willem de Bruijn wrote:
+> Joseph Telaak via B4 Relay wrote:
+> > From: Joseph Telaak <joseph@telaak.dev>
+> > 
+> > ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> > single mac-address cell, and every Ethernet binding includes it. A
+> > device with a cell of its own, such as the factory calibration of the
+> > RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> > common schema rejects any other name, and loosening it would let every
+> > binding that does not narrow the properties accept any cell.
+> > 
+> > Define the properties in each binding that uses them, and drop them
+> > from the common schema. Those are the 16 bindings with nodes that take
+> > their MAC address from nvmem, in net-next or queued in linux-next,
+> > ethernet-switch-port.yaml for the switch ports that do, and four
+> > bindings that listed the properties as "true", leaving the constraint
+> > to the common schema. Each allows the single mac-address cell, as
+> > before. The users were found by running dtbs_check on both trees, on
+> > arm, arm64, mips and riscv, the only architectures whose device trees
+> > use nvmem cells, without the properties in the common schema.
+> > 
+> > A binding that does not list the properties no longer allows them, so a
+> > board can take its MAC address from nvmem only where its controller's
+> > binding does.
+> > 
+> > Suggested-by: Rob Herring <robh@kernel.org>
+> > Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> > Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 > 
-> Does that matter? If Linux' rules wrt to regressions apply for
-> Linux-firmware as well, then users should be free to update one without
-> changing the other without breaking anything.
-
-It matters to explain the issue.
-
-I say this because perhaps the right answer is actually to revert a 
-linux kernel commit.
-
+> This needs a device tree binding maintainer ACK.
 > 
-> At least afaics. Or am I missing something? Or do we have different rules?
-> 
+> I see the Suggested-by, but that is not quite the same.
 
-Gray area.
+With a bit of delay, I provided now one. I guess it will wait for end of
+merge window anyway.
 
->> I would think there is some related driver work to understand this means.
->>
->> I have no problem reverrting firmware in linux-firmware but we really
->> need the vendor's permission.
-> 
-> If we don't have different rules, that the linux-firmware maintainers
-> should not have to wait for the vendors permissions. Of course it would
-> be nice to have that (especially as a revert always bears the risk or
-> introducing other regressions), but given that now another week went by
-> without any reaction from the vendor (or was there one I missed?) is
-> unfortunate.
 
-It's the holidays.  I really think getting more info (such as a bisect 
-with the "bad" firmware in place) will help decide which way to move the 
-needle.
-
-> 
-> Ciao, Thorsten
-> 
->>    They might prefer to have a firmware> binary change.
->>> A) An ack on a mailing list is totally fine.
->> B) A message on the revert MR.
->>
->> Just something we can link to.
->>
->>>
+Best regards,
+Krzysztof
 
 
