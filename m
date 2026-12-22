@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5268B606A33B
-	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 10:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A091D606A337
+	for <linux-mediatek@archiver.kernel.org>; Tue, 22 Dec 2026 10:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dPvTjwoC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUWbUuvH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s5Py4RWU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8+/MLh5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3WmWGhw+lxchCreVWTUV3xxft25lWhwPgRmCjHb5akg=; b=dPvTjwoC/bpQ/eVeHDktCrcsTD
-	xs0B3Ftv/4szw68dm3EhOsMNAZt+/dTHYnStAWALO52PuJmwocHXWDP8IGe5dNu+qa7RXN2uWQwrs
-	LUnJy8S4LrssMCojcjlmBplExMOOR3+dicnZmI1BcZ/Y8oHLV1efk9uaq9PRt/jN3nUkiozO6NOhN
-	660jVDuxuP3Jr1VhLypwCigfH+87l6+02n71vuAuSd9HxRR9TkMWCx0xu+HPUaUbctLv2abT7+G3V
-	KzW92BxT4eaJaE3dkX63ewiI19UPxSHb5Hej+GWFuAFMEZjH8qZOjt52aKXbFv70Yfe1XMEXlsBp3
-	Y2F1uSNQ==;
+	bh=Flh0Wiur00m3OZ7n94sr2ZZmxuMg+KjB/ikav9AxTE0=; b=s5Py4RWUbOpAWTsXqcqaBHY7a3
+	B6bnUW4tmeVfwUGkHIJ8WTsoReQWEzoaCbISB9y57m5y1/mHr426RyKvJQ2VX/NqPo09a6WRv8vcS
+	8RgnhTFbY6A2T3o7Ox5EzLbFHg9sVmHn1XBB+Pt2+6HoU8Gu2RMeu5zEfeQ2uWJVw+ZxAZZQlL08t
+	rcFHHXaTXCnCZMkHup46AHin/WFD0QZv3yHD3pxoHqtkXrtuEaISQsHBZTOjueUI6FjoGxTWhb+Y2
+	CtBZy4FUgO6t/dXpd0s/Ohl7iE1ltDd1SInevzBIeW+2UNXRWmDRHBhN2HywHXq1hKx4RYlQs4jHD
+	qr83XDXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwfp-0000000AKbn-08Q5;
-	Tue, 22 Dec 2026 10:00:49 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfwgD-0000000AKfr-1MC7;
+	Tue, 22 Dec 2026 10:01:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwfm-0000000AKbU-3mBc;
-	Tue, 22 Dec 2026 10:00:46 +0000
+	id 1xfwgC-0000000AKfX-2N7P;
+	Tue, 22 Dec 2026 10:01:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 395694135F;
-	Tue, 22 Dec 2026 10:00:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F000D9;
-	Tue, 22 Dec 2026 10:00:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AAB6D60C9E;
+	Tue, 22 Dec 2026 10:01:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84EEC1F000D9;
+	Tue, 22 Dec 2026 10:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797933646;
-	bh=3WmWGhw+lxchCreVWTUV3xxft25lWhwPgRmCjHb5akg=;
+	s=k20260515; t=1797933671;
+	bh=Flh0Wiur00m3OZ7n94sr2ZZmxuMg+KjB/ikav9AxTE0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZUWbUuvHnMxVfg6hjRtOUoxLjuHMX0s55zzutqVO7qcd4VXdkiSddisLzRC2Yd0Xq
-	 ylEZeLthmm9PHcochoTsv/96YhZOkupzlg7lPMVjbnOf+z319zs0POt+Yo9ixVFdu8
-	 U3TQXtmejxAIABxA1Rd4bdCQOGOR/WlkhdAQyQYw5xYd5FLnTICBRaWxAmZc1gUINS
-	 eJG3C6Azq2Z7626uvGtOFogiv+J1b4/G2U5lpZjWCf59lsG7PjjT8h132P776c7SBy
-	 sEQZF5si6r5hoKtAENPWdasrTI/MFLM78xGqZExE+R70d1sgYAYjUtl8jdlERu+FfI
-	 zMoccCyzrKDPg==
-Date: Tue, 22 Dec 2026 11:00:42 +0100
+	b=G8+/MLh5DZXri/oqXcu4h7877jpzxH/LQVoH1VFmhtMCKZkdnhR/KLcywtnFf9k3V
+	 DyI2ZtKboc5F4RkVbjXmkVODw5bpo+5CEXrv061aNljIs4nHyDe6caMqmKfdCiPNJQ
+	 MupkPOPKofxSjMwNBaONXJr18SN6DFmKgOBBpd9o1rwpXTgNWvqjYTE1bJYc12o65i
+	 c4Cwkky7rqhjscvQYQcZ+wqvi8v2cHI2VL695tgVa3Ub0IqZBLLy4iUJZLaVUGiHVJ
+	 dP/9wXXxL5gB7AqohoxuuUKCPmmus2HtJ++upcgTwIz0Eyov13aQBHLJLSb8VFGnTL
+	 Z2OPENQu8e3aA==
+Date: Tue, 22 Dec 2026 11:01:08 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Ben Grisdale <bengris32@protonmail.ch>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+Cc: Rob Herring <robh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, 
+	linux-pm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
 	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: mfd: mediatek,mt8195-scpsys: Add
- mediatek,mt6797-scpsys
-Message-ID: <20261222-spirited-flying-boa-56e8a0@quoll>
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev
+Subject: Re: [PATCH 1/5] dt-bindings: power: Add MediaTek MT6797 power domain
+ controller
+Message-ID: <20261222-caracal-of-satisfying-fortitude-ff09f3@quoll>
 References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
- <20261213-mt6797-power-domains-v1-2-2bb5854f6ed2@protonmail.ch>
+ <20261213-mt6797-power-domains-v1-1-2bb5854f6ed2@protonmail.ch>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-mt6797-power-domains-v1-2-2bb5854f6ed2@protonmail.ch>
+In-Reply-To: <20261213-mt6797-power-domains-v1-1-2bb5854f6ed2@protonmail.ch>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,23 +81,23 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 03:26:10PM +0000, Ben Grisdale wrote:
-> Move MT6797 SCPSYS to the new power domain controller binding, where
-> it is a syscon with the power controller as a child node. Add its
-> compatible there and drop it from the mediatek,mt2701-scpsys binding,
-> so that it is only described by one schema.
+
+On Sun, 13 Dec 2026 15:26:09 +0000, Ben Grisdale wrote:
+> Add a compatible for the power domain controller of the MediaTek MT6797
+> SoC.
 > 
 > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
->  .../devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml |  1 +
->  .../bindings/power/mediatek,mt2701-scpsys.yaml          | 17 -----------------
->  2 files changed, 1 insertion(+), 17 deletions(-)
->
+>  Documentation/devicetree/bindings/power/mediatek,power-controller.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Feedback from Sashiko looks reasonable and I do not see it being
-responded to. Dropping from DT Patchwork.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
 
