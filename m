@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C65606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB5A606A686
 	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 16:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FB5Pe4+j;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmWiIMwc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z4c2Dgqt;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJc9w5vo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,86 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=; b=FB5Pe4+jGoQenR7ZGkC0aoZJcz
-	xU8wVvmqGM5DahOl+pHJ7V2Zi2lHQrLGF3o8fRuscWkAY+UXOrHxvOHLhaEUT9DY8DDMi3+kwtqpU
-	hmMNTH9Pp6jDPqEHrrsjuOovtWvghd3dhWxYciDgkj5InTVtiTOB+yj1g9VktRlpbkh+KSwrcIN3n
-	E4yBJ3Z56c95AdEewrJwu+w+rz2HIp+44JLglYwfhOim8RYzD3moHbNLz3OH5ug6/EtfSk545BRR4
-	9z1lJGyLHrK0eitGiMYaQhIM7Xqnk1Qjz/2ImXqM3tq4RMgpnhPSGTvcLT73vAYCUUVfAG9YCktBV
-	pC0WbIcw==;
+	bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=; b=Z4c2DgqtlHhlCVHuwd20CIL9Ox
+	vc84UI4C5eVhKNaFHL6ap0wjJzO0ECG6ivBeNBbOD8gTZzlCh3uXrt4esdAP9YG7ptckZVHqBXvMR
+	XnoFx0yYs1UgbvUXHpU3fljP8GRtutANZzsIKvA5VZM2kssrSyk0yCzJ1/TddsJbn5R1IDaQiJYCY
+	wjLvfk2TFdqlnM9XVrmiSWqIE+k9+IoiovIQITBXy3lXlIU0B7QWf751gZPEFW26ijF1SdvGBQNFh
+	KxMYfeCRZ1W6ZCloTBf5jASI9HjcetHURywlSqZEYp8jJJtQqm1tAvKsBdkYcFQSyiasHG4xcgE5O
+	MzfrzBYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPFB-0000000DoEV-1Jfl;
+	id 1xgPFB-0000000DoEa-1ViF;
 	Wed, 23 Dec 2026 16:31:13 +0000
-Received: from mail-oo1-xc32.google.com ([2607:f8b0:4864:20::c32])
+Received: from mail-oo1-xc2a.google.com ([2607:f8b0:4864:20::c2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPF2-0000000Do9x-2Q3c
+	id 1xgPF6-0000000DoC1-2Vir
 	for linux-mediatek@lists.infradead.org;
-	Wed, 23 Dec 2026 16:31:05 +0000
-Received: by mail-oo1-xc32.google.com with SMTP id 006d021491bc7-702fd86d674so1996298eaf.2
-        for <linux-mediatek@lists.infradead.org>; Wed, 23 Dec 2026 08:31:04 -0800 (PST)
+	Wed, 23 Dec 2026 16:31:12 +0000
+Received: by mail-oo1-xc2a.google.com with SMTP id 006d021491bc7-721201be263so940139eaf.3
+        for <linux-mediatek@lists.infradead.org>; Wed, 23 Dec 2026 08:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043463; x=1798648263; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798043467; x=1798648267; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=;
-        b=XmWiIMwcBOVazLWRNMkgzbRpqJpBLuC8QE2AyfqZVv+a+uPER1a1mclERhdeH6LYeL
-         oSu15xHnjF4MnQC/rqu0OXbhuPgYHlYgSiDqyEzstBZy18PSeu5m7uJn9+oXErmOPhsl
-         z5g4SjZlDCBuOcuaQ0uyilz95a/vFUemVK3A8hMakQ1VeFg719UyYL9xIXDKNc1f9h+9
-         fc3KOTySZ3R+BjaMuPzvnzEGmWAMXEwzByLJtOcG26UDKhr65zLoAIbepgFtIL7eFiIs
-         Fi4ZmWr8cErHIOfr/3IEC27nGgs73kdoCa/aW/9eS1Z4pbnTmXjxru/cFpWNtmRrmeFq
-         qGRA==
+        bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=;
+        b=vJc9w5voK5QYV4drHAzJubbR1h6bjEUPV/QbNgN+lwrfWA42TnOwfh23by9OGGaIIp
+         j4lcFvo85KSfroGOrKLuxBHVFZQ88Z7L64cDtyJOuGDdsNrZEoqlz0bbOLmatNg2Onbd
+         EjPp7dY3dGxuQ9WA/06bZiHFH5Sozr4/l+mbuhT6QdbCUJNA+hIuNubZTmUHXqF1cC8V
+         pKe8zyM/yx2bnOkAlqgMiYcyaL0kbGwwBHP4UZ+CDmECETxvIhWEH4ojTkpVgflI60pg
+         jY9IY/K7o7RFYlSC0UioF3Fd4SGJT7XSn45tGX25SadhZxbwxvAhVF5ZhCnyUWLoUi3D
+         CKJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043463; x=1798648263;
+        d=1e100.net; s=20260707; t=1798043467; x=1798648267;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BoUUgWIUU5tows6pKPYUlOWqW+9GCjU5YrBEibgWZxc=;
-        b=oBiLEZba2PlpmhocOV/5ERaSUHAght288qKNz4E1vbDDYP/n5TV88fss5fNfAT/WsO
-         0yzeaIHmly314zd8XYmcEgx1w5Cr2qQ1GGziKU8/tXXCzdz84MaYonhWLp2loMfavQwc
-         lveqV1rFtST0yNgMzhgI+mQtVsRz3U+4c3ARmbhQkKoEDQgaorBbP7IjAxgVFE8fpnYA
-         ITdBtcArT+fzLfw6aXHZinjvlHFnhImB94NTTaSAJJTsUvqWrVnztk3sB4trFLNtvfDv
-         pbK59uCTByuk6CG7LDMgdysLwcho3pzzHByQ1aVkkpZcPGYYrzCHLWuoiecei8xY7i9d
-         b9uA==
-X-Forwarded-Encrypted: i=1; AL+hErH1ArASKksbJ1hkQC+A0Yvu/MALbVRtAZf7UtVi+VWgKVRSu5qMZXMRcyVVfuL9HNly4iqZEoazD19mI1g6oA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEvKr1sqD2SGMtxgvz6JNnHjG7y4+02sAAD1eO1f5+Dg2WhsdD+
-	d9/R0kcoXzeyfW1RFnj+BrUfxEGrCxt9OWYss4LdbGCnwHDas2HzLpfT
-X-Gm-Gg: AZFdTZdxATkDpmAyDRMgyyUyRzXV1FEEojxpteLWPeQxUM004R2bgheynr1UcE7+1jR
-	cJQ7v1z4KLfA9E5W5dqF9P7J8dZ9taJQst3IEDTpeqkgcloiT5TZEVvchM/+Q7UqZ8w6ynPxLh0
-	ZhboCx3ZTRiEGz+QEOChs6rzd17R20Fk8YHrYucHV0k0h7ii41+j2eyg4vZejRvTTQlX5rmm2y1
-	aQPqay+/9POTTfEWZhMhi8vp2cme6q5OebOCMpCI5djj+pDWUDpVjpO7ODTCt1jdWy1ivsPhJfV
-	xB5wcnlbzD7alUC21HNxfG4q6xkOMuTvmVl824uEg08ruPbiKZC7gqrHBR1XyPutptwlBeHXThy
-	svXdv7KfA8vHiJAn9Vttxu2LgfvLOcic35QzRV+KOk+FCC9rKjer8fEfcYW6QaNIocrbc5aV1d8
-	edBJRh+NqC2200Wh6cEw5CnKpGFjmjXY0U3/SOUCXJvSVqfKwZLxkn2LlI3lPl3luZO3RDVZyxR
-	sDJ2dbWrf3hlf6r0DY753l6GClB2cjp8GQjuJwDUXq3cRJys+a4Ui7jk0fcsacyjvszRyBIdrMJ
-	cX88erjyyVMDq0DUBHbc1bGDktgsB9SqwbAr/vZi7erk9zg2IeDHfB57jlv/73pldGJ54DG2FyC
-	QRT4Cwi265aGr3iyb+eCttMImAJIdEq/1x7z7WiE=
-X-Received: by 2002:a4a:e90e:0:b0:71b:436b:6f91 with SMTP id 006d021491bc7-73ac4d773b3mr4770461eaf.40.1798043463483;
-        Wed, 23 Dec 2026 08:31:03 -0800 (PST)
+        bh=rgH9WeWzTc/gckou0+y7HvkwPxttTI1KFPcHw97C5oc=;
+        b=xQnsPedHMVQ5QV0D+Sq2uGTlYdt4I76micxAxBvhoCwzrbAvvuPFBZOZ8Ryt6iWYrf
+         6iyn+gtfcZnmAmoiaN4MdTw4ZRXMnhqeZBmX65gkFrAY7HHsZFo+JvYBMqjBjvPOzMJ1
+         HPVrUprciCjq4Smdc4xHCWmBIVGItrr1LB4h3SpTnIdANvHa+vDYZeWX6+84Qnln4A1r
+         Kv5rX6PMIYG8B3UkbBsAZshI1olmDWzN7y+NQDrXJu3MUebwXLIiWf+WFxtVF08R9K6z
+         alatilaeemfb3b9hvaPKNQ/oLxsX08LSLEXPUmsEunbBwLSaWBLMKCPE/0mi4esnKAgx
+         luAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcud5rUqRuoJ/W0+D5tvkBtwUDV8T5xGXxCVg93VvB9yyU52U8RUlzr60qTzq4Lfs6FNraosHgFJG7AV3rMw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uH6DxtdRSyOvy6SClGSYscyuIzjpGWEpUnAceMF+PFP1pqAZTVN
+	U2WY3YkO+Q9omNgWB2f4smf7GfPcFCXwAz7qyXgXqamJ4dcGGJkvGo6t
+X-Gm-Gg: AZFdTZftV2QwDjSkD2j74Lxq76cefZWvrGCbiUP1UnYJmAVp4HbHVFkBIq8fGeokRHy
+	YPGzhBMSwVusLdcPsKxxyqckmDy/WoXVgl9oi/cF/KvuizKeHSW/HVMZreFN9pnmqGRHhFO2PlP
+	1AeZaAoGO187YVfc417QGs2Z4/FGyupQaAyUIsE1kSi2xZeRahp2D9k3AUXhcUZIO6qU6UBhA4w
+	tGveY69AmXbkDizbhQDER9mhHOXjXlrsFyXzFUGCjUl7txQqXL4eu1BRHAHi2Em+p7a0FI4+MQx
+	bdw3tQwJfDSYztNe/17Ah2fVrQbcBiqSwp79jOUauvDiYt9I2Clq9RpVr0nw8GHRStx4BI7H66y
+	0wO/wboQu3iY1ESjzmbH4xsU6JIeEWMrZ7F9dgpNHLXS5EXABWMxvgHVub1MGRe58P0ppCgJ3zp
+	kPCtPgps7N5S5iDtDpBYF8Ze+KoxoDIlm0Z+6JcFY1xtDV6anL2FalCAQaLISudbeBHtZejXJV0
+	alQbhBFTBHchWs8SW5eHFZSJf8JZ8LaXMEks8tqIMYPq4iI+ePJsrm+feaYTyRVL1oAGmdSEyBj
+	niQ1MMbE8V+G6t7lVyyV/9wZjtq0TtLAXktx3d1LVHLHLSb6T4MRn5QUihgsteRWGHIGAC3hYOo
+	hF6+AepJvdTLDpayqTvtVQoPfLgCBP6UateaAv8WQ0EwbFZca56GE0ZxlGo3o
+X-Received: by 2002:a05:6820:60c:b0:71c:560e:a6fa with SMTP id 006d021491bc7-73abcd62920mr4926649eaf.1.1798043467355;
+        Wed, 23 Dec 2026 08:31:07 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm10529218eaf.2.2026.12.23.08.31.02
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab918sm14546465a34.6.2026.12.23.08.31.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:31:03 -0800 (PST)
+        Wed, 23 Dec 2026 08:31:06 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
+To: Sean Wang <sean.wang@mediatek.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sean Wang <sean.wang@mediatek.com>
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Cc: linux-bluetooth@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] Bluetooth: btmtksdio: Don't abort WMT command wait on signals
-Date: Wed, 23 Dec 2026 16:30:59 +0000
-Message-ID: <20261223163059.3461166-1-bailuyao1997@gmail.com>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] Bluetooth: btmtkuart: Don't abort WMT command wait on signals
+Date: Wed, 23 Dec 2026 16:31:03 +0000
+Message-ID: <20261223163103.3461244-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_083104_731709_CBCF227A 
-X-CRM114-Status: GOOD (  13.11  )
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261223_083108_641619_54D300F6 
+X-CRM114-Status: GOOD (  13.22  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,18 +104,18 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 mtk_hci_wmt_sync() waits for the answer to a WMT command with
 TASK_INTERRUPTIBLE. It runs in the task that calls the HCIDEVUP and
 HCIDEVDOWN ioctls, so a pending signal ends the wait at once and the
-command is abandoned. On shutdown the driver then closes the device
+command is abandoned. On shutdown the driver then closes the port
 without waiting for the answer to the function-off command.
 
 Wait with TASK_UNINTERRUPTIBLE instead, as btmtk.c has done since
@@ -125,15 +125,16 @@ interruption during shutdown"). HCI_INIT_TIMEOUT still bounds the wait.
 This was found with a static analysis script. The hit was then checked
 by an AI code review agent, and I confirmed it by reading the code.
 
-Tested in QEMU with a test module in place of the SDIO transport that
+Tested in QEMU with the driver bound to a software serial port that
 answers WMT commands after 500 ms: 5 HCIDEVDOWN calls that received a
-signal all gave up the function-off command without this patch, and all
-waited for its answer with it.
+signal all returned -EINTR without this patch, with the port closed
+before the answer arrived. With it all 5 waited for the answer and
+returned 0.
 
-Fixes: 9aebfd4a2200 ("Bluetooth: mediatek: add support for MediaTek MT7663S and MT7668S SDIO devices")
+Fixes: 7237c4c9ec92 ("Bluetooth: mediatek: Add protocol support for MediaTek serial devices")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/bluetooth/btmtksdio.c | 7 +------
+ drivers/bluetooth/btmtkuart.c | 7 +------
  1 file changed, 1 insertion(+), 6 deletions(-)
 
 The fix, this changelog and the test code were drafted with an AI coding
@@ -143,18 +144,18 @@ An HCIDEVUP that receives a signal still fails with -EINTR after this
 patch, in the next __hci_cmd_sync() of the setup. That is outside this
 driver and not changed here.
 
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index f63a05f6c6c6..e4d73dba7c08 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -202,12 +202,7 @@ static int mtk_hci_wmt_sync(struct hci_dev *hdev,
+diff --git a/drivers/bluetooth/btmtkuart.c b/drivers/bluetooth/btmtkuart.c
+index 00c43cb6aedc..19e8cb426c26 100644
+--- a/drivers/bluetooth/btmtkuart.c
++++ b/drivers/bluetooth/btmtkuart.c
+@@ -136,12 +136,7 @@ static int mtk_hci_wmt_sync(struct hci_dev *hdev,
  	 * WMT command.
  	 */
- 	err = wait_on_bit_timeout(&bdev->tx_state, BTMTKSDIO_TX_WAIT_VND_EVT,
+ 	err = wait_on_bit_timeout(&bdev->tx_state, BTMTKUART_TX_WAIT_VND_EVT,
 -				  TASK_INTERRUPTIBLE, HCI_INIT_TIMEOUT);
 -	if (err == -EINTR) {
 -		bt_dev_err(hdev, "Execution of wmt command interrupted");
--		clear_bit(BTMTKSDIO_TX_WAIT_VND_EVT, &bdev->tx_state);
+-		clear_bit(BTMTKUART_TX_WAIT_VND_EVT, &bdev->tx_state);
 -		goto err_free_wc;
 -	}
 +				  TASK_UNINTERRUPTIBLE, HCI_INIT_TIMEOUT);
