@@ -2,86 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F354606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF49606A6B5
 	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 08:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xQ9LPjVQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPm//jhj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J2ZUIcK8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9hQx69M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VYAo0/fyVQzw2jYUkUGMfqCbbVd6B0tkq3Zgfe4+2XM=; b=xQ9LPjVQxOHD5exgRbZzD8V6UM
-	kqH1kPhO0LkD+WTDOhmC5QDe540k5w6AU/yqKPz8iMZ2mPcr1hfUcTGH97abAIY4T8uAzt2ZUJGVn
-	uSX11qRkH/zOj2lamuMG6zMdurx4Pxc6N+iF6gVqIxBMTINVI+5RMgxUIwOJiw4SPCLXHZG4C2nNj
-	w1TnftXYmVhkueJNqXqtzCcWJDLWgUNnt2DK4I6N80XgmZIxNC/q6ZB9k6kew+91RfpCWl9Rb5Po9
-	DO78lUsmo9qEqT9m0INbRXohNOGcH85U6yUPL0kLLE0ztCiAAl1YXb1PclQg9LxYua58cAmwUmL28
-	DY5+1KBg==;
+	bh=Mf9NsnhLzpXv1dzQVJz6mfRWK21ZZMZkgBkjhrUmZYs=; b=J2ZUIcK8jpNoSy5ZqTPWryk/5J
+	1mxY40eqonus6s7T9dITALeK8ccFnMvsuWNONzNHZ7348uEu05uxUtr4/e3yaXVLVjOjIFJtKuw5F
+	WhKLirc4ukWY8NTGpfB0aP00v9tnE8k/ovdhCjI6e/vizSM5OLMD6Ut51Q6gifJIVHCwnZGw2G8kf
+	mC9FvG/n+FO++gLSPObvvMwQrrDgqaMNoJKOalWFOwNPq5aHCADPC+aPil/iG/yWXNEMzroVRJYSM
+	Kvz8QnTjbMFCwydbESe3Co3xBZNJybpGPHStDFcW142qMj9Pr7E/+vwZnSHbdOXsGzmQdH+ov31tm
+	7H+5lzQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI4k-0000000Cq5V-3WKK;
+	id 1xgI4k-0000000Cq5Z-3mvZ;
 	Wed, 23 Dec 2026 08:51:58 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI4j-0000000Cq4B-174C;
+	id 1xgI4j-0000000Cq4A-174R;
 	Wed, 23 Dec 2026 08:51:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E65AD444A4;
+	by sea.source.kernel.org (Postfix) with ESMTP id D6415439A7;
 	Wed, 23 Dec 2026 08:51:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798015916;
-	b=BnUeGUUCT0C26c52Cds4KTxcnphdQpe2JeFCbTajckUb8tDICCL0QBPha+lTZ2w9wp3w
-	 LmeccoUc4ScP0C9Qb/TsIwMa79owimkje3/FC2j3ns5TqC4Js/YDZq2ewT5AKIKzpNuwT
-	 fJWGdChMiODfH+tb1eJoNSUNqEjQKLqkVkQmaHx4cD6wVjfw0G4tgIkf0wk48722+4Lkq
-	 YvCO14AomHGQvmGuY99qyHQuNsJKFdICJCUCGc33PfbFCkBG8bs9XpKDELkDaGNuRWzhQ
-	 ZrhZKDDIj+zO9AaAOlBIIkly42TEppM7WDBRZ91uiw9eIKwIPm2Gp4Vh+mzCo9pQbrA==
+	b=F+WgMIhwHsG12uRjFXXGC1JQl8IzkybjGeljtdUZRgu7yhtCgHlsmO6P0ckR1HzqSEOk
+	 N0SpLyEG1RSlvD+XLRFIQlYneu5tlRM8OC14Od/SGiUmt9dZ5YnYnwcISLKYY3UcZdy+y
+	 dk9YpRGyYHAGmvXAiVrNR+1Z+lJCgL2Ktfpf0A0gzPtYLJJSPXZ9Zq7LSfj6SUzCL4G/9
+	 mgb8mtC8BAAjWpCpVdyFD5XZ4qN5sQa3s3GVd8WyhCodX6woKfcKvQVjjzddMl6Ycan9R
+	 gJifnJ4t31PbBQbt/dIzm2Aw2+P2I+SMrnt5QqfSwUAFZK+IBnb6OTQhAC9829A78PQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798015916;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VYAo0/fyVQzw2jYUkUGMfqCbbVd6B0tkq3Zgfe4+2XM=;
-	b=I4XEIu2znJ4/AKSZAkfgjikDE3jPr0UccseejXe4/+MIZq/qred1HWJRl4CUMBknMEAW
-	 gUXF2hIYS/n9j1/+65J9yBFWK8St6bBVgksJqoqNIBkIM3tjmN4gWo3v0rHMVyY9UwD0G
-	 Dxt12Bt6FiBQsGJJrc6//Sfky24vehtfXTAQsYfyq5qjQkgBoHSeuOZ2khPbwd99vaeVj
-	 c8Cuc9YxwEIZyYaxj1UK+jfGaoLWXylq/ViUoiW0pouMVKUwpI6glDM5SnRNlIUTWSo74
-	 PIMvfxhkDX4fkK3M7qdf1z3YhGiXlkbN7vqAea9uNKp6nPFHr2tX36T8d2tZ0D3LMzQ==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Mf9NsnhLzpXv1dzQVJz6mfRWK21ZZMZkgBkjhrUmZYs=;
+	b=hwbkea4RY4v3PJ08xl4r9gP9KjKVpqLVfYKOBAbATzUheQDnYg4+k7jKV/eX7f+gQVVF
+	 lpnXUqCK40O0HHKF8KgOVrmDFa/0O7QIYSJ3uHqlKQrkUlh24NAxDVZfadNGdYqvIjGoC
+	 PSZ2qoy9F0xJFbEAHh69t1De+YF2sGKzi3b3eMtoTckkCSc30QF9L1OR5lsiuSMEkKb55
+	 IzB5xCUJ7fQIscqV7jiXarIG07MfPQ91Y9AbfCgzThQ2HyECNied2e9zqUFzeQui+ePiA
+	 OCvn2QsZnADK98kZxNkGwUsjKXXwy7xth1WOFc1rcD49ZS51s1XBUtEevjmNpAHSqGw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 392291F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FFB61F000D9;
 	Wed, 23 Dec 2026 08:51:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798015916;
-	bh=VYAo0/fyVQzw2jYUkUGMfqCbbVd6B0tkq3Zgfe4+2XM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bPm//jhjytECHudAFM3/tfLtyRkUFfzIOJbVYwF4ne6srZiR6rEYjCTMar3djEwbz
-	 z+CmnsJSpZ/96vxm5yBXmqZe0C4hRBZe/bGOpdg4xIlpZQEew+PyXjDEkW+q6jJu/+
-	 OrW32i7SBbKC0bkVnGtTHXkvhHmqG4sJK+tjR6jUvpx5ZMJZIhIZfzQIX5ARmI4c4R
-	 qssUQNWOJ/cxOhC10uhvsqIzl36vJ8N4ZpoDNvMd3j+lvzjlDUEtO67dwqCy8TIPCB
-	 +BfKFEY8W475jnp96rr7IzvATbi5jDx/0zNGtUT1lVk+9q1t82G9cvEEIGFxkTt3sC
-	 xObKJt2sgIKIA==
+	bh=Mf9NsnhLzpXv1dzQVJz6mfRWK21ZZMZkgBkjhrUmZYs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c9hQx69MSUTpHH7WA804AuX6nFJHznJofvyHMljJwOnw+29SIVRmnsZvCp4V6kOys
+	 NaQ5qD1TC9Uw8akGczkuxgqxuHI5KHVYp60q7w/a+LaP9it/H6hJ1wSObROMLCWOJ3
+	 sgLfLNvt4ZV7TvkbU/bSK2sxsZLmewpNnm2Y32guXLewfq6YgCR9ttD5D+ZKqDsTvI
+	 8wn8nG3QDJfkF5jclF13iImfjpZe9JhlI05JZzYtyBea95RIff05hN+6lJT1GBo/E9
+	 DEfluuv/acYGFYWTphq1J4D3M4ikI/MVisSPqqEUhcEQWiHF+TZq95tUJXqSJTaWeC
+	 dh1t5pEXtj8Ww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7D9856EA1;
+	by lkml.kernel.org (Postfix) with ESMTP id 719BE56EAA;
 	Wed, 23 Dec 2026 08:51:55 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 08:51:50 +0000
-Subject: [PATCH net 1/3] net: ethernet: mtk_eth_soc: check PPE L2 table
- initialization
+Subject: [PATCH net 0/3] net: ethernet: mtk_eth_soc: balance PPE resource
+ lifetimes
+Date: Wed, 23 Dec 2026 08:51:49 +0000
+Message-Id: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mtk-ppe-fixes-v1-1-a77496249fd8@gmail.com>
-References: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com>
-In-Reply-To: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWPzW7DIBCEX8XiXFr+gp2oqvoeVQ4LLAltsV3AU
+ aUo714g6XFnZ2e+vZKMKWAmh+FKEl5CDstcB/40kDWhD79990FmLOR4F/NmPtGWKhNSFXuG+YQ
+ 0uCYIJjQXgtFYvui6Iu0JFHfKMzZ57RRrNwYyUpNgtud2FcuoBXtpfixnepG0G2qQJPfOhD9bZ
+ SsPmr62S4yhVFa9Ew6A8UlNdg/GGS6V96P0FkCYyXm/R63GFhUxZ+i0h+H1ASs7bCuuvy1bsv/
+ UlYNR7hgHL1Fzpt5PEcL3cy1+I8fb7Q95gDS1PQEAAA==
+X-Change-ID: 20261220-mtk-ppe-fixes-e54f008f6d40
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -93,17 +98,16 @@ Cc: netdev@vger.kernel.org, linux-mediatek@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798015914; l=1139;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798015914; l=2657;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=9/AyM9Kl9y5JJvhAf0Nv4INBlloqZFb2Z6UmgADIlH4=;
- b=HMq9o7YhD5qzV7VObE02MNRS48Rt5XtmBcf8ed/wD+iBiN17KEp2lPBLrD0YPHbySnqffreeC
- hOAuocb0hTwCwLwALFa7cWyMyNY5H5nXdmAhdikgBhDkZt6BxQI3DfE
+ bh=VXlOuDlBHs1QcRpgMhMq+3MPi7vZSmXlj4PoQ/4GuJg=;
+ b=3ELjbeWp2gkWYCVZ9TNtdyl7Srj+qs/IRB4vT+4ZBBNBfcfQoipuCnhqrcXcCMcBm8BdGeT3d
+ +EKXEnXz19KAnBKWKD1fi2AQVLYYyLZZ+xWtwmWVcZP2CtYr0qm/odh
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,45 +119,69 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+The per-PPE L2 tables, per-device flow cookie table and per-PPE
+debugfs directories have different lifetimes. Check creation of the
+L2 table, set up the cookie table only once, and remove debugfs
+entries and L2 tables after detaching net devices.
 
-Stop PPE setup if rhashtable_init() fails. The later allocation
-error paths and normal teardown both assume a valid L2 table.
-The caller already handles a NULL PPE and unwinds earlier instances.
+This series is based on the eight Ethernet resource fixes in [1].
+In particular, its removal path requires the coordinated MAC teardown.
+Apply [1] first, then these three patches.
 
-OpenAI Codex (GPT-6) assisted with the change and testing.
+[1] https://lore.kernel.org/r/20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com
 
-Fixes: 33fc42de3327 ("net: ethernet: mtk_eth_soc: support creating mac address based offload entries")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+These changes use the existing PPE initialization and probe unwind
+paths. They are independent of MT7620 support. Testing with a single
+PPE does not exercise a second or third PPE or allocation failure.
+
+On a WE826-T2 using a local MT7620 development stack I checked
+two removal and rebind cycles with the conduit up and down.
+The PPE debugfs directory disappeared and returned in each cycle.
+This does not measure memory reclamation.
+
+The rebased series builds with W=1 for ARM64, MIPS and x86
+allmodconfig and allyesconfig, including a MIPS configuration
+without DSA. Sparse produced the same diagnostics as the
+Ethernet prerequisite without these patches.
+
+OpenAI Codex (GPT-6) assisted with the changes and tests.
+
 ---
- drivers/net/ethernet/mediatek/mtk_ppe.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Gleb Pesin (3):
+      net: ethernet: mtk_eth_soc: check PPE L2 table initialization
+      net: ethernet: mtk_eth_soc: manage the flow cookie table once per device
+      net: ethernet: mtk_eth_soc: release PPE tables and debugfs on removal
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index c60aac7fcf03..5f9021c3adea 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -889,7 +889,8 @@ struct mtk_ppe *mtk_ppe_init(struct mtk_eth *eth, void __iomem *base, int index)
- 	if (!ppe)
- 		return NULL;
- 
--	rhashtable_init(&ppe->l2_flows, &mtk_flow_l2_ht_params);
-+	if (rhashtable_init(&ppe->l2_flows, &mtk_flow_l2_ht_params))
-+		return NULL;
- 
- 	/* need to allocate a separate device, since it PPE DMA access is
- 	 * not coherent.
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c     |  1 +
+ drivers/net/ethernet/mediatek/mtk_ppe.c         |  5 ++++-
+ drivers/net/ethernet/mediatek/mtk_ppe.h         |  2 +-
+ drivers/net/ethernet/mediatek/mtk_ppe_debugfs.c |  6 ++++--
+ drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 18 ++++++++++++++++--
+ 5 files changed, 26 insertions(+), 6 deletions(-)
+---
+base-commit: 1652daa01848c9abdb134ff73fcaa2b8dff9e647
+change-id: 20261220-mtk-ppe-fixes-e54f008f6d40
+prerequisite-message-id: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+prerequisite-patch-id: 60b1cfe6e8d6b8310738161dda140daa6d257569
+prerequisite-patch-id: 952386c6573211e8455cbd75d14fab5e5b780da3
+prerequisite-patch-id: aab1d459aa66eb138fc2f8beb79a212e5ecd105e
+prerequisite-patch-id: 8e9a7242c0095ecacf028219b3fd3313a9ce84fb
+prerequisite-patch-id: 8a608d45ec97f1a7f7f9f2c0d25b10415646ceaa
+prerequisite-patch-id: 366364084050f0905e4d7c324dfa3420403e6ccf
+prerequisite-patch-id: 1ef168b50b2e7d1c0858a72b06134d398c2fda52
+prerequisite-patch-id: 459c6468db44184e1a654c88528e5dc481c2a037
 
--- 
-2.53.0
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
 
