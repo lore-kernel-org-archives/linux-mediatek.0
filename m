@@ -2,125 +2,184 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5E5606A33F
-	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 03:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EE5606A33F
+	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 04:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tcMJbbpt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Alx4YyBk;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yP3d541Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mq4/5OSL;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gRkfBdac;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=eG4rub3M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=euLFrwDAGF/JjozFUbKS8llZsySwwA5PBZlhJqfVeuU=; b=tcMJbbptnNWpr0
-	i8vzYFv3wjAFe7IW6vJbaK1EN+1Y7S2bDjHNaZ5LeRTmpc447mDlKO+0nJJu5vunphQf5SMCKXlPN
-	GgUsRQvrFGRfkckrU3PRHv1OXLVXBMC+Zw4yOIDBcTu5wrjZjeQbOJJUIRXZ605aevcshhAZ6k+fI
-	F8tBWeB3gNEGnycKngInUa1wwul7HRDDht/pUZ2Jp+uUJMkYwAxOjPsp5kYTjp/CxcDynuw2mNhUO
-	5QGify8QQ6gfOeb4jClfvrLlKyiM/c9jDecOlbSsvbrDEb3kiN7jg5xErWy7DKCWGeU95QIEIG2eX
-	x4XGsgCT1hgTHw5V44Dw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=eu5ntUpwJAnVB0KEy7yjWtcAgnvlap6QfGjaXlDgoUc=; b=mq4/5OSLKMle8uTgieM8EiXM0S
+	037nQQ0Vkra5FMkYkWuXQuVTp3PAOjSBtBHZ1OBrT5V4oWnn4a2d1rh7pVLYhf4k/kPrb+dTakpji
+	F0B5ugtdgVcovc8Etdx8TsjykvYuR0LoETdfz3zFUXYmHZ1AeS4v7C4cM++8UipIvSna96y6syIyK
+	LOumuyzzekjsm1d4Hjt8S2/I1uWsk5jD8AJ4GNM3/KKKAMeSL2hHQuwT4lT0IzHklfEMUWNhnbV1J
+	UMOEviC4eaggaHo+a5j0zt6b8afN8PjYzuEMT96mwoefVSdLbzznj6ZyAjsMqESFHVznyQWWddZ6U
+	8UNEEDfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDCT-0000000CAGX-2YUG;
-	Wed, 23 Dec 2026 03:39:39 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xgDXS-0000000CKpa-289R;
+	Wed, 23 Dec 2026 04:01:18 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD5p-0000000C6Te-3iiH
-	for linux-mediatek@bombadil.infradead.org;
-	Wed, 23 Dec 2026 03:32:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=euLFrwDAGF/JjozFUbKS8llZsySwwA5PBZlhJqfVeuU=; b=Alx4YyBk+uHBChyH0Mfhwwe8Qt
-	aCSr2DQRT7Q87KPtrQ+aGV8kZ93+91KtdA7EIdmvQi2PIsn3zdR2XH62RHwALN/k0tpaEDpdJKdWg
-	orL0747izEE9AIspAJnCfGTFywXZrofQZc7vQ8bXhw0CKM/nZGdA6dKLTOJpEcR3MAOmpFJXpHDZ0
-	GEmvNgOd/ojsJq7BsvK3O97BfEi14Wp5FWE6KV9C97GylQaACAn11OM20qCqr4ZlWonWdF0lEEvCX
-	fRoi5KHkggYMS+qbNI7B3+pMBB1KUoQaKTs+3bRlsBJNnO2AlkxrRS74fIGRlqZUsSlJhTUBuA8Hm
-	pGTzgVcw==;
-Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD5j-0000000BrnL-3kq5
-	for linux-mediatek@lists.infradead.org;
-	Wed, 23 Dec 2026 03:32:42 +0000
-Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-86649c36fa0so1332949a34.0
-        for <linux-mediatek@lists.infradead.org>; Tue, 22 Dec 2026 19:32:39 -0800 (PST)
+	id 1xgDXK-0000000CKnN-0K5L;
+	Wed, 23 Dec 2026 04:01:11 +0000
+X-UUID: 785d10a2fe8511f1a170bf5142e12a73-20261222
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=eu5ntUpwJAnVB0KEy7yjWtcAgnvlap6QfGjaXlDgoUc=;
+	b=gRkfBdacdBL1wpZuObJv4srsP5HnCq1bAc8u7awSFBHwYy+btpbYQ9KalRXVMkG5A5KJBpuYVj/+61/P+CwwGlx6ECVQN8r8fX5VinaAnt54JKwgnOaKjCB6xjrdh5NACH2dlDyz2RoEy+x7/oK+gVzJeBlNQ9pQPX6rSiTooP0=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:7f4890d5-a841-4338-8d58-5c763233356b,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:9ccbb928-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|160|836|865|888|89
+	8,TC:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,
+	Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BR
+	R:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 785d10a2fe8511f1a170bf5142e12a73-20261222
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <ck.hu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 488253450; Tue, 22 Dec 2026 21:01:02 -0700
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 12:00:59 +0800
+Received: from SI4PR04CU002.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 12:00:59 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sf9dOVWKgYucDg252644nW1U3nBpKMj09p8269ZKEFBRZFejeiJEfcjEVjsrVTYMU7xVvzQa7cI9NoTAy5biQLJfbCovD9QIRwDhRzM3uzneg/gRDEX7pjzGscqRgSjpvQb2y2+GC3GlZmHBOIBgmJf4C8vF62wrlHK/ZnB7Nj0cutZfK7KFNvgES9xeeFNnwCLsAWZXMbb1GoepSITf6Nnbux1vS0YdSvg6OIvuwMam9CajXWEqBCY3Aqk0WIHheyPOiWQAfk0eJoavPMsuqfGHfS9UgOBTgjnUh2P8pKWHcI3mWfePm8B5vDtnihqxDrjepnC5uy67wEC4YXIdEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eu5ntUpwJAnVB0KEy7yjWtcAgnvlap6QfGjaXlDgoUc=;
+ b=gd377tpTiMLc9m9U1da/C8+CG8lbMYKWyQ6u0cJO07qhI9Dw6g2Rka2fCG7HQdUd2gPOMPJHTQUFl4tFL9eETuLdEFvBbVtXlkQjqDlMC9yGX/YdTPR1tCc80ixEyQnKoKLmL0ZmB54gg9zok3+jDL27SObNymvoegS7N2ymbA16v4zgu0ZF7C9FhL/xEicxFNLBUE1ghE+pdiuUoes9uhdouQznFgDe4LcuP9jJzFs4oWMqhoTDmZc+PcYMwG3ooaE/W+ZStGjH5zOXuMcU+9JISxSU/cUJcvMQAnZwhufNJfPy8CiBt+xC47evKMIPefRn7jnRGAOEV/hJKRqfvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996758; x=1798601558; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=euLFrwDAGF/JjozFUbKS8llZsySwwA5PBZlhJqfVeuU=;
-        b=yP3d541QOg20+7G+hdKxdsWLAQUCl57o++Xd5gFscLwTrwwMhhWTRG1VbzPOM3Koca
-         M+AJGetGnPDCuZYiS8TOpciXDOMJpJvMQv1eBCKAdqJtGO2gT/UGdx/sTY39WkjYSJYP
-         m9iL2iI4e8xQpHeuyNq/8SZ4BmqE5CkkTtN3l9+v58pizjGmZ6+/9Q/y6tk1mZmp1iVv
-         gJAxkg9xjpuy96R+7al3ZmIGxTFpwlTe22PCW14RYCbBHFVbXwN4yjQLM9t1nPkaW9yE
-         /jfKjNtK8bnj/H7EcnoChXCeskBnB65ZoEqpTDl4hzVRLCa7rXNBb9denPBpkSUVn74A
-         MsFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996758; x=1798601558;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=euLFrwDAGF/JjozFUbKS8llZsySwwA5PBZlhJqfVeuU=;
-        b=NILdaXz+ZCHU5+k0zjwcHa6AizjX5hZk88jesq1HhS5hJfWRujdx/NAowjM1TvJsIF
-         RIyu9WyDiKv0IqT0Jwfc88KMmcd+ULUL8kwIDrZs1X7w98K/Q/R1UQU9rsCMsO21XxnX
-         aMdk8k0cMY4sbGqqxa7nlMhMXPvz0KbFoRTUJ+rWp9GBC6F7K6Hf/OfdDcRFDv/tP+wE
-         LxEhbCrzWksBVmgsWTBWWxw5okknF9GSimauR/68tpBS53eUU8r9xtlbiqK7oh0PqHB0
-         Taz9UUWMeljQ2HS2CwsPqvEFjtf/82YOSMtUz+anmWtBcuPNEO3rj/lQJ5NCvrmRUsuP
-         yjgw==
-X-Forwarded-Encrypted: i=1; AL+hErFYXnJX+F+JhUDxTsskNodCoFcW2mD6s4ihUIBl+SBhqjnyA10Rph3Za1Bo1yht/NXBGaXiHYyEFfNdWaD/8Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG0MCK0bsmcoL68PMjjY0PzJ1/WB3HGQC8OqH0yLk0jV2wK4djx
-	YKREnb7wf3BiLP+eQKKUBZMh7XiSDRYGp0y7HNQFx+9FQc63lGksAqmE
-X-Gm-Gg: AZFdTZdV17peYMx4flffn6p6CwZv2Jof6Cwf4Ek1VeCSkMobrDLy8xusismXIWJzxtf
-	lQs2iifSjxQon3yqBhCG+oWkd9F0HJBsfpKO2Zg3YFTgHJBxRwAkhP16iOVcSzcPz6MXOW9xjc2
-	iWdvk2mbp5rFpIzq/QlHcerLtHxNL07UjICLH6afc6ghs9pNYZDG0os7sL5M8g07UqpavbHRsxs
-	2UUWT+2OGftZR4wgaRffOWE5iX2P/0ynedeaf/DqmVhhMh0sq1e4Gw2/lZLx0s6tPDFgDoyBoyA
-	Og6Lduf1tMPAytsAVcCQPh8VfVefQK0+M4dPnRmdRcrMAazHobVWVFdVmKZ7evRvnM5IJz/DfiE
-	RDLYu5ccaTos+IqX+9ZCuWUzgddmXKjwdUCjf51buXPLOZULj8lhgPXahG5U9rt2JmQj8oX1VUY
-	yA6j2NXvJE/rnlcci4vUXLhq3nDBdbg/9tWCoqoPr9ZSmNw3U1nww8DX4McWnKZ2Lmjl/HKEJ+P
-	aIzGZqMBkOeSpWg5nO0QKpOIsKeUgwxVlYA4FcLDR1BZkB2XOwfNWoaDA6N5QTbknIVF6VXspns
-	CXi5gePw2E98jCZ3sYZvUUB6UqN40hAz4Nz7mozzms/qlVGADIxa4HlAwD1SrYCWAtbG8FvwGFZ
-	eUEP2dRrSlo89fErx+Xc8ngYMiK60h13/M8KlYPymSiJAf0BPYdA2Pr0xf0H7V4lwMqSixt11jU
-	qHk1SBEv/hp/3dpd8sSmucHiW7YAAmkB3BdR/eijZMyFT6XKagsBHryjSsdS8wN3ChxbgEYQE+y
-	6M=
-X-Received: by 2002:a05:6830:270b:b0:866:21ef:66e0 with SMTP id 46e09a7af769-8667b645be2mr3983745a34.37.1797996757658;
-        Tue, 22 Dec 2026 19:32:37 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:37 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:32:08 -0700
-Subject: [PATCH v19 26/26] serial: 8250: defer DMA cleanup if a channel
- fails to stop
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eu5ntUpwJAnVB0KEy7yjWtcAgnvlap6QfGjaXlDgoUc=;
+ b=eG4rub3Mp+SXHs1kSCPb5dCJUALNzH7O0jB1SzLAUxvSDFGvlnT2pRGbpFJ6OJ0+sj+xO6ke4zwHlZ2kBya0G2chJLWPmOdo8rxkpZ6JU20rH3jetdUhtwdhuvnBJYCVyzFT04mDhU0GhOknmjd7AJkmTqnKWaav2jfDS0DNSig=
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
+ by TYSPR03MB8109.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 23 Dec
+ 2026 04:00:56 +0000
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 04:00:56 +0000
+From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
+To: "robh@kernel.org" <robh@kernel.org>,
+	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+	"mchehab@kernel.org" <mchehab@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-media@vger.kernel.org"
+	<linux-media@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, Project_Global_Chrome_Upstream_Group
+	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v8 4/5] media: platform: mediatek: Add MT8188 AIE facial
+ landmark support
+Thread-Topic: [PATCH v8 4/5] media: platform: mediatek: Add MT8188 AIE facial
+ landmark support
+Thread-Index: AQHdjUn+9XPQn7av9UC2gFR0k1Ukj7dqCdaA
+Date: Wed, 23 Dec 2026 04:00:56 +0000
+Message-ID: <4f32840124be24dd290d963be0a0d0b46761b2d1.camel@mediatek.com>
+References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
+	 <20261216103924.1202381-5-justin.yeh@mediatek.com>
+In-Reply-To: <20261216103924.1202381-5-justin.yeh@mediatek.com>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|TYSPR03MB8109:EE_
+x-ms-publictraffictype: Email
+client-request-id: 388a535f-e2e3-4424-9ab7-a0a8cc95fb4f
+request-id: 37a23a79-7906-4046-0919-08df60a958a0
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|7416014|376014|1800799024|42112799006|11063799006|56012099006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info: xDjIk1tq8vceVsYzD/3g1vuvqoMsT/5vJmeGylevOQ187iw0taf/f2waxFZwzaucjyJ1gz7lxJaFx6TqIsU+kCNB+xSbhYbyh90u2AtXkah06OO92BDeQisMzlpmw/svXNThfiK/h3kxuY4GIKIDemA2PMttxqzQ8nm6j8+izCUrUELvQfQUECxw5NLXE+57I9dGFrJOoZwWjlkH4ic8ccF1h48hIDTJb72Ft5pbZOklaYIdA/1ilTusgZA/fHOX3sjAA1XDKRgQCkqKNjuwheUj5Lon2rHeVRP1QP9piflJDnhD9CYQFD3kXlTZq+oX9Ucuyw65zMCdJdfg2/twAP08QSlrFj/uT9qo4VY+Bi2SbdtC5v/N+Gz7YRkvSW8cDM8fsDTcNISo3+qh41WtsuM8ikgKQcEGnEgNebI18HmCG8lZD8uBXBHM5IROaFGYV1ezTXFWecRJdHA6mbCS7k2SFbbTQ16dZh5PKR2wXr/amxYNhPmBWJoYp1GYo2v5cG5A3igAh+WlJv1jH/20BptVOttgWvxsJQJ8vQs9CoNIkbLeJFN17qbbWShAO3F9Bvy1xZ3lEqGhzDxoAlapgeQDkEBESf2kWymwfJKvPsbnYxpBhlayI7AjQtW/XvkMp1AVWcqLBUk9KaxGc2GDhd535chbYU24t8gu6/e6G7Q=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(42112799006)(11063799006)(56012099006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MThmeko4L2FneHMySFRpVDBZRnFyUzloL0VhWERKS3JTOHJQUG8xbXVaTXJO?=
+ =?utf-8?B?UUF1OVlCWm9EMDErWUkyRTN4c1FaZnlkVUVocU56WXRmZWxYOGdTUndFTm9V?=
+ =?utf-8?B?R1NmaGFYaU15c1lSVWh3N2dIOTBsbk4rQWptT1gzd1ducGcvUHVScFVNZ2p0?=
+ =?utf-8?B?YUhnd1RNKy9YQVRSck1sNU85ZXJjV1JtZlJyZ3FRb1VWZ2xIVm1MOTNMUlJC?=
+ =?utf-8?B?UnNTSWFib0ZnakIzMVRXTUt6UjZoOVdaM2dpZjl6QzNRMlZ3WmN6Z21aQkxO?=
+ =?utf-8?B?OXp1ZGdQZG0vdk1oMEpXU0c1emR3ZWRYMXg4b2dpVi9wR0NJZ05zVXpsS21W?=
+ =?utf-8?B?UFJwQWRPM1hnQTk3eTY2NU82OVFZM3VleUtxKzZCb1duQk9CT3ZDNzV4Wm9Q?=
+ =?utf-8?B?S0luU1N3a05TMTI2eU9mNG0vSDNjOFlTMVZLUUhnRmlrbDJCYXdQdnZ5S0JY?=
+ =?utf-8?B?M0ZlSjBXK2VINC9GSzNZdDVJUE8vcTRNcDJNZ1NUSGxWbW9tY2pOa0g5R0hE?=
+ =?utf-8?B?cnVpSDg1SXFUVlJxcE1LdVNaZ2tmSXhjby9qS2JwZHZMVDJxL1pyYUg3S1hw?=
+ =?utf-8?B?aXFhVVY4VXcxRjBNUnk3NFdheHZWU09NbU5hKzk0SXhoWm4vWXJldUNZa0lz?=
+ =?utf-8?B?Z1RGUXQrNk05c0E3M3ptSUZhTjN3YUtiK1Z3dVRPN1c5elM1dldxWWIwL25L?=
+ =?utf-8?B?YU9TdmZqTUxaWHZzek1QSjI3cURUVHRteEpPWWtsKzdjdnBkdXlUT3YzYzM2?=
+ =?utf-8?B?QnRWelF4RDBWWmtIYktrZE5DMHFwc2o1aHBxd29TeDVjWWd6RHBkOVdYNmNT?=
+ =?utf-8?B?VmgvUDZFT0c1cjVEVk5UWXNzSUc3dVBPSmp0ZG16cStaOGZIZ1ZFTTNkTWhF?=
+ =?utf-8?B?aUdJZElnM3I1MXFUMEw4YjhSMXdjOWpUT0JhWm9HKzFWYnhGV1ZJbEpuck4z?=
+ =?utf-8?B?T09aTVRZNXBmRnE4UnhxbDRxdEtWUTNnSFpzblpIU2E0MnAzMEI4S3hXenM1?=
+ =?utf-8?B?cGZHOUpsVGlieXAraEtJL2JtNWxKMHdKZlRLbTd5L1A4eVhlcDBBN2w2aVFX?=
+ =?utf-8?B?aFZXL1VMMXlTbXFQOSt4K2thcEtBUVduSU4va0hlN1BpNDZCY1BOOGtwU1lm?=
+ =?utf-8?B?VkMyUVNDU2ZzV2NOVXl6eVovaUw2aVpvN2lIVnp1K05RVzFSZ2lSZDZUSWhF?=
+ =?utf-8?B?YTJnTUVoOWpEcVduMVZkdHZ2TVJxcG0zWTVJeWNOb1ZvbDdEUEt0dTVXbVlG?=
+ =?utf-8?B?amgwU2d3bEF2cEs0ck4wYzQ1TXNxZmRlNThzVTBwN0tnVW8zSVdvVHVaNXJw?=
+ =?utf-8?B?S1IwYVJja0h0S0NsUTI5Sm9kSGhHTkloUTBlcWZabURYNU5leHBZeDlJc1Qx?=
+ =?utf-8?B?YnN3UzVsdEdGQkdoL0RpN3JVbEprbU9MQ0F1d09xUGhXNzA5bExpVFlORDBT?=
+ =?utf-8?B?RVBVd1dXMlJkZTlpbnRYL1hta1VXcVpwaERIQUVScjVZUXRYb1VvSXpOYkNa?=
+ =?utf-8?B?NHMyc1hKUzIwU0oyTnc2cEdTdTVPQmh6V0s1WjFCek53a05DeisrbUlLQUVr?=
+ =?utf-8?B?SndKQ1BwVFFrSW5ncGw5dWh6NVg3aGxhc0o5WUE1VHdjK2oyamNJRmFYZkhL?=
+ =?utf-8?B?Vk5kVXBVUndYZWZNSjk2T3huV1JUZ3hxSEl5dnhXUVoveUtpTkxiVC9SV1d2?=
+ =?utf-8?B?NThVaDNsZnRDdEwxYk02S2dwZDJIelhsWTdpc1pubG54dWUzVHJ6NkViRHRw?=
+ =?utf-8?B?QVdtQjFUUVo0NTJ3V25oQ2x2QmlTblZNakl0TzhoZ2J6UjFtSE5VK3dmLy9X?=
+ =?utf-8?B?RGxpUEpXUi8wNXJCcWFyeEY4bElwNlZOK0hiQm9lV1BlTkNJbVNaampUWHph?=
+ =?utf-8?B?cSsrMFlndG1GVzlleUpGMFVBeWZaYjZyRlVobUJSbkJhenczemhnazg3R1Zh?=
+ =?utf-8?B?MnpRV2Jhc09rY1dGamZrc1lsR1BqU2pzVjkrKzRnVEoxQ25pTjlPL3NDb0VY?=
+ =?utf-8?B?TGRIK29UekpTT0FPZTVENStUOTA5NVBnVkVOK1VpN3RIQkx4Y2ZKbEhpb1dT?=
+ =?utf-8?B?bjZnY2toZzJaUVgzNmVlQkdBWUV6ekhHc09IcFZHYWJvZ1RJV1duS0FtejYv?=
+ =?utf-8?B?ZFRXOXY5KytNdlFWa1VVZERtWXRtUXNPZncvbGNjNkpnaE12Y1ArTHVqSElx?=
+ =?utf-8?B?R0gwbUhMcEFnMjkzRlBDZGJJVW5mdVNhUVdMMURPOWprRmRiR2l6ZDY2b0la?=
+ =?utf-8?B?eldDcmVneHdqaWlEb2FDWHBLVWx6cEh0eXFGaXRDTnFaRmFmOEp1cVBDbUx0?=
+ =?utf-8?B?K1pvU1lPUWUrbXpCUWpXS3ZBWkRycThXRGQ5MjRRbUI3WnU4b3dNUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <3265A804E7482441A754D23DA585831D@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-26-40097e38d7bc@gmail.com>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-X-Mailer: b4 0.17-dev
+X-Exchange-RoutingPolicyChecked: LBaXxp+CAPqEZn5lbt7Ml5Hb/O5dLq5bqSQBzela614bcFFbgrXU5JCEzeIVpo3uv5+M6lo4R/Fqj9X9/n7gxiL6GZ9khPMfUzxuzL25hbylEtlTY0BnbGjwMWKzlCg9z/DOaEUsA90UzJhC2CEelaOV5bGCCk6zY3unXZLFMzS52PFl39WwchqAQ1gzSFeCEsNy5GnQRyP8xtitUprJqGd5A0AGNvLPBCUZkc9VRA18hFfLEcumoLDOAXPRyWa1EgVpz21t3133PUDE0izAGzma2ydo8dLKA7PgmqIUwbq2ffTXILMhebu8CUltMr64tvSWMxS9JPjaC1ph2BU8eg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 37a23a79-7906-4046-0919-08df60a958a0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 04:00:56.2506
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 0vsH76vg7k5ZD2wTBJV4AcqULf3OTjqvA7v1X8iHKJIBlf7vVNB6nQKTSeOK7KPZl4sioAJZOPfmmbGE70AUaw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR03MB8109
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_033240_796728_0B5F0DB9 
-X-CRM114-Status: GOOD (  28.75  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261222_200110_138622_52DB707E 
+X-CRM114-Status: GOOD (  25.24  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,1616 +191,302 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a DMA provider returns an error from device_terminate_all(),
-dmaengine_terminate_sync() returns without draining callbacks. Freeing
-the mapping, buffer or callback state then lets an active transfer or
-late callback access released memory, whereas retrying synchronously
-can block close, suspend or unrelated registrations indefinitely.
-
-Allocate a per-open callback context addressed through an XArray ID
-looked up under RCU with a reference count, using line + 1 in
-serial8250_dma_publish() when both channels support
-device_synchronize() (excluding reuse via dma_pending if stop fails)
-and allocating from a separate namespace otherwise. Release stopped
-channels immediately; if a channel fails to stop, detach any
-still-mapped TX FIFO with uart_xmit_detach(), hold device, runtime PM,
-module and I/O region references and retry cleanup from unbound
-delayed work with backoff from one second to one minute.
-
-Keep the port unavailable across registration, startup, console setup,
-poll init, FIFO trigger updates, TIOCSSERIAL and suspend while cleanup
-is pending via ops->shutdown_pending. Avoid resetting DMA-owned FIFOs
-while still clearing break (using DW_UART_SBCR and a 20 ms retry on
-DesignWare), hang up a tty whose suspend failed and wait for cleanup
-on device removal after dropping serial locks. Once both channels
-stop, clear dma_pending, replay a skipped sleep write if safe and
-retry deferred console registration.
-
-Each DMA completion pays an XArray lookup and reference pair (6250
-pairs/s on RX at 3 Mbaud, 8N1, 48-byte blocks) so a detached callback
-that outlives close can never dereference a reused port.
-
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Suggested-by: Raul E Rangel <rrangel@chromium.org>
-Link: https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org/
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: Tony Lindgren <tony@atomide.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250.h       |  23 +-
- drivers/tty/serial/8250/8250_core.c  |  95 +++++---
- drivers/tty/serial/8250/8250_dma.c   | 459 ++++++++++++++++++++++++++++++++---
- drivers/tty/serial/8250/8250_dw.c    |  19 ++
- drivers/tty/serial/8250/8250_dwlib.c |   2 +
- drivers/tty/serial/8250/8250_dwlib.h |   1 +
- drivers/tty/serial/8250/8250_omap.c  |  29 ++-
- drivers/tty/serial/8250/8250_port.c  | 143 ++++++++---
- drivers/tty/serial/serial_core.c     | 102 ++++++--
- include/linux/serial_8250.h          |   2 +
- include/linux/serial_core.h          |   9 +
- 11 files changed, 747 insertions(+), 137 deletions(-)
-
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index f6fec46cd1d8..df2a48710946 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -44,8 +44,10 @@ struct uart_8250_dma {
- 	void (*rx_recovered)(struct uart_8250_port *p);
- 	void (*rx_retired)(struct uart_8250_port *p);
- 	void (*rx_config)(struct uart_8250_port *p);
-+	void (*set_sleep)(struct uart_8250_port *p, int sleep);
- 	/* Completion processing with the port lock held. */
- 	void (*rx_complete)(struct uart_8250_port *p);
-+	struct serial8250_dma_ctx *ctx;
- 
- 	/* Filter function */
- 	dma_filter_fn		fn;
-@@ -103,6 +105,9 @@ struct uart_8250_dma {
- 	/* The variant's setter does not alias the DMA destination. */
- 	bool			live_termios;
- 	bool			shutting_down;
-+	/* Do not recover an LCR write by resetting a DMA-owned FIFO. */
-+	bool			stop_failed;
-+	bool			break_clear_failed;
- 	bool			rx_terminating;
- 	/* Keep RX masked until the pending flush is retired. */
- 	bool			rx_pause_pending;
-@@ -573,7 +578,10 @@ int serial8250_tx_dma_submit(struct uart_8250_port *p, struct scatterlist *sgl,
- extern int serial8250_rx_dma(struct uart_8250_port *);
- int serial8250_rx_dma_flush(struct uart_8250_port *p);
- extern int serial8250_request_dma(struct uart_8250_port *);
--extern void serial8250_release_dma(struct uart_8250_port *p, bool keep_rx);
-+bool serial8250_dma_busy(const struct uart_port *port);
-+bool serial8250_dma_hold_region(struct uart_8250_port *up);
-+void serial8250_dma_wait(struct device *dev);
-+bool serial8250_release_dma(struct uart_8250_port *p, bool keep_rx);
- 
- static inline void serial8250_do_prepare_tx_dma(struct uart_8250_port *p)
- {
-@@ -733,7 +741,16 @@ static inline int serial8250_request_dma(struct uart_8250_port *p)
- {
- 	return -1;
- }
--static inline void serial8250_release_dma(struct uart_8250_port *p, bool keep_rx) { }
-+static inline bool serial8250_release_dma(struct uart_8250_port *p, bool keep_rx)
-+{
-+	return true;
-+}
-+static inline bool serial8250_dma_busy(const struct uart_port *port) { return false; }
-+static inline bool serial8250_dma_hold_region(struct uart_8250_port *up)
-+{
-+	return false;
-+}
-+static inline void serial8250_dma_wait(struct device *dev) { }
- 
- static inline bool serial8250_tx_dma_running(struct uart_8250_port *p)
- {
-@@ -748,6 +765,8 @@ static inline bool serial8250_tx_dma_pause(struct uart_8250_port *p) { return fa
- static inline void serial8250_tx_dma_resume(struct uart_8250_port *p) { }
- #endif
- 
-+void serial8250_set_sleep(struct uart_8250_port *p, int sleep);
-+
- static inline int ns16550a_goto_highspeed(struct uart_8250_port *up)
- {
- 	unsigned char status;
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 5cf90b0e67b4..be3aa22b8718 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -481,12 +481,14 @@ static void univ8250_console_device_unlock(struct console *co, unsigned long fla
- /* Both setup paths run under console_list_lock(). */
- static bool univ8250_console_blocked(struct uart_8250_port *up)
- {
-+	bool dma_busy = READ_ONCE(up->dma_pending) || serial8250_dma_busy(&up->port);
-+
- 	if (up->port.console_gate == UART_CONSOLE_REPLACING ||
- 	    up->port.console_gate == UART_CONSOLE_UNCONFIGURED ||
- 	    up->port.console_pm_off || READ_ONCE(up->port.suspended))
- 		return true;
- 	if (up->port.console_gate == UART_CONSOLE_RECONFIGURING ||
--	    up->console_suspending ||
-+	    up->console_suspending || dma_busy ||
- 	    (up->console_tty_busy && !up->port.console_attach_explicit)) {
- 		if (!up->port.console_attach_explicit)
- 			up->port.console_retry = true;
-@@ -838,41 +840,37 @@ static bool serial8250_match_port(const struct uart_port *port1,
- 		return false;
- }
- 
-+static bool serial8250_slot_unused(unsigned int line)
-+{
-+	struct uart_8250_port *up = &serial8250_ports[line];
-+
-+	/* A stale address on an unconfigured line does not reserve the slot. */
-+	return up->port.type == PORT_UNKNOWN && !READ_ONCE(up->dma_pending);
-+}
-+
- static struct uart_8250_port *serial8250_find_match_or_unused(const struct uart_port *port)
- {
-+	struct uart_8250_port *fresh = NULL;
-+	struct uart_8250_port *unused = NULL;
- 	int i;
- 
--	/*
--	 * First, find a port entry which matches.
--	 */
--	for (i = 0; i < nr_uarts; i++)
--		if (serial8250_match_port(&serial8250_ports[i].port, port))
--			return &serial8250_ports[i];
--
--	/* try line number first if still available */
--	i = port->line;
--	if (i < nr_uarts && serial8250_ports[i].port.type == PORT_UNKNOWN &&
--			serial8250_ports[i].port.iobase == 0)
--		return &serial8250_ports[i];
--	/*
--	 * We didn't find a matching entry, so look for the first
--	 * free entry.  We look for one which hasn't been previously
--	 * used (indicated by zero iobase).
--	 */
--	for (i = 0; i < nr_uarts; i++)
--		if (serial8250_ports[i].port.type == PORT_UNKNOWN &&
--		    serial8250_ports[i].port.iobase == 0)
--			return &serial8250_ports[i];
-+	/* A matching port takes precedence over any unused slot. */
-+	for (i = 0; i < nr_uarts; i++) {
-+		struct uart_8250_port *up = &serial8250_ports[i];
- 
--	/*
--	 * That also failed.  Last resort is to find any entry which
--	 * doesn't have a real port associated with it.
--	 */
--	for (i = 0; i < nr_uarts; i++)
--		if (serial8250_ports[i].port.type == PORT_UNKNOWN)
--			return &serial8250_ports[i];
-+		if (serial8250_match_port(&up->port, port))
-+			return up;
-+		if (!serial8250_slot_unused(i))
-+			continue;
-+		if (!up->port.iobase) {
-+			if (!fresh || i == port->line)
-+				fresh = up;
-+		} else if (!unused) {
-+			unused = up;
-+		}
-+	}
- 
--	return NULL;
-+	return fresh ?: unused;
- }
- 
- static void serial_8250_overrun_backoff_work(struct work_struct *work)
-@@ -956,6 +954,7 @@ static void serial8250_reset_slot(struct uart_8250_port *uart)
- 	uart->port.throttle = NULL;
- 	uart->port.unthrottle = NULL;
- 	uart->port.private_data = NULL;
-+	uart->dma_retry = NULL;
- 	uart->port.rs485_term_gpio = NULL;
- 	uart->port.rs485_rx_during_tx_gpio = NULL;
- 	uart->port.rs485_config = NULL;
-@@ -1024,6 +1023,7 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	uart->dma		= up->dma;
- 	uart->port.require_config = (up->port.flags & UPF_FIXED_TYPE) &&
- 				    up->port.type != PORT_UNKNOWN;
-+	uart->dma_retry		= NULL;
- 
- 	uart_set_cons_flow_enabled(&uart->port, uart_cons_flow_enabled(&up->port) | cons_flow);
- 
-@@ -1125,14 +1125,14 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
-  *	serial8250_register_8250_port - register a serial port
-  *	@up: serial port template
-  *
-- *	Configure the serial port specified by the request. If the
-- *	port exists and is in use, it is hung up and unregistered
-- *	first.
-+ *	Configure the serial port specified by the request. Refuse to
-+ *	replace a port with DMA resources in use. Otherwise hang up and
-+ *	unregister an existing port first.
-  *
-  *	The port is then probed and if necessary the IRQ is autodetected
-  *	If this fails an error is returned.
-  *
-- *	On success the port is ready to use and the line number is returned.
-+ *	Return: the registered port on success or an error pointer on failure.
-  */
- struct uart_8250_port *serial8250_register_8250_port(const struct uart_8250_port *up)
- {
-@@ -1144,6 +1144,9 @@ struct uart_8250_port *serial8250_register_8250_port(const struct uart_8250_port
- 
- 	guard(mutex)(&serial_mutex);
- 
-+	if (serial8250_dma_busy(&up->port))
-+		return ERR_PTR(-EBUSY);
-+
- 	/* Console setup can grow nr_uarts without serial_mutex. */
- 	serial8250_console_list_lock();
- 	uart = serial8250_find_match_or_unused(&up->port);
-@@ -1174,6 +1177,13 @@ struct uart_8250_port *serial8250_register_8250_port(const struct uart_8250_port
- 			if (!serial8250_match_port(&uart->port, &up->port) &&
- 			    uart->port.type != PORT_UNKNOWN)
- 				return ERR_PTR(-EBUSY);
-+			/*
-+			 * Exclude new opens and ioctl restarts before dropping the
-+			 * mutex. Only this slot's DMA can prevent its removal.
-+			 * ->request_port() checks the new range when claiming it.
-+			 */
-+			if (READ_ONCE(uart->dma_pending) || (uart->dma && uart->dma->ctx))
-+				return ERR_PTR(-EBUSY);
- 			uart->port.flags |= UPF_DEAD;
- 			serial8250_console_list_lock();
- 			serial8250_block_console(uart);
-@@ -1184,6 +1194,8 @@ struct uart_8250_port *serial8250_register_8250_port(const struct uart_8250_port
- 	} else {
- 		bool console;
- 
-+		if (READ_ONCE(uart->dma_pending))
-+			return ERR_PTR(-EBUSY);
- 		serial8250_console_list_lock();
- 		serial8250_block_console(uart);
- 		console = IS_ENABLED(CONFIG_SERIAL_8250_CONSOLE) &&
-@@ -1247,11 +1259,16 @@ static void __serial8250_unregister_port(struct uart_8250_port *uart)
- 
- void serial8250_unregister_owned_port(struct uart_8250_port *up, struct device *dev)
- {
--	guard(mutex)(&serial_mutex);
--	guard(mutex)(&serial8250_slot_mutex[up->port.line]);
--	if (dev && up->port.dev != dev)
--		return;
--	__serial8250_unregister_port(up);
-+	scoped_guard(mutex, &serial_mutex) {
-+		guard(mutex)(&serial8250_slot_mutex[up->port.line]);
-+		if (!dev)
-+			dev = up->port.dev;
-+		else if (up->port.dev != dev)
-+			return;
-+		__serial8250_unregister_port(up);
-+	}
-+	/* Removal may now drop managed clocks and assert reset. */
-+	serial8250_dma_wait(dev);
- }
- EXPORT_SYMBOL_NS_GPL(serial8250_unregister_owned_port, "SERIAL_8250_PCI");
- 
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index a4e968ba770d..9e3edd49a148 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -4,17 +4,101 @@
-  *
-  * Copyright (C) 2013 Intel Corporation
-  */
-+#include <linux/completion.h>
- #include <linux/delay.h>
-+#include <linux/ioport.h>
- #include <linux/jiffies.h>
- #include <linux/minmax.h>
-+#include <linux/module.h>
- #include <linux/pm_runtime.h>
-+#include <linux/rcupdate.h>
-+#include <linux/refcount.h>
-+#include <linux/slab.h>
- #include <linux/tty.h>
- #include <linux/tty_flip.h>
- #include <linux/serial_reg.h>
- #include <linux/dma-mapping.h>
-+#include <linux/wait_bit.h>
-+#include <linux/xarray.h>
- 
- #include "8250.h"
- 
-+/* Descriptors can outlive both the port and its low-level driver. */
-+struct serial8250_dma_ctx {
-+	unsigned long id;
-+	refcount_t refs;
-+	struct completion drained;
-+	struct rcu_head rcu;
-+	struct uart_8250_port *owner;
-+	struct uart_8250_dma *dma;
-+	struct uart_state *state;
-+
-+	/* State needed to release each mapping even after port removal. */
-+	struct list_head node;
-+	struct delayed_work retry;
-+	unsigned long delay;
-+	struct device *dev;
-+	resource_size_t mapbase;
-+	unsigned long iobase;
-+	unsigned int port_size;
-+	bool region_held;
-+	bool detaching;
-+	struct dma_chan *rxchan;
-+	struct dma_chan *txchan;
-+	void *rx_buf;
-+	size_t rx_size;
-+	dma_addr_t rx_addr;
-+	u8 *tx_buf;
-+	dma_addr_t tx_addr;
-+};
-+
-+/*
-+ * A provider can have copied callback_param without entering the callback
-+ * yet. Pass an opaque, per-open ID, never an address that close can free.
-+ * Readers pin the owner before leaving RCU; close waits only for those
-+ * readers, not a global grace period. A line ID can be reused only if
-+ * both providers drain callbacks before the line can be reopened.
-+ */
-+static DEFINE_XARRAY(serial8250_dma_contexts);
-+static atomic_long_t serial8250_dma_next = ATOMIC_LONG_INIT(UART_NR + 1);
-+
-+static int serial8250_dma_publish(struct uart_8250_port *up)
-+{
-+	struct uart_8250_dma *dma = up->dma;
-+	struct serial8250_dma_ctx *ctx = dma->ctx;
-+
-+	/* A failed stop excludes the line until the retry synchronizes it. */
-+	if (dma->rxchan->device->device_synchronize &&
-+	    dma->txchan->device->device_synchronize) {
-+		ctx->id = up->port.line + 1;
-+	} else {
-+		/* No barrier for callbacks copied but not yet entered. */
-+		ctx->id = atomic_long_fetch_add_unless(&serial8250_dma_next, 1, -1);
-+		if (ctx->id == ULONG_MAX)
-+			return -EOVERFLOW;
-+	}
-+
-+	return xa_insert(&serial8250_dma_contexts, ctx->id, ctx, GFP_KERNEL);
-+}
-+
-+static struct serial8250_dma_ctx *serial8250_dma_get(void *param)
-+{
-+	struct serial8250_dma_ctx *ctx;
-+
-+	guard(rcu)();
-+	ctx = xa_load(&serial8250_dma_contexts, (unsigned long)param);
-+	if (!ctx || !refcount_inc_not_zero(&ctx->refs))
-+		return NULL;
-+	return ctx;
-+}
-+
-+static void serial8250_dma_put(struct serial8250_dma_ctx *ctx)
-+{
-+	if (ctx && refcount_dec_and_test(&ctx->refs))
-+		complete(&ctx->drained);
-+}
-+DEFINE_FREE(serial8250_dma_put, struct serial8250_dma_ctx *, serial8250_dma_put(_T))
-+
- /* A FIFO transfer can wrap once. Return only the ranges given to DMA. */
- static void serial8250_tx_dma_sync_for_cpu(struct uart_8250_dma *dma)
- {
-@@ -51,9 +135,14 @@ static void serial8250_tx_dma_restore(struct uart_8250_port *p)
- 
- static void serial8250_tx_dma_callback(void *param)
- {
--	struct uart_8250_port *p = param;
--	struct uart_8250_dma *dma = p->dma;
-+	struct serial8250_dma_ctx *ctx __free(serial8250_dma_put) = serial8250_dma_get(param);
-+	struct uart_8250_port *p;
-+	struct uart_8250_dma *dma;
- 
-+	if (!ctx)
-+		return;
-+	p = ctx->owner;
-+	dma = p->dma;
- 	if (READ_ONCE(dma->tx_query) == current)
- 		return;
- 
-@@ -109,6 +198,7 @@ static void serial8250_tx_dma_callback(void *param)
- 	serial8250_tx_dma_restart(p, dma->tx_dma == serial8250_tx_dma);
- }
- 
-+/* The caller supplies room for one contiguous range or a FIFO wrap. */
- int serial8250_tx_dma_submit(struct uart_8250_port *p, struct scatterlist *sgl,
- 			      unsigned int nents, unsigned int count)
- {
-@@ -144,7 +234,7 @@ int serial8250_tx_dma_submit(struct uart_8250_port *p, struct scatterlist *sgl,
- 	serial8250_do_prepare_tx_dma(p);
- 
- 	dma->tx_state = UART8250_TX_RUNNING;
--	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, p);
-+	dmaengine_desc_set_callback(desc, serial8250_tx_dma_callback, NULL, (void *)dma->ctx->id);
- 	dma->tx_cookie = dmaengine_submit(desc);
- 	ret = dma_submit_error(dma->tx_cookie);
- 	if (ret) {
-@@ -276,25 +366,34 @@ static int serial8250_rx_dma_try_flush(struct uart_8250_port *p)
- 
- static void serial8250_rx_dma_callback(void *param)
- {
--	struct uart_8250_port *p = param;
--	struct uart_8250_dma *dma = p->dma;
-+	struct serial8250_dma_ctx *ctx __free(serial8250_dma_put) = serial8250_dma_get(param);
-+	struct uart_8250_port *p;
-+
-+	if (!ctx)
-+		return;
-+	p = ctx->owner;
- 
- 	guard(uart_port_lock_check_sysrq_irqsave)(&p->port);
- 
--	if (dma->shutting_down)
-+	if (p->dma->shutting_down)
- 		return;
--	if (dma->rx_ring && (dma->rx_ier_mask & UART_IER_RLSI))
-+	if (p->dma->rx_ring && (p->dma->rx_ier_mask & UART_IER_RLSI))
- 		serial8250_ring_status(p, UART_IIR_NO_INT, serial_lsr_in(p));
--	dma->rx_complete(p);
-+	p->dma->rx_complete(p);
- }
- 
- static void dma_rx_complete(void *param)
- {
--	struct uart_8250_port *p = param;
--	struct uart_8250_dma *dma = p->dma;
-+	struct serial8250_dma_ctx *ctx __free(serial8250_dma_put) = serial8250_dma_get(param);
-+	struct uart_8250_port *p;
-+	struct uart_8250_dma *dma;
- 	struct dma_tx_state state;
- 	enum dma_status status;
- 
-+	if (!ctx)
-+		return;
-+	p = ctx->owner;
-+	dma = p->dma;
- 	if (READ_ONCE(dma->rx_query) == current)
- 		return;
- 
-@@ -670,11 +769,11 @@ bool serial8250_begin_termios(struct uart_8250_port *up, struct ktermios *termio
- 
- 	scoped_guard(uart_port_lock_irqsave, &up->port) {
- 		dma->termios_rejected = false;
--		if (dma->shutting_down && dma->txchan) {
-+		if (dma->shutting_down && (dma->ctx || dma->stop_failed)) {
- 			dma->termios_rejected = true;
- 			goto restore;
- 		}
--		if (!dma->txchan)
-+		if (!dma->ctx)
- 			return true;
- 		if (clock_update && dma->termios_pending)
- 			return false;
-@@ -749,7 +848,7 @@ int serial8250_rx_dma_submit(struct uart_8250_dma *dma,
- 
- 	if (dma->rx_complete)
- 		callback = serial8250_rx_dma_callback;
--	dmaengine_desc_set_callback(desc, callback, NULL, dma->port);
-+	dmaengine_desc_set_callback(desc, callback, NULL, (void *)dma->ctx->id);
- 	dma->rx_cookie = dmaengine_submit(desc);
- 	return dma_submit_error(dma->rx_cookie);
- }
-@@ -827,6 +926,8 @@ int serial8250_rx_dma_flush(struct uart_8250_port *p)
- }
- EXPORT_SYMBOL_GPL(serial8250_rx_dma_flush);
- 
-+static struct workqueue_struct *serial8250_dma_wq;
-+
- static void serial8250_dma_reset_state(struct uart_8250_dma *dma)
- {
- 	dma->tx_state = UART8250_TX_IDLE;
-@@ -858,6 +959,9 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 	struct dma_slave_caps	caps;
- 	int			ret;
- 
-+	if (!serial8250_dma_wq)
-+		return -ENODEV;
-+
- 	/* Default slave configuration parameters */
- 	dma->rxconf.direction		= DMA_DEV_TO_MEM;
- 	dma->rxconf.src_addr_width	= DMA_SLAVE_BUSWIDTH_1_BYTE;
-@@ -923,6 +1027,15 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 	rx_dev = dmaengine_get_dma_device(dma->rxchan);
- 	tx_dev = dmaengine_get_dma_device(dma->txchan);
- 
-+	dma->ctx = kzalloc_obj(*dma->ctx);
-+	if (!dma->ctx) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+	dma->ctx->owner = p;
-+	refcount_set(&dma->ctx->refs, 1);
-+	init_completion(&dma->ctx->drained);
-+
- 	/* RX buffer */
- 	if (!dma->rx_size)
- 		dma->rx_size = PAGE_SIZE;
-@@ -931,7 +1044,7 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 					 GFP_KERNEL);
- 	if (!dma->rx_buf) {
- 		ret = -ENOMEM;
--		goto err;
-+		goto free_ctx;
- 	}
- 
- 	/* flush_buffer cannot allocate under the port lock. */
-@@ -951,6 +1064,14 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 	}
- 	dma_sync_single_for_cpu(tx_dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
- 
-+	ret = serial8250_dma_publish(p);
-+	if (ret) {
-+		dma_unmap_single(tx_dev, dma->tx_addr, UART_XMIT_SIZE, DMA_TO_DEVICE);
-+		kfree(dma->tx_spare);
-+		dma->tx_spare = NULL;
-+		goto free_rx;
-+	}
-+
- 	dma->port = p;
- 	INIT_DELAYED_WORK(&dma->tx_flush_work, serial8250_tx_dma_flush_work);
- 	INIT_DELAYED_WORK(&dma->rx_flush_work, serial8250_rx_dma_flush_work);
-@@ -959,12 +1080,16 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
- 		serial8250_dma_reset_state(dma);
- 		dma->shutting_down = false;
-+		dma->stop_failed = false;
- 	}
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
- 	return 0;
- free_rx:
- 	dma_free_coherent(rx_dev, dma->rx_size, dma->rx_buf, dma->rx_addr);
-+free_ctx:
-+	kfree(dma->ctx);
-+	dma->ctx = NULL;
- err:
- 	dma_release_channel(dma->txchan);
- release_rx:
-@@ -976,6 +1101,245 @@ int serial8250_request_dma(struct uart_8250_port *p)
- }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
- 
-+static LIST_HEAD(serial8250_dma_pending);
-+static DEFINE_SPINLOCK(serial8250_dma_lock);
-+
-+/* TIOCSSERIAL can leave a stale value in the unused address field. */
-+static resource_size_t serial8250_dma_mapbase(const struct uart_port *port)
-+{
-+	return uart_iotype_mmio(port->iotype) ? port->mapbase : 0;
-+}
-+
-+static unsigned long serial8250_dma_iobase(const struct uart_port *port)
-+{
-+	return uart_iotype_io(port->iotype) ? port->iobase : 0;
-+}
-+
-+/* Compare distances so the end of a range cannot wrap. */
-+static bool serial8250_dma_overlap(u64 a, unsigned int size_a, u64 b, unsigned int size_b)
-+{
-+	if (!a || !b)
-+		return false;
-+	return a < b ? b - a < size_a : a - b < size_b;
-+}
-+
-+bool serial8250_dma_busy(const struct uart_port *port)
-+{
-+	resource_size_t mapbase = serial8250_dma_mapbase(port);
-+	unsigned long iobase = serial8250_dma_iobase(port);
-+	struct serial8250_dma_ctx *ctx;
-+	unsigned int size;
-+
-+	/* No failed stops is the common case, including on PIO-only ports. */
-+	if (list_empty(&serial8250_dma_pending))
-+		return false;
-+
-+	size = serial8250_port_size(port);
-+	guard(spinlock)(&serial8250_dma_lock);
-+	list_for_each_entry(ctx, &serial8250_dma_pending, node) {
-+		if (!ctx->owner)
-+			continue;
-+		if (&ctx->owner->port == port)
-+			return true;
-+		if (serial8250_dma_overlap(mapbase, size, ctx->mapbase, ctx->port_size))
-+			return true;
-+		if (serial8250_dma_overlap(iobase, size, ctx->iobase, ctx->port_size))
-+			return true;
-+		if (!mapbase && !iobase && port->dev == ctx->dev)
-+			return true;
-+	}
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(serial8250_dma_busy);
-+
-+/*
-+ * ->release_port() can run before a failed stop completes. Hand off the
-+ * physical reservation under the same lock that disconnects the owner.
-+ * The CPU mapping can go away as soon as serial core detaches the port.
-+ */
-+bool serial8250_dma_hold_region(struct uart_8250_port *up)
-+{
-+	struct serial8250_dma_ctx *ctx;
-+
-+	if (!READ_ONCE(up->dma_pending))
-+		return false;
-+
-+	guard(spinlock)(&serial8250_dma_lock);
-+	list_for_each_entry(ctx, &serial8250_dma_pending, node) {
-+		if (ctx->owner == up) {
-+			ctx->region_held = true;
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
-+static bool serial8250_dma_device_busy(struct device *dev)
-+{
-+	struct serial8250_dma_ctx *ctx;
-+
-+	guard(spinlock)(&serial8250_dma_lock);
-+	list_for_each_entry(ctx, &serial8250_dma_pending, node)
-+		if (ctx->dev == dev)
-+			return true;
-+	return false;
-+}
-+
-+void serial8250_dma_wait(struct device *dev)
-+{
-+	struct serial8250_dma_ctx *ctx;
-+	bool pending = false;
-+
-+	/* Don't inherit a long close-time retry delay on removal. */
-+	scoped_guard(spinlock, &serial8250_dma_lock) {
-+		list_for_each_entry(ctx, &serial8250_dma_pending, node) {
-+			if (ctx->dev != dev)
-+				continue;
-+			pending = true;
-+			if (ctx->detaching)
-+				continue;
-+			ctx->detaching = true;
-+			/* A running or finished worker must not be queued again. */
-+			if (cancel_delayed_work(&ctx->retry))
-+				queue_delayed_work(serial8250_dma_wq, &ctx->retry, 0);
-+		}
-+	}
-+	if (!pending)
-+		return;
-+
-+	/* A device reference alone does not pin its managed resources. */
-+	while (!wait_var_event_timeout(dev, !serial8250_dma_device_busy(dev), 60 * HZ))
-+		dev_warn(dev, "Waiting for DMA to stop before removing UART\n");
-+}
-+EXPORT_SYMBOL_GPL(serial8250_dma_wait);
-+
-+/* Release each direction as soon as the provider has drained it. */
-+static bool serial8250_dma_stop(struct serial8250_dma_ctx *ctx, struct device *dev)
-+{
-+	int rx = ctx->rxchan ? dmaengine_terminate_sync(ctx->rxchan) : 0;
-+	int tx = ctx->txchan ? dmaengine_terminate_sync(ctx->txchan) : 0;
-+
-+	/*
-+	 * Let completed TX advance the FIFO retained across suspend. On
-+	 * the first stop disconnect both directions before freeing either.
-+	 * Retries have no published callback target.
-+	 */
-+	if (dev) {
-+		xa_erase(&serial8250_dma_contexts, ctx->id);
-+		serial8250_dma_put(ctx);
-+		wait_for_completion(&ctx->drained);
-+	}
-+
-+	if (ctx->rxchan && !rx) {
-+		dma_free_coherent(dmaengine_get_dma_device(ctx->rxchan), ctx->rx_size,
-+				  ctx->rx_buf, ctx->rx_addr);
-+		dma_release_channel(ctx->rxchan);
-+		ctx->rxchan = NULL;
-+	}
-+
-+	if (ctx->txchan && !tx) {
-+		dma_unmap_single(dmaengine_get_dma_device(ctx->txchan), ctx->tx_addr,
-+				 UART_XMIT_SIZE, DMA_TO_DEVICE);
-+		dma_release_channel(ctx->txchan);
-+		ctx->txchan = NULL;
-+		kfree(ctx->tx_buf);
-+	}
-+
-+	if ((rx || tx) && dev)
-+		dev_err(dev, "DMA stop failed (RX %d, TX %d), deferring cleanup\n", rx, tx);
-+	return !rx && !tx;
-+}
-+
-+static void serial8250_dma_finish(struct serial8250_dma_ctx *ctx)
-+{
-+	struct uart_state *state = ctx->state;
-+	struct uart_8250_port *up = ctx->owner;
-+
-+	/*
-+	 * Unregister waits for the pending entry before releasing the driver.
-+	 * The line may already have been detached or returned to ISA, though.
-+	 * Serialize with uart_change_pm() until the busy check can pass.
-+	 */
-+	bool same_port;
-+
-+	guard(mutex)(&state->port.mutex);
-+	same_port = state->uart_port == &up->port && up->port.dev == ctx->dev &&
-+		    !(up->port.flags & UPF_DEAD);
-+	if (same_port) {
-+		scoped_guard(uart_port_lock_irqsave, &up->port)
-+			ctx->dma->stop_failed = false;
-+
-+		/* Replay only the skipped register write, not the PM put. */
-+		if (state->pm_state == UART_PM_STATE_OFF) {
-+			if (ctx->dma->set_sleep)
-+				ctx->dma->set_sleep(up, 1);
-+			/* EFR bank changes can raise BUSY after IRQ teardown. */
-+			else if (!(up->capabilities & UART_CAP_EFR))
-+				serial8250_set_sleep(up, 1);
-+		}
-+	}
-+
-+	pm_runtime_put(ctx->dev);
-+
-+	/* Allow PM changes, but keep unregister waiting for the mutex release. */
-+	spin_lock(&serial8250_dma_lock);
-+	if (ctx->region_held) {
-+		/* Keep the slot and its address busy through resource release. */
-+		spin_unlock(&serial8250_dma_lock);
-+		if (ctx->mapbase)
-+			release_mem_region(ctx->mapbase, ctx->port_size);
-+		else
-+			release_region(ctx->iobase, ctx->port_size);
-+		spin_lock(&serial8250_dma_lock);
-+	}
-+	WRITE_ONCE(up->dma_pending, false);
-+	ctx->owner = NULL;
-+	spin_unlock(&serial8250_dma_lock);
-+
-+	/* Retry a console attach that close or failed suspend had to defer. */
-+	if (same_port && !tty_port_initialized(&state->port) &&
-+	    !tty_port_suspended(&state->port))
-+		serial8250_console_tty_busy(up, false);
-+}
-+
-+static void serial8250_dma_retry(struct work_struct *work)
-+{
-+	struct serial8250_dma_ctx *ctx;
-+
-+	ctx = container_of(to_delayed_work(work), struct serial8250_dma_ctx, retry);
-+	if (!serial8250_dma_stop(ctx, NULL)) {
-+		guard(spinlock)(&serial8250_dma_lock);
-+		ctx->delay = ctx->detaching ? HZ : min(ctx->delay * 2, 60UL * HZ);
-+		queue_delayed_work(serial8250_dma_wq, &ctx->retry, ctx->delay);
-+		return;
-+	}
-+
-+	dev_info(ctx->dev, "DMA channels released after retry\n");
-+	serial8250_dma_finish(ctx);
-+	scoped_guard(spinlock, &serial8250_dma_lock)
-+		list_del(&ctx->node);
-+	/* Pair with prepare_to_wait_event() in wait_var_event_timeout(). */
-+	smp_mb();
-+	wake_up_var(ctx->dev);
-+	put_device(ctx->dev);
-+	kfree_rcu(ctx, rcu);
-+	module_put(THIS_MODULE);
-+}
-+
-+static int __init serial8250_dma_init(void)
-+{
-+	serial8250_dma_wq = alloc_workqueue("8250_dma", WQ_UNBOUND, 0);
-+	return serial8250_dma_wq ? 0 : -ENOMEM;
-+}
-+subsys_initcall(serial8250_dma_init);
-+
-+/* Wait for the worker which dropped the last 8250_base reference. */
-+static void __exit serial8250_dma_exit(void)
-+{
-+	destroy_workqueue(serial8250_dma_wq);
-+}
-+module_exit(serial8250_dma_exit);
-+
- static void serial8250_rx_dma_final_flush(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -1009,12 +1373,14 @@ static void serial8250_rx_dma_final_flush(struct uart_8250_port *p)
- 		 ret);
- }
- 
--void serial8250_release_dma(struct uart_8250_port *p, bool keep_rx)
-+bool serial8250_release_dma(struct uart_8250_port *p, bool keep_rx)
- {
- 	struct uart_8250_dma *dma = p->dma;
-+	struct serial8250_dma_ctx *ctx;
-+	bool done;
- 
--	if (!dma)
--		return;
-+	if (!dma || !dma->ctx)
-+		return true;
- 
- 	cancel_delayed_work_sync(&dma->tx_flush_work);
- 	cancel_delayed_work_sync(&dma->rx_flush_work);
-@@ -1022,32 +1388,53 @@ void serial8250_release_dma(struct uart_8250_port *p, bool keep_rx)
- 	if (keep_rx)
- 		serial8250_rx_dma_final_flush(p);
- 
--	/* Release RX resources */
--	dmaengine_terminate_sync(dma->rxchan);
--	scoped_guard(uart_port_lock_irqsave, &p->port) {
--		dma->rx_running = 0;
--		dma->rx_terminating = false;
--		dma->rx_pause_pending = false;
--	}
--	dma_free_coherent(dmaengine_get_dma_device(dma->rxchan), dma->rx_size,
--			  dma->rx_buf, dma->rx_addr);
--	dma_release_channel(dma->rxchan);
--	dma->rxchan = NULL;
-+	ctx = dma->ctx;
-+	ctx->dma = dma;
-+	ctx->rxchan = dma->rxchan;
-+	ctx->rx_addr = dma->rx_addr;
-+	ctx->rx_buf = dma->rx_buf;
-+	ctx->rx_size = dma->rx_size;
-+	ctx->txchan = dma->txchan;
-+	ctx->tx_addr = dma->tx_addr;
-+
-+	done = serial8250_dma_stop(ctx, p->port.dev);
- 
--	/* Release TX resources */
--	dmaengine_terminate_sync(dma->txchan);
--	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
--			 UART_XMIT_SIZE, DMA_TO_DEVICE);
--	dma_release_channel(dma->txchan);
--	dma->txchan = NULL;
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
--		serial8250_tx_dma_restore(p);
-+		dma->stop_failed = !done;
-+		dma->ctx = NULL;
-+		dma->rxchan = NULL;
-+		dma->rx_buf = NULL;
-+		dma->txchan = NULL;
-+		if (ctx->txchan)
-+			ctx->tx_buf = uart_xmit_detach(&p->port);
-+		else
-+			serial8250_tx_dma_restore(p);
- 		serial8250_dma_reset_state(dma);
- 	}
- 
- 	kfree(dma->tx_spare);
- 	dma->tx_spare = NULL;
- 
--	dev_dbg_ratelimited(p->port.dev, "dma channels released\n");
-+	if (done) {
-+		kfree_rcu(ctx, rcu);
-+		return true;
-+	}
-+
-+	/* Pin the DMA slave and callback code until the last retry. */
-+	ctx->dev = get_device(p->port.dev);
-+	ctx->state = p->port.state;
-+	pm_runtime_get_noresume(ctx->dev);
-+	ctx->mapbase = serial8250_dma_mapbase(&p->port);
-+	ctx->iobase = serial8250_dma_iobase(&p->port);
-+	ctx->port_size = serial8250_port_size(&p->port);
-+	__module_get(THIS_MODULE);
-+	ctx->delay = HZ;
-+	INIT_DELAYED_WORK(&ctx->retry, serial8250_dma_retry);
-+	scoped_guard(spinlock, &serial8250_dma_lock) {
-+		WRITE_ONCE(p->dma_pending, true);
-+		list_add(&ctx->node, &serial8250_dma_pending);
-+		queue_delayed_work(serial8250_dma_wq, &ctx->retry, ctx->delay);
-+	}
-+	return false;
- }
- EXPORT_SYMBOL_GPL(serial8250_release_dma);
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 489039d5588b..412ee00119b1 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -516,6 +516,21 @@ static void dw8250_check_lcr(struct uart_port *p, unsigned int offset, u32 value
- 		return;
- 	}
- 
-+	/*
-+	 * Never enter the FIFO-clearing recovery path after a DMA stop
-+	 * failure. Try the shadow break register if this UART has one.
-+	 */
-+	if (up->dma && up->dma->stop_failed) {
-+		unsigned int usr_reg = d->pdata ? d->pdata->usr_reg : DW_UART_USR;
-+
-+		/* Acknowledge the rejected write even on the last shutdown try. */
-+		serial_port_in(p, usr_reg);
-+		if (!(value & UART_LCR_SBC) && d->data.srbr != UART_RX)
-+			dw8250_writel_ext(p, DW_UART_SBCR, 0);
-+		d->data.dma.break_clear_failed = !!(serial_port_in(p, UART_LCR) & UART_LCR_SBC);
-+		return;
-+	}
-+
- 	if (d->in_idle)
- 		goto write_err;
- 
-@@ -978,7 +993,11 @@ static void dw8250_shutdown(struct uart_port *port)
- 	/* tx_shutdown prevents the DMA callbacks from queuing another replay. */
- 	cancel_delayed_work_sync(&d->restore_work);
- 	d->restore_delay = 0;
-+	d->data.dma.break_clear_failed = false;
- 	serial8250_do_shutdown(port);
-+	if (d->data.dma.break_clear_failed)
-+		dev_warn_ratelimited(port->dev,
-+				     "break remains asserted after failed DMA shutdown\n");
- 	d->data.dma.divisor_pending = false;
- 	d->lcr_pending = false;
- 	d->dlab_stuck = false;
-diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
-index 2afe6c52ac19..58e026a4692d 100644
---- a/drivers/tty/serial/8250/8250_dwlib.c
-+++ b/drivers/tty/serial/8250/8250_dwlib.c
-@@ -291,6 +291,8 @@ static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
- 		return fcr;
- 
- 	guard(mutex)(&p->state->port.mutex);
-+	if (serial8250_dma_busy(p))
-+		return -EBUSY;
- 
- 	ret = dw8250_check_rxtrig(up);
- 	if (ret)
-diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
-index b896dd9bebb7..acfd7420afcc 100644
---- a/drivers/tty/serial/8250/8250_dwlib.h
-+++ b/drivers/tty/serial/8250/8250_dwlib.h
-@@ -24,6 +24,7 @@
- #define DW_UART_TAR	0xc8 /* Transmit Address Register */
- #define DW_UART_LCR_EXT	0xcc /* Line Extended Control Register */
- #define DW_UART_CPR	0xf4 /* Component Parameter Register */
-+#define DW_UART_SBCR	0x90 /* Shadow Break Control Register */
- #define DW_UART_UCV	0xf8 /* UART Component Version */
- 
- /* Interrupt ID Register bits */
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index 5743094fd866..32128f0f2111 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -558,17 +558,16 @@ static void omap_8250_set_termios(struct uart_port *port,
- }
- 
- /* same as 8250 except that we may have extra flow bits set in EFR */
--static void omap_8250_pm(struct uart_port *port, unsigned int state,
--			 unsigned int oldstate)
-+static void omap_8250_set_sleep(struct uart_8250_port *up, int sleep)
- {
--	struct uart_8250_port *up = up_to_u8250p(port);
-+	struct uart_port *port = &up->port;
- 	u8 efr;
- 
- 	guard(serial8250_rpm)(up);
- 	/* Synchronize UART_IER access against the console. */
- 	guard(uart_port_lock_irq)(port);
- 
--	up->ier = state ? UART_IERX_SLEEP : 0;
-+	up->ier = sleep ? UART_IERX_SLEEP : 0;
- 	if (up->rpm_suspended)
- 		return;
- 
-@@ -583,6 +582,13 @@ static void omap_8250_pm(struct uart_port *port, unsigned int state,
- 	serial_out(up, UART_LCR, 0);
- }
- 
-+static void omap_8250_pm(struct uart_port *port, unsigned int state,
-+			 unsigned int oldstate)
-+{
-+	if (!port->ops->shutdown_pending(port))
-+		omap_8250_set_sleep(up_to_u8250p(port), state != 0);
-+}
-+
- static void omap_serial_fill_features_erratas(struct uart_8250_port *up,
- 					      struct omap8250_priv *priv)
- {
-@@ -939,6 +945,7 @@ static void omap_8250_shutdown(struct uart_port *port)
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	struct omap8250_priv *priv = port->private_data;
- 	bool keep_rx = serial8250_keep_rx(port);
-+	bool dma_released;
- 	bool accessible;
- 	bool unmask;
- 
-@@ -990,18 +997,21 @@ static void omap_8250_shutdown(struct uart_port *port)
- 		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
- 			   ~UART_OMAP_IER2_RHR_IT_DIS);
- 
--	serial8250_release_dma(up, keep_rx);
-+	dma_released = serial8250_release_dma(up, keep_rx);
- 	up->dma = NULL;
- 	if (!accessible)
- 		return;
- 
- 	serial8250_em485_finish_shutdown(up);
- 
--	/* Serialize the final FIFO reset with console writes. */
-+	/* DMA may still own the FIFO, but break must end on either path. */
- 	guard(uart_port_lock_irqsave)(port);
--	if (up->lcr & UART_LCR_SBC)
--		serial_out(up, UART_LCR, up->lcr & ~UART_LCR_SBC);
--	serial_out(up, UART_FCR, UART_FCR_CLEAR_RCVR | UART_FCR_CLEAR_XMIT);
-+	if (up->lcr & UART_LCR_SBC) {
-+		up->lcr &= ~UART_LCR_SBC;
-+		serial_out(up, UART_LCR, up->lcr);
-+	}
-+	if (dma_released)
-+		serial_out(up, UART_FCR, UART_FCR_CLEAR_RCVR | UART_FCR_CLEAR_XMIT);
- }
- 
- static void omap_8250_throttle(struct uart_port *port)
-@@ -1862,6 +1872,7 @@ static int omap8250_probe(struct platform_device *pdev)
- 		struct uart_8250_dma *dma = &priv->omap8250_dma;
- 
- 		dma->fn = the_no_dma_filter_fn;
-+		dma->set_sleep = omap_8250_set_sleep;
- 		dma->tx_dma = omap_8250_tx_dma;
- 		/* omap8250_restore_regs() defers bank changes until TX is idle. */
- 		dma->live_termios = true;
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 51cfcd9aed14..1b84f490c5df 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -678,7 +678,7 @@ static void serial8250_rpm_put_tx(struct uart_8250_port *p)
-  * capability" bit enabled.  Note that on XR16C850s, we need to
-  * reset LCR to write to IER.
-  */
--static void serial8250_set_sleep(struct uart_8250_port *p, int sleep)
-+void serial8250_set_sleep(struct uart_8250_port *p, int sleep)
- {
- 	unsigned char lcr = 0, efr = 0;
- 
-@@ -1343,8 +1343,8 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier)
- 			if (!serial8250_rx_masked(p))
- 				p->ier |= UART_IER_RLSI | UART_IER_RDI;
- 			serial8250_out_IER(p, p->ier);
--		} else {
--			/* The console clears its own IER and never uses DMA. */
-+		} else if (!p->tx_shutdown || uart_console(&p->port)) {
-+			/* Console output survives close and does not use DMA. */
- 			serial8250_clear_and_reinit_fifos(p);
- 		}
- 	}
-@@ -2597,10 +2597,18 @@ int serial8250_do_startup(struct uart_port *port)
- 
- 		if (uart_console(port))
- 			msg = "forbid DMA for kernel console";
--		else if (serial8250_request_dma(up))
--			msg = "failed to request DMA";
-+		else {
-+			int err = serial8250_request_dma(up);
-+
-+			if (err == -ENOMEM)
-+				up->dma_retry = up->dma;
-+			if (err)
-+				msg = "failed to request DMA";
-+		}
- 		if (msg) {
- 			dev_warn_ratelimited(port->dev, "%s\n", msg);
-+			/* A shared IRQ may already inspect this port's DMA state. */
-+			guard(uart_port_lock_irqsave)(port);
- 			up->dma = NULL;
- 		}
- 	}
-@@ -2633,12 +2641,13 @@ EXPORT_SYMBOL_GPL(serial8250_do_startup);
- void serial8250_console_tty_busy(struct uart_8250_port *up, bool busy)
- {
- 	struct console *cons = NULL;
-+	bool pending = READ_ONCE(up->dma_pending);
- 
- 	if (!IS_ENABLED(CONFIG_SERIAL_8250_CONSOLE))
- 		return;
- 
--	/* A suspend shutdown is temporary. Keep the tty and its retry. */
--	if (!busy && READ_ONCE(up->port.suspended))
-+	/* A suspend shutdown is temporary unless failed DMA stop hangs up the tty. */
-+	if (!busy && READ_ONCE(up->port.suspended) && !pending)
- 		return;
- 
- 	console_list_lock();
-@@ -2647,11 +2656,12 @@ void serial8250_console_tty_busy(struct uart_8250_port *up, bool busy)
- 	    up->port.type != PORT_UNKNOWN)
- 		up->port.console_gate = UART_CONSOLE_READY;
- 	up->console_tty_busy = busy;
--	if (!busy && !up->console_suspending && up->port.console_retry &&
-+	if (!busy && !pending && !up->console_suspending &&
-+	    up->port.console_retry &&
- 	    up->port.console_gate == UART_CONSOLE_READY &&
- 	    up->port.cons && !console_is_registered_locked(up->port.cons))
- 		cons = up->port.cons;
--	if (!busy && !up->console_suspending &&
-+	if (!busy && !pending && !up->console_suspending &&
- 	    up->port.console_gate != UART_CONSOLE_RECONFIGURING)
- 		up->port.console_retry = false;
- 	console_list_unlock();
-@@ -2665,6 +2675,15 @@ static int serial8250_startup(struct uart_port *port)
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	int ret;
- 
-+	/* Even PIO must not race an old transfer on this UART. */
-+	if (serial8250_dma_busy(port))
-+		return -EBUSY;
-+
-+	/* Let a variant's startup hook prepare DMA again after a PIO open. */
-+	if (up->dma_retry) {
-+		up->dma = up->dma_retry;
-+		up->dma_retry = NULL;
-+	}
- 	/* A shared console may be registered by a sibling during startup. */
- 	serial8250_console_tty_busy(up, true);
- 	if (port->startup)
-@@ -2753,10 +2772,31 @@ void serial8250_em485_finish_shutdown(struct uart_8250_port *up)
- }
- EXPORT_SYMBOL_NS_GPL(serial8250_em485_finish_shutdown, "SERIAL_8250");
- 
-+static void serial8250_retry_break_clear(struct uart_8250_port *up)
-+{
-+	ktime_t deadline = ktime_add_ms(ktime_get(), 20);
-+	u32 lcr;
-+
-+	/* BUSY can reject the LCR write. Keep the IRQ handler installed. */
-+	do {
-+		usleep_range(500, 1000);
-+		guard(uart_port_lock_irqsave)(&up->port);
-+
-+		lcr = serial_in(up, UART_LCR);
-+		if (lcr & UART_LCR_SBC)
-+			serial_out(up, UART_LCR, lcr & ~UART_LCR_SBC);
-+		if (!(serial_in(up, UART_LCR) & UART_LCR_SBC)) {
-+			up->dma->break_clear_failed = false;
-+			return;
-+		}
-+	} while (ktime_before(ktime_get(), deadline));
-+}
-+
- void serial8250_do_shutdown(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	bool keep_rx = serial8250_keep_rx(port);
-+	bool dma_released;
- 	u32 lcr;
- 
- 	serial8250_rpm_get(up);
-@@ -2778,35 +2818,42 @@ void serial8250_do_shutdown(struct uart_port *port)
- 
- 	synchronize_irq(port->irq);
- 
--	if (up->dma)
--		serial8250_release_dma(up, keep_rx);
--
-+	/* A failed stop leaves the FIFO and data registers owned by DMA. */
-+	dma_released = serial8250_release_dma(up, keep_rx);
- 	serial8250_em485_finish_shutdown(up);
- 
- 	scoped_guard(uart_port_lock_irqsave, port) {
--		if (port->flags & UPF_FOURPORT) {
--			/* reset interrupts on the AST Fourport board */
--			inb((port->iobase & 0xfe0) | 0x1f);
--			port->mctrl |= TIOCM_OUT1;
--		} else
--			port->mctrl &= ~TIOCM_OUT2;
--
--		serial8250_set_mctrl(port, port->mctrl);
-+		up->lcr &= ~UART_LCR_SBC;
-+		if (dma_released) {
-+			if (port->flags & UPF_FOURPORT) {
-+				/* reset interrupts on the AST Fourport board */
-+				inb((port->iobase & 0xfe0) | 0x1f);
-+				port->mctrl |= TIOCM_OUT1;
-+			} else {
-+				port->mctrl &= ~TIOCM_OUT2;
-+			}
- 
--		/* Disable break condition */
--		lcr = serial_port_in(port, UART_LCR);
--		lcr &= ~UART_LCR_SBC;
--		serial_port_out(port, UART_LCR, lcr);
-+			serial8250_set_mctrl(port, port->mctrl);
- 
--		/* A console write can still start after the RS-485 drain. */
--		serial8250_clear_fifos(up);
-+			/* Even an LCR write can trigger FIFO recovery on DW. */
-+			lcr = serial_port_in(port, UART_LCR);
-+			serial_port_out(port, UART_LCR, lcr & ~UART_LCR_SBC);
-+			serial8250_clear_fifos(up);
-+			serial_port_in(port, UART_RX);
-+		} else {
-+			/*
-+			 * Only change the break bit. Even when the stop failed,
-+			 * the hardware must not keep sending break after close.
-+			 * Do not reset FIFOs or read data registers owned by DMA.
-+			 */
-+			lcr = serial_port_in(port, UART_LCR);
-+			if (lcr & UART_LCR_SBC)
-+				serial_port_out(port, UART_LCR,
-+						lcr & ~UART_LCR_SBC);
-+		}
- 	}
--
--	/*
--	 * Read data port to reset things, and then unlink from
--	 * the IRQ chain.
--	 */
--	serial_port_in(port, UART_RX);
-+	if (!dma_released && up->dma->break_clear_failed)
-+		serial8250_retry_break_clear(up);
- 	/*
- 	 * LCR writes on DW UART can trigger late (unmaskable) IRQs.
- 	 * Handle them before releasing the handler.
-@@ -3290,7 +3337,8 @@ void serial8250_do_pm(struct uart_port *port, unsigned int state,
- {
- 	struct uart_8250_port *p = up_to_u8250p(port);
- 
--	serial8250_set_sleep(p, state != 0);
-+	if (!serial8250_dma_busy(port))
-+		serial8250_set_sleep(p, state != 0);
- }
- EXPORT_SYMBOL(serial8250_do_pm);
- 
-@@ -3314,7 +3362,6 @@ static int serial8250_request_std_resource(struct uart_8250_port *up)
- 
- 	if (!size)
- 		return -EINVAL;
--
- 	if (uart_iotype_mmio(port->iotype)) {
- 		if (!port->mapbase)
- 			return -EINVAL;
-@@ -3351,9 +3398,11 @@ static void serial8250_release_std_resource(struct uart_8250_port *up)
- 			port->membase = NULL;
- 		}
- 
--		release_mem_region(port->mapbase, size);
-+		if (!serial8250_dma_hold_region(up))
-+			release_mem_region(port->mapbase, size);
- 	} else if (uart_iotype_io(port->iotype)) {
--		release_region(port->iobase, size);
-+		if (!serial8250_dma_hold_region(up))
-+			release_region(port->iobase, size);
- 	}
- }
- 
-@@ -3367,8 +3416,19 @@ static void serial8250_release_port(struct uart_port *port)
- static int serial8250_request_port(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
-+	int ret;
-+
-+	ret = serial8250_request_std_resource(up);
-+	if (ret)
-+		return ret;
- 
--	return serial8250_request_std_resource(up);
-+	/* Another port could have shut down before we claimed the region. */
-+	if (serial8250_dma_busy(port)) {
-+		serial8250_release_std_resource(up);
-+		return -EBUSY;
-+	}
-+
-+	return 0;
- }
- 
- static int fcr_get_rxtrig_bytes(struct uart_8250_port *up)
-@@ -3448,6 +3508,9 @@ static int do_serial8250_set_rxtrig(struct tty_port *port, u16 bytes)
- 	if (!(up->capabilities & UART_CAP_FIFO) || uport->fifosize <= 1)
- 		return -EINVAL;
- 
-+	if (serial8250_dma_busy(uport))
-+		return -EBUSY;
-+
- 	rxtrig = bytes_to_fcr_rxtrig(up, bytes);
- 	if (rxtrig < 0)
- 		return rxtrig;
-@@ -3511,6 +3574,11 @@ static void serial8250_config_port(struct uart_port *port, int flags)
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	int ret;
- 
-+	if (serial8250_dma_busy(port)) {
-+		port->type = PORT_UNKNOWN;
-+		return;
-+	}
-+
- 	/*
- 	 * Find the region that we can probe for.  This in turn
- 	 * tells us whether we can probe for the type of port.
-@@ -3576,6 +3644,7 @@ static const struct uart_ops serial8250_pops = {
- 	.enable_ms	= serial8250_enable_ms,
- 	.break_ctl	= serial8250_break_ctl,
- 	.startup	= serial8250_startup,
-+	.shutdown_pending = serial8250_dma_busy,
- 	.shutdown	= serial8250_shutdown,
- 	.flush_buffer	= serial8250_flush_buffer,
- 	.set_termios	= serial8250_set_termios,
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 6e4d82b6ed23..614747183fc1 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -442,6 +442,34 @@ static int uart_alloc_xmit_buf(struct tty_port *port)
- 	return 0;
- }
- 
-+static u8 *uart_take_xmit_buf(struct tty_port *port)
-+{
-+	u8 *buf = port->xmit_buf;
-+
-+	port->xmit_buf = NULL;
-+	INIT_KFIFO(port->xmit_fifo);
-+	return buf;
-+}
-+
-+/**
-+ * uart_xmit_detach - take ownership of TX storage still in use by DMA
-+ * @port: UART being shut down
-+ *
-+ * If shutdown cannot stop DMA, discard queued output and keep the old
-+ * storage out of both the close and resume paths. The caller must kfree()
-+ * the returned buffer after DMA has stopped and the mapping is released.
-+ *
-+ * Context: driver's shutdown callback with @port->lock held.
-+ *
-+ * Return: Detached transmit buffer pointer, or %NULL if none was allocated.
-+ */
-+u8 *uart_xmit_detach(struct uart_port *port)
-+{
-+	lockdep_assert_held_once(&port->lock);
-+	return uart_take_xmit_buf(&port->state->port);
-+}
-+EXPORT_SYMBOL_GPL(uart_xmit_detach);
-+
- static void uart_free_xmit_buf(struct tty_port *port)
- {
- 	struct uart_state *state = container_of(port, struct uart_state, port);
-@@ -458,14 +486,17 @@ static void uart_free_xmit_buf(struct tty_port *port)
- 	uport = uart_port_ref_lock(state, &flags);
- 	if (uport)
- 		uport->x_char = 0;
--	xmit_buf = port->xmit_buf;
--	port->xmit_buf = NULL;
--	INIT_KFIFO(port->xmit_fifo);
-+	xmit_buf = uart_take_xmit_buf(port);
- 	uart_port_unlock_deref(uport, flags);
- 
- 	kfree(xmit_buf);
- }
- 
-+static bool uart_shutdown_pending(struct uart_port *uport)
-+{
-+	return uport->ops->shutdown_pending && uport->ops->shutdown_pending(uport);
-+}
-+
- static int __uart_port_startup(struct tty_struct *tty, struct uart_state *state,
- 			       struct uart_port *uport, bool init_hw)
- {
-@@ -528,6 +559,9 @@ static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,
- 	struct uart_port *uport = uart_port_check(state);
- 	int retval;
- 
-+	/* Even a configuration-only open must wait for hardware release. */
-+	if (uart_shutdown_pending(uport))
-+		return -EBUSY;
- 	if (uport->type == PORT_UNKNOWN)
- 		return 1;
- 
-@@ -628,7 +662,6 @@ static void uart_shutdown(struct tty_struct *tty, struct uart_state *state)
- 
- 		uart_port_shutdown(port);
- 	}
--
- 	if (uport) {
- 		guard(uart_port_lock_irq)(uport);
- 		state->xmit_draining = false;
-@@ -1083,10 +1116,12 @@ static struct uart_port *uart_block_console_reconfig(struct uart_port *uport)
- static void uart_restore_console_gate(struct uart_port *uport)
- {
- 	struct console *cons = NULL;
-+	bool pending;
- 
- 	if (!uport)
- 		return;
- 
-+	pending = uart_shutdown_pending(uport);
- 	console_list_lock();
- 	if (uport->console_gate == UART_CONSOLE_RECONFIGURING) {
- 		if (uport->type == PORT_UNKNOWN) {
-@@ -1094,7 +1129,7 @@ static void uart_restore_console_gate(struct uart_port *uport)
- 			uport->console_retry = false;
- 		} else {
- 			uport->console_gate = UART_CONSOLE_READY;
--			if (!tty_port_initialized(&uport->state->port)) {
-+			if (!tty_port_initialized(&uport->state->port) && !pending) {
- 				if (uport->console_retry &&
- 				    !READ_ONCE(uport->suspended) &&
- 				    uport->cons &&
-@@ -1134,12 +1169,16 @@ static int uart_change_port(struct uart_port *uport,
- 	uport->regshift = new_info->iomem_reg_shift;
- 	uport->mapbase = (unsigned long)new_info->iomem_base;
- 
--	if (uport->type == PORT_UNKNOWN || !uport->ops->request_port)
--		return 0;
-+	/* The old port was idle, but the new address may still own DMA. */
-+	retval = -EBUSY;
-+	if (!uart_shutdown_pending(uport)) {
-+		if (uport->type == PORT_UNKNOWN || !uport->ops->request_port)
-+			return 0;
- 
--	retval = uport->ops->request_port(uport);
--	if (retval == 0)
--		return 0; /* succeeded => done */
-+		retval = uport->ops->request_port(uport);
-+		if (!retval)
-+			return 0;
-+	}
- 
- 	/*
- 	 * If we fail to request resources for the new port, try to restore the
-@@ -1154,9 +1193,8 @@ static int uart_change_port(struct uart_port *uport,
- 	if (old_type == PORT_UNKNOWN)
- 		return retval;
- 
--	retval = uport->ops->request_port(uport);
--	/* If we failed to restore the old settings, we fail like this. */
--	if (retval)
-+	if (uport->ops->request_port && uport->ops->request_port(uport))
-+		/* If we failed to restore the old settings, we fail like this. */
- 		uport->type = PORT_UNKNOWN;
- 
- 	/* We failed anyway. */
-@@ -1271,6 +1309,11 @@ static int uart_set_info(struct tty_struct *tty, struct tty_port *port,
- 		 * port/type/irq combination.
- 		 */
- 		uart_shutdown(tty, state);
-+		if (uart_shutdown_pending(uport)) {
-+			if (!uart_console_registered(uport))
-+				uart_change_pm(state, UART_PM_STATE_OFF);
-+			return -EBUSY;
-+		}
- 	}
- 
- 	if (change_port) {
-@@ -1471,6 +1514,11 @@ static int uart_do_autoconfig(struct tty_struct *tty, struct uart_state *state)
- 			uart_block_console_reconfig(uport);
- 
- 		uart_shutdown(tty, state);
-+		if (uart_shutdown_pending(uport)) {
-+			if (!uart_console_registered(uport))
-+				uart_change_pm(state, UART_PM_STATE_OFF);
-+			return -EBUSY;
-+		}
- 
- 		/*
- 		 * If we already have a port type configured,
-@@ -2793,6 +2841,9 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
- 	    !tty_port_initialized(port))
- 		return 0;
- 
-+	if (uart_shutdown_pending(uport))
-+		return -EBUSY;
-+
- 	tty_dev = device_find_child(&uport->port_dev->dev, &match, serial_match_port);
- 	if (tty_dev && device_may_wakeup(tty_dev)) {
- 		enable_irq_wake(uport->irq);
-@@ -2851,6 +2902,24 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
- 		scoped_guard(uart_port_lock_irq, uport)
- 			state->xmit_draining = false;
- 		uport->mctrl = mctrl;
-+		if (uart_shutdown_pending(uport)) {
-+			struct tty_struct *tty = tty_port_tty_get(port);
-+
-+			/*
-+			 * A failed suspend has no matching resume. Hang up the
-+			 * dead session so blocked I/O wakes and the tty can be
-+			 * reopened after cleanup. Hangup takes port->mutex.
-+			 */
-+			uart_shutdown(tty, state);
-+			if (tty) {
-+				tty_hangup(tty);
-+				tty_kref_put(tty);
-+			}
-+			WRITE_ONCE(uport->suspended, 0);
-+			if (!uart_console_registered(uport))
-+				uart_change_pm(state, UART_PM_STATE_OFF);
-+			return -EBUSY;
-+		}
- 	}
- 
- 	/*
-@@ -2933,7 +3002,10 @@ int uart_resume_port(struct uart_driver *drv, struct uart_port *uport)
- 			/* Protected by port mutex for now */
- 			struct tty_struct *tty = port->tty;
- 
--			ret = ops->startup(uport);
-+			/* Shutdown may have detached a still-mapped TX buffer. */
-+			ret = port->xmit_buf ? 0 : uart_alloc_xmit_buf(port);
-+			if (!ret)
-+				ret = ops->startup(uport);
- 			if (ret == 0) {
- 				if (tty)
- 					uart_change_line_settings(tty, state, NULL);
-@@ -3125,6 +3197,8 @@ static int uart_poll_init(struct tty_driver *driver, int line, char *options)
- 	if (!port || (port->flags & UPF_DEAD) || port->type == PORT_UNKNOWN ||
- 	    !(port->ops->poll_get_char && port->ops->poll_put_char))
- 		return -1;
-+	if (uart_shutdown_pending(port))
-+		return -EBUSY;
- 
- 	pm_state = state->pm_state;
- 	uart_change_pm(state, UART_PM_STATE_ON);
-diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
-index a18e779ab7f5..be0597d84487 100644
---- a/include/linux/serial_8250.h
-+++ b/include/linux/serial_8250.h
-@@ -136,6 +136,7 @@ struct uart_8250_port {
- 	bool			rpm_tx_pending;
- 	bool			rpm_suspended;	/* register access fenced under port lock */
- 	bool			tx_shutdown;	/* TX stopped across shutdown */
-+	bool			dma_pending;	/* deferred cleanup owns this slot */
- 	bool			rx_throttled;	/* Keep RX off on RS-485 turnaround */
- 	bool			rx_stopped;	/* Preserve an explicit stop_rx() request */
- 	unsigned char		canary;		/* non-zero during system sleep
-@@ -171,6 +172,7 @@ struct uart_8250_port {
- 	struct uart_8250_dma	*dma;
- 	bool			console_tty_busy;	/* exclude late console during TTY use */
- 	bool			console_suspending;	/* exclude console during suspend */
-+	struct uart_8250_dma	*dma_retry;	/* retry allocation on next startup */
- 	const struct uart_8250_ops *ops;
- 
- 	/* 8250 specific callbacks */
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index 4cfa36de1cc7..a5edbc44e7c6 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -208,6 +208,13 @@ struct gpio_desc;
-  *	Locking: port_sem taken.
-  *	Interrupts: caller dependent.
-  *
-+ * @shutdown_pending: ``bool ()(const struct uart_port *port)``
-+ *
-+ *	Return true while a previous shutdown still owns hardware resources
-+ *	that preclude startup, reconfiguration and system suspend.
-+ *
-+ *	Locking: caller holds tty_port->mutex
-+ *
-  * @flush_buffer: ``void ()(struct uart_port *port)``
-  *
-  *	Flush any write buffers, reset any DMA state and stop any ongoing DMA
-@@ -395,6 +402,7 @@ struct uart_ops {
- 	void		(*break_ctl)(struct uart_port *, int ctl);
- 	int		(*startup)(struct uart_port *);
- 	void		(*shutdown)(struct uart_port *);
-+	bool		(*shutdown_pending)(const struct uart_port *port);
- 	void		(*flush_buffer)(struct uart_port *);
- 	void		(*set_termios)(struct uart_port *, struct ktermios *new,
- 				       const struct ktermios *old);
-@@ -953,6 +961,7 @@ static inline void uart_write_wakeup_if_needed(struct uart_port *port)
- 		uart_write_wakeup(port);
- }
- 
-+u8 *uart_xmit_detach(struct uart_port *port);
- 
- /**
-  * enum UART_TX_FLAGS -- flags for uart_port_tx_flags()
-
--- 
-2.53.0
-
+T24gV2VkLCAyMDI2LTEyLTE2IGF0IDE4OjM5ICswODAwLCBKdXN0aW4gWWVoIHdyb3RlOg0KPiBB
+ZGQgdGhlIGZhY2lhbCBsYW5kbWFyayBkZXRlY3Rpb24gKEZMRCkgbW9kZSB0byB0aGUgTVQ4MTg4
+IEFJRSBkcml2ZXIuDQo+IA0KPiBUaGlzIG1vZGUgdGFrZXMgdGhlIGZhY2UgYm94ZXMgZm91bmQg
+YnkgYSBwcmV2aW91cyBmYWNlIGRldGVjdGlvbiBydW4gYW5kDQo+IGxvY2F0ZXMgZWxldmVuIGxh
+bmRtYXJrcyBwZXIgZmFjZSwgcGx1cyBhIGJsaW5rIHNjb3JlIGFuZCBhIGNvbmZpZGVuY2UNCj4g
+dmFsdWUuIEl0IGlzIGEgc2VwYXJhdGUgaGFyZHdhcmUgcGF0aDogdGhlIGRyaXZlciBsb2FkcyBh
+IGRpZmZlcmVudCBzZXQNCj4gb2YgZmlybXdhcmUgYmxvYnMsIHByb2dyYW1zIGEgZGlmZmVyZW50
+IHJlZ2lzdGVyIHdpbmRvdyBhbmQgdXNlcyBpdHMgb3duDQo+IHN0ZXAgYW5kIG91dHB1dCBETUEg
+YnVmZmVycywgc28gdGhlIG1vZGUgaXMgb25seSBlbmFibGVkIGZvciB2YXJpYW50cw0KPiB0aGF0
+IGFkdmVydGlzZSBpdC4NCj4gDQo+IFRoZSBzdGVwIGJ1ZmZlcnMgYXJlIGFsbG9jYXRlZCBvbmUg
+Ynkgb25lIHJhdGhlciB0aGFuIGFzIGEgc2luZ2xlIGJsb2NrLA0KPiBiZWNhdXNlIHRvZ2V0aGVy
+IHRoZXkgYXJlIGxhcmdlciB0aGFuIHRoZSBtYXhpbXVtIGNvbnRpZ3VvdXMgYWxsb2NhdGlvbg0K
+PiB0aGUgcGFnZSBhbGxvY2F0b3Igc2VydmVzLiBTZXZlcmFsIG9mIHRoZW0gYXJlIHVudXNlZCBh
+bmQgaGF2ZSBhIHNpemUgb2YNCj4gemVybzsgdGhvc2UgYXJlIHNraXBwZWQuDQo+IA0KPiBUaGUg
+bGFuZG1hcmsgYmxvYnMgYXJlIG9wdGlvbmFsOiB3aGVuIHRoZXkgYXJlIG5vdCBwcmVzZW50IG9u
+IHRoZSBkZXZpY2UNCj4gb25seSB0aGlzIG1vZGUgaXMgdHVybmVkIG9mZiwgZmFjZSBkZXRlY3Rp
+b24gYW5kIHRoZSBhdHRyaWJ1dGUgZW5naW5lDQo+IGtlZXAgd29ya2luZy4NCj4gDQo+IFVwIHRv
+IFY0TDJfTVRLX0FJRV9GTERfTUFYX0ZBQ0VTIGZhY2VzIGFyZSBwcm9jZXNzZWQgcGVyIGZyYW1l
+Lg0KPiANCj4gU2lnbmVkLW9mZi1ieTogSnVzdGluIFllaCA8anVzdGluLnllaEBtZWRpYXRlay5j
+b20+DQo+IA0KPiAtLS0NCg0KW3NuaXBdDQoNCj4gKw0KPiArI2RlZmluZSBGTERfQkxJTktfV0VJ
+R0hUX0ZPUkVTVDE0X1NJWkUgNjQxNg0KPiArI2RlZmluZSBGTERfQ1ZfU0laRSAxOTM5Mg0KPiAr
+I2RlZmluZSBGTERfRlBfU0laRSA4MDE2MA0KPiArI2RlZmluZSBGTERfTEVBRk5PREVfU0laRSA0
+NjA4MDAwDQo+ICsjZGVmaW5lIEZMRF9UUkVFX0tNMDJfU0laRSAxMjAwMDANCj4gKyNkZWZpbmUg
+RkxEX1RSRUVfS00xM19TSVpFIDEyMDAwMA0KDQpUaGVzZSBzaXplIGFyZSB1c2VsZXNzLCBkcm9w
+IHRoZW0uDQoNCj4gKyNkZWZpbmUgRkxEX09VVFBVVF9TSVpFIDExMg0KPiArDQo+ICsjZGVmaW5l
+IEZMRF9DVVJfTEFORE1BUksgMTENCj4gKw0KDQpbc25pcF0NCg0KPiAgLyogVmFsaWRhdGUgZXZl
+cnl0aGluZyB1c2VyIHNwYWNlIGNvbnRyb2xzIGJlZm9yZSBpdCBpcyB1c2VkIGFzIGFuIGluZGV4
+LiAqLw0KPiBAQCAtMjY1Myw5ICsyOTIzLDE5IEBAIHN0YXRpYyBpbnQgYWllX2NoZWNrX2NmZyhz
+dHJ1Y3QgbXRrX2FpZV9kZXYgKmZkLCBjb25zdCBzdHJ1Y3QgYWllX2VucV9pbmZvICpjZmcpDQo+
+ICAJY29uc3Qgc3RydWN0IHY0bDJfbXRrX2FpZV9yb2kgKnJvaSA9ICZjZmctPnNyY19yb2k7DQo+
+ICAJdTMyIGNyb3BfdywgY3JvcF9oLCBweW1fdywgcHltX2g7DQo+ICANCj4gLQlpZiAoY2ZnLT5z
+ZWxfbW9kZSAhPSBGRE1PREUgJiYgY2ZnLT5zZWxfbW9kZSAhPSBBVFRSSUJVVEVNT0RFKQ0KPiAr
+CWlmIChjZmctPnNlbF9tb2RlICE9IEZETU9ERSAmJiBjZmctPnNlbF9tb2RlICE9IEFUVFJJQlVU
+RU1PREUgJiYNCj4gKwkgICAgY2ZnLT5zZWxfbW9kZSAhPSBGTERNT0RFKQ0KPiAgCQlyZXR1cm4g
+LUVJTlZBTDsNCj4gIA0KPiArCWlmIChjZmctPnNlbF9tb2RlID09IEZMRE1PREUpIHsNCj4gKwkJ
+aWYgKCFmZC0+ZmxkX2F2YWlsYWJsZSkNCj4gKwkJCXJldHVybiAtRUlOVkFMOw0KPiArCQlpZiAo
+Y2ZnLT5mbGRfZmFjZV9udW0gPT0gMCB8fA0KPiArCQkgICAgY2ZnLT5mbGRfZmFjZV9udW0gPiBG
+TERfTUFYX0ZSQU1FKQ0KDQpGTERfTUFYX0ZSQU1FIGlzIG5vdCByZWxhdGVkIHRvIGZhY2UgbnVt
+YmVyLCBzbw0KDQpjZmctPmZsZF9mYWNlX251bSA+IFY0TDJfTVRLX0FJRV9GTERfTUFYX0ZBQ0VT
+DQoNCj4gKwkJCXJldHVybiAtRUlOVkFMOw0KPiArCQlyZXR1cm4gMDsNCj4gKwl9DQo+ICsNCj4g
+IAlpZiAoY2ZnLT5yb3RhdGVfZGVncmVlID4gVjRMMl9NVEtfQUlFX1JPVF8xODApDQo+ICAJCXJl
+dHVybiAtRUlOVkFMOw0KPiAgDQoNCltzbmlwXQ0KDQo+ICB2b2lkIGFpZV9leGVjdXRlKHN0cnVj
+dCBtdGtfYWllX2RldiAqZmQsIHN0cnVjdCBhaWVfZW5xX2luZm8gKmFpZV9jZmcpDQo+ICB7DQo+
+IC0JaWYgKGFpZV9jZmctPnNlbF9tb2RlID09IEZETU9ERSkNCj4gKwl1bnNpZ25lZCBpbnQgaSA9
+IDA7DQo+ICsNCj4gKwlpZiAoYWllX2NmZy0+c2VsX21vZGUgPT0gRkRNT0RFKSB7DQo+ICAJCWFp
+ZV9leGVjdXRlX2ZhY2VfYXR0cihmZCwgYWllX2NmZy0+bnVtYmVyX29mX3B5cmFtaWQpOw0KPiAt
+CWVsc2UgaWYgKGFpZV9jZmctPnNlbF9tb2RlID09IEFUVFJJQlVURU1PREUpDQo+ICsJfSBlbHNl
+IGlmIChhaWVfY2ZnLT5zZWxfbW9kZSA9PSBBVFRSSUJVVEVNT0RFKSB7DQo+ICAJCWFpZV9leGVj
+dXRlX2ZhY2VfYXR0cihmZCwgMCk7DQo+ICsJfSBlbHNlIGlmIChhaWVfY2ZnLT5zZWxfbW9kZSA9
+PSBGTERNT0RFKSB7DQoNCk1vdmUgdGhpcyBwYXJ0IHRvIGEgZnVuY3Rpb24gc3VjaCBhcyBhaWVf
+ZXhlY3V0ZV9mbGQoKS4NCg0KPiArCQlpZiAoZmQtPmZsZF9hdmFpbGFibGUpIHsNCj4gKwkJCXdy
+aXRlbCgweDEwLCBmZC0+ZmRfYmFzZSArIEFJRV9TVEFSVF9SRUcpOw0KPiArCQkJd3JpdGVsKDB4
+MDAwMTExMTEsIGZkLT5mZF9iYXNlICsgQUlFX0RNQV9DVExfUkVHKTsNCj4gKwkJCXdyaXRlbCgw
+eDAxMTExMTExLCBmZC0+ZmRfYmFzZSArIEZMRF9FTik7DQo+ICsJCQl3cml0ZWwoMHgxLCBmZC0+
+ZmRfYmFzZSArIEFJRV9JTlRfRU5fUkVHKTsNCj4gKwkJCWZvciAoaSA9IDA7IGkgPCBhaWVfY2Zn
+LT5mbGRfZmFjZV9udW07IGkrKykgew0KPiArCQkJCXdyaXRlbChhaWVfY2ZnLT5zcmNfaW1nX2Fk
+ZHIsDQo+ICsJCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX0JBU0VfQUREUl9GQUNFXzAgKw0K
+PiArCQkJCQkgICAgICAgaSAqIDB4NCk7DQo+ICsJCQkJd3JpdGVsKGFpZV9jZmctPmZsZF9pbnB1
+dFtpXS5jcm9wX3gxDQo+ICsJCQkJCQkgICAgICAgPDwgMTYgfA0KPiArCQkJCQkgICAgICAgYWll
+X2NmZy0+ZmxkX2lucHV0W2ldDQo+ICsJCQkJCQkgICAgICAgLmNyb3BfeTEsDQo+ICsJCQkJICAg
+ICAgIGZkLT5mZF9iYXNlICsgZmxkX2ZhY2VfaW5mb18wW2ldKTsNCj4gKwkJCQl3cml0ZWwoYWll
+X2NmZy0+ZmxkX2lucHV0W2ldLmNyb3BfeDINCj4gKwkJCQkJCSAgICAgICA8PCAxNiB8DQo+ICsJ
+CQkJCSAgICAgICBhaWVfY2ZnLT5mbGRfaW5wdXRbaV0NCj4gKwkJCQkJCSAgICAgICAuY3JvcF95
+MiwNCj4gKwkJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBmbGRfZmFjZV9pbmZvXzFbaV0pOw0KPiAr
+CQkJCXdyaXRlbChhaWVfY2ZnLT5mbGRfaW5wdXRbaV0ucmlwIDw8IDQgfA0KPiArCQkJCQkgICAg
+ICAgYWllX2NmZy0+ZmxkX2lucHV0W2ldLnJvcCwNCj4gKwkJCQkgICAgICAgZmQtPmZkX2Jhc2Ug
+KyBmbGRfZmFjZV9pbmZvXzJbaV0pOw0KPiArCQkJfQ0KPiArDQo+ICsJCQl3cml0ZWwoYWllX2Nm
+Zy0+ZmxkX2ZhY2VfbnVtIDw8IDI4IHwgRkxEX0ZPUkVTVCA8PCAxNiB8DQo+ICsJCQkJICAgICAg
+IEZMRF9QT0lOVCwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9NT0RFTF9QQVJBMSk7
+DQo+ICsJCQl3cml0ZWwoMTMgPDwgMTYgfCAweGZlOSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFz
+ZSArIEZMRF9NT0RFTF9QQVJBMTQpOw0KPiArDQo+ICsJCQl3cml0ZWwoYWllX2NmZy0+c3JjX2lt
+Z193aWR0aCA8PCAxNiB8DQo+ICsJCQkJICAgICAgIGFpZV9jZmctPnNyY19pbWdfaGVpZ2h0LA0K
+PiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1NSQ19XRF9IVCk7DQo+ICsNCj4gKwkJCS8q
+aW5wdXQgc2V0dGluZ3MqLw0KPiArCQkJd3JpdGVsKDB4MDA3YzAwM2YsIGZkLT5mZF9iYXNlICsg
+RkxEX1BMX0lOX1NJWkVfMCk7DQo+ICsJCQl3cml0ZWwoMHgwMDQwMDAwZiwgZmQtPmZkX2Jhc2Ug
+KyBGTERfUExfSU5fU1RSSURFXzApOw0KPiArCQkJd3JpdGVsKDB4MDA3YzAwM2YsIGZkLT5mZF9i
+YXNlICsgRkxEX1BMX0lOX1NJWkVfMSk7DQo+ICsJCQl3cml0ZWwoMHgwMDQwMDAwZiwgZmQtPmZk
+X2Jhc2UgKyBGTERfUExfSU5fU1RSSURFXzEpOw0KPiArCQkJd3JpdGVsKDB4MDAxNjAwM2YsIGZk
+LT5mZF9iYXNlICsgRkxEX1BMX0lOX1NJWkVfMl8wKTsNCj4gKwkJCXdyaXRlbCgweDAwNDAwMDBm
+LCBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9TVFJJREVfMl8wKTsNCj4gKwkJCXdyaXRlbCgweDAw
+MTMwMDNmLCBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9TSVpFXzJfMSk7DQo+ICsJCQl3cml0ZWwo
+MHgwMDQwMDAwZiwgZmQtPmZkX2Jhc2UgKyBGTERfUExfSU5fU1RSSURFXzJfMSk7DQo+ICsJCQl3
+cml0ZWwoMHgwMDEzMDAzZiwgZmQtPmZkX2Jhc2UgKyBGTERfUExfSU5fU0laRV8yXzIpOw0KPiAr
+CQkJd3JpdGVsKDB4MDA0MDAwMGYsIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX1NUUklERV8yXzIp
+Ow0KPiArCQkJd3JpdGVsKDB4MDBhNjAwMWYsIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX1NJWkVf
+Myk7DQo+ICsJCQl3cml0ZWwoMHgwMDIwMDAwZiwgZmQtPmZkX2Jhc2UgKyBGTERfUExfSU5fU1RS
+SURFXzMpOw0KPiArDQo+ICsJCQkvKm91dHB1dCBzZXR0aW5nKi8NCj4gKwkJCXdyaXRlbCgoMjQw
+MCAqIGFpZV9jZmctPmZsZF9mYWNlX251bSAtIDEpIDw8IDE2IHwgMTI3LA0KPiArCQkJICAgICAg
+IGZkLT5mZF9iYXNlICsgRkxEX1NIX0lOX1NJWkVfMCk7DQo+ICsJCQl3cml0ZWwoMHgwMDEwMDAw
+ZiwgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fU1RSSURFXzApOw0KPiArCQkJd3JpdGVsKGZkLT5m
+bGRfcGFyYS0+ZmxkX291dHB1dF9wYSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9U
+Ul9PVVRfQkFTRV9BRERSXzApOw0KPiArCQkJd3JpdGVsKChhaWVfY2ZnLT5mbGRfZmFjZV9udW0g
+LSAxKSA8PCAxNiB8IDB4NmYsDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfVFJfT1VU
+X1NJWkVfMCk7DQo+ICsJCQl3cml0ZWwoMHgwMDcwMDAwZiwgZmQtPmZkX2Jhc2UgKyBGTERfVFJf
+T1VUX1NUUklERV8wKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9vdXRwdXRfcGEs
+DQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUFBfT1VUX0JBU0VfQUREUl8wKTsNCj4g
+KwkJCXdyaXRlbCgoYWllX2NmZy0+ZmxkX2ZhY2VfbnVtIC0gMSkgPDwgMTYgfCAweDZmLA0KPiAr
+CQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BQX09VVF9TSVpFXzApOw0KPiArCQkJd3JpdGVs
+KDB4MDA3MDAwMGYsIGZkLT5mZF9iYXNlICsgRkxEX1BQX09VVF9TVFJJREVfMCk7DQo+ICsNCj4g
+KwkJCS8qY3Ygc2NvcmUqLw0KPiArCQkJd3JpdGVsKDB4MDAwMDAwMDEsIGZkLT5mZF9iYXNlICsg
+RkxEX0JTX0JJQVMpOw0KPiArCQkJd3JpdGVsKDB4MDAwMGI4MzUsIGZkLT5mZF9iYXNlICsgRkxE
+X0NWX0ZNX1JBTkdFXzApOw0KPiArCQkJd3JpdGVsKDB4ZmZmZjVjYmEsIGZkLT5mZF9iYXNlICsg
+RkxEX0NWX0ZNX1JBTkdFXzEpOw0KPiArCQkJd3JpdGVsKDB4MDAwMDVlZDUsIGZkLT5mZF9iYXNl
+ICsgRkxEX0NWX1BNX1JBTkdFXzApOw0KPiArCQkJd3JpdGVsKDB4ZmZmZjkxMGQsIGZkLT5mZF9i
+YXNlICsgRkxEX0NWX1BNX1JBTkdFXzEpOw0KPiArCQkJd3JpdGVsKDB4MDAwMDAzMWUsIGZkLT5m
+ZF9iYXNlICsgRkxEX0JTX1JBTkdFXzApOw0KPiArCQkJd3JpdGVsKDB4ZmZmZmZjYWUsIGZkLT5m
+ZF9iYXNlICsgRkxEX0JTX1JBTkdFXzEpOw0KPiArDQo+ICsJCQkvKiA2IHN0ZXBzICovDQo+ICsJ
+CQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3RlcF9wYVtGTERfU1RFUF9CTElOS11bMTRdLA0K
+PiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX0JTX0lOX0JBU0VfQUREUl8xNCk7DQo+ICsN
+Cj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVswXSwN
+Cj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl8wKTsNCj4g
+KwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVsxXSwNCj4g
+KwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl8xKTsNCj4gKwkJ
+CXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVsyXSwNCj4gKwkJ
+CSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl8yKTsNCj4gKwkJCXdy
+aXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVszXSwNCj4gKwkJCSAg
+ICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl8zKTsNCj4gKwkJCXdyaXRl
+bChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs0XSwNCj4gKwkJCSAgICAg
+ICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl80KTsNCj4gKwkJCXdyaXRlbChm
+ZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs1XSwNCj4gKwkJCSAgICAgICBm
+ZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl81KTsNCj4gKwkJCXdyaXRlbChmZC0+
+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs2XSwNCj4gKwkJCSAgICAgICBmZC0+
+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl82KTsNCj4gKwkJCXdyaXRlbChmZC0+Zmxk
+X3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs3XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRf
+YmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl83KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3Bh
+cmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs4XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFz
+ZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl84KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEt
+PmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVs5XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSAr
+IEZMRF9QTF9JTl9CQVNFX0FERFJfMl85KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZs
+ZF9zdGVwX3BhW0ZMRF9TVEVQX0NWXVsxMF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBG
+TERfUExfSU5fQkFTRV9BRERSXzJfMTApOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+Zmxk
+X3N0ZXBfcGFbRkxEX1NURVBfQ1ZdWzExXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZM
+RF9QTF9JTl9CQVNFX0FERFJfMl8xMSk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRf
+c3RlcF9wYVtGTERfU1RFUF9DVl1bMTJdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8yXzEyKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9z
+dGVwX3BhW0ZMRF9TVEVQX0NWXVsxM10sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzJfMTMpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfQ1ZdWzE0XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9Q
+TF9JTl9CQVNFX0FERFJfMl8xNCk7DQoNClRoZSBjb2RlIGNvdWxkIGJlIHNpbXBsaWZpZWQgYXM6
+DQoNCiNkZWZpbmUgRkxEX1BMX0lOX0JBU0VfQUREUl8yXyh4KSAoMHg2NDAgKyA0ICogeCkNCg0K
+Zm9yIChpID0gMDsgaSA8IEZMRF9NQVhfRlJBTUU7IGkrKykNCgl3cml0ZWwoZmQtPmZsZF9wYXJh
+LT5mbGRfc3RlcF9wYVtGTERfU1RFUF9DVl1baV0sDQoJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8yXyhpKSk7DQoNCj4gKw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFy
+YS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfRlBdWzBdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNl
+ICsgRkxEX1BMX0lOX0JBU0VfQUREUl8zXzApOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+
+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfRlBdWzFdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsg
+RkxEX1BMX0lOX0JBU0VfQUREUl8zXzEpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+Zmxk
+X3N0ZXBfcGFbRkxEX1NURVBfRlBdWzJdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8zXzIpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfRlBdWzNdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BM
+X0lOX0JBU0VfQUREUl8zXzMpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBf
+cGFbRkxEX1NURVBfRlBdWzRdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lO
+X0JBU0VfQUREUl8zXzQpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFb
+RkxEX1NURVBfRlBdWzVdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JB
+U0VfQUREUl8zXzUpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxE
+X1NURVBfRlBdWzZdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0Vf
+QUREUl8zXzYpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NU
+RVBfRlBdWzddLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQURE
+Ul8zXzcpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBf
+RlBdWzhdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQUREUl8z
+XzgpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfRlBd
+WzldLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQUREUl8zXzkp
+Ow0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfRlBdWzEw
+XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfM18xMCk7
+DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3RlcF9wYVtGTERfU1RFUF9GUF1bMTFd
+LA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQUREUl8zXzExKTsN
+Cj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVwX3BhW0ZMRF9TVEVQX0ZQXVsxMl0s
+DQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExfSU5fQkFTRV9BRERSXzNfMTIpOw0K
+PiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfRlBdWzEzXSwN
+Cj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfM18xMyk7DQo+
+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3RlcF9wYVtGTERfU1RFUF9GUF1bMTRdLA0K
+PiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQUREUl8zXzE0KTsNCj4g
+Kw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1b
+MF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzApOw0K
+PiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bMV0s
+DQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzEpOw0KPiAr
+CQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bMl0sDQo+
+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzIpOw0KPiArCQkJ
+d3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bM10sDQo+ICsJ
+CQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzMpOw0KPiArCQkJd3Jp
+dGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bNF0sDQo+ICsJCQkg
+ICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzQpOw0KPiArCQkJd3JpdGVs
+KGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bNV0sDQo+ICsJCQkgICAg
+ICAgZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzUpOw0KPiArCQkJd3JpdGVsKGZk
+LT5mbGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bNl0sDQo+ICsJCQkgICAgICAg
+ZmQtPmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzYpOw0KPiArCQkJd3JpdGVsKGZkLT5m
+bGRfcGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bN10sDQo+ICsJCQkgICAgICAgZmQt
+PmZkX2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzcpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRf
+cGFyYS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bOF0sDQo+ICsJCQkgICAgICAgZmQtPmZk
+X2Jhc2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzgpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFy
+YS0+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bOV0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jh
+c2UgKyBGTERfU0hfSU5fQkFTRV9BRERSXzkpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+
+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bMTBdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNl
+ICsgRkxEX1NIX0lOX0JBU0VfQUREUl8xMCk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5m
+bGRfc3RlcF9wYVtGTERfU1RFUF9MRUFGXVsxMV0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2Ug
+KyBGTERfU0hfSU5fQkFTRV9BRERSXzExKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZs
+ZF9zdGVwX3BhW0ZMRF9TVEVQX0xFQUZdWzEyXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSAr
+IEZMRF9TSF9JTl9CQVNFX0FERFJfMTIpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+Zmxk
+X3N0ZXBfcGFbRkxEX1NURVBfTEVBRl1bMTNdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsg
+RkxEX1NIX0lOX0JBU0VfQUREUl8xMyk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRf
+c3RlcF9wYVtGTERfU1RFUF9MRUFGXVsxNF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBG
+TERfU0hfSU5fQkFTRV9BRERSXzE0KTsNCj4gKw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+
+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfS00wMl1bMF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2Ug
+KyBGTERfUExfSU5fQkFTRV9BRERSXzBfMCk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5m
+bGRfc3RlcF9wYVtGTERfU1RFUF9LTTAyXVsxXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSAr
+IEZMRF9QTF9JTl9CQVNFX0FERFJfMF8xKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZs
+ZF9zdGVwX3BhW0ZMRF9TVEVQX0tNMDJdWzJdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsg
+RkxEX1BMX0lOX0JBU0VfQUREUl8wXzIpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+Zmxk
+X3N0ZXBfcGFbRkxEX1NURVBfS00wMl1bM10sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBG
+TERfUExfSU5fQkFTRV9BRERSXzBfMyk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRf
+c3RlcF9wYVtGTERfU1RFUF9LTTAyXVs0XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZM
+RF9QTF9JTl9CQVNFX0FERFJfMF80KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9z
+dGVwX3BhW0ZMRF9TVEVQX0tNMDJdWzVdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8wXzUpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfS00wMl1bNl0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzBfNik7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3Rl
+cF9wYVtGTERfU1RFUF9LTTAyXVs3XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9Q
+TF9JTl9CQVNFX0FERFJfMF83KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVw
+X3BhW0ZMRF9TVEVQX0tNMDJdWzhdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BM
+X0lOX0JBU0VfQUREUl8wXzgpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBf
+cGFbRkxEX1NURVBfS00wMl1bOV0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExf
+SU5fQkFTRV9BRERSXzBfOSk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3RlcF9w
+YVtGTERfU1RFUF9LTTAyXVsxMF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExf
+SU5fQkFTRV9BRERSXzBfMTApOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBf
+cGFbRkxEX1NURVBfS00wMl1bMTFdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BM
+X0lOX0JBU0VfQUREUl8wXzExKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVw
+X3BhW0ZMRF9TVEVQX0tNMDJdWzEyXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9Q
+TF9JTl9CQVNFX0FERFJfMF8xMik7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3Rl
+cF9wYVtGTERfU1RFUF9LTTAyXVsxM10sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzBfMTMpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfS00wMl1bMTRdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8wXzE0KTsNCj4gKw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+
+ZmxkX3N0ZXBfcGFbRkxEX1NURVBfS00xM11bMF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2Ug
+KyBGTERfUExfSU5fQkFTRV9BRERSXzFfMCk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5m
+bGRfc3RlcF9wYVtGTERfU1RFUF9LTTEzXVsxXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSAr
+IEZMRF9QTF9JTl9CQVNFX0FERFJfMV8xKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZs
+ZF9zdGVwX3BhW0ZMRF9TVEVQX0tNMTNdWzJdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsg
+RkxEX1BMX0lOX0JBU0VfQUREUl8xXzIpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+Zmxk
+X3N0ZXBfcGFbRkxEX1NURVBfS00xM11bM10sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBG
+TERfUExfSU5fQkFTRV9BRERSXzFfMyk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRf
+c3RlcF9wYVtGTERfU1RFUF9LTTEzXVs0XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZM
+RF9QTF9JTl9CQVNFX0FERFJfMV80KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9z
+dGVwX3BhW0ZMRF9TVEVQX0tNMTNdWzVdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8xXzUpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfS00xM11bNl0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzFfNik7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3Rl
+cF9wYVtGTERfU1RFUF9LTTEzXVs3XSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9Q
+TF9JTl9CQVNFX0FERFJfMV83KTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVw
+X3BhW0ZMRF9TVEVQX0tNMTNdWzhdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BM
+X0lOX0JBU0VfQUREUl8xXzgpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBf
+cGFbRkxEX1NURVBfS00xM11bOV0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExf
+SU5fQkFTRV9BRERSXzFfOSk7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3RlcF9w
+YVtGTERfU1RFUF9LTTEzXVsxMF0sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExf
+SU5fQkFTRV9BRERSXzFfMTApOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0ZXBf
+cGFbRkxEX1NURVBfS00xM11bMTFdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BM
+X0lOX0JBU0VfQUREUl8xXzExKTsNCj4gKwkJCXdyaXRlbChmZC0+ZmxkX3BhcmEtPmZsZF9zdGVw
+X3BhW0ZMRF9TVEVQX0tNMTNdWzEyXSwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9Q
+TF9JTl9CQVNFX0FERFJfMV8xMik7DQo+ICsJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfc3Rl
+cF9wYVtGTERfU1RFUF9LTTEzXVsxM10sDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzFfMTMpOw0KPiArCQkJd3JpdGVsKGZkLT5mbGRfcGFyYS0+ZmxkX3N0
+ZXBfcGFbRkxEX1NURVBfS00xM11bMTRdLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxE
+X1BMX0lOX0JBU0VfQUREUl8xXzE0KTsNCj4gKw0KPiArCQkJLyogKi8NCj4gKwkJCXdyaXRlbCgw
+eDIyMjIyMjIyLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQURE
+Ul8wXzBfN19NU0IpOw0KPiArCQkJd3JpdGVsKDB4MDIyMjIyMjIsDQo+ICsJCQkgICAgICAgZmQt
+PmZkX2Jhc2UgKyBGTERfUExfSU5fQkFTRV9BRERSXzBfOF8xNV9NU0IpOw0KPiArDQo+ICsJCQl3
+cml0ZWwoMHgyMjIyMjIyMiwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9C
+QVNFX0FERFJfMV8wXzdfTVNCKTsNCj4gKwkJCXdyaXRlbCgweDAyMjIyMjIyLA0KPiArCQkJICAg
+ICAgIGZkLT5mZF9iYXNlICsgRkxEX1BMX0lOX0JBU0VfQUREUl8xXzhfMTVfTVNCKTsNCj4gKw0K
+PiArCQkJd3JpdGVsKDB4MjIyMjIyMjIsDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERf
+UExfSU5fQkFTRV9BRERSXzJfMF83X01TQik7DQo+ICsJCQl3cml0ZWwoMHgwMjIyMjIyMiwNCj4g
+KwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9QTF9JTl9CQVNFX0FERFJfMl84XzE1X01TQik7
+DQo+ICsNCj4gKwkJCXdyaXRlbCgweDIyMjIyMjIyLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNl
+ICsgRkxEX1BMX0lOX0JBU0VfQUREUl8zXzBfN19NU0IpOw0KPiArCQkJd3JpdGVsKDB4MDIyMjIy
+MjIsDQo+ICsJCQkgICAgICAgZmQtPmZkX2Jhc2UgKyBGTERfUExfSU5fQkFTRV9BRERSXzNfOF8x
+NV9NU0IpOw0KPiArDQo+ICsJCQl3cml0ZWwoMHgyMjIyMjIyMiwNCj4gKwkJCSAgICAgICBmZC0+
+ZmRfYmFzZSArIEZMRF9TSF9JTl9CQVNFX0FERFJfMF83X01TQik7DQo+ICsJCQl3cml0ZWwoMHgw
+MjIyMjIyMiwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9TSF9JTl9CQVNFX0FERFJf
+OF8xNV9NU0IpOw0KPiArDQo+ICsJCQl3cml0ZWwoMHgwMjAwMDAwMCwNCj4gKwkJCSAgICAgICBm
+ZC0+ZmRfYmFzZSArIEZMRF9CU19JTl9CQVNFX0FERFJfOF8xNV9NU0IpOw0KPiArDQo+ICsJCQl3
+cml0ZWwoMHgyMjIyMjIyMiwNCj4gKwkJCSAgICAgICBmZC0+ZmRfYmFzZSArIEZMRF9CQVNFX0FE
+RFJfRkFDRV8wXzdfTVNCKTsNCj4gKwkJCXdyaXRlbCgweDAyMjIyMjIyLA0KPiArCQkJICAgICAg
+IGZkLT5mZF9iYXNlICsgRkxEX0JBU0VfQUREUl9GQUNFXzhfMTRfTVNCKTsNCj4gKwkJCXdyaXRl
+bCgweDAwMDAwMDAyLA0KPiArCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1RSX09VVF9CQVNF
+X0FERFJfMF9NU0IpOw0KPiArCQkJd3JpdGVsKDB4MDAwMDAwMDIsDQo+ICsJCQkgICAgICAgZmQt
+PmZkX2Jhc2UgKyBGTERfUFBfT1VUX0JBU0VfQUREUl8wX01TQik7DQoNCklzIHRoaXMgdGhlIG1z
+YiBvZiBiZWxvdyBjb2RlPw0KDQoJCQl3cml0ZWwoZmQtPmZsZF9wYXJhLT5mbGRfb3V0cHV0X3Bh
+LA0KCQkJICAgICAgIGZkLT5mZF9iYXNlICsgRkxEX1BQX09VVF9CQVNFX0FERFJfMCk7DQoNCkkg
+bWVhbiB0aGUgbXNiIG9mIGZsZF9vdXRwdXRfcGE/DQpXaHkgdGhlIG1zYiBpcyBmaXhlZCB0byAy
+Pw0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArDQo+ICsJCQkvKmZsZCBtb2RlICsgdHJpZ2dlciBzdGFy
+dCovDQo+ICsJCQl3cml0ZWwoMHgxMSwgZmQtPmZkX2Jhc2UgKyBBSUVfU1RBUlRfUkVHKTsNCj4g
+KwkJfQ0KPiArCX0NCj4gIH0NCj4gIA0KDQoNCg0K
 
