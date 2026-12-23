@@ -2,138 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85992606A33B
-	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 02:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A394606A339
+	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ohe/Cf2+;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jrshQAN8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4717UJwB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/C/ITPp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=7zexxEobxkIAZ8b+2HnwnYGVKde5wpZcTkRS76bzWUU=; b=Ohe/Cf2+O/QtwImPvAc8Cq+s6j
-	HiAMbjKGSW4VkTsrlnl/znQmum+7CXQKRb8c03dhFJBJMJVfR+JTRs6YSXlz9Qsv0brUlW2hacLJc
-	4UVvuAoQthmh7autRCAeelDF7Xm8DgfM+Y+M9PkWdGuAhFNKTWyRcBRKLmHnJgHwCfsb0iRBuN7tR
-	EOYEBZZ/eXZ5IsAQ0itlxMTjI0Fq+49ciuGU1zh5ncOINVSOh/vZOyF+uXk/cRLPJfLXwfjx0Rznp
-	0PJCSNq8RkNmtSDKWXI7xJzOPGq8Zo3WHivl59sVrFTPjkY2Yo7mDIGcreRXhJ6ZJ5sXyVle2R96U
-	zmnl/buw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=; b=4717UJwBO7s/Az
+	aXdIrg/HhF+tYgXEGWwhi+7fiTXpCZvMucOTgyO4XagVwBaJQP2DbKyfjSu33tKdoh95uLmv+IOXz
+	8JOYHAbJfzBZXjRLSjz6QpQzOHiZJ9/ZUcIlGRNxOQU29SUicm34et2bHUR/NQUmczLh18EBnZbgX
+	MbaMjlGe3nqkqOFZPzZ65afJlM4WKt1tQ5Mdkr2BuIanTPpv/9eL+PQnyIffvxLsTu16anwmxl5WY
+	Fj6GphBUW9P3J7XLp+CxWA0SJwNTFUSk+dhlFsXQyyJ5rOauCQk0doNzTBWCk+tg6fuFmkDXEXlKf
+	OScM98N8LNwT7rkonvBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCNJ-0000000BzJ7-1858;
-	Wed, 23 Dec 2026 02:46:45 +0000
-Received: from mail-westus3azlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c107::1] helo=PH8PR06CU001.outbound.protection.outlook.com)
+	id 1xgD7T-0000000C7l2-2Hhz;
+	Wed, 23 Dec 2026 03:34:27 +0000
+Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCNH-0000000BzII-1HrW;
-	Wed, 23 Dec 2026 02:46:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pATJihXy9RASSBejCZHdSX4D3fysp93t15OGtb74vSf8pB0WFQWoFyCw8udsXxl+oixeIpDNZOdOGjKpGvPSCbBUlRSkmXVMWhak6QZralWevOLSudUEfeofxF99nn7+UjP1SnFm7mjfBDQJmaJn3Tg2336n/4OSTic7Ssly1ACtG4e16tSEahl9mTO7KYsZzxju729Yq/Bfr4scSp7DQXtr4E1sQ5B+QS3Av54g55EWqXcoaZVkepGrSsKVfcXaVIDDiXOul9geAIhfxK5004/OFJhxwSyaajLd9uiN9GIv5TG39dfMpQQcPoQMeoSYfSqr2kNvOWUjk/VzcjUmMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7zexxEobxkIAZ8b+2HnwnYGVKde5wpZcTkRS76bzWUU=;
- b=yx3K9Q8ogBj4nd15c7VuMz/U+WmuFgO5aZuzSJbZYfyRg0z9po3sLTf5kz3g1/m1f30fWQfJcJHqulhxYQLTI1wCXM9+b0Ep5rm9twl1IptZX6mxr5JnO46zFwXpiKVbltAJD2UvhFYeLFtEY8av+aXgFNT8HDBOagy5rPm0URvasDxdYGNRZg3IsbAT7GmtB6CtmbVhQckmNrFiC/D4yBNqg5rW5Se6Hyfp381XSfx/ZAAYonSiSpGhnARBkzG6fO6H0enIFf/VcUM/8aYZKxnzQP+eu2fK2+qAxXNr4+sDWCopxuasbsKj/xPEXASgpcAzQTruVZJapq7R/Xiz3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7zexxEobxkIAZ8b+2HnwnYGVKde5wpZcTkRS76bzWUU=;
- b=jrshQAN8TfMRDBjzKXHRmq2ru5AUdejg5QsaAyc8/BwA8+BT1zSsTAFJvMsC/zn1ADhv5bhJb92kEzuw7VlF0FgftiV0+/4HdGdMne6g899hpRnaQJEbdZOmCnF+NQ4uGJh2DH7rRPuTFqAK+2wuDFlVR337nbR+QebgZPF0HpbrLyVt98S0cTn9PxPh0FhROdfnjaasl957vEDB9Yizm3KxHr0ImwsALMH1XKL7DLEPZfNqRxgG0hd5QTkcK4uJ/LBmpmxW1YqHZbPn/I+hqFWVAChDnA854N4sNDkDysbbFzPzUX4Uvzn7TBwGQxi6wMJdqXeoExJ2Zm6UM40wfg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by IA1PR12MB8309.namprd12.prod.outlook.com (2603:10b6:208:3fe::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 02:46:32 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Wed, 23 Dec 2026
- 02:46:32 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Trevor Wu <trevor.wu@mediatek.com>,
-	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
-	Akari Tsuyukusa <akkun11.open@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH v2] ASoC: mediatek: mt8901: limit the front end formats and rates to the back end codecs
-Date: Tue, 22 Dec 2026 18:46:29 -0800
-Message-ID: <20261223024629.1827937-1-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR04CA0267.namprd04.prod.outlook.com
- (2603:10b6:303:88::32) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	id 1xgD5I-0000000C6CK-2Zju
+	for linux-mediatek@lists.infradead.org;
+	Wed, 23 Dec 2026 03:32:18 +0000
+Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-866668b9765so680565a34.3
+        for <linux-mediatek@lists.infradead.org>; Tue, 22 Dec 2026 19:32:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797996731; x=1798601531; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=;
+        b=g/C/ITPp5pRByFr98hx51okun+yCw2ILSCvTUS2xwSm8dbuL+sJgNlpYFdvBzJk6K0
+         qlt9wyfMnnMjWwvwxOARgTYtKxkJNkDHOpoFzWSjGfiov/VGD1+6suZWuopsesoqlBdG
+         gsAJH4NKrzFHplOSzQGFpKVHLbNp6TM/c5WPny3d4tqoYrR+mB6yZyalnjgvP9ct8K6l
+         wkACC9Bf+Oz2zEa+Pa044DfAQNWU6Nxef4vf75madWcl5bbkKnWu0y7w5EdKg1PjWIDK
+         6s9N36Wq52XQEHJ7eJW7P1y2laVfvFJFsT8xx3lL/zxg90Agl/eCh5jFoN9U878WpjG/
+         H4Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797996731; x=1798601531;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=;
+        b=0VeytRbIjuSwfpMNXWCZsqIMl0vFVEBQ57wus/Zxyy/xp7MFZ6BoQAVrrh0srv3S8e
+         9smLDNOS1+1/4R1gY/pv3wpQbLxFJLsBFiiSGELasLJW0FwA6jFCjexxyjY2ts+v5P5r
+         Oq8qc+oirL+xF8Fd1yqRod29FBskWN97lN6RpM5UuN13eoV1fSNBJnXzH1KqmN8nfRnW
+         rEtSHQeitCdFiO3F6VhizzideZvY/OsK3Wu12f8RSWQ8ojb/oTlMB1LTsEG9feEeMg/k
+         y89suc4jNy9qD7RV/LaF5AiSH1cY262+FUNm4wSMZPyBBJoMSJCQg+I2pYsz4IDUIyWh
+         QZcQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9gCDP2im6QW2F2P6WTjhe/smTY3nOFPe7J8AVXTwphNpoISnoNTsTzRuCZ+Iqa50aEwRXqEZiupkhGb7s2g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGILmh6lIedXI0p4PyTSSBrKhAU73zv4LEygeKRfD3ntA0hJMyT
+	f/aqFzSBLw9MCZ0/wuVr8MwuTLu5ZplfE+VF8or7cKsFTs0YSm7wLvAP
+X-Gm-Gg: AZFdTZeYDoZnJIu6b4BwPD6HupFJMBcVnyqcUFNKGS+M6PhSdo3H/Zj9DGceRsvK6Vi
+	dL2+A4Ak61pHWai/b4cWW8QKB82cNRpCYyZriW6yrFY7acCpgbiXjCvoEUMEIEWxOgNsmJxbyD5
+	sn4UXq+jg8oc0Ss1nGZ8W1ycbp7sKNNgmyNQWTcbTJLsRWB1svZcLc6ZpurgpJNRqCJeygSYfNh
+	JmlQVfd88PGofPrNSdm16efuUMI8R86R0vKnE43qexvYea2cEkF36fr5tsL/dNwsuEtCLzaZrKj
+	yqjwfhU+v+1KwaSvJj/kbupE4cKV6vGhqnE7nu4lEmY/rsIiukPZkbKIUqnP6P05eIjSaeZPfFH
+	XlrxLfe1bmlWlnCsjWzWFBT7mblxiFjgbRXqQptJhz9NP3BHmH+UxMxdSwBAWRg7secRdfYRxZB
+	YTPs2jA+kgpBd+J8e0D9oLoIUo5hWpUCk1pwIoehqXbOhcAcGBkyosbhT+MMhmSjVLyc6Hue64X
+	RTVPzwJnrg9SlKIDlewUmec/1RvpfQ+IZwZy06NMGGuoF2W3cYiJcO/mOA16vALK/S+uEGx+TkD
+	B0juIhpVFakFziapJaxLzZuYOiWNk2dzVkrl1lun/0rb2Swo9mz3C/a+p9YsQKffqBuwAUitw+O
+	KsKxYBpIpeDA0eb+j1yVQzwgpPkqiUVW0ww+Y7jxX3URTBgBdLw8TFVyP9xZqe+DItXEhz/qbt8
+	7L8JiqHdbQp4Vd2R4/rmBHWtZr/GepkO1WGTSJBVojm/uOtaUiuuZMvRJJrC441MUwdo3JwuMA9
+	+8=
+X-Received: by 2002:a05:6830:640f:b0:862:e7cf:187b with SMTP id 46e09a7af769-86683ff69f5mr3061528a34.7.1797996731081;
+        Tue, 22 Dec 2026 19:32:11 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:32:10 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 22 Dec 2026 20:31:43 -0700
+Subject: [PATCH v19 01/26] serial: 8250: prevent DMA callbacks from
+ restarting a closing port
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|IA1PR12MB8309:EE_
-X-MS-Office365-Filtering-Correlation-Id: 33d7c24b-7d44-4a32-ac0e-08df609ef3fa
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|261028144727099003|10067099003|261022105027099003|261102123227099003|261022113327099003|261021121427099003|261009223027099003|261026140227099003|261022075727099003|261026121527099003|6133799003|56012099006|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info: AbU9hp1ycCfhvmMvs4ufgNmpIImGJftGaWkS5UqB9wY5uu+CrWu03VYe9cUAarnhCx2jAtTHVjdv1EM/6HQ8OVNmPDJRK83R+rFuJk2qwC9DCDa5kHyHGOMbYvPfr9VOEvR5yW0VKW2pXDNu//Y8ZkwL0oH6foA2T8BZQbemPnnP5jyz8J28K3K0zPXIB3541fO/zL+4iZcnPu3aGRrXrf34/MdIS6Gzs2xvb12FenJEXAimydoB9XIckXvd9XnOWvj0X+RPRYaF5tS6VI3uENNgwdkhVR4r95Jy6zDWjQ8DAfEuxpQ2PhqYoThVpVMJ5Ucyi5/K4zcxzMh5Q5F0M9TgxCIunm2EriK9HWCOojdccZaluucQqb42Fkn4npMp6n5/tI/NeZ5aq2u8kmJdDkkfARqUi1yLB1eoxjxL86Oc2tY4hGwvdBjSF2+qMK5KQJvnBUQkgKpv7bhPmdiVxvt0q6/04T5Ty5Zf/u45YouRBWApGTjN32asdHnK7yN9PMxVPKW2kJVllLhQB0enJjh7SWW484CYvSQwFMI6wrJmHWs6aQLLgF4CCZuuOyZulvm/3Yn/oYKdM3yJxYu3tVqIKGsoyOKHiI5cy4H70euUBFgZ/uWIuoBcwCeHzbW5lJTQKIWoX88eh3oy+JP0rWduv27yD7xQhc3VJ9le/TQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(261028144727099003)(10067099003)(261022105027099003)(261102123227099003)(261022113327099003)(261021121427099003)(261009223027099003)(261026140227099003)(261022075727099003)(261026121527099003)(6133799003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ddK+xlea8wnyPDMU+jyaXJ+IZzbNhP3BB/URkdJZYAwrSLG01krP8m8AYDPU?=
- =?us-ascii?Q?/2xXL0dReQQWHZ6qUHWi2C6ZbA9CoGhJS6MpiwWxieWw82VIGeKzd1yizo8/?=
- =?us-ascii?Q?2UxLloofToaLsGE+caEryd6Dy6FTJjl4gnP7dileD9lBd+cxfsOs5aZldmty?=
- =?us-ascii?Q?QcT5E36rZaPsbjUz+x6XZ/DzNw3kXG7JJRe1hD+30VR50y5rQ5TGLmo3HSZA?=
- =?us-ascii?Q?cH6ntxIAep9qLzSrl70zisjLFDTFdX0wxuolVMVQZuPLX1U7JDHsRNoSBo8f?=
- =?us-ascii?Q?kng/DiSj88j1PeI0YnGWUlU+8Po3PXJReV/sgSsFPoHjeES2AvVks4ClQkNy?=
- =?us-ascii?Q?1KmeLq+rpgNV8ODJoRq+Nh/+zL0JisYjPa9ji/MzVwcDMrFUfLijR3bIzb4a?=
- =?us-ascii?Q?yFTzJQP5iSgKiCwslIKwwaa37eeBKQF5iZKEnlfOvnxntGkwbZ/FUHbuhtG0?=
- =?us-ascii?Q?r7tRxlC3mmS6K/m8m84AdRB1AAVE1PR8+qT2GqiQps0ID5DOISpM+5fIDNN4?=
- =?us-ascii?Q?mOykLCujC1FeI6NwPedz0JGcO+eUG795fjMdgMncgoE6Z8hlaxCW/Hb0oHHh?=
- =?us-ascii?Q?3DNVbEGC9K4ZCd8pU1Kjl6oQKmEDS99qMvIJ0Sl/jLgBkccxcX99oUj6Nqbx?=
- =?us-ascii?Q?tUAY9uvupBrIfCVp+pLBtZbi+wAG0gJyI01sMqKZeKdh2mvwiHRqmJkMF5g6?=
- =?us-ascii?Q?JvDJ0WWE9a7/OS0zg31FxJuLNYv1cr7RFOEwMZuACPvH1g2cA9yJrFo2+5fF?=
- =?us-ascii?Q?118mabnCusiHvXKxLAlvkDQZdmvoVStgLO5h4d3sgKzR1F3AZBRWT5CTa8Ug?=
- =?us-ascii?Q?RePXvvfRaILbQVNoPEnIvUSRPM5uS9DtbO7tfrA5ky4coS1MqbAcYEYC+T6F?=
- =?us-ascii?Q?1kSuLdWn7NupBsYCP6qsVBz0Q1Z+9j1caWNjBegUArNiFxwXlzHwhq+KMlYE?=
- =?us-ascii?Q?3UtKysQRtQ+A4NFMN1R3l4/V9V2FLpA0+QGldsxD+RHZVEnfq5aFYiijgt5O?=
- =?us-ascii?Q?xnLp0Mh4W5eNjkA1y7T2uWiPg3Mo97Iptv01u1G0KIFS+4hDqMTsM5JSgqoY?=
- =?us-ascii?Q?tRbkD8/k2M0+LuYZYq0w6BqVZvVbwfoq6CcjSmQtc6dhz83DCnipQYMJdlYO?=
- =?us-ascii?Q?IIn1Hvd7HdRzQyzh7Cc5KW2xvaspffrWCDnhVO5TvocA3s5QNrpanfm1sFua?=
- =?us-ascii?Q?B3wmFBZrHt2zH190fjGhB5SFA2WzkpnUKvJfpRB0/oLLTBxdldzGxDTQ31EY?=
- =?us-ascii?Q?3463eKvu7saaRQ+au6SNAtZDwqpPqD/ES4uSC7tYZvphKeahWOO+8u6YCUfT?=
- =?us-ascii?Q?MXBKoyOuDIwPeFYr2yb8cAdVpBsC03N6KtFOpy6MyUtYPOOU4B9Wra/SYwfk?=
- =?us-ascii?Q?i2F+ssVMA4gY7K9SUNE9nek3nH/Tre0PQ2pKJXyZFl2jeIddKuS01ESSXOHV?=
- =?us-ascii?Q?7ciFPUFjZ+IqcvLmcPGb/3KH9X7XTAcwN/RlZ8gqqeE6g2qrm77b2pcdpGey?=
- =?us-ascii?Q?0ruHiSPPe5TJfIx8ObFiK5g6u364qupUuFunLH/3Rlva/z98BKigiZ0FoAnT?=
- =?us-ascii?Q?wYLLrFw7XujiMQZrAcB4myssZV0kb5/03rQKZmHOpGP/3hRwJMCLvGhkCbNh?=
- =?us-ascii?Q?6ti5EaBEo5dykW/6BTUdq4YTAX16IulpE9bNEAGR9tkRBamKBDwvpvqiW/dQ?=
- =?us-ascii?Q?DhynIfNxu8+eAPWLPAPHqIrORbUgSiYelWiHKZUqFgzmNihU+sKryarV0Dfc?=
- =?us-ascii?Q?tmozPjjB0w=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 33d7c24b-7d44-4a32-ac0e-08df609ef3fa
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 02:46:32.5694
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S17tray3Pnq1tfeqLnqxE6o3u/d7eqxyH2oI4W5GjHU25plcMyhEJreh0gsOdo7SsPleR3YNzcEJKOny3ptFwQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8309
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-1-40097e38d7bc@gmail.com>
+References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Tony Lindgren <tony@atomide.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_184643_348113_229CDE16 
-X-CRM114-Status: GOOD (  17.46  )
-X-Spam-Score: -3.2 (---)
+X-CRM114-CacheID: sfid-20261222_193212_698501_77E0375D 
+X-CRM114-Status: GOOD (  30.26  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,72 +112,400 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	TVD_PH_BODY_ACCOUNTS_PRE,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AFE front ends offer S16_LE, S24_LE and S32_LE, at rates from 8 kHz
-to 384 kHz. The codec on the SoundWire back end may accept less: the
-SoundWire DAIs of the CS42L43 and the playback DAI of the CS35L56 only
-declare S16_LE and S24_LE, and the CS35L56 only declares 48 kHz.
-Nothing limits the front end to that.
+Disabling UART interrupts does not prevent a DMA completion callback
+from running. A TX callback can submit more data or enable THRI after
+shutdown has cleared IER, and an RX callback can submit a new transfer
+whose buffer is about to be freed.
 
-User space can therefore open S32_LE on such a board, and PipeWire
-picks it by default. The stream then starts without an error, but the
-left channel is distorted and the right channel is very quiet, on the
-speakers and on the jack. In the same way the speaker PCM accepts
-96 kHz and 192 kHz without an error.
+Mark DMA as shutting down under the port lock before releasing the
+port and check that state in the completion and submission paths.
+Account for completed TX before checking shutdown so suspend does not
+retransmit a completed block on resume. On suspend and live
+reconfiguration flush RX under the port lock before stopping DMA; on
+close or hangup discard pending RX and clear rx_running even if pause
+or status fails.
 
-Set dpcm_merged_format and dpcm_merged_rate on the front end links, so
-that the PCM only offers the formats and rates of the codecs on the
-connected back end. S32_LE is then refused on those boards. It should
-stay available where the codecs declare it, for example with the RT1320
-amplifiers, but that combination was not tested.
+Track inline DW DMA status completions by task so a locked caller
+accounts for them without recursive locking, even under PREEMPT_RT
+preemption. On OMAP clear IER2 even when discarding RX, and on
+MediaTek check the shutdown flag under the port lock before rearming.
+On hangup also shut down ports waiting for carrier and flush the line
+discipline after stopping RX.
 
-The rate merge has no effect on a back end whose codec declares
-SNDRV_PCM_RATE_KNOT and limits the rates with a constraint list, as the
-CS42L43 does. The PCM keeps the rates of the front end there.
-
-Tested on a board with one CS42L43 and four CS35L56, on a downstream
-kernel with the same front end formats and rates and the same machine
-driver logic. Before the change S32_LE is offered and plays as
-described above, and the speaker PCM offers 8 kHz to 384 kHz. After it
-the PCMs offer S16_LE and S24_LE only and S32_LE is refused, on both
-the speaker and the jack PCM, and the speaker PCM offers 48 kHz only.
-
-Fixes: 1113b44d452f ("ASoC: mediatek: mt8901: add SoundWire legacy machine driver")
-Signed-off-by: David Cemin <dcemin@nvidia.com>
+Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
+Fixes: 56dc5074cbec ("serial: 8250_dma: Rearm DMA Rx if more data is pending")
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v2:
-- also set dpcm_merged_rate, so that the rates are limited in the same
-  way as the formats (Trevor Wu)
-- commit message and subject updated, test results for the rates added
-- v1: https://lore.kernel.org/r/20261221234542.759762-1-dcemin@nvidia.com
+ drivers/tty/serial/8250/8250.h      | 21 ++++++++++++++
+ drivers/tty/serial/8250/8250_dma.c  | 55 ++++++++++++++++++++++++++++++-------
+ drivers/tty/serial/8250/8250_mtk.c  |  3 +-
+ drivers/tty/serial/8250/8250_omap.c | 34 +++++++++++++++++++----
+ drivers/tty/serial/8250/8250_port.c |  8 ++++++
+ drivers/tty/serial/serial_core.c    | 14 +++++++---
+ 6 files changed, 114 insertions(+), 21 deletions(-)
 
- sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-index 5b57c6bae878..612e63554367 100644
---- a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-+++ b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-@@ -197,6 +197,9 @@ static int create_FE_dailinks(struct snd_soc_card *card,
- 		link->num_platforms = 1;
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index c3fef712d42a..a41702db9701 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -11,6 +11,7 @@
+ #include <linux/serial_8250.h>
+ #include <linux/serial_core.h>
+ #include <linux/dmaengine.h>
++#include <linux/tty.h>
  
- 		link->dynamic   = 1; /* DPCM front end */
-+		/* only offer the formats and rates that the codecs on the back end accept */
-+		link->dpcm_merged_format = 1;
-+		link->dpcm_merged_rate = 1;
- 		link->nonatomic = 1; /* same as BE */
- 		link->trigger[0] = SND_SOC_DPCM_TRIGGER_POST;
- 		link->trigger[1] = SND_SOC_DPCM_TRIGGER_POST;
+ #include "../serial_mctrl_gpio.h"
+ 
+@@ -42,6 +43,7 @@ struct uart_8250_dma {
+ 
+ 	dma_cookie_t		rx_cookie;
+ 	dma_cookie_t		tx_cookie;
++	struct task_struct	*rx_query;
+ 
+ 	void			*rx_buf;
+ 
+@@ -51,8 +53,27 @@ struct uart_8250_dma {
+ 	unsigned char		tx_running;
+ 	unsigned char		tx_err;
+ 	unsigned char		rx_running;
++	/* Protected by the UART port lock. */
++	bool			shutting_down;
+ };
+ 
++/* Suspend and live port reconfiguration retain the receiving tty. */
++static inline bool serial8250_keep_rx(struct uart_port *port)
++{
++	struct tty_port *tport = &port->state->port;
++	struct tty_struct *tty = tty_port_tty_get(tport);
++	bool keep;
++
++	/* Final close drops the last user before invoking the driver shutdown. */
++	scoped_guard(spinlock_irqsave, &tport->lock)
++		keep = tport->count > 0;
++	keep = keep && tty && !test_bit(TTY_HUPPING, &tty->flags) &&
++	       !test_bit(TTY_HUPPED, &tty->flags);
++
++	tty_kref_put(tty);
++	return keep;
++}
++
+ struct old_serial_port {
+ 	unsigned int uart;
+ 	unsigned int baud_base;
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index ec4e69e5104e..0853f1fed038 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -31,14 +31,37 @@ static void __dma_tx_complete(void *param)
+ 	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+ 		uart_write_wakeup(&p->port);
+ 
++	if (dma->shutting_down)
++		goto out;
++
+ 	ret = serial8250_tx_dma(p);
+ 	if (ret || !dma->tx_running)
+ 		serial8250_set_THRI(p);
+ 
++out:
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+ 
+-static void __dma_rx_complete(struct uart_8250_port *p)
++/*
++ * Some controllers (notably classic DW DMA) can invoke the callback
++ * inline from tx_status(). The caller already owns the port lock and
++ * handles that completion. Another task must wait, even on the same
++ * CPU when the port lock is preemptible on PREEMPT_RT.
++ */
++static enum dma_status serial8250_rx_dma_status(struct uart_8250_port *p,
++					       struct dma_tx_state *state)
++{
++	struct uart_8250_dma *dma = p->dma;
++	enum dma_status status;
++
++	lockdep_assert_held_once(&p->port.lock);
++	WRITE_ONCE(dma->rx_query, current);
++	status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, state);
++	WRITE_ONCE(dma->rx_query, NULL);
++	return status;
++}
++
++static void __dma_rx_complete(struct uart_8250_port *p, bool flush)
+ {
+ 	struct uart_8250_dma	*dma = p->dma;
+ 	struct tty_port		*tty_port = &p->port.state->port;
+@@ -51,10 +74,15 @@ static void __dma_rx_complete(struct uart_8250_port *p)
+ 	 * could acquire port's lock and it might still be ongoing. Don't to
+ 	 * anything in such case.
+ 	 */
+-	dma_status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
++	dma_status = serial8250_rx_dma_status(p, &state);
+ 	if (dma_status == DMA_IN_PROGRESS)
+ 		return;
+ 
++	/* Only an explicit flush can consume a paused transfer at shutdown. */
++	if (dma->shutting_down && dma_status != DMA_COMPLETE &&
++	    !(flush && dma_status == DMA_PAUSED))
++		return;
++
+ 	count = dma->rx_size - state.residue;
+ 
+ 	copied = tty_insert_flip_string(tty_port, dma->rx_buf, count);
+@@ -71,15 +99,15 @@ static void dma_rx_complete(void *param)
+ 	struct uart_8250_dma *dma = p->dma;
+ 	unsigned long flags;
+ 
++	if (READ_ONCE(dma->rx_query) == current)
++		return;
++
+ 	uart_port_lock_irqsave(&p->port, &flags);
+ 	if (dma->rx_running)
+-		__dma_rx_complete(p);
++		__dma_rx_complete(p, false);
+ 
+-	/*
+-	 * Cannot be combined with the previous check because __dma_rx_complete()
+-	 * changes dma->rx_running.
+-	 */
+-	if (!dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
++	/* Deliver a completed block on suspend, but don't rearm the UART. */
++	if (!dma->shutting_down && !dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
+ 		p->dma->rx_dma(p);
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+@@ -96,6 +124,9 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	int i;
+ 	int ret;
+ 
++	if (dma->shutting_down)
++		return 0;
++
+ 	if (dma->tx_running) {
+ 		if (up->x_char) {
+ 			dmaengine_pause(dma->txchan);
+@@ -185,7 +216,7 @@ int serial8250_rx_dma(struct uart_8250_port *p)
+ 	struct uart_8250_dma		*dma = p->dma;
+ 	struct dma_async_tx_descriptor	*desc;
+ 
+-	if (dma->rx_running)
++	if (dma->shutting_down || dma->rx_running)
+ 		return 0;
+ 
+ 	serial8250_do_prepare_rx_dma(p);
+@@ -214,7 +245,9 @@ void serial8250_rx_dma_flush(struct uart_8250_port *p)
+ 		return;
+ 
+ 	dmaengine_pause(dma->rxchan);
+-	__dma_rx_complete(p);
++	__dma_rx_complete(p, true);
++	/* A terminated cookie may later report COMPLETE with no valid residue. */
++	dma->rx_running = 0;
+ 	dmaengine_terminate_async(dma->rxchan);
+ }
+ EXPORT_SYMBOL_GPL(serial8250_rx_dma_flush);
+@@ -311,6 +344,8 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 		goto err;
+ 	}
+ 
++	scoped_guard(uart_port_lock_irqsave, &p->port)
++		dma->shutting_down = false;
+ 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
+ 
+ 	return 0;
+diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
+index 3b6444f42221..c6809c02383d 100644
+--- a/drivers/tty/serial/8250/8250_mtk.c
++++ b/drivers/tty/serial/8250/8250_mtk.c
+@@ -129,7 +129,8 @@ static void mtk8250_dma_rx_complete(void *param)
+ 
+ 	tty_flip_buffer_push(tty_port);
+ 
+-	mtk8250_rx_dma(up);
++	if (!dma->shutting_down)
++		mtk8250_rx_dma(up);
+ 
+ 	uart_port_unlock_irqrestore(&up->port, flags);
+ }
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index 181916d964f9..a8f7b3751d35 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -767,12 +767,11 @@ static void omap_8250_shutdown(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 	struct omap8250_priv *priv = port->private_data;
++	bool keep_rx = serial8250_keep_rx(port);
+ 
+ 	guard(serial8250_rpm)(up);
+ 
+ 	flush_work(&priv->qos_work);
+-	if (up->dma)
+-		omap_8250_rx_dma_flush(up);
+ 
+ 	serial_out(up, UART_OMAP_WER, 0);
+ 	if (priv->habit & UART_HAS_EFR2)
+@@ -780,12 +779,25 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	scoped_guard(uart_port_lock_irq, port) {
++		if (up->dma) {
++			/* Prevent a completion from rearming RX after the flush. */
++			up->dma->shutting_down = true;
++			if (keep_rx)
++				omap_8250_rx_dma_flush(up);
++			else
++				up->dma->rx_running = 0;
++		}
+ 		up->ier = 0;
+ 		serial_out(up, UART_IER, 0);
+ 	}
+ 
+ 	disable_irq_nosync(port->irq);
+ 
++	/* Discarding RX bypasses the normal end-of-transfer unmask. */
++	if (priv->habit & UART_HAS_RHR_IT_DIS)
++		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
++			   ~UART_OMAP_IER2_RHR_IT_DIS);
++
+ 	serial8250_release_dma(up);
+ 	up->dma = NULL;
+ 
+@@ -963,6 +975,8 @@ static void __dma_rx_complete(void *param)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irqsave)(&p->port);
++	if (dma->shutting_down)
++		return;
+ 
+ 	/*
+ 	 * If the tx status is not DMA_COMPLETE, then this is a delayed
+@@ -1019,6 +1033,9 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&p->port.lock);
+ 
++	if (dma->shutting_down)
++		return 0;
++
+ 	if (priv->rx_dma_broken)
+ 		return -EINVAL;
+ 
+@@ -1088,14 +1105,19 @@ static void omap_8250_dma_tx_complete(void *param)
+ 
+ 	uart_xmit_advance(&p->port, dma->tx_size);
+ 
++	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
++		uart_write_wakeup(&p->port);
++
++	if (dma->shutting_down) {
++		priv->delayed_restore = 0;
++		return;
++	}
++
+ 	if (priv->delayed_restore) {
+ 		priv->delayed_restore = 0;
+ 		omap8250_restore_regs(p);
+ 	}
+ 
+-	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+-		uart_write_wakeup(&p->port);
+-
+ 	if (!kfifo_is_empty(&tport->xmit_fifo) && !uart_tx_stopped(&p->port)) {
+ 		int ret;
+ 
+@@ -1122,7 +1144,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
+ 	int skip_byte = -1;
+ 	int ret;
+ 
+-	if (dma->tx_running)
++	if (dma->shutting_down || dma->tx_running)
+ 		return 0;
+ 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
+ 
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 5647ea54d585..3aa7973abc83 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2424,6 +2424,7 @@ static int serial8250_startup(struct uart_port *port)
+ void serial8250_do_shutdown(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
++	bool keep_rx = serial8250_keep_rx(port);
+ 	u32 lcr;
+ 
+ 	serial8250_rpm_get(up);
+@@ -2433,6 +2434,13 @@ void serial8250_do_shutdown(struct uart_port *port)
+ 	 * Synchronize UART_IER access against the console.
+ 	 */
+ 	scoped_guard(uart_port_lock_irqsave, port) {
++		if (up->dma) {
++			up->dma->shutting_down = true;
++			if (keep_rx)
++				serial8250_rx_dma_flush(up);
++			else
++				up->dma->rx_running = 0;
++		}
+ 		up->ier = 0;
+ 		serial_port_out(port, UART_IER, 0);
+ 	}
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 0b588273f947..5b7895a5bb57 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/tty.h>
+ #include <linux/tty_flip.h>
++#include <linux/tty_ldisc.h>
+ #include <linux/slab.h>
+ #include <linux/sched/signal.h>
+ #include <linux/init.h>
+@@ -1878,11 +1879,14 @@ static void uart_hangup(struct tty_struct *tty)
+ 
+ 	pr_debug("uart_hangup(%d)\n", tty->index);
+ 
+-	guard(mutex)(&port->mutex);
+-	uport = uart_port_check(state);
+-	WARN(!uport, "hangup of detached port!\n");
++	scoped_guard(mutex, &port->mutex) {
++		uport = uart_port_check(state);
++		WARN(!uport, "hangup of detached port!\n");
++		/* An open waiting for carrier has started RX but is not active yet. */
++		scoped_guard(spinlock_irqsave, &port->lock)
++			if (!tty_port_active(port) && !port->blocked_open)
++				return;
+ 
+-	if (tty_port_active(port)) {
+ 		uart_flush_buffer(tty);
+ 		uart_shutdown(tty, state);
+ 		scoped_guard(spinlock_irqsave, &port->lock)
+@@ -1894,6 +1898,8 @@ static void uart_hangup(struct tty_struct *tty)
+ 		wake_up_interruptible(&port->open_wait);
+ 		wake_up_interruptible(&port->delta_msr_wait);
+ 	}
++	/* Discard RX queued after ldisc hangup. The tty lock excludes reopen. */
++	tty_ldisc_flush(tty);
+ }
+ 
+ /* uport == NULL if uart_port has already been removed */
 
-base-commit: 4d035c8bc1f893589a801a206c3821b3893e70f9
 -- 
-2.56.1
+2.53.0
 
 
