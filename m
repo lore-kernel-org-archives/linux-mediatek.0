@@ -2,107 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C0E606A682
-	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 17:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D62D606A31A
+	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 17:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=muDCwdE3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gei/i1zZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m5k/P0Q6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AWjHIHNJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=; b=muDCwdE3iEM0nSc9fjYGRyua69
-	96wjU6aaDs9xGOuLi1pdHwbpdeDBqqbIBY8gT4HziRpPR9wCoixi5wXZhf+hqD9OUl3r/6L8XB1Ar
-	G7THJFwqGPkXMZ1blJB2AiEWfbDxNwKWmBkRsthJQqubfvZBia+PCj3NWK7YIUOJTjdy4wQ0NmQfY
-	kwDgT/NU3leq3or7ReiijhTtLXM8fuNHcSFAmb7n1X/LO+NYp/H9KEeInel+CoL03x3typBTXNRA0
-	caJWAmeLkNzotr1x8sl1MI2BFK5yu830v9d6J0bSVmXYENBpGf8ROQ97YojpuVfaRpgmqF2zRvV7/
-	PUK5HzwA==;
+	bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=; b=m5k/P0Q6Krd1SbVQjnTBTw3CLD
+	maucwUvVNTev6OcdmeLMDcWPdM04fIhTcyhtpFBbeFbjJI4iuv/UNnCk8+hauVpQNQNEyk0xNb+Ta
+	YCFWdCJbeXshmDQLDazvTRfEFqb3VumlyuIXgm6/r7ebsFqli6XaODeUELn0dlcz1qYa39NJRhv7f
+	fCL9jaoq2YC2jIRE5RRDJQvVGzmLnrxsvWkFTc7NBeqY7FTe2nkXtmhQuk1UQZ6cGlDqA2vg1meEs
+	9HR1bJNvNCUE+0bc+bAOD07qs7tMS3DdvucJIizK36fuIG8h6T+N9ByoJh+nGf58DEiUSMGnRjgKh
+	ujW/4ZAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ2U-0000000Dtiy-1NGF;
-	Wed, 23 Dec 2026 17:22:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgQEO-0000000DwC5-0rYk;
+	Wed, 23 Dec 2026 17:34:28 +0000
+Received: from sender5-op-o10.zoho.com ([165.173.182.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ2T-0000000Dtih-0Gos
-	for linux-mediatek@lists.infradead.org;
-	Wed, 23 Dec 2026 17:22:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90DA84334B;
-	Wed, 23 Dec 2026 17:22:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798046528;
-	b=PkIkoPvpIEZGg8AGTFd1QYUuBu+DwQZ8S3DaFfitlOtHz+UetQjXfaVFyVnZxqjXJFyh
-	 /0QXOX2fjuMKqiHhBK3by4szSsGdSeEgiu9zSaqoYIVuM1ioagqf4loNmkLT/EaPIV4Qp
-	 yrFQsTnqx3hC4FOK/rVsGExnB5+WKuM8g8RvMzP+YtZUENEH4OoQ3JyTwJie8asTdfkwB
-	 kn6C9eEGMsoEKah4TWewjWIXIYe3rY+A+zJyfzQZ7PdH8GIxZJVdCNbTGN+ll4OQPY4eo
-	 liG48iVUQ08k/vke7UtIfnJ9dyZAO75/Sr3lfocA0BJkOX0D7Ob7nSbQbO0WEm/dpug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798046528;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	b=Ku8uMZK5qOzVgiyOu+l3SkETaJwPTQgITweTnEV3YiwQs+FrYVU/BsNOrsJq63UpfCHh
-	 fLZ8c5JnIPWKBGh1Yl8eovp1VjLbYeajT1rTn8LqqvBnmykxx6f6g0rKikimIEaNF4JCT
-	 eooeTgKVISZ871gwSKSIXNFM4OygWCvyqxFlZauLTGmR20M7WADLpvNE1gVEU9/96wvke
-	 ORDx5/3139emej9J4cWFAieE0N+m/548VoX2jr/lE58e3icTR13n6Dblu33bJa4q8FU2m
-	 FIrfzHJctkUxCCBESIsePs1zszrf2wwJiu32lwd6Spv1No6jZRdtpSgmjBu/Y5eL3Dg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA1DB1F000D9;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046528;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gei/i1zZ+AVeKiEjwBexaKJUsAglPPk44FOhhWMIGyJK12SNVVaz9GJ2y7YSDtNRM
-	 gRUK9Ux5OjW+VsS0BYHexZQX1csLoeHe+C/pk4DuMyM2Wv/WcnU4RJxDObIqoS26Hx
-	 tZdpIjnQtWZY4kJztT253ISBf4m5x0z0Bm1NjX1rb+CLFu62XTUc2d5yI9F3A1Djwl
-	 oqgqf9oPGQeXI5Erhv+2og0XIyGJ1XRf+W2C8WJsJQg1Uweut+djjN79mfj/RtNX5W
-	 xHSWHTaXq/ANhFPqE+7M4q+tCDof1RCpcfP946SnuUYFksWxOj+jG52sC5nq7gluaQ
-	 cfrBi6rBK7jRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 161D957091;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 11:22:07 -0600
-Subject: [PATCH mt76] wifi: mt76: mt7915: report lost frames of a station
- to mac80211
+	id 1xgQEL-0000000DwB7-0sZ9;
+	Wed, 23 Dec 2026 17:34:26 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1798047260; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UdMcHSPIfrO2hedFzxrfy2VK/Be/sP4y+umHVwL4KYYKHTlE4SaEM5oWuK648c80f9M2SMwLVQD41xpk+1kJ8584J5pO/W4t/m7Z4h9ji5/yZmbGgzRcINL5wfuiN4RfgSQzkOQPcZmyD0uvee846WBB9PYllSxc5Ku6c1RKVzI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798047260; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=; 
+	b=C10SpxdB+XAGiw8TmabZb5pKDvnJ1DuFJq+5q5oLzdw2ZqN95uXJEVGF4ssWP+48mfpE+EmH5h+/Okaz0mLPAfkW1HjJ6F3UbNBn+r6C7DqpNKfYrnM3PgimLlwWHUos9c10YS7lR8eH5+LJcFXGMjYDOLzD6ixhzzw+UN2E6LA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AWjHIHNJmm1zulHC+szRANxAEi5DbeOfSGWu6AE+YyuTs8YBNIVqKlkWotdGH2lTW250Q8vrHRBsgGH4WeLgXaWS3EUsCOUKvvD2qAnBhFjGUN8JJB9vIu6fxunm1vDelVS9NXIlm5RsmV3WH6gfvpeEXwQzf9rWx0u2dpPpJxA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WeZfnzrFnpvYuCk604nWScx225ElJ5armtpys3E9Ug4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798047258701959.529452920863;
+	Wed, 23 Dec 2026 09:34:18 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Chia-I Wu <olvaffe@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ venkat.yadlapati@yahoo.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
+Date: Wed, 23 Dec 2026 18:34:14 +0100
+Message-ID: <SEOyWQzgSl6zM_vb6aUIpw@collabora.com>
+In-Reply-To: <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
+References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+ <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+ <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-mt7915-report-lost-frames-v1-1-22fe48c6b5d9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAD4DLGsC/yXMQQrCMBCF4auUWTtgRm2MVykukjrRiG3KTFqE0
- rsbdfk/eN8KypJY4dKsILwkTXmsYXYN9A8/3hnTrTbQnlpDdMBwxKFYZ04oPGUp+MpaMIofWNF
- bE8yZHEfroBKTcEzvH99BvbVw/a86hyf35SvDtn0AHsxPvIYAAAA=
-X-Change-ID: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046526; l=5773;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=P29Hm1W3GUpW2HkY56O2//fi8DOjPryH4xljDTyTVfY=;
- b=3zCrqLGHhqfDnrbGEgp6+LUUPz9xtliHUoEEt9THwpBN9+FFtKimAiJUP6jo6xzOz8ZDiZ7gg
- Y5cQ2vSFNyxAZ0WzWuovODXSn9nG3Yacn3ONKJfemBsTpSLKrgB4CQ7
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_093425_303504_9220E9EA 
+X-CRM114-Status: GOOD (  32.05  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,166 +73,109 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+On Saturday, 19 December 2026 02:16:20 Central European Standard Time Chia-=
+I Wu wrote:
+> On Mon, Dec 14, 2026 at 4:31=E2=80=AFAM Nicolas Frattaroli
+> <nicolas.frattaroli@collabora.com> wrote:
+> >
+> > On Sunday, 13 December 2026 09:32:48 Central European Standard Time Ven=
+kat Yadlapati via B4 Relay wrote:
+> > > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > >
+> > > The nvmem device is registered with a size of 4 bytes, but its only c=
+ell,
+> > > the shader present mask, is at offset 0xd8 of the shared memory. The
+> > > nvmem core then refuses to read the cell with -ERANGE.
+> >
+> > I don't see how this worked for me but wouldn't work for you, so
+> > I'm pretty sure the difference here is that your DT is doing
+> > something differently.
+> >
+> > Plus, I don't see how you can get -ERANGE from a read from the
+> > nvmem cell. nvmem_reg_read and its children don't have it,
+> > and I don't see it in its parents either, e.g. nvmem_device_read.
+> >
+> > So please elaborate what's going on here, because currently this
+> > looks like a sensible-sounding but incorrect change.
+> I am seeing the same issue on v7.4-rc7. I think this is caused by
+>=20
+> commit ae35ac13e1a527e9daae791598cbb1c11e0026f9
+> Author: Sanman Pradhan <psanman@juniper.net>
+> Date:   Tue Dec 1 23:26:56 2026 +0000
+>=20
+>     nvmem: core: reject reads and writes beyond the device size
 
-A station that leaves without a deauthentication, as when it roams to an
-AP of another make or walks out of range, stays associated on mt7915
-until hostapd's inactivity timer ends, five minutes by default. All that
-time the AP sends to it at the lowest rates, each frame with all its
-retries.
+Then the fixes tag should point to that commit. Honestly that seems
+suspicious anyway, it changes the meaning of the device size. I
+specified it as meaning device size as in bytes accessible, not as
+in size of address space.
 
-mac80211 has a check for this: after 50 lost frames in a row, and a second
-without an ACK, it tells hostapd, which drops the station ("disconnected
-due to excessive missing ACKs"). On mt7915 it does not see the data
-frames. The driver gets the result of each MPDU in the TX free event, but
-only adds it to its own counters. mt7603 and mt7615 report it with
-ieee80211_tx_status_noskb().
+>=20
+>=20
+> >
+> > >
+> > > Make the nvmem device cover the shared memory, as its read callback
+> > > already expects.
+> > >
+> > > Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_pres=
+ent as nvmem cell")
+> > > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > > ---
+> > > The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem dev=
+ice,
+> > > so panthor's read of it fails with -ERANGE.
+> > >
+> > > Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+> > >
+> > > I used an LLM-based coding assistant to help write and split this pat=
+ch.
+> > > I reviewed every change and tested it on the OnePlus Pad.
+> > > ---
+> > >  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >
+> > > diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/p=
+mdomain/mediatek/mtk-mfg-pmdomain.c
+> > > index a52e71b3912a..e6e4be81016c 100644
+> > > --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > > +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > > @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk=
+_mfg *mfg)
+> > >       config.dev =3D dev;
+> > >       config.read_only =3D true;
+> > >       config.priv =3D mfg;
+> > > -     config.size =3D 4;
+> > > +     config.size =3D mfg->shared_mem_size;
+> > >       config.word_size =3D 4;
+> > >
+> > >       nvdev =3D devm_nvmem_register(dev, &config);
+> > >
+> > > ---
+> > > base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> > > change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+> > >
+> > > Best regards,
+> > > --
+> > > Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > >
+> > >
+> > >
+> >
+> >
+> >
+> >
+> >
+>=20
 
-Do the same from the TX free event: one status for each station in the
-event, with an ACK if any of its MPDUs was acknowledged. A failed
-aggregate then counts as one lost frame and not as many.
 
-mac80211 leaves sleeping stations out of the check, but it does not know
-which stations sleep on mt7915: the firmware buffers for them and tells
-only the driver. So do not report what a sleeping station did not
-acknowledge.
-
-With WED the driver does not see the result of the offloaded frames, so
-nothing changes there.
-
-Tested on an OpenWrt One (MT7981, WED off) with Linux 6.18 and mt76
-2026-10-28 as in OpenWrt, with stations that roam to another AP without a
-deauthentication. They are now dropped 5 to 16 seconds after they came,
-on 2.4 GHz and on 5 GHz. Before, they stayed for five minutes. No station
-that was present was dropped. No station slept while it lost frames during
-the test, so the check for sleeping stations has not been exercised. On
-this tree the patch is compile-tested only.
-
-This patch and message were written with Claude, an AI coding assistant.
-
-Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-mt7996 has the same gap: its TX free handler counts the failed MPDUs and
-does not report them, and the firmware's power-save state does not reach
-mac80211 (https://github.com/openwrt/mt76/issues/1196). I have no such
-hardware to test on, so this patch leaves it alone.
----
- drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 47 ++++++++++++++++++++++---
- 1 file changed, 42 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-index e9b1704d12897..89c02b0f977b9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-@@ -866,6 +866,30 @@ mt7915_mac_tx_free_done(struct mt7915_dev *dev,
- 	}
- }
- 
-+/* mac80211 tells hostapd to drop a station that has gone away once enough
-+ * frames in a row were lost. Feed it one status per station and event. It
-+ * does not know which stations sleep (the firmware buffers for them), so
-+ * leave out what a sleeping station did not acknowledge.
-+ */
-+static void
-+mt7915_mac_report_ack(struct mt7915_dev *dev, struct ieee80211_sta *sta,
-+		      struct mt76_wcid *wcid, bool acked)
-+{
-+	struct ieee80211_tx_info info = {};
-+
-+	if (!acked && test_bit(MT_WCID_FLAG_PS, &wcid->flags))
-+		return;
-+
-+	info.status.rates[0].idx = -1;
-+	if (acked)
-+		info.flags |= IEEE80211_TX_STAT_ACK;
-+
-+	spin_lock_bh(&dev->mt76.rx_lock);
-+	ieee80211_tx_status_noskb(mt76_phy_hw(&dev->mt76, wcid->phy_idx), sta,
-+				  &info);
-+	spin_unlock_bh(&dev->mt76.rx_lock);
-+}
-+
- static void
- mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- {
-@@ -876,6 +900,7 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 	struct ieee80211_sta *sta = NULL;
- 	struct mt76_wcid *wcid = NULL;
- 	LIST_HEAD(free_list);
-+	bool acked = false, lost = false;
- 	void *end = data + len;
- 	bool v3, wake = false;
- 	u16 total, count = 0;
-@@ -903,6 +928,11 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 			struct mt7915_sta *msta;
- 			u16 idx;
- 
-+			if (sta && (acked || lost))
-+				mt7915_mac_report_ack(dev, sta, wcid, acked);
-+			acked = false;
-+			lost = false;
-+
- 			idx = FIELD_GET(MT_TX_FREE_WLAN_ID, info);
- 			wcid = mt76_wcid_ptr(dev, idx);
- 			sta = wcid_to_sta(wcid);
-@@ -915,18 +945,22 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 
- 		if (!mtk_wed_device_active(&mdev->mmio.wed) && wcid) {
--			u32 tx_retries = 0, tx_failed = 0, count;
-+			u32 tx_retries = 0, tx_failed = 0, count, stat;
- 
- 			if (v3 && (info & MT_TX_FREE_MPDU_HEADER_V3)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT_V3, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT_V3, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT_V3, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			} else if (!v3 && (info & MT_TX_FREE_MPDU_HEADER)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			}
- 			wcid->stats.tx_retries += tx_retries;
- 			wcid->stats.tx_failed += tx_failed;
-@@ -952,6 +986,9 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 	}
- 
-+	if (sta && (acked || lost))
-+		mt7915_mac_report_ack(dev, sta, wcid, acked);
-+
- 	mt7915_mac_tx_free_done(dev, &free_list, wake);
- }
- 
-
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
 
 
 
