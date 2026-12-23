@@ -2,109 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BA4606A31A
-	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 00:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B715A606A333
+	for <linux-mediatek@archiver.kernel.org>; Wed, 23 Dec 2026 00:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1/Bg65Sk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0CpovBt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NOFGTy/k;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:To:In-Reply-To:References:Message-Id:Content-Type:
-	MIME-Version:Subject:Date:From:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=; b=1/Bg65SkhEsWf5SU0GMzd+/f0g
-	jatCfstL5CiuJvgePMYPzFYAwGig2cmBaHQLWpirWsO5PkBGMX/5BSrRLW+hoK2xCB9eshQsU1r6b
-	xfql9mnz0FFkC/7gTimt99Cdfbcla2Z2Ms1GIH5mvi5gC2Yq8ux3G1+FqkOwPbMGq9NvuNTzjQz9j
-	dx7OaH66Dw2CfYyUu0Cz6DmXxsyxSnebkoTLnErI1uaGPmLxzAVqaoJ6S40v6D8lxePFhTafJ/Nr8
-	1TS6gqgF9zZDaFjZSaOxyd3GuOrGIArjBogk49c6/puY7gZm/DAYA7C/Ys5khaOpQiZUsP5rWE1iJ
-	ESglc0rg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=; b=NOFGTy/knbQDWp
+	ibCuUTrEC9NuWt+e1y1wZEx6o8JrOgH/XQZf4Hjg61zod0EkOUcJG4+vNFkPSXuMp51ELPmqWFwXm
+	8BL67ze4383bI+X2U8Atvmg0NdSO4bvpdDdx6nSjcOqoqYRgAdZDdBy1646Gr75Dm9P13HIJohy44
+	Z2aKsNtYV8b4DzbbpnxcPtXDaZGRN4KQYwpydNUbULJjEUilQsCqan58oYtjDtcNsWYDVwpGs8GR3
+	7ko9QlV3dPQOBIeHPdm4717fQr6jGJl/Xhkkbf0XruX5m3ppXLVG64uU4eQS9nSP4wNIhyycPNXLo
+	AHQUPZii4yAxzx8fJyaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAJi-0000000BsG2-3ho2;
-	Wed, 23 Dec 2026 00:34:54 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xgAXR-0000000BtTC-1KLk;
+	Wed, 23 Dec 2026 00:49:05 +0000
+Received: from mail-m128162.netease.com ([103.209.128.162])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAJB-0000000BriN-167f;
-	Wed, 23 Dec 2026 00:34:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5FDF61499;
-	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797986058;
-	b=AmTl5hjgTeytb5iqwOfJeAHrHMvLmAuYfHiSJVLKKEWqs7j+jP6ZSujdnvB5PLh3nsBY
-	 Mr9xJYbIOmYVMYSX9HHPc8z78IkWgqGPJykmChYof2Sq9bRaWwjmPYXhiIVKpCTSV1J0L
-	 UpBUWWw2gzeqS9sWPKCruMA3fta0C9JP1520ohYEbWr0MiX4M6mveGNkq1ZzDeqx7aX34
-	 m3gboOFmyLVYR+VQKXtbSE9YSNnRANENzJi5n2E9/CxshyjAg9RGYd+CopCGNXGcf8E+E
-	 Q8XPQISXBAvonZljCPoPu8teE1vrBGI1E9hvWPnL6XQeTxYVhT8rdB534oKbTCmxT4w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797986058;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=;
-	b=PnfiezMcnO1VRAyFHldWKglG7o32ljU8HvWEbbRul0GZiBw//gn/tEHFcV9cydKa4mlr
-	 UNDSclKTtap7B6bbr3Ei/4zNfj5R4wCvTHWITgcb1eRy7oT7M+rh+mBIDgFQ1MQadFZKd
-	 XRbB+liG9DSxGBjt56W6d7sltFcwxXZpFDyqFM9WxVvJXNv0Oqp+55lKKOR816mE3YA0z
-	 tAKxvdO4+Aw3DYwPA+UGBLwIoK8eF18Q0bbL7y7CS1yKU8AVGlHM3//hV3HPMjoQwW8YJ
-	 BqQ26Xw5Sq0ABl6m/ifPI8FCiA6z3EmPhK3mZlGgIHmVxiVwqLEEsqkYGbS7XZhMXnA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A636E1F000DD;
-	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986058;
-	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d0CpovBttVp5Gf5Vp66AWL0DKKZNEpn3tCVUN6uMh1iATLCCMTGYUNZcoXQxudmQh
-	 AOa8h1bBxCFdTldRW2dnWOLjlWwY38ItYUrRwpEN//d9Ll+Xh14eqJlrS5T2umMkWC
-	 QwLGmy73K2NVT7KAhp+x1PLmknXxpViN9Iw6gPLmRq4LfqHGo/+8YLYz6vTYGSW/mR
-	 sQkp8nqnE0f6PVWreeYysQHw1dRQZMWmfUrUHHb88UUSNTdxd/dUhVnk6gZjDxLGtd
-	 tfYpbPb+q6VD46OREO69LUvLT80RHht+hMXYz3S0aVhofHswxujZzabmv1JSYPuX+8
-	 Xa+e9Mus7xB5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33A9F56C7F;
-	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 00:34:12 +0000
-Subject: [PATCH net v3 3/8] net: ethernet: mtk_eth_soc: disable clocks on
- MT7628 reset failure
+	id 1xgAXO-0000000BtSk-0CMn;
+	Wed, 23 Dec 2026 00:49:03 +0000
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
+	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
+Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
+Date: Wed, 23 Dec 2026 08:48:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mtk-eth-resource-fixes-v3-3-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=1877;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=RbMbUWAZPOMB3C7bfCByLgAJD6Ko1AidSa7Qib/FfN8=;
- b=AT7QycrBIY52/oqzFNTYwnZxgl/z5Q8/CflorCg8+hnruOvFNX8+9uaBKJ3P3b7m4VyJ5Y9WN
- 3aMVAIeOvMRBPAsCc5JBok/yy6/nu+Zj4G996zw8kyNS2Tff+h3Wm5K
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
+ eballetb@redhat.com, echanude@redhat.com
+Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
+ ufshcd_pltfrm_init()
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+ Pedro Sousa <pedrom.sousa@synopsys.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
+ Chaotian Jing <chaotian.jing@mediatek.com>,
+ Stanley Jhu <chu.stanley@gmail.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	tNT01VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_164902_368693_C7E640B2 
+X-CRM114-Status: GOOD (  18.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,69 +95,204 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
-Cc: Stefan Roese <sr@denx.de>, =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>, linux-mediatek@lists.infradead.org, John Crispin <john@phrozen.org>, bpf@vger.kernel.org, Michael Lee <igvtee@gmail.com>, Piotr Kubik <piotr@kubik.pl>, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
+> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
+> request optional behavior from the common platform code without
+> affecting the other users of the helper.
+> 
+> No flags are defined yet, so all callers pass 0. No functional change.
+> 
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> ---
+>   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
+>   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
+>   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
+>   drivers/ufs/host/ufs-exynos.c         | 2 +-
+>   drivers/ufs/host/ufs-hisi.c           | 2 +-
+>   drivers/ufs/host/ufs-mediatek.c       | 2 +-
+>   drivers/ufs/host/ufs-qcom.c           | 2 +-
+>   drivers/ufs/host/ufs-renesas.c        | 2 +-
+>   drivers/ufs/host/ufs-rockchip.c       | 2 +-
 
-If device_reset() fails during probe, mtk_hw_init() drops the
-runtime PM reference but leaves the clocks enabled. Probe skips
-mtk_hw_deinit() when initialization fails.
+Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
 
-Unwind the clocks on this path and clear MTK_HW_INIT when undoing
-initialization. mtk_clk_enable() unwinds its own partial failure.
-Leave clocks and runtime PM alone during a running device reset.
-
-This came up during independent review of the MT7620 RFC. OpenAI
-Codex (GPT-6) helped isolate the failure path and prepare the fix.
-
-With stubbed PM and clock operations I injected clock enable and
-reset errors into the probe path. I also checked that a failed
-runtime reset keeps the original resources. I did not test these
-errors on MT7628 hardware or run kernel selftests.
-
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 8880416632ec..cb237372aef1 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -4200,7 +4200,7 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
- 		ret = device_reset(eth->dev);
- 		if (ret) {
- 			dev_err(eth->dev, "MAC reset failed!\n");
--			goto err_disable_pm;
-+			goto err_disable_clks;
- 		}
- 
- 		/* set interrupt delays based on current Net DIM sample */
-@@ -4358,8 +4358,12 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
- 
- 	return 0;
- 
-+err_disable_clks:
-+	if (!reset)
-+		mtk_clk_disable(eth);
- err_disable_pm:
- 	if (!reset) {
-+		clear_bit(MTK_HW_INIT, &eth->state);
- 		pm_runtime_put_sync(eth->dev);
- 		pm_runtime_disable(eth->dev);
- 	}
-
--- 
-2.53.0
-
+>   drivers/ufs/host/ufs-sprd.c           | 2 +-
+>   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
+>   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
+>   12 files changed, 15 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
+> index 3ef62acb04fa..f6a19a5d7f14 100644
+> --- a/drivers/ufs/host/cdns-pltfrm.c
+> +++ b/drivers/ufs/host/cdns-pltfrm.c
+> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
+>   	vops = (struct ufs_hba_variant_ops *)of_id->data;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> index 454ac88c357d..5ac1bc8ee7ce 100644
+> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
+>   	vops = (struct ufs_hba_variant_ops *)of_id->data;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+> index d9dc6716257d..03f5ded60d3e 100644
+> --- a/drivers/ufs/host/ufs-amd-versal2.c
+> +++ b/drivers/ufs/host/ufs-amd-versal2.c
+> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
+>   	int ret;
+>   
+>   	/* Perform generic probe */
+> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
+> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
+>   	if (ret)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
+>   
+> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+> index 265e01467a9b..c96ebf12c218 100644
+> --- a/drivers/ufs/host/ufs-exynos.c
+> +++ b/drivers/ufs/host/ufs-exynos.c
+> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
+>   	if (drv_data && drv_data->vops)
+>   		vops = drv_data->vops;
+>   
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
+> index 5217e2e294f8..8537602a594a 100644
+> --- a/drivers/ufs/host/ufs-hisi.c
+> +++ b/drivers/ufs/host/ufs-hisi.c
+> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
+>   
+>   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
+>   
+> -	return ufshcd_pltfrm_init(pdev, of_id->data);
+> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
+>   }
+>   
+>   static void ufs_hisi_remove(struct platform_device *pdev)
+> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+> index 1a25fa0814d1..af3d61ae858d 100644
+> --- a/drivers/ufs/host/ufs-mediatek.c
+> +++ b/drivers/ufs/host/ufs-mediatek.c
+> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
+>   
+>   skip_phy:
+>   	/* perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
+> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
+>   	if (err) {
+>   		dev_err(dev, "probe failed %d\n", err);
+>   		goto out;
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 059be29f32c6..9e7785cffb76 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
+>   		vops = &ufs_hba_qcom_vops;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
+>   
+> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
+> index e418c5878038..4267202185d8 100644
+> --- a/drivers/ufs/host/ufs-renesas.c
+> +++ b/drivers/ufs/host/ufs-renesas.c
+> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
+>   
+>   static int ufs_renesas_probe(struct platform_device *pdev)
+>   {
+> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
+> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
+>   }
+>   
+>   static void ufs_renesas_remove(struct platform_device *pdev)
+> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
+> index a97d1523f016..20336d9a8d1f 100644
+> --- a/drivers/ufs/host/ufs-rockchip.c
+> +++ b/drivers/ufs/host/ufs-rockchip.c
+> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
+>   	if (!vops)
+>   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
+>   
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
+>   
+> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
+> index c812eb3e6b11..4ccba216fb03 100644
+> --- a/drivers/ufs/host/ufs-sprd.c
+> +++ b/drivers/ufs/host/ufs-sprd.c
+> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
+>   	const struct of_device_id *of_id;
+>   
+>   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
+> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
+> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
+> index c238f6073ad0..f8b2d64b6b4b 100644
+> --- a/drivers/ufs/host/ufshcd-pltfrm.c
+> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
+> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
+>    * ufshcd_pltfrm_init - probe routine of the driver
+>    * @pdev: pointer to Platform device handle
+>    * @vops: pointer to variant ops
+> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
+>    *
+>    * Return: 0 on success, non-zero value on failure.
+>    */
+>   int ufshcd_pltfrm_init(struct platform_device *pdev,
+> -		       const struct ufs_hba_variant_ops *vops)
+> +		       const struct ufs_hba_variant_ops *vops,
+> +		       unsigned int flags)
+>   {
+>   	struct ufs_hba *hba;
+>   	void __iomem *mmio_base;
+> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
+> index 0a18a8aed94d..0dc48c8d89d5 100644
+> --- a/drivers/ufs/host/ufshcd-pltfrm.h
+> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
+> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
+>   void ufshcd_init_host_params(struct ufs_host_params *host_params);
+>   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
+>   int ufshcd_pltfrm_init(struct platform_device *pdev,
+> -		       const struct ufs_hba_variant_ops *vops);
+> +		       const struct ufs_hba_variant_ops *vops,
+> +		       unsigned int flags);
+>   void ufshcd_pltfrm_remove(struct platform_device *pdev);
+>   int ufshcd_populate_vreg(struct device *dev, const char *name,
+>   			 struct ufs_vreg **out_vreg, bool skip_current);
+> 
 
 
