@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A80C606A326
-	for <linux-mediatek@archiver.kernel.org>; Thu, 24 Dec 2026 10:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53296606A31F
+	for <linux-mediatek@archiver.kernel.org>; Thu, 24 Dec 2026 10:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Do7jqBFK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by0hiqrV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DmGSRmVB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzh8VUI0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9reJyBvkpVfz/n7M6B0EZWnddnm4VtmWzW04cze+quY=; b=Do7jqBFKHr+pZ2gLOJep8elNU7
-	eQUkaGHBbPcdEHtvqE1MWwGROIORWWLgyUqklCwXTOUfAZatC5vXDwZIhsSryu4VHlQQSVQ2XtSre
-	l0vrTJdPUQdiyy+FYY9EKpKTE47OrWO+aW85iFPoMMD4LaYqcKS1GgRsu03J/E2y+nhVY5aFFG67y
-	5sApoh6Na4xg4YqrcEGrWc5LucrXXF0lrqznUGnA5BZtGrW69ckXeJAAwdMg3wNseAyiZDGxqXHp7
-	RgwtCtQ5GUvn5l9s0ljls5sWJomT/5QebqhQxqjEbbl55vctHAZbozlQueLb4DrlbkGFKpsUcEGcb
-	W64z61tw==;
+	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=; b=DmGSRmVBoKo5MQ+rlYEb3gsemf
+	tR8zMSvG3JBFNUX75RWbUY/83StOGSGWCwJtiQXo4wGmzCSlTTizuO1yZad0TryvBeK2dosYE6em4
+	lp5Mmuh277WPoe4DrhighV9EkSVQdMFQ8A7msl5pG09+G4lVU8P4ffyrdOkUE/Yuwc+BE4TX3R2+u
+	NooBPaqL6KroGdLvx0tN8BYDMKdj6KkhmEuNo/bshmxaJQ3hT9G2CNtWUULibr0KO3rG+fAGt9Vfm
+	1+QBfczK4pDaENznIlkIphkX5sbSL3Ig9wcvV0LYsIYmXdbxppkxrpWkouPc9WPPg2mjbjUl//DRD
+	i7qcLeMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggQV-0000000Ew0M-1Szs;
-	Thu, 24 Dec 2026 10:52:03 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xggSo-0000000EwCc-3zCi;
+	Thu, 24 Dec 2026 10:54:26 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggQU-0000000Evzi-0r4B;
-	Thu, 24 Dec 2026 10:52:02 +0000
+	id 1xggSn-0000000EwCO-3LSr;
+	Thu, 24 Dec 2026 10:54:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 581DB61CD3;
-	Thu, 24 Dec 2026 10:52:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782EA1F000DC;
-	Thu, 24 Dec 2026 10:52:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2463344244;
+	Thu, 24 Dec 2026 10:54:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2760F1F000D9;
+	Thu, 24 Dec 2026 10:54:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109521;
-	bh=9reJyBvkpVfz/n7M6B0EZWnddnm4VtmWzW04cze+quY=;
+	s=k20260515; t=1798109665;
+	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=by0hiqrVjzXPtXVCfDgrcl24FKknDq6FWtl6CrwKKo2ZD5Zbel3sICggodX4AtvsE
-	 rKZqAD9zhfuPHdabcSj/PwTTr7phlrGwnHZc2mNdUicyY12JKI7EVZqV1AEUcLS0O4
-	 wuCn76fM1kbKHw8JoHQSnCmYwLz/ON7iVp6CuArADi9E/cR32bJM+EPh5+CpWtQz8h
-	 G0YKOGh7simAVARHq1Xm6t4FQa3mw4AlJf5/EayLpcAc6TAKeuhqkYO248X5/yp0KC
-	 BL74tK832iiu3+Gz1NXAET7m3cmOtkiJ3TX31TEzMjkJrma6NsHq61C28v1DRihNZ5
-	 vYLSK17krtj2g==
-Date: Thu, 24 Dec 2026 11:51:58 +0100
+	b=Gzh8VUI0nOQK16lPe2f+XOFP7r8oqyag7Ito0wMcxnz69/HlHri8fNy9u/Jp3RiUf
+	 QvSLONzuncKGfB/kg4CMlN0DHF+KxrVDoiuG2y4eWnTdLwAVcwZAJVpOu2XP+MkAcU
+	 omdFktV/oYQlNvu6Qvj5xxzDc/IQTzpvHAiOEum8KDnBGvEaEex2oSjYZ8jrwRyy+H
+	 syGDPjgLPthdneKzmu0WEHAp99N7+n5gemcwHxJegeIbvpuxIORC/JAkjQfhmVxebF
+	 oHvx6nlBda76+oFGU+0A5VMzhPW6kJaGxwFrwDVHec9WkXzrvaX0wANCuC5QL5n2jC
+	 Xq+wPhol30Z/A==
+Date: Thu, 24 Dec 2026 11:54:21 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Akari Tsuyukusa <akkun11.open@gmail.com>
 Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
@@ -59,7 +59,7 @@ Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
 Subject: Re: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629
  compatible
-Message-ID: <20261224-certain-parrot-of-courage-aa7eef@quoll>
+Message-ID: <20261224-striped-futuristic-ocelot-cfb620@quoll>
 References: <20261223095529.953352-1-akkun11.open@gmail.com>
  <20261223095529.953352-2-akkun11.open@gmail.com>
 X-Archived-By: <archiver.kernel.org>
@@ -91,9 +91,8 @@ On Wed, Dec 23, 2026 at 06:55:28PM +0900, Akari Tsuyukusa wrote:
 > As a result, `mediatek,mt7629-wdt` is no longer compatible with
 > `mediatek,mt6589-wdt`.
 
-There is some mess around this, multiple conflicting patches from more
-than one person.
-
+This is so not true... at least according to above commit, which clearly
+states they are compatible.
 
 Best regards,
 Krzysztof
