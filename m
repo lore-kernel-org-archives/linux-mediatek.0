@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77D5606A31F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 24 Dec 2026 18:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA13F606A31F
+	for <linux-mediatek@archiver.kernel.org>; Thu, 24 Dec 2026 18:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1iIeW34K;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELjsCvy+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K0QYuoRw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vrEZsrR4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:Subject:References:Cc:To:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=; b=1iIeW34Kw3pQK0
-	fyuOVuzzWadBeCMaPgMynVJTvlJ8QizsHp8kykepC8rwZ4u4wVMOb5N7efVlmV6rgpjYpYnw9PDDf
-	2ZUYmo0aWvGBySi5qeWP0FQFLa9BVIE4N2nsLbJwo1GBkFw5YIVCxVhBeOSn+SEyVwY7hhP0L8rSX
-	u73UzvSDNiSWCH57aBzX7YscJMvdhOWZVFUbdBtfcHBBuQClggRY93IHTQILmGnphn7DxcIZ4v0XI
-	D94Gt8wVR9ldfMGNEFUg8BvVgJnN2zNfSHwNiNFtR2ZkhxIg4g+0DoK5yw9T+iwcX8tob+xSS519P
-	CYz5p4b7Tr57FFpuE/8w==;
+	List-Owner; bh=kReCUXe0Imny7MOttAlQ8xzUnCGy9ldymfzQU0Hoyaw=; b=K0QYuoRwlYAqbI
+	n620N/RQoql4a0Q41qJLHfK/bB6JO2lmNMWpb+rCQoRRdaQZFuESXD8dahlYRoSi+KCKm/llm31qx
+	9GVUSyY2fSMMxPkonjiyLz3hLNlfmkj95r7+kNWEFlWKoYRjN+l6Uv0BWDFo1Hi1OB05XAnVL1YJo
+	4VD2m3JQjZ/uW4aknVZAzsXhzCf4ZOuBRkOdNPtuSsOdYbP/DjL05kQNsljOKh/e0AHcO/caxqk3D
+	PrBEEO/yCTPpSh6ggJG5/+ZlKjdLY+G5rNo6D7BeGIV8xKxlwJLJUgS7hdkGmifRLc6JhqKEnw+cK
+	KnemN+Tj+wObxCzvQypA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgnbk-0000000Fbma-3eWu;
-	Thu, 24 Dec 2026 18:32:08 +0000
-Received: from mail-oo2-x09.google.com ([2607:f8b0:4864:31::9])
+	id 1xgng5-0000000FcAG-0y0o;
+	Thu, 24 Dec 2026 18:36:37 +0000
+Received: from mail-oo2-x0b.google.com ([2607:f8b0:4864:31::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgnbi-0000000Fblp-02TK
+	id 1xgng2-0000000Fc99-1oSJ
 	for linux-mediatek@lists.infradead.org;
-	Thu, 24 Dec 2026 18:32:07 +0000
-Received: by mail-oo2-x09.google.com with SMTP id 46e09a7af769-866c38f15cbso50357a34.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 10:32:05 -0800 (PST)
+	Thu, 24 Dec 2026 18:36:36 +0000
+Received: by mail-oo2-x0b.google.com with SMTP id 46e09a7af769-8667f7cff71so1201347a34.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 10:36:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798137125; x=1798741925; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798137393; x=1798742193; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=;
-        b=ELjsCvy+uqjShM3DVM87Djibm/jAWneCQEiuuddDNfAmqDnaTrHIBRMjvymZSxi74L
-         aR+lSc5Kpk7npQQ2Rq81fthHMY3MTzXrK9Jfy0hwOeR6WoW37+gWbHof1uJNGI04xMp+
-         7Hoh07vQ2HrBM4RoD7NVmKm1aPeL1vPOfhrBW0xjTwnx+OBWPc6wJ5nMVtH0dZpDp7H9
-         qZuZy6F2ld9Eat1xwNB2jNh+Ohbq9igdHYRscKTBsFtLUc8exjZHtPxm9FBbk/YfXUmb
-         csnnTH004cVBL0CTC317FlLWGhcK2c+f2M+oBFJA0Ad6cFNf66eVl3lb3Hym0+spvjj/
-         hPUw==
+        bh=kReCUXe0Imny7MOttAlQ8xzUnCGy9ldymfzQU0Hoyaw=;
+        b=vrEZsrR41PjtjH2iM0Ab1tJ0WhQmYJdnP1mxZk4t0wR1c2IG9nlctn6SeZ+3Sf3zHh
+         ZCNk9/RD6s7gAOTnWn2Dtmib9SKHCrcBARtKGqg+X2gPc0JBWCbAZ2Ovtj3bQNn2iw9Z
+         7EE9WOsizOVa9HPwC83hFkS9C7sDPyAbPRMI0jkrvMAax0H6gx9ZUQRYJB4zipixUn4M
+         RtQLdm2uwkn6YLfWsfzNkJ9k2qzqgkx3FkljdGnTPZdBYoZecrUtenG5zxHEC2xg9yfb
+         lL6Av9EmjwEfFC8DaLQOtlYkcR7mqYVxN4xc9jmG+TI/T4FSYmtIyw9ezwtrZHunfXX5
+         XYrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798137125; x=1798741925;
+        d=1e100.net; s=20260707; t=1798137393; x=1798742193;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=;
-        b=iZBj6+WcACXO593EisXm2nkyyib/kL6yI3GSbGl7g3EcT2SGKdiI5jW8GEqKOuxtxO
-         mgBvAMKFaUvMrwoAaR8nYkJD1tGP6Jk3iDXJCIJutKTyw6JQR9PjOu0hH3wIFhbsrKp+
-         bw2XlAT6spWCcqgEQnv8g9c5qwRcCzSG+rn53rd3Eeq6Mp0nqAVyfhcUb/hgYtQmzaMQ
-         9UFbuaJrM+7S9irmDAbEXBZ07gZxxPfNunf+XQs5Plooj8imtdJUOq7oYoF+sn6ab208
-         EUvHn2+C2sEgoj0IzSaWsIR1cDhnwTRz7elm/Q7+nlJO2LGsr0ZPFOxd+zO9yrWwocCL
-         MKGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiTyJm2RLidLqJq6pM1KTaalYkyGeeNlMEpZ8CXGV5mtNDgXe8Jo4p/auqDdp5a686ZJG3KueD7NNt3lr8VQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGJgZPoR+haw8jvONgbX5n71W1oGQ0wV0Yr9yDdOLER2X3oe5PK
-	hSe9wJiT8KpyIhyX6whJebJhMR3ohdlxFtX7S3/eyjBaXhvBCigWQUw3
-X-Gm-Gg: AZFdTZfXUqiO4Wa2i5zH3UFDRFjQt9q0PUOtkESRKVuwGuIObVpM9ZQI+GjLxIss414
-	NyLgdA/3B8E1V7LYnjbKADvS2wwd/hgXOCEsPXVnboJyMuPAe7Q/LlKA92hOYQj0MHloSaQSDYS
-	gbhZ5IIuw/WBpo0HjEn3UujKyhaAsC1hyPtslctTm6DDnWA9lnKxI+92nT+DpbiqvfmHtUpVd7J
-	o1UDU1r7s1Rw666dQBtmlLM+4f0IOxCxSWuekZ1Or+02NiqZ6R/MYOhBiiJMxW59F/vYPJ9T/Ar
-	tTCZ5V2FUjgte5mGpKPMqgbFDqBbD40VYBSwYA+PkE1JSwzQrO32+n8W0B1XpC44aF4/7EqsN/S
-	xvkRP0dtG/rIxmyn7aQwXS47y6Iq9HyDE5LPPWGoEdRA+1/YLMxhRSO+lq+ZpylJwGnnPf1gGKx
-	pUIhaHFzThPjJ6MhUeX/NLSd0DhUWwrNrrVasGPIEkQcBeYw2izDU5JYveEik/Bh6rEozyBm39d
-	sAjmATwydYFzPLNzQgvIG6uQMywS/NPOGyuHJxI0hjpbdT5x5cLWXvPV9Pf1FwL0dq0qWJr9VDE
-	UseYR5Tj+H37nNEXFco3H34ypToS/M27hPV5NN/bARi0Frug9y5gKcFcZA==
-X-Received: by 2002:a05:6808:1903:b0:586:73a8:c8bc with SMTP id 5614622812f47-589a334e2bfmr6377601b6e.25.1798137124747;
-        Thu, 24 Dec 2026 10:32:04 -0800 (PST)
+        bh=kReCUXe0Imny7MOttAlQ8xzUnCGy9ldymfzQU0Hoyaw=;
+        b=oGQAREFmc9up44ogMFuOe7gC2/xqZHyAmY5bYYS0gtHpkJAwX+pDGTL210rkm4YgKO
+         TU45NUWX3HTVtKAJjHOSDMsqh0LGJiaUXql+XJIB5tpN+DsN9BlEWPi8Xo4yWSuk2SFm
+         NOFggrNDbIyAsDqj8ESgvo+2OSfj7z2x8rzSMDPVgGfgfZ1P9kWX+q0uO9D24PlrNqaw
+         VVzkMpe0VlngswQIs3+oR/djgkRP1lyauGVJzB4bwJzdO1SFoTfRRvaB/jGfgTKoecm8
+         BItgr0WZfDEd9p4aAODKX5piuNZQspQUwM14oKajp9pxJdsaqKcVQsZusnFO3Wgx7pvj
+         vrhw==
+X-Forwarded-Encrypted: i=1; AL+hErEpGg/MvGIZR3ZZ3MDoGs2sp48MkgbUvYGJjU3rPHEKlmEVK4ngpkpkkv+vNpBwtIXCjeoR/ORszXeH0Jj3sQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGKiq/mPKhPVbvrUKvtM56scx7L6fxL3lhPlZT6TbnOLkLRPVH0
+	akIyzryYZ/Q2iUzkL6cVEKcysGILi6E6qYmPq4xXRvc4Q+fTYm0jlhq4
+X-Gm-Gg: AZFdTZfnUmxVo0M0ebQfOUPnS53vB+IRdqC5ODVN9RMIRvRc4CaOd0ZFLV/0p7eeqd/
+	AnQoZctSEwxI830pfJELEaaIkZyWT7ISVvtG2fxcbsu7uicsVDu86fnQp/kPDmtvVwCyXKihDhr
+	EzVfQluOidnx3TLBJH9LiJj5K1NNXP6yL+ce5Vb6bl8AnplnUth5d7IAnIM6WKVazw7bLTHb9EI
+	fLiv/7GoFBonyUVVH+VkJUbiQ32tUWM3QBYqW+0fizPjNjtE8eTMPQi0Xq2+F8mhNUhVDiOamZ6
+	lQW/Ae7dZRz3QplAtA4WnH0IMeJQT70Ek0FDnOWdrFvgLbfDdOq6axA6DAsRSAkw2FLgtYDkEsP
+	bzB4eghEuBcNwK5IHlaJIToBxFBkb7DTjx0Q0xXxhx+jkQ03+mMn4cQOfK9IIh55yMs09SLYyOH
+	VyVCz0pXcVhWT5JeQ2xS8pA9iT4hDbgiI5k7ztWMVzaqIzu074ddSRUSZkzyTEjlzxVYXjv0ruQ
+	h7cMRPRz06/kDXN0rczl8crxa3Dd0ZBBfBOBdi4gXNwiM6TOYJCYrGMo479St+eDGLYbw9Km9lN
+	hSVDn68LDU9ZfG/jt1Dx5K4ypW5fIl01vPiWaLyqS9s15GtoDSznDmM8
+X-Received: by 2002:a05:6820:c84:b0:72a:b3da:58f0 with SMTP id 006d021491bc7-73ac59045b2mr7350133eaf.32.1798137393074;
+        Thu, 24 Dec 2026 10:36:33 -0800 (PST)
 Received: from [192.168.0.98] ([50.26.120.197])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664cfec9sm12696755b6e.9.2026.12.24.10.32.01
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73533a37552sm9624630eaf.0.2026.12.24.10.36.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 10:32:03 -0800 (PST)
-Message-ID: <ad7b5701-4d8f-4554-9ddc-b97991da4fbc@gmail.com>
-Date: Thu, 24 Dec 2026 12:32:00 -0600
+        Thu, 24 Dec 2026 10:36:32 -0800 (PST)
+Message-ID: <871db1ec-8e4f-4ae3-af62-8b4affdcb32b@gmail.com>
+Date: Thu, 24 Dec 2026 12:36:30 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -86,17 +86,17 @@ Cc: angelogioacchino.delregno@collabora.com, deren.wu@mediatek.com,
  matthias.bgg@gmail.com, nbd@nbd.name, ryanbrue.dev@gmail.com,
  ryder.lee@mediatek.com, sean.wang@mediatek.com, shayne.chen@mediatek.com,
  wang.zhao@mediatek.com
-References: <ayZxR_p67epCvZUO@lore-desk>
-Subject: Re: [PATCH 2/4] wifi: mt76: mt7663s: park the TX worker across
- suspend
+References: <ayZz9bgASf9vcxqi@lore-desk>
+Subject: Re: [PATCH 3/4] wifi: mt76: mt7615: keep the rate and stats works off
+ a suspended chip
 Content-Language: en-US
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <ayZxR_p67epCvZUO@lore-desk>
+In-Reply-To: <ayZz9bgASf9vcxqi@lore-desk>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_103206_055079_663AB686 
-X-CRM114-Status: UNSURE (   7.01  )
+X-CRM114-CacheID: sfid-20261224_103634_475806_03B8C8BD 
+X-CRM114-Status: UNSURE (   7.23  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -109,28 +109,29 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Lorenzo,
 
-> >  static int mt7663s_resume(struct device *dev) > @@ -239,6 +245,7 @@ static int mt7663s_resume(struct device *dev) > 
-> mt76_worker_enable(&mdev->mt76.sdio.net_worker); > > err = 
-> mt7615_mcu_set_drv_ctrl(mdev); > + 
-> mt76_worker_enable(&mdev->mt76.tx_worker);
-> why not before mt7615_mcu_set_drv_ctrl()?
->
-> Regards,
-> Lorenzo
+> this can occur just if (!mt7615_dev_running()), right? Please add it in that
+> block
 
-No good reason. If it runs before the driver has the chip back, it only
-queues the wake work, which waits on pm.mutex and does nothing more. I
-will move it up to the other workers in v2.
+Ack. Will do in v2.
+
+> I guess it is enough to check it inside mt7615_mutex_acquire() critical section
+> since MT76_STATE_SUSPEND is set holding the mutex.
+
+For the MCU commands, yes. I believe the outer check was there because 
+mt7615_mutex_acquire() also wakes the chip up if the firmware owns it, 
+and that would undo the suspend. In v2 I'll drop the outer checks and 
+set pm.suspended in mt7663s_suspend() instead, as mt7921s does, so that 
+mt76_connac_pm_wake() leaves the chip alone.
 
 Thanks,
 Ryan Brue
