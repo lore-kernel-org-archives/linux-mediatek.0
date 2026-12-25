@@ -2,64 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAFE606A31F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 24 Dec 2026 21:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9D8606A31F
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LGbK7v6w;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2d/Gk9Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+a6NRYh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hi+Zsk8Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3I5qHZyodhJmiRK5bCVGl+BgtyIEMIMm8n+iJxuiea0=; b=LGbK7v6w4q6IV3cjS10olLc07j
-	iA2GS9SxIpTdiskFR3t9P8qSWjJ8ylUmEX4hbj/LhodwVQCSfsMtTkS+XjsXZtldmCzfYvJBVJwjF
-	+82D/PBB1AdAPcS0oW7a0rRMwuyMukvC6GNlYrn+/CZUgnwJ3zxSPbvxyiQJsvuFh79N/+MzWSzf1
-	k0/Jr1YTt/e64/2egn+RYaghC0fk1SjSXeqHVY50uRojzgRafNSC+u1WXiN35/xrCBz3BctjuMTwC
-	6py19qKYnztM7Y1A82Xnx38u5Ie2YuEWkDcYOaK8i5yMdYQfaAgujpcToHzqbT9TfblVQHZkgZwSL
-	3g38x4Uw==;
+	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=; b=I+a6NRYhxhAzXIMx7eNZrPctkC
+	PbtyLgOy/kqSij6WIOkW4ro0bQEoY04ZT9iL3j2YiXOKtodZHhpCMz1VQCdKHAhwCUMXn6dpPvgg5
+	4eVHW6x2lbN8Wd/q0bKqgU/ED7X/Xs4siVy+vNAkFk+zBqh7fl2nrfaMkn8Vxk4/pmbK2M2CjJg4y
+	cX5zWU9Ap0NzChFWG6KEz+ZRR/qoLKiKrRCJczyujS230yvgSWydpT14b7ioV6M751DxE41E7TOZv
+	88RgQDfEN7T7ATR9lrQBN16TkJPLzce7CvdZsZ0P48HmBFum9GfIfCAUvFaM0TqMQ6X1avb3JkvxW
+	e8vfDE+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgqV9-0000000Fj90-32cm;
-	Thu, 24 Dec 2026 21:37:31 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgv9y-0000000FuYO-3tag;
+	Fri, 25 Dec 2026 02:35:58 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgqUy-0000000Fj5V-1WDa;
-	Thu, 24 Dec 2026 21:37:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BBE1842A4D;
-	Thu, 24 Dec 2026 21:37:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30441F000DD;
-	Thu, 24 Dec 2026 21:37:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798148239;
-	bh=3I5qHZyodhJmiRK5bCVGl+BgtyIEMIMm8n+iJxuiea0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I2d/Gk9ZTaP0ETcvSvlrabk3T2hzr/qe3xwm6ZUE46vDDLrVJDmf/QE6+erhD2zp5
-	 nMAmS9uxHr482MYelaKG5X2M6T41jJJ8s/WrFJT5IrjbFMRzZwqgS8Pog+Dhhmsds7
-	 hcMjI8SgP/1GSjxq1Nk+wwME42lmHSDPHWChrn/+MqsY+o0g3qlb22Cql5enGlMbaV
-	 3YvrjrdYatowO+4QhgdnrREtuY8mj5/iWCIxQl2PZ3dQ/OCNl1D4WZ1YRf6usgT9Ha
-	 ifdPvdju8+fiJ1lL2xogvA7AGCiT45iZseBqXakSHJo/3zoFkskVLANkHPDT/lR/2l
-	 7nVBBAFIzzq3g==
-Subject: Re: [PATCH net-next v3 2/2] net: airoha: npu: attach passive devfreq scaling
-From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, lorenzo@kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Thu, 24 Dec 2026 21:37:18 +0000
-Message-ID: <179814823844.179043.2696919689827726622@kernel.org>
-In-Reply-To: <20261222153711.369425-3-ansuelsmth@gmail.com>
-References: <20261222153711.369425-3-ansuelsmth@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xgv9w-0000000FuXk-3XxT
+	for linux-mediatek@lists.infradead.org;
+	Fri, 25 Dec 2026 02:35:58 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38ab8092b33so5206134eec.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=Hi+Zsk8ZQ4jC3dLLqZTjebvJCAAQxjgwQ6b5oEYWtVqsWONRcnpEfc3RJ8nf6XhxhM
+         J/Ty+0GhBc0SXaB6BI7JAdHoSQ4Bp337przbh9tHkfsDoGFRnoaRqI5nax5XfjfUbTfj
+         PLKiuMgyPwV8iSeuO03pssQxn1Ebq6Sb9Bkca6g1fxjOAT0olNKvAQq2KYraiZaAd+EL
+         9Gtl3Ra70s92EhJHCMZf5/UN6EwZYIHaFcB2R721Ra8o6SSK0AT9rJhJrYRf9rMFZmwN
+         7GdxE8V0Ege81JsYPfWaBbJE+IeHzmJSBduAPXKTFNTerVw97ux8FFnjXao/lBPDkXhu
+         2ipQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=PamC6OtvardFeuANtCAZwJdU94rrkUfIEbm5Bvrq7G+JGEONKbb/4gvT18ZzAIYNHM
+         2PHfLPIpVktgV8nSBpKISFjjcN0+STiMvXnfS4+Iuc4X1nAipA3Kxzms6CGw9XcoEdXn
+         OOmC7NvCGnolVYuSNIEj37997qsojFuwv8fG+MpxXrP6EtLyAlQqDhG+MAHZqqvbRIwv
+         p8BgW/dDMoCM2aQTLRAvZAL1rCuTz8radxiJ12mUsTPN0r6tHBBlQOouNTc8H9In62b3
+         gvMK1JxvV9EXPhIcPs16mfSrh2K5na/OuNGsR0E4uCd0gjExSzjzzota7NS6dTW3pfKA
+         kSsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYhRlvrUraITPXt+AZc2I/Ep07A+KxTP9l4TL/anyNCFlcvhrIqdhm4jQFo1jEf4B9BZEvRKWldXm8ndbLYg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHIpB40Xlas6GvxzHpoccv/kbioLQMtl2hwbvfo6S3NeyY1REQy
+	hXRzdqZwjZLuXvViMGpLB04l+PqO3JIY8ssfoiNN4UJtjJr7enG2B/w+
+X-Gm-Gg: AZFdTZdt07meurj6tLNk8r2q+ocrkDbUc+tgxCHvf4Jb3z8DBxAH+eukk1BizdSRVGB
+	BPssdwUvE8Dt/dt81PGLWLXIivXTUim1RUnbHQMb+8HRd2biNtGJy9NQQyDjgRQseWiKYFgPcSW
+	mhuPOL87MSF8KdGNfrqBXz23rqzAMBL/UfKpwAJqiTC+t/4i1ktE+MdKE9Y/5f9l5C1nsl33rxJ
+	IEZOMWWdizf1jAVYu/+CR2DyqR7DmdKytZ+bIWKGfr2GB0XAP0a4xQngLMur9HgYzmNvO/6GHhA
+	kPLjKjyDWkotvvUjD6TMHv/+dJ2UACyfCWkoAcIQCE5NPiJz3eIiDThUGiioNVfHdYd2cDHkgcq
+	VkgzNvzjQH9kDfEAZb2WkO5ZH2PXU3ODNW3apheSQrldk06ED3Rxz/CSMCEj2mgsu0TZFd5rAnl
+	chHMjUbS18gC5yvax3zvBlRa9RfLqfD3TROSsktsOEROlkfnvoQ+WlaNomjLzX3JGxudE25dY2t
+	yR/G4e7O3rwdNeB+nogBieOrdw2E5UteOZ7kudJkEZyqN3VKzWmJPYjLJBLGvQgJQ/p3N/xebdz
+	gt709XLTcRIyx4xVZB6VfpQHUePaL9+ZTkTYw59HcVrRDGP/svLUd4efatlXJ9JFqrRWi30krgk
+	ydZcvx7pZqzLlxkC0PQuWlGPZSbWvsSH6TsjSemUF4BvtGgeLJ0x5D5jI
+X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+From: Gris Ge <cnfourt@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Gris Ge <cnfourt@gmail.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	JB Tsai <jb.tsai@mediatek.com>,
+	Quan Zhou <quan.zhou@mediatek.com>,
+	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
+	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
+	Leon Yen <leon.yen@mediatek.com>,
+	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+Date: Fri, 25 Dec 2026 10:35:28 +0800
+Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_183556_894355_B5A7E003 
+X-CRM114-Status: GOOD (  13.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,416 +115,95 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 3 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] In drivers/net/ethernet/airoha/airoha_npu.c, the documented NPU
-  clock has a fixed rate, so devfreq can never change it.
-- [Medium] In airoha_npu_devfreq_probe(), the optional frequency-scaling
-  feature becomes a hard probe dependency for the whole NPU.
-- [Medium] net: airoha: devres_find() returns NULL in devfreq callbacks
-  during teardown
-- [Medium] net: airoha: use-after-free of devres ctx in
-  devfreq_dev_release()
-- [Low] The commit message does not explain the design: it gives no
-  reason to tie NPU frequency to CPU frequency, and it misdescribes how…
-- [Low] net: airoha: duplicate devm_pm_opp_of_add_table() via custom
-  devres wrapper
-
---
-
-net: airoha: npu: attach passive devfreq scaling
-
-This commit adds an optional NPU clock and a passive devfreq device to the
-Airoha NPU driver. The passive governor uses a cpufreq parent, so the NPU
-frequency follows the CPU frequency through the device OPP table.
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-> index c3dd252b89696..c9f51d629934c 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-
-[ ... ]
-
-> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
-> +				     u32 flags)
-> +{
-
-[ ... ]
-
-> +	rounded_rate = clk_round_rate(ctx->clk, rate);
-> +	if (rounded_rate < 0)
-> +		return rounded_rate;
-> +	if (rounded_rate != rate)
-> +		return -EINVAL;
-
-[Severity: High]
-Can this clock ever be rescaled? The binding example added by "dt-bindings:
-net: airoha: npu: add clock and OPP property" uses:
-
-    clocks = <&scuclk EN7523_CLK_NPU>;
-    ...
-    operating-points-v2 = <&npu_opp_table>;
-
-with OPPs at 400/600/720 MHz.
-
-In drivers/clk/clk-en7523.c, en7581_register_clocks() and
-en7523_register_clocks() both register EN7523_CLK_NPU as a fixed-rate
-clock:
-
-    hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
-
-The rate is read once from REG_NPU_CLK_DIV_SEL. On EN7581 it is one of
-npu7581_base[] = {800, 750, 720, 600} MHz divided by a divider.
-
-clk_fixed_rate_ops has no determine_rate and the flags are 0, so
-clk_core_round_rate_nolock() ends with:
-
-    req->rate = core->rate;
-    return 0;
-
-That means clk_round_rate() always returns the boot rate. The
-rounded_rate != rate check then rejects every OPP except the boot rate, and
-clk_set_rate() is never reached. The ctx->profile.initial_freq value set in
-airoha_npu_devfreq_probe() is also this fixed boot rate. It may not match
-any OPP entry: 800 or 750 MHz is not in the example table.
-
-This also looks fatal for probe, because passive governor START calls the
-target callback:
-
-airoha_npu_probe()
-  airoha_npu_devfreq_probe()
-    devm_devfreq_add_device()
-      devfreq_add_device()
-        devfreq_passive_event_handler(DEVFREQ_GOV_START)
-          cpufreq_passive_register_notifier()
-            devfreq_update_target(devfreq, 0L)
-              airoha_npu_devfreq_target() -> -EINVAL
-
-devfreq_add_device() returns that -EINVAL ("Unable to start governor for
-the device"). airoha_npu_probe() then aborts before airoha_npu_run_firmware()
-and platform_set_drvdata().
-
-If START does succeed, every later cpufreq transition to a different NPU OPP
-would fail. cpufreq_passive_notifier_call() would log "failed to update the
-frequency." each time.
-
-Does the NPU clock in clk-en7523 need rate-setting ops first (it has
-base-select and divider fields)? Or does the devfreq design need to change?
-
-> +static int airoha_npu_devfreq_probe(struct device *dev, struct clk *clk)
-> +{
-
-[ ... ]
-
-> +	ret = dev_pm_opp_of_add_table(dev);
-> +	if (ret) {
-> +		devres_free(ctx);
-> +		if (ret == -ENODEV)
-> +			return 0;
-> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
-> +	}
-> +
-> +	ctx->clk = clk;
-> +	ctx->profile = airoha_npu_devfreq_profile;
-> +	ctx->profile.initial_freq = clk_get_rate(clk);
-> +	ctx->gov_data.parent_type = CPUFREQ_PARENT_DEV;
-
-[Severity: Low]
-The commit message says the NPU scales with the CPU "with the use of OPP
-table and opp-required properties". Is that accurate?
-
-The binding example OPP entries have only opp-hz, for example:
-
-    opp-400000000 {
-        opp-hz = /bits/ 64 <400000000>;
-    };
-
-Without required-opps, get_target_freq_with_cpufreq() in
-drivers/devfreq/governor_passive.c falls back to linear interpolation over
-the CPU min..max range:
-
-    /* Use interpolation if required opps is not available */
-    devfreq_get_freq_range(devfreq, &dev_min, &dev_max);
-
-With CPUFREQ_PARENT_DEV, the NPU target comes only from the current CPU
-frequency.
-
-The NPU does PPE and WLAN flow offload, which moves traffic off the host
-CPU. If the CPU frequency drops, could the NPU be pushed to its lowest OPP
-while it is busiest?
-
-Is there a hardware reason for tying the NPU frequency to the CPU, such as
-a shared rail or bus constraint? If so, could the commit message describe
-it?
-
-> +	/* The governor can invoke the callbacks during registration. */
-> +	devres_add(dev, ctx);
-> +	devfreq = devm_devfreq_add_device(dev, &ctx->profile, DEVFREQ_GOV_PASSIVE,
-> +					  &ctx->gov_data);
-> +	if (IS_ERR(devfreq))
-> +		return dev_err_probe(dev, PTR_ERR(devfreq), "failed to add devfreq\n");
-
-[Severity: Medium]
-Can this lead to a use-after-free of ctx when the devfreq device is
-released late?
-
-ctx->profile and ctx->gov_data are embedded in a devres allocation, and
-the devfreq device keeps raw pointers to both in devfreq->profile and
-devfreq->data. The devfreq device is refcounted, so it can outlive the
-devres entry.
-
-On unbind, or when probe fails after this point (for example with
--EPROBE_DEFER from airoha_npu_run_firmware()), the sequence is:
-
-devres_release_all()
-  release_nodes()
-    devm_devfreq_dev_release()
-      devfreq_remove_device()
-        device_unregister(&devfreq->dev)   <- drops one reference
-    airoha_npu_devfreq_release()
-    free_node()                            <- frees ctx
-
-device_unregister() doesn't wait for the last reference to go away. If
-something else still holds &devfreq->dev, or if
-CONFIG_DEBUG_KOBJECT_RELEASE delays the cleanup, devfreq_dev_release()
-runs after ctx has been freed and does:
-
-    if (devfreq->profile->exit)
-        devfreq->profile->exit(devfreq->dev.parent);
-
-This reads a function pointer from freed memory and may call it.
-
-The PM QoS notifiers and the devfreq_list entry are also only removed in
-devfreq_dev_release(). Until then, qos_notifier_call() and
-devfreq_summary_show() can still reach the freed profile and governor
-data.
-
-Moving ctx to devm_kzalloc() would not help, since it has the same
-lifetime. Would static storage for the profile and governor data work
-here, or does the devfreq core need to stop using devfreq->profile after
-devfreq_remove_device() returns? How do you think this should be
-handled?
-
-[Severity: Medium]
-Should a devfreq failure here make the whole NPU fail to probe?
-
-A missing OPP table (-ENODEV) is treated as optional above. Any error from
-devm_devfreq_add_device(), however, is returned from airoha_npu_probe()
-before airoha_npu_run_firmware() and platform_set_drvdata().
-
-cpufreq_passive_register_notifier() walks for_each_possible_cpu(). It
-returns -EPROBE_DEFER if any possible CPU has no cpufreq policy:
-
-    policy = cpufreq_cpu_get(cpu);
-    if (!policy) {
-        ret = -EPROBE_DEFER;
-        goto err;
-    }
-
-This can happen in these cases:
-
-  - no cpufreq driver is bound (ARM_AIROHA_SOC_CPUFREQ disabled, the module
-    not loaded, or its probe failed)
-  - some possible CPU is not online (maxcpus=, nosmp)
-
-The IS_ENABLED(CONFIG_CPU_FREQ) check is compile-time only, so it can't
-catch either case.
-
-START also returns the error from the first devfreq_update_target() call.
-Any -EINVAL or -EIO from airoha_npu_devfreq_target() therefore ends up here
-as well.
-
-In all of these cases the NPU either defers forever or fails to probe.
-Callers of airoha_npu_get() then lose PPE flow offload and WLAN offload.
-
-The commit message doesn't mention this new dependency. It also doesn't say
-that probe now gets and enables the NPU clock with
-devm_clk_get_optional_enabled(), which makes NPU probe depend on the clock
-provider.
-
-[ ... ]
-
-> @@ -656,6 +665,104 @@ void airoha_npu_put(struct airoha_npu *npu)
->  }
->  EXPORT_SYMBOL_GPL(airoha_npu_put);
->  
-> +static void airoha_npu_devfreq_release(struct device *dev, void *res)
-> +{
-> +	dev_pm_opp_of_remove_table(dev);
-> +}
-> +
-> +static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
-> +{
-> +	struct airoha_npu_devfreq *ctx;
-> +
-> +	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-> +	*freq = ctx ? clk_get_rate(ctx->clk) : 0;
-> +
-> +	return ctx ? 0 : -ENODEV;
-> +}
-> +
-> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
-> +				     u32 flags)
-> +{
-> +	struct airoha_npu_devfreq *ctx;
-> +	unsigned long rate = *freq;
-> +	struct dev_pm_opp *opp;
-> +	long rounded_rate;
-> +	int ret;
-> +
-> +	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-> +	if (!ctx)
-> +		return -ENODEV;
-> +
-> +	opp = devfreq_recommended_opp(dev, &rate, flags);
-> +	if (IS_ERR(opp))
-> +		return PTR_ERR(opp);
-> +	dev_pm_opp_put(opp);
-> +
-> +	rounded_rate = clk_round_rate(ctx->clk, rate);
-> +	if (rounded_rate < 0)
-> +		return rounded_rate;
-> +	if (rounded_rate != rate)
-> +		return -EINVAL;
-> +
-> +	ret = clk_set_rate(ctx->clk, rate);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*freq = clk_get_rate(ctx->clk);
-> +	return *freq == rate ? 0 : -EIO;
-> +}
-> +
-> +static int airoha_npu_devfreq_get_dev_status(struct device *dev,
-> +					     struct devfreq_dev_status *stat)
-> +{
-> +	stat->busy_time = 0;
-> +	stat->total_time = 0;
-> +
-> +	return airoha_npu_devfreq_get_cur_freq(dev, &stat->current_frequency);
-> +}
-> +
-> +static const struct devfreq_dev_profile airoha_npu_devfreq_profile = {
-> +	.target = airoha_npu_devfreq_target,
-> +	.get_dev_status = airoha_npu_devfreq_get_dev_status,
-> +	.get_cur_freq = airoha_npu_devfreq_get_cur_freq,
-> +};
-> +
-> +static int airoha_npu_devfreq_probe(struct device *dev, struct clk *clk)
-> +{
-> +	struct airoha_npu_devfreq *ctx;
-> +	struct devfreq *devfreq;
-> +	int ret;
-> +
-> +	if (!clk || !IS_ENABLED(CONFIG_DEVFREQ_GOV_PASSIVE) ||
-> +	    !IS_ENABLED(CONFIG_CPU_FREQ))
-> +		return 0;
-> +
-> +	ctx = devres_alloc(airoha_npu_devfreq_release, sizeof(*ctx), GFP_KERNEL);
-> +	if (!ctx)
-> +		return -ENOMEM;
-> +
-> +	ret = dev_pm_opp_of_add_table(dev);
-> +	if (ret) {
-> +		devres_free(ctx);
-> +		if (ret == -ENODEV)
-> +			return 0;
-> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
-> +	}
-> +
-> +	ctx->clk = clk;
-> +	ctx->profile = airoha_npu_devfreq_profile;
-> +	ctx->profile.initial_freq = clk_get_rate(clk);
-> +	ctx->gov_data.parent_type = CPUFREQ_PARENT_DEV;
-> +	/* The governor can invoke the callbacks during registration. */
-> +	devres_add(dev, ctx);
-> +	devfreq = devm_devfreq_add_device(dev, &ctx->profile, DEVFREQ_GOV_PASSIVE,
-> +					  &ctx->gov_data);
-> +	if (IS_ERR(devfreq))
-> +		return dev_err_probe(dev, PTR_ERR(devfreq), "failed to add devfreq\n");
-> +
-> +	return 0;
-> +}
-> +
->  static const struct airoha_npu_soc_data en7581_npu_soc_data = {
->  	.fw_rv32 = {
->  		.name = NPU_EN7581_FIRMWARE_RV32,
-
-[Severity: Low]
-This isn't a bug, but is the custom devres node needed here?
-
-airoha_npu_devfreq_release() only calls dev_pm_opp_of_remove_table().
-The OPP core already has devm_pm_opp_of_add_table() in drivers/opp/of.c,
-which adds the table and registers the matching removal. Using it would
-let you drop airoha_npu_devfreq_release(), the devres_alloc() and
-devres_add() pair, and the devres_free() error path. The -ENODEV case
-can still be checked on its return value.
-
-The custom node is also what the callbacks use to find ctx. Each call to
-airoha_npu_devfreq_get_cur_freq() or airoha_npu_devfreq_target() takes
-dev->devres_lock and walks the device's devres list through
-devres_find(). Drivers normally get their context with
-dev_get_drvdata().
-
-Could the devfreq state be reached through struct airoha_npu and driver
-data instead? platform_set_drvdata() is currently called at the very end
-of airoha_npu_probe(), and the governor can invoke the callbacks during
-registration, so it would have to be set earlier. Would that be safe
-against airoha_npu_get() callers seeing an NPU that isn't fully set up
-yet?
-
-[Severity: Medium]
-Can these callbacks lose their context while devfreq is still active?
-
-Both airoha_npu_devfreq_get_cur_freq() and airoha_npu_devfreq_target()
-look up ctx with devres_find(). On driver unbind, or when probe fails
-after airoha_npu_devfreq_probe() has succeeded (for example with
--EPROBE_DEFER from airoha_npu_run_firmware()), devres_release_all()
-first empties dev->devres_head and only then runs the release
-callbacks:
-
-    cnt = remove_nodes(dev, dev->devres_head.next,
-                       &dev->devres_head, &todo);
-    ...
-    release_nodes(dev, &todo);
-
-The cpufreq notifier and the sysfs files are still registered at that
-point. They only go away once release_nodes() reaches
-devm_devfreq_dev_release() and calls devfreq_remove_device().
-
-In that window ctx is still allocated, but devres_find() returns NULL.
-A concurrent cpufreq transition, PM QoS update or cur_freq read then
-sees:
-
-  - airoha_npu_devfreq_target() returning -ENODEV, which gets logged as
-    a failed frequency update
-  - airoha_npu_devfreq_get_cur_freq() setting *freq to 0 and returning
-    -ENODEV
-
-devfreq_set_target() ignores the get_cur_freq() return value, so it
-sends DEVFREQ_PRECHANGE and DEVFREQ_POSTCHANGE with freqs.old = 0.
-
-The NULL checks prevent a crash, but the callbacks shouldn't depend on
-the devres list to find their own state. Could the context be reached
-in a way that stays valid until devfreq_remove_device() has finished,
-for example through driver data?
-
+`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+without holding that mutex. The worker therefore races with a concurrent
+teardown: mac80211 frees the reserved channel context (calling
+`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+worker, so it can use a context that was just cleared and freed.
+
+`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+wiphy mutex; the worker is not.
+
+Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+Keep a local pointer so the context can neither become NULL nor be freed
+while it is being used.
+
+`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+back to the current phy chandef, so this race does not always crash, but
+it can still dereference a freed context and silently program the wrong
+channel.
+
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Gris Ge <cnfourt@gmail.com>
+---
+Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+index 9b13e9c25cf3..6a575a2763f0 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	dev->new_ctx = ctx;
++	mutex_unlock(&dev->mt76.mutex);
++
+ 	return 0;
+ }
+ 
+@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	if (dev->new_ctx == ctx)
+ 		dev->new_ctx = NULL;
++	mutex_unlock(&dev->mt76.mutex);
+ }
+ 
+ static void
+@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+ 
+ void mt7921_csa_work(struct work_struct *work)
+ {
++	struct ieee80211_chanctx_conf *ctx;
+ 	struct mt792x_vif *mvif;
+ 	struct mt792x_dev *dev;
+ 	struct ieee80211_vif *vif;
+@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+ 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+ 
+ 	mt792x_mutex_acquire(dev);
++	ctx = dev->new_ctx;
++	if (!ctx) {
++		mt792x_mutex_release(dev);
++		return;
++	}
++
+ 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+-					    dev->new_ctx);
++					    ctx);
+ 	mt792x_mutex_release(dev);
+ 
+ 	ieee80211_chswitch_done(vif, !ret, 0);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222153711.369425-1-ansuelsmth%40gmail.com
+2.98.0
+
 
