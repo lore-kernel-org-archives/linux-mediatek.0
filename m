@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7FB606A31A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060CA606A321
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TypH+hHO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkrRXARe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PqmJiGkR;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Td6he/T9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=; b=TypH+hHOxPScZjDWosOJAPZ9vI
-	doW13QMHIwsQ3Q5NhkN2wQ8BNIJVVygEg8zxadrVqctp3WaPcrDX18QiinR2iuakzTshQf3SqaemW
-	McgxNACBByMr/9AweXFzTB3aNWzYwCREqzc9gXsZpjIhHYM2ABUyYTxy3D7wPlAICHAYDrgrC2PPL
-	K6sdhVCSgm+lLFJHppX7ax1iB8/lZzP/ncZZlAOwsK/ZpV7so0BC9Z1QWs5xHHemF7TxFRywLx8NM
-	Ly/o4HcbcOa8IWD22fkfyF6y59tInCM/ApZttJSLPekLtvl/rm9gJ/6KF2+hvxz9cTe7ONAYbs/vA
-	6vOJiWKw==;
+	bh=OKfagghKNNWUiP9ecuQL6Bga1iBS7F2txe3po6oRgSQ=; b=PqmJiGkRPXUly3mTAqIz/VrEUl
+	QTztoO+1dMzbug4EZ+iH6+01tj4QMaMuiBPNy1uz5dwFlbKGnbRuOSjHvcYxxwr8X2Hwo52zLMOYg
+	ZAY0eQ+Hqa49JOpYapVWwSlCy1EbGzXMAqjfxN8jFUCLVZH++umqCxUbGFNY0jstpmbHtW3RDTslH
+	pO7E0WAU62Hr44OTO9Km+ThwUxon5tstXdq5kWIomTA8thBlRvociqyAjU/lD4sc7bix5S+CJQDz0
+	HDyg99t4hFKimCH1xcZZE/9yTq6bMfOGDetkdR9N2kayPY7DPQUN/Dqk4hXKh7ZVC1ngzCfnvVCjx
+	aRmYSjtQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvU2-0000000FvPV-2kOt;
-	Fri, 25 Dec 2026 02:56:42 +0000
-Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
+	id 1xgvU8-0000000FvR6-34NB;
+	Fri, 25 Dec 2026 02:56:48 +0000
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvU0-0000000FvP7-2a0B
+	id 1xgvU6-0000000FvQP-27Sj
 	for linux-mediatek@lists.infradead.org;
-	Fri, 25 Dec 2026 02:56:41 +0000
-Received: by mail-dl1-x1232.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso1023352c88.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:56:39 -0800 (PST)
+	Fri, 25 Dec 2026 02:56:47 +0000
+Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-38ab8092b33so5219534eec.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:56:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167399; x=1798772199; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798167405; x=1798772205; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=;
-        b=xkrRXAReWjylAWyZGZm4pzJYiqaVRRPQd6LnCYlSvmQm97Uor6633USiplpDBJ6mkc
-         BjIn6BqgYSNLu+0fy1j2XXjDRx7h7av5W4B7rU3THHEWlq52JmqhLLqTYAeYLN9zbHjO
-         oP/H+kFjree0A3x5Ey826qXs9X6jnJaonx593zMbMUuue/ATccyKXkFCccWEmSqqNCry
-         v2c4I81FVE8VRdaTIptI397+soFGCz04Tg94Z2dpmkXr+O2LnCqyeEZ1gkYxyyO63cBF
-         2Q4pDljEscfg1GWT7cihG+WaJ9Mi6eFb9PgzOhmTu6b8U2mRtlRnU/D4uo01sT8VD18N
-         491A==
+        bh=OKfagghKNNWUiP9ecuQL6Bga1iBS7F2txe3po6oRgSQ=;
+        b=Td6he/T9DfbW0GZPVGF770JNi9AHpbkohvUkdq8GGl5AS6ZN37U+VWk6ZHw9h5woMj
+         gs3LMo+QVAzNf+LFQbZSRDgYGuu9tbeLrX/w9SxtSIdItVTXwcWodIwNTv78PYVSCy6K
+         XApslUkjzGfLZXW2hKWvVKnaMTpqf0SYmggxICyFBOg3r5gzyOgqoEmdBXrYqbkM4dI5
+         6KAPDhepoljPq9ADr7+GQvgCCQlme3UdiUJXHvjJ9SbNKhgYnFhscd6rrxth1+scEb0i
+         woXNBrMJUdYTq6n79qNeQAgn+OOVvtYrBa1lDFFRWVGAgt6JJs37HIcAU9Jf+cjdBQxr
+         CPAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167399; x=1798772199;
+        d=1e100.net; s=20260707; t=1798167405; x=1798772205;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=;
-        b=hvocnAnKEC/mclBuNXbg5xjlrk6MDvHMlLX+m0sO1s/Ey+V3bQ4MyUWfmhcA8oxr9V
-         oB3ghfbrIFMiirjgN78pgf1b/lAYERgqHNxRK3R335bUgt9a77TmKBP5sKe9qiwBET4D
-         tXuiBTVMJZ/FhsXY8NWDOjd3O28r6ABtJNkOf2q3JMtu4+UjJghVM0MexIkFcGHvoNJl
-         rcuIddAslwsuETM8YZG9QCMHeau1eDAC+DK7dQnKvtVQ8jmC6SyDHokJo3GdvasfhKO7
-         hyFaju3jyb1U9WuqgaWyoo61fOxcSFMtbn3QnOTE8lxqAFnS5bI1XfsDgEAbAAsb7Av+
-         MXUA==
-X-Forwarded-Encrypted: i=1; AL+hErGgI+X2c06kCgJ3TFmllJyI6YXWEkgaeFrILcgVKOlBdR78MB8+NqiGt5dIhPrymIzGYch7/pG79t1Pu2e7wA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEH4UAk21l6W+UcZbM5wMlGBfK75u0hWbsYCE0tzspIIJwDkPW6
-	31b+KemrzoNwfJMEe7rLj4K7Ldg0yB3fQCKqkAreggqrCWsHUHipRTev
-X-Gm-Gg: AZFdTZe2QBvz/GpKGLkiHJxL8Hk7dxzTY7aDCgAUD2DKwb8gLgWylm3F14uoed9n5h3
-	e99TlTPaU4ZEmkHunsWK/5dN62uTwXTzVTMQPUrUQ4+p+P3oNJpcEq/uycAu/9fkt9vxKa44OKU
-	nte/dF7XcKORGwfhvVbPyUKrQ/FFL1KG1SrCu/XMc81eAvc4nVKfJkPHatUQ9EFrA9ZCbuh6Oze
-	R6fvicarxNIHmwFs+Ip+c6iE0qLlh4ApD5sfEG4BfB6a+AyRJ1CTdg8GvvxRilktWgXTJ5wCfIE
-	a+j7TCnEwnOmwy99abWrJcjTHj+nm+dnAlLM7gh4yeu/rN6Q9cPysoKmI8/5Gc31xsgtO1YLsMt
-	9fTRn+ZGAClEDlY8PUwC3hTBQR+/hNhEN7eZ3PAZj4dqyLGjeLXkGLdLLpax3EsAD2nLEGe9xFC
-	V+ynVYUIzT0cnv+t0MakGVEv9jBJGYPtCV2oirWvS6OcW//eiMGegUAqdoEonUz22/mwVm+K2J/
-	hArNlE3i2JqIEPk05DWub3E25sWhhnjL3GC7rLpmc8D4frNEz3iOvXDFrHJ5pKIMi1Y6lWAGf8q
-	4sf0o/OWjrpzIvMFrQv3WI/4A1EEkMMHgL+fxV6fE5LSpIbcAVJcbYM=
-X-Received: by 2002:a05:7023:a4d:20b0:1c4:2ae0:8f05 with SMTP id a92af1059eb24-1c9b6d54afamr8807636c88.14.1798167399141;
-        Thu, 24 Dec 2026 18:56:39 -0800 (PST)
+        bh=OKfagghKNNWUiP9ecuQL6Bga1iBS7F2txe3po6oRgSQ=;
+        b=SOg539yHyXtrio19QYEWfPu6Ee2naSKc1iepJh7jI61B7AhnLOo6+dCjywl+Yt9X4/
+         JrLy3ROy7APxqk/Pu61i9AGot4szwEJK1A/Oo2d/R0stnt8aS8qbI2xv16OxqwKKVo+t
+         CtdVQNn/DfuO6Yd5yEULIoYmxX3nu7jxTxl51fvblZrjSlKwoVm8TkiLWR5NEfPisgoo
+         dQZvDnZsZo30TMjQ/Yh9vqxxhsIFB8HWW5wDf1ZjJtMOCQ0IWL9rHKenjVnr5H7AEQpo
+         0Ag1itHPSDgKM3b/NSHjRNlqUu6un1Sh8oriyWuKrhLIss/NWtrbjXMqrNIaBdtSU6bd
+         RXlw==
+X-Forwarded-Encrypted: i=1; AL+hErETZOHbffG6AaMbp7RFtMKLvsKrL/cIvxvz3AOD7KqEmt9XJjDIZbdbIvwtXKr5vzg5I+Y/1Nav0ghv9RnpBw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFnU4kU1gJamCK0GZaSElxJ2Y13iITU0XHA3AnJlzCPRm7bPy+j
+	ecJp7UntPYf+HpJB/RpD49ZeA/FvMuG5dRzOnMBrmJk6fv5R5wxiNw9H
+X-Gm-Gg: AZFdTZeSBDHQnTkwt7+DblDXqaoc1SI8NxplnNbrq09F/pZcJQx3k2681hI5zdQTD30
+	UIk2DrG4RfPR28IEJ4Hn6FVLmRDhwTNAuPyn3IiVDfqDf8uX5D/dEHUDayT/qLSAkKB5EHH2vQp
+	sPk3hYgy/vgNuyaalK7ATOLgKe0VGHdKEgMSkNqXvouOFGp7p/ddRZ9k7riBX730DAYPSmNqJGl
+	AMubb0pKdxvU0FY4avYVr+hWkB92hsmg1qZ1qwKXsfe9UpLW+TgMGaAe//w4DjLifhWLyJQoM8w
+	uW3sygB/P5tAlIwo5C8Vt3+gKsJnp3ZWp6N42VnnJMvYOXPTLClZKQX1i9lsDcEWtMi22Kw9S97
+	WioZd9LdyXOXhiZJpwyiSnBhz2toR/esgKUx9zL3orph8At/HSELbk8wPjRWFrsYHcEG31cEIXc
+	1rauImXeAs6qz1+ojShRDjZF30kcNK2NVDcwsZ7r7JTqfkSvMutKQ/PNMsrNYq2yAZp2QRUsi2I
+	9YcXua/KEdPC1hPD4XSsCvxC9w3mdkbaAfhiJkHDiMqmQlIZ0elszpPRhPYcB0CcrxdQvQZT5iF
+	cVkyp/Nu85yETxA0x0zoAtBtJ9K2RI0OEsA+1223pnehjTT0j22xBtk=
+X-Received: by 2002:a05:7300:f60b:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38b27958d57mr14202870eec.31.1798167405300;
+        Thu, 24 Dec 2026 18:56:45 -0800 (PST)
 Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm54494671c88.1.2026.12.24.18.56.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm17928674eec.8.2026.12.24.18.56.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:56:38 -0800 (PST)
+        Thu, 24 Dec 2026 18:56:45 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -81,16 +81,16 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH mt76] wifi: mt76: mt7996: validate RXD and MCU event header linearity and bounds
-Date: Thu, 24 Dec 2026 18:56:33 -0800
-Message-ID: <20261225025633.102587-1-yyh94306@gmail.com>
+Subject: [PATCH mt76] wifi: mt76: mt7996: fix MLD VIF and station match in ethtool stats
+Date: Thu, 24 Dec 2026 18:56:39 -0800
+Message-ID: <20261225025639.102625-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_185640_664054_C58CC6C2 
-X-CRM114-Status: GOOD (  12.41  )
+X-CRM114-CacheID: sfid-20261224_185646_554350_C7973452 
+X-CRM114-Status: GOOD (  17.55  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,219 +110,355 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt7996_rx_check() and mt7996_queue_rx_skb() dereference rxd[0] without
-checking that at least 4 linear bytes are present. Immediately
-downstream, mt7996_mac_fill_rx() reads rxd[0..4] and optional RXD
-groups (Group 4, 1, 2, 3, and 5) before checking packet bounds or
-ensuring those words are linear, and PKT_TYPE_RX_FW_MONITOR passes
-skb->data with total skb->len to a linear memcpy() in
-mt7996_debugfs_rx_fw_monitor(). Similarly, mt7996_mcu_rx_event() checks
-only total skb->len against offsetofend(struct mt7996_mcu_rxd, ext_eid)
-before casting skb->data, leaving fragmented MCU events unsafe for
-downstream full-RXD pulls and record-array parsing while still needing
-to accept 41-byte PATCH_SEM_CONTROL responses.
+In mt7996_get_et_stats(), band selection reads mvif->deflink.phy even
+when an MLD VIF has moved its active link off link 0 or has no deflink
+selected yet, and mt7996_ethtool_worker() compares
+msta->vif->deflink.mt76.idx against mvif->deflink.mt76.idx. When an MLD
+VIF has not allocated link 0, deflink.mt76.idx stays 0 across multiple
+MLD VIFs, causing station stats from other MLD interfaces to be summed
+into the wrong netdev. Furthermore, mac80211 skips drv_add_interface()
+for AP_VLAN interfaces even though they inherit their parent AP MLD
+valid_links, so dereferencing mt76_vif_link() for nonzero link IDs on
+an uninitialized vif->drv_priv would NULL-deref mvif->deflink.mt76.mvif.
 
-Check len < (int)sizeof(*rxd) in mt7996_rx_check(), pull 4 bytes before
-dispatching in mt7996_queue_rx_skb(), pull the fixed 32-byte base RXD
-and all enabled optional RXD groups up front in mt7996_mac_fill_rx(),
-linearize PKT_TYPE_RX_FW_MONITOR skbs when relay logging is enabled,
-and preserve the 41-byte minimum while linearizing MCU event skbs
-before deriving rxd in mt7996_mcu_rx_event().
+Match stations by owning VIF pointer (msta->vif == mvif) in
+mt7996_ethtool_worker(), guard uninitialized VIFs with
+!mvif->deflink.mt76.mvif before link lookup, select the PHY from
+deflink_id, active_links, or valid_links for MLD interfaces under
+dev->mt76.mutex, and split the ethtool gstrings layout so device-wide
+PLE A-MSDU and per-VIF station totals are still populated when no
+per-band PHY is bound.
 
-Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
+Fixes: d75285a0b3a4 ("wifi: mt76: mt7996: add MLO support")
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt7996/mac.c   | 75 ++++++++++++-------
- .../net/wireless/mediatek/mt76/mt7996/mcu.c   |  7 +-
- 2 files changed, 54 insertions(+), 28 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7996/main.c  | 232 ++++++++++++------
+ 1 file changed, 158 insertions(+), 74 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-index bfe89ac..4a2ed01 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-@@ -430,18 +430,12 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 	struct mt76_phy *mphy = &dev->mt76.phy;
- 	struct mt7996_phy *phy = &dev->phy;
- 	struct ieee80211_supported_band *sband;
--	__le32 *rxd = (__le32 *)skb->data;
--	__le32 *rxv = NULL;
--	u32 rxd0 = le32_to_cpu(rxd[0]);
--	u32 rxd1 = le32_to_cpu(rxd[1]);
--	u32 rxd2 = le32_to_cpu(rxd[2]);
--	u32 rxd3 = le32_to_cpu(rxd[3]);
--	u32 rxd4 = le32_to_cpu(rxd[4]);
-+	__le32 *rxd, *rxv = NULL;
-+	u32 rxd0, rxd1, rxd2, rxd3, rxd4, rxd_len;
- 	u32 csum_mask = MT_RXD3_NORMAL_IP_SUM | MT_RXD3_NORMAL_UDP_TCP_SUM;
- 	u32 csum_status = *(u32 *)skb->cb;
- 	u32 mesh_mask = MT_RXD0_MESH | MT_RXD0_MHCP;
--	bool is_mesh = (rxd0 & mesh_mask) == mesh_mask;
--	bool unicast, insert_ccmp_hdr = false;
-+	bool is_mesh, unicast, insert_ccmp_hdr = false;
- 	u8 remove_pad, amsdu_info, band_idx;
- 	u8 mode = 0, qos_ctl = 0;
- 	bool hdr_trans;
-@@ -452,6 +446,17 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 	u8 hw_aggr = false;
- 	struct mt7996_sta *msta = NULL;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+index 27d9c3c..b7e069e 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+@@ -2830,7 +2830,7 @@ static void mt7996_sta_set_decap_offload(struct ieee80211_hw *hw,
+ 	mutex_unlock(&dev->mt76.mutex);
+ }
  
-+	if (!pskb_may_pull(skb, 8 * sizeof(__le32)))
-+		return -EINVAL;
+-static const char mt7996_gstrings_stats[][ETH_GSTRING_LEN] = {
++static const char mt7996_gstrings_band_tx_stats[][ETH_GSTRING_LEN] = {
+ 	"tx_ampdu_cnt",
+ 	"tx_stop_q_empty_cnt",
+ 	"tx_mpdu_attempts",
+@@ -2870,6 +2870,9 @@ static const char mt7996_gstrings_stats[][ETH_GSTRING_LEN] = {
+ 	"tx_mu_mpdu",
+ 	"tx_mu_successful_mpdu",
+ 	"tx_su_successful_mpdu",
++};
 +
-+	rxd = (__le32 *)skb->data;
-+	rxd0 = le32_to_cpu(rxd[0]);
-+	rxd1 = le32_to_cpu(rxd[1]);
-+	rxd2 = le32_to_cpu(rxd[2]);
-+	rxd3 = le32_to_cpu(rxd[3]);
-+	rxd4 = le32_to_cpu(rxd[4]);
-+	is_mesh = (rxd0 & mesh_mask) == mesh_mask;
-+
- 	hw_aggr = status->aggr;
- 	memset(status, 0, sizeof(*status));
++static const char mt7996_gstrings_ple_stats[][ETH_GSTRING_LEN] = {
+ 	"tx_msdu_pack_1",
+ 	"tx_msdu_pack_2",
+ 	"tx_msdu_pack_3",
+@@ -2878,7 +2881,9 @@ static const char mt7996_gstrings_stats[][ETH_GSTRING_LEN] = {
+ 	"tx_msdu_pack_6",
+ 	"tx_msdu_pack_7",
+ 	"tx_msdu_pack_8",
++};
  
-@@ -532,7 +537,23 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 	if (rxd2 & MT_RXD2_NORMAL_MAX_LEN_ERROR)
- 		return -EINVAL;
++static const char mt7996_gstrings_band_rx_stats[][ETH_GSTRING_LEN] = {
+ 	/* rx counters */
+ 	"rx_fifo_full_cnt",
+ 	"rx_mpdu_cnt",
+@@ -2893,7 +2898,9 @@ static const char mt7996_gstrings_stats[][ETH_GSTRING_LEN] = {
+ 	"rx_pfdrop_cnt",
+ 	"rx_vec_queue_overflow_drop_cnt",
+ 	"rx_ba_cnt",
++};
  
--	rxd += 8;
-+	rxd_len = 8 * sizeof(__le32);
-+	if (rxd1 & MT_RXD1_NORMAL_GROUP_4)
-+		rxd_len += 4 * sizeof(__le32);
-+	if (rxd1 & MT_RXD1_NORMAL_GROUP_1)
-+		rxd_len += 4 * sizeof(__le32);
-+	if (rxd1 & MT_RXD1_NORMAL_GROUP_2)
-+		rxd_len += 4 * sizeof(__le32);
-+	if (rxd1 & MT_RXD1_NORMAL_GROUP_3) {
-+		rxd_len += 4 * sizeof(__le32);
-+		if (rxd1 & MT_RXD1_NORMAL_GROUP_5)
-+			rxd_len += 24 * sizeof(__le32);
-+	}
-+
-+	if (rxd_len >= skb->len || !pskb_may_pull(skb, rxd_len))
-+		return -EINVAL;
-+
-+	rxd = (__le32 *)skb->data + 8;
- 	if (rxd1 & MT_RXD1_NORMAL_GROUP_4) {
- 		u32 v0 = le32_to_cpu(rxd[0]);
- 		u32 v2 = le32_to_cpu(rxd[2]);
-@@ -542,8 +563,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 		seq_ctrl = FIELD_GET(MT_RXD10_SEQ_CTRL, v2);
++static const char mt7996_gstrings_vif_stats[][ETH_GSTRING_LEN] = {
+ 	/* per vif counters */
+ 	"v_tx_mode_cck",
+ 	"v_tx_mode_ofdm",
+@@ -2932,7 +2939,10 @@ static const char mt7996_gstrings_stats[][ETH_GSTRING_LEN] = {
+ 	"v_tx_nss_4",
+ };
  
- 		rxd += 4;
--		if ((u8 *)rxd - skb->data >= skb->len)
--			return -EINVAL;
- 	}
+-#define MT7996_SSTATS_LEN ARRAY_SIZE(mt7996_gstrings_stats)
++#define MT7996_SSTATS_LEN (ARRAY_SIZE(mt7996_gstrings_band_tx_stats) + \
++			   ARRAY_SIZE(mt7996_gstrings_ple_stats) + \
++			   ARRAY_SIZE(mt7996_gstrings_band_rx_stats) + \
++			   ARRAY_SIZE(mt7996_gstrings_vif_stats))
  
- 	if (rxd1 & MT_RXD1_NORMAL_GROUP_1) {
-@@ -573,8 +592,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 			}
- 		}
- 		rxd += 4;
--		if ((u8 *)rxd - skb->data >= skb->len)
--			return -EINVAL;
- 	}
- 
- 	if (rxd1 & MT_RXD1_NORMAL_GROUP_2) {
-@@ -595,8 +612,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 		}
- 
- 		rxd += 4;
--		if ((u8 *)rxd - skb->data >= skb->len)
--			return -EINVAL;
- 	}
- 
- 	/* RXD Group 3 - P-RXV */
-@@ -606,8 +621,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 
- 		rxv = rxd;
- 		rxd += 4;
--		if ((u8 *)rxd - skb->data >= skb->len)
--			return -EINVAL;
- 
- 		v3 = le32_to_cpu(rxv[3]);
- 
-@@ -618,11 +631,8 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 		status->chain_signal[3] = to_rssi(MT_PRXV_RCPI3, v3);
- 
- 		/* RXD Group 5 - C-RXV */
--		if (rxd1 & MT_RXD1_NORMAL_GROUP_5) {
-+		if (rxd1 & MT_RXD1_NORMAL_GROUP_5)
- 			rxd += 24;
--			if ((u8 *)rxd - skb->data >= skb->len)
--				return -EINVAL;
--		}
- 
- 		ret = mt7996_mac_fill_rx_rate(dev, status, sband, rxv, &mode);
- 		if (ret < 0)
-@@ -1683,9 +1693,14 @@ bool mt7996_rx_check(struct mt76_dev *mdev, void *data, int len)
+ /* Ethtool related API */
+ static
+@@ -2940,9 +2950,20 @@ void mt7996_get_et_strings(struct ieee80211_hw *hw,
+ 			   struct ieee80211_vif *vif,
+ 			   u32 sset, u8 *data)
  {
- 	struct mt7996_dev *dev = container_of(mdev, struct mt7996_dev, mt76);
- 	__le32 *rxd = (__le32 *)data;
--	__le32 *end = (__le32 *)&rxd[len / 4];
-+	__le32 *end;
- 	enum rx_pkt_type type;
- 
-+	if (len < (int)sizeof(*rxd))
-+		return false;
-+
-+	end = (__le32 *)&rxd[len / 4];
-+
- 	type = le32_get_bits(rxd[0], MT_RXD0_PKT_TYPE);
- 	if (type != PKT_TYPE_NORMAL) {
- 		u32 sw_type = le32_get_bits(rxd[0], MT_RXD0_SW_PKT_TYPE_MASK);
-@@ -1715,10 +1730,17 @@ void mt7996_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
- 			 struct sk_buff *skb, u32 *info)
- {
- 	struct mt7996_dev *dev = container_of(mdev, struct mt7996_dev, mt76);
--	__le32 *rxd = (__le32 *)skb->data;
--	__le32 *end = (__le32 *)&skb->data[skb_headlen(skb)];
-+	__le32 *rxd;
-+	__le32 *end;
- 	enum rx_pkt_type type;
- 
-+	if (!pskb_may_pull(skb, sizeof(*rxd))) {
-+		dev_kfree_skb(skb);
+-	if (sset == ETH_SS_STATS)
+-		memcpy(data, mt7996_gstrings_stats,
+-		       sizeof(mt7996_gstrings_stats));
++	if (sset != ETH_SS_STATS)
 +		return;
++
++	memcpy(data, mt7996_gstrings_band_tx_stats,
++	       sizeof(mt7996_gstrings_band_tx_stats));
++	data += sizeof(mt7996_gstrings_band_tx_stats);
++	memcpy(data, mt7996_gstrings_ple_stats,
++	       sizeof(mt7996_gstrings_ple_stats));
++	data += sizeof(mt7996_gstrings_ple_stats);
++	memcpy(data, mt7996_gstrings_band_rx_stats,
++	       sizeof(mt7996_gstrings_band_rx_stats));
++	data += sizeof(mt7996_gstrings_band_rx_stats);
++	memcpy(data, mt7996_gstrings_vif_stats,
++	       sizeof(mt7996_gstrings_vif_stats));
+ }
+ 
+ static
+@@ -2955,21 +2976,75 @@ int mt7996_get_et_sset_count(struct ieee80211_hw *hw,
+ 	return 0;
+ }
+ 
++struct mt7996_ethtool_worker_info {
++	struct mt76_ethtool_worker_info wi;
++	struct mt7996_vif *mvif;
++};
++
+ static void mt7996_ethtool_worker(void *wi_data, struct ieee80211_sta *sta)
+ {
+-	struct mt76_ethtool_worker_info *wi = wi_data;
++	struct mt7996_ethtool_worker_info *info = wi_data;
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 	struct mt7996_sta_link *msta_link;
+ 	unsigned int link_id;
+ 
+-	if (msta->vif->deflink.mt76.idx != wi->idx)
++	if (msta->vif != info->mvif)
+ 		return;
+ 
+ 	for (link_id = 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
+ 		msta_link = mt7996_sta_link(msta, link_id);
+ 		if (msta_link)
+-			mt76_ethtool_worker(wi, &msta_link->wcid.stats, true);
++			mt76_ethtool_worker(&info->wi, &msta_link->wcid.stats,
++					    true);
++	}
++}
++
++static struct mt7996_phy *
++mt7996_ethtool_link_mask_phy(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++			     unsigned long links)
++{
++	unsigned int link_id;
++
++	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		struct mt7996_vif_link *link =
++			mt7996_vif_link(dev, vif, link_id);
++		struct mt7996_phy *phy =
++			link ? mt7996_vif_link_phy(link) : NULL;
++
++		if (phy)
++			return phy;
 +	}
 +
-+	rxd = (__le32 *)skb->data;
-+	end = (__le32 *)&skb->data[skb_headlen(skb)];
- 	type = le32_get_bits(rxd[0], MT_RXD0_PKT_TYPE);
- 	if (type != PKT_TYPE_NORMAL) {
- 		u32 sw_type = le32_get_bits(rxd[0], MT_RXD0_SW_PKT_TYPE_MASK);
-@@ -1748,7 +1770,8 @@ void mt7996_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
- 		dev_kfree_skb(skb);
- 		break;
- 	case PKT_TYPE_RX_FW_MONITOR:
--		mt7996_debugfs_rx_fw_monitor(dev, skb->data, skb->len);
-+		if (dev->relay_fwlog && !skb_linearize(skb))
-+			mt7996_debugfs_rx_fw_monitor(dev, skb->data, skb->len);
- 		dev_kfree_skb(skb);
- 		break;
- 	case PKT_TYPE_NORMAL:
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 79772fc..46defef 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -1071,13 +1071,16 @@ mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
- 
- void mt7996_mcu_rx_event(struct mt7996_dev *dev, struct sk_buff *skb)
- {
--	struct mt7996_mcu_rxd *rxd = (struct mt7996_mcu_rxd *)skb->data;
-+	struct mt7996_mcu_rxd *rxd;
- 
--	if (skb->len < offsetofend(struct mt7996_mcu_rxd, ext_eid)) {
-+	if (skb->len < offsetofend(struct mt7996_mcu_rxd, ext_eid) ||
-+	    skb_linearize(skb)) {
- 		dev_kfree_skb(skb);
- 		return;
- 	}
- 
-+	rxd = (struct mt7996_mcu_rxd *)skb->data;
++	return NULL;
++}
 +
- 	if (rxd->option & MCU_UNI_CMD_UNSOLICITED_EVENT) {
- 		mt7996_mcu_uni_rx_unsolicited_event(dev, skb);
++static struct mt7996_phy *
++mt7996_ethtool_vif_phy(struct mt7996_dev *dev, struct ieee80211_vif *vif)
++{
++	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
++	struct mt7996_phy *phy;
++
++	if (!mvif->deflink.mt76.mvif)
++		return NULL;
++
++	if (!ieee80211_vif_is_mld(vif))
++		return mt7996_vif_link_phy(&mvif->deflink);
++
++	if (mvif->mt76.deflink_id < IEEE80211_MLD_MAX_NUM_LINKS) {
++		struct mt7996_vif_link *link =
++			mt7996_vif_link(dev, vif, mvif->mt76.deflink_id);
++
++		phy = link ? mt7996_vif_link_phy(link) : NULL;
++		if (phy)
++			return phy;
+ 	}
++
++	phy = mt7996_ethtool_link_mask_phy(dev, vif, vif->active_links);
++	if (phy)
++		return phy;
++
++	return mt7996_ethtool_link_mask_phy(dev, vif,
++					    vif->valid_links & ~vif->active_links);
+ }
+ 
+ static
+@@ -2979,90 +3054,99 @@ void mt7996_get_et_stats(struct ieee80211_hw *hw,
+ {
+ 	struct mt7996_dev *dev = mt7996_hw_dev(hw);
+ 	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
+-	struct mt7996_phy *phy = mt7996_vif_link_phy(&mvif->deflink);
+-	struct mt76_mib_stats *mib = &phy->mib;
+-	struct mt76_ethtool_worker_info wi = {
+-		.data = data,
+-		.idx = mvif->deflink.mt76.idx,
++	struct mt7996_ethtool_worker_info info = {
++		.wi = {
++			.data = data,
++		},
++		.mvif = mvif,
+ 	};
++	struct mt76_mib_stats *mib;
++	struct mt7996_phy *phy;
+ 	/* See mt7996_ampdu_stat_read_phy, etc */
+ 	int i, ei = 0;
+ 
+-	if (!phy)
+-		return;
+-
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+-	mt7996_mac_update_stats(phy);
+-	mt7996_mac_update_ple_stats(dev);
+-
+-	data[ei++] = mib->tx_ampdu_cnt;
+-	data[ei++] = mib->tx_stop_q_empty_cnt;
+-	data[ei++] = mib->tx_mpdu_attempts_cnt;
+-	data[ei++] = mib->tx_mpdu_success_cnt;
+-	data[ei++] = mib->tx_rwp_fail_cnt;
+-	data[ei++] = mib->tx_rwp_need_cnt;
+-	data[ei++] = mib->tx_bf_ebf_ppdu_cnt;
+-	data[ei++] = mib->tx_bf_ibf_ppdu_cnt;
+-
+-	/* Tx ampdu stat */
+-	for (i = 0; i < 15 /*ARRAY_SIZE(bound)*/; i++)
+-		data[ei++] = phy->mt76->aggr_stats[i];
+-	data[ei++] = phy->mib.ba_miss_cnt;
+-
+-	/* Tx Beamformer monitor */
+-	data[ei++] = mib->tx_bf_ibf_ppdu_cnt;
+-	data[ei++] = mib->tx_bf_ebf_ppdu_cnt;
+-
+-	/* Tx Beamformer Rx feedback monitor */
+-	data[ei++] = mib->tx_bf_rx_fb_all_cnt;
+-	data[ei++] = mib->tx_bf_rx_fb_he_cnt;
+-	data[ei++] = mib->tx_bf_rx_fb_vht_cnt;
+-	data[ei++] = mib->tx_bf_rx_fb_ht_cnt;
+-
+-	data[ei++] = mib->tx_bf_rx_fb_bw;
+-	data[ei++] = mib->tx_bf_rx_fb_nc_cnt;
+-	data[ei++] = mib->tx_bf_rx_fb_nr_cnt;
+-
+-	/* Tx Beamformee Rx NDPA & Tx feedback report */
+-	data[ei++] = mib->tx_bf_fb_cpl_cnt;
+-	data[ei++] = mib->tx_bf_fb_trig_cnt;
+-
+-	/* Tx SU & MU counters */
+-	data[ei++] = mib->tx_mu_bf_cnt;
+-	data[ei++] = mib->tx_mu_mpdu_cnt;
+-	data[ei++] = mib->tx_mu_acked_mpdu_cnt;
+-	data[ei++] = mib->tx_su_acked_mpdu_cnt;
++	phy = mt7996_ethtool_vif_phy(dev, vif);
++	if (phy) {
++		mib = &phy->mib;
++		mt7996_mac_update_stats(phy);
++
++		data[ei++] = mib->tx_ampdu_cnt;
++		data[ei++] = mib->tx_stop_q_empty_cnt;
++		data[ei++] = mib->tx_mpdu_attempts_cnt;
++		data[ei++] = mib->tx_mpdu_success_cnt;
++		data[ei++] = mib->tx_rwp_fail_cnt;
++		data[ei++] = mib->tx_rwp_need_cnt;
++		data[ei++] = mib->tx_bf_ebf_ppdu_cnt;
++		data[ei++] = mib->tx_bf_ibf_ppdu_cnt;
++
++		/* Tx ampdu stat */
++		for (i = 0; i < 15 /*ARRAY_SIZE(bound)*/; i++)
++			data[ei++] = phy->mt76->aggr_stats[i];
++		data[ei++] = phy->mib.ba_miss_cnt;
++
++		/* Tx Beamformer monitor */
++		data[ei++] = mib->tx_bf_ibf_ppdu_cnt;
++		data[ei++] = mib->tx_bf_ebf_ppdu_cnt;
++
++		/* Tx Beamformer Rx feedback monitor */
++		data[ei++] = mib->tx_bf_rx_fb_all_cnt;
++		data[ei++] = mib->tx_bf_rx_fb_he_cnt;
++		data[ei++] = mib->tx_bf_rx_fb_vht_cnt;
++		data[ei++] = mib->tx_bf_rx_fb_ht_cnt;
++
++		data[ei++] = mib->tx_bf_rx_fb_bw;
++		data[ei++] = mib->tx_bf_rx_fb_nc_cnt;
++		data[ei++] = mib->tx_bf_rx_fb_nr_cnt;
++
++		/* Tx Beamformee Rx NDPA & Tx feedback report */
++		data[ei++] = mib->tx_bf_fb_cpl_cnt;
++		data[ei++] = mib->tx_bf_fb_trig_cnt;
++
++		/* Tx SU & MU counters */
++		data[ei++] = mib->tx_mu_bf_cnt;
++		data[ei++] = mib->tx_mu_mpdu_cnt;
++		data[ei++] = mib->tx_mu_acked_mpdu_cnt;
++		data[ei++] = mib->tx_su_acked_mpdu_cnt;
++	} else {
++		ei = ARRAY_SIZE(mt7996_gstrings_band_tx_stats);
++	}
+ 
++	mt7996_mac_update_ple_stats(dev);
+ 	/* Tx amsdu info (pack-count histogram) */
+ 	for (i = 0; i < ARRAY_SIZE(dev->tx_amsdu); i++)
+ 		data[ei++] = dev->tx_amsdu[i];
+ 
+-	/* rx counters */
+-	data[ei++] = mib->rx_fifo_full_cnt;
+-	data[ei++] = mib->rx_mpdu_cnt;
+-	data[ei++] = mib->channel_idle_cnt;
+-	data[ei++] = mib->rx_vector_mismatch_cnt;
+-	data[ei++] = mib->rx_delimiter_fail_cnt;
+-	data[ei++] = mib->rx_len_mismatch_cnt;
+-	data[ei++] = mib->rx_ampdu_cnt;
+-	data[ei++] = mib->rx_ampdu_bytes_cnt;
+-	data[ei++] = mib->rx_ampdu_valid_subframe_cnt;
+-	data[ei++] = mib->rx_ampdu_valid_subframe_bytes_cnt;
+-	data[ei++] = mib->rx_pfdrop_cnt;
+-	data[ei++] = mib->rx_vec_queue_overflow_drop_cnt;
+-	data[ei++] = mib->rx_ba_cnt;
++	if (phy) {
++		/* rx counters */
++		data[ei++] = mib->rx_fifo_full_cnt;
++		data[ei++] = mib->rx_mpdu_cnt;
++		data[ei++] = mib->channel_idle_cnt;
++		data[ei++] = mib->rx_vector_mismatch_cnt;
++		data[ei++] = mib->rx_delimiter_fail_cnt;
++		data[ei++] = mib->rx_len_mismatch_cnt;
++		data[ei++] = mib->rx_ampdu_cnt;
++		data[ei++] = mib->rx_ampdu_bytes_cnt;
++		data[ei++] = mib->rx_ampdu_valid_subframe_cnt;
++		data[ei++] = mib->rx_ampdu_valid_subframe_bytes_cnt;
++		data[ei++] = mib->rx_pfdrop_cnt;
++		data[ei++] = mib->rx_vec_queue_overflow_drop_cnt;
++		data[ei++] = mib->rx_ba_cnt;
++	} else {
++		ei += ARRAY_SIZE(mt7996_gstrings_band_rx_stats);
++	}
+ 
+ 	/* Add values for all stations owned by this vif */
+-	wi.initial_stat_idx = ei;
+-	ieee80211_iterate_stations_atomic(hw, mt7996_ethtool_worker, &wi);
++	info.wi.initial_stat_idx = ei;
++	ieee80211_iterate_stations_atomic(hw, mt7996_ethtool_worker, &info);
+ 
+ 	mutex_unlock(&dev->mt76.mutex);
+ 
+-	if (wi.sta_count == 0)
++	if (info.wi.sta_count == 0)
  		return;
+ 
+-	ei += wi.worker_stat_count;
++	ei += info.wi.worker_stat_count;
+ 	if (ei != MT7996_SSTATS_LEN)
+ 		dev_err(dev->mt76.dev, "ei: %d  MT7996_SSTATS_LEN: %d",
+ 			ei, (int)MT7996_SSTATS_LEN);
 -- 
 2.43.0
 
