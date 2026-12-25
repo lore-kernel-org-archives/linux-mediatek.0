@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FD9606A31A
-	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC53606A320
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0odMjsom;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ix1d30RG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dfXyslQ4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJNgjTZC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,83 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o1k3MKCriPMtOwHGMbEYJ8K1gyyiq6F3IHNImM55Bng=; b=0odMjsomFEl7LGNzmi5Yy6gmX2
-	gXymz7r0Lt6j7dzsENtH77dedbO+JtfBy+acyE+IRqNUBhPqNCGKfa8jw890/0zKeVKiszyHytWk7
-	xI8OAXbE2LiayvEvQzPyUBcEcxRxTkE8hh4/48BWRBvu16Y12/yeu3T/eYur7om/MRSuS2kTBUfUP
-	yctO3yDXQH04/x9x2jVVUsLAVPmWi15vKRnyrnlf8E0zlQlonL5LvA2klVQUV5Qd+2SABPutqNFpg
-	JRO4dnMLEGDHQ6aDYDuKn8b6lhFLLOgLUZn+/g2ectEFPsBItO4pXpMSui3iuHRNmtPqyc5iNHiT4
-	Q4AI/Lhw==;
+	bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=; b=dfXyslQ4yikzmHWBhb7HPi1nTG
+	c6Cqrlg/YDeMOlbM5NQaYp02YqC76LLxFxOzPyRY/bIfXGGrUYxT1bfusJCLAlELdpx0yg5Qx0coc
+	QA8chC1qgzhmdKuz6lurz8wp/JLhvkcpAAEYZC0zKco1s8EIPM28VXcgZ/VI0K70NBIX8Lfza7cUc
+	jhEWNQY6A1OPCNxwhXwX6ZCsrke6GTzMDDO34rJhBuqOpdyIVZg0uB7U1JSUY7zGhR14WBZJyGqYZ
+	JsuYKTAL2SHegwl7+vDtThVn+sgwgFPeXrrSAR0JMQhL84dz0+QoekaZW1n63JvcG3UrnvCfxkoZO
+	bPmbZAGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvUS-0000000FvVa-3pkr;
-	Fri, 25 Dec 2026 02:57:08 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xgvUn-0000000FvY1-01px;
+	Fri, 25 Dec 2026 02:57:29 +0000
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvUP-0000000FvV5-3AyZ
+	id 1xgvUj-0000000FvX5-3dZS
 	for linux-mediatek@lists.infradead.org;
-	Fri, 25 Dec 2026 02:57:07 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-33fb4680717so3849273eec.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:57:05 -0800 (PST)
+	Fri, 25 Dec 2026 02:57:27 +0000
+Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38ab8092b33so5219981eec.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:57:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167425; x=1798772225; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798167445; x=1798772245; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o1k3MKCriPMtOwHGMbEYJ8K1gyyiq6F3IHNImM55Bng=;
-        b=Ix1d30RGRIgWoZGzyhJUrH/7pB+dH5RzGq9O0KZwoAxcQLJE6Ud/1rO98Sl6guHKGQ
-         7QAnS/scuex2Lx8ovq0wm8OudoKhHhHHcIO+DxmPgqHX2VIddccO0FtF0SCtpv0wXLK+
-         7MmwUaBiTI4KfrtZ1w6QvId9RHcG7i6vkMvIZrXvFedxynKONc4XVT7XF0j0hZVoc4IP
-         /LFGLARoK7QElUHz+y7hJJ9+AfEeHgNhAzOdDmCKH8PeTPjXlZQ0Vhb69A7XS70Jd5gI
-         z13dSdSvfXziD91LmzUQkOjzXy1uVk5896DQgCjKklL8fjR0booiG1UtZ4pjw2eAvrVO
-         OteA==
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=tJNgjTZCJK4IW7JMbTBMg7Y3nG3lieyuLe4JaFZxzFovMPa7T9oZbg8D2bk51B1fhg
+         3B5qQHcLa1lK6LuhBDGpZtT8P1tmmMp7y9RFUDeJjehgMTT1NxAEu7EH3OasJdhJGdhJ
+         HIkaVRWHAAEiX+9HMm3IWPX4JCISyjWkDFecXF5ih5tB4IKIpxnFDT2C9oNeLE92wuGY
+         S2UvW6XJi/LlMkklVpOS25i9QuPV/F2+gddXWj2zTeOKdjKp/ssT3bAWOQynfPOPAME4
+         KnWTbxq/u60FOrRt5tEKQOKuLJR5qJIxABTqWo3s3QrKENspN4nxtCrmKBjgrPzWqLhi
+         zquw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167425; x=1798772225;
+        d=1e100.net; s=20260707; t=1798167445; x=1798772245;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=o1k3MKCriPMtOwHGMbEYJ8K1gyyiq6F3IHNImM55Bng=;
-        b=MscJlAJ6H7R2bhaL8cTZUV79vXSB3gG/EbWfoS/xpErH/cPqEyYa1byYF06yO9K+vR
-         NTYBJQIIDyMvwYUyF9Nfe8OpEVKUXt3bu4Ytt7LImTB9uc81uF/WXQW1aeOAUntELgu7
-         caqlWuRNTT96As9J+ldQKu8Qn8P7IMdAtFO/cvc26/p/Uw/qpmAw8ax/eanukN0vCYdv
-         7cFHWdu+YgGMQ/Lxc+HgHR4hy1g5GsY6rdZAqmxcJ0Ga+S5Uow/RaV4GjNW2Ur7recJ3
-         qxrhQUDRR9g49AR61hjCptx2LqXvO6y6G4Vy2X8KDK+pwmXhiIJsKPnlgDcl4qpCXSFU
-         JbrQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNJ0LsV+8myOVgvu+1x5Ho5XLJ+o2Pl06WAnI9wS/AErWbOOlaS+8CacNMRtVgPgtb5IrAdCCotfRppy8U2Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEaTeJury5kAwOyAJgfkalWzEsUKBr6zAcTp2dDiPSG4h7+27xu
-	59Fy2sTuKjPj3ykiUMD7tgJ7zdxANJdaneqVXzewz5kGcNKN+JhlpiibPZL52A==
-X-Gm-Gg: AZFdTZfLH2kgU2euRgi7bkjoQhAnYCacUnrDd2cVLUGur7nBVYu+IDu/UO47j9TxeO/
-	VopPCnCvvPq8yIxPtzlXsuVNcnyfOZyC4JnyOxiUO5LZf0+94EumYjCQTyqAICHAddDPVm4JxzV
-	FbS40NwPLR4H+KaelzZSOaoICZEhc2x8H/5Rqn9+tr+Y4NjtardoO4LmQ4zy8Pp6jlMiabrCXWD
-	FoV9ge6TqEocDihkzHYP73O5FjG7hDH0kgAUmdi/TJ+KwkGq0Ij+FTegYRV4JpAROvTrM096mk+
-	QCtRzASHM7WO11RzJoGN703sbMEh4n2h3JMUMUKuA7TzZvc8y4SGtUuti/LwGBz3lg5bTGN4w9Y
-	OiCINVfeHKvpbgGluP0m+HmyIZHW12bQ6+F9+s+vYRE+G1BBA/qR/6LNNRBd+RER/i6ZI7WkvaP
-	Dkq7iBGnSgcYAwxXySri5oIVSg6U4p0c8pA1q3/0cttsoUtkc95hC3ow2IFEFA+Mhuse/OmZEYX
-	EC3dXGP29dhBQ8SCSGbWLLHYEwBWHcDPDlwNALmluftQgzvnzgmUOhc0FbbqmV5ziisBERXm4U7
-	NKZYOXBYSfgxzmL/ZF3bOPK+t1g46tLfKOKxNUZRXS781IvngEwkOaA=
-X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr15220354eec.14.1798167424798;
-        Thu, 24 Dec 2026 18:57:04 -0800 (PST)
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=jgGrOzGJ51So1Dr3k1FdcdEsNyy8Pv6Gs3f3LL3xxcQjMWPG7u5m56/2spBx/g11+m
+         ivjpeJdA+WiXKf/iXX5G+zFbyp4p1BjaanSeDUTLipY45ZZXOtzyJShXtA0G3MDy1nFG
+         bmJFgdmysuMHdse2YeEQsxm0k2zeE0qxji6ncTeBbkr18WkTcFsF2U5emLp8Z+XSVJKS
+         m9JdZ5aT1dBxNcQ87C9+1hQjDIXL0zxQxprTm45rL4v7pNjfpJlAvfZuN5qNtFwXuOZo
+         ED4qanc2dlvvrlZidYg9bCoEVm8InjuYiqUAHEJhD3zJLzHG1kdIRgNn6vEaOoCxOEXG
+         deYQ==
+X-Forwarded-Encrypted: i=1; AL+hErG3xb144ffRkk/U2FkOYnzUHEBbrrqEpeItHWoly4EG4tS3oYjEtAgnapcgeajZM/akergD1rhAiUwg/mVMRw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFV/xYViNSfgXV0Y6EhZbPCCbwMK8cYT224OSWlIFym/CRo3n50
+	vA4Emgswe7RzPkWISWH3A2c0u6qQxveMNStA8bC7jW0/DpySXXZxRK+3
+X-Gm-Gg: AZFdTZcEZozs7BwoG3AHjXLG2DjzdiNlUZ+YulpsuGRF8BMVHN2vS7kBiG83iiJs9jU
+	JZ9QCYzYZf6poNPHWkgaFPBNplchvp/QH42QRPshNu+Pl+3rxRIbkLAndpNCAV3NjU66ktcgf0M
+	eUBf3nctUrEDdWKlJQHWE+7Q547IBwo3yHJVEfeG45kVbZZwqXx8Ir6Edzj6UNtRSvkBKyVoM6U
+	oh+ifaj+x8Gg+e6qG20NTQu1MHVACpYihS/GyZF8tQ2DEdvHlLXB1nmtCFf0+q+uL5T7/tPdm8m
+	aifJ3yuiFvKyxD+yg8fXKRpfS6wg96LuDqwwPmUfFyas0+vqX3nGxJc7lq0CD8sldkv3FcqzTXF
+	NvXD2c5Lfo9CJnv9ccLekUxGsFg4GjcYHvZUcMI8wPjIq2G1dNu4MstjcTGqO5EEcZkdWrnPHyU
+	iokPKMlNsHjNgBtFdbKVsxeW/ttxSCT+2VW0VMQ84assqgW1iB/Nq59PNjcE60JGsEOvlSvdJc+
+	/9eNlCR8UcwC0bjdTtiDzjRiqkWKiOUtUH+V5kvUFVV+nJzoL3/XyQk+TNisPgj4iZFzgox86P5
+	sdn17sndA16j/Meej+tcThZNzplF0j4/c0kz38CeUye63A1jZj9vDdI=
+X-Received: by 2002:a05:7300:8c2c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38b278e3623mr13458752eec.19.1798167444798;
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
 Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm56305272eec.18.2026.12.24.18.57.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm11324537eec.20.2026.12.24.18.57.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:57:04 -0800 (PST)
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH mt76] wifi: mt76: mt7996: keep host off NPU-owned RRO and TXFREE RX rings
-Date: Thu, 24 Dec 2026 18:56:59 -0800
-Message-ID: <20261225025659.102791-1-yyh94306@gmail.com>
+Subject: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
+Date: Thu, 24 Dec 2026 18:57:17 -0800
+Message-ID: <20261225025717.103336-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_185705_798854_30941CDA 
-X-CRM114-Status: GOOD (  14.46  )
+X-CRM114-CacheID: sfid-20261224_185725_985737_A2BE0C8F 
+X-CRM114-Status: GOOD (  10.90  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,181 +113,77 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When Airoha NPU offloading is active (without WED), NPU firmware owns
-every HW-RRO RX ring programmed by mt7996_npu_rxd_init() (RRO_BAND0/2,
-MSDU_PAGE_BAND0..2, RRO_IND on MT7996) or mt7992_npu_rxd_init()
-(RRO_BAND0/1, RRO_RXDMAD_C on MT7992), as well as the MT_NPU_Q_TXFREE
-ring (MT_RXQ_TXFREE_BAND0 on MT7996, MT_RXQ_MAIN_WA on MT7992) bound in
-mt7996_npu_rx_event_init(). Currently the host still interferes with
-those rings:
+airoha_ppe_set_xmit_frame_size() aggregates the maximum MTU across all
+running net_devices attached to a GDM port and writes the result only
+to the calling device's REG_PPE_MTU(ppe_id, index). When a single GDM
+port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
+devices use PPE0 while WAN devices use PPE1, so aggregating across all
+port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa), and
+a WAN/LAN role swap (via airoha_enable_qos_for_gdm34() /
+airoha_disable_qos_for_gdm34()) leaves the vacated PPE instance stale.
 
-- mt7996_dma_rro_start() runs right after mt7996_npu_hw_init() and only
-  skips enabling MT_INT_RRO_RX_DONE; it still calls mt76_queue_rx_init()
-  on every RRO ring, registering unused host NAPIs, filling host
-  page-pool buffers, and advancing cpu_idx on live NPU-owned rings.
-- mt76_dma_init() and mt76_dma_rx_cleanup() do not skip MT_NPU_Q_TXFREE
-  (and mt76_dma_rx_cleanup() does not skip NPU-owned RRO rings upfront).
-- mt76_dma_rx_reset() writes MT_DMA_CTL_DMA_DONE across q->desc[] and
-  runs mt76_dma_rx_cleanup() before its NPU early-return checks, and
-  mt7996_dma_reset() overwrites NPU-owned RRO and TXFREE ring registers
-  with host ring addresses/indices.
-- mt7996_dma_init() tags MT_RXQ_TXFREE_BAND0 as MT_NPU_Q_TXFREE(0) for
-  all non-MT7992 chips instead of restricting it to MT7996.
-- mt7996_mac_restart() and mt7996_irq_tasklet() operate on RX NAPIs
-  without checking dev->mt76.napi[i].dev, which would hang in
-  napi_disable() or schedule an unregistered NAPI on NPU-owned rings.
+Snapshot airoha_ppe_is_enabled(eth, 1) once, track the maximum running
+MTU per mapped PPE instance across port->devs[], and update every
+enabled PPE instance's MTU register for that port. When PPE1 is
+disabled, all running devices still map to and update PPE0 together.
 
-Fix each of those host/NPU ring ownership gaps while preserving WED
-precedence whenever WED is active. Because neither mt76_dma_init() nor
-mt7996_dma_rro_start() ever queues host page-pool buffers into NPU-owned
-RRO or MT_NPU_Q_TXFREE rings (q->queued stays 0 and q->rx_head stays
-NULL), skipping mt76_dma_rx_cleanup() leaves no unreturned buffers
-before page_pool_destroy().
+Spotted by code inspection while auditing Airoha AN7581 PPE offload;
+compile-tested against net with aarch64 GCC 15.3.0 -Werror and
+hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
+6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
+updates, confirming both PPE0 and PPE1 registers stay initialized and
+isolated.
 
-Fixes: ae8ee98014ba ("wifi: mt76: mt7996: Move RRO dma start in a dedicated routine")
-Fixes: 53afca4329af ("wifi: mt76: Enable NPU support for MT7996 devices")
+Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/dma.c      | 22 ++++++++++++-------
- .../net/wireless/mediatek/mt76/mt7996/dma.c   | 13 ++++++++---
- .../net/wireless/mediatek/mt76/mt7996/mac.c   |  4 ++--
- .../net/wireless/mediatek/mt76/mt7996/mmio.c  |  2 +-
- 4 files changed, 27 insertions(+), 14 deletions(-)
+ drivers/net/ethernet/airoha/airoha_ppe.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/dma.c b/drivers/net/wireless/mediatek/mt76/dma.c
-index 6685863..35bd5fe 100644
---- a/drivers/net/wireless/mediatek/mt76/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/dma.c
-@@ -903,6 +903,12 @@ mt76_dma_rx_cleanup(struct mt76_dev *dev, struct mt76_queue *q)
- 	if (!q->ndesc)
- 		return;
+diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+index e1f7a90..f055df7 100644
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -104,8 +104,10 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ {
+ 	struct airoha_gdm_port *port = dev->port;
+ 	struct airoha_eth *eth = dev->eth;
+-	int i, ppe_id, index;
+-	u32 len = 0;
++	bool ppe1_en = airoha_ppe_is_enabled(eth, 1);
++	int index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
++	u32 len[2] = {};
++	int i, ppe_id;
  
-+	if (mt76_queue_is_npu_txfree(q) ||
-+	    (mt76_npu_device_active(dev) &&
-+	     !mtk_wed_device_active(&dev->mmio.wed) &&
-+	     mt76_queue_is_wed_rro(q)))
-+		return;
-+
- 	if (mt76_queue_is_npu(q)) {
- 		mt76_npu_queue_cleanup(dev, q);
- 		return;
-@@ -939,6 +945,12 @@ mt76_dma_rx_reset(struct mt76_dev *dev, enum mt76_rxq_id qid)
- 	if (!q->ndesc)
- 		return;
- 
-+	if (mt76_queue_is_npu_txfree(q) ||
-+	    (mt76_npu_device_active(dev) &&
-+	     !mtk_wed_device_active(&dev->mmio.wed) &&
-+	     mt76_queue_is_wed_rro(q)))
-+		return;
-+
- 	if (!mt76_queue_is_wed_rro_ind(q) &&
- 	    !mt76_queue_is_wed_rro_rxdmad_c(q) && !mt76_queue_is_npu(q)) {
- 		int i;
-@@ -959,13 +971,6 @@ mt76_dma_rx_reset(struct mt76_dev *dev, enum mt76_rxq_id qid)
- 	    mt76_queue_is_wed_rro(q))
- 		return;
- 
--	if (mt76_npu_device_active(dev) &&
--	    mt76_queue_is_wed_rro(q))
--		return;
--
--	if (mt76_queue_is_npu_txfree(q))
--		return;
--
- 	mt76_dma_sync_idx(dev, q);
- 	if (mt76_queue_is_npu(q))
- 		mt76_npu_fill_rx_queue(dev, q);
-@@ -1167,7 +1172,8 @@ mt76_dma_init(struct mt76_dev *dev,
- 	init_completion(&dev->mmio.wed_reset_complete);
- 
- 	mt76_for_each_q_rx(dev, i) {
--		if (mt76_queue_is_wed_rro(&dev->q_rx[i]))
-+		if (mt76_queue_is_wed_rro(&dev->q_rx[i]) ||
-+		    mt76_queue_is_npu_txfree(&dev->q_rx[i]))
+ 	for (i = 0; i < ARRAY_SIZE(port->devs); i++) {
+ 		struct airoha_gdm_dev *d = port->devs[i];
+@@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
  			continue;
  
- 		mt76_dma_rx_queue_init(dev, i, poll);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/dma.c b/drivers/net/wireless/mediatek/mt76/mt7996/dma.c
-index 46d213c..c8da6b9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/dma.c
-@@ -635,6 +635,9 @@ void mt7996_dma_rro_start(struct mt7996_dev *dev)
- 		return;
- 	}
- 
-+	if (mt76_npu_device_active(&dev->mt76))
-+		return;
+ 		netdev = netdev_from_priv(d);
+-		if (netif_running(netdev))
+-			len = max_t(u32, len, netdev->mtu);
++		if (!netif_running(netdev))
++			continue;
 +
- 	if (is_mt7996(&dev->mt76)) {
- 		mt76_queue_rx_init(dev, MT_RXQ_MSDU_PAGE_BAND1,
- 				   mt76_dma_rx_poll);
-@@ -658,8 +661,7 @@ void mt7996_dma_rro_start(struct mt7996_dev *dev)
- 				   mt76_dma_rx_poll);
++		ppe_id = !airoha_is_lan_gdm_dev(d) && ppe1_en;
++		len[ppe_id] = max_t(u32, len[ppe_id], netdev->mtu);
  	}
+-	len += VLAN_ETH_HLEN;
  
--	if (!mt76_npu_device_active(&dev->mt76))
--		mt7996_irq_enable(dev, MT_INT_RRO_RX_DONE);
-+	mt7996_irq_enable(dev, MT_INT_RRO_RX_DONE);
+-	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+-	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+-	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+-		      FP_EGRESS_MTU_MASK(index),
+-		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
++	for (ppe_id = 0; ppe_id <= ppe1_en; ppe_id++)
++		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
++			      FP_EGRESS_MTU_MASK(index),
++			      __field_prep(FP_EGRESS_MTU_MASK(index),
++					   len[ppe_id] + VLAN_ETH_HLEN));
  }
  
- int mt7996_dma_init(struct mt7996_dev *dev)
-@@ -892,7 +894,8 @@ int mt7996_dma_init(struct mt7996_dev *dev)
- 				/* tx free notify event from WA for band0 */
- 				dev->mt76.q_rx[MT_RXQ_TXFREE_BAND0].flags = MT_WED_Q_TXFREE;
- 				dev->mt76.q_rx[MT_RXQ_TXFREE_BAND0].wed = wed;
--			} else if (mt76_npu_device_active(&dev->mt76)) {
-+			} else if (is_mt7996(&dev->mt76) &&
-+				   mt76_npu_device_active(&dev->mt76)) {
- 				dev->mt76.q_rx[MT_RXQ_TXFREE_BAND0].flags = MT_NPU_Q_TXFREE(0);
- 			}
- 
-@@ -1057,6 +1060,10 @@ void mt7996_dma_reset(struct mt7996_dev *dev, bool force)
- 					mt76_queue_reset(dev, q, false);
- 				continue;
- 			}
-+		} else if (mt76_npu_device_active(&dev->mt76) &&
-+			   (mt76_queue_is_wed_rro(q) ||
-+			    mt76_queue_is_npu_txfree(q))) {
-+			continue;
- 		}
- 		mt76_queue_reset(dev, q, true);
- 	}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-index bfe89ac..a68fd3f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-@@ -2391,7 +2391,7 @@ mt7996_mac_restart(struct mt7996_dev *dev)
- 		    mt76_queue_is_wed_rro(&mdev->q_rx[i]))
- 			continue;
- 
--		if (mdev->q_rx[i].ndesc)
-+		if (dev->mt76.napi[i].dev)
- 			napi_disable(&dev->mt76.napi[i]);
- 	}
- 	napi_disable(&dev->mt76.tx_napi);
-@@ -2407,7 +2407,7 @@ mt7996_mac_restart(struct mt7996_dev *dev)
- 		    mt76_queue_is_wed_rro(&mdev->q_rx[i]))
- 			continue;
- 
--		if (mdev->q_rx[i].ndesc) {
-+		if (dev->mt76.napi[i].dev) {
- 			napi_enable(&dev->mt76.napi[i]);
- 			local_bh_disable();
- 			napi_schedule(&dev->mt76.napi[i]);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mmio.c b/drivers/net/wireless/mediatek/mt76/mt7996/mmio.c
-index ff5687d..b21dcbf 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mmio.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mmio.c
-@@ -790,7 +790,7 @@ static void mt7996_irq_tasklet(struct tasklet_struct *t)
- 		napi_schedule(&dev->mt76.tx_napi);
- 
- 	for (i = 0; i < __MT_RXQ_MAX; i++) {
--		if ((intr & MT_INT_RX(i)))
-+		if ((intr & MT_INT_RX(i)) && dev->mt76.napi[i].dev)
- 			napi_schedule(&dev->mt76.napi[i]);
- 	}
- 
+ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
 -- 
 2.43.0
 
