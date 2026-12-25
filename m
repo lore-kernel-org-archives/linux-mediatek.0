@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9D8606A31F
-	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:36:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7FB606A31A
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 02:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+a6NRYh;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hi+Zsk8Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TypH+hHO;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkrRXARe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,97 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=; b=I+a6NRYhxhAzXIMx7eNZrPctkC
-	PbtyLgOy/kqSij6WIOkW4ro0bQEoY04ZT9iL3j2YiXOKtodZHhpCMz1VQCdKHAhwCUMXn6dpPvgg5
-	4eVHW6x2lbN8Wd/q0bKqgU/ED7X/Xs4siVy+vNAkFk+zBqh7fl2nrfaMkn8Vxk4/pmbK2M2CjJg4y
-	cX5zWU9Ap0NzChFWG6KEz+ZRR/qoLKiKrRCJczyujS230yvgSWydpT14b7ioV6M751DxE41E7TOZv
-	88RgQDfEN7T7ATR9lrQBN16TkJPLzce7CvdZsZ0P48HmBFum9GfIfCAUvFaM0TqMQ6X1avb3JkvxW
-	e8vfDE+Q==;
+	bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=; b=TypH+hHOxPScZjDWosOJAPZ9vI
+	doW13QMHIwsQ3Q5NhkN2wQ8BNIJVVygEg8zxadrVqctp3WaPcrDX18QiinR2iuakzTshQf3SqaemW
+	McgxNACBByMr/9AweXFzTB3aNWzYwCREqzc9gXsZpjIhHYM2ABUyYTxy3D7wPlAICHAYDrgrC2PPL
+	K6sdhVCSgm+lLFJHppX7ax1iB8/lZzP/ncZZlAOwsK/ZpV7so0BC9Z1QWs5xHHemF7TxFRywLx8NM
+	Ly/o4HcbcOa8IWD22fkfyF6y59tInCM/ApZttJSLPekLtvl/rm9gJ/6KF2+hvxz9cTe7ONAYbs/vA
+	6vOJiWKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgv9y-0000000FuYO-3tag;
-	Fri, 25 Dec 2026 02:35:58 +0000
-Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
+	id 1xgvU2-0000000FvPV-2kOt;
+	Fri, 25 Dec 2026 02:56:42 +0000
+Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgv9w-0000000FuXk-3XxT
+	id 1xgvU0-0000000FvP7-2a0B
 	for linux-mediatek@lists.infradead.org;
-	Fri, 25 Dec 2026 02:35:58 +0000
-Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38ab8092b33so5206134eec.1
-        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
+	Fri, 25 Dec 2026 02:56:41 +0000
+Received: by mail-dl1-x1232.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso1023352c88.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 24 Dec 2026 18:56:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798167399; x=1798772199; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=Hi+Zsk8ZQ4jC3dLLqZTjebvJCAAQxjgwQ6b5oEYWtVqsWONRcnpEfc3RJ8nf6XhxhM
-         J/Ty+0GhBc0SXaB6BI7JAdHoSQ4Bp337przbh9tHkfsDoGFRnoaRqI5nax5XfjfUbTfj
-         PLKiuMgyPwV8iSeuO03pssQxn1Ebq6Sb9Bkca6g1fxjOAT0olNKvAQq2KYraiZaAd+EL
-         9Gtl3Ra70s92EhJHCMZf5/UN6EwZYIHaFcB2R721Ra8o6SSK0AT9rJhJrYRf9rMFZmwN
-         7GdxE8V0Ege81JsYPfWaBbJE+IeHzmJSBduAPXKTFNTerVw97ux8FFnjXao/lBPDkXhu
-         2ipQ==
+        bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=;
+        b=xkrRXAReWjylAWyZGZm4pzJYiqaVRRPQd6LnCYlSvmQm97Uor6633USiplpDBJ6mkc
+         BjIn6BqgYSNLu+0fy1j2XXjDRx7h7av5W4B7rU3THHEWlq52JmqhLLqTYAeYLN9zbHjO
+         oP/H+kFjree0A3x5Ey826qXs9X6jnJaonx593zMbMUuue/ATccyKXkFCccWEmSqqNCry
+         v2c4I81FVE8VRdaTIptI397+soFGCz04Tg94Z2dpmkXr+O2LnCqyeEZ1gkYxyyO63cBF
+         2Q4pDljEscfg1GWT7cihG+WaJ9Mi6eFb9PgzOhmTu6b8U2mRtlRnU/D4uo01sT8VD18N
+         491A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
+        d=1e100.net; s=20260707; t=1798167399; x=1798772199;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=PamC6OtvardFeuANtCAZwJdU94rrkUfIEbm5Bvrq7G+JGEONKbb/4gvT18ZzAIYNHM
-         2PHfLPIpVktgV8nSBpKISFjjcN0+STiMvXnfS4+Iuc4X1nAipA3Kxzms6CGw9XcoEdXn
-         OOmC7NvCGnolVYuSNIEj37997qsojFuwv8fG+MpxXrP6EtLyAlQqDhG+MAHZqqvbRIwv
-         p8BgW/dDMoCM2aQTLRAvZAL1rCuTz8radxiJ12mUsTPN0r6tHBBlQOouNTc8H9In62b3
-         gvMK1JxvV9EXPhIcPs16mfSrh2K5na/OuNGsR0E4uCd0gjExSzjzzota7NS6dTW3pfKA
-         kSsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYhRlvrUraITPXt+AZc2I/Ep07A+KxTP9l4TL/anyNCFlcvhrIqdhm4jQFo1jEf4B9BZEvRKWldXm8ndbLYg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHIpB40Xlas6GvxzHpoccv/kbioLQMtl2hwbvfo6S3NeyY1REQy
-	hXRzdqZwjZLuXvViMGpLB04l+PqO3JIY8ssfoiNN4UJtjJr7enG2B/w+
-X-Gm-Gg: AZFdTZdt07meurj6tLNk8r2q+ocrkDbUc+tgxCHvf4Jb3z8DBxAH+eukk1BizdSRVGB
-	BPssdwUvE8Dt/dt81PGLWLXIivXTUim1RUnbHQMb+8HRd2biNtGJy9NQQyDjgRQseWiKYFgPcSW
-	mhuPOL87MSF8KdGNfrqBXz23rqzAMBL/UfKpwAJqiTC+t/4i1ktE+MdKE9Y/5f9l5C1nsl33rxJ
-	IEZOMWWdizf1jAVYu/+CR2DyqR7DmdKytZ+bIWKGfr2GB0XAP0a4xQngLMur9HgYzmNvO/6GHhA
-	kPLjKjyDWkotvvUjD6TMHv/+dJ2UACyfCWkoAcIQCE5NPiJz3eIiDThUGiioNVfHdYd2cDHkgcq
-	VkgzNvzjQH9kDfEAZb2WkO5ZH2PXU3ODNW3apheSQrldk06ED3Rxz/CSMCEj2mgsu0TZFd5rAnl
-	chHMjUbS18gC5yvax3zvBlRa9RfLqfD3TROSsktsOEROlkfnvoQ+WlaNomjLzX3JGxudE25dY2t
-	yR/G4e7O3rwdNeB+nogBieOrdw2E5UteOZ7kudJkEZyqN3VKzWmJPYjLJBLGvQgJQ/p3N/xebdz
-	gt709XLTcRIyx4xVZB6VfpQHUePaL9+ZTkTYw59HcVrRDGP/svLUd4efatlXJ9JFqrRWi30krgk
-	ydZcvx7pZqzLlxkC0PQuWlGPZSbWvsSH6TsjSemUF4BvtGgeLJ0x5D5jI
-X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
+        bh=3bo7sA2VN08dMTC6iVjyAU/6n2nBtbJBlTkjaLlbIiU=;
+        b=hvocnAnKEC/mclBuNXbg5xjlrk6MDvHMlLX+m0sO1s/Ey+V3bQ4MyUWfmhcA8oxr9V
+         oB3ghfbrIFMiirjgN78pgf1b/lAYERgqHNxRK3R335bUgt9a77TmKBP5sKe9qiwBET4D
+         tXuiBTVMJZ/FhsXY8NWDOjd3O28r6ABtJNkOf2q3JMtu4+UjJghVM0MexIkFcGHvoNJl
+         rcuIddAslwsuETM8YZG9QCMHeau1eDAC+DK7dQnKvtVQ8jmC6SyDHokJo3GdvasfhKO7
+         hyFaju3jyb1U9WuqgaWyoo61fOxcSFMtbn3QnOTE8lxqAFnS5bI1XfsDgEAbAAsb7Av+
+         MXUA==
+X-Forwarded-Encrypted: i=1; AL+hErGgI+X2c06kCgJ3TFmllJyI6YXWEkgaeFrILcgVKOlBdR78MB8+NqiGt5dIhPrymIzGYch7/pG79t1Pu2e7wA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEH4UAk21l6W+UcZbM5wMlGBfK75u0hWbsYCE0tzspIIJwDkPW6
+	31b+KemrzoNwfJMEe7rLj4K7Ldg0yB3fQCKqkAreggqrCWsHUHipRTev
+X-Gm-Gg: AZFdTZe2QBvz/GpKGLkiHJxL8Hk7dxzTY7aDCgAUD2DKwb8gLgWylm3F14uoed9n5h3
+	e99TlTPaU4ZEmkHunsWK/5dN62uTwXTzVTMQPUrUQ4+p+P3oNJpcEq/uycAu/9fkt9vxKa44OKU
+	nte/dF7XcKORGwfhvVbPyUKrQ/FFL1KG1SrCu/XMc81eAvc4nVKfJkPHatUQ9EFrA9ZCbuh6Oze
+	R6fvicarxNIHmwFs+Ip+c6iE0qLlh4ApD5sfEG4BfB6a+AyRJ1CTdg8GvvxRilktWgXTJ5wCfIE
+	a+j7TCnEwnOmwy99abWrJcjTHj+nm+dnAlLM7gh4yeu/rN6Q9cPysoKmI8/5Gc31xsgtO1YLsMt
+	9fTRn+ZGAClEDlY8PUwC3hTBQR+/hNhEN7eZ3PAZj4dqyLGjeLXkGLdLLpax3EsAD2nLEGe9xFC
+	V+ynVYUIzT0cnv+t0MakGVEv9jBJGYPtCV2oirWvS6OcW//eiMGegUAqdoEonUz22/mwVm+K2J/
+	hArNlE3i2JqIEPk05DWub3E25sWhhnjL3GC7rLpmc8D4frNEz3iOvXDFrHJ5pKIMi1Y6lWAGf8q
+	4sf0o/OWjrpzIvMFrQv3WI/4A1EEkMMHgL+fxV6fE5LSpIbcAVJcbYM=
+X-Received: by 2002:a05:7023:a4d:20b0:1c4:2ae0:8f05 with SMTP id a92af1059eb24-1c9b6d54afamr8807636c88.14.1798167399141;
+        Thu, 24 Dec 2026 18:56:39 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm54494671c88.1.2026.12.24.18.56.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-From: Gris Ge <cnfourt@gmail.com>
+        Thu, 24 Dec 2026 18:56:38 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Gris Ge <cnfourt@gmail.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	Sean Wang <sean.wang@mediatek.com>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	Quan Zhou <quan.zhou@mediatek.com>,
-	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
-	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
-	Leon Yen <leon.yen@mediatek.com>,
-	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
 	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
-Date: Fri, 25 Dec 2026 10:35:28 +0800
-Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: [PATCH mt76] wifi: mt76: mt7996: validate RXD and MCU event header linearity and bounds
+Date: Thu, 24 Dec 2026 18:56:33 -0800
+Message-ID: <20261225025633.102587-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_183556_894355_B5A7E003 
-X-CRM114-Status: GOOD (  13.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_185640_664054_C58CC6C2 
+X-CRM114-Status: GOOD (  12.41  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,87 +110,220 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
-`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
-without holding that mutex. The worker therefore races with a concurrent
-teardown: mac80211 frees the reserved channel context (calling
-`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
-worker, so it can use a context that was just cleared and freed.
+mt7996_rx_check() and mt7996_queue_rx_skb() dereference rxd[0] without
+checking that at least 4 linear bytes are present. Immediately
+downstream, mt7996_mac_fill_rx() reads rxd[0..4] and optional RXD
+groups (Group 4, 1, 2, 3, and 5) before checking packet bounds or
+ensuring those words are linear, and PKT_TYPE_RX_FW_MONITOR passes
+skb->data with total skb->len to a linear memcpy() in
+mt7996_debugfs_rx_fw_monitor(). Similarly, mt7996_mcu_rx_event() checks
+only total skb->len against offsetofend(struct mt7996_mcu_rxd, ext_eid)
+before casting skb->data, leaving fragmented MCU events unsafe for
+downstream full-RXD pulls and record-array parsing while still needing
+to accept 41-byte PATCH_SEM_CONTROL responses.
 
-`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
-wiphy mutex; the worker is not.
+Check len < (int)sizeof(*rxd) in mt7996_rx_check(), pull 4 bytes before
+dispatching in mt7996_queue_rx_skb(), pull the fixed 32-byte base RXD
+and all enabled optional RXD groups up front in mt7996_mac_fill_rx(),
+linearize PKT_TYPE_RX_FW_MONITOR skbs when relay logging is enabled,
+and preserve the 41-byte minimum while linearizing MCU event skbs
+before deriving rxd in mt7996_mcu_rx_event().
 
-Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
-remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
-Keep a local pointer so the context can neither become NULL nor be freed
-while it is being used.
-
-`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
-back to the current phy chandef, so this race does not always crash, but
-it can still dereference a freed context and silently program the wrong
-channel.
-
-Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-Cc: stable@vger.kernel.org # 6.14+
-Signed-off-by: Gris Ge <cnfourt@gmail.com>
+Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
-Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
-Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+ .../net/wireless/mediatek/mt76/mt7996/mac.c   | 75 ++++++++++++-------
+ .../net/wireless/mediatek/mt76/mt7996/mcu.c   |  7 +-
+ 2 files changed, 54 insertions(+), 28 deletions(-)
 
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 9b13e9c25cf3..6a575a2763f0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+index bfe89ac..4a2ed01 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+@@ -430,18 +430,12 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 	struct mt76_phy *mphy = &dev->mt76.phy;
+ 	struct mt7996_phy *phy = &dev->phy;
+ 	struct ieee80211_supported_band *sband;
+-	__le32 *rxd = (__le32 *)skb->data;
+-	__le32 *rxv = NULL;
+-	u32 rxd0 = le32_to_cpu(rxd[0]);
+-	u32 rxd1 = le32_to_cpu(rxd[1]);
+-	u32 rxd2 = le32_to_cpu(rxd[2]);
+-	u32 rxd3 = le32_to_cpu(rxd[3]);
+-	u32 rxd4 = le32_to_cpu(rxd[4]);
++	__le32 *rxd, *rxv = NULL;
++	u32 rxd0, rxd1, rxd2, rxd3, rxd4, rxd_len;
+ 	u32 csum_mask = MT_RXD3_NORMAL_IP_SUM | MT_RXD3_NORMAL_UDP_TCP_SUM;
+ 	u32 csum_status = *(u32 *)skb->cb;
+ 	u32 mesh_mask = MT_RXD0_MESH | MT_RXD0_MHCP;
+-	bool is_mesh = (rxd0 & mesh_mask) == mesh_mask;
+-	bool unicast, insert_ccmp_hdr = false;
++	bool is_mesh, unicast, insert_ccmp_hdr = false;
+ 	u8 remove_pad, amsdu_info, band_idx;
+ 	u8 mode = 0, qos_ctl = 0;
+ 	bool hdr_trans;
+@@ -452,6 +446,17 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 	u8 hw_aggr = false;
+ 	struct mt7996_sta *msta = NULL;
  
-+	mutex_lock(&dev->mt76.mutex);
- 	dev->new_ctx = ctx;
-+	mutex_unlock(&dev->mt76.mutex);
++	if (!pskb_may_pull(skb, 8 * sizeof(__le32)))
++		return -EINVAL;
 +
- 	return 0;
- }
++	rxd = (__le32 *)skb->data;
++	rxd0 = le32_to_cpu(rxd[0]);
++	rxd1 = le32_to_cpu(rxd[1]);
++	rxd2 = le32_to_cpu(rxd[2]);
++	rxd3 = le32_to_cpu(rxd[3]);
++	rxd4 = le32_to_cpu(rxd[4]);
++	is_mesh = (rxd0 & mesh_mask) == mesh_mask;
++
+ 	hw_aggr = status->aggr;
+ 	memset(status, 0, sizeof(*status));
  
-@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+@@ -532,7 +537,23 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 	if (rxd2 & MT_RXD2_NORMAL_MAX_LEN_ERROR)
+ 		return -EINVAL;
+ 
+-	rxd += 8;
++	rxd_len = 8 * sizeof(__le32);
++	if (rxd1 & MT_RXD1_NORMAL_GROUP_4)
++		rxd_len += 4 * sizeof(__le32);
++	if (rxd1 & MT_RXD1_NORMAL_GROUP_1)
++		rxd_len += 4 * sizeof(__le32);
++	if (rxd1 & MT_RXD1_NORMAL_GROUP_2)
++		rxd_len += 4 * sizeof(__le32);
++	if (rxd1 & MT_RXD1_NORMAL_GROUP_3) {
++		rxd_len += 4 * sizeof(__le32);
++		if (rxd1 & MT_RXD1_NORMAL_GROUP_5)
++			rxd_len += 24 * sizeof(__le32);
++	}
++
++	if (rxd_len >= skb->len || !pskb_may_pull(skb, rxd_len))
++		return -EINVAL;
++
++	rxd = (__le32 *)skb->data + 8;
+ 	if (rxd1 & MT_RXD1_NORMAL_GROUP_4) {
+ 		u32 v0 = le32_to_cpu(rxd[0]);
+ 		u32 v2 = le32_to_cpu(rxd[2]);
+@@ -542,8 +563,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 		seq_ctrl = FIELD_GET(MT_RXD10_SEQ_CTRL, v2);
+ 
+ 		rxd += 4;
+-		if ((u8 *)rxd - skb->data >= skb->len)
+-			return -EINVAL;
+ 	}
+ 
+ 	if (rxd1 & MT_RXD1_NORMAL_GROUP_1) {
+@@ -573,8 +592,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 			}
+ 		}
+ 		rxd += 4;
+-		if ((u8 *)rxd - skb->data >= skb->len)
+-			return -EINVAL;
+ 	}
+ 
+ 	if (rxd1 & MT_RXD1_NORMAL_GROUP_2) {
+@@ -595,8 +612,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 		}
+ 
+ 		rxd += 4;
+-		if ((u8 *)rxd - skb->data >= skb->len)
+-			return -EINVAL;
+ 	}
+ 
+ 	/* RXD Group 3 - P-RXV */
+@@ -606,8 +621,6 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 
+ 		rxv = rxd;
+ 		rxd += 4;
+-		if ((u8 *)rxd - skb->data >= skb->len)
+-			return -EINVAL;
+ 
+ 		v3 = le32_to_cpu(rxv[3]);
+ 
+@@ -618,11 +631,8 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
+ 		status->chain_signal[3] = to_rssi(MT_PRXV_RCPI3, v3);
+ 
+ 		/* RXD Group 5 - C-RXV */
+-		if (rxd1 & MT_RXD1_NORMAL_GROUP_5) {
++		if (rxd1 & MT_RXD1_NORMAL_GROUP_5)
+ 			rxd += 24;
+-			if ((u8 *)rxd - skb->data >= skb->len)
+-				return -EINVAL;
+-		}
+ 
+ 		ret = mt7996_mac_fill_rx_rate(dev, status, sband, rxv, &mode);
+ 		if (ret < 0)
+@@ -1683,9 +1693,14 @@ bool mt7996_rx_check(struct mt76_dev *mdev, void *data, int len)
  {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt7996_dev *dev = container_of(mdev, struct mt7996_dev, mt76);
+ 	__le32 *rxd = (__le32 *)data;
+-	__le32 *end = (__le32 *)&rxd[len / 4];
++	__le32 *end;
+ 	enum rx_pkt_type type;
  
-+	mutex_lock(&dev->mt76.mutex);
- 	if (dev->new_ctx == ctx)
- 		dev->new_ctx = NULL;
-+	mutex_unlock(&dev->mt76.mutex);
- }
- 
- static void
-@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
- 
- void mt7921_csa_work(struct work_struct *work)
++	if (len < (int)sizeof(*rxd))
++		return false;
++
++	end = (__le32 *)&rxd[len / 4];
++
+ 	type = le32_get_bits(rxd[0], MT_RXD0_PKT_TYPE);
+ 	if (type != PKT_TYPE_NORMAL) {
+ 		u32 sw_type = le32_get_bits(rxd[0], MT_RXD0_SW_PKT_TYPE_MASK);
+@@ -1715,10 +1730,17 @@ void mt7996_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
+ 			 struct sk_buff *skb, u32 *info)
  {
-+	struct ieee80211_chanctx_conf *ctx;
- 	struct mt792x_vif *mvif;
- 	struct mt792x_dev *dev;
- 	struct ieee80211_vif *vif;
-@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
- 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+ 	struct mt7996_dev *dev = container_of(mdev, struct mt7996_dev, mt76);
+-	__le32 *rxd = (__le32 *)skb->data;
+-	__le32 *end = (__le32 *)&skb->data[skb_headlen(skb)];
++	__le32 *rxd;
++	__le32 *end;
+ 	enum rx_pkt_type type;
  
- 	mt792x_mutex_acquire(dev);
-+	ctx = dev->new_ctx;
-+	if (!ctx) {
-+		mt792x_mutex_release(dev);
++	if (!pskb_may_pull(skb, sizeof(*rxd))) {
++		dev_kfree_skb(skb);
 +		return;
 +	}
 +
- 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
--					    dev->new_ctx);
-+					    ctx);
- 	mt792x_mutex_release(dev);
++	rxd = (__le32 *)skb->data;
++	end = (__le32 *)&skb->data[skb_headlen(skb)];
+ 	type = le32_get_bits(rxd[0], MT_RXD0_PKT_TYPE);
+ 	if (type != PKT_TYPE_NORMAL) {
+ 		u32 sw_type = le32_get_bits(rxd[0], MT_RXD0_SW_PKT_TYPE_MASK);
+@@ -1748,7 +1770,8 @@ void mt7996_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
+ 		dev_kfree_skb(skb);
+ 		break;
+ 	case PKT_TYPE_RX_FW_MONITOR:
+-		mt7996_debugfs_rx_fw_monitor(dev, skb->data, skb->len);
++		if (dev->relay_fwlog && !skb_linearize(skb))
++			mt7996_debugfs_rx_fw_monitor(dev, skb->data, skb->len);
+ 		dev_kfree_skb(skb);
+ 		break;
+ 	case PKT_TYPE_NORMAL:
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 79772fc..46defef 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -1071,13 +1071,16 @@ mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
  
- 	ieee80211_chswitch_done(vif, !ret, 0);
+ void mt7996_mcu_rx_event(struct mt7996_dev *dev, struct sk_buff *skb)
+ {
+-	struct mt7996_mcu_rxd *rxd = (struct mt7996_mcu_rxd *)skb->data;
++	struct mt7996_mcu_rxd *rxd;
+ 
+-	if (skb->len < offsetofend(struct mt7996_mcu_rxd, ext_eid)) {
++	if (skb->len < offsetofend(struct mt7996_mcu_rxd, ext_eid) ||
++	    skb_linearize(skb)) {
+ 		dev_kfree_skb(skb);
+ 		return;
+ 	}
+ 
++	rxd = (struct mt7996_mcu_rxd *)skb->data;
++
+ 	if (rxd->option & MCU_UNI_CMD_UNSOLICITED_EVENT) {
+ 		mt7996_mcu_uni_rx_unsolicited_event(dev, skb);
+ 		return;
 -- 
-2.98.0
+2.43.0
 
 
