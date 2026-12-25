@@ -2,108 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A6606A31F
-	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 09:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA6D606A31A
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 09:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YIhYCdMe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQyzwucl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GjyzD2dh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvfJNYWb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=; b=YIhYCdMeKTTNPpdzOhg35udqlT
-	6kPPhFMkue7+yIovbrh+PlddI9lDeq5UU3oNObK0c3mYmNtDxuWZlr8jtZFP921WoqWDjHFuM5MRX
-	usgkBhty5wr4R4UxHeaCNar8qCVVnr3FEBTg3DUmTw1eukmetZnNpH1NQfG6IFFVElM4+Kvfqefa0
-	dvfAgOaTdLMOwcjGW6LGS4WBP7H5jXfDosP/R2QEAKCWlEWFgrAs2fSUjB9bUJx+gkps1cBWsr5jD
-	xR8Y4yMNT/07zaK5kM9gEmHvLjm3V90D6nJxq5tZiQJaL8ZhIwfRMIEt85X4PU3+5saeDuXl/XdZD
-	nACfp86A==;
+	bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=; b=GjyzD2dhkoXvI0tL8HvHHtQsMU
+	p5tRqQ6EDNchLviNGvxtGmBNA90OcAR7OLJetfzHaSaifWOZFlRrzj9b6oMERG63+bQgRSlcoizle
+	CPSpyEj2toWdtujabUm3rd2R2mbakDJs5YOnTqqQYz8sUQaxchHgi0sV5PQVX09vZAKMs1hg1x99M
+	vhMyBFPXt0ZxBUMl/t2GlxCo+FpVsaV8syjhu25g1mwimf9ixXNu6HGUYYeWi25IbpDotJweR8Fu9
+	GoNYk+sc2xGDbAjFpNLPdsaizLsp12naoC39/vp3UIZDn2E9ybIJpiU+An4AtU50QP3Wk/JUe8T8n
+	kjLdylyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh1UO-0000000GBQc-28BF;
-	Fri, 25 Dec 2026 09:21:28 +0000
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+	id 1xh1cT-0000000GBwO-1K8s;
+	Fri, 25 Dec 2026 09:29:49 +0000
+Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh1UL-0000000GBQI-1Zss
+	id 1xh1cQ-0000000GBvr-1yhF
 	for linux-mediatek@lists.infradead.org;
-	Fri, 25 Dec 2026 09:21:26 +0000
-Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b92f9a2d8dso15513257b3.1
-        for <linux-mediatek@lists.infradead.org>; Fri, 25 Dec 2026 01:21:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798190484; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sA6pbn7L/4XXjOXhv3fRGHuVIc2WCkMX70mFaRQVm8nBiZALDqbLh5+fSa+KEwlr6w
-         8m87zUWGheJkrD/AS27TaQi+O9fHcNq5VdOSZ920dYa3HAlih/NkR6Vtsvt6+ZBSxdib
-         jxbTOuhZ57faXIZM342HtyAURRZSPxFXDjJpjSVEVKTbh6PkwyBrXOvEnlMCwJzbPhVb
-         5NnaKhXBtBOR2TYa4qTeHVIHBM9H6TDsTo5m09QHGc3W7xTDm3onwUtX8K+KBC4cuXAW
-         mB4nCS5103XYAwYDjoWWLNi/qGN47EYoKJkfuyOdfN7zBPDzu3FcUO9wrv5bqk4YMzAe
-         qFWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        fh=8+69DiREZfANOFgRwtASBwvbR9jr4yJ6txCTeD/tJmY=;
-        b=rfXK0fRP6bHEINSr6g117ICcRqlfmMJLdVg4fPxBA/kIWdYDnc23u5j0F+rGxQFRWe
-         ncPv8nPOb4vV227op12XgdbTHWTI8nwSkuqrRXWkqwVPF3ecvUui+JjT0iSETr4wePdU
-         njXImFsmX8QgYZVoGorGdK1qPNa0g0vbqJoMfGW/EkyUVaksP+jLN+OLIeb+ge7Jxm6g
-         5WuMexIdj9xqH7OIfy9DSIP/b+NJz6/1Ke8RAS3zMdfmord7MWO7IUq5O6gERn61mUip
-         tfc7G3q9+nvvRmtIEwCN2jhn5hrmesaWd8urI0tKP58NbdbFRcjXTSsP7K2ewOQacgnW
-         hZlQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Fri, 25 Dec 2026 09:29:47 +0000
+Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38d03109f4cso624582eec.0
+        for <linux-mediatek@lists.infradead.org>; Fri, 25 Dec 2026 01:29:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798190484; x=1798795284; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        b=iQyzwuclcpz/aUUja/EDgFJrNrVAd4qhQX2aydxfvxnMcnHx8wKVUBNNCi4KdfK5je
-         xrtu5n+BunoNXi3XbtU23/yooYdlgjUNgD9pT1RXx6mj2LmIMQ4f8/08q9m5CYzaoV8Z
-         QVT0KgdgsF2VqUK8XVcGDqaO+4Wma78GbKaHTTi9xMX7/4FHK6lWMYUMAgY2iZ4AdD+Z
-         nip1iaQL768L6yWA4KR5n3LFYH5zkPtE103Pc5SMnmwhikf2UMF1ATGhHr7b2/yO8h6h
-         ocI8PUS1JtzlynjAmnJUAMCWvqQnA7p3K1/O4+2E315kDpJJw01JWPWO7O0cbdn7phEp
-         1rzQ==
+        d=gmail.com; s=20260707; t=1798190985; x=1798795785; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=;
+        b=yvfJNYWbe5DUXI7PeYj+jweVKYOoKq8IPZQwAE1VJXfD8mYeKt1P3ZMLDiL2vc4Snb
+         D2ZEnppxDYnVIiaxjwSIgGnlbYKgjWgqI1aihzaXG1NTi5QEuLyUMCE16YpXz2AduAtD
+         7nboKRlcDGvAtaOtmQJOGZOy49/x6VH3kVsFcVqzPnhqiODFjvqU2ugJgo4Uqa/48BC0
+         PZOk2ZWFdedZdkplFS4+nfTYTxiMKYQygsEHYYQqhHJfNfJqFwOUXVJBLEMMtVFduFPv
+         UdFVfsdUYb5/SntUlhKbgIw3A3vtKxN2m8/YeLiToSt1qLhomodc6MFaCkj1crmmrKgd
+         nkYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798190484; x=1798795284;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        b=BlLpDtjGS681a6XOfwEjmM2OJEfN3NxiprkOmlntle3H6o/nS+Ffoulx6eMsIJuw9s
-         ssmd67xMlnfq3vtmEfnfvswPnIel59lHA3QlGnIA815dL0Hn+4pwOH9issYqxOSyu7hs
-         V/rt0NywBz5TGttN9a8ECDbdTh7xdiitxEIvSfr3CtYefZf+1GWczeMXA25lWv56HNHR
-         7tMRbJji/c/9WvhGWZ1ioVa2bhJPHl/jiC5SBGFJIdno2WUgCbaYb2Mt2iBzYqi11YEK
-         6lEEIYfZ/p3HvP6+d7HyVr34X+RIxG47IT1J0wCg0NWIdso1RiizZF0+wmZdZZTrwUyg
-         sQKw==
-X-Gm-Message-State: AB4q+uH3kSABueibapOFXlrw2Go7Qt1JBBuTCq7mpUea//jSAAwpRXyp
-	wavc+kz+KcEqj4jhsNvi0h6AYx1FGqAHm8Gdvz0uar8ZgjhZyUXAOAGVvtmJgjuFe3S9ufzv83I
-	Oj3r0oLzTQKC7X0X8OLOOCzO7pNEvXuaaV9qkHsLlBw==
-X-Gm-Gg: AZFdTZcMz6hEoZDeU2ORxrypxA6BXHIumpQ4/AlAKNtKpYtea7RhwDfVv91qmjgDZV2
-	wYIqng6HVWuXqq50K3W9l4ZgGFTwQnL/3JlpGCGKtmz0kTX0FAIDW5pIGdyPovET4Mi19W21jIS
-	oh74FrinPuUaZLUIl2uts2HCO53N3SS0NlKJLRXJua6K7csIFEi0b9+6FbWQSwPLdKGuBJm3CbL
-	lA2Ukgn1g08xnL04fX5BFzZtf3x64YECBvB94apGLUOH4xWm/uEsCCQkvXwQyoNpagloi2l3c22
-	HLMm/6ROm4+xZ9AIN7J9HEAVrr5sbcrCrr9RDeX26Gw87B6Z/bov78P+d8UOABt48BwXoIpaxma
-	yjrKDD+jDQcXn0dsQ7hfHAWCWdYfdDHQJk6bPTMVHrdz9tw9f21s+DS65UEprtbS4uN7GUy/N6E
-	PS
-X-Received: by 2002:a05:690e:4197:b0:681:f9ec:9af with SMTP id
- 956f58d0204a3-68208c0b13bmr3421988d50.29.1798190483790; Fri, 25 Dec 2026
- 01:21:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798190985; x=1798795785;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=;
+        b=lLc+JNzLfx/NS8mUhORpnUjxLBZI8KR9DuAFOwkPEA6sPQ0W6apHBhqGOCbPi+wrL+
+         ChEODuDU3Dcbya2zsQ65uiBlzHMBkTAGHzdrl09B8gTLOfwkW/vJtagtfVrHXJ7YFnMF
+         ygLCwXIYyJPjJ7jTiMN+Bpq2uLyWV1IQuMQpnRgSF0/NNr6CLVjRxBkuK20uR5He6uUb
+         3DPsviZtHK8r2F+u1t7gFQLluZNEbfmW86Azx8N0OX9j4Fr84acfEnRVYu8jZLcOM+C9
+         cIkqW1DgPvb5J8oevttNvN369XUBi3uV1U2LkUU5EDtWq0Dd7xGt435MA1x4R3TXgdcS
+         Jm1w==
+X-Forwarded-Encrypted: i=1; AL+hErFedvI3Wn66yM1r70k2JnELUafHMiuvhB81vpsNs9vX1lUlClqDQxWg3RRLTGp7SZDxFno3/9Y0Rov1Av7Tzg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uH6HfVYMlEeditCq6OZ9G0YstZLbdkEV4NgzwDnvdcaTU0SzDRd
+	VuWAaXeuLlDL+wc/RjZurQtyi2Zf13CmUdDNw08ng+0HZc4LpKcQSryY
+X-Gm-Gg: AZFdTZfpPXzmCFpoqvaT7Tnpy5gRXN9YHOsvY5FyNodjlCu1xS+CVagLFfQM4a8iRTO
+	nPGSXitFDjhsWgwWcGF/XkIYTu1cnD5ZW6n/X30Xp5cAdahvODgdB37II/VItt5+bwHNqQRx1aR
+	FW913hR8fXs1zsJhyAgMRkpgTwyEJQ4EX23TF9j3DWg9jgHJjOFogZhcBPAtP5z7N3yu/gdxqLB
+	XUKfGMC5SsdI5kCTHXUWJJJpYB7RH3INx0+v8sBbTjKHXP6O8XVthJr6ODOO/OGG2+bXo4S+1a8
+	aGivRCQNiNH6r24w545srgSrAot++Si4yaIMmbn51SJT+H0yRmcnU8PTIiME9TkO7Z9GC8g3/OT
+	RDM4Rcnp89YZWxEYMQt38hI4GNpjVIdLx6ztEMiLImmVleIe7i2n41vytDP+Rn1TDAxA6GnJZgI
+	7afK/XvA7teunhESy3o4fAgOZJEOD9Q6ymhKKxQtmoEdY7znSH8t9DAurkZvpVrUauSYKID5RWS
+	RwM5bDdTodz5KZsCVe5WMDv/3OewRNQXP5ywgQqXEHTfGJYZt9eJm4YVwpou/j/oEnlwb/L1whT
+	eaw4WT5TebBBWXa4blBGH5Kz/GxylzHyixbZa/Psg2KgANrG2Ba91/w=
+X-Received: by 2002:a05:7300:5b88:b0:38a:b324:3aac with SMTP id 5a478bee46e88-38b1830a543mr16130739eec.20.1798190985425;
+        Fri, 25 Dec 2026 01:29:45 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm27444187eec.16.2026.12.25.01.29.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 01:29:45 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Allen Ye <allen.ye@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: [PATCH mt76] wifi: mt76: mt7996: disable forced preamble puncturing when unpunctured
+Date: Fri, 25 Dec 2026 01:29:40 -0800
+Message-ID: <20261225092940.3729598-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: amr 313 <amr313ma@gmail.com>
-Date: Fri, 25 Dec 2026 12:51:13 +0330
-X-Gm-Features: Aa3M54oe33CntElQIk_qRh1r-yGpUKPFexE-OqntnoqJDstYn1gnwayJzl_viys
-Message-ID: <CAAtUZAAg3Ypexpifwi7LBg85WgjvcRz3UCz+LBBhuZCsWR3VNA@mail.gmail.com>
-Subject: [BUG] mt7921e/MT7902: Wi-Fi stalls for up to 141 s during Bluetooth
- audio on 2.4 GHz
-To: linux-wireless@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org, sean.wang@mediatek.com, 
-	linux-bluetooth@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_012125_444039_2D32DED1 
-X-CRM114-Status: UNSURE (   5.60  )
+X-CRM114-CacheID: sfid-20261225_012946_509212_64BDD0DD 
+X-CRM114-Status: UNSURE (   9.16  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,55 +104,51 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+mt7996_mcu_set_punct() unconditionally sends UNI_CMD_PP_EN_CTRL with
+force_bitmap_ctrl = 2 and auto_mode = 0 on 5 GHz and 6 GHz channels even
+when chandef->punctured is 0.
 
-On my MT7902, Wi-Fi on 2.4 GHz becomes unusable while audio is playing
-over Bluetooth.
+With force_bitmap_ctrl = 2, MT7996 WM firmware keeps the band in forced
+static preamble-puncturing mode and routes multi-user DL OFDMA RU
+allocation through the punctured RU path with a zero bitmap. On 6 GHz
+EHT channels with concurrent multi-station downlink traffic, this
+triggers band-wide downlink MCS collapse (MCS 1-2 for all stations,
+persisting across client reassociation until a channel or width change).
 
-System
-- Laptop: ASUS Vivobook K6604JI
-- Wi-Fi: MediaTek MT7902 [14c3:7902], AzureWave subsystem [1a3b:5520]
-- Driver: mt7921e (in-tree)
-- OS: Ubuntu 26.10, kernel 7.3.0-23-generic
-- WM firmware build time: 20251212032127
-- WLAN patch build time: 20251212032046a
-- BT firmware build time: 20250826211444
-- Bluetooth headset: Soundcore Life U2i
-- Link: 2447 MHz (channel 8), 20 MHz width
+Set force_bitmap_ctrl to 0 (matching PP_DISABLE in the vendor driver)
+when chandef->punctured is 0, while keeping mode 2 when a non-zero
+puncturing bitmap is active, so both unpunctured operation and
+punctured-to-unpunctured transitions explicitly update firmware state.
 
-Behaviour
-- The problem does not occur on 5 GHz.
-- It does not occur under Windows on the same laptop.
-- While audio is playing, replies from the gateway are delayed by many seconds.
-- Latency recovers when the audio stream appears to go idle, and
-degrades again when audio resumes.
+Fixes: a46c4c164903 ("wifi: mt76: mt7996: pass the puncturing bitmap to the firmware")
+Link: https://github.com/openwrt/mt76/issues/1204
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Measurements (ping -c 50 to the gateway)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 79772fc..0465ba1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -4576,7 +4576,7 @@ int mt7996_mcu_set_punct(struct mt7996_phy *phy)
+ 		.len = cpu_to_le16(sizeof(req) - 4),
+ 		.mgmt_mode = 1,
+ 		.band_idx = phy->mt76->band_idx,
+-		.force_bitmap_ctrl = 2,
++		.force_bitmap_ctrl = chandef->punctured ? 2 : 0,
+ 		.bitmap = cpu_to_le16(chandef->punctured),
+ 	};
+ 
+-- 
+2.43.0
 
-Bluetooth off:
-  50/50 received, run time 49 s
-  rtt min/avg/max/mdev = 1.703/14.565/459.419/63.853 ms
-  Most replies were around 3 ms.
-
-Bluetooth headset in use:
-  50/50 received, run time 205 s
-  rtt min/avg/max/mdev = 2.176/16391.126/141253.722/41546.437 ms
-  icmp_seq 1-5: 137-141 s
-  icmp_seq 41-45: 21-26 s
-  Low-latency replies in between coincide with pauses in audio.
-
-A similar report for MT7902 with A2DP on 2.4 GHz was posted in June 2026:
-https://ratatoskr.run/linux-wireless/2026/06/17183065
-
-I can provide more logs or test patches.
-
-Thanks,
-AMR313
 
