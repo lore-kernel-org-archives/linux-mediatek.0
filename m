@@ -2,111 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB65B606A334
-	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 17:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B86606A31F
+	for <linux-mediatek@archiver.kernel.org>; Fri, 25 Dec 2026 17:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fLzs7yuw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IykyNJik
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4dtqfhZ8;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGttGDUq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=; b=fLzs7yuw6CEI3EFChSweZnZoOc
-	FEyJ1jcYyrJ0LDAH48+GGYFyG4MSeawG6Z4eI70TxuPzWdxyqmVgHJeJp4xOOh1ztEwibVkjKZt/D
-	PJffLDmkVfLzTKy/pDjYUg6jN0ZJhnT3hNAq7h1OUoAn52QKghEZU6omMuNOTNPK7A0AAenzuUtF9
-	sUwLIDrrEbRUeBK0f5RN8P/v/Lc273QJidLhEjSAWSrysMqnLOnHTpUMAtL1bGMyFq2yPjv6EvbdL
-	5aEfXW00c/+9EP7DqUXCche4v6FR1UKZWAJuGSUM6tIJspBw2lA3bhl9wIG6AdzHKtCRdn3zIcLjJ
-	yESPeefA==;
+	bh=3goUStjf3llf2IPQ27WWBlo1ZRPbUF299AVlmDYY4fg=; b=4dtqfhZ8/LRCjSpHVfaCUDHzW0
+	15z5f1I+oZNZoZ5+JAwKlvV1Ri6TqRCzgYKaivLCYOzzfY59q8ypbuF/JcRGVVVjqsgCm86DnzJoE
+	u5uPKh9fIt4nwtGStovWSegRmryJ2N3+ANzQ77mHQEa461AjvrqyF5Cg3CrQ6RKkL2yOtIyw+BYxS
+	rxdvarXc8jZBt/wrh61NyV5RRUtb3WJe1G7ELg0X9W4K/gZU7/AqVaG17RB+8gUo/wUikHOzqrtko
+	H2LDP6KB9Sa+A5IyJsENsfvm3w47splTwlCVESCdAXLbzcjcH7iF0KuG0tzTmMOTXvdOebOZphkjY
+	SqXLVPMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh9GF-0000000Gbod-1y6e;
-	Fri, 25 Dec 2026 17:39:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xh9XN-0000000GcyE-3uDS;
+	Fri, 25 Dec 2026 17:57:05 +0000
+Received: from mail-yw1-x1134.google.com ([2607:f8b0:4864:20::1134])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh9GE-0000000GboC-0VTG;
-	Fri, 25 Dec 2026 17:39:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B24F443BBB;
-	Fri, 25 Dec 2026 17:39:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798220361;
-	b=2YC0vnDc35BMQYignkqV+St3MVegLOPL+M8BIAsld/8PHnrfx6bwJA2WbTdyXiHsXmdu
-	 Frk8dZB5gGnWyVCKPUnkVL5wSuJnoFlWbSd01SlRE++HA71g2Mc3xxqwxKjL4fiq4g37y
-	 6KBeYWb54bUci9zSSf3Qg9PknJI5syVUipoAj5uzleECn2zxuY3wfmmLgQw7cx31OqaJq
-	 T0N4wKHZ2cE4oslKh6GzCehzlLeCClD27oS+xh3RDtubBSzOX6XNZoQ7xQUKPDOHH5nxg
-	 py7cfRL6bJ6c+crbitxBcypZPV1jy99U4vyf8HTTZanHq66OkK5r3sdVqUe+lcSIgYA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220361;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=;
-	b=aOWMvJ+lcDHJkHP4khgi8TSOOagyJPRrpCQhKMnVdKx36HUwWkn8Tr5gvX3lilWDQdz6
-	 jU+iCnzTgL0BXFTbZ/6vw96eB6DCWa34fM1YCIUrV6uxDbqFxFcoSi7/4ffybRMcKKV0j
-	 WWqdLuKao+JHCeYLEJn4tkvBDeExc6nEKxE3JLKs4b4v/bceSLPABUijG5cNpQuBjkn1k
-	 z+e/toEAwPZSORe4/vr31FIGg4NovFboAVfZagFaIBy8A1CU+moxNQltj3YVDi8qayAUF
-	 vNLUN5zbfyoa+9r1ozngVyT4uuRAd1uNptGnaFvdraU75IdIZbbLEsryQTKG21q1kpg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0CAFF1F000DA;
-	Fri, 25 Dec 2026 17:39:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220361;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IykyNJik9hIPUfld4gasSN8WJARPJdI9axguhd7vVoXqFxL6/Ntry7F4P0EK7INTN
-	 kAjmQWSumdmt34KbP4rRmatcq8QiMz1skxa760mcqUzQjreIdellINeDe0nNJA1XOp
-	 gRF4hW3lTnLjlBshpUwPD40H5MzKV6nFSm0zYzxcdi/YiMgCYB+VirRtH2h2cRD+yI
-	 6cqe2H/eN+2Hp4rgNtT0Oy15113Sjs3BN9w4fHxgDaqDKNt2Mu2ch8TETixUwmuqcb
-	 Z8FnXJ2btgBDSgaChOJFB9Ngl2qHkfwGjiX2RuXzFSobJYygTHCqSEyRYgMr8f2HYE
-	 HbQr9qavJ9NTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9381D579D8;
-	Fri, 25 Dec 2026 17:39:20 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 17:39:19 +0000
-Subject: [PATCH net] net: ethernet: mtk_eth_soc: look up offloaded flows
- under RCU
+	id 1xh9XK-0000000GcxK-09tG
+	for linux-mediatek@lists.infradead.org;
+	Fri, 25 Dec 2026 17:57:04 +0000
+Received: by mail-yw1-x1134.google.com with SMTP id 00721157ae682-8b90d6e5074so33536217b3.3
+        for <linux-mediatek@lists.infradead.org>; Fri, 25 Dec 2026 09:57:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798221421; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tgn3NBNh6vdzjBrs6uDhvqEl8q8GsahtqAdtCeJszFBWGWHgjy8aI0GvoA0OXahNGa
+         4OyHxAtQtxegTQgWmcqofV26bU4wyaDAHbAtEuC51Cvh4D9c3NNjU4KL7ta+ibrQQkRm
+         5ROK8/XMN0VgjwyzyC23HjUj6QNg2u5CEzt3+uxY0Ur8kj0VIbpLAU4jbbTa7DyLdB/P
+         Lm+9pks8dhkGt8+APBhjIQQhi3xj2oNzzUN3/JccYnZ3lRHsydIDCySSkXbkqFbRhmad
+         lVd59dg288hQx2h49hEDr0QRDq9eMHz7Jhu8V4Id/Y7pJGKq2KFIcrjeLZiROO0S/LiB
+         EbOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3goUStjf3llf2IPQ27WWBlo1ZRPbUF299AVlmDYY4fg=;
+        fh=0eyPqNNpdfwk3vSSOjXBctCkHVUOTdRilBNBeyrKpXE=;
+        b=QH7vQYRCFI7M4sSsfhGn99DHhizHzIOpyyFaCk9FgxMHRrroKw8P/YQXfpIHOqZV2u
+         kLgHFTUqNYIPwXtyNETKzfzYB22u6nh4/ipYceiVaSLQMAbQmaKbxD3xaRGE0QjUJRqJ
+         lSEwtMh0trBL0t7RVgp56LrINrh5Jr0R2ASFKdv5wr4pNYq8iL2OPvTRAxjL9ourFdUT
+         Oj37zeMeGB4erlXfi0qCLszrRgH6KyT3BxeOb4uOT0DZ1n2p+rszO/Hn7n5o7jZ0Eytm
+         G58QkoS+josVn1ymH6r+p4ZEbbS+GE8g6zU4g8Yt+zD8Pl+m40zmFQ3Ic4Gd5HuoSEF3
+         yJ+A==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798221421; x=1798826221; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3goUStjf3llf2IPQ27WWBlo1ZRPbUF299AVlmDYY4fg=;
+        b=UGttGDUqTLdx5BSndzT8Tvd0nSr4QHOL4vol5yHGvg4nZMCIuSUJJ4lLgqUxTpwko8
+         QcPJSQGfo1oJnTH7tdnXdOTKnPrLE7Vo6GzJxY6UWzbpPAixpq6QolSawSn7iivsAko/
+         +FAU31rZzq8Jd0TJa9o4GJ0VKG2AsBgGR1xLizmgShoBgNZ2sco/NIXzJeKzjRLiuvGJ
+         bL8u4scEVWDpJA/QBIgBlSTIik3UIf48d+6i959Aw+PT6Mh0z1uSTyU9YV5tYRgjulW0
+         2OcbrT6pjDRsvYsy/dxI7okPT7KX3ygWq+uU7vv4NqG8yiuUm/SKYV/w2PxTDoZm3XPF
+         QpjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798221421; x=1798826221;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3goUStjf3llf2IPQ27WWBlo1ZRPbUF299AVlmDYY4fg=;
+        b=YRUskECfaBXwqrIS945sIJAFaI5NxrbOt0A+XkIEuUGJ1ujIb5p+67V9GJ/nrHZO7x
+         NC0y3dtVWmt1YKoUc1YGFiASSc7z5r8pM6KQrHfw8TUqAuUnxjSxqurcReMRdvwUpULI
+         0cv7qHN7gBBJmwsreASlLx/4dIILWWexC2ysonbdVy03rly8YSMLAgQVMZiqZvoNqYFA
+         opgRHC7aTbJzNyvIMgOa6JiPlQaO/tf9zNRXlkH4HkJRu5VEeKnzrg41oN86QU+cQ6Vi
+         8wG4/Dy8hgEeoqOsafnYSiTH115xZFbxDpsuJ6Y4cds+7wC/QBkgfpEGIX2nKF8SheVQ
+         4qrw==
+X-Forwarded-Encrypted: i=1; AL+hErH75zOVXvEhecQry2ISi1Zz/YySZGCoCEcM/0sdwornjg0k6LlP2rsMei8uRBVRheI186TRHJF2tYYkpX9O0g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHgPcv/IIiA2+oWYFFs8xbv1JqIM3PH1Tz6c2v92ihYgYTCSsEK
+	diOujQmtIUqPBBFQlv7ri28vRU21bzfxaDN+AWIDYDcAoRiNp/v7Gw1qQKw3Vn8ttEMHGyNp0JP
+	Ur9P6+zHqzPadSZ2R7NBC9jDp2wFFzq4=
+X-Gm-Gg: AZFdTZdixjNfOhDHxvBM9wCPSmLIP0pv1lh5r/pRz0aq9iHoLCP7TaBM96s/HI64Y1L
+	Ajhxnnu9g5Bt/84D8qwjFoxmf58aGJsMd3MAw5qJWAvFmz2XnMYip+Rc+7EkPAH55tqpuE0MxO4
+	EuyFRkD0ChOsQEw5/CEaVZQBcoBvFLl2yS7utKJAd9u7s4WsgEQaLMYHd1aFEBi7SoOBUdZ1aDC
+	RJHPkObJ9ymWJzJ9bQt7VFXRqTUFdKghS85vA6L+ImROkYjq0VSofm+/JkQcUY0j6pIf6IQsXO4
+	AfC3kC5CMd0SBK5pha8PCwWGPrRsDo33BdmU6sVmCnAG10iWvZopKQ/Fh9jx1CNM0U+/DiYRs1t
+	4A/LydjVEYG/rrJ6AYKZEY/YzMEWpVglsG5gMOd3Pn6GOeHXf829MVxYYvu8up+gFMKLe0GXwMR
+	oW5o+b6kWYhSIM832/D+O60nGnE9P9tYErzYAjcJKGSlQxYUINte7qiE+jl8KQjOjBTumvwKzS+
+	9KENpj3wLq9grMsdwLUBQvexslQtR6OrrOC2s8dpFI=
+X-Received: by 2002:a05:690c:dd6:b0:8b9:3e5a:3e58 with SMTP id
+ 00721157ae682-8b93e5a499dmr14496827b3.103.1798221420722; Fri, 25 Dec 2026
+ 09:57:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-mt7620-rcu-net-1225-v1-1-a97796ac6030@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAxEr1J5jUUa0Q9cpWLhpC4NEgHZKUKqe
- vcmZTfzNPNWUJbACrdqBeFv0PCOudSnCvxM8cEYxtzBGtvW1jb4Sl1rDYpfMHLCg9H1Mva+MzT
- 1DPn5EZ7C77AOkFdw/0Nd3JN9Kr4yc6SMTij6uSDHOZw1kaSih23bAeAQlJmeAAAA
-X-Change-ID: 20261225-mt7620-rcu-net-1225-a94d8c70af8e
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>, 
- Ilya Lipnitskiy <ilya.lipnitskiy@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220360; l=4811;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=8DbfZOzGt3Y6UXJkR3mp7knjSISs8u6FMSuBWZ/5BfQ=;
- b=LkC9Sj/KhluPOFhn9SznDjTU4wMcxkskYSFcEYxT0yLDVkrulNZ6l0KMCsxiBxS6sUmDfMWUQ
- 4EewNHCMoK0D7OL8+VmFOdiBEFiDLOHtfn6RmMTeUN+JTNiJQv3sF2Q
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com> <179772795961.3147.2503981041254255886@kernel.org>
+In-Reply-To: <179772795961.3147.2503981041254255886@kernel.org>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Fri, 25 Dec 2026 19:56:47 +0200
+X-Gm-Features: Aa3M54pI2ykTlifXjcPL94_4aH4J7Rdf1D7Hkc4CZvpDyre_d_CrR5FGwjYeTWA
+Message-ID: <CAKb52UTfU=m9-eYnV3dxg0v=g-SoFeFp1XSJc7H-v+oV++KR8Q@mail.gmail.com>
+Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620
+ embedded PHYs
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	joey@tinyisr.com, nbd@nbd.name, daniel@makrotopia.org, naseefkm@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261225_095703_095669_0C0164B6 
+X-CRM114-Status: GOOD (  12.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,133 +122,52 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+[Resending as plain text, the first copy was sent as HTML by mistake.]
 
-mtk_flow_offload_replace(), mtk_flow_offload_destroy() and
-mtk_flow_offload_stats() call rhashtable_lookup() without holding the
-RCU read lock. With PROVE_RCU the first offloaded flow reports:
+> What happens if the MDIO provider sets GPC1.PHY_BASE to a non-zero value
+> from 1 to 4?
 
-  WARNING: suspicious RCU usage
-  include/linux/rhashtable.h:638 suspicious rcu_dereference_check() usage!
-   lockdep_rcu_suspicious
-   mtk_flow_offload_replace
-   mtk_flow_offload_cmd
+Shared tuning would go to the wrong address and the per-port values would
+be off, as described. But no provider does that. The only one is the
+MT7620 switch driver from the DSA RFC [1]. Its mt7620_setup() clears
+GPC1.PHY_BASE (register 0x7014, bits 20:16) and resets the PHYs before
+the MDIO bus is registered, so any value left by the bootloader is gone
+before the PHYs are probed. It also has no support for external PHYs, so
+nothing needs the internal ones to move.
 
-mtk_flow_offload_mutex serializes the driver's own users of the table,
-but not its resizing. The rhashtable worker can replace the bucket table
-and free the old one after an RCU grace period. The callers run in
-preemptible context, so with preemptible RCU a lookup may still be
-walking the old table when it is freed.
+This was tested on a WE826-T2 (MT7620A) with my current switch driver
+draft. With the switch driver unbound, PHY_BASE was set to 8 and the PHYs
+were reset. They then answered at addresses 8 to 12. After binding the
+driver again PHY_BASE was 0 and they were back at 0 to 4. WAN and LAN1
+then passed 20 of 20 pings each.
 
-Use rhashtable_lookup_fast(), which takes the RCU read lock around the
-lookup. The returned entry stays valid after that, since entries are only
-removed and freed under mtk_flow_offload_mutex.
+> Could the base come from the hardware or the provider instead of being
+> hard-coded?
 
-I saw the warning on a WE826-T2 (MT7620A) while testing PPE cleanup
-fixes with lock debugging. Claude analysed it and helped write
-and test this change.
+It could, but the base is in a switch register, not a PHY register as in
+lan8814. The PHY driver would have to reach into its MDIO provider for a
+case that has no user. I'd rather keep it simple and add this together
+with a provider that needs a non-zero base.
 
-On the board I forwarded TCP between two DSA user ports bound to an
-nftables flowtable with hardware offload, using iperf3 with four
-parallel bidirectional streams. Without this patch each of two boots
-logged four warnings, at rhashtable.h lines 638, 390, 661 and 646, all
-from mtk_flow_offload_replace() and starting with the first offloaded
-flow. With it, one boot with 82 successful FLOW_CLS_REPLACE calls logged
-none. Offload, five driver unbind/rebind cycles and kmemleak showed no
-change in behaviour. The kernel used PROVE_RCU, TINY_RCU and
-PREEMPT_VOLUNTARY.
+I'll keep the code as is and state the requirement in the v8 changelog.
 
-The board kernel was a local net-next based stack with MT7620 frame
-engine, DSA and PPE support and other pending fixes. None of them change
-these three lookups.
+> This isn't a bug, but should this paragraph go below the --- line?
 
-No warning was seen for the destroy and stats lookups. The checks in
-rhashtable.h warn only once and replace runs first. A local KUnit test
-under QEMU (x86_64, PREEMPT, PROVE_LOCKING) on the net tree calls all
-three paths. It logged three warnings without this patch and none with
-it.
+Yes, I'll drop it from the changelog in v8.
 
-The use after free itself was found by inspection and was not
-reproduced. It cannot happen with the board's TINY_RCU. I did not test
-other SoCs. On the net tree this patch was only built and run under
-KUnit.
+[1] Message-ID:
+<20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com>
 
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
-Fixes: e68daf61ed13 ("net: ethernet: mtk_eth_soc: avoid creating duplicate offload entries")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
-Steps used on the WE826-T2 (addresses are examples):
+Claude (Opus 5.6) ran the board test and helped write this reply.
 
-  echo 1 > /proc/sys/net/ipv4/ip_forward
-  nft -f - <<EOF
-  table inet t {
-   flowtable f { hook ingress priority 0; devices = { lan1, wan }; flags offload; }
-   chain transit { type filter hook forward priority 0; policy accept; meta l4proto tcp flow add @f; }
-  }
-  EOF
-  # behind wan:  iperf3 -s -1 -B 192.0.2.2 -p 5301
-  # behind lan1: iperf3 -B 198.51.100.2 -c 192.0.2.2 -p 5301 -P 4 --bidir -b 10M
-  cat /sys/kernel/debug/ppe0/bind            # 16 BND entries
-  dmesg | grep "suspicious RCU"
-
-The warning appears during the iperf3 step.
----
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index 8ca694bb5e1b..816fd1cfdc1e 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -289,7 +289,7 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- 	int err = 0;
- 	int i;
- 
--	if (rhashtable_lookup(&eth->flow_table, &f->cookie, mtk_flow_ht_params))
-+	if (rhashtable_lookup_fast(&eth->flow_table, &f->cookie, mtk_flow_ht_params))
- 		return -EEXIST;
- 
- 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_META)) {
-@@ -549,8 +549,8 @@ mtk_flow_offload_destroy(struct mtk_eth *eth, struct flow_cls_offload *f)
- {
- 	struct mtk_flow_entry *entry;
- 
--	entry = rhashtable_lookup(&eth->flow_table, &f->cookie,
--				  mtk_flow_ht_params);
-+	entry = rhashtable_lookup_fast(&eth->flow_table, &f->cookie,
-+				       mtk_flow_ht_params);
- 	if (!entry)
- 		return -ENOENT;
- 
-@@ -571,8 +571,8 @@ mtk_flow_offload_stats(struct mtk_eth *eth, struct flow_cls_offload *f)
- {
- 	struct mtk_flow_entry *entry;
- 
--	entry = rhashtable_lookup(&eth->flow_table, &f->cookie,
--				  mtk_flow_ht_params);
-+	entry = rhashtable_lookup_fast(&eth->flow_table, &f->cookie,
-+				       mtk_flow_ht_params);
- 	if (!entry)
- 		return -ENOENT;
- 
-
----
-base-commit: 1652daa01848c9abdb134ff73fcaa2b8dff9e647
-change-id: 20261225-mt7620-rcu-net-1225-a94d8c70af8e
-
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
-
-
+Thanks,
+Gleb
 
