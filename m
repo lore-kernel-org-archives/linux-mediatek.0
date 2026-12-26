@@ -2,118 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5684A606A31A
-	for <linux-mediatek@archiver.kernel.org>; Sat, 26 Dec 2026 07:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649FA606A31F
+	for <linux-mediatek@archiver.kernel.org>; Sat, 26 Dec 2026 08:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dOaW9M0P;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQFCjI4m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u/wtfVoQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=treYdCEp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=; b=dOaW9M0Pee8AfE
-	W0Cb1nHuQz4NWCUk3vA7e2VcWp2BoCZTZuQ0AzbtzKQppcM2gnbBOEaRp3zvc7eXU50t5PAlVzbri
-	FO2xo0bxUfoGMLGvcqijJ/B+0r8GKQPdNCCuGrsZCagMx/h9oE0oU89uxHtwpr7kczm+FvSIFX0bE
-	f7iA4KGzaNpaQ5pMfeU7klbG0R1kOhvUH7ajo/ABqRIp2ZfjD//bFhVqfP7kIsLM63/simmGtyrNj
-	8fzxjcOmv/aTjTRVqOo5ZQu+piYn7BLmmPMe7Q2jXpzJOYSJjysH/Fzw1+D3oglt0GM3bYiJEmER/
-	QC7AOxoSS4Ciij9XZ/6g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Content-Type
+	:References:In-Reply-To:Subject:Cc:To:From:Reply-To:MIME-Version:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=; b=u/wtfVoQ74evhAhdMGvoZWdhZx
+	BxEx/GuIMd15PDmFJyaDSOxW6YftEsQtd/dsINDtg+Ii5zYykYlw+EX391SrBjgZuxvpKPtoj0JzN
+	T4gL8OOw+NmesPCL12oz+6WadkseP0rh0Q7jBOdZ1apUA32PbYyNfapZctewu40bAaQq12TzzN0jS
+	bi+ugSylxCkMg0zlw1LnPBVxrLoKga2c0enDFkQ8eCSMBcOeMxj4P141ll48MJU/1sRSr6NZhifOB
+	UkJPZgZFoDpNJ61V/zOE3K/bSbwunog7eBAlRdffomz3LP37bnrwGlDxzhckRyZlPAQ4ei3+xwvm6
+	THW0RJfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhM8P-0000000H656-33Zq;
-	Sat, 26 Dec 2026 07:24:09 +0000
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
+	id 1xhN67-0000000HB6C-0u7t;
+	Sat, 26 Dec 2026 08:25:51 +0000
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhM8L-0000000H64J-3t8f
+	id 1xhN62-0000000HB3L-2Uvn
 	for linux-mediatek@lists.infradead.org;
-	Sat, 26 Dec 2026 07:24:08 +0000
-Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-55f19d45cf4so38653701cf.0
-        for <linux-mediatek@lists.infradead.org>; Fri, 25 Dec 2026 23:24:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798269844; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S/GShkX7vsKw6z9eo+n892OkrCgLvxQVCcrt1FgPr+CKn8rW+jWgpVFcbn+V23F13n
-         Bi4+oFEME6GARP2U/vgtnzzqVbHBG5PtxE67v64nzs3tyMno3WMobK6oGnaYKbCQl+wI
-         6CbmNS05igYnFGD8JTrE9V61ojMgoeCPfN4edmmZn0IX8XxOiPrMoQxMXHlVRU4D7zhc
-         pDAdihdZp1iupDIMzEz26BYAeCvo0Ohz/Ygth3E3cPKZCSQsEEvHLv4wyBWh7xcD84T8
-         ydhrBIKjbiABSwcn0P7bwVZ9C+aOxWaavoWdDn517MmCheJrNF8BbPzKGgUQZNWagNbt
-         MAsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
-        fh=LrCyAvTMlO6QpS+4Qx4E9gXkMCI00LkaY4kEXOqXGkY=;
-        b=nHLLiWKDONsLy2zjsaxn1HR4AJ8tucF/jlBMhElKH7K0GPI7YawnLL6gS6rNwpHls/
-         hBEn0tn7//d+RObaBCeVO+LKbRpxOH9kk0lXzv/55+uyt+XTCgFzPt+FKxw0uczF3taI
-         eFutJbqi0vsFDs1pEDVPcoX+eQL4BXLEK/qeSheAOWoIvOHM90biQseaECMWO/Dsfhin
-         lfcsDkJuXBN3SpnR9QIIdOiyXE5erFPdRfTr4LSssmV+UywD3xUWR7mQ2bd9QzSmjMlr
-         rzpc32pWgv/x85LlTGEbTGMRJTA3WJjUN5YbU/SBS8Wnh4PQu/1y5AvfpdbqbxlhqrW5
-         mzVA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Sat, 26 Dec 2026 08:25:48 +0000
+Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f71743cfafso23972705ad.1
+        for <linux-mediatek@lists.infradead.org>; Sat, 26 Dec 2026 00:25:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798269844; x=1798874644; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
-        b=KQFCjI4mNxoQY/FD/ZHUv6cKaqS15G4FLIUqGVNA27bMaHUh5D+UVrLs1LINoC9mOC
-         9bq/8rVhMQtBah+7V6lHu2OXAeEFc3ye7ii4ReLU/1P9+/M0zWbN5mTdV6k8Z8TMY80I
-         gYGv1y5aoSZNw0e4QX2Svaxr/dQlL2I5Njw3FV4KPsn3OwQQcdRLQIMOZLqFSEYL76bE
-         NNdWhsXAVgOMABG+7g1ovZ78G/GpSHRNZkK+ikV2Bm+soMClOqnP3xetWG4Tg47RINhZ
-         zVa2EwA2wCH87i/ZSeYY5dXZF5sEr4vNR9MsXFbHCcmfVVAqWJhwZLyNK88AvDwSy2/G
-         frdA==
+        d=gmail.com; s=20260707; t=1798273545; x=1798878345; darn=lists.infradead.org;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=;
+        b=treYdCEpeGi5yain5Hv2vpE8uP3dDBhJaMyAJJVy8wlbVjkysERwu9ZWlr9L0aUPd2
+         8qRuP9mRb0nkIG53lO+bsIkfqBNt2BEaPUmfsNGgVb78y5KMZG7C9ciUpMrdEWo5BlYx
+         XbeYKlQ7oMJQDNltPkdVxTf9rshL1/+ap+B9Uc6nf9mynFdGB8uTv6pC7CIaV/Ac8ixb
+         he77aVhBCXU5aVCeu7n2UvX4fJLGD9x84VqzHxEvdz89M1ycZF2NezYbuitMeGnT5OQt
+         MDMyWP68e2fmbVwJbmwviy7oXK3wIygjH/oprbk8FHmC42rB9bbJTilvRB/W1eXHhXXh
+         vndQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798269844; x=1798874644;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
-        b=g6Qo1XWFwNxYJtDGhmo3kQa3S5PeituUEh98Oq+7Ko3N2J31pGLJlcQmO+INW5duEu
-         h8/bQij2qek+j4+j4QFL2sVDQb/JueKd/ako/17DmrmUDTXMX+YCb34zI8MGkXquqAwC
-         QRqBV1vi+x4G+lZ+kasfHRakHwc//G6Ic3udvGqDpfquS0P3Ax6F8ZpFerpdXUC4bs2M
-         tkusrm03eFvV+7dLGOhxFdabUJGnGvtaAJZt6yM2JjteB042E5sMCdgJzaugeM7J4h0A
-         eOfixzpPcytl6SO7CnZ5eVstXDSkRcpALaCtxWfx9j40dZ2gVtbcbof9BytcRh2v12aY
-         q14g==
-X-Forwarded-Encrypted: i=1; AL+hErEWxgkH+PyWDyxtp8/p0JS24b8RVojOOXPAN0vAqfRxaFO6JS6uMm8hiimx0m9nTOJJIy3kdlFRPCj4t5ZR0w==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGz70gIGPiZ94+YzK/QoStBB+rfhwwPIKvD2GfqqUtceWoGB7Xh
-	hJH+lCK7Xmg1N6TbDAjwQ+nccEtyUU8u6QaHOPlwZHAEap9FsbSxb2+T+f/7V/9uq704EupSJQY
-	hF4j8aLhkvQZiVYurhqL8eMncNHnQbH4=
-X-Gm-Gg: AZFdTZfs3uE8f/1CnZkaW8BYYPBt4/sIg2ZBB7lEQ5Z9z4VOD2+MJSjT8r+Ua3FJRdL
-	DZFLzaSoD1Q3j7GkhQOZqnZEcCKPTPaBVBjHZ+ng9x611Ntsi0cVCMIE3xajPAanMEwuzCTdvXC
-	dwp8MQz2imSJMwCR0BJkjfxoENbyYWHrzih1xVmMgMffFKRuY/UfZxETYWgQwLpkScxouebFPHu
-	SSsdXmfnyU4P3fS2uL3mSjVLz37sgCKmimP7+1bZMcVvtdiG/Jp/kMWVOnjsxbY12tFZLH2OhL7
-	PQKESdFkj6r55MDXLX/vF2zKXJdni2zoIojIQo37+wPCI7eBLltvInyNCFnOyHFHmC7gQ84S9Xv
-	K+ZnhwYCkNA9HSL4r64wMfN6MgFGCtPoGtAFx8jnTMfxRof1xy1giveY2BBGpmavDhLkvPv886g
-	D6
-X-Received: by 2002:a05:622a:648:b0:560:2105:5006 with SMTP id
- d75a77b69052e-5622a081c09mr38075201cf.26.1798269844087; Fri, 25 Dec 2026
- 23:24:04 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261223095529.953352-1-akkun11.open@gmail.com>
-In-Reply-To: <20261223095529.953352-1-akkun11.open@gmail.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Sat, 26 Dec 2026 16:23:53 +0900
-X-Gm-Features: Aa3M54oW9PCAsfXm4RYWj24cH45WGm1VE0QuJ_3j0rD-dFTYghaP4ROH8XhQ_90
-Message-ID: <CAKr_iV40R02jCjzfU8JNe9uozKd6c+tJ9EK2RZh3MBsmvhGH_g@mail.gmail.com>
-Subject: Re: [PATCH 0/2] watchdog: mediatek: Fix MT7629 TOPRGU resets
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Ryder Lee <ryder.lee@mediatek.com>, Chuanhong Guo <gch981213@gmail.com>, 
-	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+        d=1e100.net; s=20260707; t=1798273545; x=1798878345;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=;
+        b=dn+vFmwCD3ex891WP6jSSN2BkQAQu/5Y1tmb3IjOtDSjOaqB358/JEUfrA3k0irBJE
+         qv0s3wKbT9pv1IPouXLL+d9lQwyK3HWkJyfuQ0qKhejZLeRKFHhl+nv/Fx8YGJBSKi5C
+         BUGbS4R9vNWNZYDAUm9g9ues3h81arqj9uvTLVJLjI4AV7t/Jab4zAGxsf0RPrTJR+Dn
+         12wtF0SPEiO45XiX3G4wzAqrGeIzgB/9HJBSiiooD9vT6szPMeCwatsF+aXXL8UCDLvL
+         gkcwZcm38HazFDxqjlUYzxfc0Km5kbies2H2TKcbH13W8DAjanMWgNnXiB233Zib3WLk
+         EbKw==
+X-Forwarded-Encrypted: i=1; AL+hErHahTJwF9VAH/WBIdHaMnnLK2D2ejZ/Wg3D3DhOjvQXsuqQgIeghz85KE2MlkhOrWlfhcwpiFsCynxkIhEGlw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFJ8U3kniQhpdhgiZenWIp/6YMpbjJLAhTanFXRVqkjLGmKkxUl
+	ITK6xlGqyQa+7gRfWJyO90NlcN01Ahr73jZSLqlLegI4vlWtfKwnUcxK
+X-Gm-Gg: AZFdTZf2bnbctyUwWM1BU4AU8DHdsdDndQlL9GHxvU4CYHimkfxJFE6EIL6YiJKPSOV
+	Jf89gkJbUcCNxcaC9m1LZM7jw8Wvmyxbo4QoA8KW2W3zF1Tj+427bErvWy4GklZdHGtjd3nTlkP
+	sXC6V7L2/VmtpuQyzn3RpdQHbAcwJfyti1M56CJQTnk0hP+BpqfqDQJeB57jllYzINcAZdYfEmB
+	KfZUrZwNG3ClsCBw9/awcVmm/nJGv0UhsckrzYt7NPs26sG3zA19253Y5GEB+dFD+HiDFYYzY+N
+	/DvGEBoOHj45h8BWAS0RKnevCiIQmMxAOzooBgDUS8RVdseE3FiE7u+Dbj8Nthh13AwXSxjl/YO
+	0+du3I7skJr971/2xlMFJVbo8AC41Kdi9m3A0GXAOSYaskLaI0Gi5bjOEpjXrx2YBHQ3l9dQRs+
+	rZT93T4fwLHPR40xf5uJlmy9gbnC04aljxPid891JQKZN7EU4kRSc69zbpuMxBZRzxCVRXQXTtf
+	Iys0zUI9wS+eNlqaflIUK98AuqGKf6HTJ4hbV8Z/sqHxXd9sbQV7K3VAQKeDyy83vuZ7thm6vYD
+	grIk5TFTN3zRAN4Tvc7EsBY3RXDAZYWK7zdHiJGxxB38hXrkr3nJL2tAe+S4xBVw5GxcHwVgf8L
+	/6lxKzWArMCl1E5j4r9J9voXIFwfm0Zdxr+3SORSZClrVQidrvQksW+/pVFUWjoXdGPrvWE8HMH
+	jRJcJ5InEF6nXOYngxHod0ZKsKtqb+HdXDdjXAG9Pp
+X-Received: by 2002:a17:902:ce81:b0:2f0:2250:7abd with SMTP id d9443c01a7336-2f77228eb5cmr126087005ad.10.1798273545324;
+        Sat, 26 Dec 2026 00:25:45 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (cm-110-169-31-154.revip16.asianet.co.th. [110.169.31.154])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm69622685ad.5.2026.12.26.00.25.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:25:44 -0800 (PST)
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
+ clearing substream on close
+In-Reply-To: <179805380349.962067.12850616260889876947.b4-review@b4>
+References: <20261217000841.23794-1-iasnezhkov@gmail.com>
+ <20261217000841.23794-3-iasnezhkov@gmail.com>
+ <179805380349.962067.12850616260889876947.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 Dec 2026 15:25:38 +0700
+Message-ID: <179827353827.71063.3096957111192100203@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_232406_101175_8B1E23CA 
-X-CRM114-Status: UNSURE (   7.51  )
+X-CRM114-CacheID: sfid-20261226_002546_691770_45D2600E 
+X-CRM114-Status: UNSURE (   8.61  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -132,18 +112,31 @@ X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, Dec 23, 2026 at 6:56=E2=80=AFPM Akari Tsuyukusa <akkun11.open@gmail=
-.com> wrote:
+On Wed, Dec 23, 2026 at 07:23:23PM +0000, Mark Brown wrote:
+> 	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
+> +	synchronize_irq(bt->irq_id);
+> 	bt_stream->substream = NULL;
+> 	return 0;
+> }
 >
-> Patch series [1] added support for the MT7629 TOPRGU reset controller,
-> which made it incompatible with the mediatek,mt6589-wdt fallback
-> compatible string.
+> What stops control writes scheduling more work between the sync and the
+> stream reset?
 
-The MT7629 TOPRGU reset lines are a superset of MT6589's.
-I withdraw this series because it was due to my misunderstanding.
-Sorry for the noise.
+Nothing at the moment. btcvsd_loopback_set() calls
+mtk_btcvsd_snd_set_state() without locking against open/close, and
+clearing loopback puts both tx and rx into BT_SCO_STATE_RUNNING even if
+a stream is closing or already closed.
 
-Best regards,
-Akari
+I already sent v2 [1] dropping patch 1/2, though this close() change
+stayed the same as v2 3/3 and still has that race. In v3 I'll serialize
+open/close/prepare and btcvsd_loopback_set() with a mutex, keep closed
+streams idle when loopback is cleared, and update state directly in
+trigger() instead of calling mtk_btcvsd_snd_set_state().
+
+[1] https://lore.kernel.org/r/20261217140017.38344-1-iasnezhkov@gmail.com
+
+Thanks,
+Ilia
 
