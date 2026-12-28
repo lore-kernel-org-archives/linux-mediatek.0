@@ -2,89 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6888C606A684
-	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 10:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6573E606A686
+	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 10:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rGegYXgc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Fs04tsYG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D3Lj5iNG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JrtsKtVr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WnpKtDi/9ox4u/oqrxPrnaH8+pd4b88ZMavHHR22j44=; b=rGegYXgcsIfevyY/3QPAIWNgtO
-	KOiEuJRZrgc8PDkyBkrnSHMXGQLrCFzKJ+aQu5kn2hlWtTR6SOmzD/mumDfJqvGtO2tJSy7tpQoHl
-	cNyYeT+BUbqVMyUYHYeQxEiOovaSPQx53Vg4ZJkybDfyF4d5zEiqcnhNkVGRG4hhq9JfY2T7TUQAx
-	ERWRT85Wuf1C865dCjhxGcqrIcfQrdnVi/enfh2+z8kzuYu4AcFEscp+GTmV9hHGRRcAOwPAZBKw0
-	Zh+/qGroLvE/AIUlVIPSjjYr3Y75FLHuddsuqsuKbwz1D8/4WeS203J6Ep3A6X7BbmKgLlBn4huIP
-	YHuWlMYw==;
+	bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=; b=D3Lj5iNGslkDha6DOSYLAxCAJl
+	Rael5Yisjm09OwDaGA2Q5V2ff8TzBEB140YX+nsYE5wPGHEmeoC2pBN7DBTELgVYZ/DYbtu95pCJE
+	xSKi1zNrKzDqNv8A/g7YtKBnYi1EP8bwWfZgpANryrHbM9TKMY5bMr1K/Kd7VedqQszro0Za8teBk
+	ZKw7UUklohzYiKgWn+0xsf11WvzE4QjifUY5mZGuKfFPgcmQeybfsVG/n9wbPUV1N/Z5DAV2qt1Zd
+	QazoEOosA7YZlJV38XQNYQTldyeuYEKtdgJu9tz9y3m6IjWJJvi1wrP0F17AcFUA5siyg2e9inUkF
+	xRs4TTXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8MO-00000001xRG-0Vnu;
-	Mon, 28 Dec 2026 10:53:48 +0000
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+	id 1xi8MR-00000001xTM-0VCA;
+	Mon, 28 Dec 2026 10:53:51 +0000
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8MK-00000001xQY-2WsL
+	id 1xi8MO-00000001xRC-0vj9
 	for linux-mediatek@lists.infradead.org;
-	Mon, 28 Dec 2026 10:53:46 +0000
-Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-38ab58f2d41so12398815eec.0
-        for <linux-mediatek@lists.infradead.org>; Mon, 28 Dec 2026 02:53:44 -0800 (PST)
+	Mon, 28 Dec 2026 10:53:50 +0000
+Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-38acbc73b74so5178135eec.0
+        for <linux-mediatek@lists.infradead.org>; Mon, 28 Dec 2026 02:53:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798455223; x=1799060023; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WnpKtDi/9ox4u/oqrxPrnaH8+pd4b88ZMavHHR22j44=;
-        b=Fs04tsYG7gbKMy5O9+p9UHp1cGG6UJCH82tHaSZVfIbmyjgUP+jGRr375CqP/tYvM/
-         q1eo9jZ20/+Fl4GKkAV8Bw9OeMTrpqvTt5nFOehuHDW7EKpMjvWTAQIiDKLvjBLuQy4u
-         mqQYFOr9OvYUUCWjoc/dYTjS/BIFUgS2ihVAA=
+        d=chromium.org; s=google; t=1798455227; x=1799060027; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=;
+        b=JrtsKtVrv8WwxpLtqCVszyNm1114E84Yzd3L3ugkJ1ib54W2IE01LwxMKJm4I6WA9v
+         ZxyafnQRKJs0/XhIDwxGqw/SsF+QR4VuACuRbzdR0BnPN77ETutbiXdfrVgmfhALTbzP
+         eTOG0jGV4GXUw9KRLKSLG6JpDw5J8D+RefYnk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455223; x=1799060023;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WnpKtDi/9ox4u/oqrxPrnaH8+pd4b88ZMavHHR22j44=;
-        b=bZsN0GvggAJTyf6p6qhh4+dtNGpAPih7AyrTFI8b5JkGMeRHLJjZj6CR/bn2B9vVo5
-         iDq6HuV3PWBMeaY5Cl4rtxESUMMiJQE8Hs2+D/VcMeX0B5N8fQCvHC6wt+JhyXo2Gv65
-         TS0WKe7yV+fJoPMr/rqdsI05vlinmN/iqmJfuOca1X5139W8hN443l858XJve6IuH0Da
-         6EbqQGA2q2sa3HVrweRitYqNORqnF7pLsCR5P2AFjN5r6UCg6aiXTvUPC7kITAbA0NtB
-         sygRxtrCpSWtl1iV0gUh/qAohMO648+uNClldPXf+C/PQbU8TblmfyiHxjWiCUWCmDc7
-         n4+A==
-X-Forwarded-Encrypted: i=1; AL+hErHNLcfy0i11qNsx+VYOgYeF30myRbV8F0p9BZyupWOyll1S7SUH8h55drT0jHlZqYYQ2IwxvsWLjI90ynIWrg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uF5jqlo6mbnrSiwEPdun0oHMxnrN80zfbS99w04JW30rtJbeUtG
-	FiiWlP1tlj2ZMCe1HuQfD2zWmIRbTIX8kyPoypZkuVsMSOOd7YTApsb2CqKhxqQB9VuIRkHtpgE
-	jjPUDzA==
-X-Gm-Gg: AZFdTZfG2x4/HiKjCBZX/d2AU7nLKzItC6qr5CvrpvtgEQTSJHGireFaQkzwzjfuLHQ
-	7+tLZje27DnMeftS4VK756WXOg1tfhsgxCq9ty48NP5AogUgg1kzdGQgtXxXIf3BcwaZwNIF7ps
-	X/78lsRSOVx1CQcs6nYKKw9gAYaqJjj3KiZcTswfwgLki2N3MvEehuTHIulzhG+9urFelTa3aYb
-	P8HKoDdhtJvwioKQWhhbWxcRAk5enLMm6mGJ7r3Ae1VoUm8r48EqsP9z2PFXXDLZWGUQ2t3AvQO
-	yrxEbQ5F/mdk4SJaOhey3R3Cu/7RWyzpozgh+wlIpjZRg5hOtD3FT+BQPOnZsKH+3o2pFWWXcgu
-	MGlzm/VAhA5Zum2V1riX29REDTqvui2xtrEdA+LCEBVBWlZdqFf3xu4M4Il3YzIl3TNQvYlhKKH
-	BC0cACRPAUY7rYKtbN9a6hQwGsSKWo1DVmKjwaeK1GT59J7GZro1bYavLFtxsIsId/ZZAWBmMaP
-	Pir4p0PZLXw+cwYQRCDyJk3+D8LYacv5JD7OvERQjiwDXvuxKtrqT8Sp6SC3RP0aSoM7Rk1yYz5
-	r1ER88a9TeCFJ1qSlJGaq64fOkJQN+JQR3jAg3KMptvLc7AF4ST0nL3DU4K6M2DtySKqVJZnBf8
-	j0ZPuuzA5JiAiilYKFkt+wmK9FnMr9Uk4o5y/2SQL
-X-Received: by 2002:a05:7300:6401:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38b27896f98mr30031008eec.5.1798455223347;
-        Mon, 28 Dec 2026 02:53:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798455227; x=1799060027;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=;
+        b=Gucq9xMFZTADXlPgtNAgZfr2A1FcShWCIKOIjoqHXoIxz7JnYuTq0N+MszQnuC24pi
+         e6iFTBzvdRmFwRylD3WCIRDU0l+nQeK+2W8008sXU6rlXAYD3vzD51o/64wYkQBn83Mi
+         nqd10Wml28sLm3azLS2TQi9oSpJlbKHFZzegVNxcLPf80hKXOFFFl1asyANrHiegktOM
+         2jWt+UTc1rH8L5wNxVAgItpET0RdyKOymi2uNH/aOwS8kO5g6Kx36yoL35W3IneBOd7i
+         D/ghKIf6F2wZbIn45t4uHZ3G2mapi9Vy5QX2n/UdhtDCBogLsDCHIzfJ4Yhsjnb85t5y
+         Nfyw==
+X-Forwarded-Encrypted: i=1; AL+hErHYwdLGbNQU6XJv9WJP3CnTrh7et/wEyNIeP4pOACtBxRiXlW/BnpVi/HaAuxMPuen4xaVIM0Pzm/Bwx39XPg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEpfh/bYEcciMqprE57fY27NFJvwh5zfdzb5PbWq7fP+run21Ok
+	tNV/ZicpGTdImYnQRqHmYavcucZ4aLlPRj1Hh+Biapq2cHhqjlH9nVvdzwgV/yObJA==
+X-Gm-Gg: AZFdTZcOJBuqVWkIA+HSHUYpqxdqeHfLWY6sf7cp0nNEkVD8wYTHBcn/GJ4cY+hMTWL
+	1wXpry9CtyVjANRIuo9cPk0ar+Odgnj+SdlNx4ekO275NDj7NiJaSTf/2pQbTBwVAFgcdYRV+t2
+	YGiz0kLEeoly12z0kIrguxvBCBZNFVQ4WA3BLGOmHPb8pJ/YFZ0kaFLHUJYk0aijItrkhNf4naI
+	JgH/5xmsvzQKHX7RIm9lg1p0JuLi0klrp9Q42mYX+Gso9kEGcA3RsV26nAycrdJnD0ryg4LUZCS
+	zJY6YbeIIX5JJJVzqHa9/M0p4x2xbLJ6+JwXN9S1M2oeCgzyOS+o4CEVQsrkM9H55yK1YtSBwFf
+	KciDwIuEV2n2prYMw7GDFcMcoNiDsxx6OoLvLbTLZDMQjb6ColTXC/yfpVJCMM7f27vFkg1nKnW
+	rKBJeap94ooy1nUap0X/tm7HFRzBSK8gcNRPmNFbfy5xMMRmHODs1F5obPhctOetcAcbfydFNgb
+	GVYI7qXadJym5vrAc8y9xuF5c3bGy1wS5gpHaZVl/s8RGbSQ4LQT/7Flerfk/iVSu9hjDwyPnUU
+	gnuhzJZSuEiYQSyQBECj9Q3Ge0x9Y9QPBFt020dAapQ7wfegzskhEIlXp9glrjVaaAHGI9L6TVe
+	S1Zs0FLQRFMOsF0p6afa9zSUzRb5v6iW8Lc6GZ7Yl
+X-Received: by 2002:a05:7301:1484:b0:38a:4653:4fd5 with SMTP id 5a478bee46e88-38b27ad3efamr33441214eec.14.1798455227299;
+        Mon, 28 Dec 2026 02:53:47 -0800 (PST)
 Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm21674342eec.17.2026.12.28.02.53.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm21674342eec.17.2026.12.28.02.53.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:53:42 -0800 (PST)
+        Mon, 28 Dec 2026 02:53:46 -0800 (PST)
 From: Fei Shao <fshao@chromium.org>
-Subject: [PATCH 0/2] PCI: mediatek-gen3: Fix IRQ lock safety and enable
- wakeup
-Date: Mon, 28 Dec 2026 18:53:17 +0800
-Message-Id: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
+Date: Mon, 28 Dec 2026 18:53:18 +0800
+Subject: [PATCH 1/2] PCI: mediatek-gen3: Use raw_spin_lock_irqsave() in IRQ
+ save/restore
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJ0/MmsC/yXNyw6CMBBG4Vchs3YSKAYvr2JYlPYXx8badOolI
- by7VZff5pyFFFmgdGwWyniKyj1WdJuG3MXGGSy+mkxrhs6YPU9bvpXAyQl4RuxZgyRWFH7ZAMa
- h7a0dYL3fUY2kjLO8f4PT+Lc+pitc+VZpXT+aQsP4ggAAAA==
-X-Change-ID: 20261228-b4-mtk-pcie-gen3-skip-set-wake-e903aa6eadd7
+Message-Id: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-1-d3adc44b5934@chromium.org>
+References: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
+In-Reply-To: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
 To: Ryder Lee <ryder.lee@mediatek.com>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
@@ -92,8 +90,8 @@ To: Ryder Lee <ryder.lee@mediatek.com>,
  Bjorn Helgaas <bhelgaas@google.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_025344_780808_F33DE53D 
-X-CRM114-Status: UNSURE (   4.71  )
+X-CRM114-CacheID: sfid-20261228_025348_283162_5E457D8E 
+X-CRM114-Status: UNSURE (   8.56  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -3.4 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -107,32 +105,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Jianjun Wang <jianjun.wang@mediatek.com>, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series enables PCIe wakeup on MediaTek Gen3 controllers and fixes
-an IRQ locking bug exposed by it.
+pcie->irq_lock is acquired in interrupt context by the MSI and INTx
+irq_chip callbacks, so mtk_pcie_irq_save() and mtk_pcie_irq_restore()
+can't use plain raw_spin_lock() with local IRQs enabled.
 
-Patch 1 switches mtk_pcie_irq_save() and mtk_pcie_irq_restore() to
-raw_spin_lock_irqsave() to fix a potential deadlock when holding
-pcie->irq_lock with local CPU interrupts enabled.
+Use raw_spin_lock_irqsave() and raw_spin_unlock_irqrestore() instead.
 
-Patch 2 sets IRQCHIP_SKIP_SET_WAKE on the MSI and INTx irqchips so
-enable_irq_wake() succeeds instead of returning -ENXIO.
-
+Fixes: d537dc125f07 ("PCI: mediatek-gen3: Add system PM support")
+Signed-off-by: Fei Shao <fshao@chromium.org>
 ---
-Fei Shao (2):
-      PCI: mediatek-gen3: Use raw_spin_lock_irqsave() in IRQ save/restore
-      PCI: mediatek-gen3: Allow MSI and INTx IRQs to wake system
+ drivers/pci/controller/pcie-mediatek-gen3.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
- drivers/pci/controller/pcie-mediatek-gen3.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261228-b4-mtk-pcie-gen3-skip-set-wake-e903aa6eadd7
+diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
+index 970efdcf1cb1..6c1e124e72a4 100644
+--- a/drivers/pci/controller/pcie-mediatek-gen3.c
++++ b/drivers/pci/controller/pcie-mediatek-gen3.c
+@@ -1303,9 +1303,10 @@ static void mtk_pcie_shutdown(struct platform_device *pdev)
+ 
+ static void mtk_pcie_irq_save(struct mtk_gen3_pcie *pcie)
+ {
++	unsigned long flags;
+ 	int i;
+ 
+-	raw_spin_lock(&pcie->irq_lock);
++	raw_spin_lock_irqsave(&pcie->irq_lock, flags);
+ 
+ 	pcie->saved_irq_state = readl_relaxed(pcie->base + PCIE_INT_ENABLE_REG);
+ 
+@@ -1316,14 +1317,15 @@ static void mtk_pcie_irq_save(struct mtk_gen3_pcie *pcie)
+ 					   PCIE_MSI_SET_ENABLE_OFFSET);
+ 	}
+ 
+-	raw_spin_unlock(&pcie->irq_lock);
++	raw_spin_unlock_irqrestore(&pcie->irq_lock, flags);
+ }
+ 
+ static void mtk_pcie_irq_restore(struct mtk_gen3_pcie *pcie)
+ {
++	unsigned long flags;
+ 	int i;
+ 
+-	raw_spin_lock(&pcie->irq_lock);
++	raw_spin_lock_irqsave(&pcie->irq_lock, flags);
+ 
+ 	writel_relaxed(pcie->saved_irq_state, pcie->base + PCIE_INT_ENABLE_REG);
+ 
+@@ -1334,7 +1336,7 @@ static void mtk_pcie_irq_restore(struct mtk_gen3_pcie *pcie)
+ 			       msi_set->base + PCIE_MSI_SET_ENABLE_OFFSET);
+ 	}
+ 
+-	raw_spin_unlock(&pcie->irq_lock);
++	raw_spin_unlock_irqrestore(&pcie->irq_lock, flags);
+ }
+ 
+ static int mtk_pcie_turn_off_link(struct mtk_gen3_pcie *pcie)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
 
