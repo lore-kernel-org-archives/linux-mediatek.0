@@ -2,73 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A4B606A31F
-	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 09:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D0E606A31F
+	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fuMIzR56;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=W/783JUP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CW0JNIgb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:
+	Subject:To:From:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; b=fuMIzR56j/Awr+KqOJUkM8bRe0
-	D3sULcI5jl0NJh/1N4uh/Z10U6+Ach9WL/7lkDwzlqm5XaeSzYmhZMH81rQjug+169lYmVM6uoApc
-	fJ8aPv9/Hj9MXUhC/xMVEtLfWSVswUzajGEVgJ2EKB9LAULWZIz1xM1mBjIIc2aODsBGyBXGrVnMw
-	rc8FVagBzuNYTx2hY/tT69rfaACQmGevdDaxUrMoy8Dr/GYhTwk8OXDakg+6ZJV9RJ4VehB2J4dyg
-	o7IzQ46FA9N67IOdfijFsOUz81+aQh79wh2aAsI+hVUFz91nj3dqDyWvJYKeJj2ZlGZCWT/QBLnEQ
-	OQD9/x1A==;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=; b=CW0JNIgbue/J9r4pNb3LiftwtQ
+	AEOKip45kFcpyyOER7xS6Q/JMchkHRf3ca+QNMkyfFqNvSuC4jBiPk2S9wtSYEfTGVjD46EJsU9+z
+	aPzQ3Hh3Z6XqlnuggbQkIIk2qPLnyD86yZm2+3zkp9sfLT+5Uf0Ej1pA1LF5GTOENxYQC2zFYkfKD
+	Cl0lJlRgoiIjDgACKHS3+EAUPPgZF2sKaUlkQBDftCok3g+vpWsG34FgLGlOjhewjXcFgyGH6v36q
+	5EeBjF8fC/+E0NX5mRVGC7RdFrsMyNriG0zITSbA9XM3RcqSsHJTH5+3z+lCjU+nNBPD1iv52Bfqa
+	/PrIApGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6xw-00000001qwI-1Khc;
-	Mon, 28 Dec 2026 09:24:28 +0000
-Received: from mx3.molgen.mpg.de ([141.14.17.11])
+	id 1xi85V-00000001v7N-2W75;
+	Mon, 28 Dec 2026 10:36:21 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6xs-00000001qvW-45Mt;
-	Mon, 28 Dec 2026 09:24:27 +0000
-Received: from abreu.localdomain (dynamic-078-054-023-170.78.54.pool.telefonica.de [78.54.23.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 155324C4DE3C4F;
-	Mon, 28 Dec 2026 10:23:40 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Lee Jones <lee@kernel.org>,
-	Macpaul Lin <macpaul.lin@mediatek.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] rtc: mt6397: Count the years from 1968 again
-Date: Mon, 28 Dec 2026 10:23:24 +0100
-Message-ID: <20261228092327.410425-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	id 1xi85T-00000001v6T-3d3m;
+	Mon, 28 Dec 2026 10:36:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8945360623;
+	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
+	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454178;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	h=Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
+	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
+	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
+	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
+	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
+	 uKzGkrASPeN1g==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798449821; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; 
-	b=W/783JUPQS9+nPk6D8CfQkpXtabiSC1eA9Y5qOpLJyUm3j4+93DNeBnA0FBhpuitvQ2DpiTRxxtr
-	/atbekvWvjrSYdDSIRD6YKu0smWHttgGfboU09Flm5wXRXL7Lv0fzEMnrU6JDtvfU+eNYmJsxml6Se
-	E3l8wZqW+v2MRYdJd/0I8fHkqaQ/4lTnqiUhbHX6pLMC1x4bw0lTMeFptLUiCoJckk0TPvhkgPbcsy
-	GJbTMLozLYab47qoydyWtOIWCWSB5o2ucnwiTD5UHSb6rhFGJh1DtoB2VTA/oOuBtAVIorgRcGu28h
-	wvUUCL37+ERdVqKXyioq9MK3TmGuFVWg==
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_012425_488918_B8E286FC 
-X-CRM114-Status: GOOD (  16.22  )
-X-Spam-Score: -4.4 (----)
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:36:13 +0100
+Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
+ <Takahiro.Kuwano@infineon.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
+ <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
+ <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
+ <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
+ <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+ <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
+ <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+ <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
+ <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+ <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+ <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
+ <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
+ <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
+ <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
+In-Reply-To: <874ic3564c.fsf@bootlin.com>
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,123 +88,66 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since Linux 6.13, the date is wrong on the Acer Chromebook R13 (MT8173 with
-MT6397) after switching between kernels. Linux 7.4 reads the date set by
-Linux 6.12 as 2086:
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-    mt6397-rtc mt6397-rtc: setting system clock to 2086-12-27T08:17:30 UTC (3691815450)
+On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
+>
+>>> >>>>> That being said, there is another angle to this: mode bits. At th=
+e
+>>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> >>>>> assuming they are only used for xip, which we don't support or ev=
+er
+>>> >>>>> intent to support. *But* the jedec standard says the controller
+>>> >>>>> shall tristate their output during dummy cycles, so they are not
+>>> >>>>> just wait states but also a turnaround time for bidirectional sig=
+nal
+>>> >>>>> lines (so you don't have two drivers on one signal line). So if a
+>>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
+ght
+>>> >>>>> sample as random values. Thus I think we must not conflate the mo=
+de
+>>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
+s
+>>> >>>>> to drive a known value on the bus; that is also what the standard
+>>
+>> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+>> bits match with the pattern, the device enters continuous mode [1].
+>
+> Aouch.
+>
+> This would require a lot more than just identifying the mode bits. It
+> requires a buffer attached to the dummy operation or, as hinted on the
+> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
 
-After Linux 7.4 has set the clock, Linux 6.12 reads the year 2094.
+But that should be part of the controller, because it's clearly a
+workaround for controllers that doesn't support mode bits.
 
-The year register has seven bits. Before the commit below, the driver stored
-the year minus 1968, so 2026 is 58. Now it stores the year minus 1900, so
-2026 is 126. The commit wants to keep the reading, and sets start_secs to
-1968-01-02 for that, but this only selects the window of 128 years. The
-content of the register still differs: 58 is read as 1958, and moved by 128
-years to 2086. The day is missing, as 1900 is not a leap year.
+-michael
 
-The firmware (coreboot, src/soc/mediatek/common/rtc.c) counts from 1968, too.
+> I will have a look this afternoon, I saw the Cadence xspi also seems to
+> support mode bits. We will see if I can do something useful with it.
 
-Counting from 1900 also breaks after February 2028. The register value is 0
-then, so Linux treats the year as 1900, which has no February 29th. With 1968
-as the base, the leap years match until the end of the range in 2095.
 
-So, subtract 1968 again, and set the range to what the register can hold. The
-offset by the RTC core is then not needed, and the devicetree property
-start-year still works.
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Type: application/pgp-signature; name="signature.asc"
 
-The date is wrong once after updating from a kernel with the commit below,
-until the clock is set again.
+-----BEGIN PGP SIGNATURE-----
 
-Fixes: 34bbdc12d04e ("rtc: mt6359: Add RTC hardware range and add support for start-year")
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
+8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
+nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
+=vA2a
+-----END PGP SIGNATURE-----
 
-Notes:
-    Written with the help of Claude Code (claude-opus-5-6); cause calculated from boot logs of the device.
-
- drivers/rtc/rtc-mt6397.c       | 15 +++++++--------
- include/linux/mfd/mt6397/rtc.h |  4 ++++
- 2 files changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index ab402f9f85c3c..c6d39ea0dd72c 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -78,7 +78,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
- 	tm->tm_mday = data[RTC_OFFSET_DOM];
- 	tm->tm_wday = data[RTC_OFFSET_DOW];
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR];
-+	tm->tm_year = data[RTC_OFFSET_YEAR] + RTC_MIN_YEAR_OFFSET;
- 
- 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
- exit:
-@@ -120,7 +120,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	data[RTC_OFFSET_DOM] = tm->tm_mday;
- 	data[RTC_OFFSET_DOW] = tm->tm_wday;
- 	data[RTC_OFFSET_MTH] = tm->tm_mon;
--	data[RTC_OFFSET_YEAR] = tm->tm_year;
-+	data[RTC_OFFSET_YEAR] = tm->tm_year - RTC_MIN_YEAR_OFFSET;
- 
- 	mutex_lock(&rtc->lock);
- 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-@@ -166,7 +166,7 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
- 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-+	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) + RTC_MIN_YEAR_OFFSET;
- 
- 	tm->tm_mon--;
- 
-@@ -202,7 +202,7 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
- 				(tm->tm_mon & RTC_AL_MTH_MASK));
- 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
--				(tm->tm_year & RTC_AL_YEA_MASK));
-+				((tm->tm_year - RTC_MIN_YEAR_OFFSET) & RTC_AL_YEA_MASK));
- 
- 	if (alm->enabled) {
- 		ret = regmap_bulk_write(rtc->regmap,
-@@ -371,10 +371,9 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	device_init_wakeup(&pdev->dev, true);
- 
- 	rtc->rtc_dev->ops = &mtk_rtc_ops;
--	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
--	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
--	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
--	rtc->rtc_dev->set_start_time = true;
-+	/* The year register has 7 bits, and firmware and Linux count from 1968. */
-+	rtc->rtc_dev->range_min = mktime64(RTC_MIN_YEAR, 1, 1, 0, 0, 0);
-+	rtc->rtc_dev->range_max = mktime64(RTC_MIN_YEAR + 127, 12, 31, 23, 59, 59);
- 
- 	ret = devm_rtc_register_device(rtc->rtc_dev);
- 	if (ret)
-diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index f4da579ec6385..f9a7224d5dcff 100644
---- a/include/linux/mfd/mt6397/rtc.h
-+++ b/include/linux/mfd/mt6397/rtc.h
-@@ -67,6 +67,10 @@
- #define RTC_PDN2               0x002e
- #define RTC_PDN2_PWRON_ALARM   BIT(4)
- 
-+#define RTC_MIN_YEAR           1968
-+#define RTC_BASE_YEAR          1900
-+#define RTC_MIN_YEAR_OFFSET    (RTC_MIN_YEAR - RTC_BASE_YEAR)
-+
- #define MTK_RTC_POLL_DELAY_US  10
- #define MTK_RTC_POLL_TIMEOUT   (jiffies_to_usecs(HZ))
- 
--- 
-2.56.1
-
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--
 
