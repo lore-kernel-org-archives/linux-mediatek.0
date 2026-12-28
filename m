@@ -2,71 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA8A606A31F
-	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 02:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72794606A31F
+	for <linux-mediatek@archiver.kernel.org>; Mon, 28 Dec 2026 02:44:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dGigfk9N;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=oiADCEiC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A88/9Eto;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8aMVeel
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YzssWYQCrGm5BOKA/UcACWrYCfKILeIyTCNJebiMFDY=; b=dGigfk9Ncglf8q
-	wl/JVDko54zuc3MT6eqXtKWewfwmtsC2kcXCiXBIM1a3JkJVxemq+VlDzidzDEJagkUO1M5xUNzQa
-	LYHTiKe8yRa3F0Rjf6Ezjj6FvkS6YT/F3V8VM5fGW69UWJ2WVG+JiwJ2sU6QwSsG+I6Nx7wp7SClL
-	0NWeASQGVIjZ9FJrmEX9EcBi7qsCn6GmujAEXACQ1sB1B+PO4l+wP7YIhZaX4irX0Pch7yYfx7ue8
-	uW/yJpdgGE/kHPIrHNDXp9WAskfBN7CkXKUSgcM42rEavT1pnuaT1Eq01mEqohAONfr0HzevgXi/8
-	VIlDCiGWaQ3EAJRAky/A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=; b=A88/9Etok0VzlTfNSXV31J7kqA
+	nJygBDyhB/IhhaudjN/UBGFg7fzw4Bs22atlLETpCPhTswTT4zwrubeKS+uSlJNXQSvWqY/CkmqAZ
+	2GsQibj8DVmVFgJtjdfJqPhmYSwQjt4EC/qutNulf3IPFR3AdAz1fXemiMFbgGbJ6treGPuq1ARge
+	SeUKXutxuzRM0MAZyrGiERAVG6SQkb2FPapYAsvg/PR7LVLk5hd6IXURY5fgfrXkKAoPz6HUid5px
+	abEi8xHGMwMpJ84YxQPCq5RNJ9BA3eYoreVhKPwZPNwg/RvSgG6abSkwyG30F5/lbBJOXg01Xe4Rc
+	HP03a/2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi0eG-00000001TKH-3hJ4;
-	Mon, 28 Dec 2026 02:39:44 +0000
-Received: from out-84.mta1.migadu.com ([2001:41d0:203:375::54])
+	id 1xi0ir-00000001TV3-1cDJ;
+	Mon, 28 Dec 2026 02:44:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi0eE-00000001THK-0JL6
+	id 1xi0iq-00000001TUx-0AXd
 	for linux-mediatek@lists.infradead.org;
-	Mon, 28 Dec 2026 02:39:43 +0000
-X-Envelope-To: linux-mediatek@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=zWljD9OAN0MdzPpADeQRae1CqfIgcFCLIdQq0atvgMs=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798425579; v=1; x=1799030379;
- b=oiADCEiChDlU1DMuE1OfBcih5ghIDteVGDbc1la7Zxcbv2zVP15MeuOmhUqsJTFl7uKuS7k+
- cpKcQOHS0SvHJ0ITYGNp1SdUl4wXROsVCmO5K/b1nPChwVN55/myT1nJc1TKpS7XMAE8YmwCIZA
- FL4TNEJ049TQwoO0OaRGyFAXjEJLUHptu0QmV37XTTWOMyMUJSd29QY6Wg2yK73ADEZnGJuPV1e
- +JyIFS6NEPon/qeh0qjn/PpZFd5vu3n6G3d1OXomUoFL8A9DogGO8vvHYyN6nbYaCj6ydDiCKjf
- w9vtRrm/pz9pKDZlq8S4xHiVwC1Uov0XhEiqrxNugRgug==
-X-Envelope-To: linux-mediatek@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 98aaca4c2674a28d;
-	Mon, 28 Dec 2026 02:39:39 +0000
-X-Mizu-Trace-ID: 98aaca4c2674a28d
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Deren Wu <deren.wu@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	Zhi-Jun You <hujy652@gmail.com>,
-	linux-mediatek@lists.infradead.org,
-	linux-wireless@vger.kernel.org
-Subject: [PATCH mt76 v2 2/2] wifi: mt76: mt7925: reorder RX frames for firmware block ack sessions
-Date: Sun, 27 Dec 2026 19:39:23 -0700
-Message-ID: <20261228023923.88006-3-lucid_duck@justthetip.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228023923.88006-1-lucid_duck@justthetip.ca>
-References: <20261228023923.88006-1-lucid_duck@justthetip.ca>
+	Mon, 28 Dec 2026 02:44:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 32AB860D21;
+	Mon, 28 Dec 2026 02:44:27 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798425866;
+	b=XuDTS08I5Xi33dpV91v/4IM9oraBIZTolXwKh9/COr5FMO1FXvNy3Hal6Utqo63zWwP/
+	 OPwvdtmrWUOjdnVk7x43S4bjDQPN1UTTQjVHjoEZJ+p3RCEO5RV5oD3+w3DLh1uls7puS
+	 yKWRCFR3vNTuCt1QIaGVQnk5pDOxPcZe6EP9ef2vH/8sI2cyIsI/XboQzagYJmNapU0hP
+	 //GzGC4KuKV22iCpfoMONS6HFi9Zi6JI0/nwNwy9jmW+8nArfWxnHLPSiE5nUFiterW1d
+	 Yx8RrwwklPg2486Tj0VOKYOpzdwiZfaibsAFvCnqC1wps1WQblt8v1zCrn4srM5m6iA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798425866;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=;
+	b=v77sWhbcsW/Do3HmaMEr9fw33iz/qYDDleCXAt33dLJE08E8hmFjeVo3YvdWBlmfkoue
+	 ZqyOVt0EvPRCtLT/dRnYyCTptaoWxnzWUYu+3LNzHc0kFoouaTdcOKMwmHTyaHnqB8K5V
+	 o3rWzX0Hdfv1IYMPz6ChhVJsuS2WeuV+uUUJk9V0sarXSBPsyflzSvTzBCxPK6DjKhNPj
+	 xdATKb2GoVEF+L8bjXuA3CbMv/Skz6TjfWVNZQmSO9+cFEoVckMBRJpZTGdH1FyU/lX3g
+	 3SBv2ao5HFf8uMzdv3078MQ3H9ywIcczV5U+2SgBT9nE8wzHvVWqzLzdyP+g0V+baGw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 670AB1F000D9;
+	Mon, 28 Dec 2026 02:44:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798425866;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=S8aMVeelwuJ8eTiBTqu/vqjdhCSzbCFEKgb2GZP9dh4sSdc9GYAh/fyP+wpHj7Z6t
+	 BUZ3tpoM75+4onytNGRTgnobTqMtI/CP62cNV+TYxzm3bIrcmc/c2ZTrK/YFvT9aB6
+	 znoL2uq4l45l8EsanGrOJUOiGQ9GJZmfRNI0f0poPwmYaM+pzR6iGryHt6vOPGDGfl
+	 ZSC75BGQv3MOgejDk8m9pbWugc6ysQ3tII7Su+R25rw+QQJgzo4EQCAIEZYeG2FPy7
+	 lz9pAHJ5OEEsJi+asUOZU7mSU3o5CdKqdjVKf0EEPT7vPlgHeYNwG2VfchEpwZn/IO
+	 Atg+PJT1TwKVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AE9EC5824C;
+	Mon, 28 Dec 2026 02:44:25 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 03:44:06 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7996: do not upload beacons before the
+ BSS is set up again
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_183942_283016_6C3C2C31 
-X-CRM114-Status: GOOD (  14.90  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-b4-mt7996-beacon-restart-v1-1-0c2ec1f23cbb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LM2omFCG29inHBwGgxkRoGjUnTu
+ wt1+V/e+ysI58gC526FzJ8ocUl1qEMHfnbpzhhD3aB7bZXWI9IJn2WYJovEzi8JM0txueDIyvW
+ kB2NMgJq/Mt/id7++QE0sXP9U3vRgX9pr88gJI2WX/NxQonDc7W37AW37w8adAAAA
+X-Change-ID: 20261228-b4-mt7996-beacon-restart-8e1a0b27555d
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798425864; l=2919;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=N4MeLBBr3hySuSzRUcr3/mHVLExSEdLrT+qzL08KExI=;
+ b=/ZzExKaXd93oLGZ0mcMmaw8vanrvBpjVFzyE49qZWy037TmDFGsNxYjEBUy1Xcm7V0HH7K+GJ
+ x9O8hUeEmUZCZhCIE+CxPfKxN1tVhG41jaWaP7/X05zq3fw14b6B9bd
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,6 +111,7 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: achterin@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -85,237 +121,72 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware also answers the AP's block ack requests itself, so
-mac80211 never sees them and never puts the received frames back in
-order. Download drops.
+From: Christoph Krapp <achterin@gmail.com>
 
-The firmware does report each session it starts or stops. Use those
-reports to start and stop the reordering.
+After a full chip reset, the firmware does not know the BSS until mac80211
+has set it up again. A color change or channel switch that is requested
+during the reset waits for the mt76 mutex and then uploads a beacon with a
+countdown before mac80211 calls mt7996_start(). The firmware accepts it,
+but never reports the end of the countdown, not even after the BSS is set
+up and the beacon is uploaded again.
 
-MT7925 on PCIe, 5 GHz download in Mbit/s:
+The color change or channel switch then does not end until the next full
+reset. The AP stays on the old channel, or hostapd can no longer update the
+beacon ("Cannot set beacons during CCA period").
 
-    patch 1 only    408, 469
-    both patches    723, 788, 798, 808
+Skip beacon uploads while MT76_RESTART is set. mt7996_start() clears it,
+and mac80211 uploads the beacon when it sets up the BSS.
 
-Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+Fixes: 27015b6fbcca ("wifi: mt76: mt7996: enable full system reset support")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt7925/init.c  |  2 +
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 87 +++++++++++++++++++
- .../net/wireless/mediatek/mt76/mt7925/mcu.h   | 26 ++++++
- .../wireless/mediatek/mt76/mt7925/mt7925.h    |  1 +
- .../net/wireless/mediatek/mt76/mt7925/pci.c   |  2 +
- .../net/wireless/mediatek/mt76/mt7925/usb.c   |  2 +
- drivers/net/wireless/mediatek/mt76/mt792x.h   |  3 +
- 7 files changed, 123 insertions(+)
+I used an LLM (Claude) to find the cause and write the fix, reviewed it
+and tested it as described below.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-index 88d3eecd89a1..f15931577a7e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-@@ -321,6 +321,8 @@ int mt7925_register_device(struct mt792x_dev *dev)
- #endif
- 	skb_queue_head_init(&dev->phy.scan_event_list);
- 	skb_queue_head_init(&dev->coredump.msg_list);
-+	INIT_WORK(&dev->ba_offload_work, mt7925_ba_offload_work);
-+	skb_queue_head_init(&dev->ba_offload_events);
- 
- 	INIT_WORK(&dev->reset_work, mt7925_mac_reset_work);
- 	wiphy_work_init(&dev->reset_vif_work, mt7925_mac_reset_vif_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 7c9928a78af6..885ea6ead6f0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -989,6 +989,11 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 		 * would replace the firmware's at the peer and then time out.
- 		 */
- 		dev->fw_ba_offload = true;
-+		if (test_bit(MT76_STATE_RUNNING, &dev->mphy.state)) {
-+			skb_queue_tail(&dev->ba_offload_events, skb);
-+			ieee80211_queue_work(mt76_hw(dev), &dev->ba_offload_work);
-+			return;
-+		}
- 		break;
- 	case MCU_UNI_EVENT_BSS_BEACON_LOSS:
- 		mt7925_mcu_connection_loss_event(dev, skb);
-@@ -1027,6 +1032,88 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 	dev_kfree_skb(skb);
- }
- 
-+static void
-+mt7925_mcu_ba_offload_rx(struct mt792x_dev *dev, struct tlv *tlv)
-+{
-+	struct mt7925_mcu_rx_addba_tlv *addba = (void *)tlv;
-+	struct mt7925_mcu_rx_delba_tlv *delba = (void *)tlv;
-+	u16 tag = le16_to_cpu(tlv->tag), len = le16_to_cpu(tlv->len);
-+	struct mt76_wcid *wcid;
-+	u16 idx;
-+	u8 tid;
-+
-+	if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA && len >= sizeof(*addba)) {
-+		idx = le16_to_cpu(addba->wlan_idx);
-+		tid = addba->tid;
-+	} else if (tag == UNI_EVENT_BA_OFFLOAD_RX_DELBA &&
-+		   len >= sizeof(*delba)) {
-+		idx = le16_to_cpu(delba->wlan_idx);
-+		tid = delba->tid;
-+	} else {
-+		return;
-+	}
-+
-+	if (idx >= MT76_N_WCIDS || tid >= IEEE80211_NUM_TIDS)
-+		return;
-+
-+	mt792x_mutex_acquire(dev);
-+	wcid = rcu_dereference_protected(dev->mt76.wcid[idx],
-+					 lockdep_is_held(&dev->mt76.mutex));
-+	if (wcid && wcid->sta) {
-+		struct mt792x_link_sta *mlink;
-+
-+		/* Reorder on the station's default link, as ampdu_action does */
-+		mlink = container_of(wcid, struct mt792x_link_sta, wcid);
-+		wcid = &mlink->sta->deflink.wcid;
-+
-+		if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA)
-+			mt76_rx_aggr_start(&dev->mt76, wcid, tid,
-+					   le16_to_cpu(addba->ssn) >> 4,
-+					   le16_to_cpu(addba->win_size));
-+		else
-+			mt76_rx_aggr_stop(&dev->mt76, wcid, tid);
-+	}
-+	mt792x_mutex_release(dev);
-+}
-+
-+static void
-+mt7925_mcu_ba_offload_event(struct mt792x_dev *dev, struct sk_buff *skb)
-+{
-+	struct tlv *tlv;
-+	u32 tlv_len;
-+
-+	if (!skb_pull(skb, sizeof(struct mt7925_mcu_rxd) + 4))
-+		return;
-+
-+	tlv_len = skb->len;
-+	tlv = (struct tlv *)skb->data;
-+
-+	while (tlv_len >= sizeof(*tlv) &&
-+	       le16_to_cpu(tlv->len) >= sizeof(*tlv) &&
-+	       le16_to_cpu(tlv->len) <= tlv_len) {
-+		mt7925_mcu_ba_offload_rx(dev, tlv);
-+
-+		tlv_len -= le16_to_cpu(tlv->len);
-+		tlv = (struct tlv *)((u8 *)tlv + le16_to_cpu(tlv->len));
-+	}
-+}
-+
-+/* The firmware reports the receive block ack sessions it agreed to and
-+ * tore down. mac80211 never saw those ADDBA requests, so start and stop
-+ * the reordering here instead.
-+ */
-+void mt7925_ba_offload_work(struct work_struct *work)
-+{
-+	struct mt792x_dev *dev = container_of(work, struct mt792x_dev,
-+					      ba_offload_work);
-+	struct sk_buff *skb;
-+
-+	while ((skb = skb_dequeue(&dev->ba_offload_events))) {
-+		mt7925_mcu_ba_offload_event(dev, skb);
-+		dev_kfree_skb(skb);
-+	}
-+}
-+
- void mt7925_mcu_rx_event(struct mt792x_dev *dev, struct sk_buff *skb)
- {
- 	struct mt7925_mcu_rxd *rxd;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-index f188a3c67d60..5b59d4f62d64 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-@@ -41,6 +41,32 @@ struct mt7925_mcu_rxd {
- 	u8 tlv[];
- };
- 
-+enum {
-+	UNI_EVENT_BA_OFFLOAD_RX_ADDBA = 0,
-+	UNI_EVENT_BA_OFFLOAD_RX_DELBA = 1,
-+	UNI_EVENT_BA_OFFLOAD_TX_ADDBA = 2,
-+};
-+
-+struct mt7925_mcu_rx_addba_tlv {
-+	__le16 tag;
-+	__le16 len;
-+	__le16 wlan_idx;
-+	__le16 win_size;
-+	__le16 timeout;
-+	__le16 ssn;	/* sequence control, the SSN in bits 4-15 */
-+	u8 token;
-+	u8 tid;
-+	u8 rsv[2];
-+} __packed;
-+
-+struct mt7925_mcu_rx_delba_tlv {
-+	__le16 tag;
-+	__le16 len;
-+	__le16 wlan_idx;
-+	u8 tid;
-+	u8 rsv;
-+} __packed;
-+
- struct mt7925_mcu_uni_event {
- 	u8 cid;
- 	u8 pad[3];
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-index ee58bad0ea3e..657569b198e7 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-@@ -440,6 +440,7 @@ void mt7925_mcu_set_suspend_iter(void *priv, u8 *mac,
- void mt7925_connac_mcu_set_suspend_iter(void *priv, u8 *mac,
- 					struct ieee80211_vif *vif);
- void mt7925_set_ipv6_ns_work(struct work_struct *work);
-+void mt7925_ba_offload_work(struct work_struct *work);
- void mt7925_nan_deferred_work(struct work_struct *work);
- 
- int mt7925_mcu_set_sniffer(struct mt792x_dev *dev, struct ieee80211_vif *vif,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-index b99d4e148d61..047fc5ff8236 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-@@ -120,6 +120,8 @@ static void mt7925e_unregister_device(struct mt792x_dev *dev)
- 	mt76_unregister_device(&dev->mt76);
- 	set_bit(MT76_REMOVED, &dev->mphy.state);
- 	cancel_work_sync(&dev->reset_work);
-+	cancel_work_sync(&dev->ba_offload_work);
-+	skb_queue_purge(&dev->ba_offload_events);
- 	if (is_mt7928(&dev->mt76))
- 		cancel_delayed_work_sync(&dev->perf.work);
- 	mt792x_reset_vif_work_cancel(dev);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-index 86ff336c8523..d84ece706b23 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-@@ -386,6 +386,8 @@ static void mt7925u_disconnect(struct usb_interface *usb_intf)
- 		mt792xu_reset_work_cleanup(dev);
- 		cancel_work_sync(&dev->nan_deferred_work);
- 		cancel_work_sync(&dev->clear_airtime_work);
-+		cancel_work_sync(&dev->ba_offload_work);
-+		skb_queue_purge(&dev->ba_offload_events);
+Tested on an ASUS RT-BE59 (MT7991AV, PCI ID 14c3:7992) on 5 GHz, using the
+mt76 driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build and load there, debug prints
+and my patch "wifi: mt76: mt7996: do not queue mac_work on a stopped phy"
+[1]. Each request was made one second after the start of a full reset:
+
+                      without the fix    with the fix
+  color change        0 of 5 finished    5 of 5 finished
+  channel switch      0 of 5 finished    5 of 5 finished
+
+I also connected a phone after such a color change. Without the fix, it
+kept disconnecting and reconnecting. With the fix, it stayed connected.
+
+[1] https://patch.msgid.link/20261228-b4-mt7996-mac-work-v1-1-7debf1cbb924@gmail.com
+---
+ drivers/net/wireless/mediatek/mt76/mt7996/main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+index 27d9c3cea..2ce31d170 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+@@ -1246,8 +1246,11 @@ mt7996_link_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 						    &info->he_bss_color);
  	}
  
- 	mt792xu_disconnect(usb_intf);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 8607ea379af2..cbfb79307fb0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -486,6 +486,9 @@ struct mt792x_dev {
- 	/* IPv6 addresses for WoWLAN */
- 	struct sk_buff_head ipv6_ns_list;
+-	if (changed & (BSS_CHANGED_BEACON |
+-		       BSS_CHANGED_BEACON_ENABLED)) {
++	/* After a full reset, the firmware does not know the BSS until mac80211
++	 * has set it up again, which also uploads the beacon.
++	 */
++	if ((changed & (BSS_CHANGED_BEACON | BSS_CHANGED_BEACON_ENABLED)) &&
++	    !test_bit(MT76_RESTART, &dev->mphy.state)) {
+ 		link->mt76.beacon_rates_idx =
+ 			mt7996_get_rates_table(phy, info, true, false);
  
-+	struct work_struct ba_offload_work;
-+	struct sk_buff_head ba_offload_events;
-+
- 	enum environment_cap country_ie_env;
- 	u32 backup_l1;
- 	u32 backup_l2;
--- 
-2.56.1
+
+---
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261228-b4-mt7996-beacon-restart-8e1a0b27555d
+
+Best regards,
+--  
+Christoph Krapp <achterin@gmail.com>
+
 
 
