@@ -2,86 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350EE606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E50606A684
 	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 15:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4pJtrJMf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJIMDlSc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kDG43m3b;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YhhovYkR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=; b=4pJtrJMfpUSBlZ
-	UvRZc0XjMmo42OYCNaEeW2yIEr5dgkLphTvMvUXaBb/guE3eozhJzKZdY0lhQT3mCVY/HcHPp2w+4
-	IBjRnGyKeFgjUyDMMp1LhHN7GWFKHbTxJKVsvwSUslMD7dBjoVdYaEYi7I2N6ODYh4j5uTkJ/NToY
-	0g2NfuQzDLEQEseEpmPLYEcz0VGrFx454Vj/g/39owZnik4HsRhZxXm15Vau6KhwN9YtNANt3VWO0
-	Q7u3jkSenQ1nBLvrSnEMEEyw2cOr3MJAl8/wZeDG2jXDfJLlOCTm2Rol8wJ7JD5IE/kJPKcLDNlX/
-	0G4qOcxoJhyBfI6Dnh+g==;
+	List-Owner; bh=yaeaYZDuw4odcJmuDtqyfbvOvn9ct/umHwFVtokskio=; b=kDG43m3bekPXWC
+	Og8AT3KXZDo0zLrrWb+7wRD8PpQCOx3rL9h7w6YnKI8hPCNk07ps5FAIsEkI4q30WhH0U/kaeN5oy
+	90AUtrJRPTv1r359wKxsTIa4enVLNmfZGzjeqVyEJfa9y/NLzZ5Zbv8FeTMz5xchQvKUJ3u7YuxCS
+	B/uxsesIFphAhWUvodZJtQmkXUAPEYPyn5Wcd/Hxc4i6jlF/+5vLNbQLxqq1KFqkwtwnFHhPgEwUQ
+	TJBcPy8jSZFpHBFD2PvlSJYorIRfDZSZ2cVvINyIkjuNwhsSiZ8ExL64BvYRHVJbHfcaXDo/KG/Im
+	dAgZ5JLuuimRVwVi7vWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZ7C-0000000494D-3qwC;
-	Tue, 29 Dec 2026 15:27:54 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xiZ7D-0000000494m-0O2P;
+	Tue, 29 Dec 2026 15:27:55 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZ70-000000048w7-0KjA
+	id 1xiZ70-000000048wO-3Oc6
 	for linux-mediatek@lists.infradead.org;
-	Tue, 29 Dec 2026 15:27:43 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso52686965e9.0
-        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 07:27:41 -0800 (PST)
+	Tue, 29 Dec 2026 15:27:44 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso52687135e9.0
+        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 07:27:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798558060; x=1799162860; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798558061; x=1799162861; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=;
-        b=VJIMDlSc55Ree2adUnGYYxPyKSTmX1rbk3YpQUU6Vl9y6VutIzCStkyOLJJw/LbaEM
-         skIiGhi+wsGDb1kotZi5Jb29Otx4BdR2dn2btBrOcKPjVd5h0O9aaXjN+7wpUZhWm9SC
-         mOE5HlHPShSHaGxFSyrCh3Nc0WEBYB0diDNhHod3aWMCXeBFTTgib0kiayPD0tP8aSEe
-         Qab11K1j0tXDRyLScEiJlpQC2GK9yueJ3kvD7Iofyw5/Nh/1GxOHFjFsmrJoADHTMGtp
-         HOHY0voyvsZGP1IioxlQym5l5esMwVVYfbwpfW8z35s2M9jDLhHnlOfMpiNj4Ssnj7Ur
-         axAQ==
+        bh=yaeaYZDuw4odcJmuDtqyfbvOvn9ct/umHwFVtokskio=;
+        b=YhhovYkR5sVf3POBOQnVcguVGkMeXk3mGn+wr/lgbGzSqz02+pRibYGUBuBSWkRBP9
+         rQm3CYyJLWOx/mA3lFmLpcixCqE9+RCGe2LZniLxPiB97ae78LnTdU0f0u6shGegqlLO
+         aGdYMyuhH13fekmLOxkgwV7ATY/CX2N//yih0u34JVDwLaRoMDlmuLyWKIcOwn4sBD3o
+         9aikMTWSOPMMZ3NHoxkE+ihiPxdJ9m78w+dr0ZuPIed5gUdrpkxxDOtScaWUUClCIyMc
+         wRTlAn98PbLx48y65jNbLhIDHntmDhYZhUQle2edD0E5z+zpUPGkZH9YtgWtT2BHUYvF
+         GeuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798558060; x=1799162860;
+        d=1e100.net; s=20260707; t=1798558061; x=1799162861;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=;
-        b=O607xGT0Yi1dr4O5yggrxPlfVAzrOHZnFXEAnm5TgZorLLyMsgBd8cR/zZqDdnWn6i
-         ny8CxhNWC17f2I/68GH/reQ3/VtMDMvtC0FecHmVAr+OJUQF4BgWwwUI2TAQmot+usFi
-         nBWrhXPh6O4YUuc6zOf88b/xwn9YR/wxYT5u4IK5+GGVZKhpE9DWPjTu4J/ycvSAGigK
-         5JX0rM1BsmAi+sz5q8yZeU6UO73pvuTBLRaRGm3f2JizECiK42dfojjZEVmJ6nS/htHB
-         Lg3EznK6i0jSIM0LBh0A3x+lThdIpg6M3Zi0M9xr449vX0zFEFb7zjCT1CIpxL/wYOzs
-         lsfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbMtmSsZTtELtgQ7Wty5wEw/5cd7hbz7cHTO7Bs/ihE77tB3E4/ddkqmdTV2daRnMRjnlJmbntXyTpENqF2g==@lists.infradead.org
-X-Gm-Message-State: AB4q+uETb8p83h0KEW5gb2ezCPdXR6Pv1g3bSKkj+QMjAmqcPgU8elAs
-	tf73eaRw8GXo1ziDKpb13A+za0Hf0JvgQcnJopZMf3tBAzvPk5OKG1Qo
-X-Gm-Gg: AZFdTZdR2GC/hhcd0kJj8VPwQymRx+bn41KWtw6JvTAlfpWyzpKscdTc3Y5m1CXQNEh
-	ZXRmkraIMcDbaU0dJsloa8mCdGRZ9k8AerIfkemn9bLPtjKnmfQgX8J55fEeZIacZK3Rl7Nz92l
-	zJkADns4lZWe0qQJtJpqXZVs3CnWCwr3kDLvmgeDrrIYWsqO50mVFvhzjgo5uwKss6eZE+bGC2/
-	CXE0jWWBmH3V6xG/zJpDOxHoICDp8sOSi8QiUvt22PEv87mubTGCsJ3JwJsuvv5V17cnCnb8wML
-	DGb2xBkKY1WaWwE/rNPC8P6fG3FP/nHUYthCtKtdIFnajLRm1em0DxFx5CL/L9fdQX+rkH1hyQm
-	bp5zBuXlROJiVBDWhvHZOytBSQNJiHZg4hzMXkts08ix1jJqL1xcSVEC6YUgfIhRZekRvgvAzFQ
-	pjNdV4YvQ812jo9jS2ieRhpfvGuMjNL7TC0IlrsI8DrZ/fZreUW3BUJ4hqctlwERxQsXg+g8Lwk
-	Tshq1rKrRFlF5e6r40jpgkxCGCrYuzrrxM77i4/x3Zd6dIb2L1w8YPAFeYk4FYBggKXuCVwFJHY
-	QiNrtGFpTY/Z2SL3oxZ9T1HASjSQXflPMxB1WQppCR+ObZCvVKY+A3E=
-X-Received: by 2002:a05:600c:8709:b0:4bd:bba8:3ca1 with SMTP id 5b1f17b1804b1-4bdcf88fc41mr379426035e9.3.1798558060154;
+        bh=yaeaYZDuw4odcJmuDtqyfbvOvn9ct/umHwFVtokskio=;
+        b=Tl5xxe+BggsQ+zdjKdBlmQ7438Vv8sxQtCzIH/bNz1xl5xAVGzdiDpbm4R8s8nef18
+         9/rooNfzC79sdwol1uW5sk81BUshq1jmdjpKlJ/NXmo4Tht120ZP1ZDeHwqouqNgG0Kn
+         RONxcar562TCrgZwrkKrT4zI9oEKGlzdEhAgEP4O7zTPB8uUEZu2b54/ZYeFxVlVXq0x
+         +IFaBJds9oC7HUHUSWBbvDuAdG7ejW1fSpb+549NsAqW9WL8qTiDKr7CoL/ghlApbXnK
+         +ktaqVSjIAcdKxzoSGGPGCpx/yS+J5Fz1UlAwWi/+BPABy0R93hGCemoX77HOApsyVeF
+         1O2Q==
+X-Forwarded-Encrypted: i=1; AL+hErE0yRE2YNh7hCC6OW356JDka0mK8bMH1Y7lqfgoEpJ3rEP5Yd5Fxtycx2ByjJ+0eZTYgFOFhlT6XC5cwaLr5A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGOQiS3l760h1GMItAleHaBdRu/P1d2QAPLyuGyDUh5Gi3n7q74
+	A2Npiy73UN4GnQxL2b5vDT0WvuaxQ3g3HTyJoFFUd9JqUxBJuf32niYk
+X-Gm-Gg: AZFdTZebym8WIVtUj48qa+fTeioOrgtroJylF/exvrDUTLIdgCj71nQJm9sT/rTBKa2
+	GRrmD7kaeYfy+aT/IITWE8ftdDux3W+KY9JRNA7JSO9hN8tku5lm1jJZYtBKsx/qeMilKujlmN7
+	AVfAW7/R4cc3qNwizk64zKIrrqd5mAdzF2bf63An4J2McyD5DuXYTvr6teAuIbTKMAQwcn4tK8a
+	Ybp7ctcSpB0ZN/VzBhNCTIHw97tFx4EhkKqCPtQgSoYmfmC2il88c8J73aDEWRBgsTOTKgtQ9OA
+	ISamIfkaimbwMhc57C7TW/0HbdXTbovW24cxcZ84OyTtfCsBbO4Vvme+xl1ModqnuqN4akwYj2p
+	yOJwRM5iRafHNIEXm/1k4BxijS4M0Uto5tLvjwKTbMIdRgZdRMoSpONUHbqXbDEH+nRJTBTQsyj
+	4Y4QyixTdOOrvjD0L5pXiBWLt0qA7RDSXJr+yM95PsJksYsr23dkHeFyqE9IdgbZuXf9WFA6/Nm
+	gq9sfwMxdlyhMtKwI3WgF/M5R2hHvtgKn0fnyI5NpX6f2kgHpT5++tfl3oVhkzMSFNkqQtxgR7y
+	J2O+7gUrTB/N7l9RrvjZSnLpRVeP5iRpSxtTCNr9iyVHzoPH3K/kSm4=
+X-Received: by 2002:a05:600c:4e90:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bdcf8b5cbemr383258025e9.16.1798558060925;
         Tue, 29 Dec 2026 07:27:40 -0800 (PST)
 Received: from [127.0.1.1] ([2001:861:3201:3d10:21d4:3664:9500:2a70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm351781875e9.2.2026.12.29.07.27.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm351781875e9.2.2026.12.29.07.27.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:27:39 -0800 (PST)
+        Tue, 29 Dec 2026 07:27:40 -0800 (PST)
 From: Gary Bisson <bisson.gary@gmail.com>
-Date: Tue, 29 Dec 2026 16:27:22 +0100
-Subject: [PATCH 2/4] ASoC: dt-bindings: mediatek,mt8188-mt6359: add WM8962
- sound card
+Date: Tue, 29 Dec 2026 16:27:23 +0100
+Subject: [PATCH 3/4] ASoC: mediatek: mt8188-mt6359: add WM8962 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-mtkaudio-v1-2-07b0e52667f0@gmail.com>
+Message-Id: <20261229-mtkaudio-v1-3-07b0e52667f0@gmail.com>
 References: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
 In-Reply-To: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -95,16 +94,16 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gary Bisson <bisson.gary@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798558057; l=1117;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798558057; l=7489;
  i=bisson.gary@gmail.com; s=20251201; h=from:subject:message-id;
- bh=KsOCGNB90cUPFZjCNjwE3Go7gSXUGjCiCDklkTgVqjE=;
- b=zviIjP5RUiTPN8oxiMMwMwouPiUH6ERORVYCnj0XwoIdsFGj9b7k1qmlfE7tAlhk0FkT/9QKu
- TaRsrmfCkiUCEbLNqbZk0XyriB8kAfKN/ziPsl5gm7QNB6AtVPNIvU9
+ bh=PPXzacEvOnXqnUAbqV609qteipcRtnu/FnHx+pHWBZU=;
+ b=fmBbfZV7fKqs20xlmjZYeSFznS+EsclzfcWyhmPIHDKNXpkEqNV9U/3CSR4Qn70T+M0Sm9bEu
+ uxQemeqZEd2AurOWbIFqJeT428LqESEQx5eB4cfSp/8NeZFkJ8d89pR
 X-Developer-Key: i=bisson.gary@gmail.com; a=ed25519;
  pk=eaOrLwovHUZBMoLbrx+L1ppj+AH+TfgxkVhIEyrhkeE=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_072742_138286_1B0D27AF 
-X-CRM114-Status: GOOD (  10.54  )
+X-CRM114-CacheID: sfid-20261229_072742_907976_C99BBF44 
+X-CRM114-Status: GOOD (  25.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,30 +123,214 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the "mediatek,mt8188-wm8962" compatible for MT8188 family boards
-which use a Wolfson WM8962 codec over I2S, such as the Tungsten510 and
-Tungsten700 SMARC modules.
+Add a "mediatek,mt8188-wm8962" card for boards with a WM8962 codec on
+the ETDM interfaces. The codec is clocked from the SoC with MCLK set to
+256 * fs, for both the CPU and codec DAIs.
 
-A separate compatible is needed as the machine driver has to expose a
-different set of card controls for this codec.
+The WM8962 has its own "Headphone Switch" control which conflicts with the
+"Headphone" pin switch of the existing card and makes its registration
+fail. Use a card without it, and expose "Headphone Jack" and "Ext Spk"
+widgets for the codec outputs instead.
+
+The WM8962 driver depends on INPUT, so the machine driver which selects
+it now has to depend on it too.
 
 Signed-off-by: Gary Bisson <bisson.gary@gmail.com>
 ---
- Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/mediatek/Kconfig                |  3 +-
+ sound/soc/mediatek/mt8188/mt8188-mt6359.c | 97 +++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
-index 539de75eb20d..9e1da39dd03c 100644
---- a/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
-+++ b/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
-@@ -20,6 +20,7 @@ properties:
-           - mediatek,mt8188-mt6359-evb
-           - mediatek,mt8188-nau8825
-           - mediatek,mt8188-rt5682s
-+          - mediatek,mt8188-wm8962
-       - items:
-           - const: mediatek,mt8390-mt6359-evk
-           - const: mediatek,mt8188-mt6359-evb
+diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
+index ff2869641a35..8f48dc2d65bc 100644
+--- a/sound/soc/mediatek/Kconfig
++++ b/sound/soc/mediatek/Kconfig
+@@ -266,7 +266,7 @@ config SND_SOC_MT8188_MT6359
+ 	tristate "ASoC Audio driver for MT8188 with MT6359 and I2S codecs"
+ 	depends on SND_SOC_MT8188 && MTK_PMIC_WRAP
+ 	depends on SND_SOC_MT6359_ACCDET || !SND_SOC_MT6359_ACCDET
+-	depends on I2C
++	depends on I2C && INPUT
+ 	select SND_SOC_MT6359
+ 	select SND_SOC_HDMI_CODEC
+ 	select SND_SOC_DMIC
+@@ -275,6 +275,7 @@ config SND_SOC_MT8188_MT6359
+ 	select SND_SOC_NAU8825
+ 	select SND_SOC_RT5682S
+ 	select SND_SOC_ES8326
++	select SND_SOC_WM8962
+ 	help
+ 	  This adds support for ASoC machine driver for MediaTek MT8188
+ 	  boards with the MT6359 and other I2S audio codecs.
+diff --git a/sound/soc/mediatek/mt8188/mt8188-mt6359.c b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+index 0406e3bcaa40..f719309c07a1 100644
+--- a/sound/soc/mediatek/mt8188/mt8188-mt6359.c
++++ b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+@@ -19,6 +19,7 @@
+ #include "../../codecs/mt6359.h"
+ #include "../../codecs/mt6359-accdet.h"
+ #include "../../codecs/rt5682.h"
++#include "../../codecs/wm8962.h"
+ #include "../common/mtk-afe-platform-driver.h"
+ #include "../common/mtk-soundcard-driver.h"
+ #include "../common/mtk-dsp-sof-common.h"
+@@ -37,6 +38,7 @@
+ #define RT5682S_HS_PRESENT	BIT(1)
+ #define ES8326_HS_PRESENT	BIT(2)
+ #define MAX98390_TWO_AMP	BIT(3)
++#define WM8962_PRESENT		BIT(4)
+ /*
+  * Maxim MAX98390
+  */
+@@ -56,6 +58,11 @@
+  */
+ #define ES8326_CODEC_DAI  "ES8326 HiFi"
+ 
++/*
++ * WM8962
++ */
++#define WM8962_CODEC_DAI  "wm8962"
++
+ #define SOF_DMA_DL2 "SOF_DMA_DL2"
+ #define SOF_DMA_DL3 "SOF_DMA_DL3"
+ #define SOF_DMA_UL4 "SOF_DMA_UL4"
+@@ -333,6 +340,10 @@ static const struct snd_kcontrol_new mt8188_mt6359_controls[] = {
+ 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
+ };
+ 
++static const struct snd_kcontrol_new mt8188_wm8962_controls[] = {
++	SOC_DAPM_PIN_SWITCH("Headset Mic"),
++};
++
+ static const struct snd_soc_dapm_widget mt8188_nau8825_widgets[] = {
+ 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
+ };
+@@ -973,6 +984,60 @@ static const struct snd_soc_ops mt8188_es8326_ops = {
+ 	.hw_params = mt8188_es8326_hw_params,
+ };
+ 
++static int mt8188_wm8962_hw_params(struct snd_pcm_substream *substream,
++				   struct snd_pcm_hw_params *params)
++{
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
++	unsigned int mclk = params_rate(params) * 256;
++	int ret;
++
++	ret = snd_soc_dai_set_sysclk(cpu_dai, 0, mclk, SND_SOC_CLOCK_OUT);
++	if (ret) {
++		dev_err(rtd->dev, "failed to set cpu sysclk: %d\n", ret);
++		return ret;
++	}
++
++	ret = snd_soc_dai_set_sysclk(codec_dai, WM8962_SYSCLK_MCLK, mclk,
++				     SND_SOC_CLOCK_IN);
++	if (ret) {
++		dev_err(rtd->dev, "failed to set codec sysclk: %d\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static const struct snd_soc_ops mt8188_wm8962_ops = {
++	.hw_params = mt8188_wm8962_hw_params,
++};
++
++static int mt8188_wm8962_codec_init(struct snd_soc_pcm_runtime *rtd)
++{
++	struct snd_soc_card *card = rtd->card;
++	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(card);
++	int ret;
++
++	/* "Headphone Jack" widget and switch are shared with the headset codecs */
++	ret = snd_soc_dapm_new_controls(dapm, mt8188_nau8825_widgets,
++					ARRAY_SIZE(mt8188_nau8825_widgets));
++	if (ret) {
++		dev_err(rtd->dev, "unable to add Headphone Jack widget, ret %d\n", ret);
++		return ret;
++	}
++
++	ret = snd_soc_add_card_controls(card, mt8188_nau8825_controls,
++					ARRAY_SIZE(mt8188_nau8825_controls));
++	if (ret) {
++		dev_err(rtd->dev, "unable to add Headphone Jack controls, ret %d\n", ret);
++		return ret;
++	}
++
++	/* speaker outputs */
++	return mt8188_dumb_amp_init(rtd);
++}
++
+ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
+ 	/* FE */
+ 	[DAI_LINK_DL2_FE] = {
+@@ -1320,6 +1385,18 @@ static struct snd_soc_card mt8188_mt6359_soc_card = {
+ 	.fixup_controls = mt8188_fixup_controls,
+ };
+ 
++static struct snd_soc_card mt8188_wm8962_soc_card = {
++	.owner = THIS_MODULE,
++	.dai_link = mt8188_mt6359_dai_links,
++	.num_links = ARRAY_SIZE(mt8188_mt6359_dai_links),
++	.dapm_widgets = mt8188_mt6359_widgets,
++	.num_dapm_widgets = ARRAY_SIZE(mt8188_mt6359_widgets),
++	.dapm_routes = mt8188_mt6359_routes,
++	.num_dapm_routes = ARRAY_SIZE(mt8188_mt6359_routes),
++	.controls = mt8188_wm8962_controls,
++	.num_controls = ARRAY_SIZE(mt8188_wm8962_controls),
++};
++
+ static int mt8188_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card_data, bool legacy)
+ {
+ 	struct mtk_platform_card_data *card_data = soc_card_data->card_data;
+@@ -1330,6 +1407,7 @@ static int mt8188_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card_data,
+ 	bool init_nau8825 = false;
+ 	bool init_rt5682s = false;
+ 	bool init_max98390 = false;
++	bool init_wm8962 = false;
+ 	bool init_dumb = false;
+ 	int i;
+ 
+@@ -1395,6 +1473,13 @@ static int mt8188_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card_data,
+ 					dai_link->exit = mt8188_headset_codec_exit;
+ 					init_es8326 = true;
+ 				}
++			} else if (card_data->flags & WM8962_PRESENT &&
++				   !strcmp(dai_link->codecs->dai_name, WM8962_CODEC_DAI)) {
++				dai_link->ops = &mt8188_wm8962_ops;
++				if (!init_wm8962) {
++					dai_link->init = mt8188_wm8962_codec_init;
++					init_wm8962 = true;
++				}
+ 			} else {
+ 				if (!snd_soc_dlc_is_dummy(dai_link->codecs)) {
+ 					if (!init_dumb) {
+@@ -1457,11 +1542,23 @@ static const struct mtk_soundcard_pdata mt8188_es8326_card = {
+ 	.soc_probe = mt8188_mt6359_soc_card_probe,
+ };
+ 
++static const struct mtk_soundcard_pdata mt8188_wm8962_card = {
++	.card_name = "mt8188_wm8962",
++	.card_data = &(struct mtk_platform_card_data) {
++		.card = &mt8188_wm8962_soc_card,
++		.num_jacks = MT8188_JACK_MAX,
++		.flags = WM8962_PRESENT
++	},
++	.sof_priv = &mt8188_sof_priv,
++	.soc_probe = mt8188_mt6359_soc_card_probe,
++};
++
+ static const struct of_device_id mt8188_mt6359_dt_match[] = {
+ 	{ .compatible = "mediatek,mt8188-mt6359-evb", .data = &mt8188_evb_card, },
+ 	{ .compatible = "mediatek,mt8188-nau8825", .data = &mt8188_nau8825_card, },
+ 	{ .compatible = "mediatek,mt8188-rt5682s", .data = &mt8188_rt5682s_card, },
+ 	{ .compatible = "mediatek,mt8188-es8326", .data = &mt8188_es8326_card, },
++	{ .compatible = "mediatek,mt8188-wm8962", .data = &mt8188_wm8962_card, },
+ 	{ /* sentinel */ },
+ };
+ MODULE_DEVICE_TABLE(of, mt8188_mt6359_dt_match);
 
 -- 
 2.43.0
