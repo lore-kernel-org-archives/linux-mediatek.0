@@ -2,189 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466E7606A330
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 08:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111E9606A683
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 09:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzvBPYsU;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=UsMpNLx9;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=nQNAtlrY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KCoI0YmR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnvoGfh7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DJwG7OXFYr9kOZl1vL7Zovthr/hhfsrAfu8FsFyXzSM=; b=WzvBPYsUbjMFzup6fqLnIynCSO
-	9uiHJDr6tNmNEGTaKXgyiZiVKXgpMTgmyFHaBlz4Kjs8fKG+Mokf6yqZ0b4mL4BNAib8KIARVwHHp
-	i97TEVbJ1uD4YrftWVAhtRd11P9QcUHDzSn3DI4AaIj5ejxM4+oknbCUaoKSMrvGyPZuoJI7pdi38
-	NZGcJZCwfmxIYaFaWT3RPl5MpRZEHyFX0gq4imueR9ef26E1Vg2bzeG2sbmagTIpfKBpCgBsXpONq
-	AryMLIE1d1p2m+cuBEnJ6/FW/GChoQSkYDdAqVR78EGIgc8R4rXr4jiNOiKdqAkvBe7SYhLQrz6T6
-	dBEgHAXw==;
+	bh=5RiT4YqiAjUprvnpuB/haz+bg3VXi0lji1Y1ULrWqg0=; b=KCoI0YmRN8mbjefU6b/x1nkhq8
+	+GXlI0BRqxZ1V/OggciamUz0rTBcF8BrD0ihSbjHB3kzTCEI+bWdtgg+GfZNtjavJtHNP3VENe+wE
+	f34QhFdm1M+hm8k7WvYWemDDJx+l9qy8c/yqvfziTBMG9FggcnLtOpEljiQ9fSCfM+LHctUw6zb55
+	0tTHywnnQa6MtUJvBhA4fm7yV711okF/s5ZSQhnA1CjxUVQuWXfWJFXX7saqBDZakWWqy7UC8QAVL
+	IQhjAGuuZTJxMAZTlCD0722xEiRV0nhXmsmAxADCsT51phlj/3R4kfF0wk4IKqBZFOUIH/cs/lrI/
+	iJAIrThA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiSNW-00000003aff-3uaY;
-	Tue, 29 Dec 2026 08:16:18 +0000
-Received: from [216.200.240.184] (helo=mailgw01.mediatek.com)
+	id 1xiTTr-00000003iP2-2xa2;
+	Tue, 29 Dec 2026 09:26:55 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiSNU-00000003adg-2cA2;
-	Tue, 29 Dec 2026 08:16:17 +0000
-X-UUID: 197b0366036011f2a36277631523a8d6-20261229
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=DJwG7OXFYr9kOZl1vL7Zovthr/hhfsrAfu8FsFyXzSM=;
-	b=UsMpNLx9itZjwUKZ8Od2Kyy12GI2kTe9jm3TbDbvSlK5kjsJ7o932ShjaS9tEEdZJB4EJ2xKFHFDhdzGGRHfrc9llaXekQOfduS+/zwjlhA+kFQIqdQj2YPCmN1E/qUycwf5gqpRzKF/XYkvHaKyVJeIh1bEwsTLLN43fPDo46g=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:298601f9-214f-4d58-9bd3-6a6171056b40,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:5321f428-3d5d-44d8-8341-7b56beda557a,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|160|836|865|888|89
-	8,TC:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,
-	Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BR
-	R:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 197b0366036011f2a36277631523a8d6-20261229
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 181058701; Tue, 29 Dec 2026 01:16:08 -0700
-Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 16:16:05 +0800
-Received: from SI4PR04CU002.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 29 Dec 2026 16:16:05 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PhQUDKLw8UNiCQPzBNUX4GwndCzo8BU34sXw7wLu/ANZdb8BB9zfo7dcNVpTskVXZvp6SUNkBtyZtGSCG2rRRrCqexuqI3Pg1myfRULNAwkrgAkuxMekQ+LC0ixG4V2gOhKpO4VEoHAGMqLYiqnc4tFg41a8jn/DuuHWOESlZ+cBMfJafxpcu/RlpCdcmFP+ssAa6RH9G2g8Jn92BS4BUxks5n9db+OIpBRvA5BfRcSwBDYh90ftEuWNBJcE+eX/VMalnHZU2bBpnwqccpotrN2eaGc4vtjrg+iGS7H9ju4zc5T4SHjDRBCc3PcvMMXfqjE8Xcy6NmZYE1oAUYLVbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DJwG7OXFYr9kOZl1vL7Zovthr/hhfsrAfu8FsFyXzSM=;
- b=xtoFRum09YHkBxdUgyFApNPUZlU0R2sfXHIOPuUkO1PMlqLfIX+7VutXPmlhDV/aI+u3x+T1RHhjQwQrCqg2X02Tkwn7/oMrD2v5G6/btJkWWD/tpBuTnqERBBhles9FV1c4BmX1/5/3L2hs7eZZsRaPRZxmYnn8nQLEUrloSe4h6U70B6snpE28PumCiUuYOmBav/vMqWmMKSTwQPiQVDWoaTK47xQ1655u4ddN60+YgG886DcFHi4XjJ6K+RYcYAKjQ//fQGc+zat2cYmxt00pT2AmvomKDNqNRW9XUnX0U7m51Lwu4fGkx+Zh9ZW5QvGi6AeNVOP1qFZgXptbCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DJwG7OXFYr9kOZl1vL7Zovthr/hhfsrAfu8FsFyXzSM=;
- b=nQNAtlrYkDK1CypvzW3Lmrve91XsRXDWHIrHqL5jj5YeY9WxB8RPL5TLq27Z18uJKtcLDZFyQIAjNWR87SMYlSdrrN2dNfsqbK3t1gvs00I02aBE1NiS7SKSHp8NOrwg75KxxVsuzVmP6MctQpN6SE4IUXRouXvZ68+oKJnbo9s=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by KUZPR03MB9557.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 08:16:03 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 08:16:03 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 45/46] drm/mediatek: Add support for Display Image
- Resizer (Scaler)
-Thread-Topic: [PATCH v2 45/46] drm/mediatek: Add support for Display Image
- Resizer (Scaler)
-Thread-Index: AQHdE4ZqmIbZi+4zQEG02e3jmNR617d0sqIA
-Date: Tue, 29 Dec 2026 08:16:02 +0000
-Message-ID: <72724bea959d2987a026027c8dfdd5f20115d28e.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-46-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-46-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|KUZPR03MB9557:EE_
-x-ms-publictraffictype: Email
-client-request-id: 6f3bcd4c-8ace-46c8-9c85-d1ff2a826c46
-request-id: a029508d-f87b-42ec-31c0-08df6583faae
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|7416014|261223233116899003|1800799024|42112799006|5023799004|11063799006|56012099006|4143699003|3023799007|18092099006|18002099003|22082099003|261022075727099003|261102123227099003|261022115727099003|261026121527099003|261021121427099003|261021123027099003|10067099003;
-x-microsoft-antispam-message-info: m5doV69YnK8dzdtGmG+hkK8cZdgMeFfO6i4DGdnuagzVgeeme+nEYtXnNYB5gnn0hGk0vAciV/qg3bfmi0sRVIuPLpyBzqsli6oOxITF/DRasMFmez4Mas5vCuzkz5BQYVRz57Aw+aCI3y/dm3pI/x2ype+kVCbzf5kybmbknQ+O2ptyougZHL4ew7PCdh5lsSX5ZDJ4Vv4HJFRBVIzxz4pSJm+iGp1X/AM3QdFmC1AJ5nyoB45uhfVZ5hjKqAdbCIFnjXWSYEXtheb2LM/j1gpdhiPBIKaoLEgi0CGIwX96Pa+x/FxRd/XcsgtWIVHVAbgx6XViheFfhZmEYJQ8AgctJLY5tDUMOfzmCJG09e8gnk6Pi2GYzvv2/K9ygnDp49DynD6Mu0b+NWUOuzhDLa+hWJBVzWzvQeMiNL/T+OL9kUc+QJb0xuKcQLtYmpYN2ZlmorK+GzcWS13OMBihGed3nCtcgQIF8xENfgWLT0gR30ooCUXzh1tfNKGL8YM+UhMdKsmrCd9RtCKeoXFFEqpAtzHCKQDJCrFfRw2oEupGGQLSgQNvUK2OLnTVE+R3YmF5U+tOl+nSS/jRHoes+Ug2HtkhTk+Iq/stB/P4jtKd8MMrt77tlGwjGqL3S86LYnlL2gEI88Rke+YoTMcwu8OtCk0h/9O6QIrh9LVKqOc=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(261223233116899003)(1800799024)(42112799006)(5023799004)(11063799006)(56012099006)(4143699003)(3023799007)(18092099006)(18002099003)(22082099003)(261022075727099003)(261102123227099003)(261022115727099003)(261026121527099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MmRxY00vVm14Qm5KU3F6ZUU3UkxNbFVCRUJvd0pERVR4Q3FOUEQvVXowS3FK?=
- =?utf-8?B?ZnhjQ3J4VU11S1AvZnRGWDVoZ2I3L29TeER1blFxKytCWUt3UjNXTUlUNy9z?=
- =?utf-8?B?dFNkcnE5a1Y2L1VjM3h5SVpsUUNpZTYrK3RGQi9vSG93TXlxRGZpd3hJeXNB?=
- =?utf-8?B?MkgxdnYvS2sydCtOK1NVL2o2V0FZcXZkOWFoMzNtaDNjZzZMekFJMC9IbXVI?=
- =?utf-8?B?WVlZV3l0V01xT1NCM0lpVnpKVGZERWlxVnZQTGNndFNYbEdSQmR6TjQvZFBE?=
- =?utf-8?B?SC92bllpek5ieHFkWU5zNW9SREFLSGRrbGd3YmJ6U0FpZGowQkEzYXZUekZz?=
- =?utf-8?B?U2RreWRMZDBGYzhnRE5nOFRCWjhWQU0yMEhUcEoyQXF3NlBVaXJ6Mk9aRjdE?=
- =?utf-8?B?dnQxQTRlOVo1OGxtZ05NclFSK3BON0NJVVVpSTNQMDNvTUhMTWoyMmdrV1gr?=
- =?utf-8?B?a1JJZEJUNmRCTjVBeGcvaXI1NTQ3WWZ0TWlvc0kwaDFlQ0ZTWEJ2NnA2NVV3?=
- =?utf-8?B?Q0VrN1pUV1pwZ0VFdzdZS2VUczdFNXpZVnJWT2xGVmF3OUxNVHlMODE2SVdm?=
- =?utf-8?B?ZEFCWHA0K1BaVlVXc0ZVa20xWnBvVnl6QlBQMXdmTWNmbXVFRURlRmpZc2xl?=
- =?utf-8?B?RTkzb095QnlMWHhXcXZ4ZzYvUGd4aWtuWEV1cHN5S1gxNSs0YU9BQXhEajRm?=
- =?utf-8?B?djlvSjNpOTRFRGhjTDZYTkJERU0xRVRNdjk0Ti9zajI3STVQVitNSjZUZ3B0?=
- =?utf-8?B?OWdKd2tncnR3cFZTV3M1SUR1TEtOa2M3YVkwR2h6aUZJSER6YzVlNnhWRm14?=
- =?utf-8?B?WGhCQjVvMnhDKys3Ym1QZUZEU3dmclJydmE4WFF2YmxWckNPSnFMUTJZelBm?=
- =?utf-8?B?UzFUMVpHVUlXeURreXdORytEZG5pVjFESlArbjlKa243eUVEYWRpM1NuV1JX?=
- =?utf-8?B?RjM3ck9zVUxMRkVmZndmMEJFbzEyWWdQQmxKZWpUWEdqdUNiSDB5UzF3eXJG?=
- =?utf-8?B?YWN3eExKdkg5c1VPc3AzT0JIcXpzRzV0ZFU5cnV6YlU2cEtEcGd3VWVxRXky?=
- =?utf-8?B?dFA5MFZYM01qUkpqYU1IVXNlVVk2aVA5MUhGbEl6K012ZlJMaWNRaU5Hd3lr?=
- =?utf-8?B?Yis0b3U2WnRVRnJIcWJ0eitnWVJ3ZXZmekdnalorb0VPY0J5ZXNnZVJJcW90?=
- =?utf-8?B?U1l5cVJNVEFyTmtNNG05Q0NIY0wrV0krMXR3QnBmUEVScWFVTjRKMXUwa25I?=
- =?utf-8?B?ZnZnM1AvQ1pQQzRadmtUcXp2MGZYK0Vza3NlUDZDYTE5K1dWaXQ3Ukdnenk4?=
- =?utf-8?B?V3J5dUlQNytRNUdXb3hjeFJQVnZoWllpMlBvaGUrMU1jTDFyaGQyK1N3Mm9n?=
- =?utf-8?B?RWFuVEVDSEw3ditZVmJNTjgxS2NiMnhpcUVNL0NZeVc4ZENWV2VURDRpTDgr?=
- =?utf-8?B?aGVKdCtNUXpiTUUzUDcyVUJaRDVRZVp2VnhvamlHUjlTaWNvZEk1R1RYWTV6?=
- =?utf-8?B?NXRhd3RBbkFBblhSZ0diT3JPN2t3UWdtZVBkalZ5VHVRYVhtQUhVSjR6Vm1m?=
- =?utf-8?B?eGI0VzlwbWJMQzZuT3Zjb3o4dTA1U2VQcURVN3hXcHIrVXkwRlptWnlOU3dM?=
- =?utf-8?B?M2ovVlFKRjFKblRrNVp3RmNtOThkZkNmdUVaY0hoQktNdkwvSzZGNUhPcUth?=
- =?utf-8?B?dmJ0NC9GWUh6OStGMzFJeUUrd3QrVGJLTHZUb2s4Vk5OWHdGbUtWeEltSVhz?=
- =?utf-8?B?RzVJUVlzWVhmR0Z3TFlLMHlZNlFxYjk1QzlNK2Rrckw2dlZ6K0JqWHMvaHNV?=
- =?utf-8?B?UlZJQU9SK2dGYU05VTN4SG5HaTM5VGdPK3ZYbExvTlBmeis2ejI0L2pjZkh3?=
- =?utf-8?B?TzI3dk9SMDVrcC9Bb0dENW5lU1hpdUxNL0ZHcDlwbitmVGNYR2c3SW80R2VZ?=
- =?utf-8?B?QVdKSk9yTVVmN0V3alczQURTczBrSmJVajF1QytqSnhUbjZTMDI5Sm81SElK?=
- =?utf-8?B?OW5CTEJYUnBrTWZMQ2czWllvM05MV01UcFBXYk1teXEzWHRJRmNtZUlGUW9p?=
- =?utf-8?B?N1NJQnhBaGVEa0prQW9PYW9tblpHT2d1ZFhUZHlGc1FiVkM4SnJnUFZYd0hM?=
- =?utf-8?B?SitHWHRob3RhRzVadHBsY1ltMXVuZVNvdmxSeFpKRmYzRW9sUGJHaC8zWnhY?=
- =?utf-8?B?WnAyWExjU0huM00vL1VRL0dtUW5Ra1ZoMXFkOEVsQ0NCQVRzZXpWam5OOHl5?=
- =?utf-8?B?RWJ0TFYxRzE3MWUxcUV0aExSODQzbkNhRDJ4MWhCTE1pVkpZSFFPaWpSOXRG?=
- =?utf-8?B?aURVc2N3SkorRG9BTythQWVKcnJUVGdTbC9zS1IyRzFOM3lDaVpEdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <9BEACAD189C0E041B33B1C50213A9194@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	id 1xiTTq-00000003iOZ-0rVU;
+	Tue, 29 Dec 2026 09:26:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8F44741721;
+	Tue, 29 Dec 2026 09:26:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798536413;
+	b=WOVpw4vWYqx+I6Z5h3EoAWBnhBcHuH2Efcv9gkMmAzh7sXPOL9QNZ919zgyNB76p8ueY
+	 f2nQCxQqIrP8J5q+YruNRX+PJezM05mhWs0Sq2YRl71tDkbicPLvhHm/xz0pnoBonp/RB
+	 o/nkIT7OU6UDw8fHcQRJbQqq+D/VgT3HrpW6WmeV/o0L80HUT0nF7y+KurXinky9lbFTo
+	 xp2ZMZNRH5RhQWhlv5ts6O++H5SwrXZytENrOwxUfHAV6oPFc5OsuqoqLxmNgXrX620/G
+	 78GziKNoj/XYUTdFiwpLbSosQHzu2q3b6CDiIRNtC8MEBV1iPTvGwqJzzPWpBcNtfOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798536413;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5RiT4YqiAjUprvnpuB/haz+bg3VXi0lji1Y1ULrWqg0=;
+	b=GWTVjpl9Xgm/cwH3pcOdFMXjk0NEEjrdJWHOPwlr0lLSWkpfkOO3b4HTrWMr+R3MYUM5
+	 fLnee301zqYIryZXjwzMdjq4D5ZKRRNF6EPbd+3CbTFlJx5R4UnSPoLR2m35AbZQt0vO3
+	 0Y+VGTrbab3/rU1+FzVnJOlQQu3ircOoBjplf+JVNseLNPRsOHWXHxkEG/qugt+eehuCx
+	 pznkVyLllwA0BJB80QYRWVN2OERblYvvJj5xVuA+Sp+/aR+bAU4OrFsSyYaePDs8xwY4i
+	 Le7YEiq6Vels501mdMwUZu0i5Jqyq1Jst2RrKaax6GEKBr08+9tj5peg9vG89mrg0EQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A17A1F000D9;
+	Tue, 29 Dec 2026 09:26:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798536413;
+	bh=5RiT4YqiAjUprvnpuB/haz+bg3VXi0lji1Y1ULrWqg0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gnvoGfh78biEdP9vMhvOGR8s98gHlUfkQ9NOModtDJXSOjtgii+4i3lrrSdB7/QjF
+	 m0ps1PbwLKLGbgmrhxrkvce+5nmiwx9QqJEoVM14ox+ZS5BOs4a2XTh1+tf2L3bI9T
+	 z5FoziHkfCiRE1/68KHKWPs/jC+NqxY+q+ZJpZB6YP6Y458TWQtMlnG4UzxeOgQM34
+	 c+oTinm7oj9UGCElzutyyWb+MVRyuCg1lzNua+BXpMG00W28yEhLPgU12aXDI2CROH
+	 tCLHOj2PmyOigy9B/vxTOlNyWG4NYLdc9mUG75KqBzyMTg2S5qbLzikPFIwcUspqTa
+	 +8/zj2sBDKHEw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6356C585EC;
+	Tue, 29 Dec 2026 09:26:51 +0000 (UTC)
+From: Congcong Yao via B4 Relay <devnull+congcong.yao.mediatek.com@kernel.org>
+Date: Tue, 29 Dec 2026 17:26:13 +0800
+Subject: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: XtxtESn0GN5RdbcHGqQKh9EYGJz+CR7PC9EiStnYeuiHWUzliVPQ0HEizglohfJShkbLcTOitSPdG3g39ufqBIspiBAtepw2pdeFytdleh6nbCfje0gsrCgkw90k+eK0RTAOO1BitbqFNSSfa+192ey0oEGbkaBTnz5oz4nnUVTLq0MHsswsWCnla9OzYfWFBo1X/pNcwM4Jz5DTic7ERriOtFndFtK2/XZRtsGTImf0QFo+gecq9cx4xwUAeN3U62b4+FwfcynTCJSleOORrWsbvOZ6GXACPB5g9epdtaYMJRmINvuAqAAgczZLv+hAEHwAodizfe/Iy0yQuDTIsg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a029508d-f87b-42ec-31c0-08df6583faae
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 08:16:02.9858
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ZUA2v4lYC9Li2uuBzVRuty3sL8WFIFsDRhP9d7hHhvWev2MWENC6sZkRDVBogotpoTkagXRSXB91nkwiZzujLw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9557
-X-MTK: N
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_001616_685312_D3ACF94E 
-X-CRM114-Status: GOOD (  10.54  )
-X-Spam-Score: -1.3 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIALZ8M2sC/22NQQ6CMBBFr0Jm7Zi2UkBX3sOwgHaQ0UBNW4mGc
+ HcLxp3LN/P/fzME8kwBTtkMniYO7MYEapeB6ZvxSsg2MSihCqlEiZWsjhgGRheiTU/s+IW2obw
+ UnclFoSFVH57SeZu91F8Oz/ZGJq5ba6LnEJ1/b95Jrrmf4vhfMUmUSLrQFXUHanV+HshyE+m+N
+ 26AelmWD2Gu9tTNAAAA
+X-Change-ID: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Zhengnan Chen <zhengnan.chen@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ devicetree@vger.kernel.org, Congcong Yao <congcong.yao@mediatek.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798536410; l=29691;
+ i=congcong.yao@mediatek.com; s=20260722; h=from:subject:message-id;
+ bh=+xeBvniihy/w4eadY2EomPsy+JNr4MqxDu2k6/VpxQw=;
+ b=AWAptRXi0TClSUZgH30ytpRDLHDYN3pP11qXzNEvd6d73rlv0AQ2YiE8kW4spe0Mu+qFgdObC
+ bHYUT2J1f6YCTtdalSRGDYb7bL1Y/+nHBjoIDjtoVN8GWhBE595gQZM
+X-Developer-Key: i=congcong.yao@mediatek.com; a=ed25519;
+ pk=tIrmGxKQQxnfyb48iCCd19063tppPj89U3nupGYAIxg=
+X-Endpoint-Received: by B4 Relay for congcong.yao@mediatek.com/20260722
+ with auth_id=889
+X-Original-From: Congcong Yao <congcong.yao@mediatek.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -194,22 +113,571 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: congcong.yao@mediatek.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UPPERCASE_50_75,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gQWRkIGJhc2ljIHN1cHBvcnQgZm9yIHRoZSBJbWFnZSBSZXNpemVyIGhh
-cmR3YXJlIGZvdW5kIGluIHNvbWUNCj4gTWVkaWFUZWsgRGlzcGxheSBDb250cm9sbGVyIElQcywg
-bGlrZSB0aGUgb25lIGZvdW5kIGluIE1UODE5Ni4NCj4gDQo+IFRoaXMgaXMgY3VycmVudGx5IHNl
-dCBpbiBieXBhc3MgbW9kZSBhbmQgdXNlZCB0byBwYXNzIHRoZSBmcmFtZQ0KPiBidWZmZXIgZnJv
-bSBhIFJTWiBpbnB1dCBjb21wb25lbnQgdG8gc3VwcG9ydGVkIFJTWiBvdXRwdXRzLg0KPiBGdWxs
-IGltcGxlbWVudGF0aW9uIG9mIGhhcmR3YXJlLWFjY2VsZXJhdGVkIERSTSBzY2FsaW5nIHdpbGwg
-YmUNCj4gZG9uZSBsYXRlci4NCg0KUmV2aWV3ZWQtYnk6IENLIEh1IDxjay5odUBtZWRpYXRlay5j
-b20+DQoNCj4gDQo+IFNpZ25lZC1vZmYtYnk6IEFuZ2Vsb0dpb2FjY2hpbm8gRGVsIFJlZ25vIDxh
-bmdlbG9naW9hY2NoaW5vLmRlbHJlZ25vQGNvbGxhYm9yYS5jb20+DQo+IC0tLQ0KDQo=
+From: Congcong Yao <congcong.yao@mediatek.com>
+
+The MT8189 memory port binding assigns IDs 0 through 12 to its
+13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+The driver indexes the table with the binding ID, so some LARBs
+receive incorrect OSTD settings, while those without an entry
+retain their default settings.
+
+Prefix the MT8189 SMI LARB ID macros so mtk-smi can include the
+header alongside other MediaTek memory port headers. Use these
+IDs as the OSTD table indices.
+
+Fixes: 771c036d72ee ("memory: mtk-smi: Add MT8189 support")
+Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
+---
+Use the MT8189 binding IDs to select the OSTD values for each LARB.
+The per-port OSTD values and the numeric binding IDs are unchanged.
+
+Based on linux-next commit 742bc5bf1c12.
+
+Changes in v2:
+- Use named MT8189 binding IDs as OSTD table indices, as suggested by Yong Wu.
+- Prefix the binding's LARB ID macros with MT8189_ to avoid name collisions.
+- Add the Fixes tag.
+- Link to v1: https://patch.msgid.link/20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com
+
+Changes in v1:
+- Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
+---
+ drivers/memory/mtk-smi.c                           |  46 +--
+ .../memory/mediatek,mt8189-memory-port.h           | 394 ++++++++++-----------
+ 2 files changed, 222 insertions(+), 218 deletions(-)
+
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 5b3c6ecb27ae..ab8e84aa3e09 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -19,6 +19,7 @@
+ #include <linux/reset.h>
+ #include <linux/soc/mediatek/mtk_sip_svc.h>
+ #include <soc/mediatek/smi.h>
++#include <dt-bindings/memory/mediatek,mt8189-memory-port.h>
+ #include <dt-bindings/memory/mt2701-larb-port.h>
+ #include <dt-bindings/memory/mtk-memory-port.h>
+ 
+@@ -423,27 +424,30 @@ static const u8 mtk_smi_larb_mt8188_ostd[][SMI_LARB_PORT_NR_MAX] = {
+ };
+ 
+ static const u8 mtk_smi_larb_mt8189_ostd[][SMI_LARB_PORT_NR_MAX] = {
+-	[0] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+-	[1] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+-	[2] = {0x7, 0x7, 0x4, 0x4, 0x1, 0x1, 0x2, 0x2, 0x7, 0x7,},
+-	[4] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
+-	[7] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
+-	       0xa, 0xf, 0x4, 0x6, 0x5, 0x1,},
+-	[9] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
+-	       0x4, 0x2, 0x3, 0xb, 0x1, 0x4, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+-	       0x1, 0x1,},
+-	[11] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+-		0x1, 0x1, 0x1, 0xb, 0x1, 0x4, 0x6, 0x5, 0x6, 0x1, 0x5, 0x2,
+-		0x9, 0x5,},
+-	[13] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
+-		0x6, 0x6, 0x2,},
+-	[14] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
+-	[16] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+-		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[17] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+-		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[19] = {0x2, 0x1, 0x3, 0x1,},
+-	[20] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
++	[MT8189_SMI_L0_ID] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
++	[MT8189_SMI_L1_ID] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
++	[MT8189_SMI_L2_ID] = {0x7, 0x7, 0x4, 0x4, 0x1, 0x1, 0x2, 0x2, 0x7,
++			      0x7,},
++	[MT8189_SMI_L4_ID] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2,
++			      0x5, 0x1, 0x17,},
++	[MT8189_SMI_L7_ID] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2,
++			      0x3, 0x2, 0xa, 0xf, 0x4, 0x6, 0x5, 0x1,},
++	[MT8189_SMI_L9_ID] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4,
++			      0x5, 0x2, 0x4, 0x2, 0x3, 0xb, 0x1, 0x4, 0x1, 0x1,
++			      0x1, 0x1, 0x1, 0x1, 0x1, 0x1,},
++	[MT8189_SMI_L11_ID] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
++			       0x1, 0x1, 0x1, 0x1, 0x1, 0xb, 0x1, 0x4, 0x6, 0x5,
++			       0x6, 0x1, 0x5, 0x2, 0x9, 0x5,},
++	[MT8189_SMI_L13_ID] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe,
++			       0x4, 0x1, 0x6, 0x6, 0x2,},
++	[MT8189_SMI_L14_ID] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6,
++			       0x4,},
++	[MT8189_SMI_L16_ID] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4,
++			       0x2, 0x2, 0x2, 0x2, 0x2, 0x4, 0x2, 0x4,},
++	[MT8189_SMI_L17_ID] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4,
++			       0x2, 0x2, 0x2, 0x2, 0x2, 0x4, 0x2, 0x4,},
++	[MT8189_SMI_L19_ID] = {0x2, 0x1, 0x3, 0x1,},
++	[MT8189_SMI_L20_ID] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
+ };
+ 
+ static const u8 mtk_smi_larb_mt8192_ostd[][SMI_LARB_PORT_NR_MAX] = {
+diff --git a/include/dt-bindings/memory/mediatek,mt8189-memory-port.h b/include/dt-bindings/memory/mediatek,mt8189-memory-port.h
+index 849fead3d0f7..b128a5148e14 100644
+--- a/include/dt-bindings/memory/mediatek,mt8189-memory-port.h
++++ b/include/dt-bindings/memory/mediatek,mt8189-memory-port.h
+@@ -8,19 +8,19 @@
+ 
+ #include <dt-bindings/memory/mtk-memory-port.h>
+ 
+-#define SMI_L0_ID		(0)
+-#define SMI_L1_ID		(1)
+-#define SMI_L2_ID		(2)
+-#define SMI_L4_ID		(3)
+-#define SMI_L7_ID		(4)
+-#define SMI_L9_ID		(5)
+-#define SMI_L11_ID		(6)
+-#define SMI_L13_ID		(7)
+-#define SMI_L14_ID		(8)
+-#define SMI_L16_ID		(9)
+-#define SMI_L17_ID		(10)
+-#define SMI_L19_ID		(11)
+-#define SMI_L20_ID		(12)
++#define MT8189_SMI_L0_ID		(0)
++#define MT8189_SMI_L1_ID		(1)
++#define MT8189_SMI_L2_ID		(2)
++#define MT8189_SMI_L4_ID		(3)
++#define MT8189_SMI_L7_ID		(4)
++#define MT8189_SMI_L9_ID		(5)
++#define MT8189_SMI_L11_ID		(6)
++#define MT8189_SMI_L13_ID		(7)
++#define MT8189_SMI_L14_ID		(8)
++#define MT8189_SMI_L16_ID		(9)
++#define MT8189_SMI_L17_ID		(10)
++#define MT8189_SMI_L19_ID		(11)
++#define MT8189_SMI_L20_ID		(12)
+ 
+ /*
+  * MM IOMMU supports 16GB dma address. We separate it to four ranges:
+@@ -39,228 +39,228 @@
+  */
+ 
+ /* Larb0 -- disp */
+-#define M4U_L0_P0_DISP_OVL0_4L_HDR		MTK_M4U_ID(SMI_L0_ID, 0)
+-#define M4U_L0_P1_DISP_OVL0_4L_RDMA0		MTK_M4U_ID(SMI_L0_ID, 1)
+-#define M4U_L0_P2_DISP_OVL1_4L_RDMA1		MTK_M4U_ID(SMI_L0_ID, 2)
+-#define M4U_L0_P3_DISP_OVL0_4L_RDMA2		MTK_M4U_ID(SMI_L0_ID, 3)
+-#define M4U_L0_P4_DISP_OVL1_4L_RDMA3		MTK_M4U_ID(SMI_L0_ID, 4)
+-#define M4U_L0_P5_DISP_RDMA0			MTK_M4U_ID(SMI_L0_ID, 5)
+-#define M4U_L0_P6_DISP_WDMA0			MTK_M4U_ID(SMI_L0_ID, 6)
+-#define M4U_L0_P7_DISP_FAKE_ENG0		MTK_M4U_ID(SMI_L0_ID, 7)
++#define M4U_L0_P0_DISP_OVL0_4L_HDR		MTK_M4U_ID(MT8189_SMI_L0_ID, 0)
++#define M4U_L0_P1_DISP_OVL0_4L_RDMA0		MTK_M4U_ID(MT8189_SMI_L0_ID, 1)
++#define M4U_L0_P2_DISP_OVL1_4L_RDMA1		MTK_M4U_ID(MT8189_SMI_L0_ID, 2)
++#define M4U_L0_P3_DISP_OVL0_4L_RDMA2		MTK_M4U_ID(MT8189_SMI_L0_ID, 3)
++#define M4U_L0_P4_DISP_OVL1_4L_RDMA3		MTK_M4U_ID(MT8189_SMI_L0_ID, 4)
++#define M4U_L0_P5_DISP_RDMA0			MTK_M4U_ID(MT8189_SMI_L0_ID, 5)
++#define M4U_L0_P6_DISP_WDMA0			MTK_M4U_ID(MT8189_SMI_L0_ID, 6)
++#define M4U_L0_P7_DISP_FAKE_ENG0		MTK_M4U_ID(MT8189_SMI_L0_ID, 7)
+ 
+ /* Larb1 -- disp */
+-#define M4U_L1_P0_DISP_OVL1_4L_HDR		MTK_M4U_ID(SMI_L1_ID, 0)
+-#define M4U_L1_P1_DISP_OVL1_4L_RDMA0		MTK_M4U_ID(SMI_L1_ID, 1)
+-#define M4U_L1_P2_DISP_OVL0_4L_RDMA1		MTK_M4U_ID(SMI_L1_ID, 2)
+-#define M4U_L1_P3_DISP_OVL1_4L_RDMA2		MTK_M4U_ID(SMI_L1_ID, 3)
+-#define M4U_L1_P4_DISP_OVL0_4L_RDMA3		MTK_M4U_ID(SMI_L1_ID, 4)
+-#define M4U_L1_P5_DISP_RDMA1			MTK_M4U_ID(SMI_L1_ID, 5)
+-#define M4U_L1_P6_DISP_WDMA1			MTK_M4U_ID(SMI_L1_ID, 6)
+-#define M4U_L1_P7_DISP_FAKE_ENG1		MTK_M4U_ID(SMI_L1_ID, 7)
++#define M4U_L1_P0_DISP_OVL1_4L_HDR		MTK_M4U_ID(MT8189_SMI_L1_ID, 0)
++#define M4U_L1_P1_DISP_OVL1_4L_RDMA0		MTK_M4U_ID(MT8189_SMI_L1_ID, 1)
++#define M4U_L1_P2_DISP_OVL0_4L_RDMA1		MTK_M4U_ID(MT8189_SMI_L1_ID, 2)
++#define M4U_L1_P3_DISP_OVL1_4L_RDMA2		MTK_M4U_ID(MT8189_SMI_L1_ID, 3)
++#define M4U_L1_P4_DISP_OVL0_4L_RDMA3		MTK_M4U_ID(MT8189_SMI_L1_ID, 4)
++#define M4U_L1_P5_DISP_RDMA1			MTK_M4U_ID(MT8189_SMI_L1_ID, 5)
++#define M4U_L1_P6_DISP_WDMA1			MTK_M4U_ID(MT8189_SMI_L1_ID, 6)
++#define M4U_L1_P7_DISP_FAKE_ENG1		MTK_M4U_ID(MT8189_SMI_L1_ID, 7)
+ 
+ /* Larb2 -- mmlsys(mdp) */
+-#define M4U_L2_P0_MDP_RDMA0			MTK_M4U_ID(SMI_L2_ID, 0)
+-#define M4U_L2_P1_MDP_RDMA1			MTK_M4U_ID(SMI_L2_ID, 1)
+-#define M4U_L2_P2_MDP_WROT0			MTK_M4U_ID(SMI_L2_ID, 2)
+-#define M4U_L2_P3_MDP_WROT1			MTK_M4U_ID(SMI_L2_ID, 3)
+-#define M4U_L2_P4_MDP_DUMMY0			MTK_M4U_ID(SMI_L2_ID, 4)
+-#define M4U_L2_P5_MDP_DUMMY1			MTK_M4U_ID(SMI_L2_ID, 5)
+-#define M4U_L2_P6_MDP_RDMA2			MTK_M4U_ID(SMI_L2_ID, 6)
+-#define M4U_L2_P7_MDP_RDMA3			MTK_M4U_ID(SMI_L2_ID, 7)
+-#define M4U_L2_P8_MDP_WROT2			MTK_M4U_ID(SMI_L2_ID, 8)
+-#define M4U_L2_P9_MDP_WROT3			MTK_M4U_ID(SMI_L2_ID, 9)
+-#define M4U_L2_P10_DISP_FAKE0			MTK_M4U_ID(SMI_L2_ID, 10)
++#define M4U_L2_P0_MDP_RDMA0			MTK_M4U_ID(MT8189_SMI_L2_ID, 0)
++#define M4U_L2_P1_MDP_RDMA1			MTK_M4U_ID(MT8189_SMI_L2_ID, 1)
++#define M4U_L2_P2_MDP_WROT0			MTK_M4U_ID(MT8189_SMI_L2_ID, 2)
++#define M4U_L2_P3_MDP_WROT1			MTK_M4U_ID(MT8189_SMI_L2_ID, 3)
++#define M4U_L2_P4_MDP_DUMMY0			MTK_M4U_ID(MT8189_SMI_L2_ID, 4)
++#define M4U_L2_P5_MDP_DUMMY1			MTK_M4U_ID(MT8189_SMI_L2_ID, 5)
++#define M4U_L2_P6_MDP_RDMA2			MTK_M4U_ID(MT8189_SMI_L2_ID, 6)
++#define M4U_L2_P7_MDP_RDMA3			MTK_M4U_ID(MT8189_SMI_L2_ID, 7)
++#define M4U_L2_P8_MDP_WROT2			MTK_M4U_ID(MT8189_SMI_L2_ID, 8)
++#define M4U_L2_P9_MDP_WROT3			MTK_M4U_ID(MT8189_SMI_L2_ID, 9)
++#define M4U_L2_P10_DISP_FAKE0			MTK_M4U_ID(MT8189_SMI_L2_ID, 10)
+ 
+ /* Larb3: null */
+ 
+ /* Larb4 -- vdec */
+-#define M4U_L4_P0_HW_VDEC_MC_EXT		MTK_M4U_ID(SMI_L4_ID, 0)
+-#define M4U_L4_P1_HW_VDEC_UFO_EXT		MTK_M4U_ID(SMI_L4_ID, 1)
+-#define M4U_L4_P2_HW_VDEC_PP_EXT		MTK_M4U_ID(SMI_L4_ID, 2)
+-#define M4U_L4_P3_HW_VDEC_PRED_RD_EXT		MTK_M4U_ID(SMI_L4_ID, 3)
+-#define M4U_L4_P4_HW_VDEC_PRED_WR_EXT		MTK_M4U_ID(SMI_L4_ID, 4)
+-#define M4U_L4_P5_HW_VDEC_PPWRAP_EXT		MTK_M4U_ID(SMI_L4_ID, 5)
+-#define M4U_L4_P6_HW_VDEC_TILE_EXT		MTK_M4U_ID(SMI_L4_ID, 6)
+-#define M4U_L4_P7_HW_VDEC_VLD_EXT		MTK_M4U_ID(SMI_L4_ID, 7)
+-#define M4U_L4_P8_HW_VDEC_VLD2_EXT		MTK_M4U_ID(SMI_L4_ID, 8)
+-#define M4U_L4_P9_HW_VDEC_AVC_MV_EXT		MTK_M4U_ID(SMI_L4_ID, 9)
+-#define M4U_L4_P10_HW_VDEC_RG_CTRL_DMA_EXT	MTK_M4U_ID(SMI_L4_ID, 10)
+-#define M4U_L4_P11_HW_VDEC_UFO_ENC_EXT		MTK_M4U_ID(SMI_L4_ID, 11)
++#define M4U_L4_P0_HW_VDEC_MC_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 0)
++#define M4U_L4_P1_HW_VDEC_UFO_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 1)
++#define M4U_L4_P2_HW_VDEC_PP_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 2)
++#define M4U_L4_P3_HW_VDEC_PRED_RD_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 3)
++#define M4U_L4_P4_HW_VDEC_PRED_WR_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 4)
++#define M4U_L4_P5_HW_VDEC_PPWRAP_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 5)
++#define M4U_L4_P6_HW_VDEC_TILE_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 6)
++#define M4U_L4_P7_HW_VDEC_VLD_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 7)
++#define M4U_L4_P8_HW_VDEC_VLD2_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 8)
++#define M4U_L4_P9_HW_VDEC_AVC_MV_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 9)
++#define M4U_L4_P10_HW_VDEC_RG_CTRL_DMA_EXT	MTK_M4U_ID(MT8189_SMI_L4_ID, 10)
++#define M4U_L4_P11_HW_VDEC_UFO_ENC_EXT		MTK_M4U_ID(MT8189_SMI_L4_ID, 11)
+ 
+ /* Larb5: null */
+ 
+ /* Larb6: null */
+ 
+ /* Larb7 -- venc */
+-#define M4U_L7_P0_VENC_RCPU			MTK_M4U_ID(SMI_L7_ID, 0)
+-#define M4U_L7_P1_VENC_REC			MTK_M4U_ID(SMI_L7_ID, 1)
+-#define M4U_L7_P2_VENC_BSDMA			MTK_M4U_ID(SMI_L7_ID, 2)
+-#define M4U_L7_P3_VENC_SV_COMV			MTK_M4U_ID(SMI_L7_ID, 3)
+-#define M4U_L7_P4_VENC_RD_COMV			MTK_M4U_ID(SMI_L7_ID, 4)
+-#define M4U_L7_P5_JPGENC_Y_RDMA			MTK_M4U_ID(SMI_L7_ID, 5)
+-#define M4U_L7_P6_JPGENC_C_RDMA			MTK_M4U_ID(SMI_L7_ID, 6)
+-#define M4U_L7_P7_JPGENC_Q_RDMA			MTK_M4U_ID(SMI_L7_ID, 7)
+-#define M4U_L7_P8_VENC_SUB_W_LUMA		MTK_M4U_ID(SMI_L7_ID, 8)
+-#define M4U_L7_P9_JPGENC_BSDMA			MTK_M4U_ID(SMI_L7_ID, 9)
+-#define M4U_L7_P10_VENC_CUR_LUMA		MTK_M4U_ID(SMI_L7_ID, 10)
+-#define M4U_L7_P11_VENC_CUR_CHROMA		MTK_M4U_ID(SMI_L7_ID, 11)
+-#define M4U_L7_P12_VENC_REF_LUMA		MTK_M4U_ID(SMI_L7_ID, 12)
+-#define M4U_L7_P13_VENC_REF_CHROMA		MTK_M4U_ID(SMI_L7_ID, 13)
+-#define M4U_L7_P14_VENC_SUB_R_LUMA		MTK_M4U_ID(SMI_L7_ID, 14)
+-#define M4U_L7_P15_JPGDEC_WDMA			MTK_M4U_ID(SMI_L7_ID, 15)
+-#define M4U_L7_P16_JPGDEC_BSDMA			MTK_M4U_ID(SMI_L7_ID, 16)
+-#define M4U_L7_P17_JPGDEC_HUFF_OFFSET		MTK_M4U_ID(SMI_L7_ID, 17)
++#define M4U_L7_P0_VENC_RCPU			MTK_M4U_ID(MT8189_SMI_L7_ID, 0)
++#define M4U_L7_P1_VENC_REC			MTK_M4U_ID(MT8189_SMI_L7_ID, 1)
++#define M4U_L7_P2_VENC_BSDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 2)
++#define M4U_L7_P3_VENC_SV_COMV			MTK_M4U_ID(MT8189_SMI_L7_ID, 3)
++#define M4U_L7_P4_VENC_RD_COMV			MTK_M4U_ID(MT8189_SMI_L7_ID, 4)
++#define M4U_L7_P5_JPGENC_Y_RDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 5)
++#define M4U_L7_P6_JPGENC_C_RDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 6)
++#define M4U_L7_P7_JPGENC_Q_RDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 7)
++#define M4U_L7_P8_VENC_SUB_W_LUMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 8)
++#define M4U_L7_P9_JPGENC_BSDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 9)
++#define M4U_L7_P10_VENC_CUR_LUMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 10)
++#define M4U_L7_P11_VENC_CUR_CHROMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 11)
++#define M4U_L7_P12_VENC_REF_LUMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 12)
++#define M4U_L7_P13_VENC_REF_CHROMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 13)
++#define M4U_L7_P14_VENC_SUB_R_LUMA		MTK_M4U_ID(MT8189_SMI_L7_ID, 14)
++#define M4U_L7_P15_JPGDEC_WDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 15)
++#define M4U_L7_P16_JPGDEC_BSDMA			MTK_M4U_ID(MT8189_SMI_L7_ID, 16)
++#define M4U_L7_P17_JPGDEC_HUFF_OFFSET		MTK_M4U_ID(MT8189_SMI_L7_ID, 17)
+ 
+ /* Larb8: null */
+ 
+ /* Larb9 --imgsys */
+-#define M4U_L9_P0_IMGI_D1			MTK_M4U_ID(SMI_L9_ID, 0)
+-#define M4U_L9_P1_IMGBI_D1			MTK_M4U_ID(SMI_L9_ID, 1)
+-#define M4U_L9_P2_DMGI_D1			MTK_M4U_ID(SMI_L9_ID, 2)
+-#define M4U_L9_P3_DEPI_D1			MTK_M4U_ID(SMI_L9_ID, 3)
+-#define M4U_L9_P4_LCE_D1			MTK_M4U_ID(SMI_L9_ID, 4)
+-#define M4U_L9_P5_SMTI_D1			MTK_M4U_ID(SMI_L9_ID, 5)
+-#define M4U_L9_P6_SMTO_D2			MTK_M4U_ID(SMI_L9_ID, 6)
+-#define M4U_L9_P7_SMTO_D1			MTK_M4U_ID(SMI_L9_ID, 7)
+-#define M4U_L9_P8_CRZO_D1			MTK_M4U_ID(SMI_L9_ID, 8)
+-#define M4U_L9_P9_IMG3O_D1			MTK_M4U_ID(SMI_L9_ID, 9)
+-#define M4U_L9_P10_VIPI_D1			MTK_M4U_ID(SMI_L9_ID, 10)
+-#define M4U_L9_P11_SMTI_D5			MTK_M4U_ID(SMI_L9_ID, 11)
+-#define M4U_L9_P12_TIMGO_D1			MTK_M4U_ID(SMI_L9_ID, 12)
+-#define M4U_L9_P13_UFBC_W0			MTK_M4U_ID(SMI_L9_ID, 13)
+-#define M4U_L9_P14_UFBC_R0			MTK_M4U_ID(SMI_L9_ID, 14)
+-#define M4U_L9_P15_WPE_RDMA1			MTK_M4U_ID(SMI_L9_ID, 15)
+-#define M4U_L9_P16_WPE_RDMA0			MTK_M4U_ID(SMI_L9_ID, 16)
+-#define M4U_L9_P17_WPE_WDMA			MTK_M4U_ID(SMI_L9_ID, 17)
+-#define M4U_L9_P18_MFB_RDMA0			MTK_M4U_ID(SMI_L9_ID, 18)
+-#define M4U_L9_P19_MFB_RDMA1			MTK_M4U_ID(SMI_L9_ID, 19)
+-#define M4U_L9_P20_MFB_RDMA2			MTK_M4U_ID(SMI_L9_ID, 20)
+-#define M4U_L9_P21_MFB_RDMA3			MTK_M4U_ID(SMI_L9_ID, 21)
+-#define M4U_L9_P22_MFB_RDMA4			MTK_M4U_ID(SMI_L9_ID, 22)
+-#define M4U_L9_P23_MFB_RDMA5			MTK_M4U_ID(SMI_L9_ID, 23)
+-#define M4U_L9_P24_MFB_WDMA0			MTK_M4U_ID(SMI_L9_ID, 24)
+-#define M4U_L9_P25_MFB_WDMA1			MTK_M4U_ID(SMI_L9_ID, 25)
+-#define M4U_L9_P26_RESERVE6			MTK_M4U_ID(SMI_L9_ID, 26)
+-#define M4U_L9_P27_RESERVE7			MTK_M4U_ID(SMI_L9_ID, 27)
+-#define M4U_L9_P28_RESERVE8			MTK_M4U_ID(SMI_L9_ID, 28)
++#define M4U_L9_P0_IMGI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 0)
++#define M4U_L9_P1_IMGBI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 1)
++#define M4U_L9_P2_DMGI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 2)
++#define M4U_L9_P3_DEPI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 3)
++#define M4U_L9_P4_LCE_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 4)
++#define M4U_L9_P5_SMTI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 5)
++#define M4U_L9_P6_SMTO_D2			MTK_M4U_ID(MT8189_SMI_L9_ID, 6)
++#define M4U_L9_P7_SMTO_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 7)
++#define M4U_L9_P8_CRZO_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 8)
++#define M4U_L9_P9_IMG3O_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 9)
++#define M4U_L9_P10_VIPI_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 10)
++#define M4U_L9_P11_SMTI_D5			MTK_M4U_ID(MT8189_SMI_L9_ID, 11)
++#define M4U_L9_P12_TIMGO_D1			MTK_M4U_ID(MT8189_SMI_L9_ID, 12)
++#define M4U_L9_P13_UFBC_W0			MTK_M4U_ID(MT8189_SMI_L9_ID, 13)
++#define M4U_L9_P14_UFBC_R0			MTK_M4U_ID(MT8189_SMI_L9_ID, 14)
++#define M4U_L9_P15_WPE_RDMA1			MTK_M4U_ID(MT8189_SMI_L9_ID, 15)
++#define M4U_L9_P16_WPE_RDMA0			MTK_M4U_ID(MT8189_SMI_L9_ID, 16)
++#define M4U_L9_P17_WPE_WDMA			MTK_M4U_ID(MT8189_SMI_L9_ID, 17)
++#define M4U_L9_P18_MFB_RDMA0			MTK_M4U_ID(MT8189_SMI_L9_ID, 18)
++#define M4U_L9_P19_MFB_RDMA1			MTK_M4U_ID(MT8189_SMI_L9_ID, 19)
++#define M4U_L9_P20_MFB_RDMA2			MTK_M4U_ID(MT8189_SMI_L9_ID, 20)
++#define M4U_L9_P21_MFB_RDMA3			MTK_M4U_ID(MT8189_SMI_L9_ID, 21)
++#define M4U_L9_P22_MFB_RDMA4			MTK_M4U_ID(MT8189_SMI_L9_ID, 22)
++#define M4U_L9_P23_MFB_RDMA5			MTK_M4U_ID(MT8189_SMI_L9_ID, 23)
++#define M4U_L9_P24_MFB_WDMA0			MTK_M4U_ID(MT8189_SMI_L9_ID, 24)
++#define M4U_L9_P25_MFB_WDMA1			MTK_M4U_ID(MT8189_SMI_L9_ID, 25)
++#define M4U_L9_P26_RESERVE6			MTK_M4U_ID(MT8189_SMI_L9_ID, 26)
++#define M4U_L9_P27_RESERVE7			MTK_M4U_ID(MT8189_SMI_L9_ID, 27)
++#define M4U_L9_P28_RESERVE8			MTK_M4U_ID(MT8189_SMI_L9_ID, 28)
+ 
+ /* Larb10: null */
+ 
+ /* Larb11 -- imgsys */
+-#define M4U_L11_P0_IMGI_D1			MTK_M4U_ID(SMI_L11_ID, 0)
+-#define M4U_L11_P1_IMGBI_D1			MTK_M4U_ID(SMI_L11_ID, 1)
+-#define M4U_L11_P2_DMGI_D1			MTK_M4U_ID(SMI_L11_ID, 2)
+-#define M4U_L11_P3_DEPI_D1			MTK_M4U_ID(SMI_L11_ID, 3)
+-#define M4U_L11_P4_LCE_D1			MTK_M4U_ID(SMI_L11_ID, 4)
+-#define M4U_L11_P5_SMTI_D1			MTK_M4U_ID(SMI_L11_ID, 5)
+-#define M4U_L11_P6_SMTO_D2			MTK_M4U_ID(SMI_L11_ID, 6)
+-#define M4U_L11_P7_SMTO_D1			MTK_M4U_ID(SMI_L11_ID, 7)
+-#define M4U_L11_P8_CRZO_D1			MTK_M4U_ID(SMI_L11_ID, 8)
+-#define M4U_L11_P9_IMG3O_D1			MTK_M4U_ID(SMI_L11_ID, 9)
+-#define M4U_L11_P10_VIPI_D1			MTK_M4U_ID(SMI_L11_ID, 10)
+-#define M4U_L11_P11_SMTI_D5			MTK_M4U_ID(SMI_L11_ID, 11)
+-#define M4U_L11_P12_TIMGO_D1			MTK_M4U_ID(SMI_L11_ID, 12)
+-#define M4U_L11_P13_UFBC_W0			MTK_M4U_ID(SMI_L11_ID, 13)
+-#define M4U_L11_P14_UFBC_R0			MTK_M4U_ID(SMI_L11_ID, 14)
+-#define M4U_L11_P15_WPE_RDMA1			MTK_M4U_ID(SMI_L11_ID, 15)
+-#define M4U_L11_P16_WPE_RDMA0			MTK_M4U_ID(SMI_L11_ID, 16)
+-#define M4U_L11_P17_WPE_WDMA			MTK_M4U_ID(SMI_L11_ID, 17)
+-#define M4U_L11_P18_MFB_RDMA0			MTK_M4U_ID(SMI_L11_ID, 18)
+-#define M4U_L11_P19_MFB_RDMA1			MTK_M4U_ID(SMI_L11_ID, 19)
+-#define M4U_L11_P20_MFB_RDMA2			MTK_M4U_ID(SMI_L11_ID, 20)
+-#define M4U_L11_P21_MFB_RDMA3			MTK_M4U_ID(SMI_L11_ID, 21)
+-#define M4U_L11_P22_MFB_RDMA4			MTK_M4U_ID(SMI_L11_ID, 22)
+-#define M4U_L11_P23_MFB_RDMA5			MTK_M4U_ID(SMI_L11_ID, 23)
+-#define M4U_L11_P24_MFB_WDMA0			MTK_M4U_ID(SMI_L11_ID, 24)
+-#define M4U_L11_P25_MFB_WDMA1			MTK_M4U_ID(SMI_L11_ID, 25)
+-#define M4U_L11_P26_RESERVE6			MTK_M4U_ID(SMI_L11_ID, 26)
+-#define M4U_L11_P27_RESERVE7			MTK_M4U_ID(SMI_L11_ID, 27)
+-#define M4U_L11_P28_RESERVE8			MTK_M4U_ID(SMI_L11_ID, 28)
++#define M4U_L11_P0_IMGI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 0)
++#define M4U_L11_P1_IMGBI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 1)
++#define M4U_L11_P2_DMGI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 2)
++#define M4U_L11_P3_DEPI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 3)
++#define M4U_L11_P4_LCE_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 4)
++#define M4U_L11_P5_SMTI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 5)
++#define M4U_L11_P6_SMTO_D2			MTK_M4U_ID(MT8189_SMI_L11_ID, 6)
++#define M4U_L11_P7_SMTO_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 7)
++#define M4U_L11_P8_CRZO_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 8)
++#define M4U_L11_P9_IMG3O_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 9)
++#define M4U_L11_P10_VIPI_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 10)
++#define M4U_L11_P11_SMTI_D5			MTK_M4U_ID(MT8189_SMI_L11_ID, 11)
++#define M4U_L11_P12_TIMGO_D1			MTK_M4U_ID(MT8189_SMI_L11_ID, 12)
++#define M4U_L11_P13_UFBC_W0			MTK_M4U_ID(MT8189_SMI_L11_ID, 13)
++#define M4U_L11_P14_UFBC_R0			MTK_M4U_ID(MT8189_SMI_L11_ID, 14)
++#define M4U_L11_P15_WPE_RDMA1			MTK_M4U_ID(MT8189_SMI_L11_ID, 15)
++#define M4U_L11_P16_WPE_RDMA0			MTK_M4U_ID(MT8189_SMI_L11_ID, 16)
++#define M4U_L11_P17_WPE_WDMA			MTK_M4U_ID(MT8189_SMI_L11_ID, 17)
++#define M4U_L11_P18_MFB_RDMA0			MTK_M4U_ID(MT8189_SMI_L11_ID, 18)
++#define M4U_L11_P19_MFB_RDMA1			MTK_M4U_ID(MT8189_SMI_L11_ID, 19)
++#define M4U_L11_P20_MFB_RDMA2			MTK_M4U_ID(MT8189_SMI_L11_ID, 20)
++#define M4U_L11_P21_MFB_RDMA3			MTK_M4U_ID(MT8189_SMI_L11_ID, 21)
++#define M4U_L11_P22_MFB_RDMA4			MTK_M4U_ID(MT8189_SMI_L11_ID, 22)
++#define M4U_L11_P23_MFB_RDMA5			MTK_M4U_ID(MT8189_SMI_L11_ID, 23)
++#define M4U_L11_P24_MFB_WDMA0			MTK_M4U_ID(MT8189_SMI_L11_ID, 24)
++#define M4U_L11_P25_MFB_WDMA1			MTK_M4U_ID(MT8189_SMI_L11_ID, 25)
++#define M4U_L11_P26_RESERVE6			MTK_M4U_ID(MT8189_SMI_L11_ID, 26)
++#define M4U_L11_P27_RESERVE7			MTK_M4U_ID(MT8189_SMI_L11_ID, 27)
++#define M4U_L11_P28_RESERVE8			MTK_M4U_ID(MT8189_SMI_L11_ID, 28)
+ 
+ /* Larb12: null */
+ 
+ /* Larb13 -- cam */
+-#define M4U_L13_P0_MRAWI			MTK_M4U_ID(SMI_L13_ID, 0)
+-#define M4U_L13_P1_MRAWO_0			MTK_M4U_ID(SMI_L13_ID, 1)
+-#define M4U_L13_P2_MRAWO_1			MTK_M4U_ID(SMI_L13_ID, 2)
+-#define M4U_L13_P3_CAMSV_1			MTK_M4U_ID(SMI_L13_ID, 3)
+-#define M4U_L13_P4_CAMSV_2			MTK_M4U_ID(SMI_L13_ID, 4)
+-#define M4U_L13_P5_CAMSV_3			MTK_M4U_ID(SMI_L13_ID, 5)
+-#define M4U_L13_P6_CAMSV_4			MTK_M4U_ID(SMI_L13_ID, 6)
+-#define M4U_L13_P7_CAMSV_5			MTK_M4U_ID(SMI_L13_ID, 7)
+-#define M4U_L13_P8_CAMSV_6			MTK_M4U_ID(SMI_L13_ID, 8)
+-#define M4U_L13_P9_CCUI				MTK_M4U_ID(SMI_L13_ID, 9)
+-#define M4U_L13_P10_CCUO			MTK_M4U_ID(SMI_L13_ID, 10)
+-#define M4U_L13_P11_FAKE			MTK_M4U_ID(SMI_L13_ID, 11)
+-#define M4U_L13_P12_PDAI_0			MTK_M4U_ID(SMI_L13_ID, 12)
+-#define M4U_L13_P13_PDAI_1			MTK_M4U_ID(SMI_L13_ID, 13)
+-#define M4U_L13_P14_PDAO			MTK_M4U_ID(SMI_L13_ID, 14)
++#define M4U_L13_P0_MRAWI			MTK_M4U_ID(MT8189_SMI_L13_ID, 0)
++#define M4U_L13_P1_MRAWO_0			MTK_M4U_ID(MT8189_SMI_L13_ID, 1)
++#define M4U_L13_P2_MRAWO_1			MTK_M4U_ID(MT8189_SMI_L13_ID, 2)
++#define M4U_L13_P3_CAMSV_1			MTK_M4U_ID(MT8189_SMI_L13_ID, 3)
++#define M4U_L13_P4_CAMSV_2			MTK_M4U_ID(MT8189_SMI_L13_ID, 4)
++#define M4U_L13_P5_CAMSV_3			MTK_M4U_ID(MT8189_SMI_L13_ID, 5)
++#define M4U_L13_P6_CAMSV_4			MTK_M4U_ID(MT8189_SMI_L13_ID, 6)
++#define M4U_L13_P7_CAMSV_5			MTK_M4U_ID(MT8189_SMI_L13_ID, 7)
++#define M4U_L13_P8_CAMSV_6			MTK_M4U_ID(MT8189_SMI_L13_ID, 8)
++#define M4U_L13_P9_CCUI				MTK_M4U_ID(MT8189_SMI_L13_ID, 9)
++#define M4U_L13_P10_CCUO			MTK_M4U_ID(MT8189_SMI_L13_ID, 10)
++#define M4U_L13_P11_FAKE			MTK_M4U_ID(MT8189_SMI_L13_ID, 11)
++#define M4U_L13_P12_PDAI_0			MTK_M4U_ID(MT8189_SMI_L13_ID, 12)
++#define M4U_L13_P13_PDAI_1			MTK_M4U_ID(MT8189_SMI_L13_ID, 13)
++#define M4U_L13_P14_PDAO			MTK_M4U_ID(MT8189_SMI_L13_ID, 14)
+ 
+ /* Larb14 -- cam */
+-#define M4U_L14_P0_RESERVE			MTK_M4U_ID(SMI_L14_ID, 0)
+-#define M4U_L14_P1_RESERVE			MTK_M4U_ID(SMI_L14_ID, 1)
+-#define M4U_L14_P2_RESERVE			MTK_M4U_ID(SMI_L14_ID, 2)
+-#define M4U_L14_P3_CAMSV_0			MTK_M4U_ID(SMI_L14_ID, 3)
+-#define M4U_L14_P4_CCUI				MTK_M4U_ID(SMI_L14_ID, 4)
+-#define M4U_L14_P5_CCUO				MTK_M4U_ID(SMI_L14_ID, 5)
+-#define M4U_L14_P6_CAMSV_7			MTK_M4U_ID(SMI_L14_ID, 6)
+-#define M4U_L14_P7_CAMSV_8			MTK_M4U_ID(SMI_L14_ID, 7)
+-#define M4U_L14_P8_CAMSV_9			MTK_M4U_ID(SMI_L14_ID, 8)
+-#define M4U_L14_P9_CAMSV_10			MTK_M4U_ID(SMI_L14_ID, 9)
++#define M4U_L14_P0_RESERVE			MTK_M4U_ID(MT8189_SMI_L14_ID, 0)
++#define M4U_L14_P1_RESERVE			MTK_M4U_ID(MT8189_SMI_L14_ID, 1)
++#define M4U_L14_P2_RESERVE			MTK_M4U_ID(MT8189_SMI_L14_ID, 2)
++#define M4U_L14_P3_CAMSV_0			MTK_M4U_ID(MT8189_SMI_L14_ID, 3)
++#define M4U_L14_P4_CCUI				MTK_M4U_ID(MT8189_SMI_L14_ID, 4)
++#define M4U_L14_P5_CCUO				MTK_M4U_ID(MT8189_SMI_L14_ID, 5)
++#define M4U_L14_P6_CAMSV_7			MTK_M4U_ID(MT8189_SMI_L14_ID, 6)
++#define M4U_L14_P7_CAMSV_8			MTK_M4U_ID(MT8189_SMI_L14_ID, 7)
++#define M4U_L14_P8_CAMSV_9			MTK_M4U_ID(MT8189_SMI_L14_ID, 8)
++#define M4U_L14_P9_CAMSV_10			MTK_M4U_ID(MT8189_SMI_L14_ID, 9)
+ 
+ /* Larb15: null */
+ 
+ /* Larb16 -- cam */
+-#define M4U_L16_P0_IMGO_R1_A			MTK_M4U_ID(SMI_L16_ID, 0)
+-#define M4U_L16_P1_RRZO_R1_A			MTK_M4U_ID(SMI_L16_ID, 1)
+-#define M4U_L16_P2_CQI_R1_A			MTK_M4U_ID(SMI_L16_ID, 2)
+-#define M4U_L16_P3_BPCI_R1_A			MTK_M4U_ID(SMI_L16_ID, 3)
+-#define M4U_L16_P4_YUVO_R1_A			MTK_M4U_ID(SMI_L16_ID, 4)
+-#define M4U_L16_P5_UFDI_R2_A			MTK_M4U_ID(SMI_L16_ID, 5)
+-#define M4U_L16_P6_RAWI_R2_A			MTK_M4U_ID(SMI_L16_ID, 6)
+-#define M4U_L16_P7_RAWI_R3_A			MTK_M4U_ID(SMI_L16_ID, 7)
+-#define M4U_L16_P8_AAO_R1_A			MTK_M4U_ID(SMI_L16_ID, 8)
+-#define M4U_L16_P9_AFO_R1_A			MTK_M4U_ID(SMI_L16_ID, 9)
+-#define M4U_L16_P10_FLKO_R1_A			MTK_M4U_ID(SMI_L16_ID, 10)
+-#define M4U_L16_P11_LCESO_R1_A			MTK_M4U_ID(SMI_L16_ID, 11)
+-#define M4U_L16_P12_CRZO_R1_A			MTK_M4U_ID(SMI_L16_ID, 12)
+-#define M4U_L16_P13_LTMSO_R1_A			MTK_M4U_ID(SMI_L16_ID, 13)
+-#define M4U_L16_P14_RSSO_R1_A			MTK_M4U_ID(SMI_L16_ID, 14)
+-#define M4U_L16_P15_AAHO_R1_A			MTK_M4U_ID(SMI_L16_ID, 15)
+-#define M4U_L16_P16_LSCI_R1_A			MTK_M4U_ID(SMI_L16_ID, 16)
++#define M4U_L16_P0_IMGO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 0)
++#define M4U_L16_P1_RRZO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 1)
++#define M4U_L16_P2_CQI_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 2)
++#define M4U_L16_P3_BPCI_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 3)
++#define M4U_L16_P4_YUVO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 4)
++#define M4U_L16_P5_UFDI_R2_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 5)
++#define M4U_L16_P6_RAWI_R2_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 6)
++#define M4U_L16_P7_RAWI_R3_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 7)
++#define M4U_L16_P8_AAO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 8)
++#define M4U_L16_P9_AFO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 9)
++#define M4U_L16_P10_FLKO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 10)
++#define M4U_L16_P11_LCESO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 11)
++#define M4U_L16_P12_CRZO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 12)
++#define M4U_L16_P13_LTMSO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 13)
++#define M4U_L16_P14_RSSO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 14)
++#define M4U_L16_P15_AAHO_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 15)
++#define M4U_L16_P16_LSCI_R1_A			MTK_M4U_ID(MT8189_SMI_L16_ID, 16)
+ 
+ /* Larb17 -- cam */
+-#define M4U_L17_P0_IMGO_R1_B			MTK_M4U_ID(SMI_L17_ID, 0)
+-#define M4U_L17_P1_RRZO_R1_B			MTK_M4U_ID(SMI_L17_ID, 1)
+-#define M4U_L17_P2_CQI_R1_B			MTK_M4U_ID(SMI_L17_ID, 2)
+-#define M4U_L17_P3_BPCI_R1_B			MTK_M4U_ID(SMI_L17_ID, 3)
+-#define M4U_L17_P4_YUVO_R1_B			MTK_M4U_ID(SMI_L17_ID, 4)
+-#define M4U_L17_P5_UFDI_R2_B			MTK_M4U_ID(SMI_L17_ID, 5)
+-#define M4U_L17_P6_RAWI_R2_B			MTK_M4U_ID(SMI_L17_ID, 6)
+-#define M4U_L17_P7_RAWI_R3_B			MTK_M4U_ID(SMI_L17_ID, 7)
+-#define M4U_L17_P8_AAO_R1_B			MTK_M4U_ID(SMI_L17_ID, 8)
+-#define M4U_L17_P9_AFO_R1_B			MTK_M4U_ID(SMI_L17_ID, 9)
+-#define M4U_L17_P10_FLKO_R1_B			MTK_M4U_ID(SMI_L17_ID, 10)
+-#define M4U_L17_P11_LCESO_R1_B			MTK_M4U_ID(SMI_L17_ID, 11)
+-#define M4U_L17_P12_CRZO_R1_B			MTK_M4U_ID(SMI_L17_ID, 12)
+-#define M4U_L17_P13_LTMSO_R1_B			MTK_M4U_ID(SMI_L17_ID, 13)
+-#define M4U_L17_P14_RSSO_R1_B			MTK_M4U_ID(SMI_L17_ID, 14)
+-#define M4U_L17_P15_AAHO_R1_B			MTK_M4U_ID(SMI_L17_ID, 15)
+-#define M4U_L17_P16_LSCI_R1_B			MTK_M4U_ID(SMI_L17_ID, 16)
++#define M4U_L17_P0_IMGO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 0)
++#define M4U_L17_P1_RRZO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 1)
++#define M4U_L17_P2_CQI_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 2)
++#define M4U_L17_P3_BPCI_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 3)
++#define M4U_L17_P4_YUVO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 4)
++#define M4U_L17_P5_UFDI_R2_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 5)
++#define M4U_L17_P6_RAWI_R2_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 6)
++#define M4U_L17_P7_RAWI_R3_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 7)
++#define M4U_L17_P8_AAO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 8)
++#define M4U_L17_P9_AFO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 9)
++#define M4U_L17_P10_FLKO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 10)
++#define M4U_L17_P11_LCESO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 11)
++#define M4U_L17_P12_CRZO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 12)
++#define M4U_L17_P13_LTMSO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 13)
++#define M4U_L17_P14_RSSO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 14)
++#define M4U_L17_P15_AAHO_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 15)
++#define M4U_L17_P16_LSCI_R1_B			MTK_M4U_ID(MT8189_SMI_L17_ID, 16)
+ 
+ /* Larb19 -- ipesys */
+-#define M4U_L19_P0_DVS_RDMA			MTK_M4U_ID(SMI_L19_ID, 0)
+-#define M4U_L19_P1_DVS_WDMA			MTK_M4U_ID(SMI_L19_ID, 1)
+-#define M4U_L19_P2_DVP_RDMA			MTK_M4U_ID(SMI_L19_ID, 2)
+-#define M4U_L19_P3_DVP_WDMA			MTK_M4U_ID(SMI_L19_ID, 3)
++#define M4U_L19_P0_DVS_RDMA			MTK_M4U_ID(MT8189_SMI_L19_ID, 0)
++#define M4U_L19_P1_DVS_WDMA			MTK_M4U_ID(MT8189_SMI_L19_ID, 1)
++#define M4U_L19_P2_DVP_RDMA			MTK_M4U_ID(MT8189_SMI_L19_ID, 2)
++#define M4U_L19_P3_DVP_WDMA			MTK_M4U_ID(MT8189_SMI_L19_ID, 3)
+ 
+ /* Larb20 -- ipesys */
+-#define M4U_L20_P0_FDVT_RDA_0			MTK_M4U_ID(SMI_L20_ID, 0)
+-#define M4U_L20_P1_FDVT_RDB_0			MTK_M4U_ID(SMI_L20_ID, 1)
+-#define M4U_L20_P2_FDVT_WRA_0			MTK_M4U_ID(SMI_L20_ID, 2)
+-#define M4U_L20_P3_FDVT_WRB_0			MTK_M4U_ID(SMI_L20_ID, 3)
+-#define M4U_L20_P4_RSC_RDMA			MTK_M4U_ID(SMI_L20_ID, 4)
+-#define M4U_L20_P5_RSC_WDMA			MTK_M4U_ID(SMI_L20_ID, 5)
++#define M4U_L20_P0_FDVT_RDA_0			MTK_M4U_ID(MT8189_SMI_L20_ID, 0)
++#define M4U_L20_P1_FDVT_RDB_0			MTK_M4U_ID(MT8189_SMI_L20_ID, 1)
++#define M4U_L20_P2_FDVT_WRA_0			MTK_M4U_ID(MT8189_SMI_L20_ID, 2)
++#define M4U_L20_P3_FDVT_WRB_0			MTK_M4U_ID(MT8189_SMI_L20_ID, 3)
++#define M4U_L20_P4_RSC_RDMA			MTK_M4U_ID(MT8189_SMI_L20_ID, 4)
++#define M4U_L20_P5_RSC_WDMA			MTK_M4U_ID(MT8189_SMI_L20_ID, 5)
+ 
+ /* fake larb21 for gce */
+ #define M4U_L21_GCE_DM				MTK_M4U_ID(21, 0)
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+
+Best regards,
+--  
+Congcong Yao <congcong.yao@mediatek.com>
+
+
 
