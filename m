@@ -2,64 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B66606A693
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 12:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E71606A687
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 14:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LmKng18L;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+jcDaYD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fh8Zzfab;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Pka+0pKy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7nv/JMLBohESzTF0LqZAbQIg9aKKIY0U/2I859XmzgQ=; b=LmKng18LUSy395BTLinu5agrEU
-	0JHLxrqXOOFhP6TLTg+npnuWVXMaiMpx+p87tpCK+jLiHjq85PdAlfS2vOJ9C7FSaDsgxAbUJyoZt
-	kmheXM1HGT4JT74UGwMluYL/MLBUC21wdx1GO6Oy080QgZSz/U7q3I8xOs6OYjoVRBdUtcUqbt+pB
-	ym1DisndWPnEu+urCWi0Lh4VS2eAQrOr5D+RVtdlP1zoWLvLZXRmHFu43lVdfqPMBHRjg3ymBHSdu
-	5igdKfy//458z2fPoJoQa8Avp3nO7MxfYcFGw+ZGkPU8lScnLqz/Zq4L2bSU9RCbgUaHXbLYj6qdh
-	wv8OOnjA==;
+	bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=; b=fh8ZzfabT7eHb6fHAYmK7oc8pd
+	viEPG0/ZA/wAQ0yK9F1ORWVI/ioAkiaNyj9PBynCZqmf8TPbqkPGzSMCJWvqp8vJNv4UqBxGA3bQd
+	pahsE0oyEPnD5q15aaNJ3doKR5MtN01OFjUS86CEpz14egnNSkHOdxjCA+/+DzZHHvpdqyPD6dknn
+	YVVQdOfg5NFNhaUl1p8IMqn+RBh6ot3266pKNK9G7zj06FsdTOxIQdOt9GJWcn22At+Sp+713ywKw
+	PAAFSoNzAxSGPtLQc3ZQpiT1DwNQSb38lBKxd/+mVR9dakkKZ3MN/d6x1sSf9nWiOz8eBcMJIabXB
+	angZaXng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiWjQ-00000003y8U-2VqI;
-	Tue, 29 Dec 2026 12:55:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xiY7y-000000044Ir-2OZ2;
+	Tue, 29 Dec 2026 14:24:38 +0000
+Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiWjE-00000003y1X-2WS4;
-	Tue, 29 Dec 2026 12:55:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AF3EB6156C;
-	Tue, 29 Dec 2026 12:54:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4452C1F000D9;
-	Tue, 29 Dec 2026 12:54:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548899;
-	bh=7nv/JMLBohESzTF0LqZAbQIg9aKKIY0U/2I859XmzgQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j+jcDaYDGM8PcvXsv7vKYAVu20+sTxKYFoiUnapjlavfxDpKsc4OyhXeguPrq3V6l
-	 X7PGioG7S8kbh+4Yeweaxh1LQmcl+OuAMlUMMhsWw5FJD59kph70Wn+yF+oliHPmmv
-	 Zm7ifPrwEnE83TBoojkGehyrehIEm88JtJBfvS3k8fif7vJSw4EeXe9j/m2UsDF/GG
-	 WXiXClY6Nc8U1xFRcr/8BpQbwtIlNUGM1ufNsMAV2eOV4bbvrztAQ5hbl2DLej6Z4m
-	 8s7MlPw2E7i69j/BQKiOi4ZTCoiDGREQDAMR3gUtOf6jsrD4CUy2WIxwKYkxhKXeHP
-	 WZBcNdAaOOCFA==
-Date: Tue, 29 Dec 2026 13:54:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: congcong.yao@mediatek.com
-Cc: Yong Wu <yong.wu@mediatek.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Zhengnan Chen <zhengnan.chen@mediatek.com>, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
-Message-ID: <20261229-roaring-avocet-of-assurance-c3b1a0@quoll>
-References: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
+	id 1xiY7w-000000044Hz-2kbh
+	for linux-mediatek@lists.infradead.org;
+	Tue, 29 Dec 2026 14:24:37 +0000
+Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1cd844d8719so1411777c88.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 06:24:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1798554275; x=1799159075; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
+        b=Pka+0pKyDznRK4Nv4nFLz5AbaGccNa/VtP3uDktlRFUbooLel6lsRvL1/jrfZDegVT
+         RHoGohKIGav9U1aIBCkjjtpQuVB12DF9XdPeiXv1y3aqHHewah4bxn2LvJt60jdd7L1l
+         rV4J+1kK5b0dx3hmd0i7YGFGoBY/7G8yjn7XU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798554275; x=1799159075;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
+        b=tsnQveNfGtrTHsVhi0T3lUTWRWGtaVQ015ljf8MhLqeWRfMHr+gslZp1j4lF8Ewa2w
+         1PX6z6GPNYtKcqsZLheMOE0ay97G2wtIX8iFfY2crCVvHSHhtFW+7E7BPz9FEDDBqgir
+         jS2sKXo6HJgM45hZ6hP9OCuukvVyUC3AGycNMY/T4szo9y+7/glJ6s2BWJVN30DaCLQa
+         4tiJw0VOjoDt5cHzaa1dGU0Cd+yDBvVEfRWAEGFv188EAf9DpecLIO8Gp3Ex7WMqhzGC
+         qIK5WOf/hkQpLegc4855TmxhztOSF/wtFaYoncHU1BvS/CIs/jcZ9Se3Rb+6V7dwVYBV
+         mhCw==
+X-Forwarded-Encrypted: i=1; AL+hErEMYvkdKD1UhQD9AykjNt3eechZV/FqIW/aoL0IZJrnDJ2VBmfSAZ6fiHdqA00b38RiS521Ax7rjkQqt9lbRw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uE8xyunWHhZaCh8OGFVtMzKtgzPHXzWohwIWFPtVMzItXp83DXY
+	SeXEs55IepwLnhdv1/744sk1ItgKYMg1RPGbzy6AcXmK11ZVTmIKpHv5PTNr1mKOuA==
+X-Gm-Gg: AZFdTZdafZF3c5c6k1JxGQzw9NiRL7x5DEt+QATa+a54SPLfF5i9aNYdNNr8KXoJOI8
+	iDMMzhIFeUFKa9Qt3+sgh5ewSPkANyxp3+FL80PtTfgBc9lGgtmoV6MqOw20gv9XVd11gBsWcf3
+	9Dv0nR6pdEGDBJ5rG4k7IAU27WxcoZQuq04grh2iPtrp8OgK6mMxm/TFuA/MNKJ010EkfBeFLHY
+	/k9hAfFRih7Va/wYulppf4odJh5hZoAZfyMaVc2mwv5bT93agPIvyKQcrnziwkAf9HIP2RJU19M
+	RJJNS44WL3GXjtTcNSKx1lK2Q4SBDpdgv0xoZ1IfiNqHPXoSOF/KdyN+Il50U7TIXoUc9DRse4m
+	3YDpAP7PKVW28888LRUI1Qrczk8amVFyHI11bbh994Kz9LIb6thZQmUAjPXLRAs3XcpYMUZ1q/X
+	E7bjlt2zczOLTyCU/b0WItqfCVNT45JwVAwxSrEJ0WhjZ4HdDJzjbOeiOjDypzLqZeGdFCc1QzL
+	yymolGMypW9dybhNV66Ap14pNWc2UI7upCKuy5+jg24EDK5yX3WT/gxQbTRxA0diVfVpzzSx5Wc
+	hTR6C2qWIWbKtJd4W+7srMsssKHXErr8S/LZFWhMdG8IYtsuwV7504ettT/1aX+t08q1gI2Tpm5
+	d84UA+lXKCaHnez+xHHhQSU8AYt/XGZ8t/455TC+D
+X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr19987769c88.1.1798554275323;
+        Tue, 29 Dec 2026 06:24:35 -0800 (PST)
+Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm80935728c88.2.2026.12.29.06.24.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:24:34 -0800 (PST)
+From: Fei Shao <fshao@chromium.org>
+Date: Tue, 29 Dec 2026 22:24:10 +0800
+Subject: [PATCH] usb: xhci-mtk: re-enable host on suspend failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-b4-xhci-mtk-rollback-port-power-v1-1-5e2dd1d8af9b@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAInCM2sC/yXNQQ6CMBCF4auQWTuJTImNXsW4aMsgI0jJtCgJ4
+ e5W3bzk2/xvg8QqnOBSbaD8kiRxKqgPFYTeTXdGaYuBjnSqiQh9g2sfBJ95QI3j6F0YcI6ay7x
+ ZsTG2tfZsvHEdlMqs3Mn6e7je/k6Lf3DI3yzs+wcRvMupgwAAAA==
+X-Change-ID: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Mathias Nyman <mathias.nyman@intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_062436_702816_7A5E0343 
+X-CRM114-Status: GOOD (  11.41  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,52 +102,57 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 05:26:13PM +0800, Congcong Yao via B4 Relay wrote:
-> From: Congcong Yao <congcong.yao@mediatek.com>
-> 
-> The MT8189 memory port binding assigns IDs 0 through 12 to its
-> 13 SMI LARBs, while the OSTD table uses physical LARB numbers.
-> The driver indexes the table with the binding ID, so some LARBs
-> receive incorrect OSTD settings, while those without an entry
-> retain their default settings.
-> 
-> Prefix the MT8189 SMI LARB ID macros so mtk-smi can include the
-> header alongside other MediaTek memory port headers. Use these
-> IDs as the OSTD table indices.
-> 
-> Fixes: 771c036d72ee ("memory: mtk-smi: Add MT8189 support")
-> Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
-> ---
-> Use the MT8189 binding IDs to select the OSTD values for each LARB.
-> The per-port OSTD values and the numeric binding IDs are unchanged.
-> 
-> Based on linux-next commit 742bc5bf1c12.
-> 
-> Changes in v2:
-> - Use named MT8189 binding IDs as OSTD table indices, as suggested by Yong Wu.
-> - Prefix the binding's LARB ID macros with MT8189_ to avoid name collisions.
-> - Add the Fixes tag.
-> - Link to v1: https://patch.msgid.link/20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com
-> 
-> Changes in v1:
-> - Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
-> ---
->  drivers/memory/mtk-smi.c                           |  46 +--
->  .../memory/mediatek,mt8189-memory-port.h           | 394 ++++++++++-----------
+If xhci_mtk_host_disable() fails, it returns an error without unwinding
+the host controller and port power-down. Because xhci_mtk_suspend()
+aborts on that error, the PM core skips xhci_mtk_resume() and leaves
+them powered down, causing subsequent xHCI commands to time out and
+attached USB devices to be lost.
 
-Bindings are always separate, along with a proper explanation/reason why
-doing that.
+Explicitly call xhci_mtk_host_enable() in the suspend error path to
+restore the host state before restarting root-hub polling, and skip
+restarting polling if re-enabling fails.
 
-Best regards,
-Krzysztof
+Fixes: 82dad9fb68fb ("usb: xhci-mtk: check return value in suspend/resume hooks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Shao <fshao@chromium.org>
+---
+ drivers/usb/host/xhci-mtk.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
+index 45ec1e98c287..37a19c4a4a8f 100644
+--- a/drivers/usb/host/xhci-mtk.c
++++ b/drivers/usb/host/xhci-mtk.c
+@@ -763,13 +763,15 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
+ 
+ 	ret = xhci_mtk_host_disable(mtk);
+ 	if (ret)
+-		goto restart_poll_rh;
++		goto enable_host;
+ 
+ 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
+ 	usb_wakeup_set(mtk, true);
+ 	return 0;
+ 
+-restart_poll_rh:
++enable_host:
++	if (xhci_mtk_host_enable(mtk))
++		return ret;
+ 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
+ 	if (shared_hcd) {
+ 		set_bit(HCD_FLAG_POLL_RH, &shared_hcd->flags);
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
 
 
