@@ -2,119 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EA0606A335
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 19:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10423606A31F
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 20:05:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tlbZZtwm;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+Rs34aq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jLpzl8p3;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWtpwkRe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=; b=tlbZZtwmW83W7L
-	V4PUHp9NJ7P7ucqBSDtAWD5a6XNWUpqSOSpiKORhcKd7PoLDzND7seVEmW/uhRpeEqN00FPDrl1lz
-	EWoIeadjkVF6MgANPWjG3DfYAz/hqIFvT9hNuWOCB/SpCppLVxWclArvH1yGLHzdsnCIOrRyYQ+49
-	tXOObLuGKcPr2Td+6SgFXDZf3fFpIjtI8q/HcTaiPeo0S10fRdr6YQ3KruAMNDN/1c9tjCR2RcKY8
-	/+J+E1oIwEtoYL27kj2zY1MSW9sg8Rh03i0DksR4TXUXsEAarx89+3gccenV4BO7cXj6wl7Rks9T9
-	VfVWazS4hrHQPwxrB/eg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/cb3go+0U2HMrVkDVRoL0AjJi+NfPiugZ2AGwwYgxbs=; b=jLpzl8p3vPy9Pn8x0FjFSiED3r
+	FUxd2mVBtfHUd2CQvDDeoZmzjkAxfQ5045LYjUD4scySbGCszGJjmAI4a1naQeCv+Eg+erGVH+yV3
+	l5/XTz6bqOc/XtcrmOojTAaXZNn7Akve6KP9G1PufgPkvoor7GZfJx9AdOj8wlQcClJkoH67j7g1O
+	agqdNi7yrx0+fnC13hB9giUZot1TfO/HMdY8I9kzieTug31kZAvbpRKl/kI8CMyqKbn4JEmLnGkFp
+	NKrS7a1xH5JuRbgWNXq4s7SWjaeHeYP999rTsIJJ7BZnp8XkJUgquHl8BBUi6lWfLwlO+MOyQ4LSN
+	qC+Gsprw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicai-00000004SUh-2QkK;
-	Tue, 29 Dec 2026 19:10:36 +0000
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
+	id 1xidSC-00000004WAx-2FEZ;
+	Tue, 29 Dec 2026 20:05:52 +0000
+Received: from mail-dl1-x1235.google.com ([2607:f8b0:4864:20::1235])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicaf-00000004STh-2dsD
+	id 1xidS9-00000004WAa-1y2b
 	for linux-mediatek@lists.infradead.org;
-	Tue, 29 Dec 2026 19:10:35 +0000
-Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so7909433a12.2
-        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 11:10:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798571431; cv=none;
+	Tue, 29 Dec 2026 20:05:51 +0000
+Received: by mail-dl1-x1235.google.com with SMTP id a92af1059eb24-1b546061d58so593964c88.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 12:05:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798574748; cv=none;
         d=google.com; s=arc-20260327;
-        b=SXFQbGvb7QNJIEHWce5u01Ipi551Sazji6IYV7HyphmAuA8DhmK+63b5cKFup5WmN4
-         h9kQY0X3iaQ5DUMSmWzu0oeTpJhLA0S9/EPKnUM9HUNszLxLniTu6TJZgnQ7oNgFJ2A9
-         whkSQBeTg586ixSygweGzRWnFsKv4CJfKfni0EtPSuYL+368EkR9MHrWmMSjBjk8GeeI
-         /FwNsDNSf0K0FTEO+QkO2m8VD7U/nF0vUnI5viJndF+KyJOmcofIcgtgY7ZVlu5Q4MiX
-         gLuu14XeaqUAozgCOTiOuONATQMbRx4ZvaR0y+04XFUZv81yDuF1m1Bp5s0bf4xvdqOB
-         WU6Q==
+        b=Adk2eUq+O23MxQKKM0EKw8lyOptPwG4BEE28ILSCdtfH2+yetTgR2JAmPkUdKq1Btl
+         uV9sh2F8jXltRc2x/Wet9lGXx1OGz5tRzA8mtHOu1jJ9gcKxx6iomkXIgyTg8bQSAQS6
+         RJqaKEWPDU6QxL73SSv2bX6K7yeYRd3rtoDu3+Zl4F2kgAf0edPkweBjb8t0IibOJald
+         m4PLFhv3TrRWfX9iLd9u+VJqG9iSHldY+9m1w7BemThvEG/RR4rYDtYJCwjHMKysgr6o
+         lf3rsDY+8IQlctaw5LLOdV82mxJAA0h00hB2xoKqYC+mFf8AVPD0WC+8c/uudn+kKXrD
+         jHdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
-        fh=+EkCmj53GvwTF2b6fpABoS0W3by294Hc9AECQqm7KYk=;
-        b=CEqSY8G0xuBMdVNZV9Z/v2BNhYc2j3QtyBGRv3BfFG5+c66Yw5voTO/nko4suWd9cI
-         8Vqj3o0iTIUm5oriQpQM5TxAsWopSqZBZDEzKOsfe+m+HfXBlsHmhRuzQygF63dra1E9
-         ByydLWOnCWMbpoymGFSyKWlMM9qafBIz84lK26uGkd8qL1iIgh5mg2BMKWo+ritbFHVO
-         zmFW3P4M8vUMZaz2cZpU/ioeznnBIuQxTSHOSQ5BAd9A0HVok15i32Vjbl6IEES7N+zm
-         S8LWeLCBzIkQeZ8XGpWvwH5m9A3jTTR+9Mobmc63CVn9Rv1E7Ay30dbLs3Yhj2rwKbLi
-         YUPA==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/cb3go+0U2HMrVkDVRoL0AjJi+NfPiugZ2AGwwYgxbs=;
+        fh=g5wxWu71OATSWVBVMHaCbOHwTrpqcSXsFb+Uppf2Te8=;
+        b=OfXM6RJoffrP0BUpbTPvBq6Im5XZgPgIvi27LsnZwLXEibbMC8kmDaJovibzEeJRqP
+         qCBT58yntVMh/1yT1ImDlaVHJrYgYcE0TqrXe6xCdl2Lyqi8qloneBxVg7wLUZEE47X7
+         qlzjUg29LNJYJX3bx8GNmIgY0nyCGzPMNEvw0C8AV5BwcW2t3SMZiQG4ap59nLgw2WA/
+         othqlMw+UweLEmPfevU7oBLlfgZmcoJErHuQnd3q1TGRWPI5TVs8QYCgvrTVadFtDVM9
+         +drMSX78KF0/zbi8hPOQ/xk1MpN1v/Xmb6yefKxiEmACr1dftAZU7A5aBA0ac4zGxnHn
+         nDfQ==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798571431; x=1799176231; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
-        b=x+Rs34aquALBwCntflYUhbf1RxWYCUMocgk14gr1/uf9q7EIMq201iVw8Zu0gojkyL
-         W4xmI2XRbF6jckNEicpbR7HyeSxIHMvFm+q/NU/TuhRNVjdUP0GEw3zIs/qba8J4oJY3
-         AtPQnTPOjiv++ysd9Hw+tXZU/mRwnc2mHHrEzySOK6QbO+NnnVxYQDteQxK2B0lJaruK
-         daoTsDFa1apQVwGGYd+UEJLQLVsWPWWTjDf756MmtV4NbE8iTBF4cPztXDRlO7GEaLm2
-         WQVYeHmgcyYTQ9MFUr6F3zhlPkkAuO1A9rP4VhE09mdhLB3I6B/zn5R7NWQHUpUl6KBP
-         JxPw==
+        d=gmail.com; s=20260707; t=1798574748; x=1799179548; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/cb3go+0U2HMrVkDVRoL0AjJi+NfPiugZ2AGwwYgxbs=;
+        b=rWtpwkRejhy90G8FIxChl9sX4KirPoiHvFkVlXZgaXZbyaB4uxaDfWKh36FUmKyJVz
+         mYY/He+vAHGQBcmxr26dU8n8Dz3ibCddqY61br5pWeQQMxOuilio+IQ1eVC58ZQq18bq
+         s24UdTccGti2wxeeiXm5MBvAI+rJ7NOJnFqUHw2hiMARIlrq8Jmag8QF20s5URDy+KCP
+         vByr8leQQ69Fgf7nJyAtuaXMeH6nDwAbS7pOgx5AAOirsXIclwX+TfEazTVR6O9O6I8+
+         1irpxhmJbYyCjI9vClMI2wxmseENFE94ZU6vFLBRg7TxROtCUsUKO6rICur93xL+qK3P
+         8fgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571431; x=1799176231;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
-        b=mksI89Fxcaxrl4ViEniGDupdxAHu0B7v0Pe+oi4bTd2J1o76Eg9RuzkXf8roIkCMS1
-         S5U3tVhgGbsh5x6pODvxINQ2m6K/SfYWdtVBTxBympQB/tu88MrumZnqe0CDv/G8I72F
-         oP+HaowC9YLUp1XhbZPdKbhqKQUBOJr8tCQ5p+TmHTDiszD2+Z0hw5c1gNAVByO6YJHD
-         8UjMtHz9P6AkGGuzwNmey6oY3a42QeKToby/A6v/jTYErIaB51x0wUSrpZmn895wid8t
-         PR/W/Kdg73lY2UOmWSYdPH5XQ63/UbXkT2ojQnUWW6jQPCHOVq5pGPGGoxhD3NsqW9EB
-         9qCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEeKVlbtrvXAvXt3OxoH/mWoEb8y5xfYq/Nn6e+lffeN0oxXTzEuDgMafNco0Q0LIdTXXCAyk4FaVb0iD9JQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHLmBOHydzKChpU+CdcEN7IYWgAvZ6MBfqKfvMUzDq8M+8BFOaY
-	P2WZej0gpC0F9ZM2fyptIHhVDYFIPa52sJRz/4uDxWSH7/VZstrF+VYVFIvIwvjUktjhQFo1/Y/
-	AX8/qcjEPJ5ZnmRgCYBN1Mb7x29yzGB0=
-X-Gm-Gg: AZFdTZefs/Qrq/k4G3pZEWnUdl6Scw+EJR57hwJLPznVo95orrQktsN0y65rys1ZaWw
-	EGmZUWNSgC23hRQpTg+C6X0MDz+8Z3EpqTTVmpUfnOZSS8Oy/74kuX4XhjvWTZDIk+uIkZg5CtV
-	ud+4KoaUPOLtghVFfvP67EEliG4dC+ZU2PQr4ibtyajrIjbhPy1Ys/Uxaxt9zqx8W4YBfjoPXGp
-	OMBppRQDJ/PCkgmaRIPhncULGWxNd4loQ0xc3Em942N8qNv0Oruzc5f7Vt/VhnjGa6iNin6I+gy
-	9g15w7kGpPJmv2JUCIsQ2iI4fz+fMQ+q40WHCUEQEmythSUHltjzs8h2g8qSk4jJqKa1LzSB10t
-	JT8vsP7acUsiht6G6IQRSBaGPgbAnocfQ/NzFDexSJZcVrKw3mtZJbz19eJ0HrG20HHoXb03wkK
-	cpt8Ia+TBNu5tPZg==
-X-Received: by 2002:a05:6402:1e90:b0:6bc:5423:2976 with SMTP id
- 4fb4d7f45d1cf-6d2fcc616c2mr11380792a12.2.1798571430931; Tue, 29 Dec 2026
- 11:10:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798574748; x=1799179548;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/cb3go+0U2HMrVkDVRoL0AjJi+NfPiugZ2AGwwYgxbs=;
+        b=MYWjUoo2byrbSroZQVQE9ChLaw/YctkDjy+5ckiNOldwl7TJOUt7vLZcUvoYNjjBY2
+         znQcFaDSNp17kDFWTRH9wCxJ5AhSdelm3EkX6gpJ5ufVp3ZmBjayfjUUZND+w8Ihjpwu
+         gxUtQCbHTvdXBg0A2+oqjHJB+g8ayOik682r+RPXTYwRO0u+WBnWn+QqPcTspGQlkAO0
+         I86I7HRVmIervrDDqB0uV/m83bJUoqoikqfGn9h7JzcCz7OKyx4T5Sf+eCdlS+39g1jg
+         fQ7g9jIHPp6xcNxFlOYM+ycf40QgB7WvxYgc1Mi/X/XTnS48G1tEspXpMDPoK2pSXLPp
+         yemw==
+X-Forwarded-Encrypted: i=1; AL+hErGbt9lC25EidfFigrfuepvtZTj2KlylPOpKT2IIpXC76+d5dGK3el0N07ZmyxbBzof1qgzppI8eWd8irka5qQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGajt5HK6S5zXP/KZUKTIlv1o6Lg3Oxt86FRZ6qz+nNYccDaUR2
+	joU71EOWIc7GrF1ixonBGEQiOa5vpLb+kl6hIngTJonzuFAWwXdNBiLJrk3FRb+CttsBLQTotYB
+	Q39V9axH3rita6PBWyzitCr7ZJ9w9VVM=
+X-Gm-Gg: AZFdTZdA4IfIfbQ357Db7zABifR7bk3Z4A0t+uYIZXr8W8ptHvq+cxpQKkU4sKzmZu2
+	JgxkxYzSco5ho5mwn+oapOnq9rxRaqU4G9UchyoImHTeO0QVaoqf8fHdTSBJ9+hV2R7fQwbZwEh
+	7iX2jI6i/eOLds4Ld6mnrWJZ3URaaLA8AZ3mCX3bf9jbcDP+sg8cobzPnp0ObNGh5ocIxkBCHNN
+	lDxrojb4e+bSDAgHxmqXnvxxgWJ/xihkUiLnmOJwyQCnVO+6TMv3GMX+mNKmBS52DTT+S0d1ZpK
+	8fFIoa10QPbRJIr53Mb8cWcx9aSkzm0hhRU+bbEilcoYaxN2+0ZTCmbDewp3i6xVWh2RXZ8mnmT
+	pXke5emP+xkFTLrh25mjJe8lg6elT5UYkLBl2beYCZrudgBWADtyx/o3majeJYZyk5aLa6ubXEH
+	yxJA6WxegB30hs4QbBvShO+L6TXH3szAjRi9b7nA6rs418mhy9oInr6mkut2o2Ji+93GXqWBZUL
+	w==
+X-Received: by 2002:a05:7300:d709:b0:386:abe8:32b0 with SMTP id
+ 5a478bee46e88-38b2785a2f5mr36379756eec.8.1798574747739; Tue, 29 Dec 2026
+ 12:05:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
- <azJrwjyrIkxkaK5I@gmail.com>
-In-Reply-To: <azJrwjyrIkxkaK5I@gmail.com>
-From: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
-Date: Tue, 29 Dec 2026 20:10:19 +0100
-X-Gm-Features: Aa3M54oR5SJK0qfUdf9kSfGO8csrvrbPZqz_J8X63T0GZ4g_4WTAbKxAeh0i1go
-Message-ID: <CAKy8djQSiYUQHZBS+NLn8M-Z8WpR9pH9TMKsDE9a1ZGRFZQsaQ@mail.gmail.com>
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-To: Gris Ge <cnfourt@gmail.com>
-Cc: nbd@nbd.name, lorenzo@kernel.org, ryder.lee@mediatek.com, 
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	stable@vger.kernel.org, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
-	mingyen.hsieh@mediatek.com, lucid_duck@justthetip.ca, 
-	yu-ching.liu@mediatek.com, leon.yen@mediatek.com, 
-	linux-wireless@vger.kernel.org, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
+From: Alan Almeida <alan241093@gmail.com>
+Date: Wed, 30 Dec 2026 01:35:35 +0530
+X-Gm-Features: Aa3M54qyXxNc61ZHmsgRJLFpvE0c2Gzjr399IvEEGYB87VLGnaVYSENcr-JJli0
+Message-ID: <CACfKefARJi_bqVj8ThR=HmneiFy_cfNLDZGM7h6vbzSzSvCn-Q@mail.gmail.com>
+Subject: MT7921AU (0e8d:7961) BT firmware ABT crash on every cold start over USB3
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, marcel@holtmann.org, sean.wang@mediatek.com
+Cc: linux-bluetooth@vger.kernel.org, linux-mediatek@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_111033_689263_88875AAB 
-X-CRM114-Status: GOOD (  15.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_120549_517722_DE401AA8 
+X-CRM114-Status: UNSURE (   7.13  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,47 +122,55 @@ X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Gris,
+Hi,
 
-Thanks so much for the feedback!
+Reporting a reproducible issue on an ALFA AWUS036AXML (MediaTek MT7921AU,
+USB 0e8d:7961, enumerating at SuperSpeed), btusb+btmtk, Linux 7.0.0.
 
-I checked the Ubuntu nvidia kernel again. The patch does not look
-landed yet. Noble is still on linux-nvidia-7.0, latest in updates is
-7.0.0-1028.29~24.04.1, and the changelog does not mention
-e238cb144718. There is no linux-nvidia-7.1 package, so the stable
-backport to 7.1+ will not reach this Spark by itself.
+On every cold enumeration the BT controller firmware crashes during
+btmtk_usb_setup() and only recovers after btusb's usb_queue_reset_device():
 
-Cheers!
+  Bluetooth: hci1: HW/SW Version: 0x008a008a, Build Time: 20240219111427
+  Bluetooth: hci1: command 0xfd98 tx timeout
+  Bluetooth: hci1: Failed to apply iso setting (-110)
+  Bluetooth: hci1: Device setup in 2204387 usecs
+  Bluetooth: hci1: Opcode 0x0c03 failed: -110            # HCI_Reset
+  Bluetooth: hci1: Failed to read MSFT supported features (-110)
+  Bluetooth: hci1: AOSP get vendor capabilities (-110)
+  usb 7-1: reset SuperSpeed USB device number 8 using xhci_hcd
+  Bluetooth: hci1: Device setup in 2479672 usecs         # 2nd try works
 
-Vincent
+The pending /sys/class/devcoredump dump shows it is a real firmware data
+abort, not a slow command:
 
-On Mon, Dec 28, 2026 at 3:01=E2=80=AFPM Gris Ge <cnfourt@gmail.com> wrote:
->
-> On Mon, Dec 28, 2026 at 02:22:50PM +0100, Vincenzo Palazzo wrote:
-> >
-> > Adding one more data point, this time on aarch64.
-> >   CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1=
--Ubuntu
-> >   Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/1=
-2/2026
-> >   Workqueue: phy0 mt7925_csa_work [mt7925_common]
-> >
-> > Vincent
->
-> Hi Vincent,
->
-> The bug does not impact 7.0 vanilla kernel(the `mt7925_csa_work()` only
-> introduced by 7900da40e315 in 7.1), it seems your linux-nvidia-7.0 has
-> backported wifi patches from 7.1+.
->
-> Anyway, nbd has my patch merged into his/her branch:
-> https://github.com/nbd168/wireless/commit/e238cb144718f05f637162aa81b2e83=
-d78ae5e8f
->
-> So I would assume it is on its track to upstream. And the linux-stable ro=
-bot
-> will backport to 7.1+ as stated in commit message.
->
-> --
-> Gris Ge
+  ;<EXCEPTION> , BGF0, id=0x1 BT , ... ipc=0x921672, swid=0x7310,
+                itype=0x731000E2
+  ; exception type: ABT
+
+Findings:
+ - Firmware-independent: identical crash with BT_RAM_CODE_MT7961_1_2_hdr.bin
+   build 20240219 and current upstream 20261207 (same PC region).
+ - Independent of the 0xfd98 ISO command: 18/20 cold-start 0x0c03 -110
+   failures in my logs had no iso line at all.
+ - Deterministic software reproduction (no replug):
+     D=/sys/bus/usb/devices/7-1
+     sudo sh -c "echo 0 > $D/authorized; sleep 2; echo 1 > $D/authorized"
+ - I tested adding btmtk_usb_subsys_reset() before the first firmware
+   download on the 0x7961 path: the crash still occurs every time and setup
+   time grows from ~2.7 s to ~13.6 s. That matches the reverted regression
+   ccfc8948d7e4, so I am NOT proposing that; reporting for awareness.
+
+After the automatic USB reset the controller works (LE scan + inquiry OK),
+so this is cost (~8 s + a devcoredump) and error-level log noise on every
+cold start rather than a dead device.
+
+Full writeup, both kernel logs, the decoded coredump and the tested patch:
+  https://github.com/iwtga/mt7921au-bt-cold-start
+Downstream discussion: https://github.com/morrownr/USB-WiFi/issues/107
+
+Is this a known mt7921au-over-USB3 limitation, and if so would a lower log
+level / documented quirk for the auto-recovered cold-start case be welcome?
+
+Thanks,
+Alan Almeida
 
