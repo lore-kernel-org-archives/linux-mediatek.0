@@ -2,97 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E71606A687
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 14:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF0C606A31F
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fh8Zzfab;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Pka+0pKy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tld4xxU3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQ/Ln+5G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=; b=fh8ZzfabT7eHb6fHAYmK7oc8pd
-	viEPG0/ZA/wAQ0yK9F1ORWVI/ioAkiaNyj9PBynCZqmf8TPbqkPGzSMCJWvqp8vJNv4UqBxGA3bQd
-	pahsE0oyEPnD5q15aaNJ3doKR5MtN01OFjUS86CEpz14egnNSkHOdxjCA+/+DzZHHvpdqyPD6dknn
-	YVVQdOfg5NFNhaUl1p8IMqn+RBh6ot3266pKNK9G7zj06FsdTOxIQdOt9GJWcn22At+Sp+713ywKw
-	PAAFSoNzAxSGPtLQc3ZQpiT1DwNQSb38lBKxd/+mVR9dakkKZ3MN/d6x1sSf9nWiOz8eBcMJIabXB
-	angZaXng==;
+	bh=pflQeUlh+IUE0vDw10gDdNKYAo1mNQ0DCDkMkDTSy9A=; b=tld4xxU3ZzKwpr6t8dmxgfI5po
+	qrYGow9fEHa89f+MRLV47w9YlPzh6krybP/R2fwt3FOnlqWy4y0fiaL5khc/nMAAg9lQciVOJl+Tn
+	lyGTV0/npzuI4W70yBny9D8qFSIWIc1X36gHuCl/rqxb1MNuhuvg1L/TfdLPyeDakx3djHGFMhAnQ
+	VDRd0ceiIuZbSt/UtQCgEKhQRJpxWosq5Nud0ibDX8QWvDy2lHNJE3ta8FydeWNbdu/YT9E2i7uHC
+	i2t2DkBCiAzPBJZpSkyRqQqdSGTDTIn43ATz+AlUiipmTjT7hyPaMgcjr2fbxDKXiQnbFHSm+kTAX
+	1BlW+img==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiY7y-000000044Ir-2OZ2;
-	Tue, 29 Dec 2026 14:24:38 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xiYhs-000000046j1-0WNc;
+	Tue, 29 Dec 2026 15:01:44 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiY7w-000000044Hz-2kbh
-	for linux-mediatek@lists.infradead.org;
-	Tue, 29 Dec 2026 14:24:37 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1cd844d8719so1411777c88.1
-        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 06:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798554275; x=1799159075; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
-        b=Pka+0pKyDznRK4Nv4nFLz5AbaGccNa/VtP3uDktlRFUbooLel6lsRvL1/jrfZDegVT
-         RHoGohKIGav9U1aIBCkjjtpQuVB12DF9XdPeiXv1y3aqHHewah4bxn2LvJt60jdd7L1l
-         rV4J+1kK5b0dx3hmd0i7YGFGoBY/7G8yjn7XU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554275; x=1799159075;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
-        b=tsnQveNfGtrTHsVhi0T3lUTWRWGtaVQ015ljf8MhLqeWRfMHr+gslZp1j4lF8Ewa2w
-         1PX6z6GPNYtKcqsZLheMOE0ay97G2wtIX8iFfY2crCVvHSHhtFW+7E7BPz9FEDDBqgir
-         jS2sKXo6HJgM45hZ6hP9OCuukvVyUC3AGycNMY/T4szo9y+7/glJ6s2BWJVN30DaCLQa
-         4tiJw0VOjoDt5cHzaa1dGU0Cd+yDBvVEfRWAEGFv188EAf9DpecLIO8Gp3Ex7WMqhzGC
-         qIK5WOf/hkQpLegc4855TmxhztOSF/wtFaYoncHU1BvS/CIs/jcZ9Se3Rb+6V7dwVYBV
-         mhCw==
-X-Forwarded-Encrypted: i=1; AL+hErEMYvkdKD1UhQD9AykjNt3eechZV/FqIW/aoL0IZJrnDJ2VBmfSAZ6fiHdqA00b38RiS521Ax7rjkQqt9lbRw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uE8xyunWHhZaCh8OGFVtMzKtgzPHXzWohwIWFPtVMzItXp83DXY
-	SeXEs55IepwLnhdv1/744sk1ItgKYMg1RPGbzy6AcXmK11ZVTmIKpHv5PTNr1mKOuA==
-X-Gm-Gg: AZFdTZdafZF3c5c6k1JxGQzw9NiRL7x5DEt+QATa+a54SPLfF5i9aNYdNNr8KXoJOI8
-	iDMMzhIFeUFKa9Qt3+sgh5ewSPkANyxp3+FL80PtTfgBc9lGgtmoV6MqOw20gv9XVd11gBsWcf3
-	9Dv0nR6pdEGDBJ5rG4k7IAU27WxcoZQuq04grh2iPtrp8OgK6mMxm/TFuA/MNKJ010EkfBeFLHY
-	/k9hAfFRih7Va/wYulppf4odJh5hZoAZfyMaVc2mwv5bT93agPIvyKQcrnziwkAf9HIP2RJU19M
-	RJJNS44WL3GXjtTcNSKx1lK2Q4SBDpdgv0xoZ1IfiNqHPXoSOF/KdyN+Il50U7TIXoUc9DRse4m
-	3YDpAP7PKVW28888LRUI1Qrczk8amVFyHI11bbh994Kz9LIb6thZQmUAjPXLRAs3XcpYMUZ1q/X
-	E7bjlt2zczOLTyCU/b0WItqfCVNT45JwVAwxSrEJ0WhjZ4HdDJzjbOeiOjDypzLqZeGdFCc1QzL
-	yymolGMypW9dybhNV66Ap14pNWc2UI7upCKuy5+jg24EDK5yX3WT/gxQbTRxA0diVfVpzzSx5Wc
-	hTR6C2qWIWbKtJd4W+7srMsssKHXErr8S/LZFWhMdG8IYtsuwV7504ettT/1aX+t08q1gI2Tpm5
-	d84UA+lXKCaHnez+xHHhQSU8AYt/XGZ8t/455TC+D
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr19987769c88.1.1798554275323;
-        Tue, 29 Dec 2026 06:24:35 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm80935728c88.2.2026.12.29.06.24.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:24:34 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Tue, 29 Dec 2026 22:24:10 +0800
-Subject: [PATCH] usb: xhci-mtk: re-enable host on suspend failure
+	id 1xiYhq-000000046im-3O2y;
+	Tue, 29 Dec 2026 15:01:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D5EF0601C4;
+	Tue, 29 Dec 2026 15:01:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D071F000D9;
+	Tue, 29 Dec 2026 15:01:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798556501;
+	bh=pflQeUlh+IUE0vDw10gDdNKYAo1mNQ0DCDkMkDTSy9A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XQ/Ln+5GZ/Jl7qBzJmuFNydYj36JKg3bR5NJnu9/47KYRmRsPNHULC0iqCP5bMPDU
+	 yYZbCcgh6ubxJZedPWccC6VAqJtygDhz98If667mCc3tqgNIkzaiZ6Ujco3872qg/H
+	 UJzrDa+N5F+KUkWcP9rsJRT7igCDokJbwJIvcyN3UqsOGRSiCBIAimvu2pQj3f289a
+	 K9fiP2ARvs3TIdNh7P7u0gbkfuI/JrLhoLOR72tRcSUoGmDedQbLX5b8gRaCqimpDK
+	 x1vHoj4F7O244nzbwz38F70jvinZV061ZD9iAiUzHq5KB6Il9FxKqIuqKoaqrrT6FX
+	 9k3u37m0MZjog==
+Subject: Re: [PATCH net v2] net: airoha: ppe: program egress MTU across all
+ PPE instances
+From: netdev-bot+sashiko@kernel.org
+To: yyh94306@gmail.com
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ netdev@vger.kernel.org
+Date: Tue, 29 Dec 2026 15:01:40 +0000
+Message-ID: <179855650062.2435140.14742509127337404569@kernel.org>
+In-Reply-To: <20261227180136.75068-1-yyh94306@gmail.com>
+References: <20261227180136.75068-1-yyh94306@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-b4-xhci-mtk-rollback-port-power-v1-1-5e2dd1d8af9b@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAInCM2sC/yXNQQ6CMBCF4auQWTuJTImNXsW4aMsgI0jJtCgJ4
- e5W3bzk2/xvg8QqnOBSbaD8kiRxKqgPFYTeTXdGaYuBjnSqiQh9g2sfBJ95QI3j6F0YcI6ay7x
- ZsTG2tfZsvHEdlMqs3Mn6e7je/k6Lf3DI3yzs+wcRvMupgwAAAA==
-X-Change-ID: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Mathias Nyman <mathias.nyman@intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-X-Mailer: b4 0.16.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_062436_702816_7A5E0343 
-X-CRM114-Status: GOOD (  11.41  )
-X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,57 +69,126 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If xhci_mtk_host_disable() fails, it returns an error without unwinding
-the host controller and port power-down. Because xhci_mtk_suspend()
-aborts on that error, the PM core skips xhci_mtk_resume() and leaves
-them powered down, causing subsequent xHCI commands to time out and
-attached USB devices to be lost.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Explicitly call xhci_mtk_host_enable() in the suspend error path to
-restore the host state before restarting root-hub polling, and skip
-restarting polling if re-enabling fails.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Fixes: 82dad9fb68fb ("usb: xhci-mtk: check return value in suspend/resume hooks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fei Shao <fshao@chromium.org>
----
- drivers/usb/host/xhci-mtk.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 45ec1e98c287..37a19c4a4a8f 100644
---- a/drivers/usb/host/xhci-mtk.c
-+++ b/drivers/usb/host/xhci-mtk.c
-@@ -763,13 +763,15 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
- 
- 	ret = xhci_mtk_host_disable(mtk);
- 	if (ret)
--		goto restart_poll_rh;
-+		goto enable_host;
- 
- 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
- 	usb_wakeup_set(mtk, true);
- 	return 0;
- 
--restart_poll_rh:
-+enable_host:
-+	if (xhci_mtk_host_enable(mtk))
-+		return ret;
- 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
- 	if (shared_hcd) {
- 		set_bit(HCD_FLAG_POLL_RH, &shared_hcd->flags);
+New issues:
+- [High] The fix leaves the GDM2 egress MTU slot unprogrammed when GDM3
+  or GDM4 is the WAN port through the GDM2 loopback.
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
+--
 
+net: airoha: ppe: program egress MTU across all PPE instances
+
+This commit makes airoha_ppe_set_xmit_frame_size() program the egress port MTU
+on every PPE instance instead of only the one selected by the LAN/WAN role of
+the calling netdevice. It also adds a spinlock to serialize the REG_PPE_MTU
+updates, and reads sibling MTUs with READ_ONCE().
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+> index e1f7a90ec5607..b50f1608379cd 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+
+[ ... ]
+
+> @@ -116,15 +120,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+>  
+>  		netdev = netdev_from_priv(d);
+>  		if (netif_running(netdev))
+> -			len = max_t(u32, len, netdev->mtu);
+> +			len = max_t(u32, len, READ_ONCE(netdev->mtu));
+>  	}
+>  	len += VLAN_ETH_HLEN;
+>  
+> -	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+> +	/* Each ingress PPE checks the MTU of the egress port. */
+>  	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> -		      FP_EGRESS_MTU_MASK(index),
+> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +	for (i = 0; i < eth->soc->num_ppe; i++)
+> +		airoha_fe_rmw(eth, REG_PPE_MTU(i, index),
+> +			      FP_EGRESS_MTU_MASK(index),
+> +			      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+
+[Severity: High]
+Is the GDM2 egress MTU slot still left unprogrammed when GDM3 or GDM4 is the
+WAN port through the GDM2 loopback?
+
+In that mode, non-DSA flows towards the WAN netdevice are bound to PSE port 2
+rather than to the port id of the netdevice:
+
+drivers/net/ethernet/airoha/airoha_ppe.c:airoha_ppe_foe_entry_prepare() {
+    ...
+	if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
+		pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
+					 : port->id;
+	else
+		pse_port = 2; /* uplink relies on GDM2
+			       * loopback
+			       */
+    ...
+}
+
+airoha_ppe_set_xmit_frame_size() is the only place writing REG_PPE_MTU, and
+it derives the slot from port->id alone: 3 for GDM3 and 7 for GDM4.
+
+If GDM2 has no netdevice, airoha_ppe_hw_init() skips it, so nothing appears to
+write slot 2 on any PPE. airoha_enable_gdm2_loopback() sets the GDM2 cpu port
+on every PPE, but not the matching MTU slot:
+
+drivers/net/ethernet/airoha/airoha_eth.c:airoha_enable_gdm2_loopback() {
+    ...
+	for (i = 0; i < eth->soc->num_ppe; i++)
+		airoha_ppe_set_cpu_port(dev, i, AIROHA_GDM2_IDX);
+    ...
+}
+
+This looks like the default setup on such boards, since airoha_dev_init()
+marks the first GDM3/GDM4 device as WAN when no other WAN device exists, and
+then enables the loopback.
+
+If each ingress PPE checks the MTU of the egress port, as the new comment
+says, would offloaded LAN-to-WAN traffic there hit a zero slot 2 and fail
+with EXCEED_MTU, as described in the commit message for slot 7?
+
+Before a7c6debfec17, airoha_ppe_hw_init() wrote AIROHA_MAX_MTU to all of the
+slots on every PPE, so slot 2 was covered.
+
+Two hardware details are not clear from the driver code:
+
+- airoha_dev_set_xmit_frame_size() also programs REG_WAN_MTU0 for WAN
+  devices. Does that replace the per-port slot check for this traffic?
+
+- With flow stats enabled on EN7581, the PSE port in the FOE entry is
+  rewritten to 6 and the original port is saved in the meter field. Which
+  slot is checked in that case?
+
+Could this be confirmed on hardware with GDM3 or GDM4 as WAN? If slot 2 is
+checked, would it make sense to also program the AIROHA_GDM2_IDX slot on all
+PPEs with the WAN device's frame size while the loopback is active?
+
+> +
+> +	spin_unlock(&ppe_mtu_lock);
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227180136.75068-1-yyh94306%40gmail.com
 
