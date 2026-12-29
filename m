@@ -2,105 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38784606A31F
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 23:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A125606A31F
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 23:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sP9QsCpG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeNLR1RH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWbOTEC5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmP1jRgf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:MIME-Version:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=; b=sP9QsCpGaEguz15r1lkt89Vs7G
-	uCXZFZjCzzOnf0Q+feeH4loBtnH2fGp9BU0KBbIJlhgyONHQ7E15pmfBz0+/kRROlv0LFpQfhpvyG
-	rlZd/SHFPQoCUOj6VZSC3L0kv+IRB7m9VX7z1YI4dkJ/Y/qUE+M+s5JAD0AnR6qngK1A7Cl6lSEaa
-	9NtxedX2K82pXPYpEFrn6RrcmD3x02LfJ+EsCDetaFuiruAhEQEIBkDcKJLtlxPuLY0VudP9r2t4j
-	clRrcp9IVFyNBBnoPZLh8y9Y9NZa7wgGOtGpNOXLywf+q4+T+8rPWp0+WfWYfeWoNBQxYzCRMkPFA
-	HQrxgdgA==;
+	bh=fotnwohOeVCo3+6DIV0WXyQdD0ly7FIWYwFsFaFzGgA=; b=uWbOTEC5Wv+tK7yb5RNfLnMyP8
+	vxfJnNa6wopN2dR4BXKUCLPtj8YgW6o+qu40XX8+woslAaQwaaCxGIVX379vz+3GRReAr8RjlkVuk
+	nYrlSQmHVE5B3vpz1JeljAnPB2oGYescxC532XIMf7kdA6ROyZF8wRGZhfRR9xhhAc902I7g/Vk+Y
+	Q3sYab0QRTKfiMR0C3h3voOKKQ26vbjBhbIQvE/DOnaHeoOz4iyqiPFcn3SuFzN9hyPkBBMVqgjKR
+	lsgCT3w8a0mBdsND0WhmDngI/3dIrnjN5QzsXJfynAO9UNzwf1XfdCIRAW/chlN6K8Gd82Q25vMYs
+	n/XaHbcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigPe-00000004kdi-3vxN;
-	Tue, 29 Dec 2026 23:15:26 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xignR-00000004nfT-2kvW;
+	Tue, 29 Dec 2026 23:40:01 +0000
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigPU-00000004kYu-476y;
-	Tue, 29 Dec 2026 23:15:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 267D46022F;
-	Tue, 29 Dec 2026 23:15:16 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798586115;
-	b=X81QbOiWhb39TivG0IUq+LrQ8M1gBuAn6iPhzvNOk/bIgGHua7onJJKZJVOYK/PN41Qv
-	 qkk3vXMlfQGfV5mj90R5J/uqKq3P7Ix+TdDAfu3Z9uMDrTbq03SxV8UC2W5vIcLqfQzyZ
-	 q8BdL3Y9EkzkRrPPY6AZUW7GoP2ayvJVwFxFvu1kI5dg55CrqZXTfmlIMMK8w3ctzsddI
-	 nFN/BTJfcSzavoGMT041C3/YNrZH7PZUaDCmkN1ism0t6w2H8BwBL0Jfazf13HeMQPiiP
-	 vrKkt5VGu3A2lDRe7EBwyU4Fc7Oe0WOWdMl/RqBta2b2Q+2p0I/xCYTe+BLVrJG1D6Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798586115;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=;
-	b=H/JaoypKJ3bHc/LbO41DBm0c+7rWFhlcTEgykFTnCIiPMYidJYnsfV2REaAOGHlR4kyr
-	 2sksMMilA5wPY6Hjnz64munOnzINH+WIq8vWi9HCIMVKgp2qkf1aTmvTWESVqGI1KByTg
-	 SYNcRTW82Ow6PMgbmGvcEblEdgLuE2S5fNXtONuedsNx+2c5pjVngBrUsn1gFmGwkZt/o
-	 JsPLItEHeToIU/MAVbIyuNiPvOdhtVGwWloHQDh4g+EFB+r7aEPEbAbK55+CROTfosKN2
-	 X7sTdTiCxLXlViqf2qMrMdJoczxjWx1fxm0GIbvGzQJb60Ef6GbHv45JvJt6cUmIB6w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7BCB71F000DD;
-	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798586115;
-	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DeNLR1RHtpblKekh8r7CT/xG2y2actAH90H0h4jJ4JgL6P4IfSAhorKNBRKWbHXT/
-	 RNU7RiHMt+Pnz39VUrmk8s+UBrjBPPvkdWLYZFg7VcEv2aMWk0HIVGQtwFF4m/o0/C
-	 zQZ9VKXAhUDCE1BY4Suh0DD+lcHNY5XpkD7G71yeKZDiUJtMWs31zH3k5Llybp6Bmu
-	 QwoN0RcXblVDnUCSuIvyqIzS9gfa7KEYuY53jn7CU1AidfjFgvhGsQibUafMNia2tb
-	 7OmPAKkfnt5QwTHyNIRYSA/JBI2P97NcDxv+CFyAZ3DAEbpnK6oRuH8hH5Zo/vjcyq
-	 tT53rPJXOaU6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08C3E58910;
-	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
-From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Wed, 30 Dec 2026 10:14:38 +1100
-Subject: [PATCH 2/2] mailbox: mtk-gpueb: request IRQ with IRQF_NO_SUSPEND
+	id 1xignP-00000004neX-1Bi1
+	for linux-mediatek@lists.infradead.org;
+	Tue, 29 Dec 2026 23:40:00 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f596345d15so33830145ad.1
+        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 15:39:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798587598; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UUZ8n8sdgz1DOnZGA72Mt6S58/Zkfij9E14ZWO8WP44GJ//OeHyWY3exwW639SzK0U
+         X8IeD1zU39c9NXjJC3FDxLxIte0McSkry3YKGPFmLvy/8J5BMlwAvMAzjW9rC6xoN93B
+         8VaZbMvJYns/Z066/N5hqJlaOZqaz+JmYxaKqnc0nFr9qcNGLFz9Ubm6obPKLGp4TFd1
+         3UM0m30eKaNnJhL0nA3O0zjsQe+GnBTmT6pNgl0Dun1aAislCunQz/Vr3xJmg1mFPzVa
+         fQRK/cYP1oxQNJhmB3eYZ0HroXPJRJmAmHlMYTO5fL5bLozdSLTb8ps+TWg9os9R8DLz
+         U3KA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=fotnwohOeVCo3+6DIV0WXyQdD0ly7FIWYwFsFaFzGgA=;
+        fh=jbkhiMAtjCrBCa9hCUXKdREaEru4udZ2OBWw5ZC5RPI=;
+        b=TnDZUgxMp0NG0+8+RhbKGUSgjqzrvVERUNA7sa9yKftZGUAZiIw+je108TQO7uoU5c
+         lhc26rpyX5Lv3b7Lz9aroymp6dwoKClnkfo//oHFJui6HKWht+Q+Nl/9vYHEuxK1bHRt
+         +Xc4Nh2EPtrxB/F7jZUs26czelxccGGVoOdqPnN65LuUfAtYf1epU0O8QchuYII3lD9R
+         AFyOkJ7Xb6XEmlHpnbzn469qKm76ZoGUffa/crcz/JdBuL6i1ArtQ0LAlcFuccrykR99
+         LR9wkfxzejoZt9vgC6TbCh5VxHedrTRfMztCA5wNltXqNyG5zk0VH0XKG0T8fB6Gb7FP
+         s80A==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798587598; x=1799192398; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fotnwohOeVCo3+6DIV0WXyQdD0ly7FIWYwFsFaFzGgA=;
+        b=DmP1jRgf6xVrZMY1rIV1nxK8MD/UpWTzxxWHR+p/aV00MVLF5x2oOXN6fhB3NvYan7
+         vmbRYUY/+hQAmA39cH/8lZYdDKXVfwAZnNWza9I00t9eTuGAS2tu1zdMMnSMA4LooUoE
+         qjKHFbZtkAcKkDCLiwRutML86yRwm6Uz46VH+uwM9IpTGn6oK7bDcNgKKNW4x/OTqg7r
+         52jBzVM9Q8eJWWCDkQt1t9Auuw+L6A+k0lrhB2F5a2AJJvafmvxpaGAD8XvNNMK317NV
+         oVNBNB9X6Is9Srh6rQ2eJbZeMgIZkUaXvTpxfiBYT2KRYNYSaKaBTkkEutgdVxvoXNGF
+         YJyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798587598; x=1799192398;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fotnwohOeVCo3+6DIV0WXyQdD0ly7FIWYwFsFaFzGgA=;
+        b=ZK2pPhgXav9hrkDqjZX0OmNB8lRHUlHPSIlGim4wsqAMMi66saaq0mwdal//rfFXpX
+         vnYag06St5P1I9d4QO0BZuG0k7bTuJ1ojxNWyP611lgtq0kIjyNpnNCcgRSRLNlp3NVQ
+         nl6HvCu4J/GDXhinFWqXlMpYe2EMlzCKV42zHk+oFnvDA7GhmRZ4RlpDu9ZsNy5xnQQO
+         AeK3OY+C09r/DfOIQcoXswNPoOqGgNCMg6IAPif+hOQYd68qvV0gRd7/RBk+nA0wMND1
+         snV2vnEsDypDMbHfd8vDyL0EnUwblDy6AJxJaZpFh4K9k5bHvcuocIacOh9g9Dd8VXO7
+         S0QQ==
+X-Gm-Message-State: AB4q+uG6BlQdaIu+mz51YHBslRgUxwclyrJk1XmTNsRf45WNcxUyvKp0
+	85qZyZ0nieZoO/1b1SsLLnD7YYsdwp0Awn0Rp+Y2JPzUt978clI5fMWLHWtEW91aacRMlMcRaue
+	f95VIQINmeWXk0mP3lgIb7UgdLVrR/oE=
+X-Gm-Gg: AZFdTZcAZ7+7IXtlRea1Sf+hJNEsJl+/4YdRAQ6GT5ONwzWe7VerrYeu7GU9vSUw8nL
+	tiCIMZDwR/xWfGhgbPdoAP4NqJJkmgiy4vrkk7vBB94vkAFJWwvBa6kJygEpSZfuW6Osi5utpKG
+	amjT+kByoHPsXwpsg22v4yRlKxMo+T9yYZzh2IMcxyMLM/stS6Ztro7sY/bBJGjs9wdXZRa+C7s
+	a5Mn4r+Vy19dEcO3aVujMKFGRWBZqhcVzOEGdHEgFBqJJL4npTfswZqnMkFWlayWSYq27Twb7Xf
+	uTPph1Ge/zMI0xi5UADLe4jB0GWmGdDxewb6KmrxWs6a6dd6rCtXhd+tKPaNRnaXXPFFhBmq+qi
+	qaYkiOuovzRJTBvGXYIFOHq7J41ArH4uaAH/iD/ujDjiV1XPj/g/LlfzmPPswk4E9RoZUcsBwfi
+	R/E9rp4tsQvLkwiuKUuKdxAKABV485sFMOmzv3LGp45ou6M41vbFI8znKgulozVWQk7rTpOXcCd
+	pMkHPmaIA9jTSk=
+X-Received: by 2002:a17:902:ea06:b0:2f7:192a:2265 with SMTP id
+ d9443c01a7336-2f77232b582mr220165425ad.45.1798587597878; Tue, 29 Dec 2026
+ 15:39:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-2-e451d8ded5b2@retsim.com>
-References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
-In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Venkat Yadlapati <venkat.yadlapati@gmail.com>, 
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=3116;
- i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=5kh5Qd1/OkHRwm1DDKLHi0a4Z07cU5rnkGOeiGnaPD8=;
- b=3L+bwhzLS7AIfOAYcyHocuI/sWwTJl/nbizARcgA25GNHdVW25KJos74MhOJk7w9xOp1g0/05
- apePnhKzTBiC/pBrj7aKKFXomSvIzemBJdmd81fdSSt4zjXChwlDFiI
-X-Developer-Key: i=lewis@retsim.com; a=ed25519;
- pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
-X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
- auth_id=2048
-X-Original-From: Lewis Lakerink <lewis@retsim.com>
-Content-Transfer-Encoding: 7bit
+From: =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>
+Date: Wed, 30 Dec 2026 00:39:46 +0100
+X-Gm-Features: Aa3M54ovyX-WiiWeU2uqtkrLgxkUalgctSMWePds-6ihFKYIOlHxZG_R1K8QsUo
+Message-ID: <CAC8rN+BQkHogPiaqQcGFa5ZAj8_bCoqEos4ePXFbKgzhkyekrQ@mail.gmail.com>
+Subject: mtk_ppe: MAP-T on MT7986 binds but returns frames to the CPU
+To: lorenzo@kernel.org, nbd@nbd.name, sean.wang@mediatek.com
+Cc: linux-mediatek@lists.infradead.org, Daniel Golle <daniel@makrotopia.org>, 
+	netdev@vger.kernel.org, simonebortolin@hack-gpon.org, 
+	Federico Cappon <dududede371@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_153959_329592_1E40CAB8 
+X-CRM114-Status: GOOD (  15.39  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,83 +116,79 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: lewis@retsim.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lewis Lakerink <lewis@retsim.com>
+Hi Felix, Lorenzo, Sean,
 
-mtk-mfg-pmdomain registers a generic_pm_domain whose power_off() and
-power_on() callbacks send synchronous GPUEB IPIs and wait up to 500 ms
-for an RX IRQ reply.
+I'm experimenting with MAP-T offload on an MT7986A (NETSYS v2, Zyxel
+EX5601-T0, OpenWrt main, Linux 6.18). Translation currently runs in
+software: the MAP-T rule is applied by the out-of-tree nat46 module
+(OpenWrt map.sh) together with netfilter. Mainline already offloads PPPoE
+through the flowtable: the PPPoE device reports its session via
+DEV_PATH_PPPOE and mtk_ppe adds the encapsulation to the entry. I'd like
+to see whether the same approach could work for a translating device, so
+I'm writing PPE entries by hand with a debugfs injector built on the
+existing mtk_foe_entry_* helpers. The goal is to find out what the
+hardware can do before proposing anything upstream.
 
-During system suspend, genpd_prepare() increments genpd->prepared_count,
-which prevents runtime genpd_power_off() from powering down an active
-domain and defers power_off() to genpd_suspend_noirq(), after
-suspend_device_irqs() has disabled regular device IRQs. On resume,
-genpd_resume_noirq() calls power_on() before resume_device_irqs().
+The MT7986A datasheet (BPI-R3 version, v1.15, 2022-05-29, section 1.3)
+lists the PPE features as "IPv4 NAP/NAPT, IPv6 Routing and Tunnel IP
+(DS-Lite, 6RD, MAPE/T)", followed by the note "PPE features mentioned
+above require software porting to function." The main features table in
+section 1.4 doesn't list MAP at all. So I'm not sure whether MAP-T is
+supported in hardware on this revision and only needs driver work, or
+whether it's not fully implemented. That's the question I'd like to
+clear up before going further.
 
-Because mtk_gpueb_mbox_startup() requests the mailbox IRQ without
-IRQF_NO_SUSPEND, the IRQ is masked during noirq suspend and resume.
-mtk_mfg_power_control(mfg, false) then times out inside noirq suspend
-and leaves the GPUEB mailbox wedged across resume:
+So far, MAP-E (type 9) works, including NAPT of the inner tuple. With
+PPE_FLOW_CFG bit 11 set, DS-Lite (type 3) and 6RD (type 7) entries
+translate instead of encapsulating, 4->6 and 6->4 respectively, with
+valid checksums. However, both write the TTL/hop limit as a constant
+taken from the entry instead of decrementing it per packet.
+With type 3 I also saw the traffic class cleared, an IPv4 UDP checksum
+of zero passed on as an IPv6 checksum of zero, and a 1501-byte IPv6
+packet sent out on a 1500-byte link.
 
-  PM: late suspend of devices complete after 4.821 msecs
-  mtk-mfg-pmdomain 4b09fd00.performance-controller: power_control failed: -ETIMEDOUT
-  PM: noirq suspend of devices complete after 602.521 msecs
-  ...
-  PM: suspend exit
-  mtk-mfg-pmdomain 4b09fd00.performance-controller: Cannot send sleep command: -ETIME
-  mtk-mfg-pmdomain 4b09fd00.performance-controller: eb_off failed: -ETIME
-  mtk-mfg-pmdomain 4b09fd00.performance-controller: Failed to set OPP 51: -ETIMEDOUT
-  panthor 48000000.gpu: [drm] *ERROR* Soft reset timeout
-  ...
-  mtk-gpueb-mbox 4b09fd80.mailbox: Try increasing MBOX_TX_QUEUE_LEN
-  mtk-mfg-pmdomain 4b09fd00.performance-controller: Cannot send GPUFreq IPI command: -ENOBUFS
+MAP-T (type 8) is the problem. With the same entry as the working type 9
+one, changing only the type, the entry binds and the key matches. The
+info words are:
 
-Request the IRQ with IRQF_NO_SUSPEND so GPUEB mailbox replies keep
-working through noirq suspend and resume. Although IRQF_SHARED is set,
-the hardware IRQ (GIC_SPI 608 on MT8196) is dedicated to this mailbox
-controller and only shared internally across channels opened in
-mtk_gpueb_mbox_startup(), so every action on the line passes
-IRQF_NO_SUSPEND (matching drivers/mailbox/mailbox-th1520.c and
-drivers/mailbox/imx-mailbox.c).
+  type 9 (works): ib1=3D64d0004f  ib2=3D00f08501
+  type 8:              ib1=3D64500146 ib2=3D00f08501
 
-Tested on a Lenovo Chromebook Plus 14 (google,navi-sku5, MT8196)
-running v7.4 with the cabochon/linux rauru-7.3 patches and local
-mtk-mfg-pmdomain GHPM/clock fixes: 16/16 s2idle cycles passed with no
-mailbox or panthor errors.
+But the MIB stays at zero, and every matching packet comes back to the
+CPU with RX reason 0x16 (MTK_PPE_CPU_REASON_HIT_BIND_FORCE_CPU), as the
+original LAN frame. The MTK tag has already been removed when the frame
+reaches the driver, and there's no DSA metadata in the descriptor, so
+tag_mtk reads 0x0800 as the tag and drops the frame. I tried bits 21 and
+22 separately and together, with and without bit 11, GLO_CFG.SP_CMP_EN,
+and different ib1.sp and destination port values. The result was the
+same in every case, except that bit 21 alone causes the entry to be
+ignored.
 
-Fixes: dbca0eabb821 ("mailbox: add MediaTek GPUEB IPI mailbox")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lewis Lakerink <lewis@retsim.com>
----
- drivers/mailbox/mtk-gpueb-mailbox.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Questions:
 
-diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-index 6640ae33bc..c445bcbac7 100644
---- a/drivers/mailbox/mtk-gpueb-mailbox.c
-+++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-@@ -164,7 +164,8 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
- 	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
- 
- 	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
--					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
-+					mtk_gpueb_mbox_thread,
-+					IRQF_SHARED | IRQF_ONESHOT | IRQF_NO_SUSPEND,
- 					ch->full_name, ch);
- 	if (ret) {
- 		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
+1. Is the type 8 layout on NETSYS v2 different from type 9 beyond the
+   type field, for example in ib2, the L2 block, or extra words for the
+   IPv6 addresses?
+2. Does a bound type 8 flow need any configuration outside the entry,
+   such as a global register or a BMR/DMR table, that would stop it from
+   being forced to the CPU?
+3. On NETSYS v2, is per-packet hop limit decrement and traffic class copy
+   possible for the DS-Lite, 6RD or MAP types, or is that only supported
+   on NETSYS v3?
+4. If the hardware supports MAP-T, would a new DEV_PATH_* type for a
+   translating device be an acceptable way to hand the translation to
+   mtk_ppe, or is there a different model you'd prefer?
 
--- 
-2.53.0.697.g625c4fb2daa
+I can share the injector patch and the captures if that helps.
 
-
+Thanks,
+Nicol=C3=B2
 
