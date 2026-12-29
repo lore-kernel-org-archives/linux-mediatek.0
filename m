@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B91606A682
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 16:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E27C606A335
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 16:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pdCgHNFP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNmtfeir
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OpG7kERi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlulKp7H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=; b=pdCgHNFPNWLYnP7yqH9DMyXdMb
-	UsdtVcIzRadaE+MotWBjTnlR//OXcj/C4YcUFGcrB3q5ljvUfDBR53bOIfoHvs13kTlUMGjj4ilZ4
-	qmEFJfIorzc/LxTaBWgkladO760Z6zsVIhWI64vzmqwuN37Y4fS5r2t7cTfdIPI0uJKohjCg5LqoZ
-	/9l4R7d1pYtbIK5Og+NSGLB2nXagBdQMt7+oNDl3KeG2uGQ/ztS8se/GmpMCKKVcTKUGE7h4/vcW1
-	ntDnjMNjfGpXmz4p9tc9WoShrbMYRA1ukVUClr5z6ng1ok61C8CS73w0ZCpqgJbIQ46K/eX3TrMo9
-	RVu3O1NA==;
+	bh=uukmoNA7zIK6211urwqu+5SlOUiEGPaZ4dwsXycy3Bw=; b=OpG7kERi7YHMpcpljAWpsqNrhY
+	n0AIyMvVMQ+3Xz6OctNQABJKHjoe4GPudXa0Lo6KWN8NimXf4+CvlJDd11HAbNpi6k4pueMTlM8UC
+	bfPeM79r0Uzx622RrXQTMt0YoPrE/qj2gbILUcbrxyvtSd4obsp/Tg+YOFxBCNxhsL9kgAHwwgcLv
+	MEBb45yynEL0SvJyRNBnteTtZU1nmIXd5MK6Y+gWdF8STLRCInUz9byqb4eaRvFNuToUfNqb6jfIH
+	U8coW280Sf9E9qTDKAuvfYpezQHtgK7oMJ9pR/7kjPlv4Iq5PhFlmEHv7+tvJe05426fdNJPcB6Vk
+	vyi/nHsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZrD-00000004Dow-0Fu9;
+	id 1xiZrD-00000004DqQ-2nnq;
 	Tue, 29 Dec 2026 16:15:27 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZqj-00000004DHg-1Kry;
+	id 1xiZqj-00000004DGx-20tj;
 	Tue, 29 Dec 2026 16:14:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5CB7D4186C;
+	by sea.source.kernel.org (Postfix) with ESMTP id E6C4B445EB;
 	Tue, 29 Dec 2026 16:14:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798560896;
-	b=Xynrl64+EkDG/CCaXa6bza27u9dUuFal0TJ0ivHg3VUU/OeC5YEryNhn+175C+LcU4Dd
-	 fIOpeQuTUI4CxAM7FL6KoEd7FxpnXR7RKXYcUStl+jFjNWvl//BNmnDUP/87aHXiz7plk
-	 TJWoHYzyQx0x/amg3M8McW4Zz7///StKOCMI7LJab6tPdIahj++rB2LE8dWSmMrSDKfpq
-	 QdHNjUFnPe0JPU1wIUViim6f8HQiExDZ3lCp4WmF2EikjhUHhhG1mDHFys0Qvcz+SECnu
-	 YSD7fFc4GzYiE7vWBcSeOaYqlaT+8ndmtKxAZePg00tl7R43szN8ExnbwTepCmo+A9g==
+	b=fsQPeOaQ8wTCCN6o7Ip7PU8qXVciVNGLXazia2/bq3xDY+BjkRxsOtZkEVECyZUCwUpj
+	 fMYNhWvZCcxovziYPo5GKR2uas/c3GOjAzbFCSO1AyzRUC55P6hWiM1KMhabBg3GssrK4
+	 zo3OEcRcTcS9VscKICoVN1W+avjOcqtDXKQM3Rmp1ebEvzs9Frsbvm+K7jttlKDD9OQ44
+	 xeRAhir9270BLcMT12I+Pc5ZTzY2P+OA32h9OwenjJUeuzMMfb7vlGMnhfCucr7FmsHMw
+	 AWxW4cf7eGub/pQArH0KJhNmngzdfDKrgaVo4xXw5h6TgO7Xdia9E6t5IxTb5tMXr8g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798560896;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=;
-	b=o/U0S1+G2lpnOx7Z8wLJhcatlpo4Thk+dnMuRt5AhMbUaJxjy8bbZnhEmPgMrjgGMBIU
-	 V+wiYTFQIujoG5NzcI9YvfnvL+HZXtIY+ZO54XMIzS5L8nzHEoxmZ5QY1lJHxoOruV5bg
-	 3qcEZSRMMFTrwfAToSYGznH5NkkvG9wTz0dHCj3sqW0G9jBa2vDHCmjgINVS+wvXyx12U
-	 ZkvS6wdc9c0Ut4fvzCOdrltqLoF91ZTNiYR25ZZKy6xyHnjeFem52Xe4OZXt3ydYdY22g
-	 RcZ1WNKra1MEbU8oqHJeG3OJa+u361e01q6Eg5YCbNOtfBRvUTsGUXz6CvwyMEpyWlA==
+	bh=uukmoNA7zIK6211urwqu+5SlOUiEGPaZ4dwsXycy3Bw=;
+	b=e+WmwGleiSuXe9zI+BKjhH2KCFkXyOvWCl2ZfJfiFq1QnTwF4L6W9uQXCc1gJX48qVRb
+	 TxopkgsvZ/0HMOrzL2vW+sM5rCCpIxBY9DQLz+5q2cQOBIrGVeNpiYn3OxdCEKr4Etn+d
+	 QqmzhnDMhMpYdP2YOhm8vk/mVBx01HVF4gL89t5i74v0CqgJs521ecYD7OC7m7/LKKOYH
+	 53ZLq+FhVgaqkX9E8p65v1N6ZIG0obJWB3AvdXgfaokVQbGQbCF7tGuwAai8K3IVfzqCM
+	 GaXiSOYdclC/ka6hcQCUG/PN2suGaw5Yj23+FEVNS9hxZwwV60z26RFXsQO41UE6ecQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ED9E61F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id A0A011F000DB;
 	Tue, 29 Dec 2026 16:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798560896;
-	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=;
+	bh=uukmoNA7zIK6211urwqu+5SlOUiEGPaZ4dwsXycy3Bw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TNmtfeirY5A9Ji86eOhqPN9/iTMzl/tfZA+5pR96BlFgMyXDQt2eRdJbBGC2uRYHX
-	 wVq0dXn+Rfkny5vB9sG6n4ThTaO3pIRdmkyQDtqgNQDKkn8HEV0UFnA2PFqJveJpU8
-	 AGowRtaeGa5YWNEMgHS1pVJX0ttRbO5t/R4nrPO3Xs2yvyh293QBb5jBW2660mPE95
-	 0myiad6swqupOIF5dvh6ZnOlENog89GJyo5oqrYKbyAaosdevRkHxccFiN28zjIdZc
-	 l9mMyoKeSJ60hIjGEvrtt07iP9m9hC0n07MQFa8YD+n2nAinu5r7Atr1AoJri/KtQZ
-	 EQgfKg8ubCMNw==
+	b=FlulKp7HFED7mDw0I52qWShE0HeUXVwK6eH8wqCHm+gH/6+hHjxXnttBG+gaOg2Y/
+	 keVmJY/x00SYhDBaZWDNTBJMMtiXdm47Gs5fxKGkJiw+78pGEUR1AQ8UbRdNXQPKq8
+	 R3+3GsRrYlvG39UdwSTwbkvb4MPF3yycRLnI9Td8+5rq40Am5cU553MjdbFIQI1UsI
+	 Pmkv8BqJEUv4W9S29MtQA3WYzUYWs71BvWIYfSuArRwvp3DhpIOtLD2KHuQ/Onjhzi
+	 E6z5jpffT9g1X2gbR4hJIBUWdgsnPVqdTz+AubtJdvJMM2WdzWxldSq28Dfoc/pSND
+	 LRjEv7wernhRg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 751455874C;
+	by lkml.kernel.org (Postfix) with ESMTP id 2E2DE58748;
 	Tue, 29 Dec 2026 16:14:54 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:14:33 +0200
-Subject: [PATCH v2 08/10] drm/msm/dp: guard subconnector setup on the
- connector type
+Date: Tue, 29 Dec 2026 18:14:32 +0200
+Subject: [PATCH v2 07/10] drm/msm/dp: use drm_display_info in mode_valid
+ callbacks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-drm-msm-bridge-connectors-v2-8-24c961ad07cc@oss.qualcomm.com>
+Message-Id: <20261229-drm-msm-bridge-connectors-v2-7-24c961ad07cc@oss.qualcomm.com>
 References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -113,16 +113,16 @@ Cc: Phong LE <ple@baylibre.com>, Francesco Dolcini <francesco@dolcini.it>,
  linux-arm-kernel@lists.infradead.org, platform-driver-x86@vger.kernel.org, 
  linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1699;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1740;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ydb96K5qOAKm/iocJNfv90rcoaifQzqLHthQ0F6qmfY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9x380L2owKVD5gu3UZQ/PPH/6IfdP+NKVpdY
- wTMI1r/EdaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPcdwAKCRCLPIo+Aiko
- 1dN/CACQhBZ6E+7QR8FCbxGVFp+ks5QDBtHVLLWOnfVZgLrGvlj57/r6V54tWTW4kFpNbXj3ni1
- sIcx1LSzvGdRZX+i4VmhEZNuoLmiuo955j6a9YwlaCW13WC8D2WnTVrhLzcNztBoYFkB1OP6H+/
- FocxearcNSvIgQMUZBRI0o2Eznjcw+yBbRuAR8f7+2efASoiN8GHJPR6WyLxVhUy3vZ0yr6zvKm
- bA9VNpcN+6Nu5KS6Xlf+wXaO49Bvij689EOETMh4f0xPmYe28NVpXg1fryYTsGtlCXietl0rvmu
- sfd3AxtfG03QE9AXvJBvhE+rlWK37DXvFycjcGZLgCfiSEP7
+ bh=W0o7X7T3WBjvH1+DqwJaQGOLM72exsKZ2kWvpRt10nk=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9x1/pclb8FBph+bkcuky1NCtHPPrXRYF96Dp
+ /mU9uefmU2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPcdQAKCRCLPIo+Aiko
+ 1YvEB/4h9Mlpbzaig5GXD81k8APTdiX/dKt7p5yFzejF13q5hwu2y1DqbliVnZpTJ0//cAaO+7T
+ mvJsF/KWhGYEEWiBtQkUuJZKcmTcrDnLvMnyB10hxeNdkPeaJf5KxiLOamSu2DGQhwWGDHVt9Ho
+ bpmt7Iht6nDrzgMlazKOlcRm6S/cIaEluJTD5W8z+rYnsr99K7Krt/TdezHD4Lvq6qYnyML5lQE
+ G4rL3Zl1ryPDnzj8CTZwj3wwqoBEPvrbV69u9e+wg5Hcv0bo6GNkt6mH2aAjwRZRBfHXcKfiLls
+ hJdtDq8zL4xd6HG2uksE2EL9b1MV0ctt6dqLoWoEqwFx72UR
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -150,43 +150,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The DP subconnector property is only attached to DisplayPort connectors,
-but the msm DP code updates it on every non-eDP output. Besides eDP,
-the DP controller can also drive an HDMI output through a DP-to-HDMI
-bridge. Such a sink is not eDP either, so the code updates a property
-its connector doesn't have.
-
-Key the DP subconnector updates off the connector type
-(DRM_MODE_CONNECTOR_DisplayPort) instead, matching the condition under
-which the property gets attached.
+The .mode_valid bridge callback is passed the sink's drm_display_info,
+and msm_dp_bridge_mode_valid() hands it on to msm_dp_display_mode_valid().
+The latter still reaches into the stored connector for the same
+information. Use the supplied info pointer and drop the now-pointless
+!dp->connector guard.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dp/dp_display.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index a24c8effb6ee..d81f1f847f41 100644
+index a43ed53a4f48..a24c8effb6ee 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -299,7 +299,7 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+@@ -793,7 +793,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
+ 	int link_pclk_khz;
+ 	bool is_yuv_420;
  
- 	msm_dp_link_process_request(dp->link);
+-	if (!dp || !mode_pclk_khz || !dp->connector) {
++	if (!dp || !mode_pclk_khz) {
+ 		DRM_ERROR("invalid params\n");
+ 		return MODE_ERROR;
+ 	}
+@@ -801,7 +801,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
+ 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
+ 	link_info = &msm_dp_display->panel->link_info;
  
--	if (!dp->msm_dp_display.is_edp)
-+	if (connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
- 		drm_dp_set_subconnector_property(connector,
- 						 connector_status_connected,
- 						 dp->panel->dpcd,
-@@ -498,7 +498,7 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	 * We don't need separate work for disconnect as
- 	 * connect/attention interrupts are disabled
- 	 */
--	if (!dp->msm_dp_display.is_edp)
-+	if (dp->msm_dp_display.connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
- 		drm_dp_set_subconnector_property(dp->msm_dp_display.connector,
- 						 connector_status_disconnected,
- 						 dp->panel->dpcd,
+-	is_yuv_420 = drm_mode_is_420_only(&dp->connector->display_info, mode);
++	is_yuv_420 = drm_mode_is_420_only(info, mode);
+ 
+ 	/*
+ 	 * YUV 420 is carried over DP by signalling the colorimetry through a
+@@ -818,7 +818,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
+ 	if (mode_pclk_khz > DP_MAX_PIXEL_CLK_KHZ)
+ 		return MODE_CLOCK_HIGH;
+ 
+-	mode_bpp = dp->connector->display_info.bpc * num_components;
++	mode_bpp = info->bpc * num_components;
+ 	if (!mode_bpp)
+ 		mode_bpp = default_bpp;
+ 
 
 -- 
 2.47.3
