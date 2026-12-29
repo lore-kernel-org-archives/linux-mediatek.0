@@ -2,154 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85AC606A31F
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 21:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362F8606A690
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 22:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JHrR0ENH;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=P/Efepkj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJv8qNnx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYiw7T0J
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=; b=JHrR0ENHdnvvEuWW2dptfIxNTo
-	4qEUueug1QGB3gD7Va9Db3k1U7XORR+RVLmgTdOUzHSuYGGX+3oIxf4kTfEUDWDSMLy1VCMYyOxsM
-	I9RXsBzw/faHoBJFuuZ5NvvqC5LLg+w89qDjy9U/vps/giHBuGyijddcJESQ4tE+fiuOkjkx8Olww
-	tPda97IxEPNLjMdAMJc0//n+v/8O216UOCBAAxNYRtKuG11eYzLwxKINXY97aRV7Zgrk0aEGNvZly
-	MwkR+1MzwSfamPoElvaUVujdmMHpr4HqhzkLdrGsjs3rzpkDCTUUFNsrNdvL3N0SUP34TSWasOrGt
-	mFw55EAg==;
+	bh=QUJBO/uGwjaatkdT3zonMk3mIXkSz6+v7DO7RB/ELOQ=; b=yJv8qNnxG3iKGHe727eIvY9ZJ/
+	9njoVleEqH+CgItuck5hq6XDg8y+iPn4rkxtYjDe2Qq6G5NTROANJSEs6ifs3xUVhjCwMHoav3hOC
+	Tily7KT14F5T7/85tR/Go6LSxuzXivnMpcwN6/pdJRinYpl02b5si5ic8QLE+NUWtzMN6+0e1riH7
+	FzvqImzbh3U6prREd+H7S260VCUqtNT/ggtlzLQb+auAYgILBnAxmTjFYQW2sVZasubpL0+hZApCd
+	23A8mJTqIwEi0i1jWLt1ZOZQ+nY3NRrSG299vJJHCBH8iGk1/4BePkXFdDDlrvUD5p+PbII6VRahE
+	YM0MVKgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xif6n-00000004fmy-0aZS;
-	Tue, 29 Dec 2026 21:51:53 +0000
-Received: from mail-francecentralazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d20a::3] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xig2o-00000004jWf-2jwc;
+	Tue, 29 Dec 2026 22:51:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xif6l-00000004fmP-01R6
+	id 1xig2n-00000004jWW-1gpu
 	for linux-mediatek@lists.infradead.org;
-	Tue, 29 Dec 2026 21:51:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c3Eibujx5yVqloHqOORoK8aDE2fsQZxnDo4ziDk1VT31zbC4wh2DsS0mMdNM8tbIsBMOYXa6V20dtgla4HxaDH9NfhG0PI+3qBOiEx/c/Moy3n4qbgI/TNr239KQ+Dxu/duLh42J4unLtRwupBc9u5rGVKQV4mSA4TKyROG38o4wMyCvGxZePj+aPyo08EgK6fgxyeB2lBSyfYxTAf71AFmtuQfeVqwHcbGuURBLSLCrTC69nNF0n6tErkA3IqRroZHB2II6GqFCYKYUWRm9V2jZKh/WL2VGeocK66XWWSScMJB9Pp7rNFwxJcQc2dZUV+uFnwNL0U7KxzhUEyo5WA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=;
- b=LudQi0Takg/sDxfV1tXx7tEu8OzKHLCFla9t36gzcLQju8p4ZnwKzTnTYoqZXDxeMrWm4Zg4iWNTe5EvyifLgQqKHBKYyKk3KH3ZUjocl17QzR6w5nklqAXJMi+u72UxwMXmu2kCsum1PGpR9n0uurGHNFkiCJZHCnC1A9/HAO/UpdHcNeQQzcnmN5E3IhmzOZ58zgsVGCkcrO5OFaYCAhvX9635KJLmkzDBuqLpNuN7b/HsO4STPPRq1HlKF0ypr6pWrQS06/lQJ6Q6q7kg0Oe7oxVveDtqRFwYBCS60yQVOBLvWmBPU2G5AtY3jG4dKcg5cyOBxy9/jnjmP0nVpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fJf1huLgn52unhCzI+qz295TNHZhcqcBXZa+QQ4Sw/I=;
- b=P/EfepkjS6IggeD0PiwA7QnvPomhxgdz6i7sqnKFMU7tqgKRhb9QhvXc/kXfsyDz4/6aAm/ExbZx53yI3uL7wIPCfzlx9AJAFxdlfptBtnQF1deDmy3PGRrleha7AV8ykR72TYTQ0y236UXjMpfFtn1srda5u8+WrQbZYTsfqy+KDGV34hUbSMlJG9szTd2t/yaKvtzJxDLg3NsYSMlpeOm+6jXlUOD1A2MqGtOF3JcOin+ifCGxMNMI3ImaZQARKUMmTdSGG4CxGyjmA3Up6Dq7/OA8I7EokIzg26AlbJ57bFzGcv4FR0LvCO7Xd0VuLsNLtokaB2geF991BGlC6g==
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com (2603:10a6:10:51b::12)
- by AS8PR02MB9718.eurprd02.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 21:51:45 +0000
-Received: from DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33]) by DU5PR02MB10474.eurprd02.prod.outlook.com
- ([fe80::e45b:8246:bc08:6e33%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 21:51:45 +0000
-Message-ID: <DU5PR02MB10474DB7D9D029BDA3E00BBA4D921A@DU5PR02MB10474.eurprd02.prod.outlook.com>
-Date: Tue, 29 Dec 2026 22:51:43 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] MT7925 Bluetooth WMT timeout on Framework Laptop 13
- Pro with firmware 20261126113256
-To: Dennis Soong <dso2ng@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-firmware@kernel.org,
- linux-mediatek@lists.infradead.org, chris.lu@mediatek.com,
- sean.wang@mediatek.com, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-References: <CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com>
-Content-Language: en-US
-From: Felipe Bustillo <felipebustillo@outlook.com>
-In-Reply-To: <CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA3P292CA0014.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:2c::15) To DU5PR02MB10474.eurprd02.prod.outlook.com
- (2603:10a6:10:51b::12)
-X-Microsoft-Original-Message-ID: <ab4e040f-ffaa-4571-98b8-8047e735919d@outlook.com>
+	Tue, 29 Dec 2026 22:51:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C4B1A43524;
+	Tue, 29 Dec 2026 22:51:48 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798584708;
+	b=dlYjr+dUvw0o2K8hEm+NQNvjU+Ci5HIml71V1VNSp+PK7+srZMUefo3mwJCAzFzzE4jW
+	 2c/5QOL6DAqonCtjwHZ2kRD17PCl6upShNLq25mA+NwLMryiK6vg9Z95Jp7FB29ILwMTv
+	 6fB2ZFkklsgkFStglvP94wEddH+WhCtVzKYSnJWULF4j474QGIOtEVGXa1iYKedGOmk9F
+	 KqcRUjrATd6slagKY38szLKBhohirFIVhVg1R8HBpU+YLhJPZZ12m/KySwtphkHO2gdNG
+	 Nj3RAQphxs/vTnQKeR2Rft7iuUtC/ugngLd39pnZm1yHGVzfo8xe/XN7HK4ZPhATnzw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798584708;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QUJBO/uGwjaatkdT3zonMk3mIXkSz6+v7DO7RB/ELOQ=;
+	b=zFuWQZCQwblZORvj/e5vUWOFm2f7gvwaLmJrLHoLMUSkiJkFjbkeUI67BfgEFYO3J4uM
+	 baQeec0RVDMtm7wBOHGEdrqVSCQCFvTmBxru+LSGR2sHwmUoYS5YpVV7MjHxa0YZuH+ts
+	 TcH91bockcoTKvXcbA+jWfnCHmjTiuk6pHCp/y30NgfA7UCA4rja8w77Pd5vEdJvv1Pxx
+	 bP2MEhtQ42+MKgfZFIDyYcuU7b/0vGI/nmWBWg+s2VK7iwKwRVq6PFqYmRFOj07H2lOoK
+	 wlZx9g076N1RbYgEGgwRdrRnrhOB5dIZO6et5wjBs7cus9f1V+LEAqJpVUpFjNXBLfg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B50E1F000D9;
+	Tue, 29 Dec 2026 22:51:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798584708;
+	bh=QUJBO/uGwjaatkdT3zonMk3mIXkSz6+v7DO7RB/ELOQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cYiw7T0JK3CpZfzeAlG3k3lEYhs6A6TwBB9x+WDFNuouGA1Q4r1wG2QnPt1AZq1Hi
+	 WssRMXps5SQWeD70BO5htRSWgw24y9UJ6gfrXas5AaN0bsM+CQQKcDFMre66/339tE
+	 /XEbOpwAbbtDuCJGJ/r79sI/WSS65qLc8ESPngW29P01MYlE6mlaV7e6qfNSjBrS5d
+	 ix3dyIroszX90xjRe/EjgC78aCWLyUfNj/gcwOMbDJkjWyV1k74/L6f4BOotLZVuXI
+	 AvtUiwkXep7DzkTWE1KLj86bkCdS+VJ/INyVkxZR+YVL6pBzmGED4ksidmKTn+BkEk
+	 asKNjHqNEI0yw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD260588F2;
+	Tue, 29 Dec 2026 22:51:47 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 23:51:46 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7996: keep the bitrate mask over a full
+ chip reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DU5PR02MB10474:EE_|AS8PR02MB9718:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4e26906e-4696-400a-b70b-5889604fa828
-request-id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Office365-Filtering-Correlation-Id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Exchange-SLBlob-MailProps: vuaKsetfIZn9IFDOZRHBr3PkJ6iE+FIkSyy/WKMyyEy5YJsHLnNVoEg79jrOCK9MYYiak4+/3i2SPhniuanBevl1iKVXANGX10DTxLOlKYTrEdDGfaMFsg5eEXN9sN8mEBxeftVKRJtMjstP3mDAmq8AKmUJ7WSgHIFS4nG4aHGZ62LFkdSJ9Ua9rxI8y/YVycUavDobFWC39S7gRRsSdtMSDQ0zPKiamMWMJZgHl6FeBrNwrl/HptY2SZrFgPYm6K05ZvPegMKKOoKVoYdqmssm5K/yGahmXnMR8FQ4wNm5V2OPRUjmPQgPCUsAB+YJfPMVC8rAw8jAc8leLmM/2HLabzlAGJsWpqF13Vm0UJl3vpMFXr3KK1ilyZ002RazHTji7p4GU2QFXgrR7ojNQG9jZMovwLoxosfVwiy7PfcD1ns11inboC/+VE9ArqlHSniv/K/3VOuluk9pFiRfTqfbUG0N1sxphFqCvK1+xRoH2vNaXzRml/86gCS07/QgknOXgPuuo7TK2/bdv9WgyQcKSxb9ocxCcp7ElNMq2RaEbFzPmD7RRAqulESfeuCAMz7TMm+ZrC0Ee/FTcUM51+iVXYq78HIQeLS/lzm7p9XovFm6UjGnFy0q6V0TerW3wonkdJGudUtqFPgXk/QgHjxvyw4cEDTOcy6BXk9YuEztoFJcwL6rF5FTqeql6Is7H7rGD8xZDsfa9YsUqwgsI+jni41sR0/No7Rcrx0+W3eV3fCf7/LfYPWvhREAsgWWv4ztt37gtK7TVi6q+mZT73UTgR0x4Htud+yc+4UdtXuEkdTpuR/rSo+kpX63aRMd
-X-Microsoft-Antispam: BCL:0;ARA:14566002|23021999003|15080799012|24021099003|25010399006|41001999006|8060799015|19110799012|5072599009|6090799003|51005399006|261223233016899003|40105399003|1602099012|440099028|3412199025|10035399007|4302099013;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?Vkp2YlcyQW1INlZvNTlad2QvVDZ0Z0lTUXpqV3NySzcxRjBwUXdZdGZ2a0xi?=
- =?utf-8?B?T1ZhYW50OUZ6WnR1ZUVRNVZ5OVJtdm8wS3R4UzNGajJBd0QxdHlubmxyWFNZ?=
- =?utf-8?B?ZElyOVZkS21SVmIxN0lwVzdUR2xUZDBRMmErelpESjQxVDVQVDdOSG9nNVF5?=
- =?utf-8?B?aXB3d3dpaUZsajhlUE1CSS84b3JwcEdneDE4OU9wTGFaaGw2dXRBdnJrdVB3?=
- =?utf-8?B?cHN2MlUyK3pCWVNrK3VTWFFqSjY1WnNvWUpXMVlacVQrUWlHM2xnUEcwUVBJ?=
- =?utf-8?B?QjFhRXVqSkJZTi80MU43Wks5QWNvaWFYTGZzY1FmdGlMcXlpTXZKbFhkclZ1?=
- =?utf-8?B?WUZFR1I4b2xub3JoTFRYbjcvWXVhd2VOOHBuVVNDUGJLZHRRalFHQk45UVJp?=
- =?utf-8?B?TGtDcjhwWHIyVEgzZzRRZzNmTW9adFhpb1ZlUklFTkhwWnRQTUhiR2t1SUFP?=
- =?utf-8?B?bThHbzhQRTZsZVNrK3d3VnQ2ZE9HQVlpeVI4R2lESS9xSXZoOWpSL3E0TS9p?=
- =?utf-8?B?YllRZ2k5VjVjYmJtSVFOV091Y3p5ZUlVVFJleG1JbGNaMVBwZ1IwWmR3Q2hi?=
- =?utf-8?B?aWJpWndQSm15VmhocEo3enlxS05IV0Y2UHR3Qit4WTYrdmd1S3V5ZUJtY1Q0?=
- =?utf-8?B?d2NJUldqN3h6S2c4eFpCL3MreXlGdzZmSFMrbkhJa2tpVEJEL2pKUWZqNHpE?=
- =?utf-8?B?bURoN09uTTRUcTBMN1FHZEdpQTdXQVBWYTJNZnk2K0U2ek5BRmpUVEdjeWRa?=
- =?utf-8?B?aW43U1BGSUNIMDFQVHlkQjFKOGpyczhrdEJZNENGdERzSlVwWjVwQkRQTkIy?=
- =?utf-8?B?S1ltdmhyNlhLTHNnak13MlBjVWRVWHlBMlB5OGV6R0dlZGxlQ3FjNXdLZUtV?=
- =?utf-8?B?UVVNVmtBYnR2VmlVZkpzOXRZZ1ltdVIxOGVTTUF4Rkh6cFlmSW5CTmlRYTRp?=
- =?utf-8?B?QUQwRFJGNXZ2dmRjM3E3Ym4yVERzVzhPc1BWRmw5Wm1RRTZJU1l2a3NTQ0Mr?=
- =?utf-8?B?RjdOYjBZOGZGK2VpbEY4WVQzeEZ5T3poT1hjUk9aTXJ5SFJ2d3pZS29mWWov?=
- =?utf-8?B?UDZTWEtzSkNHakcwRkZPeWdWVzhpMUs5S1dYMGc3YnhXZXF4b2lPSzhUclZG?=
- =?utf-8?B?SkpGTDdNSjIyMCt6S0ZBOGJlQW5LK0RaaDErM0NrWGk2R1lVc3hyc2JhcEIz?=
- =?utf-8?B?aWhRMzJTWWg3WlBoM2JwdkwzNEJ1MlE4aFN4ZHlxNTVqeG9QUUw4ZjNOZTJa?=
- =?utf-8?B?bmR1Mmcxc0Q1QW5TZE81QVV3V2Uya2NpbndER1oyaEpvN1paRm03UnFaTXoy?=
- =?utf-8?B?WkszUjM3ZTN0WWthTXRGaDl0QTBKakt2Rm0rc2xFWUdRMS9sY0FoWGtJM002?=
- =?utf-8?Q?qHdSSphjuN19H9ZbRtDGuP87BJZqVmDI=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MWQ0RDhrekExWkYvMjBGcTQwa1FEdzNLL2ZHZENhcStCek1NazYvY2NCdENP?=
- =?utf-8?B?NGtnSTVCQ3lkNU1qbDE5VUNqSWlxZm5zUFg5Q2wxUmNKMlFJM2RZNDErZm5F?=
- =?utf-8?B?d2doalJGNFlwL1JyR2JKZy84Y2xDZGEzSU91ZTdwYlpDR1JINGpWeDdjdFdn?=
- =?utf-8?B?d0FvTzA4WllRb0JNQTVod0J0UVZBSXlpSW1vR1FlUjJiK3BHVFRucVlkdk1L?=
- =?utf-8?B?ZXpoZldyTlNWQXpsVURBV1hxTVVUUFFlS2I3cDhFazBjenA5TWlaN1VJOG02?=
- =?utf-8?B?My9kaWU3Sk9iRWVRQ0QyNHR2aERoU0NQZjBSY1crRFFkUEE4QXZkYVdndkNz?=
- =?utf-8?B?N1krOFFLc2lNQ2ZzRk8xYkVlalFsTzRuZnVCRVBXNzE5NElQOG1wTXRybVFs?=
- =?utf-8?B?QzBPODUySGJpZXU4K1RYNHAzbks5VnkwSExZa1duQ1ZtZFFKUngzUkdkQ2hp?=
- =?utf-8?B?QW92czlMMXdZVXJKeDl1L0pLZ091ekVWSnZpNzBRZEdncmkxS1oxSHBoREpv?=
- =?utf-8?B?UVVCaU93bEt2SlROcHoydm1MZXNGbVBoWTB0V0hraGVrMlhOci83U21TN3dt?=
- =?utf-8?B?WTZEVWRHNXNRVE55c0Rzb2laK2dBS1BKTDlxQzVrZFVBaG9sMXhBc1BMQUpm?=
- =?utf-8?B?TndJTldxTVo1c2RDM1pRdUh2cnplb1A5TUtrN3plOEE1Z1V6Tno0LzJxU054?=
- =?utf-8?B?VmV0bzFSMEx6ajZsamZVa2FrNzMvV2pyalhpYkN1L2VQd29pV1l1OVN6MUFP?=
- =?utf-8?B?SEdTSkpsSWdoSGdaaHdLR1YwTkhZNkRJMFNxQ2xUMVhLdGtuUUtFSjA5OVV6?=
- =?utf-8?B?Vk94V2syNTc4c2tNbHpOWlJMODI5bjNqVEl3cWNPSDZQVnlVOVNzZDIwa3gv?=
- =?utf-8?B?a2lBWGFKcy9LT3o4ZmRiWStlV1NDTTh4QW1HZWxVMG5JRjkzdSsrWmdESzV6?=
- =?utf-8?B?cFVxU2lpZWxBZ25Xc00yaGMvOFFhNHAwYXhpa2tFLzRjcklMN0lKZXp4ZG5o?=
- =?utf-8?B?ZlprQ1FIU0g5UllJVjZYMnZ4bldJRUMxOEZTSzRaZmFLTEZIYzM5MkNrcWRQ?=
- =?utf-8?B?cnVDd2V5ZzZNWWx2S3pOWis2YWR2OWt1R2lPcTAxS3FsdkpEaVhld1VRRTky?=
- =?utf-8?B?L3BTNTNhbHhod0lwZTdSY2VXbFovaEJCSUFaMnhYeVhOWFlKL3JlcEtIUVhR?=
- =?utf-8?B?Q1VCM2VpN2RyV2g4WStZVFZ5YUtFR2Y2ZjJ6NTBzQlo2TXVBR0wzdlIrOW4r?=
- =?utf-8?B?U01NZXZMNWJvVmEvRzdTcnFBZnJLM1lpcVlNUzdpODcvSSs1WTJPMmg3c09p?=
- =?utf-8?B?TDZmcm5QdUY3c0x6bm5neFQwdlp2UEIzNlo4OFdBOVZYaDd6K0dVK3pjUFZN?=
- =?utf-8?B?WlhxdjFQVWtBZ2tBeU96aGZ4K0haSGNvUDRKZmZ0SXV4MEJxTG1hajFLQWxS?=
- =?utf-8?B?NTNJRmhnY1RoRVpTUUVRUnMzem1pYXhzWDZaeU0zOWZ3cVNYKytVVTVrRFRt?=
- =?utf-8?B?Qno3L2o5R2JTU1lTMkJHR0lpVXcySElwQkdqVVp6N2QvNzMxT05zWDZzdkxv?=
- =?utf-8?B?V2F2MWdPbVNxUEtTMDVqS1lTNExwTjZxc1lpZXFJcG5ROSs0emhIY2pWN1U0?=
- =?utf-8?B?S3dDL2ttc0laZllPNWJURWhYeVFGQnUwRUM2ZUtvRDJtbGJkQllUMEVCNnQ2?=
- =?utf-8?B?dVBjaTVBNkRrSVB4NUZYWWptYmQxUDVMdUpObHV0aDU1Qlk5clpKdlBsaElq?=
- =?utf-8?B?dk1UK3Q4Y1N2dVdUS0NlVkdkS3VyT2pQVlhXRmk0eDAvTUw1MC9Sb3VSOVRR?=
- =?utf-8?B?UjJ2eFpCakZRL0lmV0VrMW0vSE0yWXE0M1BFYUdPMS9mSFNhdUhxQmRocVB5?=
- =?utf-8?B?bThaLzRTZ281TlFab2ZQa2pXK08rTVUvWTFVcXlTMUpqMUE9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3acd4da6-3ec8-41f7-dd23-08df65f5ee58
-X-MS-Exchange-CrossTenant-AuthSource: DU5PR02MB10474.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 21:51:45.3079
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB9718
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_135151_084507_E8105D56 
-X-CRM114-Status: GOOD (  17.89  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-mt7996-bitrate-v1-1-2337ddb13625@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7WAaYTReRVwk6cSOYJRMFKH07
+ iZ1+R7v/wWUi7DCeVig8EdUnrnBuBsgzj7fGGVqDNZYGq11+KhH5wiD1OIrIxlDB2J7SslDG70
+ KJ/luhxdoLcH1b/Ud7hxr/+pd8MoYis9x7iqHab/V6/oDBRoRE5MAAAA=
+X-Change-ID: 20261229-mt7996-bitrate-600636e28ffa
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798584707; l=3488;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=L3MYFoGo5jsYxp6vfgo4j5ra0dQKf0hgYHxrS9FBoR0=;
+ b=5y8kkxu6X2kZR5xZX9FCj83I86XTNqbnFsPXKOJEPmFIBEOUPiWDCwOXA0dXwH2YAjrbMqo/1
+ XpruyeaXFLuAp+3UNTuJwH2H3+06v4cj8HtVgZ9AjIcD4+35D9Qk6J0
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,82 +111,98 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: achterin@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dennis,
+From: Christoph Krapp <achterin@gmail.com>
 
-Thanks for testing this. Keeping the WiFi firmware unchanged covers the 
-part I had not isolated in my report, where the package downgrade moved 
-both.
+After a full chip reset, mac80211 adds the interfaces again, but does not
+call set_bitrate_mask() again. The driver still has the mask, but
+mt7996_vif_link_add() overwrites it with the default. Rates set with
+"iw dev <interface> set bitrates" are lost, and nothing reports it.
 
-On the power cycle: boot 2 in my report was a full power-off with BT 
-firmware 20261126113256 still installed. The first initialisation failed 
-there too (-110), and the controller only came up after a USB reset. So 
-on my board a power cycle alone did not avoid the timeout.
+Set the default mask of the default link only when a new interface is
+added. mac80211 clears the driver data when it removes an interface, but
+not when it restarts the hardware, so the mvif pointer of the default link
+is only unset for a new interface.
 
-Since going back to the 20261124 MediaTek package I have had four boots 
-on the same kernel (7.3.11-arch1-2) with BT firmware 20261016233221. All 
-four initialised at the first attempt, with no WMT timeout.
+Fixes: 27015b6fbcca ("wifi: mt76: mt7996: enable full system reset support")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
+---
+I used an LLM (Claude) to find the bug, write the fix and run the test
+below on my router. I reviewed the patch and the results.
 
-Chris, Sean: is there any debug output or test build that would help you 
-here? I can test on this board.
+Tested on an ASUS RT-BE59 (MT7991AV, PCI ID 14c3:7992), using the mt76
+driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and mac80211,
+with small changes to make it build and load there, and changes to the
+thermal code from an earlier test.
 
-Regards,
-Felipe Bustillo
+TX rate to an HE client on 5 GHz (20 MHz), limited with
+"iw dev <interface> set bitrates he-mcs-5 1:3":
+
+                                 without the fix    with the fix
+  limit set                      86 Mbit/s, NSS 1   86 Mbit/s, NSS 1
+  client reconnected             86 Mbit/s, NSS 1   86 Mbit/s, NSS 1
+  full chip reset                287 Mbit/s, NSS 2  86 Mbit/s, NSS 1
+  limit removed                  287 Mbit/s, NSS 2  287 Mbit/s, NSS 2
+
+With the fix, a new interface still starts without a limit after 5 GHz was
+stopped and started. In 10 more resets with each driver, the limit was
+always lost without the fix and always kept with it.
+
+The driver sends at MCS 7 instead of the requested MCS 3, with and without
+this patch. openwrt/mt76 commit daf5542176ae changes how a single fixed
+rate is sent, and with that driver the client gets MCS 3.
+
+I did not test MLO. mt7915_add_interface() sets the default mask in the
+same way, so mt7915 looks affected as well. I left it unchanged because I
+have not tested it.
+---
+ drivers/net/wireless/mediatek/mt76/mt7996/main.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+index 27d9c3cea..4b53d34fd 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+@@ -496,7 +496,8 @@ int mt7996_vif_link_add(struct mt76_phy *mphy, struct ieee80211_vif *vif,
+ 	else
+ 		mlink->basic_rates_idx = MT7996_BASIC_RATES_TBL;
+ 
+-	mt7996_init_bitrate_mask(vif, link);
++	if (link != &mvif->deflink)
++		mt7996_init_bitrate_mask(vif, link);
+ 
+ 	mt7996_mcu_add_bss_info(phy, vif, link_conf, mlink, msta_link, true);
+ 	/* defer the first STA_REC of BMC entry to BSS_CHANGED_BSSID for STA
+@@ -715,6 +716,12 @@ static int mt7996_add_interface(struct ieee80211_hw *hw,
+ 		}
+ 	}
+ 
++	/* a hardware restart adds the interface again without a remove, and
++	 * mac80211 does not set the bitrate mask again
++	 */
++	if (!mvif->deflink.mt76.mvif)
++		mt7996_init_bitrate_mask(vif, &mvif->deflink);
++
+ 	mt76_vif_init(vif, &mvif->mt76);
+ 
+ 	vif->offload_flags |= IEEE80211_OFFLOAD_ENCAP_4ADDR;
+
+---
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261229-mt7996-bitrate-600636e28ffa
+
+Best regards,
+--  
+Christoph Krapp <achterin@gmail.com>
 
 
-On 12/28/26 5:03 PM, Dennis Soong wrote:
-> Hi Felipe and all,
->
-> I'm following up on this report:
-> https://lore.kernel.org/r/DU5PR02MB10474BABE37E0F77974BEAB42D924A@DU5PR02MB10474.eurprd02.prod.outlook.com
->
-> I saw the same WMT timeout on a Framework Laptop 13 Pro with a different
-> MT7925 USB ID. After two warm reboots the controller was still missing.
-> It came back after I switched only the Bluetooth firmware to the older
-> build and shut the laptop down fully before powering it on again.
->
->    Framework Laptop 13 Pro (AMD Ryzen AI 300), BIOS 04.02
->    MediaTek MT7925 (RZ717), USB 0e8d:0717, PCI 14c3:0717
->    CachyOS, 7.4.0-6-cachyos throughout, BlueZ 5.88-1.1
->
-> The first failing boot showed:
->
->    Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261126113256
->    Bluetooth: hci0: Execution of wmt command timed out
->    Bluetooth: hci0: Failed to send wmt func ctrl (-110)
->    Bluetooth: hci0: Failed to read uhw reg(-110)
->
-> Cycling the USB port and unbinding/rebinding the xHCI controller did
-> not recover the device. On subsequent warm boots, USB enumeration
-> failed before btusb could load the firmware:
->
->    usb 3-5: device descriptor read/64, error -110
->    usb 3-5: device not accepting address 5, error -62
->    usb usb3-port5: unable to enumerate USB device
->
-> I verified that the decompressed Bluetooth firmware is identical in
-> linux-firmware-mediatek 1:20261224-2 and 1:20261224-3. I left -3
-> installed and put only BT_RAM_CODE_MT7925_1_1_hdr.bin from
-> 1:20261124-1 under /lib/firmware/updates/7.4.0-6-cachyos/mediatek/mt7925/.
-> The Wi-Fi firmware was unchanged for this test.
->
-> After the full shutdown and power-on, the kernel reported:
->
->    Bluetooth: hci0: BT HW ver: 0x7925, SW ver: 0x0000, Build Time: 20261016233221
->    Bluetooth: hci0: Device setup in 1660005 usecs
->
-> bluetoothctl showed Powered: yes. I haven't tested a full shutdown
-> with the newer build still in place, so I can't separate the effect
-> of the power cycle from that of the firmware change on this machine.
->
-> Thanks!
-> Dennis Soong
 
