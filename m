@@ -2,110 +2,179 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1F4606A335
-	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 15:27:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DF2606A686
+	for <linux-mediatek@archiver.kernel.org>; Tue, 29 Dec 2026 15:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHjqVcV3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3UOgSe+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JTmchxeG;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OZt70bxc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=07+SttDjS2Mo5wdzsrdMVXmZCIYdKGBk2mxvduqGQ0c=; b=qHjqVcV3BpVtpv
-	9wfbp4z7bkjM1/3ZPW5ZtPAPhxva5P1irgqF8uYzX5K1hunuSmPlaRkLTYSAGDbWWYOr7OU6Bx1RQ
-	5j6PJsqHAH03U5Cosx57jL6R4LXTvU0mFzw73xcktEHMcOQqlq706ZbLDqodWNOwHdLceAiMNHS2R
-	4Mw3G6nIRjnFZzWUEUHF/1aWvgsLe8uhBLYToqzsSgi8OCjO7+n4hwx+/EvEyAjHuqVtmE1TRIWaQ
-	FmHyQoltdyjSTPWMp2lEQ/kHNtNYqigVHd9iAlM8esM/Ijf56LCas0t9lHRkH5YvauHJnu2cjFita
-	uzJw6oBwj0jM36uUDs9A==;
+	List-Owner; bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=; b=JTmchxeGXVNaRH
+	h2AwZyj8FiC+bgFWeTHEpBVH2WtCviXfgsZE4dSJzVtrAlP+ppegbCajR35CUGipRQYVIe8hh8bAV
+	7UWhjVabjCPcBY6fHTEOz1de0kU3LrtkUS07X3sWFQZHJTj+jA0ddydhlCElY3za9PfTiptPY+9xk
+	mqbUJQ89RQ3p36WznI2LQLMKq2EolyXvIRvoB24ElG/sh7ElQi3Cw2tckud9E9l2JfeNCHcaToTEw
+	pjhrRCWUxxbHkWJDYc9MaZlZu2XRRFcVjEiKzuOrCJhrisGIZII0sRbPss7q9+ozFp+iwcoDmOfsr
+	SX34rriTSlQUV+3D9Bjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZ7D-0000000495p-20md;
-	Tue, 29 Dec 2026 15:27:55 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xiZ8u-000000049fT-0JyR;
+	Tue, 29 Dec 2026 15:29:40 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZ72-000000048xI-0CEf
+	id 1xiZ8q-000000049eV-2tYV
 	for linux-mediatek@lists.infradead.org;
-	Tue, 29 Dec 2026 15:27:45 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso55912675e9.3
-        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 07:27:43 -0800 (PST)
+	Tue, 29 Dec 2026 15:29:38 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkhnj012032
+	for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 15:29:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=; b=i5kAFxWwWakL5r2T
+	FLRj92ggShA4YdvsFA+BhIjnTkDJTkmTMlv7EIGO5R0K0pMTj2ObDUg6horztBLM
+	1sDfVfavEQ3rvx+uLp1DQeJVtqSvdSc33hY3wV8Fr9oAWgglU679lcEDYRlsUI+i
+	PHPu8Kf9tVRVxbwb//dv/dY6Dx94pF+fiM/Ffa39LJF78A4QGVnHfjlrXYljZ1T/
+	CnJIHIQAc2UDk/KgXliuwZFET2fFVCPKye4+BEUS6GKYQGi10/xJn2jKWSm2x6zz
+	yhi5N+hmQ7nBZt1F4LppT6MU71Sk/gCG+/flMok8RU3x4KZWD1XlByLmID9+sJHn
+	fSzQnQ==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jutvqbrxp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 15:29:36 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so7446811a12.2
+        for <linux-mediatek@lists.infradead.org>; Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798558175; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hlAR72vJ0hhlySKzLDLFrjjyPrAk462kf1BBB2XBwoS73gUmmtHYWIc+IUT8ZuGtwo
+         EBg3dQyvdZEcYFXUhcVH48texuY6hNopKC0FOdTG8fd5B0jV9ZfEzDIyRpVUtqNfLdJR
+         ICHHYhzBl7KguIIXXmZQ3CoZieoYeLNbctY22sIwEzJT2U0YV3837emC01vTKmpNBkKH
+         +wuPyq6p+m8DRA+IarhwrVmW/tneYnQPtoYbsvYPsxhnWkdzCkuCeFbD68nCWX53oa9U
+         1/icMLYtn6r8nxD0U+zsgND3pmfmjuKdUrK+hQjdx6f3v+i2Uw3DmmjYifiysmcij+Vv
+         UC+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        fh=UPcZgLp+ZpqKOGc2LZ1YzBi0Mjk1JN9Iapc/AOOWJFM=;
+        b=OCYlY4T8Z+mfApKKx/xsBJvfI/Sah9hB7xqbrgczPyXrdhvKOb7DlY9UDDvC9Quend
+         VnUjt5Lu1NI1Ktw8SCntM3pmILecDfe3YdGlopN7JGHHBwxpxbhLV1FqJSfh9lb6zgXr
+         a0CN3olU4jJC9noSn/H0Xf+p4V+2ha4If76Y7yTaXXopXoFDYi3GXgugs4ZQDlDnOW1M
+         yFlXfz9nLqungEyEcHV5/QEed975/gzf8cijzLuAlFKbB80Cf8JCFY2uKWShAXCKCv3D
+         Z13lp/YtqTTUifu1Il/DP84y7TGxzbPs5b4ZhcBfWmgeBrIZZhi90gMjttSc3cpvFGIW
+         J65Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798558062; x=1799162862; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=07+SttDjS2Mo5wdzsrdMVXmZCIYdKGBk2mxvduqGQ0c=;
-        b=F3UOgSe+J3L+jmTAW+O/gbMLqekiLCNYMv4mY8A3LR7WpM4SxuPH9mW1YsxYKhgD8g
-         IGK35TfJfMIAMAjYNPwAb5Jp84qH/6b5qyhJz48GmPTInjw+82K9ni5vtvXkkNjpDIQR
-         BM8WkfKHUpgodsC6ObVmk76kGHSJs8vxposkFswsVfw0LwPRKYrE45CnIWXsGjXdXQPl
-         ubc1Vt8doOjv4PU+tY5Rjo8HyJZS5jt+igJcqovC3JX8Nu4gpPfRScG30+FlVU9Mq5E3
-         v1RiUvY9q6170Q5d4v/VHww1nOEPFbpX/s0blQL3B+BiaqZSit5VGvRerziq2rW3CUDx
-         xSbQ==
+        d=oss.qualcomm.com; s=google; t=1798558175; x=1799162975; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=OZt70bxcGvyoQJhUeyiePIWvsEpGUCRIpwE6wAeEzK1m0fzSDrxcdMfyFTudN9BSQ2
+         RSs5rJo1XZcf0zDhdck6WUkAE3idiUcQK6Ek8mfpTRuFZmAsN2zh8L2yAsh6Geie5noi
+         ue0jAXihbyt4s8pB6PyuFlp62OORcC9p2KVPbbNklcDZczoAWea3HcbBnAxdHv7hXWBs
+         0pop/WkgkVC4VPIXeRoQtS8qlVb6k/I0qZdXST4uhQK6ct1XmWJhPHNQnCBgTgUy/nzg
+         YvSfzcEfsj1hH3XaKuZiUfrEBLhp2WxvNkK5XKRIlKrvfMzYrcavG0iv84JMdutrW4ko
+         m6GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798558062; x=1799162862;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798558175; x=1799162975;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=07+SttDjS2Mo5wdzsrdMVXmZCIYdKGBk2mxvduqGQ0c=;
-        b=nwcfi4Z2Pdy8vVmBtj7DotjcwTkbaEJFdjpHJTKoAJohuyiZNLF4r1cbMCM5DFD8Iu
-         66y5jG6DHy1/qEZEILUX743sJSQUcX38y4SukE90t4ym7hTsDE3O7kpjZGqE0J7r5UQA
-         Ik5bfHqU4Z0fJog33g3apTOcpRXDD5D5qW4iusvXn55pQKoNq9MS7JBjhhpdIoqlHfps
-         ap5frU4f00p1fmiwsMxmazDoSQElcemLzGynKtt/ilzvdl2CNdfC60u1EjYZ95SAxYsr
-         lNlqH9C9Wx7UG9gkWWz6NiMyUgcrxftD+GTMVmPQTYuSXiD/2mci1OUyKHA+i03ycsBc
-         GLtw==
-X-Forwarded-Encrypted: i=1; AL+hErE55iTiZTv1Nre7V2hfJODXWjyBVsc8lZn9hVvgFQNV8fIIbhuvP64MjmSgLBhXfHyanjG4/og0ngUNH3yMdw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGa+Uy7Kwz9KmGVTYW+PZnZ8NfgnnswqSpeKUzkAk2G2lMA8xUg
-	yyunL2twvPXlRIa+pRuLnLEU/8I1XlkGHLCZmtQSgMAS69esSn75+azA
-X-Gm-Gg: AZFdTZcRAW1ThjEDl2tEckIcxu+NXzkio9HIDqNsrd2aZBboS68Y+TjNxswfcbQrAdW
-	4X9duIUDKUOrVL0NreKgrnyGqBq8qpEpAd7lDIiHsXcq+vs4IY3bEll0lTWSZQylVSMp+zgpf/i
-	LfBRXw1axBd2Ml53noxbXD8lQPpsDZn9PnmUW8SO55PpsOcopP4Dd/tlTw74+xGL3eD1Zv12Kbd
-	UQtqCkjJt02aILT3/x2QY3YiFIMPQ8WuB9X3ABizP3nyVzsMuzj1A7woQrDp9qbYXV0w1wZcrXZ
-	IPmWAYHNNHAOyCmboZZkHZ+6Fn2xmnlWFmk2OJAK7gcplBBMiP+nit64AmkrTQ6TyI8eRb9EGXo
-	G8eXGa2qYeiRvzS34s7HB63MFMNq4WGTOEZv/UYwrjtpN3ihj5fDmnOk1haf3lWbYhUJuCtAvtO
-	U8be8laRJja7OWNqXiCLe99RbqBw7hj6X5l8Lk/t4DDW0CbG7ZCRrDu+K7WJGmnoomI+3rjdkyk
-	ZpD6NS4tj7SA6Ub7qD0vEVK8LV2Mrv2ZOZiftePj5jreTb6Bxigb46ajIGBkBvpISnFOR197L12
-	XZeAE4roBkH2zMqL8b/zrt3K6ldcUeZKrydbAD89VMKqiN2ed2LOhDg=
-X-Received: by 2002:a05:600c:3ba5:b0:4bd:b4f2:261 with SMTP id 5b1f17b1804b1-4bdcf8be6e3mr357445805e9.8.1798558062058;
-        Tue, 29 Dec 2026 07:27:42 -0800 (PST)
-Received: from [127.0.1.1] ([2001:861:3201:3d10:21d4:3664:9500:2a70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm351781875e9.2.2026.12.29.07.27.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:27:41 -0800 (PST)
-From: Gary Bisson <bisson.gary@gmail.com>
-Date: Tue, 29 Dec 2026 16:27:24 +0100
-Subject: [PATCH 4/4] arm64: dts: mediatek: tungsten-smarc: add audio
- support
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=dtk2OI5lk7G9ShimJa/1PhFo0SOCbLI/xEOKr7M/mTgUZcsCAHjlA06ucz9BE4HC3Y
+         8QLKZffpqD/2MeQ1DhI9+1edFjSBbBMSmlv+dEC6lBn5AFdO25v5eNbI9iryrPRfCDjR
+         okC6yySPQYl57HRd9XASaV1cw1Fla9v0K8Mnqt5Cb49BO/IDWw/6yHi85VacT/F8FTuW
+         WHdDFIXx0hJvhKmmrA3HG7g6TnfQ2WxpKlky/YnpTMX3fVv6CeBhhQ92GdZm53kHXPp7
+         K3t86GdZsc8Hr+KPGSV6JPLiQqG0EtIJtffH4zqCiqknQMHrA2asJ7oQsqLTjBgenqhF
+         DwxA==
+X-Forwarded-Encrypted: i=1; AL+hErGQKhwJwA7kiWV/XQTu5/8fQVtc7jSBCYm+k+Vb8wbqi4iW5jV1A9Mld/RIs0pKLRY4V4/tOuzXfxy2A0HtUA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFz9Clb+afZWT+1QKaZNyUiyDnlHEpWGRPM5wG+kM+jfQ9XOuXs
+	IVxsTDpP9IUgfl6GoUUHiHxzvxHEO0Qj2mqdaK8t6lX8qASW3zvJoiclKdfjY6cw2SWJEsJbsMy
+	AcBOYVnzEL1Q0WC3/sVmX6gguYpa0WPlGqkoH3UtDmbzhGM064suiMFVACAVRtY4GfSU2jk9OUX
+	TSd8u8B111rtxrxJL5rxr4dwCzLE8d8xh1IySJT7b8Uy8E4oUavA==
+X-Gm-Gg: AZFdTZfGq0oiNl10KfqZCQRWoqu+KlyS5THRUQpNEH6Lb3OlCXEAQxSOkmhST4puKhu
+	aWJ5e7oZkMB5Lg/K7B6ez5IHjbVVWmjd+ER11izldGdk0QKYz71C+ROidu5EzIwsAC54+mjtCLz
+	XNjsvjEm1QCgSyBScCQ/40r04D4bVgBEjz9hosXd6ojUVeTUEkN628AmOqcBEfuuPW1p59
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-430df6cf309mr19722716637.30.1798558175180;
+        Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id
+ adf61e73a8af0-430df6cf309mr19722670637.30.1798558174678; Tue, 29 Dec 2026
+ 07:29:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-mtkaudio-v1-4-07b0e52667f0@gmail.com>
-References: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
-In-Reply-To: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexandre Mergnat <amergnat@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Trevor Wu <trevor.wu@mediatek.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gary Bisson <bisson.gary@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798558057; l=2354;
- i=bisson.gary@gmail.com; s=20251201; h=from:subject:message-id;
- bh=jZ5OHnBLSYaNfS/n77qcFk67ROtV2YIUIY57W4mnsxM=;
- b=JVwrsC6rUXZtB9zEETp3jlnvh/SxEK991Bghs8cKvM1ZWr0WDyv3jeyrHrtv8IkjSKY9xnGMW
- /MKd+4LWbw9DqbZcILsfP51pl0WujwzTVyaDL5yduz/rsWwbwe3x6Ph
-X-Developer-Key: i=bisson.gary@gmail.com; a=ed25519;
- pk=eaOrLwovHUZBMoLbrx+L1ppj+AH+TfgxkVhIEyrhkeE=
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 16:29:23 +0100
+X-Gm-Features: Aa3M54rDe0m87dVc94wfgWbEWjC7qqonyp9euip9gXRghSXD63xzU3n-oC6AU7A
+Message-ID: <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
+Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+To: Brian Masney <bmasney@redhat.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Sylwester Nawrocki <s.nawrocki@samsung.com>,
+        =?UTF-8?B?QXJ0dXIgxZp3aWdvxYQ=?= <a.swigon@samsung.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Hans de Goede <johannes.goede@oss.qualcomm.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+        driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfXxX9gp2siVjWC
+ Bo1+Kzopx9PY65ng2fENK7MVmycp/pmbe2v8RAmsyhoZQzyM4mL8tsru4JSevFxVfMva/l9uCIN
+ +Y/CyT8Nxyh3bI1yetDKv4OW/hCFhyGy3OFYt53Uz+UAHXt/A37pEwY0iJ8aZCccfPXVVC0NWot
+ Uz8yvB+ikTEiK6wyTl9FLyMBgqsJgAZWIqrjLmCwdNADMjECEmchaolqmtUHr3LVUlV8Cn4cFh3
+ uMi2iy9CAuTzzbcVACDRM8LWeUEcIrfvUB0cuZVj0wU2S79LkR0lROcssB9uKG4mUo0X/GrVc0Z
+ UCTnwbSR9ygnDArKlVEQaQnZHWkXcCa2jGfKZ376VI4i1jCFiXiOM4M/oXzHCipnbY0HlCnf6Av
+ dLzfZo+UCOhoIm6PB414OHDKuxeHp27DidAoAvRAjIQ5vFt3dKdaqVB/CElg54IZnHjlSCeibEl
+ VlnaukLbK4urJjVy2YA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX42803v4w2Sxt
+ o4rG79nVvl0L6T8kyRr/pzjL3SvpId2uzlhbGjBHEt0nWNIcG8SP7ieEZZTkcrYGBz0Nw+7FMGT
+ WrSgjpZtmrD6PfO1sM09seSSil3JeAw=
+X-Proofpoint-ORIG-GUID: OpQjm8Z-hZ5ab4KENLGSaz7e-IpqCXZ2
+X-Authority-Analysis: v=2.4 cv=G6iJgNk5 c=1 sm=1 tr=0 ts=6b33d1e0 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=OGjWj8McAAAA:8 a=20KFwNOVAAAA:8
+ a=4TLvZH70k8p4G6NDsnAA:9 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+ a=UYjydHh6ynBBc6_pBLvz:22
+X-Proofpoint-GUID: OpQjm8Z-hZ5ab4KENLGSaz7e-IpqCXZ2
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 spamscore=0 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290061
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_072744_111769_39CEA699 
-X-CRM114-Status: GOOD (  12.48  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_072936_747700_F7384630 
+X-CRM114-Status: GOOD (  23.51  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,106 +185,125 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Tungsten510 and Tungsten700 SMARC modules have a WM8962 codec on
-I2S. The codec and audio front-end are already described, but there is no
-sound card to tie them together.
+On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> wr=
+ote:
+>
+> A single device node can be a provider for several kinds of resources at
+> once (clocks, interconnects, power domains, ...), but the driver core
+> only allows a single sync_state callback per device. At the 2026 Linux
+> Plumbers Conference in Prague, the discussion settled on rather than
+> having each framework install its own (mutually exclusive) callback,
+> the clk, icc and genpd subsystems all install this one shared callback.
+> Because they install the same function pointer, there is no collision,
+> and every relevant framework gets a chance to run its sync_state
+> handling once all consumers of dev have probed.
+>
+> Link: https://lpc.events/event/20/contributions/2504/
+> Signed-off-by: Brian Masney <bmasney@redhat.com>
+> ---
+>  drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
+>  include/linux/device.h |  2 ++
+>  2 files changed, 32 insertions(+)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index cbe05197d4a0..3d35becbc076 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -11,12 +11,14 @@
+>  #include <linux/acpi.h>
+>  #include <linux/blkdev.h>
+>  #include <linux/cleanup.h>
+> +#include <linux/clk.h>
+>  #include <linux/cpufreq.h>
+>  #include <linux/device.h>
+>  #include <linux/dma-map-ops.h> /* for dma_default_coherent */
+>  #include <linux/err.h>
+>  #include <linux/fwnode.h>
+>  #include <linux/init.h>
+> +#include <linux/interconnect-provider.h>
+>  #include <linux/kdev_t.h>
+>  #include <linux/kstrtox.h>
+>  #include <linux/module.h>
+> @@ -25,6 +27,7 @@
+>  #include <linux/notifier.h>
+>  #include <linux/of.h>
+>  #include <linux/of_device.h>
+> +#include <linux/pm_domain.h>
+>  #include <linux/pm_runtime.h>
+>  #include <linux/sched/mm.h>
+>  #include <linux/sched/signal.h>
+> @@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(device_initialize);
+>
+> +/**
+> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
+ devices
+> + * @dev: device whose consumers have all probed
+> + *
+> + * A single device node can be a provider for several kinds of resources=
+ at
+> + * once (clocks, interconnects, power domains, ...), but the driver core=
+ only
+> + * allows a single sync_state callback per device.  Rather than have eac=
+h
+> + * framework install its own (mutually exclusive) callback, the clk, icc=
+ and
+> + * genpd subsystems all install this one shared callback via
+> + * dev_set_drv_sync_state().  Because they install the same function poi=
+nter,
+> + * there is no collision, and every relevant framework gets a chance to =
+run its
+> + * sync_state handling once all consumers of @dev have probed.
+> + */
+> +void dev_shared_sync_state(struct device *dev)
+> +{
+> +#if IS_ENABLED(CONFIG_COMMON_CLK)
+> +       clk_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_INTERCONNECT)
+> +       icc_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
 
-Add it, with analog playback and capture through the WM8962 and playback
-over HDMI. Capture shares the bit and word clocks of the playback
-interface, so set up ETDM2_IN to work with ETDM1_OUT.
+This should not be needed. We have stubs and
+CONFIG_PM_GENERIC_DOMAINS* are not tristate.
 
-Signed-off-by: Gary Bisson <bisson.gary@gmail.com>
----
- .../boot/dts/mediatek/mt8390-tungsten-smarc.dtsi   | 50 +++++++++++++++++++++-
- 1 file changed, 49 insertions(+), 1 deletion(-)
+> +       genpd_sync_state(dev);
+> +#endif
+> +}
+> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+> +
+>  struct kobject *virtual_device_parent(void)
+>  {
+>         static struct kobject *virtual_dir =3D NULL;
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 429e39f647cf..6303c99763ba 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
+ice *dev,
+>         return 0;
+>  }
+>
+> +void dev_shared_sync_state(struct device *dev);
+> +
+>  static inline void dev_set_removable(struct device *dev,
+>                                      enum device_removable removable)
+>  {
+>
+> --
+> 2.56.1
+>
 
-diff --git a/arch/arm64/boot/dts/mediatek/mt8390-tungsten-smarc.dtsi b/arch/arm64/boot/dts/mediatek/mt8390-tungsten-smarc.dtsi
-index f2ad9265be31..720b573794f4 100644
---- a/arch/arm64/boot/dts/mediatek/mt8390-tungsten-smarc.dtsi
-+++ b/arch/arm64/boot/dts/mediatek/mt8390-tungsten-smarc.dtsi
-@@ -233,6 +233,9 @@ &adsp {
- 
- &afe {
- 	memory-region = <&afe_dma_mem>;
-+	mediatek,etdm-out1-multi-pin-mode;
-+	mediatek,etdm-in2-multi-pin-mode;
-+	mediatek,etdm-in2-cowork-source = <2>;
- 	status = "okay";
- };
- 
-@@ -541,9 +544,10 @@ hd3ss3220_out_ep: endpoint {
- };
- 
- &i2c_mux_gp_2 {
--	codec@1a {
-+	wm8962: codec@1a {
- 		compatible = "wlf,wm8962";
- 		reg = <0x1a>;
-+		#sound-dai-cells = <0>;
- 		clocks = <&topckgen CLK_TOP_I2SO1>;
- 		AVDD-supply = <&reg_1v8>;
- 		CPVDD-supply = <&reg_1v8>;
-@@ -851,6 +855,50 @@ &scp_c0 {
- 	status = "okay";
- };
- 
-+&sound {
-+	compatible = "mediatek,mt8188-wm8962";
-+	model = "tungsten-wm8962";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&audio_pins>;
-+	audio-routing =
-+		"Headphone Jack", "HPOUTL",
-+		"Headphone Jack", "HPOUTR",
-+		"Ext Spk", "SPKOUTL",
-+		"Ext Spk", "SPKOUTR",
-+		"Headset Mic", "MICBIAS",
-+		"IN1R", "Headset Mic",
-+		"IN2R", "Headset Mic",
-+		"IN3L", "Headset Mic",
-+		"IN3R", "Headset Mic";
-+	status = "okay";
-+
-+	dai-link-0 {
-+		link-name = "ETDM1_OUT_BE";
-+		mediatek,clk-provider = "cpu";
-+
-+		codec {
-+			sound-dai = <&wm8962>;
-+		};
-+	};
-+
-+	dai-link-1 {
-+		link-name = "ETDM2_IN_BE";
-+		mediatek,clk-provider = "cpu";
-+
-+		codec {
-+			sound-dai = <&wm8962>;
-+		};
-+	};
-+
-+	dai-link-2 {
-+		link-name = "ETDM3_OUT_BE";
-+
-+		codec {
-+			sound-dai = <&hdmi 0>;
-+		};
-+	};
-+};
-+
- &spi0 {
- 	pinctrl-0 = <&spi0_pins>;
- 	pinctrl-names = "default";
-
--- 
-2.43.0
-
+Kind regards
+Uffe
 
