@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D54606A31F
-	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 22:02:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1502606A31F
+	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 22:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=utldFRV9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEaugP4D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L5FS1F0O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHXohPdF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,88 +14,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=td0VocgJ7Krk36s0c9a6nRwnngX19KjNvH9cJoJWQ/s=; b=utldFRV9OcR9Fporcyv0BanlHI
-	6O9fUhVuSdAnda69aOfQQVPDiUlROQRGpw6hIRxPWq9Qv2diDMvd2TagN1SNK2hJNOyil0miamylU
-	mvpWcdzYvx5JiJ2ILSd+VZEhqMW5AQ5G05aAR+WGBsw1Nz/6wCIdtzvE+7XNGw9pVvZVPZ2xYOiw6
-	dVpAy64DlIDi5u1CvhuKRMGWYnJisAnI3joLgKq3K8CEc05+wK1TruWyyNCVYGE0ZhT36Sb2cAldw
-	ntCc6ldKcj60c3RJQRIuPXdixTmDllTUklzKNgYCWT4qAxQCziHc6VIrkEEAp3PNlBnCbr9IEKKwa
-	0FcMXvCQ==;
+	bh=mRstzFcsnM/lLPImjT6k1w8eWDzj5Oq46EOo9aYF3TE=; b=L5FS1F0Odq11FkE5n6y2h5sQVq
+	15q/rwyWYQQwQVbQmjXPhy7znM1wVocB2KSb7Ugthxxo64pifPOt5b7acWoinwMWU3Cs1kSMFTnjQ
+	Bojx1xyfKzpZgFswlJa8hJvY5g9Phk8qYM//9tM49SnfsgxAHOyuOSyk7f2qDLSUjk7f/0eQ320hK
+	s5cMZocloNoQ9yfdJVrBQVr/iTU87krece1isOOSrNCWHTTznftYeyntePH+uvMos/apmYVh1yMcM
+	+UMYNqB/kKwtq4+CcyI9c7p/7lX9xBKDsFN5RWRf2RY3oik1Yc80/lp6eKThdzcbLxKwO9QZakn/L
+	hdct8Shg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj1kI-00000006RgM-2TWn;
-	Wed, 30 Dec 2026 22:02:10 +0000
+	id 1xj1kP-00000006Rhq-2gOD;
+	Wed, 30 Dec 2026 22:02:17 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj1kH-00000006RgB-1sGK
+	id 1xj1kO-00000006Rhf-2XK8
 	for linux-mediatek@lists.infradead.org;
-	Wed, 30 Dec 2026 22:02:09 +0000
+	Wed, 30 Dec 2026 22:02:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB92940585;
-	Wed, 30 Dec 2026 22:02:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1D1BC4411C;
+	Wed, 30 Dec 2026 22:02:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798668128;
-	b=F9B3kpyn7KRPbL4bmAmEIB7p+C1zqn2CaUP66HJqwookxgev0KIk7bVz5Naiwuv7c2YO
-	 NR1nJSbgASzcYE1FCjdwtpVq+hTjHkfhvxVqB9vczwlbWO4oCojPiATeQdu6/Pco9oEcI
-	 tMM14DNQ/Nceq4Y8bQceIXM7n5gN7+EzKczpjPh1aHzlqElveP3pUVlcSWZzC0EDj1eap
-	 Xrn90k7bTHet3gksuZJSVVbmrN+J7dW/jUZEZWU3ro/zL2y8O3M92JyoWNMO0VAPEs73X
-	 seoo53bdhuh+ouzivOOHd5wPUiL1M6BfAvJ0DCngzBbQy56i3GLML2c9tt1WVnouLww==
+	t=1798668136;
+	b=TSTOxJSxu08xg16yUZKQhTALYEtvhS4s8WgSnL9jn57qRNVki46RvA0IvvpTYC1nN9+V
+	 Id3Mln7AomRVCC4YMlcEn2LfcS3/pnOm3M+PwDNvlao/HVXszRh/O6NOWc8RLXU3PnTwI
+	 ZXAs73p5kORaChy8IK2dVUrLf3G2fn2G7kUvQaBFrn3UPNt2fy5aD1CHH83jFQ02bShmo
+	 Qf3km2zrJdj2Hn7SbkPkdiyHgcPzMTJSQOhJELHS48TWAxeJFPf4Jre1RNbZvIcJqwMoe
+	 C6vb1E+JOVSz8HvR9aJZmHRLGa4TfDxLshCXMQAEVWvd4EJBonj/6G7tAuSylWAsZ+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798668128;
+	c=relaxed/relaxed; t=1798668136;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=td0VocgJ7Krk36s0c9a6nRwnngX19KjNvH9cJoJWQ/s=;
-	b=Cvinm0disr0W+ICedtLijJftGcHg4A7fmUf8c7ixHV69qFR2O+TkXoS0MD7KYZYeZ6wN
-	 DAZCEY5hVJM+RgBy4wJHQGcPzdWaf7YC/B0YWcTzHiKHPV8st+WhHJ0l1LSzOwtuuV028
-	 Kh/L1+INz9vNULAv+L5k/7bc75DrF7INsA3p8AlG4cMIP5tnGgm4rD/6fcF9xeb9Sr+hR
-	 X12aBGSOML+cOxKv7rc4r6WIxbNET/LJlB8qJbLcrvpBSKgHtgM1TXngcsvwTXP+rzGdg
-	 HpEFoJrVKijAQBLFsik5Mz3pF4XBuXSsHIwF43kLbFuPDKoDKYxfrnJ6Te6W2QA/kYg==
+	bh=mRstzFcsnM/lLPImjT6k1w8eWDzj5Oq46EOo9aYF3TE=;
+	b=zjESYGZrqpk9ZMJg7g+N6OqVdx26jK6o7wqwmosR0a+iFquOW9wIwUf1tBGNA70UFVM+
+	 ONQZB8g1AWyT96VfHs58WaxKXLcpkGsXaE6HEIIIn0rVObhCoE+BzrSjQttYPUf8qQ/Dk
+	 /YSP+hjVOxa0EqzRooTgYEqoiuBTP8LC1sOEh/ndfb5AqHp3oq0nOtm1iEODhABj2sH9X
+	 JkJHTiSHhUp9cwNwSJWRpZhxA7Y2f1S6IXnuQ0ceHvBl8pEQ99Q5ZfJrPn+fTq2e7EloZ
+	 Gut1Pn0xzSVXyWaBai+cCdA5oFx/iAvhsil7Valj1LiKV/qzFanYMwZiIzvAfZbCTrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 389581F000DB;
-	Wed, 30 Dec 2026 22:02:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 653ED1F000DC;
+	Wed, 30 Dec 2026 22:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798668128;
-	bh=td0VocgJ7Krk36s0c9a6nRwnngX19KjNvH9cJoJWQ/s=;
+	s=k20260515; t=1798668135;
+	bh=mRstzFcsnM/lLPImjT6k1w8eWDzj5Oq46EOo9aYF3TE=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FEaugP4DJEYAx+7AH+GhfBoCbngkGvUTB5+f2ir7DLstbiw3djg6E1eRPB1NVYWmI
-	 Xs6gd/zRVcHNlHw1dZ1gE8ShsCAha5WgaP7xZ8FrcjLc+GUGx30CCmarLgy22sXVO+
-	 ZEqW8HeqmJv/bPXsWn7xcrYV9DuXQaW2aSmb2v8ZaDQQ/sC5jRUZ7ox8bWCNzo445k
-	 dyCKfiBMs+Q8rCD0Gd6Aa2NeWB9h/DvKSFKDuowDd4Fk5xl+p/FWAGkgc38y/1MEKp
-	 Ht6ZUBFgMfgRccM82HtE0C+I3QCWRcqblMTtGCF/KvKpJVXvz548xB4wo0ldq6Rx+z
-	 Hng+bBt/dTPIA==
+	b=LHXohPdFBzxHFwNBOe0a62uJTwsPQMhq+FcaZpgQ4cBu/dG7ZqcM9W8TqzLdksvLe
+	 rhMk7EKF47NYylbMMLPwB2sm6vvPcbwd6/huWFSlf1xkzAZTqW6eQZWwtO/cerewJg
+	 UuRNUMj2pp7zH1ryvGk12biGj9+lIyXWAvlLzzbJB8McCCLZR6xl3+ACOdyCYnyB7W
+	 oQa9RUAgpobxjOEawIaY11UH5Skxm3R7Bzs4qrzAfE9WscagGYdyEabAuV0JhW/ERu
+	 dkyLvxJPoZYYIf2W/Jb3ClpYVX7jCJ8eSqQRvqgJ0okWOdqZAZJM3HaMlKMsIn+C6X
+	 pcXVC96rXdfaw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDA8B58C7F;
-	Wed, 30 Dec 2026 22:02:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E89C058C7F;
+	Wed, 30 Dec 2026 22:02:14 +0000 (UTC)
 From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 23:02:07 +0100
-Subject: [PATCH mt76] wifi: mt76: mt7915: do not upload beacons before the
- BSS is set up again
+Date: Wed, 30 Dec 2026 23:02:14 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7915: free the firmware log buffer on
+ unload
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-mt7915-beacon-restart-v1-1-5c85381a8873@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CMAwEv1L5jEUTSkv5CuJgJ4YGiRQ5ASFV/
- TtJOe5oZhdIokESnJsFVD4hhTmWYXYNuIniXTD4ssG2tjf20OIzD6M5Igu5OaJKyqQZOyt+PHX
- saDBQ2pfKLXy33wuUpIfrn6Y3P8Tlelk9piTIStFNFUX2+81e1x/66d6SmgAAAA==
-X-Change-ID: 20261230-mt7915-beacon-restart-42ed984bca71
+Message-Id: <20261230-mt7915-fwlog-leak-v1-1-6bd2a1e50ed4@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw6CMBBFf4XM2ol0jGD9FeNiWqZQxWJafCSEf
+ 7fF5Tk59y6QJHpJcK4WiPL2yU8hg9pVYAcOvaDvMgPV1Cg61PiYW62O6D7j1OMofEfXmpNmcqR
+ JQ949ozj/3T4vkPMGrn+bXuYmdi53pTOcBE3kYIeigun2W72uP+4RDG+WAAAA
+X-Change-ID: 20261230-mt7915-fwlog-leak-f7b89a2f2929
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>
 Cc: Shayne Chen <shayne.chen@mediatek.com>, 
  Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
  linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798668127; l=4084;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798668134; l=4453;
  i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
- bh=uH48GRH7U12N3nJ3fF9k5kzHfeLpX95iwSNUOU3WTXs=;
- b=6jtlSI97gAtZz+0eS/Bntw80wjb8axk2pbBKBxA+AuDBne0I6Y7i9eNNllPaFyfM1PL1lELAi
- PnotRL/b9E7CvHXZUkHxKAIf2oCzJo5CkID9u/k39BUlmJuZhMrctnj
+ bh=SGKAyyxOn3+gtrgVJEa/TdQeDkmw7m8fRN3TEMDQJdA=;
+ b=961MsreQUbR2JjJA5G5qVXrLi60p1nUlElyZ71yX7iM45ANYlnwHeH8wf2h5/AcEupjYRU0Tk
+ yETVHQEHcXGCxAJuopAaUDI85IStB/3sYbHR2AVpxmxt85EPYFY50+f
 X-Developer-Key: i=achterin@gmail.com; a=ed25519;
  pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
 X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
@@ -123,89 +123,104 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Christoph Krapp <achterin@gmail.com>
 
-After a full chip reset, the firmware does not know the BSS until mac80211
-has added the interface again. A channel switch or color change that is
-requested during the reset waits for the mt76 mutex and then uploads a
-beacon with a countdown before that.
+Writing to fw_debug_bin in debugfs opens a relay channel for the firmware
+log, but nothing closes it. If the log was used, every unload of the driver
+leaks its buffer of about 750 KiB.
 
-If the interface gets the same BSS index as before the reset, the firmware
-does not report the end of the countdown, not even after the interface is
-added and the beacon is uploaded again. The channel switch or color change
-then does not end until the AP is restarted. The AP stays on the old
-channel, and hostapd can no longer update the beacon ("Cannot set beacons
-during CSA period").
+Close the channel after the hw is unregistered and rx is stopped. Before
+that, another write to fw_debug_bin could open a new channel, and the
+firmware could still send log messages.
 
-If the BSS index changes, the countdown ends normally. The two bands are
-separate devices for mac80211 and are not always restarted in the same
-order, so on a dual-band AP only some of the requests get stuck.
+At this point, fwlog_data is already removed together with the debugfs
+directory of the hw. Do not remove it again in remove_buf_file_cb(). The
+callback itself has to stay, because relay_open() fails without it.
 
-The reset clears omac_mask, and mt7915_add_interface() sets the bit of the
-interface again. Skip beacon uploads while the bit is not set. mac80211
-uploads the beacon after it has added the interface.
-
-Fixes: 8a55712d124f ("wifi: mt76: mt7915: enable full system reset support")
+Fixes: 988845c9361a ("mt76: mt7915: add support for passing chip/firmware debug data to user space")
 Signed-off-by: Christoph Krapp <achterin@gmail.com>
 ---
-I used an LLM (Claude) to find the cause, write the fix and run the test
+I used an LLM (Claude) to find the leak, write the fix and run the test
 below on my router. I reviewed the patch and the results.
 
-This is the same bug as in mt7996:
-https://patch.msgid.link/20261228-b4-mt7996-beacon-restart-v1-1-0c2ec1f23cbb@gmail.com
+Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
+driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build there.
 
-MT76_RESTART, which the mt7996 patch uses, does not fit here. The scan and
-channel code checks it on the first phy only, but mac80211 restarts the two
-bands of mt7915 separately. omac_mask is kept per band. The reset clears it
-since commit cd043bbba6f9 ("wifi: mt76: mt7915: fix omac index assignment
-after hardware reset").
+I loaded and unloaded the driver three times and then counted the relay
+buffers that were left in /proc/vmallocinfo:
 
-Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN) on 5 GHz, using the
-mt76 driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
-mac80211, with small changes to make it build there and debug prints.
+                          without the fix    with the fix
+  log not used            0                  0
+  log used                3                  0
 
-I requested a channel switch or color change one second after the start of
-a full reset. This is how many of the requests finished:
+With the fix, I also unloaded the driver three times while the firmware
+was sending log messages and fwlog_data was being read. The buffer was
+freed when the reader closed the file, without kernel warnings.
 
-request                            without the fix   with the fix
-both bands running
-  channel switch                   3 of 10           5 of 5
-  color change                     1 of 5            5 of 5
-only 5 GHz running, channel switch
-  same BSS index after the reset   0 of 4            4 of 4
-  other BSS index after the reset  4 of 4            4 of 4
+mt7996 has the same code. I left it unchanged because I have not tested it.
 ---
- drivers/net/wireless/mediatek/mt76/mt7915/main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c | 12 ++++++++++--
+ drivers/net/wireless/mediatek/mt76/mt7915/init.c    |  1 +
+ drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h  |  1 +
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-index 4bb3e86c85c7..a13a970a393e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-@@ -624,6 +624,7 @@ static void mt7915_bss_info_changed(struct ieee80211_hw *hw,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c b/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
+index 05207f63f94c..5b8b74efecd2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
+@@ -567,8 +567,9 @@ create_buf_file_cb(const char *filename, struct dentry *parent, umode_t mode,
+ static int
+ remove_buf_file_cb(struct dentry *f)
  {
- 	struct mt7915_phy *phy = mt7915_hw_phy(hw);
- 	struct mt7915_dev *dev = mt7915_hw_dev(hw);
-+	struct mt7915_vif *mvif = (struct mt7915_vif *)vif->drv_priv;
- 	int set_bss_info = -1, set_sta = -1;
- 
- 	mutex_lock(&dev->mt76.mutex);
-@@ -674,8 +675,11 @@ static void mt7915_bss_info_changed(struct ieee80211_hw *hw,
- 	if (changed & BSS_CHANGED_HE_BSS_COLOR)
- 		mt7915_update_bss_color(hw, vif, &info->he_bss_color);
- 
--	if (changed & (BSS_CHANGED_BEACON |
--		       BSS_CHANGED_BEACON_ENABLED))
-+	/* After a full reset, the firmware does not know the BSS until mac80211
-+	 * has added the interface again, which also uploads the beacon.
+-	debugfs_remove(f);
+-
++	/* relay requires this callback, but the file is already removed
++	 * together with the debugfs directory of the hw
 +	 */
-+	if ((changed & (BSS_CHANGED_BEACON | BSS_CHANGED_BEACON_ENABLED)) &&
-+	    (phy->omac_mask & BIT_ULL(mvif->mt76.omac_idx)))
- 		mt7915_mcu_add_beacon(hw, vif, info->enable_beacon, changed);
+ 	return 0;
+ }
  
- 	if (changed & (BSS_CHANGED_UNSOL_BCAST_PROBE_RESP |
+@@ -1310,6 +1311,13 @@ mt7915_debugfs_write_fwlog(struct mt7915_dev *dev, const void *hdr, int hdrlen,
+ 	spin_unlock_irqrestore(&lock, flags);
+ }
+ 
++/* call after the hw is unregistered and rx is stopped */
++void mt7915_debugfs_close_fwlog(struct mt7915_dev *dev)
++{
++	relay_close(dev->relay_fwlog);
++	dev->relay_fwlog = NULL;
++}
++
+ void mt7915_debugfs_rx_fw_monitor(struct mt7915_dev *dev, const void *data, int len)
+ {
+ 	struct {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/init.c b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+index 4b3bf2648d3d..19e8c8515848 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+@@ -1375,6 +1375,7 @@ void mt7915_unregister_device(struct mt7915_dev *dev)
+ 	mt7915_unregister_thermal(&dev->phy);
+ 	mt76_unregister_device(&dev->mt76);
+ 	mt7915_stop_hardware(dev);
++	mt7915_debugfs_close_fwlog(dev);
+ 
+ 	mt76_free_device(&dev->mt76);
+ }
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h b/drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h
+index e8d4c8ba4692..15750846ad9a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/mt7915.h
+@@ -640,6 +640,7 @@ int mt7915_mcu_muru_debug_set(struct mt7915_dev *dev, bool enable);
+ int mt7915_mcu_muru_debug_get(struct mt7915_phy *phy);
+ int mt7915_mcu_wed_enable_rx_stats(struct mt7915_dev *dev);
+ int mt7915_init_debugfs(struct mt7915_phy *phy);
++void mt7915_debugfs_close_fwlog(struct mt7915_dev *dev);
+ void mt7915_debugfs_rx_fw_monitor(struct mt7915_dev *dev, const void *data, int len);
+ bool mt7915_debugfs_rx_log(struct mt7915_dev *dev, const void *data, int len);
+ #ifdef CONFIG_MAC80211_DEBUGFS
 
 ---
 base-commit: 238127baf88779c7d6c4656baca0882affd8276d
-change-id: 20261230-mt7915-beacon-restart-42ed984bca71
+change-id: 20261230-mt7915-fwlog-leak-f7b89a2f2929
 
 Best regards,
 --  
