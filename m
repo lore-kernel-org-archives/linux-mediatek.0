@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAA1606A31F
-	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 16:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344F7606A31F
+	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 16:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzH7siMQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX35W9T+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n/bIQnE0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvjJCqe4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,94 +14,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=; b=nzH7siMQKob/E4SWWNpuUyTEyo
-	BCTEjKqWnlQ9cllxIcGKLT7/3neE9R6qXPtzp/EJVAAs9uH476uM916fZy44yuRZY8WovuvwpLqKV
-	R4ZHc5f4XICE0laWx5HXjqM/fuV1PLEZeVAcRK15RFI5YPLVqotGhLoZSZXo90GmHKP82e2lpKXNM
-	PWnwB/SOXd0CSyPP7qY6MRbN8OktVZvlO4fKEDqpsvlmLpgSdtyZg0cHKNPyyGy+A1aAe5fe4v5on
-	/ZMgHq+iG+uZR9kPLRR4YDo1BpHElJTu/jJ7FQ83G+tcd/ZWYf2aMwMoeHddSOYtK7KyGtl9c1KHG
-	d61KMaNw==;
+	bh=dKqoIVsaoCPylR8bFK0qr0BIcCVFt5d94CkuCeakn2w=; b=n/bIQnE0/5C/9E4XZRSpls+nub
+	5v1ABkbx8Xei+kv7wFhRPgOYhvSYp50mT8vLtFyGsdCawTV0A91sLliItxyZTENhHE7xYJILgS3Ff
+	CPeJi1UBQ9y8KuENRT+jn5uBeF6Eqwrmbbdaz8XO53i2pQnK4NQq6xWvJ5/q8ceSitUyZypBjOFOW
+	xBPmUwbNaScpV0zJ6qx5IQlsJ7ef5lXYYjVUKxYCK7nAbpqvghiXnK5ihCUqTYtQDCCmaqS0NuVlR
+	4JzDmzEYK9RfmtOSVJSkpm015hUCWCyllT8S/R9L6fJJnnArmooVxv8iUTHl8Q3k0MpNr/PNnCQkT
+	VQ7SWc/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiwPS-000000062Mn-3YIK;
-	Wed, 30 Dec 2026 16:20:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xiwPv-000000062OU-3tlG;
+	Wed, 30 Dec 2026 16:20:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiwPR-000000062Mb-0MWi
+	id 1xiwPu-000000062OM-1cIR
 	for linux-mediatek@lists.infradead.org;
-	Wed, 30 Dec 2026 16:20:17 +0000
+	Wed, 30 Dec 2026 16:20:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9770A601F9;
-	Wed, 30 Dec 2026 16:20:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DB21844581;
+	Wed, 30 Dec 2026 16:20:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798647615;
-	b=KgyLndEm94MYqs4ypXGCkTgWmXGIXGYOwsiL6R3EqRopeNJn9xkyGkmrmiz2mz2U97pW
-	 bjrdsUdcMWqh1nj//v4v57NG94SZwqdIBiKTfR8vui9ZF224OJS5I6Rje3ZsMpm5DcElx
-	 yHaPUFHG5U4eul0rULIEm4czV0fgcXwH2HRHONBo0OsF8D08AnmXLTQlNyfjKveZ+lpQa
-	 WP74LMuPTDAYKdKQLcUR/vYa8Mq0HkwRQnJR9BkjATKxJFKNg1PuN97b5Ga6V6XQM/PSu
-	 eOPO9jqOBylTZY688LOTbb1WRUmvB97i49rAloGxJSBGldyvJmAAuzkEZehIasTGQuQ==
+	t=1798647645;
+	b=bRV2fJ34guJ61XF/tykHmC9YQ2NgmUiZU2jvYBftLUT7Ur0BwXSdANrKP1RcjpghoqD5
+	 mqUkrjjFz7wjJkjzE/obQm4y1IWxu+movEmDfDdfgpEz9dyYOxJweMcjUfQ4hPAykeqf4
+	 Y8CvfGyzs53shg5XeVgmRJxfpydj+IiXEmRDkTxS/cIpgsUE8IpFBeR6FToQUzx7EhpEM
+	 AgGWX/wCisxaPM4oTm9HNOFV5RMavah/VA6wTSG0/J71SMiFrJDXuljki4BPVfOp5o6r/
+	 xXTx9Mr+KD2oXzo+Qwh2Lfq7xvTVk2WS+T3B7JQMcOZ3IFPGgnAor+wxnLFJQViiV1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798647615;
+	c=relaxed/relaxed; t=1798647645;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=;
-	b=3bz+Bys2Q9rsaIuPKLlO5egKQF0MiPTgubZdqSKyV48KUoLsWFK3LX+Dgigy0XXj5RY1
-	 vGZzDbmtB0ezjv+AYgXc6aAQlC84yxlUciqQVoz/f3tJ2KCl9j1m/Gx2w5g1xZwOxgJ1C
-	 aM2z1l7pPFZNckNJtOK9YZnKR9RgWIh9WTJzI9g48+MrxsFbeS7MPAs9sc2m6snFQw5BL
-	 SfuPjjglyitcJN0m8UNhGrmo0bxA68dOHa+FQH8EHMEBrMwIsKVD9D6TwZTjyCyu3y5vq
-	 X7ZipqpolWjqiB7Xx6qkkgFLw0tf4Mg97rSP/1cclZ5GQYu0C023F+WtIzM5J85dttA==
+	bh=dKqoIVsaoCPylR8bFK0qr0BIcCVFt5d94CkuCeakn2w=;
+	b=C+ax0rUrZiDE9q+2fFoiwYqGFwEI/rMRgYC+yoYMNRGYH/xKxXx5DUVhvq0i7EK9lBdj
+	 LmE0k/eeYq0SNI3p8aLxyMqZ6D+EA1IzooWubweTvOK0/NOCSgv+Z7DXDRqT/k+tt+LEU
+	 gaHNuR2EwrtHiaFjWBig95Xi+U2zE3KwfzAvRy9oCflYHrJ863HuON4OjjPQ6zxGdyeGH
+	 Zsd86oMvC2HZ1NfP1BAcLMQ93v6aMu3o1DrfRPwfYrcxEjQG3fkkBzk+DootiFJKtOZKQ
+	 SYgTXvuqnpmpOA3xdSRkjBkpx1xifBJIXN26fyVXMh84mQhfCcFO4oD9m5KdeiV2XIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE0501F000D9;
-	Wed, 30 Dec 2026 16:20:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 406191F000DB;
+	Wed, 30 Dec 2026 16:20:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647615;
-	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=;
+	s=k20260515; t=1798647645;
+	bh=dKqoIVsaoCPylR8bFK0qr0BIcCVFt5d94CkuCeakn2w=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IX35W9T+tfl2G5B/WJ26EZGCKPi/oU6sx4O3sI7XFY/ktEvD5yaNcZwWdSnop2oh6
-	 IjkYdpMX27ghwedX++Y6SQvjorKnPsDWx98M5RXYDao+E/nJg6rIw4iKsptYGIYmvV
-	 n5aDX6TrpiLqXWPivt9DoayVndTmuh5PJ19MHUWtMPwBM+4j3IXoKP/mIRuElc721J
-	 h94abAv8OBSSZyNy4iLVg6HmkWdON94b/dpt7WW5Yef8IEkS39daDow85IuJFrQmRs
-	 S3jUiEGkXP6xP5/5IEdiMEPUGgzCKuk/ZppAqlAl8XE9VfjwGhyXC7twyJRv4kBeo8
-	 C2wwwhUHLezwg==
+	b=kvjJCqe42jlPldD20MvGT/+PXmsUb3pivpDN+AdodRC3dGq/1JtRkF1CpCVDCOzG6
+	 1WqVQI3ULhKRx6fwfqC+yRLyQ+7MZfNiILBSFu905YKDlzQTU2rHCwO9x09BM/8zKX
+	 SzL8XVmiqlgJ9fqbWDN6/djnDq2XxihTB+oxJGEpTqOvwPAG/LeDS/P5gLE2VqpC4F
+	 hPIzS8E9eQidJhnDnSC+SG7MlNXiehccTYwCzhcgy+1xhzmlJKUbopKYvArR/exZc9
+	 9sg3Gebm0fv0U7CQAgs8Na2rYNyeOeqxeiefNLkcfpLcgZKqmbNFA1tn22ZL5w9V1O
+	 xtBd8wqAbx86A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 23B9F58BB8;
-	Wed, 30 Dec 2026 16:20:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C921158BC4;
+	Wed, 30 Dec 2026 16:20:44 +0000 (UTC)
 From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 17:20:11 +0100
-Subject: [PATCH mt76] wifi: mt76: mt7915: keep the bitrate mask over a full
- chip reset
+Date: Wed, 30 Dec 2026 17:20:43 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7915: keep the throttle state when a
+ band starts
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-mt7915-bitrate-v1-1-7ce49dbcdc5e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7WATa0SvUlxkkqkdwSiZKELp3
- U3q8j3e/wsoZ2GFS7dA5o+oPFMFs+sgzD7dGCVWBttbZ+yhx0c5nc0RSUr2hTGwjYaGyXk7QB2
- 9Mk/y3Q5HqK2D69/qm+4cSvtqHXllpOxTmJtKFPdbva4/AoAF+pMAAAA=
-X-Change-ID: 20261230-mt7915-bitrate-ce2d1b4f6a24
+Message-Id: <20261230-mt7915-throttle-v1-1-a82a202520f6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw6CMBBFf4XM2kY6BAR/xbjoY7Q1WsxMNSaEf
+ 6fF5Tk59y4gxJEEzs0CTN8ocU4F9KEBF0y6k4q+MGCLg8auVa98mnSvcuA55ycpg76bxlGj1wb
+ K6s10i7/98QIlHuD6t/KxD3K5ntXOGiFl2SQXqkrWH/d6XTcg4P0YlAAAAA==
+X-Change-ID: 20261230-mt7915-throttle-a2d398812d1a
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>
 Cc: Shayne Chen <shayne.chen@mediatek.com>, 
  Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
  linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798647613; l=3309;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798647644; l=2703;
  i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
- bh=DodpMLdejpBKSOIBstDjeYJoYdFRZUhn6sLfnXdybeM=;
- b=WtUN/3rXsZkiWuD5TfvOO2BOIVgrAdAwpTnW9Mrc2rqptZ6y3buuHcfhi3CoG8d7346ux0NVT
- 7Zq3PNJ0PEZBG0fykOUHyR341jLHwLlvIdOu/AhpiGkEkbr/BsPbQC9
+ bh=KrnrrOPAr/XCxq6tfzVHB/yQDTf6A7Pi0Q1KZtZ14P4=;
+ b=g2yZKeOl+lRkr9NQ1OPA0+1V6QZbp4bUD3wgsetQEx0OsZo5VxrwaQFJRmDjvY7GYghszW9e0
+ UeLyWb/HjGyBoMqk2UUFLgI6HM5V7wVRYS5avFeabFnxmPluukD2/pP
 X-Developer-Key: i=achterin@gmail.com; a=ed25519;
  pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
 X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
  auth_id=2023
 X-Original-From: Christoph Krapp <achterin@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,78 +123,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Christoph Krapp <achterin@gmail.com>
 
-After a full chip reset, mac80211 adds the interfaces again, but does not
-call set_bitrate_mask() again. The driver still has the mask, but
-mt7915_add_interface() overwrites it with the default. Rates set with
-"iw dev <interface> set bitrates" are lost, and nothing reports it.
+mt7915_run() always sets the throttling duty cycle to its maximum, but
+cdev_state still holds the state set through the cooling device. After a
+band was stopped and started again, or after a full chip reset, the
+cooling device reports a state that is no longer in effect. Writing the
+same state again does not help, because
+mt7915_thermal_set_cur_throttle_state() returns early if the state did
+not change.
 
-Set the default mask only when a new interface is added. mac80211 clears
-the driver data when it removes an interface, but not when it restarts
-the hardware, so mvif->phy is only unset for a new interface.
+A state set while the band is stopped gets lost in the same way.
 
-Fixes: 8a55712d124f ("wifi: mt76: mt7915: enable full system reset support")
+Use cdev_state to set the duty cycle when a band starts.
+
+Fixes: 7d12b38ab6f6 ("wifi: mt76: mt7915: call mt7915_mcu_set_thermal_throttling() only after init_work")
 Signed-off-by: Christoph Krapp <achterin@gmail.com>
 ---
 I used an LLM (Claude) to find the bug, write the fix and run the test
 below on my router. I reviewed the patch and the results.
 
 This is the same bug as in mt7996:
-https://patch.msgid.link/20261229-mt7996-bitrate-v1-1-2337ddb13625@gmail.com
+https://patch.msgid.link/20261229-mt7996-throttle-v1-1-10d2310fc2fc@gmail.com
 
 Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
 driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
-mac80211, with small changes to make it build there. The driver with the
-fix also contained the patch "wifi: mt76: mt7915: keep the throttle state
-when a band starts", which I am sending separately. Both drivers had
-changes to the thermal code for testing that patch.
+mac80211, with small changes to make it build there. For the test, I also
+lowered the minimum for temp1_crit and temp1_max to 20 °C so that
+throttling starts right away, and logged the thermal events.
 
-HE TX rate in Mbit/s to a client on 5 GHz (80 MHz), limited with
-"iw dev <interface> set bitrates he-mcs-5 1:3", read once a second. 136 is
-HE-MCS 3 with one stream, the limit. Without a limit, the rate varied:
+Duty cycle reported by the firmware when throttling starts, with the
+cooling device at state 60. State 60 in effect gives 20 %, state 0 gives
+50 %. The values were the same on 2.4 GHz and 5 GHz:
 
-                       readings   without the fix   with the fix
-  no limit             5          817-1134          817-1134
-  limit set            5          136               136
-  client reconnected   5          136               136
-  full chip reset      25 / 24    544-613           136
-  limit removed        5          408-817           272-907
-  limit set again      5          136               136
+                                   without the fix    with the fix
+  both bands stopped and started   50 %               20 %
+  state set while they are stopped 50 %               20 %
+  full chip reset                  50 %               20 %
 
-With the fix, a new interface still starts without a limit after Wi-Fi was
-stopped and started.
+The driver with the fix also contained the patch "wifi: mt76: mt7915: keep
+the bitrate mask over a full chip reset", which I am sending separately.
 ---
- drivers/net/wireless/mediatek/mt76/mt7915/main.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/mt7915/main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-index 4bb3e86c85c7..4c00d3eabf4b 100644
+index 4bb3e86c85c7..81a821fb679c 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-@@ -233,6 +233,12 @@ static int mt7915_add_interface(struct ieee80211_hw *hw,
- 		goto out;
+@@ -58,7 +58,8 @@ int mt7915_run(struct ieee80211_hw *hw)
  	}
- 	mvif->mt76.omac_idx = idx;
-+
-+	/* a hardware restart adds the interface again without a remove, and
-+	 * mac80211 does not set the bitrate mask again
-+	 */
-+	if (!mvif->phy)
-+		mt7915_init_bitrate_mask(vif);
- 	mvif->phy = phy;
- 	mvif->mt76.band_idx = phy->mt76->band_idx;
- 	mvif->mt76.wcid = &mvif->sta.wcid;
-@@ -274,7 +280,6 @@ static int mt7915_add_interface(struct ieee80211_hw *hw,
- 		vif->offload_flags = 0;
- 	vif->offload_flags |= IEEE80211_OFFLOAD_ENCAP_4ADDR;
  
--	mt7915_init_bitrate_mask(vif);
- 	memset(&mvif->cap, -1, sizeof(mvif->cap));
+ 	ret = mt7915_mcu_set_thermal_throttling(phy,
+-						MT7915_THERMAL_THROTTLE_MAX);
++						MT7915_THERMAL_THROTTLE_MAX -
++						phy->cdev_state);
  
- 	rcu_assign_pointer(dev->mt76.wcid[idx], &mvif->sta.wcid);
+ 	if (ret)
+ 		goto out;
 
 ---
 base-commit: 238127baf88779c7d6c4656baca0882affd8276d
-change-id: 20261230-mt7915-bitrate-ce2d1b4f6a24
+change-id: 20261230-mt7915-throttle-a2d398812d1a
 
 Best regards,
 --  
