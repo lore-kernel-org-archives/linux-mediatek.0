@@ -2,62 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3C8606A31F
-	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 21:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B0B606A31F
+	for <linux-mediatek@archiver.kernel.org>; Wed, 30 Dec 2026 22:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2bDH6JEc;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=R/+D5YJw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D7swPFte;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbM71Ajb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=; b=2bDH6JEcpz3bMU
-	RQvSjWvIEIUvEi4NQcat7r3VxlCv8iRTFicXuRAGXjTnxYwGvWzlAk4DYP7yeYuDwm+KFhEmDXaZr
-	hkIQCaej/+vvZsuykaRcYPs7ikYgRR2TmEKHmIoMDXQRoTceGhFR8/oW3VS/QXVEhvmDTW8hxB/x0
-	bckzxscOqFQDWfQVxzVLb/30X+WsoWXt2T6ASewFgilWUrnibfm7xW0Ig121yow3947WOqQ3ASHSv
-	4Z42FjhcJohh+kLVMRhOC4er1iXsRNASsEXBy257QQ1knmSLP2SM2LVqi5LnksS1plVGLt5nFawoy
-	RJHbX4bJ9Tu2EOyQDhKQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=; b=D7swPFteC7nt3ZfHgedNxkynS2
+	OeQfuuOldthiIaJ3Ehi/95TIZvkGsQDmb54kC1U9/pBwxo0Gm9Z4F0ydzlcIru6WQXgyJ8qZtNrLE
+	HpH4+BQkBuehZi3+mVfA1C9nArcDp+SU7yyJAr/cCHEIsWzoE/v3uBRpAf6QmsKu7wS+tFRUUCYy5
+	BV1sLaseZ+8KQ+mXh+oF0zdzj74NNrqIVmSHS/hwPzAGllGC0NSSo9Jp5bAHUQY/FkZG68aI2g/ZH
+	L/mHwET/IXLNGHgigQ2K7WNIZqlweqTXBf/uuexps9ECuixU+uOjyW50npiIb3LM4zIt2MGgMbaSs
+	u8UsTkkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj1Af-00000006PyX-1iyS;
-	Wed, 30 Dec 2026 21:25:21 +0000
-Received: from mail-4325.protonmail.ch ([185.70.43.25])
+	id 1xj1k4-00000006Req-1xIA;
+	Wed, 30 Dec 2026 22:01:56 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj1Ac-00000006Pxf-28hi
+	id 1xj1k3-00000006Rek-3yZL
 	for linux-mediatek@lists.infradead.org;
-	Wed, 30 Dec 2026 21:25:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798665913; x=1798925113;
-	bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=R/+D5YJw3C9Ye3vzXDcDdfxmgAu/L4F5Cbnm9ffQAXOPDhUB0gryNkJ7rmgiF650G
-	 tARvUNXoSu1ra49EGPWMtFMo/pg548PFcM5/jhMuqkyVe39giCdUdOHzsTV3qawzjZ
-	 Eq3+cDhQmaWoWC4ljB/jqxFddyOeSIe2MyYrJCLdqdMcS5J4d/uWHCs4JUZTF6QIIf
-	 5ltMXTEn+m3RTIb2NZFWHA5XFAm8Am7jiy8q86iBFIRBb7aKyar68FCOKaqQspQE6h
-	 eOY73GSlTWL5QDTJ07/gN9DlOoz5U9EjK/hMxTx01VLqNTj+eh5E6VU93PO3/257wH
-	 t7rtdTc5BXaqA==
-Date: Wed, 30 Dec 2026 21:25:07 +0000
-To: Mario Limonciello <mario.limonciello@amd.com>
-From: Cristian <cristianpacheco@protonmail.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Message-ID: <N_0hrMMjBGu3Gk0HYOF0eRYV6Zdk7k5__m1gdsBLwSMKKFi1OcjelnVYUwomWJlZiGAgwGdrqT5OsqUqKURtit5Wh45aIxsPNdcFlPM9h-0=@protonmail.com>
-In-Reply-To: <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com> <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info> <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com> <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info> <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com> <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info> <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com> <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info> <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-Feedback-ID: 5024784:user:proton
-X-Pm-Message-ID: ffeb0b6150f576dc68379e0ce741d499353c0ae3
+	Wed, 30 Dec 2026 22:01:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E042F600EA;
+	Wed, 30 Dec 2026 22:01:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798668114;
+	b=j3stDmpbXh7mILUzBCd57x/I4i+p8S419/RjggbyskraeDsIHhS0b04EaKEBZqbMOyyt
+	 nj+V2FDQia4wKcGoPgRCQK+W71u8mShLwRmWfmacGI4rC7UmD9dcXd00idKSxRgAVm5Fd
+	 X9Z6U3eef2GpuFt+Zbw4yLrhdyqRHHcNglyEJYOJMnfIFt+bOqpFLT8GMIEtM9awFi//4
+	 zF8RemfOPqv0Gd3xsyBabzznMMat4k03a2Rhwr27lVkRez/Ip2PNfzvFqdiRAW7Pk1piV
+	 xF/JJBu3rHkTbc2gVnl1fxBvyS2v3Xh6yzp80mHObO9IuxaS6z/UewCun24p1FRnFQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798668114;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=;
+	b=0dWOrrCHVUsdVm9IVKlA0LErXKhg1hsh0oDK1ciMoZY3OzX7FOOtS/nf4ybpdOm4JKc/
+	 pot9eds1MYLx8KtCAZrRoAD/feXW5C55C2P2c1LR6QJF8g4HEPH/IgP0rbDjMN7dS8ey/
+	 oW5vYg+Su8lLVOpGJdJxjO/cZX1sSV3iDnjB3XuNp2mfZWrQiDs8DcuRSmZuITqi7+LoF
+	 eDAHmEnBtpqCkdUK7t5X3th8+s06FoUdC/DTSBMcmsvDcIIWwF7usJR9qmgiwq3rmEdSL
+	 uiBrzTbum1/o7Ec+9w7iqM6snQmRDWuhLS8KroDiSuydIrGuKcaJJ9gXAEhyN1KS+6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2513D1F000DA;
+	Wed, 30 Dec 2026 22:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798668114;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hbM71AjbArIK9+Mpbs1sp36POdX7/wYG0zn2Cn97C80BTxlgnxkZXGhECdBKfUPBy
+	 Wn0Yqvi8E8keBfjASrMbqkANdJasBgCB5ufmNbVGK6GTurfdgGCiOt3EgbvlA6wReG
+	 POQiMKNft+h2vWEDoh8h9jbCDi1rWIBVvSCc2cNsDu8b+Y4JSX8UZaYAPJMTEtLZ1v
+	 oZKYu6qytdlEEVeRpq16UGcIHtu8NlTuDAygxnfooCuxzN+0PXS7+3lwcVF927Ao2I
+	 ztBWC7KQJALtyzGLpDGuEAyjPSSa2soDe5FHBFbVzXp+npxbu0OYls1KbkRVJbdN8s
+	 WKweLTzq1M1zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AA22E58C8C;
+	Wed, 30 Dec 2026 22:01:53 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 23:01:53 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7915: do not count the time a band is
+ stopped in the survey
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_132518_719172_A4A68371 
-X-CRM114-Status: GOOD (  33.64  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-mt7915-survey-v1-1-72c895f6fc66@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0JmbQOtUsGrGBeddpCaWM0MEA3h7
+ ra4fC/v/xWEOJLApVqBaYkSXymDPlTgR5fupGLIDKYxVptjo57TudetkpkX+ioabEc9YmfDCfL
+ mzTTEz/53hZxauP2tzPggP5Wr0qETUsgu+bGohKHe6237AcaeTkqSAAAA
+X-Change-ID: 20261230-mt7915-survey-ef68e9bb86d4
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798668113; l=2841;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=OVHqLet0wVmn9LiDTnahABs3GIkQr0Y2Q0hYG8CPdo8=;
+ b=IFff1tZmfDTlzRE6RgwPwRxAq1OgzAiuPBKunNrgImCcScZ+i711eAAxcB/TVrdZbqQjcrsnn
+ 3vRtwWwyp+pDSWBlPj+JeOK1IaPfD+rM9qXHhhEFi2ybCFPei8gpz/O
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,152 +111,86 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: achterin@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 03:43, Mario Limonciello wrote:
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
+From: Christoph Krapp <achterin@gmail.com>
 
-Agreed, I will bisect the kernel with the bad firmware in place when I
-am back at my desk in early January.
+mt7915_run() normally restarts survey_time only on the first start of a
+band or if no other band is running. When a band starts again while the
+other one is running, the next survey update adds the time it was stopped
+to the active time of the channel. This also happens after both bands were
+stopped, to the band that starts last.
 
-In the meantime, two other users have reported the same problem on the
-revert MR (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_reques=
-ts/1448):
+The channel then looks less busy than it is. hostapd uses the ratio of busy
+to active time to select a channel.
 
-- ThinkPad P14s Gen 6 AMD, same MT7925 [14c3:7925] / [17aa:e025],
-  kernel 7.3.11, 5 GHz to a FRITZ!Box 7590: with 20261126 (15110556),
-  iperf3 TX drops to under 1 Mbit/s with hundreds of retransmissions,
-  while iw still reports VHT-MCS 7. With 20261016 it gets 286-409 Mbit/s.
-  They also report that the Bluetooth firmware shipped with it
-  (20261126113256, 9a4b898c) fails with "Execution of wmt command
-  timed out".
+Restart survey_time on every start.
 
-- NETGEAR WiFi 7 USB adapter (mt7925u, 0846:9072), kernel 7.4.0,
-  5 GHz: with 20261126, ping to the router reaches 1-2 seconds on
-  average and downloads stall. With 20261016 it is back to a few ms.
+Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
+---
+I used an LLM (Claude) to find the bug, write the fix and run the test
+below on my router. I reviewed the patch and the results.
 
-So 15110556 is bad on PCIe and USB, on 7.3.x and 7.4, and with
-three different APs. That makes a driver change between 6.18 and 7.3
-less likely to be the only cause, at least for 15110556. Note that I
-tested 6.18 with 20261016 (5a3f625f), not with 15110556.
+This is the mt7915 part of the bug I reported for mt7996. mt7915 needs
+both patches: [1] stops the counting in mt76_update_survey() while the band
+is stopped, and this one leaves out the stopped time when the band starts
+again.
 
-For both of them 20261016 works on 5 GHz. For me 20261016 breaks 6 GHz
-and degrades 5 GHz, which is why the MR goes back to 20260813. I have
-asked them to test 20260813 as well, so that we know the revert target
-is safe on their setups too.
+Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
+driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build there.
 
-The bad firmware is now in tag 20261224, so distributions are shipping
-it (Arch has linux-firmware-mediatek 20261224).
+I stopped 5 GHz for at least 25 seconds and started it again. Between the
+two survey dumps, it was running for at most 12 seconds, so the active
+time of its channel must not grow by more than that. It grew by:
 
-Thanks,
-Cristian Pacheco
+                            neither   only [1]   only this   both
+  only 5 GHz stopped        33 s      33 s       4 s         4 s
+  both bands stopped        36 s      36 s       6 s         5 s
+
+I also read the survey every 3 seconds for 15 seconds while 5 GHz was
+stopped. The active time must not grow at all here. It grew by:
+
+                            neither   only [1]   only this   both
+  5 GHz stopped             15 s      0 s        15 s        0 s
+
+The busy time did not grow while the band was stopped.
+
+[1] https://patch.msgid.link/20261228-mt7996-survey-v1-1-5e8710223f68@gmail.com
+---
+ drivers/net/wireless/mediatek/mt76/mt7915/main.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+index 4bb3e86c85c7..a8160036a6fd 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+@@ -81,6 +81,8 @@ int mt7915_run(struct ieee80211_hw *hw)
+ 	if (ret)
+ 		goto out;
+ 
++	/* leave out the time the band was stopped */
++	phy->mt76->survey_time = ktime_get_boottime();
+ 	set_bit(MT76_STATE_RUNNING, &phy->mt76->state);
+ 
+ 	if (!mt76_testmode_enabled(phy->mt76))
+
+---
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261230-mt7915-survey-ef68e9bb86d4
+
+Best regards,
+--  
+Christoph Krapp <achterin@gmail.com>
 
 
-
-
-
-Sent with Proton Mail secure email.
-
-On Tuesday, December 22nd, 2026 at 3:43 AM, Mario Limonciello <mario.limonc=
-iello@amd.com> wrote:
-
->=20
->=20
-> On 12/22/26 03:40, Thorsten Leemhuis wrote:
-> > On 14.12.26 14:41, Mario Limonciello wrote:
-> >> On 12/14/26 04:39, Thorsten Leemhuis wrote:
-> >>> On 12/4/26 15:22, Mario Limonciello wrote:
-> >>>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
-> >>>>> On 12/2/26 21:46, Cristian Pacheco wrote:
-> >>>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-> >>>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) wi=
-th
-> >>>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-> >>>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
-> >>>>>>> Thx for the report. In case there is no reply here soon, please
-> >>>>>>> report
-> >>>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and=
- ask
-> >>>>>>> for a revert while describing the problem, as this from what I sh=
-ould
-> >>>>>>> not happen, as explained in
-> >>>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
-> >>>>>> Thanks, Thorsten. Issues appear to be disabled on that project: th=
-ere
-> >>>>>> is no Issues entry, and /-/issues/new returns 404 even when logged=
- in.
-> >>>>> Ohh, that must have changed recently, as I think the path I outline=
-d
-> >>>>> worked a few months ago for two other reverts (or I'm confused).
-> >>>>     I accepted pull requests from the robot from
-> >>>> Mediatek requested firmware changes.
-> >>>>
-> >>>> If a revert is needed and Mediatek agrees; send a PR with a revert.
-> >>>
-> >>> Well, a week went by and Mediatek afaics didn't even react from what =
-I
-> >>> see in this thread and the recent comment from Cristian in the follow=
-ing
-> >>> draft with a revert (or am I missing something?):
-> >>> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/14=
-48
-> >>>
-> >>> What now? Wait longer? Or revert to enforce our rules?
-> >>
-> >> Has anyone figured out why 6.18.y is OK and 7.3 isn't?
-> >
-> > Does that matter? If Linux' rules wrt to regressions apply for
-> > Linux-firmware as well, then users should be free to update one without
-> > changing the other without breaking anything.
->=20
-> It matters to explain the issue.
->=20
-> I say this because perhaps the right answer is actually to revert a
-> linux kernel commit.
->=20
-> >
-> > At least afaics. Or am I missing something? Or do we have different rul=
-es?
-> >
->=20
-> Gray area.
->=20
-> >> I would think there is some related driver work to understand this mea=
-ns.
-> >>
-> >> I have no problem reverrting firmware in linux-firmware but we really
-> >> need the vendor's permission.
-> >
-> > If we don't have different rules, that the linux-firmware maintainers
-> > should not have to wait for the vendors permissions. Of course it would
-> > be nice to have that (especially as a revert always bears the risk or
-> > introducing other regressions), but given that now another week went by
-> > without any reaction from the vendor (or was there one I missed?) is
-> > unfortunate.
->=20
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
->=20
-> >
-> > Ciao, Thorsten
-> >
-> >>    They might prefer to have a firmware> binary change.
-> >>> A) An ack on a mailing list is totally fine.
-> >> B) A message on the revert MR.
-> >>
-> >> Just something we can link to.
-> >>
-> >>>
->=20
-> 
 
