@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77347606A31F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 22:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989A6606A31F
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 22:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z+RGZd0G;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EL5zLH6a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3fgjRjTh;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=T3I1y4GZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qg7fpTr0dId2ExUo8f07pOLpE3i931sp/vNEnwBZwzM=; b=z+RGZd0Gi3UHK6nlenJ459EhXY
-	9jThoQowJlnX1lkeQVlMs9nojL9rhLCzrVGYK/TlHZCixynGcACIhF/Aedf1peDNm2u8AGPIToy5t
-	KaFuzql/GUxGqaknuQLOyk5vSvfBa7ZtRnrciuNB2OgIvfvdIlNQM13SoGo/ZUsa8bLIqIBUaGMQR
-	a/b6SufJY1gJaz6L2ndoqwX3WknBPL/i/3MDPe1ghmTngHYACyw09eV6eeceG4C92iKx58phkvi0v
-	cOLKbELirfnHri8vVf/RisjQNxZzQ0NqP9EBRG16pHyQncTZph50mADqa+Uyn7mymrF8uqWJ6K19H
-	n638REPw==;
+	bh=9rJQWXM4ouy6ASQt0iXR8guak2T62Z1UXUqYW4amSzw=; b=3fgjRjThEVotp2Ac/KTEA18XEe
+	A47T20D1LCC49ni1FLepVctFZVLZhmTfGZj285oJJ6bHZFp3FjW5KgcJ+xKBVVH6QxReFZU4lSVoI
+	wbsfVtlqwqybHOhbaOtecwB4a7JdXtdZIn28mGNEZc0Tvv+b+3AoBgRlBlACwDYolEJIJtphkkYZg
+	llopYTsyjqLpTPyPSVQbty4uQ7ZBdNNVYQomVR9YJs9N7keDq0A+F+5004JvenjGa64OqUUMjTCU5
+	27loNZqlHpN1yQpfsIITx2NsdoV1lQVs2awEg5AHpt/wyTVYeTMtDotkgNmVpP3a1CytFFoyXq3rq
+	yFtEAUEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjP0o-00000000bmh-0jPa;
-	Thu, 31 Dec 2026 22:52:46 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xjP0q-00000000bop-1Rl4;
+	Thu, 31 Dec 2026 22:52:48 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjP0k-00000000bkg-1R5P
+	id 1xjP0n-00000000bmC-1JnR
 	for linux-mediatek@lists.infradead.org;
-	Thu, 31 Dec 2026 22:52:43 +0000
-X-UUID: dd300b68056c11f28e51952ba0515d3f-20261231
+	Thu, 31 Dec 2026 22:52:46 +0000
+X-UUID: e1d7fe46056c11f2a4e13b4fd4c7c379-20261231
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=qg7fpTr0dId2ExUo8f07pOLpE3i931sp/vNEnwBZwzM=;
-	b=EL5zLH6aUOBJac0zRHQW1+6SQ9P8Ew+HxVrPDDbGsF8rK2f+dX6+mTho7Zy+5YMYx5zInRCpvF/pd3rP9O2BDl+1St6W4jZZzaCpb5ID2apEogk/vcinzUN08ojLugtOFyB0HDVFC6ON60l6YFQblt4qOOTQqQFPezJQCMJmEwc=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=9rJQWXM4ouy6ASQt0iXR8guak2T62Z1UXUqYW4amSzw=;
+	b=T3I1y4GZuaYZnJ5VSnSWl8nIJmdJ1jgJ+X0cJOuCOqyOpGJ4N+ECcwExp0eFud97Iks7stepiuF/zrDsprZdoGGu8uEDJ0mMakVd5UZmZvl6qXf682CRFUQVMoohM38IPjGr6Xbo0O45nzjbuDapoVdhQ1+SYtwjSx42Qb90tNI=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:854c0686-28a1-46b1-9380-2afdd81a9d9c,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:d901fe04-4228-4c3a-90f5-e71076b98393,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:f10e0f29-3d5d-44d8-8341-7b56beda557a,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:d36851b,CLOUDID:fef035de-c40d-4159-b241-ccb970fac637,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: dd300b68056c11f28e51952ba0515d3f-20261231
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
+X-UUID: e1d7fe46056c11f2a4e13b4fd4c7c379-20261231
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
 	(envelope-from <ryder.lee@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1222182339; Thu, 31 Dec 2026 15:52:32 -0700
+	with ESMTP id 1502847971; Thu, 31 Dec 2026 15:52:40 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 1 Jan 2027 06:52:30 +0800
+ 15.2.2562.56; Fri, 1 Jan 2027 06:52:38 +0800
 Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 1 Jan 2027 06:52:28 +0800
+ 15.2.2562.56 via Frontend Transport; Fri, 1 Jan 2027 06:52:36 +0800
 From: Ryder Lee <ryder.lee@mediatek.com>
 To: Felix Fietkau <nbd@nbd.name>
 CC: Lorenzo Bianconi <lorenzo@kernel.org>, Shayne Chen
@@ -64,18 +64,20 @@ CC: Lorenzo Bianconi <lorenzo@kernel.org>, Shayne Chen
  Monroe <chad@monroe.io>, <linux-wireless@vger.kernel.org>,
 	<linux-mediatek@lists.infradead.org>, <linux-kernel@vger.kernel.org>, Ryder
  Lee <ryder.lee@mediatek.com>
-Subject: [PATCH 1/4] wifi: mt76: add mt76_bus_is_hung() helper
-Date: Thu, 31 Dec 2026 14:52:13 -0800
-Message-ID: <20261231225217.3932381-1-ryder.lee@mediatek.com>
+Subject: [PATCH 4/4] wifi: mt76: mt7996: override wrong A-die straps from the EEPROM
+Date: Thu, 31 Dec 2026 14:52:16 -0800
+Message-ID: <20261231225217.3932381-4-ryder.lee@mediatek.com>
 X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261231225217.3932381-1-ryder.lee@mediatek.com>
+References: <20261231225217.3932381-1-ryder.lee@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_145242_389439_D8208079 
-X-CRM114-Status: GOOD (  19.63  )
+X-CRM114-CacheID: sfid-20261231_145245_362952_7B6E232F 
+X-CRM114-Status: GOOD (  18.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,415 +97,190 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a helper to read dev->bus_hung and use it in the drivers that read
-the flag directly.
+From: Chad Monroe <chad@monroe.io>
 
-Also skip the DMA ring register access, the TX cleanup, the RX
-processing and the wait for an MCU response in the common code while the
-bus is hung, so that a driver that sets the flag does not access a dead
-bus.
+A module reset latches the A-die straps again. If the firmware drives a
+strap pin as a GPIO output at that time, an MT7996 with three A-dies can
+latch the straps of the variant with two, and a reboot keeps that latch.
+The next probe then loads the wrong firmware variant and runs with fewer
+antennas.
 
+If the straps give two A-dies but the device tree EEPROM has more TX
+paths than that variant, run as the variant with three A-dies. Also set
+the force field of the trap register.
+
+Suggested-by: Ryder Lee <ryder.lee@mediatek.com>
+Signed-off-by: Chad Monroe <chad@monroe.io>
 Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
 ---
- drivers/net/wireless/mediatek/mt76/dma.c      | 33 ++++++++++++++-----
- drivers/net/wireless/mediatek/mt76/mcu.c      |  7 ++--
- drivers/net/wireless/mediatek/mt76/mt76.h     |  5 +++
- .../net/wireless/mediatek/mt76/mt76x0/usb.c   |  2 +-
- .../wireless/mediatek/mt76/mt76x02_usb_mcu.c  |  2 +-
- .../net/wireless/mediatek/mt76/mt76x2/usb.c   |  2 +-
- .../net/wireless/mediatek/mt76/mt7921/mac.c   |  4 +--
- .../wireless/mediatek/mt76/mt7921/sdio_mac.c  |  6 ++--
- .../net/wireless/mediatek/mt76/mt7921/usb.c   |  4 +--
- .../net/wireless/mediatek/mt76/mt7925/init.c  |  4 +--
- .../net/wireless/mediatek/mt76/mt7925/mac.c   |  4 +--
- .../net/wireless/mediatek/mt76/mt7925/usb.c   |  6 ++--
- .../net/wireless/mediatek/mt76/mt792x_usb.c   |  4 +--
- drivers/net/wireless/mediatek/mt76/npu.c      |  3 +-
- drivers/net/wireless/mediatek/mt76/usb.c      |  2 +-
- 15 files changed, 56 insertions(+), 32 deletions(-)
+ drivers/net/wireless/mediatek/mt76/eeprom.c   |  3 +-
+ drivers/net/wireless/mediatek/mt76/mt76.h     |  1 +
+ .../wireless/mediatek/mt76/mt7996/eeprom.c    | 42 +++++++++++++++++++
+ .../net/wireless/mediatek/mt76/mt7996/init.c  | 29 +++++++++++--
+ .../wireless/mediatek/mt76/mt7996/mt7996.h    |  1 +
+ .../net/wireless/mediatek/mt76/mt7996/regs.h  |  5 +++
+ 6 files changed, 77 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/dma.c b/drivers/net/wireless/mediatek/mt76/dma.c
-index 66858634b9c0..8683041af968 100644
---- a/drivers/net/wireless/mediatek/mt76/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/dma.c
-@@ -191,9 +191,14 @@ mt76_dma_queue_magic_cnt_init(struct mt76_dev *dev, struct mt76_queue *q)
-  * corrupting q->head/q->tail.
-  */
- static int
--mt76_dma_read_dma_idx(struct mt76_queue *q, int fallback)
-+mt76_dma_read_dma_idx(struct mt76_dev *dev, struct mt76_queue *q, int fallback)
- {
--	u32 idx = Q_READ(q, dma_idx);
-+	u32 idx;
-+
-+	if (mt76_bus_is_hung(dev))
-+		return fallback;
-+
-+	idx = Q_READ(q, dma_idx);
- 
- 	return idx < q->ndesc ? idx : fallback;
+diff --git a/drivers/net/wireless/mediatek/mt76/eeprom.c b/drivers/net/wireless/mediatek/mt76/eeprom.c
+index 2d490e3412cc..9dabb6b1f11a 100644
+--- a/drivers/net/wireless/mediatek/mt76/eeprom.c
++++ b/drivers/net/wireless/mediatek/mt76/eeprom.c
+@@ -151,7 +151,7 @@ int mt76_get_of_data_from_nvmem(struct mt76_dev *dev, void *eep,
  }
-@@ -201,6 +206,9 @@ mt76_dma_read_dma_idx(struct mt76_queue *q, int fallback)
- static void
- mt76_dma_sync_idx(struct mt76_dev *dev, struct mt76_queue *q)
+ EXPORT_SYMBOL_GPL(mt76_get_of_data_from_nvmem);
+ 
+-static int mt76_get_of_eeprom(struct mt76_dev *dev, void *eep, int len)
++int mt76_get_of_eeprom(struct mt76_dev *dev, void *eep, int len)
  {
-+	if (mt76_bus_is_hung(dev))
-+		return;
-+
- 	if ((q->flags & MT_QFLAG_WED_RRO_EN) &&
- 	    (!is_mt7992(dev) || !mt76_npu_device_active(dev)))
- 		Q_WRITE(q, ring_size, MT_DMA_RRO_EN | q->ndesc);
-@@ -214,7 +222,7 @@ mt76_dma_sync_idx(struct mt76_dev *dev, struct mt76_queue *q)
+ 	struct device_node *np = dev->dev->of_node;
+ 	int ret;
+@@ -169,6 +169,7 @@ static int mt76_get_of_eeprom(struct mt76_dev *dev, void *eep, int len)
  
- 	Q_WRITE(q, desc_base, q->desc_dma);
- 
--	q->head = mt76_dma_read_dma_idx(q, 0);
-+	q->head = mt76_dma_read_dma_idx(dev, q, 0);
- 	q->tail = q->head;
+ 	return mt76_get_of_data_from_nvmem(dev, eep, "eeprom", len);
  }
++EXPORT_SYMBOL_GPL(mt76_get_of_eeprom);
  
-@@ -234,7 +242,7 @@ void mt76_dma_queue_reset(struct mt76_dev *dev, struct mt76_queue *q,
- 	}
- 
- 	mt76_dma_queue_magic_cnt_init(dev, q);
--	if (reset_idx) {
-+	if (reset_idx && !mt76_bus_is_hung(dev)) {
- 		if (mt76_queue_is_emi(q))
- 			*q->emi_cpu_idx = 0;
- 		else
-@@ -412,6 +420,9 @@ mt76_dma_tx_cleanup_idx(struct mt76_dev *dev, struct mt76_queue *q, int idx,
- static void
- mt76_dma_kick_queue(struct mt76_dev *dev, struct mt76_queue *q)
- {
-+	if (mt76_bus_is_hung(dev))
-+		return;
-+
- 	wmb();
- 	if (mt76_queue_is_emi(q))
- 		*q->emi_cpu_idx = cpu_to_le16(q->head);
-@@ -428,11 +439,14 @@ mt76_dma_tx_cleanup(struct mt76_dev *dev, struct mt76_queue *q, bool flush)
- 	if (!q || !q->ndesc)
- 		return;
- 
-+	if (!flush && mt76_bus_is_hung(dev))
-+		return;
-+
- 	spin_lock_bh(&q->cleanup_lock);
- 	if (flush)
- 		last = -1;
- 	else
--		last = mt76_dma_read_dma_idx(q, q->tail);
-+		last = mt76_dma_read_dma_idx(dev, q, q->tail);
- 
- 	while (q->queued > 0 && q->tail != last) {
- 		mt76_dma_tx_cleanup_idx(dev, q, q->tail, &entry);
-@@ -445,7 +459,7 @@ mt76_dma_tx_cleanup(struct mt76_dev *dev, struct mt76_queue *q, bool flush)
- 		}
- 
- 		if (!flush && q->tail == last)
--			last = mt76_dma_read_dma_idx(q, q->tail);
-+			last = mt76_dma_read_dma_idx(dev, q, q->tail);
- 	}
- 	spin_unlock_bh(&q->cleanup_lock);
- 
-@@ -1011,10 +1025,13 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
- 			    !mt76_queue_is_wed_rro_rxdmad_c(q);
- 	bool more;
- 
-+	if (mt76_bus_is_hung(dev))
-+		return 0;
-+
- 	if ((q->flags & MT_QFLAG_WED_RRO_EN) ||
- 	    (IS_ENABLED(CONFIG_NET_MEDIATEK_SOC_WED) &&
- 	     mt76_queue_is_wed_tx_free(q))) {
--		dma_idx = mt76_dma_read_dma_idx(q, q->tail);
-+		dma_idx = mt76_dma_read_dma_idx(dev, q, q->tail);
- 		check_ddone = true;
- 	}
- 
-@@ -1024,7 +1041,7 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
- 
- 		if (check_ddone) {
- 			if (q->tail == dma_idx)
--				dma_idx = mt76_dma_read_dma_idx(q, q->tail);
-+				dma_idx = mt76_dma_read_dma_idx(dev, q, q->tail);
- 
- 			if (q->tail == dma_idx)
- 				break;
-diff --git a/drivers/net/wireless/mediatek/mt76/mcu.c b/drivers/net/wireless/mediatek/mt76/mcu.c
-index e66420ceef65..b3a1964606b5 100644
---- a/drivers/net/wireless/mediatek/mt76/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mcu.c
-@@ -40,7 +40,8 @@ struct sk_buff *mt76_mcu_get_response(struct mt76_dev *dev,
- 	timeout = expires - jiffies;
- 	wait_event_timeout(dev->mcu.wait,
- 			   (!skb_queue_empty(&dev->mcu.res_q) ||
--			    test_bit(MT76_MCU_RESET, &dev->phy.state)),
-+			    test_bit(MT76_MCU_RESET, &dev->phy.state) ||
-+			    (mt76_is_mmio(dev) && mt76_bus_is_hung(dev))),
- 			   timeout);
- 	return skb_dequeue(&dev->mcu.res_q);
- }
-@@ -92,9 +93,9 @@ int mt76_mcu_skb_send_and_get_msg(struct mt76_dev *dev, struct sk_buff *skb,
- 	mutex_lock(&dev->mcu.mutex);
- 
- 	if (((mt76_is_mmio(dev) || mt76_is_usb(dev)) &&
--	     atomic_read(&dev->bus_hung)) ||
-+	     mt76_bus_is_hung(dev)) ||
- 	    (mt76_is_sdio(dev) && test_bit(MT76_RESET, &dev->phy.state) &&
--	    atomic_read(&dev->bus_hung))) {
-+	    mt76_bus_is_hung(dev))) {
- 		orig_skb = skb;
- 		ret = -EIO;
- 		goto out;
+ static bool
+ mt76_macaddr_taken(struct mt76_phy *phy)
 diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index fecbd240032b..5704182c2791 100644
+index 5704182c2791..d1533882934a 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt76.h
 +++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -1300,6 +1300,11 @@ void mt76_mmio_init(struct mt76_dev *dev, void __iomem *regs);
- void mt76_pci_disable_aspm(struct pci_dev *pdev);
- bool mt76_pci_aspm_supported(struct pci_dev *pdev);
+@@ -1417,6 +1417,7 @@ void mt76_seq_puts_array(struct seq_file *file, const char *str,
+ 			 s8 *val, int len);
  
-+static inline bool mt76_bus_is_hung(struct mt76_dev *dev)
+ int mt76_eeprom_init(struct mt76_dev *dev, int len);
++int mt76_get_of_eeprom(struct mt76_dev *dev, void *eep, int len);
+ int mt76_eeprom_override(struct mt76_phy *phy);
+ int mt76_get_of_data_from_mtd(struct mt76_dev *dev, void *eep, int offset, int len);
+ int mt76_get_of_data_from_nvmem(struct mt76_dev *dev, void *eep,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c b/drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c
+index ec33521db564..d131804eb2ed 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c
+@@ -95,6 +95,48 @@ mt7996_eeprom_parse_stream(const u8 *eeprom, u8 band_idx, u8 *path,
+ 	}
+ }
+ 
++static const u8 mt7996_233_tx_path[] = { 2, 3, 3 };
++#define MT7996_EEPROM_TX_PATH_MAX	5
++
++/* Returns 1 if the device tree EEPROM has more TX paths than two A-dies
++ * provide, 0 if not or if there is no MT7996 EEPROM.
++ */
++int mt7996_eeprom_of_exceeds_233(struct mt7996_dev *dev)
 +{
-+	return unlikely(atomic_read(&dev->bus_hung));
++	u8 path, rx_path, nss, *eeprom;
++	int i, ret;
++
++	eeprom = kzalloc(MT7996_EEPROM_SIZE, GFP_KERNEL);
++	if (!eeprom)
++		return -ENOMEM;
++
++	ret = mt76_get_of_eeprom(&dev->mt76, eeprom, MT7996_EEPROM_SIZE);
++	if (ret) {
++		if (ret != -EPROBE_DEFER && ret != -ENOMEM)
++			ret = 0;
++		goto out;
++	}
++
++	if (get_unaligned_le16(eeprom) != MT7996_DEVICE_ID)
++		goto out;
++
++	for (i = 0; i < ARRAY_SIZE(mt7996_233_tx_path); i++) {
++		mt7996_eeprom_parse_stream(eeprom, i, &path, &rx_path, &nss);
++		if (path > MT7996_EEPROM_TX_PATH_MAX) {
++			ret = 0;
++			break;
++		}
++
++		if (path > mt7996_233_tx_path[i])
++			ret = 1;
++	}
++
++out:
++	kfree(eeprom);
++
++	return ret;
 +}
 +
- static inline u16 mt76_chip(struct mt76_dev *dev)
+ static bool mt7996_eeprom_variant_valid(struct mt7996_dev *dev, const u8 *def)
  {
- 	return dev->rev >> 16;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-index b124eaa1a4e3..e4cf02e53786 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
-@@ -332,7 +332,7 @@ static int __maybe_unused mt76x0_resume(struct usb_interface *usb_intf)
- 		goto err;
- 
- 	ret = mt76x0u_init_hardware(dev, false);
--	if (!ret && atomic_read(&dev->mt76.bus_hung))
-+	if (!ret && mt76_bus_is_hung(&dev->mt76))
- 		ret = -EIO;
- 	if (ret)
- 		goto err;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-index 8a729569e99c..80360f64beac 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
-@@ -79,7 +79,7 @@ __mt76x02u_mcu_send_msg(struct mt76_dev *dev, struct sk_buff *skb,
- 		goto out;
+ #define FEM_INT	0
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/init.c b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
+index dcc0ec795070..67f4771a2183 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
+@@ -1224,17 +1224,40 @@ static void mt7996_wed_rro_work(struct work_struct *work)
  	}
+ }
  
--	if (atomic_read(&dev->bus_hung)) {
-+	if (mt76_bus_is_hung(dev)) {
- 		ret = -EIO;
- 		goto out;
- 	}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-index d27101f9c6c2..b5bf728a566c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
-@@ -149,7 +149,7 @@ static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
- 		goto err;
- 
- 	err = mt76x2u_init_hardware(dev);
--	if (!err && atomic_read(&dev->mt76.bus_hung))
-+	if (!err && mt76_bus_is_hung(&dev->mt76))
- 		err = -EIO;
- 	if (err < 0)
- 		goto err;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
-index 0df0848c38f0..96501288e41b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
-@@ -685,7 +685,7 @@ void mt7921_mac_reset_work(struct work_struct *work)
- 	cancel_work_sync(&pm->wake_work);
- 
- 	for (i = 0; i < 10; i++) {
--		if (atomic_read(&dev->mt76.bus_hung))
-+		if (mt76_bus_is_hung(&dev->mt76))
- 			return;
- 
- 		mutex_lock(&dev->mt76.mutex);
-@@ -697,7 +697,7 @@ void mt7921_mac_reset_work(struct work_struct *work)
- 	}
- 
- 	if ((mt76_is_sdio(&dev->mt76) || mt76_is_usb(&dev->mt76)) &&
--	    atomic_read(&dev->mt76.bus_hung))
-+	    mt76_bus_is_hung(&dev->mt76))
- 		return;
- 
- 	if (i == 10)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-index 887abd8ff0b0..d62501c2ece7 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-@@ -37,7 +37,7 @@ int mt7921s_wfsys_reset(struct mt792x_dev *dev)
- 	struct mt76_sdio *sdio = &dev->mt76.sdio;
- 	u32 val, status;
- 
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return 0;
- 
- 	mt7921s_mcu_drv_pmctrl(dev);
-@@ -128,7 +128,7 @@ static int mt7921s_host_reset(struct mt792x_dev *dev)
- 	struct mt76_dev *mdev = &dev->mt76;
- 	int err = -1;
- 
--	if (!atomic_read(&mdev->bus_hung))
-+	if (!mt76_bus_is_hung(mdev))
- 		err = mt7921s_check_bus(&dev->mt76);
- 
- 	if (err) {
-@@ -151,7 +151,7 @@ int mt7921s_mac_reset(struct mt792x_dev *dev)
- 	mt76_connac_free_pending_tx_skbs(&dev->pm, NULL);
- 
- 	mt7921s_host_reset(dev);
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return 0;
- 
- 	mt76_txq_schedule_all(&dev->mphy);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-index fdcc40b77e24..de7ac0cae3f0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-@@ -64,7 +64,7 @@ mt7921u_mcu_send_message(struct mt76_dev *mdev, struct sk_buff *skb,
- 	 * a USB reset. Once the bus is marked hung, the reset is already asked
- 	 * for.
- 	 */
--	if (ret == -EPROTO && !atomic_read(&dev->mt76.bus_hung))
-+	if (ret == -EPROTO && !mt76_bus_is_hung(&dev->mt76))
- 		mt792xu_bus_error(dev, ret);
- 
- 	return ret;
-@@ -99,7 +99,7 @@ static int mt7921u_mac_reset(struct mt792x_dev *dev)
- 	int err;
- 
- 	mt792xu_reset_on_bus_error(dev);
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return 0;
- 
- 	mt76_txq_schedule_all(&dev->mphy);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-index 88d3eecd89a1..8536d4cb01ce 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-@@ -139,7 +139,7 @@ static int mt7925_init_hardware(struct mt792x_dev *dev)
- 	set_bit(MT76_STATE_INITIALIZED, &dev->mphy.state);
- 
- 	for (i = 0; i < MT792x_MCU_INIT_RETRY_COUNT; i++) {
--		if (atomic_read(&dev->mt76.bus_hung)) {
-+		if (mt76_bus_is_hung(&dev->mt76)) {
- 			ret = -EIO;
- 			break;
- 		}
-@@ -148,7 +148,7 @@ static int mt7925_init_hardware(struct mt792x_dev *dev)
- 		if (!ret)
- 			break;
- 
--		if (atomic_read(&dev->mt76.bus_hung))
-+		if (mt76_bus_is_hung(&dev->mt76))
- 			break;
- 
- 		mt792x_init_reset(dev);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-index 2c53360af8e8..ffc934cad2ac 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-@@ -1684,7 +1684,7 @@ void mt7925_mac_reset_work(struct work_struct *work)
- 	struct mt76_connac_pm *pm = &dev->pm;
- 	int i, ret;
- 
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return;
- 
- 	dev_dbg(dev->mt76.dev, "chip reset\n");
-@@ -1708,7 +1708,7 @@ void mt7925_mac_reset_work(struct work_struct *work)
- 			break;
- 	}
- 
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return;
- 
- 	if (i == 10)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-index 86ff336c8523..04120717f07f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-@@ -55,7 +55,7 @@ mt7925u_mcu_send_message(struct mt76_dev *mdev, struct sk_buff *skb,
- 	 * a USB reset. Once the bus is marked hung, the reset is already asked
- 	 * for.
- 	 */
--	if (ret == -EPROTO && !atomic_read(&dev->mt76.bus_hung))
-+	if (ret == -EPROTO && !mt76_bus_is_hung(&dev->mt76))
- 		mt792xu_bus_error(dev, ret);
- 
- 	return ret;
-@@ -89,11 +89,11 @@ static int mt7925u_mac_reset(struct mt792x_dev *dev)
++/* The force field corrects only the pin level, not the latched bit */
++static int mt7996_variant_trap_correct(struct mt7996_dev *dev)
++{
++	int ret;
++
++	ret = mt7996_eeprom_of_exceeds_233(dev);
++	if (ret <= 0)
++		return ret;
++
++	dev_warn(dev->mt76.dev,
++		 "A-die straps do not match the EEPROM, using three A-dies\n");
++	mt76_rmw(dev, MT_PAD_GPIO, MT_PAD_GPIO_FORCE_VAL_2ADIE_TBTC,
++		 MT_PAD_GPIO_FORCE_EN_2ADIE_TBTC);
++
++	return 1;
++}
++
+ static int mt7996_variant_type_init(struct mt7996_dev *dev)
  {
- 	int err;
+ 	u32 val = mt76_rr(dev, MT_PAD_GPIO);
+ 	u8 var_type;
++	int ret;
  
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return 0;
+ 	switch (mt76_chip(&dev->mt76)) {
+ 	case MT7996_DEVICE_ID:
+-		if (val & MT_PAD_GPIO_2ADIE_TBTC)
++		var_type = MT7996_VAR_TYPE_444;
++		if (!(val & MT_PAD_GPIO_2ADIE_TBTC))
++			break;
++
++		ret = mt7996_variant_trap_correct(dev);
++		if (ret < 0)
++			return ret;
++		if (!ret)
+ 			var_type = MT7996_VAR_TYPE_233;
+-		else
+-			var_type = MT7996_VAR_TYPE_444;
+ 		break;
+ 	case MT7992_DEVICE_ID:
+ 		if (val & MT_PAD_GPIO_ADIE_SINGLE)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+index 4ceb28837bfb..841cba52891e 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+@@ -743,6 +743,7 @@ int mt7996_eeprom_get_target_power(struct mt7996_dev *dev,
+ 				   struct ieee80211_channel *chan);
+ s8 mt7996_eeprom_get_power_delta(struct mt7996_dev *dev, int band);
+ bool mt7996_eeprom_has_background_radar(struct mt7996_dev *dev);
++int mt7996_eeprom_of_exceeds_233(struct mt7996_dev *dev);
+ int mt7996_dma_init(struct mt7996_dev *dev);
+ int mt7996_dma_reset(struct mt7996_dev *dev, bool force);
+ void mt7996_dma_prefetch(struct mt7996_dev *dev);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/regs.h b/drivers/net/wireless/mediatek/mt76/mt7996/regs.h
+index d966fa2e8a6c..902f02c8d291 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/regs.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/regs.h
+@@ -764,6 +764,11 @@ enum offs_rev {
+ #define MT_ADIE_CHIP_ID_MASK			GENMASK(31, 16)
  
- 	mt792xu_reset_on_bus_error(dev);
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return 0;
- 
- 	mt76_txq_schedule_all(&dev->mphy);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 3aba0cc0cf8e..98ef3356067b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -370,7 +370,7 @@ int mt792xu_reset_on_bus_error(struct mt792x_dev *dev)
- 	 * reset re-probes the device. Do not clear bus_hung here, or the caller
- 	 * would run a full reset over dropped register I/O and report success.
- 	 */
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return -EIO;
- 
- 	err = mt792xu_check_bus(dev);
-@@ -670,7 +670,7 @@ int mt792xu_wfsys_reset(struct mt792x_dev *dev)
- 	u32 val;
- 	int i;
- 
--	if (atomic_read(&dev->mt76.bus_hung))
-+	if (mt76_bus_is_hung(&dev->mt76))
- 		return -EIO;
- 
- 	mt792xu_wait_udma_idle(dev);
-diff --git a/drivers/net/wireless/mediatek/mt76/npu.c b/drivers/net/wireless/mediatek/mt76/npu.c
-index 65b15757ff44..326986665a90 100644
---- a/drivers/net/wireless/mediatek/mt76/npu.c
-+++ b/drivers/net/wireless/mediatek/mt76/npu.c
-@@ -44,7 +44,8 @@ int mt76_npu_fill_rx_queue(struct mt76_dev *dev, struct mt76_queue *q)
- 	}
- 
- 	wmb();
--	Q_WRITE(q, dma_idx, q->tail);
-+	if (!mt76_bus_is_hung(dev))
-+		Q_WRITE(q, dma_idx, q->tail);
- 
- 	spin_unlock_bh(&q->lock);
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 402fb28b43cc..3b400eb19e05 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -31,7 +31,7 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 req, u8 req_type,
- 	for (i = 0; i < MT_VEND_REQ_MAX_RETRY; i++) {
- 		if (test_bit(MT76_REMOVED, &dev->phy.state))
- 			return -EIO;
--		if (dev->usb.ctrl_timeout && atomic_read(&dev->bus_hung))
-+		if (dev->usb.ctrl_timeout && mt76_bus_is_hung(dev))
- 			return -EIO;
- 
- 		ret = usb_control_msg(udev, pipe, req, req_type, val,
+ #define MT_PAD_GPIO				0x700056f0
++/* [19:15] latched straps, [14:10] pin levels, [9:5] force value,
++ * [4:0] force enable
++ */
++#define MT_PAD_GPIO_FORCE_EN_2ADIE_TBTC		BIT(4)
++#define MT_PAD_GPIO_FORCE_VAL_2ADIE_TBTC	BIT(9)
+ #define MT_PAD_GPIO_ADIE_COMB			GENMASK(16, 15)
+ #define MT_PAD_GPIO_2ADIE_TBTC			BIT(19)
+ /* for mt7992 */
 
