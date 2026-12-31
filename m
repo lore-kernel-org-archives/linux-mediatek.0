@@ -2,109 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180EA606A31F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 09:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF086606A683
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 09:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PI9b+G8u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNHN/fsr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VVVmGtCE;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=STmjjnnr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=; b=PI9b+G8uqnJTJ4RZPZASiB0Ciy
-	OlEsMI875IHdlI/5rCczZ5y7qMYWTp74YgKLz5XrY/v/8retF0GBWCovnoFTRuNvsCHW5yjyZVZQw
-	HDyOJVBjfctYzyOaya7A1VQWQDWsvp3BJB7ZOzct+O3nBzILd+4simoCqfSujFoyioGeIxBHd2IFe
-	off3c4YOju8j8LOiovzya7RI7pVivDkVSg/V8O3a0kidgw0LGWS4yxQ1N+A0/CkBDSfzqwJs16YzD
-	R37EBkIkaySIFcjvcSZh/Aavwa+4gemaS5MVpJvxnZxfODE/Cs80JATZ02vBNFw+91wiIgWRIqf4L
-	yrPTTi3A==;
+	bh=PNulsQSj1Xgd2Mmpd4ErLN3FElWXRdWscjcxF9uxERM=; b=VVVmGtCEHV9RXI0mfFUfJzcBv2
+	FqpfmXeAiXBxhRUh34Q6C11IbUmT2DWsBDBKxQANczif6rklD8gQ34tp5jwuN0e1pE4vzNcgkQsbD
+	fVeoEHk3VGNXPFOH/V7sqo+7UX7cewsLg5XByEH+rJmjdoY+FiICoSaOfqtQv7nV+AMyl9/aNXjYi
+	uzuVW8j9qBYQOovrvu1H89MOk1SPV4AWWBExu01Wx1hqtWzsTGDF5MZgqAf8ABQoMEIAaOFN8+VH6
+	YuKcjjyVS3jiZz3VAHw1TeFKWiiaL55+mDxwTZ16jVqqLDZhU5xeo2kFyleJ5dX3zAMRc2FWjXs2F
+	15h0haBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAk-0000000764F-3Rmn;
-	Thu, 31 Dec 2026 09:10:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjCin-000000078KH-1CFT;
+	Thu, 31 Dec 2026 09:45:21 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCAY-000000075yL-0OoO;
-	Thu, 31 Dec 2026 09:09:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C4A06128C;
-	Thu, 31 Dec 2026 09:09:57 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798708196;
-	b=PDdvyKiuqPUefAYKZkS3l5/tyhoD/yRpKDS1H+6xk4sQlRASwaCfTb6P+zncf+/U+CwB
-	 Vzuxj6izmE2ZMAVSzUm6sqp1qYFT+hNDrjV1m4okzJ9I78qo0fPnGU8SsKinVr0A6/2dG
-	 vTaAtlPRAQ8e/N+Ed/cm5vaHWXhhVHkzDVKZP79rNqn0G+s4crAlVJDA1hmnbqGERj4Vm
-	 MMDE4vw6nJcZsmw8MfTRfH8OE2z//F5Ah+KC/4vLQoAGjHS2ne8OFChs1f5iTXo/INnof
-	 Ka1G1/W9jkv1sjxSLAMibiUe5UhP5OACMWZEkz2iB2CKSKE4ei2n58nzzUCtpEzQmQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798708196;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=;
-	b=OTCtEVfKCsCbN7/Lz8pkqlOuNMq6uX2Kmw0HVQIY8coJ/bmQGCAoxLSCPkAolRPEXBaJ
-	 C3/S+kDhDd010do4hLxpQ8JBKPAA9Yzl1EdKer1wlltas/iRsZjihTjSlJniFJBsFa9L0
-	 89/ag0UriVN5fr7HAaotE47CPH+NdvVM1oCGTY5nADpjgrUzLAijpuaJIox8KiGE8Fuk4
-	 vR8GZ8ZmJeXyKiVTYVppuZtETEnLkXysxwqooWQCJy+cf3/W2WpM9TY2d9o+6PhdFUnyf
-	 PbwAvFBhu1ZUfA4BcWrHgCoKdYGgArQl3MUSdQN0K8QVQwcR92Z1ahLROZyj3jt/Cfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4363F1F000DC;
-	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798708196;
-	bh=7+1n6gaOT3PQxVQcOBBgmca8QDeG9k9LjpQAvxtHUwU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dNHN/fsri7NCOXpXEq/Caq02hTeLVWVWV5K+oFFf4tY4s1bmqD8DTaEIwAae7SAL2
-	 ynpt85GbKphyn8U3U9fulRVaN7S9Ray59izaGmURC768aQZUeAeELIR+SmP+UQSw9v
-	 HjfEPKah9F5Gpho6119Ttbg8VBWmji1LqDJ8Hm2tGkJcsKbaYxs9LrWcU8sy7SmxFs
-	 2JrC7KkPrD3TUYuBJwZ01YOttSw/WxhHdtD24EBKp0oQTFXKIrrhJYWYahcPWq+KD0
-	 aQuCgj+BZIPJHsDyepyrzsaOAa8Vi90vUEZXeU6DSbbwPTY5l1e6IW9sYOxP4vpVdd
-	 Xt0tqx5IidU6w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1F9358E04;
-	Thu, 31 Dec 2026 09:09:55 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:09:53 +0000
-Subject: [PATCH net 1/2] net: dsa: mt7530: select the token bucket mode on
- MT7531
+	id 1xjCik-000000078Jw-1Lsq
+	for linux-mediatek@lists.infradead.org;
+	Thu, 31 Dec 2026 09:45:19 +0000
+X-UUID: de03d13c04fe11f28e51952ba0515d3f-20261231
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=PNulsQSj1Xgd2Mmpd4ErLN3FElWXRdWscjcxF9uxERM=;
+	b=STmjjnnrk7XQdnzvYcJfMQI0Dtc9crBvSR557RZ9Id284tMAuUxK8+hIo+GaLfILseIJuBgxmN1yhiPKt3tFqwPtaoxKbR5TCOTbEDodZscXLBeREDbH3P5l4shLdahfoE/AgsxRCmHJPf8cQKEo9IYJnp/zwrgcTCblchnVscQ=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:771d5a1b-fc6e-45b3-ab94-9d98c68d43fb,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:13780a29-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: de03d13c04fe11f28e51952ba0515d3f-20261231
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1256554733; Thu, 31 Dec 2026 02:45:09 -0700
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 17:45:07 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 31 Dec 2026 17:45:07 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Emery.Hsin@mediatek.com>,
+	<mpearson-lenovo@squebb.ca>, <jb.tsai@mediatek.com>, Charlie-cy Wu
+	<Charlie-cy.Wu@mediatek.com>
+Subject: [mt76-next,v3] wifi: mt76: connac3: implement 6GHz power type detection and dynamic CLC filtering
+Date: Thu, 31 Dec 2026 17:45:06 +0800
+Message-ID: <20261231094506.1095215-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mt7530-tbf-net-v1-1-782ad4fb1fc8@gmail.com>
-References: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
-In-Reply-To: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Russell King <linux@armlinux.org.uk>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=3200;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=ojJ2reQa0bx2SP1N7QJ2e0gW3Z4ELPdZU9UvDU3I3sc=;
- b=MG9vNEprVOaKNBEtpM8AmDfyK+cwCV2RUSflB7BcRMtX7AYMYWzYsnrBy5FLJFeQV7+NDI7BG
- b9Xp4xrYAyrDLBlwyu2ahuorBvkbWIX05f8wUD8dVkv8sv/I8YJHM+1
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_014518_383090_54E43F49 
+X-CRM114-Status: GOOD (  20.77  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,93 +85,346 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>
 
-The TBF offload programs the egress rate limit register with the
-token bucket mode bit of MT7530, bit 7. MT7531 selects the mode with
-bit 14, and without it the port shapes to a rate that does not depend
-on the configured one.
+This patch enhances 6GHz regulatory handling by implementing proper
+power type detection and selective CLC (Country Location Configuration)
+table filtering.
 
-Set bit 14 instead of bit 7 on MT7531 and on the switch of MT7988.
-The MediaTek switch utility builds the value this way for both.
+Changes in main.c:
+1. Add mt7925_regd_set_6ghz_power_type() with multi-source channel
+   detection fallback mechanism:
+   - Primary: link_conf->chanreq.oper.chan (per-link BSS config)
+   - Secondary: vif->bss_conf.chanreq.oper.chan (default link)
+   - Tertiary: phy->mt76->chandef.chan (PHY layer)
+2. Move mt7925_calc_vif_num() and mt7925_regd_set_6ghz_power_type()
+   before mt7925_mac_link_sta_add() to avoid implicit declaration
+3. Call mt7925_regd_set_6ghz_power_type() in station add/remove paths
 
-Tested on a ZBT-Z8102AX (MT7981B with MT7531AE) with iperf3 through
-lan1 at 1 Gbit/s, on net/main with and without this patch.
-UDP is 1400 byte datagrams offered at 600 Mbit/s, rates in Mbit/s:
+Changes in mcu.c:
+1. Add power_type_change parameter to __mt7925_mcu_set_clc() and
+   related functions to distinguish between regulatory updates and
+   power type changes
+2. Implement CLC table filtering logic:
+   - When power_type_change=false (from mt7925_mcu_regd_update):
+     Send 2/5G ('-'), 6G LPI ('0'), and 6G VLP ('2') tables
+   - When power_type_change=true (from mt7925_regd_set_6ghz_power_type):
+     Send only the specific 6G power table matching current power_type
+3. Map power_type to CLC type codes:
+   MT_AP_LPI -> '0', MT_AP_SP -> '1', MT_AP_VLP -> '2'
+4. Add env_6g field to CLC request structure to pass power type to FW
 
-             before                    after
-  tbf rate   register     TCP    UDP   register     TCP    UDP
-  none       0x00000000   578    596   0x00000000   650    595
-  50mbit     0x061a828f   13.4   13.7  0x061ac20f   46.7   47.7
-  100mbit    0x0c35828f   13.4   13.7  0x0c35c20f   93.5   95.4
-  deleted    0x0000078f   582          0x0000470f   622
+This fixes the issue where vif->bss_conf.chanreq.oper.chan was NULL
+during early connection stages, and enables proper 6GHz power type
+switching based on regulatory requirements.
 
-The TCP rate without a limit is bound by the CPU and varies between
-runs. More rates were measured with the patch on top of 52ea7895c5:
+Without this commit, 6GHz connections cannot dynamically switch to the
+matching LPI/SP/VLP CLC power table (defaulting to the LPI power table
+instead), potentially affecting regulatory TX power limit compliance
+across different 6GHz AP power modes.
 
-  tbf rate   register     TCP    UDP
-  1mbit      0x001fc70f   0.94   0.96
-  20mbit     0x0271c20f   18.9   19.1
-  500mbit    0x3d09c20f   471    476
-
-The rates are those of the payload. With the headers, the FCS, the
-preamble and the inter-frame gap, 100mbit comes to about 99.8 Mbit/s
-on the wire, both for 1400 byte and for 158 byte datagrams.
-
-MT7988 is changed on the strength of the vendor utility alone and was
-not run. The value written on MT7530, MT7621, EN7581, AN7583 and
-EN7528 stays as it was; none of these was run either.
-
-Claude (Fable 5.2) assisted with the analysis and the changelog.
-
-Fixes: 2e570cd187e3 ("net: dsa: mt7530: Add TBF qdisc offload support")
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Signed-off-by: Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>
+Tested-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Tested-by: Charlie-cy Wu <Charlie-cy.Wu@mediatek.com> # Lenovo Thinkpad T14 AMD G8 (internal prototype)
 ---
- drivers/net/dsa/mt7530.c | 3 +++
- drivers/net/dsa/mt7530.h | 2 ++
- 2 files changed, 5 insertions(+)
+v3:
+- rebase onto the latest mt76 tree
+- describe the impact without this patch in the commit message
+- add Tested-by on Lenovo Thinkpad T14 AMD G8
+v2: rebase to fix build error
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 75a5fbfe2ca2..07c4751566d9 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -3358,6 +3358,9 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
- 		      FIELD_PREP(ERLCR_EXP_MASK, tick) |
- 		      ERLCR_TBF_MODE_MASK |
- 		      FIELD_PREP(ERLCR_MANT_MASK, 0xf);
-+		/* MT7531 selects the token bucket with another bit. */
-+		if (priv->id == ID_MT7531 || priv->id == ID_MT7988)
-+			val ^= ERLCR_TBF_MODE_MASK | MT7531_ERLCR_TBF_MODE;
- 		regmap_write(priv->regmap, MT753X_ERLCR_P(port), val);
- 		break;
+ .../net/wireless/mediatek/mt76/mt7925/main.c  | 86 ++++++++++++++++++-
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 46 ++++++++--
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |  4 +-
+ .../net/wireless/mediatek/mt76/mt7925/regd.c  | 10 +--
+ 4 files changed, 134 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 76c3d030d139..c9f47fa2a05a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -1244,6 +1244,86 @@ mt7925_get_rates_table(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 
+ static void mt7925_nan_sta_wcids_init(struct mt792x_sta *msta);
+ 
++static void
++mt7925_calc_vif_num(void *priv, u8 *mac, struct ieee80211_vif *vif)
++{
++	u32 *num = priv;
++
++	if (!priv)
++		return;
++
++	switch (vif->type) {
++	case NL80211_IFTYPE_STATION:
++	case NL80211_IFTYPE_P2P_CLIENT:
++	case NL80211_IFTYPE_AP:
++	case NL80211_IFTYPE_P2P_GO:
++		*num += 1;
++		break;
++	default:
++		break;
++	}
++}
++
++static void
++mt7925_regd_set_6ghz_power_type(struct ieee80211_vif *vif,
++				struct ieee80211_bss_conf *link_conf,
++				bool is_add)
++{
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct mt792x_phy *phy = mvif->phy;
++	struct mt792x_dev *dev = phy->dev;
++	struct ieee80211_channel *chan = NULL;
++	u32 valid_vif_num = 0;
++	enum mt792x_reg_power_type old_power_type;
++	bool power_type_changed = false;
++
++	old_power_type = phy->power_type;
++
++	/* Try to get channel from link_conf first, then vif->bss_conf, then phy */
++	if (link_conf && link_conf->chanreq.oper.chan)
++		chan = link_conf->chanreq.oper.chan;
++	else if (vif->bss_conf.chanreq.oper.chan)
++		chan = vif->bss_conf.chanreq.oper.chan;
++	else if (phy->mt76->chandef.chan)
++		chan = phy->mt76->chandef.chan;
++
++	ieee80211_iterate_active_interfaces(mt76_hw(dev),
++					    IEEE80211_IFACE_ITER_RESUME_ALL,
++					    mt7925_calc_vif_num, &valid_vif_num);
++
++	if (valid_vif_num > 1) {
++		phy->power_type = MT_AP_DEFAULT;
++		goto out;
++	}
++
++	if (!is_add)
++		vif->bss_conf.power_type = IEEE80211_REG_UNSET_AP;
++
++	switch (vif->bss_conf.power_type) {
++	case IEEE80211_REG_SP_AP:
++		phy->power_type = MT_AP_SP;
++		break;
++	case IEEE80211_REG_VLP_AP:
++		phy->power_type = MT_AP_VLP;
++		break;
++	case IEEE80211_REG_LPI_AP:
++		phy->power_type = MT_AP_LPI;
++		break;
++	case IEEE80211_REG_UNSET_AP:
++		phy->power_type = MT_AP_UNSET;
++		break;
++	default:
++		phy->power_type = MT_AP_DEFAULT;
++		break;
++	}
++
++out:
++	power_type_changed = (old_power_type != phy->power_type);
++
++	if (power_type_changed && chan && chan->band == NL80211_BAND_6GHZ)
++		mt7925_mcu_apply_regd(dev, dev->mt76.alpha2, dev->country_ie_env, true);
++}
++
+ static bool
+ mt7925_sta_link_idx_kept(struct mt792x_sta *msta, struct mt792x_link_sta *mlink)
+ {
+@@ -1379,6 +1459,8 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+ 	if (vif->type == NL80211_IFTYPE_NAN || vif->type == NL80211_IFTYPE_NAN_DATA)
+ 		mt7925_nan_sta_wcids_init(msta);
+ 
++	mt7925_regd_set_6ghz_power_type(vif, link_conf, true);
++
+ 	mt76_connac_power_save_sched(&dev->mphy, &dev->pm);
+ 
+ 	return 0;
+@@ -1876,6 +1958,8 @@ static void mt7925_mac_link_sta_remove(struct mt76_dev *mdev,
+ 	if (vif->type == NL80211_IFTYPE_NAN || vif->type == NL80211_IFTYPE_NAN_DATA)
+ 		mt7925_nan_peer_wcids_free(mdev, vif, link_sta->sta);
+ 
++	mt7925_regd_set_6ghz_power_type(vif, link_conf, false);
++
+ 	mt76_connac_power_save_sched(&dev->mphy, &dev->pm);
+ }
+ 
+@@ -2836,7 +2920,7 @@ static int mt7925_set_sar_specs(struct ieee80211_hw *hw,
+ 
+ 	mt792x_mutex_acquire(dev);
+ 	err = mt7925_mcu_set_clc(dev, dev->mt76.alpha2,
+-			 dev->country_ie_env);
++				 dev->country_ie_env, false);
+ 	if (err < 0)
+ 		goto out;
+ 
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+index 7e64d05df5ea..2f5dd396f8ca 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+@@ -4359,7 +4359,7 @@ EXPORT_SYMBOL_GPL(mt7925_mcu_set_channel_domain);
+ static int
+ __mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+ 		     enum environment_cap env_cap,
+-		     struct mt7925_clc *clc, u8 idx)
++		     struct mt7925_clc *clc, u8 idx, bool power_type_change)
+ {
+ 	struct mt7925_clc_segment *seg;
+ 	struct sk_buff *skb;
+@@ -4377,20 +4377,39 @@ __mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+ 		u8 pad1;
+ 		u8 alpha2[2];
+ 		u8 type[2];
+-		u8 rsvd[64];
++		u8 env_6g;
++		u8 rsvd[63];
+ 	} __packed req = {
+ 		.tag = cpu_to_le16(0x3),
+ 
+ 		.idx = idx,
+ 		.env = env_cap,
++		.env_6g = dev->phy.power_type,
+ 	};
+ 	u32 seg_len, seg_offset;
+ 	int ret, valid_cnt = 0;
+ 	u8 *pos, *last_pos;
++	u8 target_6g_type;
+ 
+ 	if (!clc)
+ 		return 0;
+ 
++	/* Determine target 6G power type based on phy->power_type */
++	switch (dev->phy.power_type) {
++	case MT_AP_LPI:
++		target_6g_type = '0';
++		break;
++	case MT_AP_SP:
++		target_6g_type = '1';
++		break;
++	case MT_AP_VLP:
++		target_6g_type = '2';
++		break;
++	default:
++		target_6g_type = '0'; /* default to LPI */
++		break;
++	}
++
+ 	req.ver = clc->ver;
+ 	pos = clc->data + sizeof(*seg) * clc->t0.nr_seg;
+ 	last_pos = clc->data + le32_to_cpu(*(__le32 *)(clc->data + 4));
+@@ -4402,6 +4421,23 @@ __mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+ 		    rule->alpha2[1] != alpha2[1])
+ 			continue;
+ 
++		/* Filter power tables based on call source:
++		 * power_type_change == false: from mt7925_mcu_regd_update()
++		 *   - Send 2/5G ('-') and 6G LPI ('0') and 6G VLP ('2')
++		 * power_type_change == true: from mt7925_regd_set_6ghz_power_type()
++		 *   - Send only the specific 6G power table based on power_type
++		 */
++		if (power_type_change) {
++			/* Only send the specific 6G power table */
++			if (rule->type[0] != target_6g_type)
++				continue;
++		} else {
++			/* Send 2/5G and 6G LPI and VLP only */
++			if (rule->type[0] != '-' && rule->type[0] != '0' &&
++			    rule->type[0] != '2')
++				continue;
++		}
++
+ 		seg = (struct mt7925_clc_segment *)clc->data
+ 			  + rule->seg_idx - 1;
+ 
+@@ -4437,7 +4473,7 @@ __mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+ }
+ 
+ int mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+-		       enum environment_cap env_cap)
++		       enum environment_cap env_cap, bool power_type_change)
+ {
+ 	struct mt792x_phy *phy = (struct mt792x_phy *)&dev->phy;
+ 	int i, ret;
+@@ -4452,13 +4488,13 @@ int mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+ 			continue;
+ 
+ 		ret = __mt7925_mcu_set_clc(dev, alpha2, env_cap,
+-					   phy->clc[i], i);
++					   phy->clc[i], i, power_type_change);
+ 
+ 		/* If no country found, set "00" as default */
+ 		if (ret == -ENOENT)
+ 			ret = __mt7925_mcu_set_clc(dev, "00",
+ 						   ENVIRON_INDOOR,
+-						   phy->clc[i], i);
++						   phy->clc[i], i, power_type_change);
+ 		if (ret < 0)
+ 			return ret;
  	}
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2bbbe617b52e..fd87a15e216a 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -260,6 +260,8 @@ enum mt7530_vlan_egress_attr {
- #define MT753X_ERLCR_P(x)		(0x1040 + ((x) * 0x100))
- #define  ERLCR_CIR_MASK			GENMASK(31, 16)
- #define  ERLCR_EN_MASK			BIT(15)
-+/* Token bucket mode of MT7531 and of the MT7988 switch */
-+#define  MT7531_ERLCR_TBF_MODE		BIT(14)
- #define  ERLCR_EXP_MASK			GENMASK(11, 8)
- #define  ERLCR_TBF_MODE_MASK		BIT(7)
- #define  ERLCR_MANT_MASK		GENMASK(6, 0)
-
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index ee58bad0ea3e..0603ba94c6cf 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -465,7 +465,9 @@ int mt7925_set_tx_sar_pwr(struct ieee80211_hw *hw,
+ 
+ int mt7925_mcu_regval(struct mt792x_dev *dev, u32 regidx, u32 *val, bool set);
+ int mt7925_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
+-		       enum environment_cap env_cap);
++		       enum environment_cap env_cap, bool power_type_change);
++int mt7925_mcu_apply_regd(struct mt792x_dev *dev, u8 *alpha2,
++			  enum environment_cap env, bool power_type_change);
+ int mt7925_mcu_set_mlo_roc(struct mt792x_phy *phy, struct mt792x_bss_conf *mconf,
+ 			   u16 sel_links, int duration, u8 token_id);
+ int mt7925_mcu_set_roc(struct mt792x_phy *phy, struct mt792x_bss_conf *mconf,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
+index 690e074b5bd1..e9a737ac8735 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
+@@ -138,14 +138,14 @@ mt7925_regd_channel_update(struct wiphy *wiphy, struct mt792x_dev *dev)
+ 	}
+ }
+ 
+-static int mt7925_mcu_apply_regd(struct mt792x_dev *dev, u8 *alpha2,
+-				  enum environment_cap env)
++int mt7925_mcu_apply_regd(struct mt792x_dev *dev, u8 *alpha2,
++			  enum environment_cap env, bool power_type_change)
+ {
+ 	struct ieee80211_hw *hw = mt76_hw(dev);
+ 	struct wiphy *wiphy = hw->wiphy;
+ 	int ret;
+ 
+-	ret = mt7925_mcu_set_clc(dev, alpha2, env);
++	ret = mt7925_mcu_set_clc(dev, alpha2, env, power_type_change);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -168,7 +168,7 @@ int mt7925_mcu_regd_update(struct mt792x_dev *dev, u8 *alpha2,
+ 
+ 	mt792x_mutex_acquire(dev);
+ 	if (dev->regd_change)
+-		ret = mt7925_mcu_apply_regd(dev, alpha2, country_ie_env);
++		ret = mt7925_mcu_apply_regd(dev, alpha2, country_ie_env, false);
+ 	mt792x_mutex_release(dev);
+ 	dev->regd_change = false;
+ 	dev->regd_in_progress = false;
+@@ -454,7 +454,7 @@ int mt7925_regd_change(struct mt792x_phy *phy, char *alpha2)
+ 	} else if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_11D_EN)) {
+ 		return regulatory_hint(wiphy, alpha2);
+ 	} else {
+-		return mt7925_mcu_set_clc(dev, alpha2, ENVIRON_INDOOR);
++		return mt7925_mcu_set_clc(dev, alpha2, ENVIRON_INDOOR, false);
+ 	}
+ }
+ EXPORT_SYMBOL_GPL(mt7925_regd_change);
 -- 
-2.53.0
-
+2.45.2
 
 
