@@ -2,51 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B55606A68F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 23:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B64D606A697
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 23:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=32wXNHUp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yGKseoyf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8jaGX+8N5wR9gWTaT8JC9rVi9nw32mGW7WyetWDGwtY=; b=32wXNHUpllcr+o
-	iFivDQuVYxOKQl45P/a1OtzkUJDKQoYVhq6yVTqFCYy/ArtmjiWJke/DHBYMYl/W0G5geY95Xdpfg
-	oxCJggR97X1R7UNanspY6hAmp+LFGT0RM068G98mvJIURengwDpWOkgiYTg76i9xA6psgCwnC2F7A
-	aVTyNOe7KdUzUDMMAxDFu2goxlf0DzEAZz35RbhFXNvNGc0NgIjKwWtuw8g5HmldS8HZMp0VlzVQp
-	WZ6jClmtUBHuKml01CbtFPBfh7fxGc3gbxpCtlLQajYnGGO1letiCegfrg5FiZgdP23jT7lHKgBFi
-	Xt/zqdA9p45smGFczfnA==;
+	List-Owner; bh=S12kV8kdJAuvT5oKCpFn8cJNYFrb44OpifYFcZ+hQbs=; b=yGKseoyfiDW9mE
+	g0mQUP6wk9gZXmO7RfwuR/qk54nZSQkLy4p1Qfd+X53CzbJXDm/fRzNc9XdZpUPn/RVSVZXlDij9f
+	EXy0P8qbqjdti2V5Nd/qYfe/kdd5YOhScqWtNB8+17QAOi4g5Z+tB+UILekg3Ey+EX4qq3sSvtpjF
+	eqJWbzl/st61IBcYI/7fzEf3E29nsKAMJPp+SfllT54vQoRqBzaJFJAi8UrUWFvmepEol2eNldmtj
+	6vIWcunzLPu9PX/0doBDwYt6WGI38h4HGMH2DxgKMyprpBBQeWyIAqc6IA7073awtIuv9HiHCfivx
+	uFmVgA58HxAZmqr+/1Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPy4-00000000f8K-2ZCx;
-	Thu, 31 Dec 2026 23:54:00 +0000
+	id 1xjPyB-00000000fDR-3y5C;
+	Thu, 31 Dec 2026 23:54:07 +0000
 Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPxS-00000000eiS-0dwj;
+	id 1xjPxS-00000000eiR-0bnC;
 	Thu, 31 Dec 2026 23:53:23 +0000
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id C2AEB2022E;
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id E95B120230;
 	Thu, 31 Dec 2026 23:53:17 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Arseniy Velikanov <me@adomerle.pw>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH 5/8] watchdog: mediatek: Add MT6789 support
-Date: Fri,  1 Jan 2027 01:53:05 +0200
-Message-ID: <20261231-mt6789-initial-v1-5-285a59087049@erikinkinen.fi>
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH 6/8] arm64: dts: mediatek: Add initial MT6789 support
+Date: Fri,  1 Jan 2027 01:53:06 +0200
+Message-ID: <20261231-mt6789-initial-v1-6-285a59087049@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
 References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
@@ -54,8 +50,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_155322_343989_4DCDFD38 
-X-CRM114-Status: GOOD (  10.09  )
+X-CRM114-CacheID: sfid-20261231_155322_490999_CC6CDA0D 
+X-CRM114-Status: GOOD (  14.98  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,53 +71,480 @@ X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MT6789 connectivity driver asserts the MCU reset by writing
-0x88001000 to WDT_SWSYSRST and releases it with 0x88000000.
+From: Arseniy Velikanov <me@adomerle.pw>
 
-Map the connectivity MCU reset to bit 12 and use the existing keyed
-write sequence. Expose only this line so that consumers cannot select
-undocumented bits in the same register.
+Describe the six Cortex-A55 and two Cortex-A76 CPUs, PSCI, GICv3,
+the architected and system timers, watchdog and two UARTs. Describe
+the watchdog as a reset provider for the connectivity MCU.
 
-Link: https://github.com/HelloVolla/android_kernel_volla_mt6789/blob/0b0e1435e568a4d2b5e9dceef0772bb1bc4786c5/drivers/misc/mediatek/connectivity/common/common_main/platform/mt6789_pos_gen.c#L95-L120
+The Volla Phone X23 and Volla Tablet report the same cache geometry.
+Describe one DynamIQ cluster with a private L2 per CPU and a shared
+1 MiB L3. Partition PPI 7 between the Cortex-A55 and Cortex-A76 PMUs
+and use SPI 18 for the DSU PMU.
+
+Describe the CPU and cluster power-down states but leave them disabled.
+The firmware requires platform low-power initialization before use.
+
+Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
+[Erik Inkinen: Keep the core devices and UARTs, use the reference clock
+ for early serial, describe private L2 caches and update the capacities,
+ idle states and PMU interrupt routing. Include the EL2 virtual timer
+ interrupt and add the watchdog reset cells.]
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- drivers/watchdog/mtk_wdt.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-index 45d56e8b5ef0..21cede2f362f 100644
---- a/drivers/watchdog/mtk_wdt.c
-+++ b/drivers/watchdog/mtk_wdt.c
-@@ -12,6 +12,7 @@
- #include <dt-bindings/reset/mt2712-resets.h>
- #include <dt-bindings/reset/mediatek,mt6735-wdt.h>
- #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
-+#include <dt-bindings/reset/mediatek,mt6789-wdt.h>
- #include <dt-bindings/reset/mediatek,mt6795-resets.h>
- #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
- #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
-@@ -128,6 +129,15 @@ static const struct mtk_wdt_data mt6768_data = {
- 	.toprgu_sw_rst_num = ARRAY_SIZE(mt6768_toprgu_sw_rst_tb),
- };
- 
-+static const u8 mt6789_toprgu_sw_rst_tb[] = {
-+	[MT6789_TOPRGU_CONN_MCU_RST]	= 12,
-+};
+An earlier MT6789 tree disabled the Cortex-A76 PMU after a memory
+abort with both A76 cores offline. The original trace is unavailable,
+but the symptoms match the Arm PMU probe failure described in commit
+5ebf512f3350 ("sched: Fix sched_numa_find_nth_cpu() if mask offline").
+
+With that fix, the probe returns -ENXIO if neither A76 is online.
+I have therefore left the PMU enabled here.
+
+https://git.kernel.org/linus/5ebf512f335053a42482ebff91e46c6dc156bf8c
+
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi | 434 +++++++++++++++++++++++
+ 1 file changed, 434 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6789.dtsi
+
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+new file mode 100644
+index 000000000000..96a5378586d1
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+@@ -0,0 +1,434 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6789
++ *
++ * Copyright (c) 2025 Arseniy Velikanov <me@adomerle.pw>
++ * Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi>
++ */
 +
-+static const struct mtk_wdt_data mt6789_data = {
-+	.toprgu_sw_rst_tb = mt6789_toprgu_sw_rst_tb,
-+	.toprgu_sw_rst_num = ARRAY_SIZE(mt6789_toprgu_sw_rst_tb),
-+};
++#include <dt-bindings/interrupt-controller/arm-gic.h>
 +
- static const struct mtk_wdt_data mt6795_data = {
- 	.toprgu_sw_rst_num = MT6795_TOPRGU_SW_RST_NUM,
- };
-@@ -654,6 +664,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
- 	{ .compatible = "mediatek,mt6589-wdt", .data = &mt6589_data },
- 	{ .compatible = "mediatek,mt6735-wdt", .data = &mt6735_data },
- 	{ .compatible = "mediatek,mt6768-wdt", .data = &mt6768_data },
-+	{ .compatible = "mediatek,mt6789-wdt", .data = &mt6789_data },
- 	{ .compatible = "mediatek,mt6795-wdt", .data = &mt6795_data },
- 	{ .compatible = "mediatek,mt6797-wdt", .data = &mt6797_data },
- 	{ .compatible = "mediatek,mt6833-wdt" },
++/ {
++	#address-cells = <2>;
++	#size-cells = <2>;
++	interrupt-parent = <&gic>;
++
++	clk13m: clock-13000000 {
++		compatible = "fixed-factor-clock";
++		#clock-cells = <0>;
++		clocks = <&clk26m>;
++		clock-div = <2>;
++		clock-mult = <1>;
++	};
++
++	clk26m: clock-26000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <26000000>;
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x000>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_0>;
++			#cooling-cells = <2>;
++
++			l2_0: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x100>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_1>;
++			#cooling-cells = <2>;
++
++			l2_1: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu2: cpu@200 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x200>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_2>;
++			#cooling-cells = <2>;
++
++			l2_2: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu3: cpu@300 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x300>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_3>;
++			#cooling-cells = <2>;
++
++			l2_3: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu4: cpu@400 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x400>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_4>;
++			#cooling-cells = <2>;
++
++			l2_4: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu5: cpu@500 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x500>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <383>;
++			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>;
++			i-cache-size = <32768>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			d-cache-size = <32768>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			next-level-cache = <&l2_5>;
++			#cooling-cells = <2>;
++
++			l2_5: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <131072>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu6: cpu@600 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a76";
++			reg = <0x600>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <1024>;
++			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>;
++			i-cache-size = <65536>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <65536>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_6>;
++			#cooling-cells = <2>;
++
++			l2_6: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <262144>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu7: cpu@700 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a76";
++			reg = <0x700>;
++			enable-method = "psci";
++			capacity-dmips-mhz = <1024>;
++			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>;
++			i-cache-size = <65536>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <65536>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_7>;
++			#cooling-cells = <2>;
++
++			l2_7: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-size = <262144>;
++				cache-line-size = <64>;
++				cache-sets = <512>;
++				cache-unified;
++				next-level-cache = <&l3_0>;
++			};
++		};
++
++		cpu-map {
++			cluster0 {
++				core0 {
++					cpu = <&cpu0>;
++				};
++
++				core1 {
++					cpu = <&cpu1>;
++				};
++
++				core2 {
++					cpu = <&cpu2>;
++				};
++
++				core3 {
++					cpu = <&cpu3>;
++				};
++
++				core4 {
++					cpu = <&cpu4>;
++				};
++
++				core5 {
++					cpu = <&cpu5>;
++				};
++
++				core6 {
++					cpu = <&cpu6>;
++				};
++
++				core7 {
++					cpu = <&cpu7>;
++				};
++			};
++		};
++
++		idle-states {
++			entry-method = "psci";
++
++			/* Idle requires the platform low-power firmware handoff. */
++			clusteroff_b: cluster-off-b {
++				compatible = "arm,idle-state";
++				entry-latency-us = <100>;
++				exit-latency-us = <250>;
++				local-timer-stop;
++				min-residency-us = <1900>;
++				arm,psci-suspend-param = <0x01010102>;
++
++				status = "disabled";
++			};
++
++			clusteroff_l: cluster-off-l {
++				compatible = "arm,idle-state";
++				entry-latency-us = <100>;
++				exit-latency-us = <250>;
++				local-timer-stop;
++				min-residency-us = <2100>;
++				arm,psci-suspend-param = <0x01010101>;
++
++				status = "disabled";
++			};
++
++			cpuoff_b: cpu-off-b {
++				compatible = "arm,idle-state";
++				entry-latency-us = <50>;
++				exit-latency-us = <100>;
++				local-timer-stop;
++				min-residency-us = <1400>;
++				arm,psci-suspend-param = <0x00010002>;
++
++				status = "disabled";
++			};
++
++			cpuoff_l: cpu-off-l {
++				compatible = "arm,idle-state";
++				entry-latency-us = <50>;
++				exit-latency-us = <100>;
++				local-timer-stop;
++				min-residency-us = <1600>;
++				arm,psci-suspend-param = <0x00010001>;
++
++				status = "disabled";
++			};
++		};
++
++		l3_0: l3-cache {
++			compatible = "cache";
++			cache-level = <3>;
++			cache-size = <1048576>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			cache-unified;
++		};
++	};
++
++	pmu-a55 {
++		compatible = "arm,cortex-a55-pmu";
++		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a55>;
++	};
++
++	pmu-a76 {
++		compatible = "arm,cortex-a76-pmu";
++		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a76>;
++	};
++
++	pmu-dsu {
++		compatible = "arm,dsu-pmu";
++		cpus = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>,
++		       <&cpu4>, <&cpu5>, <&cpu6>, <&cpu7>;
++		interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	psci {
++		compatible = "arm,psci-1.0";
++		method = "smc";
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		gic: interrupt-controller@c000000 {
++			compatible = "arm,gic-v3";
++			reg = <0 0x0c000000 0 0x40000>,
++			      <0 0x0c040000 0 0x200000>;
++			#address-cells = <0>;
++			#interrupt-cells = <4>;
++			interrupt-controller;
++			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
++
++			ppi-partitions {
++				ppi_a55: interrupt-partition-0 {
++					affinity = <&cpu0>, <&cpu1>, <&cpu2>,
++						   <&cpu3>, <&cpu4>, <&cpu5>;
++				};
++
++				ppi_a76: interrupt-partition-1 {
++					affinity = <&cpu6>, <&cpu7>;
++				};
++			};
++		};
++
++		watchdog: watchdog@10007000 {
++			compatible = "mediatek,mt6789-wdt";
++			reg = <0 0x10007000 0 0x100>;
++			#reset-cells = <1>;
++		};
++
++		systimer: timer@10017000 {
++			compatible = "mediatek,mt6789-timer", "mediatek,mt6765-timer";
++			reg = <0 0x10017000 0 0x1000>;
++			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&clk13m>;
++		};
++
++		uart0: serial@11002000 {
++			compatible = "mediatek,mt6789-uart", "mediatek,mt6577-uart";
++			reg = <0 0x11002000 0 0x1000>;
++			interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&clk26m>;
++
++			status = "disabled";
++		};
++
++		uart1: serial@11003000 {
++			compatible = "mediatek,mt6789-uart", "mediatek,mt6577-uart";
++			reg = <0 0x11003000 0 0x1000>;
++			interrupts = <GIC_SPI 142 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&clk26m>;
++
++			status = "disabled";
++		};
++	};
++
++	timer {
++		compatible = "arm,armv8-timer";
++		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_PPI 12 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++};
 
