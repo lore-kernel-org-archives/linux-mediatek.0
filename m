@@ -2,56 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA5C606A686
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 23:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A7260A3822
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 23:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EkuECUZB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LCRyKzMr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PQs3jm+Vy1/EII3sCvuEj8MMrHc/3bznCc/FxxW7CgM=; b=EkuECUZBT03uT8
-	3mZQVi2lJCb6nhuXysKiEVyQuDzggjqBaGb9DFMy431yeMwQKKND1EEGjVfunJo7krYmf6dT1/Jcc
-	CqdgJ4HunVCPl7/oAz6Kulih8XdD2kjmAjR80b11aljEASgDu3OxfDxRRL17qbxOyPpmDS6/iSAMN
-	6o6pKauuTLTKomDJLEBYpA9EBzZSUXzw8gUMfNrNMIMAWamwa6lIiToN2vdn56UgVnx9/d+7ccnX2
-	5ZITjLmHcNEdmM3i1ecaL9IH+WcQSAe+XRwp6Sqv1WFC4y4XXn1w6rFLD5BbtBE+0JlGxfGiRw8WW
-	wOWJGYvFJshRZmZuujVw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Qcisdbvz0C1sLZ2/0XOQmycCfByeCdEqyu6YYmVFJ18=; b=LCRyKzMrSQsRrtdrCjvvpABMPr
+	AzEWtmiFbMGv9XsaZvcQlx82Hv9RXkQEySGu1DeBOo6RAp7ho5AdLf0/Y2QL9wOfoN7j3M2eGbf/F
+	b2R1o5RS+c+b+svaO6t1IRffvH+WYm4gEEM+nyP2Ql7UK113a2VcN7Lxv8tCQEYZieub95PWp9ayu
+	MLK7A0wyg3ruZCTo8Xo6Z+LJk3HcZNV/SkA65CXF0SUGcslLA7jHzrCqTWLr3Ll0MD3JtEJB/RWzc
+	I4ac9Y/v/PfVWaxuTBRfBJtB9+TnJpwVmd5vZms84bQ0pLTD0vKG2kjAY7F/GhGsnyDb3kwDohSzG
+	o+rTZi7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPw2-00000000eOS-3ibk;
-	Thu, 31 Dec 2026 23:51:55 +0000
+	id 1xjPxR-00000000ejL-3kJC;
+	Thu, 31 Dec 2026 23:53:21 +0000
 Received: from mail.erikinkinen.fi ([172.234.120.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjPvq-00000000eGN-2m9H;
-	Thu, 31 Dec 2026 23:51:44 +0000
+	id 1xjPxO-00000000egd-3iyU;
+	Thu, 31 Dec 2026 23:53:20 +0000
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id B75E520221;
-	Thu, 31 Dec 2026 23:51:40 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id DB6D120224;
+	Thu, 31 Dec 2026 23:53:16 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 To: Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Conor Dooley <conor+dt@kernel.org>,
+Cc: Arseniy Velikanov <me@adomerle.pw>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jiri Slaby <jirislaby@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	Rob Herring <robh@kernel.org>,
-	Roman Vivchar <rva333@protonmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 2/2] arm64: dts: mediatek: Add Volla Phone 22
-Date: Fri,  1 Jan 2027 01:51:28 +0200
-Message-ID: <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
+	linux-mediatek@lists.infradead.org,
+	linux-serial@vger.kernel.org,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH 0/8] arm64: mediatek: Initial MT6789 and MT8781 support
+Date: Fri,  1 Jan 2027 01:53:00 +0200
+Message-ID: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi>
-References: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_155142_849722_4CFD4401 
-X-CRM114-Status: GOOD (  13.70  )
+X-CRM114-CacheID: sfid-20261231_155319_080096_72BBE4A1 
+X-CRM114-Status: GOOD (  14.09  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -65,88 +74,90 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the MT6768 description for the MT6769Z-based Volla Phone 22. Enable
-UART0 for the serial console.
+Dear Maintainers,
 
-Reserve 384 KiB for Arm Trusted Firmware. The bootloader supplies
-the RAM banks and the remaining reservations, which depend on the
-firmware version.
+Please consider this series for the MediaTek MT6789 and its MT8781
+tablet variant. It adds the Volla Phone X23 (Vidofnir) and Volla Tablet
+(Mimir).
 
-The stock firmware stalls when Linux enters the shared PSCI CPU sleep
-state. Disable that state on this board and retain architectural idle.
+Both boards share the CPU topology, PSCI interface, interrupt
+controller, timers, watchdog and UARTs. Each board reserves 2 MiB for
+Arm Trusted Firmware. Both enable UART0 as serial0 and leave UART1
+disabled.
 
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
----
- arch/arm64/boot/dts/mediatek/Makefile         |  1 +
- .../dts/mediatek/mt6769-volla-mimameid.dts    | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
+Booting either board requires the RAM banks and fixed reservations
+from the stock bootloader (LK). The U-Boot revision in [1] preserves
+no-map on these regions.
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index 4fe50c95321f..713b403d55a4 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -2,6 +2,7 @@
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6768-xiaomi-merlin.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6769-volla-mimameid.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-new file mode 100644
-index 000000000000..a44f74752045
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-@@ -0,0 +1,43 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi> */
-+
-+/dts-v1/;
-+
-+#include "mt6768.dtsi"
-+
-+/ {
-+	model = "Volla Phone 22";
-+	compatible = "volla,mimameid", "gigaset,gs5",
-+		     "mediatek,mt6769", "mediatek,mt6768";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	memory@40000000 {
-+		device_type = "memory";
-+		reg = <0 0x40000000 0 0>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		/* 384 KiB for Arm Trusted Firmware. */
-+		secmon@4ce00000 {
-+			reg = <0 0x4ce00000 0 0x60000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&cpu_sleep {
-+	/* The firmware stalls when entering this state through PSCI alone. */
-+	status = "disabled";
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+I read the cache registers on all eight CPUs on both devices. The
+readings agree on private L2 caches of 128 KiB per Cortex-A55 and
+256 KiB per Cortex-A76. All eight cores share a 1 MiB L3 in one
+DynamIQ cluster.
+
+The CPU and cluster idle states need platform firmware initialization
+and remain disabled. The Cortex-A55 and Cortex-A76 PMUs share PPI 7
+with separate interrupt partitions for each CPU type.
+
+The watchdog patches can be picked up separately. They expose the
+connectivity MCU reset at bit 12 of WDT_SWSYSRST. The vendor drivers
+for both devices use this bit. On the Volla Phone X23, I tested the
+reset callbacks in a temporary module with the connectivity domain
+powered off. The reset was initially asserted. Releasing it and
+asserting it again changed only bit 12 and restored the original
+register value.
+
+The board bindings depend on the Volla and Gigaset vendor prefixes
+introduced in patches 1 and 2 of the MT6763 series [2].
+
+I tested the device trees on the Volla Phone X23 and Volla Tablet
+using an earlier build of my staging tree [3]. That tree also supports
+storage, display and input on both devices.
+
+The series is based on next-20261229. The board DTBs built with W=1 and
+passed schema validation. The watchdog driver also compiled for arm64.
+
+Kind regards,
+Erik Inkinen
+
+[1] https://github.com/erikinkinen/u-boot/tree/55bbac9da30c3e050a78dee2fb62dbb81d0049e2
+[2] https://lore.kernel.org/r/20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi/
+[3] https://github.com/erikinkinen/linux/tree/b4b37d625975ff8d8d04888a45dfd29c3c993685
+
+Arseniy Velikanov (1):
+  arm64: dts: mediatek: Add initial MT6789 support
+
+Erik Inkinen (7):
+  dt-bindings: arm: mediatek: Add Volla Phone X23 and Tablet
+  dt-bindings: serial: mediatek: Add MT6789 UART
+  dt-bindings: timer: mediatek: Add MT6789 system timer
+  dt-bindings: watchdog: mediatek: Add MT6789 watchdog
+  watchdog: mediatek: Add MT6789 support
+  arm64: dts: mediatek: Add Volla Phone X23
+  arm64: dts: mediatek: Add Volla Tablet
+
+ .../devicetree/bindings/arm/mediatek.yaml     |   8 +
+ .../bindings/serial/mediatek,uart.yaml        |   1 +
+ .../bindings/timer/mediatek,timer.yaml        |   1 +
+ .../bindings/watchdog/mediatek,mtk-wdt.yaml   |   1 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   2 +
+ .../dts/mediatek/mt6789-volla-vidofnir.dts    |  37 ++
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi      | 434 ++++++++++++++++++
+ .../boot/dts/mediatek/mt8781-volla-mimir.dts  |  37 ++
+ drivers/watchdog/mtk_wdt.c                    |  11 +
+ .../dt-bindings/reset/mediatek,mt6789-wdt.h   |   8 +
+ 10 files changed, 540 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6789-volla-vidofnir.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6789.dtsi
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8781-volla-mimir.dts
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6789-wdt.h
+
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+prerequisite-patch-id: e20e502c77977f3c60685053fa604d10b64ddde0
+prerequisite-patch-id: 5c5f77adbf428ab1d7f7d3ed4c6b37aadff03562
 
