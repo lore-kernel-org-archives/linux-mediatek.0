@@ -2,113 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A505606A31F
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 19:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A71D606A684
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 20:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BZjQfjmJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhX7EGbV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q4JnNpcb;
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=TOzIPnjq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AhWacjY/dLrN9hQF8Btv79MhsC2dvb3TY8FbXsWaA6E=; b=BZjQfjmJELzAUmH2UOkvxuAh+x
-	EWYKCIbrFrgjiDwc/dkNQqxfrPR3gCPJKRHCYXTUo+l28EoHnQhU28n16ksAH3cDCrI0KpQ6SRYnR
-	GCBMEGH5HWISV+9QY2ua8SOqvMy3o9bxWWKgmJUatS3X3y1IgSPpuA3oBpvFRIpAShFiWs5jaxl7Q
-	tEhI1TMaPULvql/G1weCr2zk2lqeB7Lw2d1PqlKNLSRFl9NZNZUQwLpDLHtw+YfeqFyT1qH/kbrfz
-	GwNucx7u8PF9gkUOSQGehMixkgAxtSTrQbaYPs7dFn/asPaiNu3b4jkE6A9EgX8gemDMLcyydA7QN
-	fRRfCxZQ==;
+	bh=mvOqNqCdoFjDSFaloYldr19X67obemiC/QwGEAJ/vbw=; b=Q4JnNpcbj1nQSQocBRIW6aC4o2
+	gjcE2R/Vblv1flEsM2DCFL9BfKhtCvomWIL97vBoFoXRvvcZ7XHkTDEJjXPwlm2neyRCpDZojMcBo
+	VPGsp+wIJ0DvK1IfmbxFtcSAC6jlEsMhTDb+A1CD36IDuP1m8lmg/Z6wuXkcwCilCQ22jjFfjwEhn
+	sXnIDQFS1MXybp67baZ6oDVvJyC4FGa6uHjJTtNQYr89CvfLwZMDY+rcn7rH6GI4QIFO9EuP+ylp+
+	n5HA0HQ2EKrIMK2mu25MDmA0tLjHIF+maoIstQH4hOTsUBAuwuUYZ38uTq6CoSEfTUl0X8cvATKuy
+	U360YuLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLyW-00000000Som-37kD;
-	Thu, 31 Dec 2026 19:38:12 +0000
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+	id 1xjN2t-00000000WSY-3B7E;
+	Thu, 31 Dec 2026 20:46:47 +0000
+Received: from out-86.mta0.migadu.com ([2001:41d0:1004:224b::56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjLyT-00000000SoL-3LQe
+	id 1xjN2r-00000000WS6-394X
 	for linux-mediatek@lists.infradead.org;
-	Thu, 31 Dec 2026 19:38:11 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-38aa42d64daso13934883eec.0
-        for <linux-mediatek@lists.infradead.org>; Thu, 31 Dec 2026 11:38:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798745889; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TeYJVlXYDePaXY9cpbWhZN7x4m4QNOdABwpj29I3Y8yBs/ztHqJZjWW8pZF5+VlcNU
-         +db0iBRqvi+wsrWoYIwvKdlBzSp1JFeoDKXEQuU0QpvrWXO/e5SG1uvkcSr2N2b5AYTH
-         I7P+DAuZqmp2Wrz5XTDLY7VMPNEPvFLUTGVMJSqNADy4IkU0XyXn1iwV7ofsalXB59Nm
-         vmwIr0ubzwKh5P0jQycGstIyq7BLK2Po+6pRv8hSrlAKv47LQTkcY/l1YyGrJ7oBnP/8
-         henMBoNx7qYhMwr3XuX427ajqFXVTn61cN3ZJDwQm2G1VYNiEHNiptQwK81xM5rwUVp8
-         cuaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=AhWacjY/dLrN9hQF8Btv79MhsC2dvb3TY8FbXsWaA6E=;
-        fh=Unsx+ClA3KEKv1SfP1LdYvHaJZ3ckdFqLWyfYn8r/iE=;
-        b=Ei7A00t9pW5KDnVEaNXrX86vjTi1+yBxB8f9/2yjgI2qMkEFKWjGg8OoT3mIqerh2s
-         Swl2qKCoBacvMiqD7rgdcIjO9b9mTEgDNCvuO0OQfXLBF5aK9QQXnK0mrSlFmbhq0H//
-         JkLDBSlfBz6ynOdv6qY4s+6tM9B8REUna73Sud2APBT5/HoOU66urrMoF+RtJJwOTIAh
-         LWiIFPzPv1AB7yZ9jtLz8+3atVvVfn3yIGg91G8xoBbrI4da29ZZwGMAmASwrviuyziz
-         /lfKeHJ4Fdg3m0eK5i8ReDZck7O17f3Xwtf34B7qBNrGxzbWq3H9oktoZWTNRJ2XPSLt
-         CRWw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798745889; x=1799350689; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AhWacjY/dLrN9hQF8Btv79MhsC2dvb3TY8FbXsWaA6E=;
-        b=JhX7EGbVh9djI6P0xO41btIXCVSI5H7GXsfsPxB5hpLg3HiDl4TRmYFQtf88zD+iNX
-         536RYfE6X6L/XVqWGJ0yiGP4U3FzxwIRon5p62xiYoXRxO7nD1NElg4U4d9+YoLusX3C
-         IWrczBl3cUyVyVkg75s/b1Ea3+PPcz7Vk9npYh4IaFNX3awO4B1pfqM5Ki5cOSFrRUte
-         0VDgfiINgCF5ayUUyj2LxOTrsIMpyns0jXAjk89OyR2HIijhl4G6VLSeeivGkyowOG57
-         TfjiDHhPVf6zef7tIyXgUS36HhUsGeR75xdPoyDlzuTqPnMM8fOAWTuETWUy9sGLdMJs
-         C5wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798745889; x=1799350689;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AhWacjY/dLrN9hQF8Btv79MhsC2dvb3TY8FbXsWaA6E=;
-        b=Z4twUtYvYGv1/BS0Fh/7JrTeSaMDbrvZWhYlM9/703D3gKOwdUqj0zOoLV3u3o5fTy
-         H1645qTmwlTvr7qoELECcDtAjZy8HabizthwFb0EbQo9gh98Eu5ZYDh9yh9Wp5aaZaeI
-         xJ0gjDOpAncGrNxTThADAfNCCmQp/lcVOKtOpfrwz+XPsglGEKT67BxAeNOl1Gc7E8Ye
-         hnApOZ+TYHgLiPgrsAwN2kaCEO9BKOd2Y6XC8KIf2FXoHHGwqZh4leEUaPqEcV3Hppe2
-         7+Wmv8jrRtvM4wLeniFJscfGRW6fv2emWn+vgCQix0Lmvx11z2435otWrcjW88OUMDzk
-         cAuA==
-X-Forwarded-Encrypted: i=1; AL+hErFSh2ZRLPh66B+OIV60QcdFf948piwuxZJQOrrrBpN4oDh+MagmwOCc88oNvXYoGvze4ZFZZS0GV5g2IQt7Aw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uExVgx/DOPnLmpjs36gElM9NrL95K2rxKe7fiU6ep8mVPn04QVr
-	ARioJNB7nl8nAIyi65aV/QgWqVAPr96FInIA/EmGj8pIGmIY2zHM6KUcrbfgGAhLBbLaAqyIKls
-	HxtOikmI5QfYsN2Alu5TIyG8YhnRmNxubhlDx/ZE=
-X-Gm-Gg: AZFdTZfoAe3PWq1iZd9NFYtjlemknIhaxkgeN/yjaQUMyRI1lPxmW0izJtwbfX7X4dr
-	js68SoI5VlfMc8EUn+VB99ImNWJy4TP+PdW+ZxlaMpM2rIWhqoI3d0rEd/SmfcyfgUa5504lJ95
-	4Yy1tqwF4VANp8jEDnoFElzGgyLQsgF+tF1tVaw3ei3fXhorvF7OAGopwziukf99IbG1d/hnSXI
-	YmGeZ4G8KVpT4aGCnk6c4lpT6WpPvAx9xpGlBwxlD9sPAN7fziSNbhCEq4n8i08/R19MNEuDFCj
-	MMKO0zQcDnjHUGsxkliiualtg3v0mrH7j9VLuGh9/5E3oi17bIDDhc5KSOGxulXuDcxHFmAhhfh
-	GJvrPqkWJBfg1elKb244+qEZSFBUXNv+QmCEX/wLi6SnzvVh/Ps2N61vDWY7+smQPvDrSK7bbY3
-	nre8Blbnk8/WL9cdIlqrah4hfQAWHyP/PNphY0kUHn
-X-Received: by 2002:a05:7300:2d06:b0:375:ed63:5f12 with SMTP id
- 5a478bee46e88-38b277ec329mr45168612eec.22.1798745888580; Thu, 31 Dec 2026
- 11:38:08 -0800 (PST)
+	Thu, 31 Dec 2026 20:46:47 +0000
+X-Envelope-To: linux-mediatek@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=gztUuUV6A2bEU8NGqjd1BqzUrJhPx4OLawdwIRGazUM=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798750003; v=1; x=1799354803;
+ b=TOzIPnjq8ZP9WO2Db1rSZUkr9iqQJ61B3Iy4pFS2iyugMVu/0KRens3lRxvBdqNxE21CVtEF
+ lIttVIY+XWAy/p/cPJC6RAcTe5OEVEaXl7J0c2mAU37e/3aoqAN+gmtF8Q+NakouG6UZVIqxU6b
+ ac6Q3V7Cyw9b9ttRPDiZIuZfYHSCffG3FlbBg07zureu4WsAbOpT5V+BfSQWMTAZ1/5e7pD2Aci
+ JrKFhzKpSFLnu7Aj+Dp0FjGSoex3zEc7fZ52LAEDVx3SmUBUMYOKrHPPu4nF9hDqwSLLrQliSSw
+ PsCcEd4Cud0Qw0X1JI7PNGEu4e4bENVwt0gC4rkIgMBIg==
+X-Envelope-To: linux-mediatek@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 5e562414e2567f0c;
+	Thu, 31 Dec 2026 20:46:43 +0000
+X-Mizu-Trace-ID: 5e562414e2567f0c
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com
+Cc: shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	albecken@mtu.edu,
+	martin@rfdeck.de,
+	rob@blue-wave.net,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76] wifi: mt76: connac: set a retry limit so injected rates are used
+Date: Thu, 31 Dec 2026 13:46:38 -0700
+Message-ID: <20261231204638.29502-1-lucid_duck@justthetip.ca>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261231080504.1061191-1-MeiChia.Chiu@mediatek.com>
- <CALSZ6VZEdF5yu6swRwCihDUeTWnVPbo-eiFkGDZtPJvfxEK9oA@mail.gmail.com> <CAEQ_PoyvkT7qxAFHje2sq7iwe0b3o5+q2Qyn=NGvZ5jroKkJvQ@mail.gmail.com>
-In-Reply-To: <CAEQ_PoyvkT7qxAFHje2sq7iwe0b3o5+q2Qyn=NGvZ5jroKkJvQ@mail.gmail.com>
-From: Petr Wozniak <petr.wozniak@gmail.com>
-Date: Thu, 31 Dec 2026 20:37:57 +0100
-X-Gm-Features: Aa3M54rAUHUeC-gf6RxeCS6duZVVDaGb0_UMJvoiwhePWac7pVbRbjoUKl_8HLw
-Message-ID: <CALSZ6VY4nhMT1tkOxsX5xF+XqshcA1hDyPVRfMf_S2oPgKMsNQ@mail.gmail.com>
-Subject: Re: [PATCH mt76 0/3] wifi: mt76: fix the per-band LEDs of mt7996
-To: Christoph Krapp <achterin@gmail.com>
-Cc: MeiChia.Chiu@mediatek.com, nbd@nbd.name, lorenzo@kernel.org, 
-	ryder.lee@mediatek.com, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
-	evelyn.tsai@mediatek.com, money.wang@mediatek.com, 
-	linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_113809_866320_47C072C7 
-X-CRM114-Status: GOOD (  11.77  )
+X-CRM114-CacheID: sfid-20261231_124646_204873_213CD0F8 
+X-CRM114-Status: GOOD (  11.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,44 +76,70 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Christoph, hi MeiChia,
+Legacy rates on injected frames are ignored, and so is any rate on an
+injected unicast data frame. Both are only used when the frame has a retry
+count, which mac80211 caps at the driver's retry limit. mt7915 and mt7921
+never set that limit, so the count is always zero.
 
-Christoph, thank you for picking this up and for keeping my patch in the
-series.
+Set it to one, as mt76x02 does.
 
-My reply from this morning was rejected by the lists because it was HTML,
-so here it is again in short, now with the test results.
+Fixes: 3ac989084414 ("wifi: mt76: connac: honour an injected legacy rate")
+Fixes: 77ecf4cdb32e ("wifi: mt76: connac: send an injected unicast frame at its injected rate")
+Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+---
+Tested on an MT7921AU at USB 2.0 and 3.0, and on an MT7922 PCIe card.
+Before, legacy rates all went out at 1 or 6 Mbit/s and nothing heard the
+unicast data frames on 5 GHz. Now both go out as asked, and normal traffic
+is just as fast.
 
-Christoph is right about the mistakes in my original patches: the wrong
-trigger for the second band of DBDC devices, the LEDs of the additional
-bands that were never unregistered, and the LED of a stopped band that
-stays lit. I have read all three patches of this series and have no
-objections.
+I don't have an mt7915, so that half is only build tested.
 
-I tested the series on a BPI-R4 with a BE14 card (MT7996, 2.4, 5 and
-6 GHz on one wiphy), backported to the mt76 version we use:
+The count check is worth keeping. It also keeps out test mode frames that
+carry no rate, which I had missed.
 
-- All three LEDs are registered.
-- With a separate AP on each band, stopping 2.4, 5 or 6 GHz turns off only
-  the LED of that band, and starting it again turns the LED back on. I
-  read this from the LED registers. For 6 GHz I also checked the LEDs on
-  the card.
-- With the old patches, the LED of the stopped band stayed on.
+This works with or without Rob's patch from today.
 
-One case is not covered: with an AP MLD configured on all three bands,
-the 6 GHz LED stays on when 6 GHz is disabled. From reading the code,
-mt7996_add_interface() starts every band in the radio_mask of the
-interface, so MT76_STATE_RUNNING stays set for that band.
+Thanks for taking the series!
 
-I did not test unloading the driver or the blinking under traffic.
+ drivers/net/wireless/mediatek/mt76/mt7915/init.c | 1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/init.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-Best regards,
-Petr
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/init.c b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+index 4b3bf2648d3d..8476e7dbef24 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/init.c
+@@ -409,6 +409,7 @@ mt7915_init_wiphy(struct mt7915_phy *phy)
+ 	struct mt7915_dev *dev = phy->dev;
+ 
+ 	hw->queues = 4;
++	hw->max_rate_tries = 1;
+ 	hw->max_rx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_HE;
+ 	hw->max_tx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_HE;
+ 	hw->netdev_features = NETIF_F_RXCSUM;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/init.c b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+index 0c3d2f13df7f..df9186417ab2 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+@@ -258,6 +258,7 @@ int mt7921_register_device(struct mt792x_dev *dev)
+ 	if (ret)
+ 		return ret;
+ 
++	hw->max_rate_tries = 1;
+ 	ret = mt792x_init_wiphy(hw);
+ 	if (ret)
+ 		return ret;
+
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+-- 
+2.56.1
+
 
