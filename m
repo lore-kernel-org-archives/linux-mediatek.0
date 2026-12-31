@@ -2,106 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29204606A68D
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 12:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDBB606A683
+	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 12:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYs0heOz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xc26++pc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZPn6uaBw;
+	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qzUyuLqd/5UbF3WTh10SdJDSyKzN1ncDiNet4pTwHps=; b=eYs0heOzTJ4NVHlGe2qTdV8qFz
-	JRvKCi1/LQQROf9ROY1g2yG1dDUPcMSp81ypT5HR947P9cPf1fj2//9pW1hT2Uix2KP0gyteCWLPD
-	GDlDGXztMjh77bsQX46FlCjlToB7lnJfRT5YuLV/eNLsAyGfRVnvnzyI/NbhsXlBOmKT51fQC6ll2
-	1kTEzNU1C1UKPF8KmV+QbEcM0ie53K71GVG5vNbES+7azfju2zV/v8DTyHRJAn7Bd2vZUE8l0hSTi
-	sDImmu8RlO/P11CO1o5SZfP1eXlCXkirZtzzpH9jJzMQ5+DBjfVALoOCgodGt6wQ11S/L1ekJ4kAv
-	BZv5S34Q==;
+	bh=sWVfuao9j7x4IRUO5CDKYT+Hu8/BHG/BAMWGJeJJq8s=; b=ZPn6uaBwm7wbpdkm8BqY00x4v2
+	P3ojIvlYRexmc7i7lIrMLJMEXcndYQZONgllIO2Z3SLEsMG3RXgl9l0dUpIMdJdJnvlm6/v4RKC3T
+	msBw1gXLBAWl6kRRQk/pxTDpcEhfS0MnqdgWBLtF7uVq3hzCf1K8PVJggvLwqLzqWLoK2UwWXkh0D
+	5Dz+kH9f6jySdznT0c6qEdnjQ2kuEo/P6YWFYjiiX/LVtR9nHiPLnG6+4dzdkqhIn8xQLPGfzsOLr
+	RlvoBGcq8UgO+Smea2+1i7yxwuONss3qwcU6Ljen2tyjt761F3khL6A+FnUyil0phv7cNX9A32OUF
+	Rkjn7YHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFR5-000000005zh-30DQ;
-	Thu, 31 Dec 2026 12:39:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjFXM-000000006OQ-3VGz;
+	Thu, 31 Dec 2026 12:45:44 +0000
+Received: from layka.disroot.org ([178.21.23.139])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFR3-000000005zL-3RdY
-	for linux-mediatek@lists.infradead.org;
-	Thu, 31 Dec 2026 12:39:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27BEF40476;
-	Thu, 31 Dec 2026 12:39:12 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798720752;
-	b=yvMr/f3o+REQKwcGsbxjSoQymXDmP3rz/hSAke3BKLj4aLuHAVnfK9WIK+Qi3Uq9X/E8
-	 KyUhJwSHWg/Erk+MHGcF29lbOwn5DesPjITiBCmzGMQWePSqb6QPiCRGcQJGCrarAaImI
-	 0yDLnwuGlJ2aq4LySYJ3rEn0VG0qkqoUefCXWCdzjUS0z7Kdib3MalLWJO4+Ocrs+PgT+
-	 /Hf9r+H5FEVbITatTpZl1/xs545Qyj6Dc6kqa/VH+91Lx9iN+bMIrEUmB4OuCzzIajr4a
-	 dLJH+Z6C0bXA4pMg5SsRK6V3yWKDEClwsX1Bsq4BnIZrQVrvlR06YJ4Chq40ZuTA4Gg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798720752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qzUyuLqd/5UbF3WTh10SdJDSyKzN1ncDiNet4pTwHps=;
-	b=pSHE+vlTi2gVujt6qILVYV9dBy6Cx+h/fB2ZA/sy7/r8nMouLhupdhlv38q/Jj6gEWGR
-	 QbH6t9/PfXh8pS4u5Iitr2hJZfAh7o+5JkLxLq5VLKFrA0N7NiozPnlPRAhfxXrm4NGul
-	 lPkiNNjeJHINOcQWrZ2Y9jOsQSBLscWN17bviR4Bl5T8ocTWOZIoXDSo/bstFa9JjRAcr
-	 x60F6uPexbQSOaTh0WR1eHx9J8SMJUgtAE+qE6J1IOGh66fcCjXPB12Ahu+83yRaHgGxV
-	 K5VWi3peujQaKt9rB+IvxS4cBt5iLr2AMCuCOFIAT13YFzVbixd7Rl+964cWkvTknlQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 947DF1F000DB;
-	Thu, 31 Dec 2026 12:39:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720752;
-	bh=qzUyuLqd/5UbF3WTh10SdJDSyKzN1ncDiNet4pTwHps=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Xc26++pcAITg+YVAzR0sFuCniCpc/1T1/Em1GAyerCUkHKBGfMZdeFFVKovNs6bac
-	 8uR9ocASNviNXnLhUWYOLn0BjJjGQY3ozhJWbnj5y8wbJI3sTscDM8shSOCsnD3eQH
-	 znGOi5ohm6y4A58IdMP6uiLIcHorsKizwjx3b0zSOwasvNy9MCYNNRbdHAAMz6IwqG
-	 70FrKQ3+a+3gI9/o+7pOeHoqynM0jN7roYnO/8r0LbLezMB7s2vM/h+GcCReTgrCHg
-	 2S966M8pnrUmA2BZ4Bz5lnfdMUX/TjkqdkAgSpFGvFooSJEhCGTypRkzYeh1UdkTQd
-	 JAI5LX6hJeVxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2654358E8F;
-	Thu, 31 Dec 2026 12:39:11 +0000 (UTC)
-From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:39:10 +0100
-Subject: [PATCH mt76] wifi: mt76: mt7915: stop the DMA before emptying the
- queues in a full reset
+	id 1xjFXJ-000000006Nw-440p;
+	Thu, 31 Dec 2026 12:45:43 +0000
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 593F183305;
+	Thu, 31 Dec 2026 13:45:39 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8tpCq8kaheUN; Thu, 31 Dec 2026 13:45:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1798721138; bh=Yg5izBl0S/vFRTP7qlJpaSQVkENPbEkraigGrBIlp1w=;
+	h=From:To:Cc:Subject:Date;
+	b=HeWX9pvZsnciJX4ysueqPKJXpP9PCtoPeJijIf9T/bNxV0rVzIDsYfpubpoO9CV1W
+	 AUU6oTM3a+GBO82qwYs925EMnWPIHgAz3wiTr6fHbrZ7VS3CtlwmgQ356b/JL31vvb
+	 2jsUBwBvdIUg5PnmHkaChT7uWyF9gKZF4VMvevtDtClzFGheRCjzOC2wzn5cgr1cp6
+	 ysOSao1TEd6SOEOBxGvgpxHtw2NYmwHqYEeOm+vqq4FLps2czK7K4ZC6XlH9gqACVg
+	 zcBN3mXrMn9WFbK7Y1WpmQu2/dCKCR5jApCNpgp7IBvt25uQM04NftcrfP/+NXlC4g
+	 faSJgr1xcxNUA==
+From: Florian Maurer <fmaurer@disroot.org>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Florian Maurer <fmaurer@disroot.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76] wifi: mt76: mt7996: fix A3 of mesh management frames
+Date: Thu, 31 Dec 2026 12:45:20 +0000
+Message-ID: <20261231124521.2001069-1-fmaurer@disroot.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mt7915-rx-dma-hang-v1-1-f49f03f7cd9f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7WCSYqReRbrIJBMboVEyVQqld
- zepy/d4/28gXBIL3LoNCn+TpFeuoE8d+MnlB2MKlcEoY7XpNc7LddAXLCuG2WFL0HpFqh9UpBi
- gDt+FY1qP0zvU3sL4t/KhJ/ul/bWOnDBScdlPTWUK56Pe9x9XYgszlwAAAA==
-X-Change-ID: 20261231-mt7915-rx-dma-hang-6c0b0390fbfd
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798720750; l=2563;
- i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
- bh=93mbs2pzx3eGmqin6pcmnkHIUAMGYc/uJ0qOuXJnWhY=;
- b=d7uWz3j+ALp5WmwQocfY7IjvusDasr5tFWFWelvcU4M0dllYgBCIqx0X3fjqe1oH5+MElv9cO
- NOoYKnj/zlDB7wLVm7/OsKw5hyqPGxa5ptI3UpHvlMtaP+ahcskYjVP
-X-Developer-Key: i=achterin@gmail.com; a=ed25519;
- pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
-X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
- auth_id=2023
-X-Original-From: Christoph Krapp <achterin@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_044542_155382_0EFB4B5F 
+X-CRM114-Status: UNSURE (   9.66  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,82 +78,59 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: achterin@gmail.com
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christoph Krapp <achterin@gmail.com>
+mac80211 leaves the BSSID of a mesh interface zero. The address
+translation, which is no longer disabled for all frames, copies that
+BSSID into A3 of management frames sent to a station entry. Mesh peering
+frames then have A3 = 00:00:00:00:00:00. ath11k drops them, so no peer
+link is established.
 
-mt7915_dma_reset() empties the rx queues while the DMA is still running,
-and then resets the chip. If the chip receives something in between, the
-rx DMA hangs. The reset does not recover it: the DMA is busy again as soon
-as it is enabled, and the chip does not fetch the first firmware command.
+Use the interface address as BSSID of mesh interfaces. mac80211 puts the
+same address into A3 of mesh management frames.
 
-The command times out after 5 seconds and the restart fails:
-
-  Message 00000010 (seq 1) timeout
-  Could not release semaphore
-  Failed to get patch semaphore
-
-The next attempt works, but Wi-Fi is off for about 5 seconds longer.
-
-Stop the DMA before the queues are emptied, as mt7996 does.
-
-Fixes: 8a55712d124f ("wifi: mt76: mt7915: enable full system reset support")
-Signed-off-by: Christoph Krapp <achterin@gmail.com>
+Fixes: f0b0b239b8f3 ("wifi: mt76: mt7996: rework mt7996_mac_write_txwi() for MLO support")
+Link: https://github.com/openwrt/mt76/pull/1132
+Tested-by: Sven Eckelmann <sven@narfation.org>
+Signed-off-by: Florian Maurer <fmaurer@disroot.org>
 ---
-I used an LLM (Claude) to find the cause, write the fix and run the tests
-below on my router. I reviewed the patch and the results.
+A reviewer of the pull request linked above confirms that this change
+fixes mesh between mt7996 and ath12k devices.
 
-Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
-driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
-mac80211, with small changes to make it build there.
+Tested with this change on openwrt/mt76 467ae2e3, on a Gemtek W1700K
+(MT7996) meshing with a Xiaomi AX3600 (ath11k): the peer links on 2.4
+and 5 GHz came up and stayed up during 30 minutes of iperf3.
 
-I triggered full resets by writing 7 to sys_recovery. This is how many of
-them had the timeout:
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-test                                without the fix   with the fix
-no clients                          10 of 20          0 of 14
-phone sending about 900 packets/s   5 of 7            0 of 14
-
-For the test without clients, both drivers also recorded the DMA state.
-The rx DMA was busy before the chip reset in all 10 resets with the
-timeout, and in none of the other 10.
----
- drivers/net/wireless/mediatek/mt76/mt7915/dma.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/dma.c b/drivers/net/wireless/mediatek/mt76/mt7915/dma.c
-index aabd37366e86..b3fb863b49ed 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/dma.c
-@@ -593,6 +593,12 @@ int mt7915_dma_reset(struct mt7915_dev *dev, bool force)
- 	struct mtk_wed_device *wed = &dev->mt76.mmio.wed;
- 	int i;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 79772fc3b94b..14cbe150fad9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -1358,7 +1358,11 @@ mt7996_mcu_bss_basic_tlv(struct sk_buff *skb,
+ 		return 0;
+ 	}
  
-+	/* The rx DMA can hang if it receives something after the rx queues
-+	 * are emptied, and the wfsys reset does not recover it.
-+	 */
-+	if (force)
-+		mt7915_dma_disable(dev, false);
-+
- 	/* clean up hw queues */
- 	for (i = 0; i < ARRAY_SIZE(dev->mt76.phy.q_tx); i++) {
- 		mt76_queue_tx_cleanup(dev, dev->mphy.q_tx[i], true);
+-	memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
++	/* a mesh has no BSSID, but the TX address translation copies it to A3 */
++	if (vif->type == NL80211_IFTYPE_MESH_POINT)
++		memcpy(bss->bssid, link_conf->addr, ETH_ALEN);
++	else
++		memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
+ 	bss->bcn_interval = cpu_to_le16(link_conf->beacon_int);
+ 	bss->dtim_period = link_conf->dtim_period;
+ 	bss->phymode = mt76_connac_get_phy_mode(phy, vif,
 
----
 base-commit: 238127baf88779c7d6c4656baca0882affd8276d
-change-id: 20261231-mt7915-rx-dma-hang-6c0b0390fbfd
-
-Best regards,
---  
-Christoph Krapp <achterin@gmail.com>
-
+-- 
+2.47.3
 
 
