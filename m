@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E84606A31F
-	for <linux-mediatek@archiver.kernel.org>; Fri,  1 Jan 2027 22:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A57606A31F
+	for <linux-mediatek@archiver.kernel.org>; Fri,  1 Jan 2027 22:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A9mVOeqx;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FaahH9/g;
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=dJL5usC5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,27 +14,27 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; b=A9mVOeqxOY/81zcbZQm2TnicQe
-	q6L+XN1Y7cWgLRKx/YxTkn8k5yAwMWptXLFI73iUXa2Eq/GgsJF9FC2nSmZfu9HECEheZFhGn6Q+R
-	ZC9LyGLWnAVV5EsvJt/zU1TgUPiNsJ4W6RnvRjQ0EcPexoto9Rue9P7KUlEG+8Un6hOWDPpfTy7c3
-	ag2qWMtHYVknpcPOJRP9Lwidzeoijt3bB1sxAnef3l4YqqXGLd0Sb8NNO8833tiwUsZy0rwXnpbam
-	wbl/NRvBOvI2JpTrv4JccenfvMUFpYzqYoxLElqB9KyJXoIExb2SNSFLZiE/f7ey3pkN/PrxGiTtt
-	YxZ7WHJA==;
+	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; b=FaahH9/gMyUMxf7tV650FAe4Hh
+	X87wElAcAOVtw1GyPWP/wM03gMQvrB/1I1uas6SPrmLs3I1OnS7a48rTrVWR9CcyGLmfXiXJsE4/i
+	32crUMBM0O2iMYDF0uXfXr5bzQV8Tc/mGFW1YrvGuJwFdCK1wHCfSyfVH9LU4IoCo4fEFrYP6PxP2
+	ZemmdSXDuMe3hByzEIXPVugsoiV28VaeaavntE7m8P0BLqaZ+FLiaftseXfqL5Nm8UJy68O4o/oFv
+	NZI98HtFCoPF4rEufrCIhF9EPlXgO7Lp0aW870Mqnnt5Sad+i6v9ChX2ITLZ4Slh9jjHolAnh73eh
+	3FltLU7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjkln-00000001vEO-47S0;
-	Fri, 01 Jan 2027 22:06:43 +0000
+	id 1xjkmN-00000001vJX-0ZRu;
+	Fri, 01 Jan 2027 22:07:19 +0000
 Received: from mx3.molgen.mpg.de ([141.14.17.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjklk-00000001vDd-089I;
-	Fri, 01 Jan 2027 22:06:42 +0000
+	id 1xjkmJ-00000001vId-3eHa;
+	Fri, 01 Jan 2027 22:07:17 +0000
 Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id CD0364C442F80E;
-	Fri, 01 Jan 2027 23:05:58 +0100 (CET)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id B18234C442F933;
+	Fri, 01 Jan 2027 23:06:15 +0100 (CET)
 From: Paul Menzel <pmenzel@molgen.mpg.de>
 To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
@@ -42,8 +42,8 @@ To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Simona Vetter <simona@ffwll.ch>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Dafna Hirschfeld <dafna.hirschfeld@collabora.com>
+	Dafna Hirschfeld <dafna.hirschfeld@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	Chen-Yu Tsai <wenst@chromium.org>,
 	Ryan Brue <ryanbrue.dev@gmail.com>,
@@ -52,23 +52,23 @@ Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Subject: [PATCH 1/2] drm/mediatek: mtk_hdmi: Fix NULL pointer race when reading the ELD
-Date: Fri,  1 Jan 2027 23:05:49 +0100
-Message-ID: <20270101220552.159228-1-pmenzel@molgen.mpg.de>
+Date: Fri,  1 Jan 2027 23:05:59 +0100
+Message-ID: <20270101220602.159297-1-pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798841160; 
+	t=1798841176; 
 	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
 	bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; 
-	b=PBz6HhZp2p6LNJWNxB65DCAj//nz7olzthp7XixkzIBIdcpv+NBKyX7A6yMUXevVppzm0JVaQfbr
-	GHdf7uUARzc1m1WnkTp5i06YOmMw8kRuSskITgLzxEw2nFrEGKNnUfFYic85mdMJNjK5lOmu8VurlM
-	S4JoQ4VDUJCUIqwCoA2zx4v40ovp45LgcygkGptKfO8MRDOpdZFF2SOkkgs3lzdU7bJbPHLy4oDuas
-	tkUPaMz7ByQnMGePAWG6rdl4nWn40n8AhK0mTM7Ht1UkUsXIRydHhUnIoDkPnLGWCD+K3O48/n93Bp
-	xhkJ49GJnjRjUiDQaJDyfzYMlFNgnaTA==
+	b=dJL5usC5ZNR/dVu3Vuc9bD+W9E+LW6fIdn/PtCwgxpVoDSNkMqbsjJtiLXXYgdDijTFhsv0Js0PI
+	wn6YnNIm6y2UezIhEkYAe0r0sf+/HrUu/Jn9dW6ZW9QkLE/OCW31DDF75/z7JfJBC8Vm0mjH+PI44L
+	R+5dYb0n6AoqpRY8G1+NSWwsJdgPyal2egFBv2r9RQ9gTLuV8Cu9/pIqwCjeeGbh/gu76qip7rGaJJ
+	6FEgWC1vxAh5X5Z9f86VN4XBu9HQ9YlNxjnK6CIS5izbf7MJZyfd/L99XPrKrvJKlxBB2J+x/PCQUa
+	ZehSvTC8Mu7BQsurh1IZWaaNikJh0y4w==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_140640_517267_5ED0EB48 
+X-CRM114-CacheID: sfid-20270101_140716_060620_ACB042A7 
 X-CRM114-Status: GOOD (  15.80  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mediatek@lists.infradead.org
