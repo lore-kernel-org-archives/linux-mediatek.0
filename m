@@ -2,73 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418B2606A684
-	for <linux-mediatek@archiver.kernel.org>; Fri,  1 Jan 2027 14:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5591D606A31F
+	for <linux-mediatek@archiver.kernel.org>; Fri,  1 Jan 2027 14:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xi4IMPSb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5lx/Fjw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A1TscBWv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=blue-wave.net header.i=@blue-wave.net header.a=rsa-sha256 header.s=default header.b=jrYoGc2d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=; b=xi4IMPSbh4D4ol5WwJeP9uG8JE
-	z+S7u5cKGL6HDG40UFVk9GsjuEWnhElTTbXQhSQthsQjqq3LnxzO6raz8YzUBRKfmRyuKy41J9rRC
-	0tBnZuqSPfjqIFq1QyrgJQrrK9Jdmg4la43otHLbhzDxZDhkg+fFcs1Rv/NgEvwtoN9J5UQYCu5s/
-	BuFDYxZGccnAodtxDODWt/OYH+QBdGNrVABYhoTRmFQwIfCjRygiMhyG5D/THiTxkLgymzbCde2TG
-	CqE0DPSpI9pkshRtc48pAFgu91PY88T7gxATckkeIg0TO5JKT7E+dR6HnIbIIOh5a+6CPJ/y/n0zD
-	5Qfz65Yg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=; b=A1TscBWvGnoA2A
+	r8+uyQS4w3XEKOddkkBGrPQN3nxmQM59pf9hYizDhGVTyOsNe2X3G6glsC88i3Xr0iuqQR7gG/uOi
+	fg+tcy4AXeRK96vALHKZWWCnJNr/VqlHzO+DQtxAMdmnDSOW9KnZ3V6d9WJldj0/d6z9urgf/UWU5
+	Jc/uYSktpC5UutLA9hy2ran7URuhgLJ3WdH+0//m/EmpOb+5N38xL6K/2KB6j2gASLnrTlsjV8QNR
+	rSuMGjRqpFKJI1defhArUCon1UMY1hlvlEzaTWdddKjIXJcFVRR1GtIHnxUg0dGjiyZV7go8LuILw
+	jt2sC8/8zOqlZ6QUcI6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjduv-00000001Zl7-41r3;
-	Fri, 01 Jan 2027 14:47:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xje4D-00000001a0v-3LfC;
+	Fri, 01 Jan 2027 14:57:17 +0000
+Received: from mailgate6.quickhost.uk ([194.146.44.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjduu-00000001Zkq-2G47;
-	Fri, 01 Jan 2027 14:47:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 981E0609EB;
-	Fri,  1 Jan 2027 14:47:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BED1F000CA;
-	Fri,  1 Jan 2027 14:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798814859;
-	bh=CNPpxdonDjpWOIgcP1mba7XF8d0y1+UqPaJSM1wSOvQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m5lx/FjwWL6C/eipKDPCRH8aQ6+JOVT9lEnh44U42mv8W8ZQxYZ7LZQsjQgg4eu1k
-	 MUiENT62+aZ3GrIH7p8IUuagzN0SNStNAaYWlBL3vrAEsTc89HtqmudHnH4GJTw2Cx
-	 0Bt8d0K28QIDOBjIKKAIISbHni3UU3iP9HIYj5vF5fM/82YgewAL1Ak0VJNVZXTnAf
-	 LKI6MdD7tM5dcp1VBXKHK7OV2s07nP8YEv9/iq4rtKcNu9NgYK1WfMrlDrYdcDhN1j
-	 2SyFVcjYYmIyAJqUAU9p/CUBrfCVavQ/EHyfDLRO7/x2pekpWnvtjBPpdpSVaddUia
-	 NwQaZFVHn0Gcw==
-Date: Fri, 1 Jan 2027 15:47:35 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: dev@miliangchuan.cn
-Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: fix multi-frag XDP frame
- leak on full ring
-Message-ID: <aze8h5apByAzZsyl@lore-qca>
-References: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
+	id 1xje4A-00000001a0b-34kM
+	for linux-mediatek@lists.infradead.org;
+	Fri, 01 Jan 2027 14:57:16 +0000
+Received: from mailgate6.quickhost.uk (localhost.localdomain [127.0.0.1])
+	by mailgate6.quickhost.uk (QuickMail) with ESMTP id 2CB542385F
+	for <linux-mediatek@lists.infradead.org>; Fri,  1 Jan 2027 14:57:09 +0000 (GMT)
+Received: from cpanel98.myserverhost.uk (cpanel98.myserverhost.uk [80.64.217.98])
+	by mailgate6.quickhost.uk (QuickMail) with ESMTPS
+	for <linux-mediatek@lists.infradead.org>; Fri,  1 Jan 2027 14:57:05 +0000 (GMT)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=blue-wave.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=kTtQgB4h5RZ3De7+mNsh2I4U/pnmRjnmWv080KJ+Zy4=; b=jrYoGc2dnOO3
+	OG4caIaA/xNwmyqA/kVORpH85hgXI+aVa7Qlz5xO82jlSzBUFnJbmtGQdMypi5hEqaMYwxa+BQIRx
+	96FLM6NlJ+ezhluyJL1A6mCsyGyNMXgeLz7hnycTBWkgNHNk0xNdPFLrZMXc1axMLCr7KnHUQMgQY
+	jVzeebZ0vWpOrqw/H28powcW8EOujwi6sm00xSoUFSHNhCO6HXCFoDSsL5SpqyMqMaZn4liizuhZz
+	gALA1cwfRyUPsFCGEbWw7vXJwV1KpHBDDCYGFwNDq0Nk2cBE7J8A5CobIZMKklY7a+8zUPQrk5Dug
+	us8xcr9JHEGieFqE21DfEQ==;
+Received: from [150.228.39.83] (port=7651 helo=lx-15.lan)
+	by cpanel98.myserverhost.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <rob@blue-wave.net>)
+	id 1xje42-000000078Pv-1hvI;
+	Fri, 01 Jan 2027 14:57:04 +0000
+From: Rob White <rob@blue-wave.net>
+To: lucid_duck@justthetip.ca
+Cc: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com,
+	shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	albecken@mtu.edu,
+	martin@rfdeck.de,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76] wifi: mt76: connac: set a retry limit so injected rates are used
+Date: Fri,  1 Jan 2027 14:56:04 +0000
+Message-ID: <20270101145604.152107-1-rob@blue-wave.net>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231204638.29502-1-lucid_duck@justthetip.ca>
+References: <20261231204638.29502-1-lucid_duck@justthetip.ca>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yRkD54+AiWglhHLT"
-Content-Disposition: inline
-In-Reply-To: <20270101-xdp-leak-v1-1-d9cfe4068cc8@miliangchuan.cn>
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cpanel98.myserverhost.uk
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - blue-wave.net
+X-Get-Message-Sender-Via: cpanel98.myserverhost.uk: authenticated_id: rob@blue-wave.net
+X-Authenticated-Sender: cpanel98.myserverhost.uk: rob@blue-wave.net
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_065715_187744_D02565AB 
+X-CRM114-Status: UNSURE (   0.81  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,111 +97,30 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---yRkD54+AiWglhHLT
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Devin,
 
-> From: Liangchuan Mi <dev@miliangchuan.cn>
->=20
-> Unlike the regular transmit path, mtk_xdp_submit_frame() checks for free
-> TX descriptors before it takes page_lock. Suppose CPU A and CPU B both
-> pass the check when there is only room for one complete frame. CPU A
-> takes the lock first and uses up most of the free descriptors. CPU B is
-> waiting for the lock and does not check again once it gets it, so it
-> starts filling descriptors although its frame no longer fits.
->=20
-> While mapping the fragments, CPU B reaches last_free and jumps to the
-> unmap label. err is still 0 at that point, because the earlier parts of
-> the frame were mapped successfully and nothing sets err to an error when
-> the descriptors run out.
->=20
-> As a result, the frame is unmapped but reported as sent. The caller does
-> not free it because the return value is 0, and the driver has no record
-> of it because it was never fully queued, so its pages are leaked.
->=20
-> Return -ENOMEM instead, as the check for the first descriptor already
-> does.
->=20
-> I was trying to use XDP to make traffic between USB and the Ethernet
-> controller more efficient. This bug was found during that work. While
-> searching for related information, I saw that the netdev review bot had
-> also reported it, see the link below.
->=20
-> The bug was reproduced in an arm64 QEMU guest with an emulated MT7988
-> Ethernet controller. A loadable kernel module called ndo_xdp_xmit() from
-> two and three CPUs, with two or three fragments per frame. It also slowed
-> down the reclaim of completed frames to simulate high load and keep the
-> ring nearly full. The driver itself was not modified to reproduce it.
->=20
-> Before the fix, 433 of the 1.67 million frames reported as sent were
-> leaked. With the fix, no leak was seen in 1.61 million frames. This was
-> not tested on real hardware, and the kernel selftests were not run.
->=20
-> An AI coding assistant found the bug and drafted the fix and the tests.
-> I reviewed the fix line by line. I wrote this commit message in Chinese.
-> An AI assistant translated it into English, and I checked every line of
-> the translation.
->=20
-> Fixes: 155738a4f319 ("net: ethernet: mtk_eth_soc: introduce xdp multi-fra=
-g support")
-> Link: https://lore.kernel.org/179825201933.179043.249855429178679129@kern=
-el.org
-> Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
+Thanks for this. I've tested it on mt7915 (MT7981, GL-MT3000) running
+OpenWrt snapshot with kernel 6.18 and mt76 8ff5a5a1 plus my connac fix,
+injecting from one 802.11s mesh node and capturing on another.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+With your patch, injected legacy frames went out at the requested rate
+at every rate from 1 to 54 Mbit/s. Before it, the legacy rates I tried
+(6, 12, 24 and 54 Mbit/s) all went out at 1 Mbit/s. HT MCS 7, HT MCS 15
+at 40 MHz and VHT MCS 8 were still honoured. Injected unicast data
+frames also went out at the requested rate, legacy, HT and VHT.
 
-> ---
->  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 2acadebb0..38746c184 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -2057,8 +2057,10 @@ static int mtk_xdp_submit_frame(struct mtk_eth *et=
-h, struct xdp_frame *xdpf,
-> =20
->  		if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) || (index & 0x1)) {
->  			txd =3D mtk_qdma_phys_to_virt(ring, txd->txd2);
-> -			if (txd =3D=3D ring->last_free)
-> +			if (txd =3D=3D ring->last_free) {
-> +				err =3D -ENOMEM;
->  				goto unmap;
-> +			}
-> =20
->  			tx_buf =3D mtk_desc_to_tx_buf(ring, txd,
->  						    soc->tx.desc_size);
->=20
-> ---
-> base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-> change-id: 20270101-xdp-leak-8fb5d7e21c97
->=20
-> Best regards,
-> -- =20
-> Liangchuan Mi <dev@miliangchuan.cn>
->=20
->=20
+Normal mesh multicast still goes at the basic rate, and the mesh stayed
+up with no change in airtime accounting.
 
---yRkD54+AiWglhHLT
-Content-Type: application/pgp-signature; name=signature.asc
+Tested-by: Rob White <rob@blue-wave.net> # mt7915
 
------BEGIN PGP SIGNATURE-----
+Rob
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaze8hwAKCRA6cBh0uS2t
-rJv3AQCvHAy1h1wxZGUsftsr2ce2Lq4xWRU9C5oeLiPlG8sKkgD9E5sFf1XRPTB3
-Hp9jrOZ1H/mnQhRFM7bR1HkfuLDuRAw=
-=ON82
------END PGP SIGNATURE-----
-
---yRkD54+AiWglhHLT--
 
