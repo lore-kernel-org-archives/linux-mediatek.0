@@ -2,57 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C8E60A2600
-	for <linux-mediatek@archiver.kernel.org>; Thu, 31 Dec 2026 23:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C05E606A31F
+	for <linux-mediatek@archiver.kernel.org>; Fri,  1 Jan 2027 00:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W3ev8cfY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=29Y9S5QT;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1Hc+erc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8tGDpSCRlVF+6TeKj0Z5L0Kh7RPIbVv37pUTfoqH9kk=; b=W3ev8cfYBaulCr
-	aCRikqZVj6CUefLt3agbyOFzlaNuQLU5REW2lb945Q8Yn9nQZa9XLSO4gDton7kfLQW9e7dmwHhcl
-	irBAnn+g6Z9/IEwuombRNxy8yAh/WjnxA5P8lXiaShncuDnWDmEfJSKat+EmeeQv3I8ltbl1wkd5X
-	2dlx6K+0JGv82r2a98vYB3eg7vBE2MaRc6XtVnesBiXYKTsIdwRDPVNXjK1qCQKuxnvfZh5Y/OLXq
-	+Kd7HOM6Dnyfyil8xEJVZKNrn+yrVNwougmufJJ2SLuiTPs6mbet2wkUgpAo07SSzc6xBmpv8/7gi
-	BUn/Q2mXo58olr8kMs/g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NpxsjZ9hnNH10pwHdNQxAJ+kdsV77RBLt4m+MNEMpOc=; b=29Y9S5QTFnz8Pbv5AOLjpUgPCi
+	dwhpTJRwoe/LqA2HLnx6BKJDgurvqtTGjRm+QB7txrzWIS+ezcn06MlYkzgXuXy3a0CTob8cdeJe7
+	2/WtYhbEbnpRR/EHiv4k341pyg4E2xErcCg58Q5yBHgeoayEl2uoLbbteufmQZF3APTsNfqrowhoI
+	CkFGK0W6invlaf5gAHflaROiiJKcOazYCmhNmhE6IoWhPhcbWmZoN5b8SX5oW5BHqNfOeba73t/4f
+	h6Gq8fmeoKtxM0PkMKHmixik6IxFUhN18PqxbXN40V2mv4U+lSdmg8B/tB0KVnHqzLXjDf4jC/7OD
+	g9n6OG9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQ0K-00000000hAq-3W9X;
-	Thu, 31 Dec 2026 23:56:20 +0000
-Received: from mail.erikinkinen.fi ([172.234.120.78])
+	id 1xjQHv-00000000ipZ-0gta;
+	Fri, 01 Jan 2027 00:14:31 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQ05-00000000gh8-2Rev;
-	Thu, 31 Dec 2026 23:56:08 +0000
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 88F6E20234;
-	Thu, 31 Dec 2026 23:55:58 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 5/6] arm64: dts: mediatek: Add initial MT6878 support
-Date: Fri,  1 Jan 2027 01:55:48 +0200
-Message-ID: <20261231-mt6878-initial-v1-5-6f23e4566dd1@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
-References: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
+	id 1xjQHs-00000000ioa-2ejQ
+	for linux-mediatek@lists.infradead.org;
+	Fri, 01 Jan 2027 00:14:29 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4f16819c856so3227504f8f.1
+        for <linux-mediatek@lists.infradead.org>; Thu, 31 Dec 2026 16:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798762467; x=1799367267; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NpxsjZ9hnNH10pwHdNQxAJ+kdsV77RBLt4m+MNEMpOc=;
+        b=s1Hc+ercwfoH7LQApvbNjWMEUYbcp7FlHzddm+GKlDQJ8rqPYV1gNH3Gu2ug0MBsQQ
+         +zaZHOaCdbgv1inIgy0giikqovuW+rZD6g+LCLXYwqYifB5rTnQlgAn1Pa7iDaHZojOJ
+         Mt4Bifpc2YJdg6xuHXMYr4GIv5M39Gfte6cHmfBuAhVqnJnGl0sUOpt7M35mj3zZhSBc
+         dd4ZXoZjCe05X+92qLTQWbTdqOjkEObyTrOwG5WpUvtwWrNHnlL6KFJEuZZ71+/QEcfE
+         DS+sRD5kbo/LzlKkf+G/OYvJa4iLpoY6NiUuzB8s9ZVsaEK3JVlBaphPIKefkXU8iQJ8
+         dLcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762467; x=1799367267;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NpxsjZ9hnNH10pwHdNQxAJ+kdsV77RBLt4m+MNEMpOc=;
+        b=r4uyRRh/2UsP8crAO6M4CezIJ/3/H8Ark5b5C/uFX+JaWgJ5uCC69oCJYJHuVxJ8UQ
+         PmGQS7tNuL+nJnwzaWnTIgIB5pIrh1T6rwV5HS9oQq5ALbPaxoEKCOh1CELLV9lHrgC5
+         lpbbZcr1kbW4vATATyveXcdm0sGOQYB+EYbxcY6xNzYX7E8cqqQtRrq8pc8Y6+mNSnWf
+         Grooe14A+u32KsIlsvRJxmA5dgg3bsILMrPq+EAkUmeqkqJU/9akPxMjAeb18e+8Jyme
+         HBbqfDmd/34spdwKvwhI6cTQ+TzXX9Gk0/vi4XkkeAZcULUdpGVSo/LX1k5w1++c6+uC
+         7jrQ==
+X-Forwarded-Encrypted: i=1; AL+hErEn+e1R2ksmhfurG553M3fOj3WRu7whidTa/xivHYpNws60oAqbUU1lGqFeVEZMlC0uBCKA0+kOonO+Qxg38Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGg0gOkmDno8KlnVqqeQUfQdL7EUnvvWN95LJz2IPVZ9LlzA4sG
+	ymUzwQsor4fTyJeuL1njt7q+OaUnWuIEjMdnmSCwrRPByEdJWkheuW2G
+X-Gm-Gg: AZFdTZcL4tm6A63Hr065bObM3GL9GkeG9HwENPTiixS4jH1FgwZwU28uhJt+cxaNYfB
+	1FcY4hy1w8iKzk1lE/oJHiZYlnKnM5kztHWX0/AsFMW8dQaT/aumvm9xGGe8+t/Dp4A7m8h0RK5
+	eCub4gHBRSaMTq/fKOP0sW6Y4HrVPR4tAtvVn5wvohlwKsiyn7rC37/oJVAmTXHXCOU1P/kUI1T
+	U6HtSlZgOT63X+k2UB2iJDRaXqoqLA5vLYW0TFFfTbCI/NU1V/mRR6nAx8M/OTE6BlMpo4HFMxI
+	BdS5OZtPHSmmrewIPkok6grwnz4HkJEiVXLWi3HEUILda8WAugxIwqKJ+mUfDxmqE5MmYMoNi9Z
+	QC2owJypnbJ3epLw90pGVjMjXIN6qair0UrlTi1EzEpiL34igxgX8ZcgCfXSzyXDVdkCz8+ohnn
+	2fevtnauazTEAo6yFQIWKgALKXvyezL3CXyYQiKCpSg8txUimINK/GZwUIv2tsDWietGnnzh05O
+	a3KMgrSV5WgA9l//VbyncnqAp5vbTscLzvR2doeeTaHKtI96Xe+E4srWaFLpQ4rV7n9ubacl/3Z
+	22u/nBb54RbP9LMuWnNXrN0AbFjCLJKBLNjEjUc87G0H94s5tNW3NTXMLuLx8vrwqNKjZsPzV3B
+	uuO8=
+X-Received: by 2002:a05:6000:41c4:b0:4f1:532c:4822 with SMTP id ffacd0b85a97d-4f1532c4b58mr29017426f8f.17.1798762466533;
+        Thu, 31 Dec 2026 16:14:26 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm79368295f8f.9.2026.12.31.16.14.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:14:26 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:14:19 +0300
+Subject: [PATCH] wifi: mt76: mt7925: use GFP_ATOMIC for NAN notifications
+ from MCU events
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-mt7925-nan-gfp-atomic-v1-1-f2893bd95d79@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6DIBBA0auYWXcSRIvaq5guEAY7TUQD2JgY7
+ y7a5Vv8v0OkwBThVewQ6MeRZ59RPgowH+1HQrbZIIVUpawETqnp5BO99ji6BXWaJzbYKqqssI1
+ WrobcLoEcb/e3f/8d1+FLJl0zOI4TSROsGXkAAAA=
+X-Change-ID: 20261230-mt7925-nan-gfp-atomic-86e3d0d7a6f4
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>
+Cc: Stella Liu <yu-ching.liu@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762465; l=1998;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=AYX0Vb0K5SbOXwflxThhKHq/yrZUACWmN3det2+YCog=;
+ b=CwC6L57rZMka8HreKvhSMxCU0txUefPEGHepF/XorlvMLmdOxCbk7qXmYeA10THSce8ZnP2+b
+ j3nLfhm03b2Dz/Fyb6CSVREeTJJ3B/PQoW4VEEuP9VQeNvqoEZxt5sQ
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_155605_773508_C89E391F 
-X-CRM114-Status: GOOD (  13.28  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261231_161428_689229_9B4181EC 
+X-CRM114-Status: GOOD (  11.88  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,494 +118,65 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Belwon <igor.belwon@mentallysanemainliners.org>
+mt7925_nan_handle_dw_ind() and mt7925_nan_handle_ulw_update() run from
+mt7925_mcu_uni_rx_unsolicited_event(), which is called from the RX NAPI
+poll on PCIe and under rcu_read_lock() on USB. Both pass GFP_KERNEL to
+cfg80211, which allocates the netlink message with it, so they can sleep
+in atomic context.
 
-Describe the four Cortex-A55 and four Cortex-A78 CPUs, PSCI, GICv3,
-the architected timer, watchdog and three UARTs.
+Use GFP_ATOMIC, as the other notifications from this path are already
+deferred to nan_deferred_work for the same reason.
 
-Use the CPU IDs, affinities and cache geometry read on the Volla
-Phone Plinius. Each A55 has a private 64 KiB L2 and each A78 has a
-private 256 KiB L2. All eight CPUs form one DynamIQ cluster and
-share a 2 MiB L3. Partition PPI 7 by CPU type and use SPI 35 for
-the DSU PMU.
-
-Include the runtime PSCI idle states and their latencies. Omit the
-suspend-only state from the idle governor's choices.
-
-Signed-off-by: Igor Belwon <igor.belwon@mentallysanemainliners.org>
-[Erik Inkinen: Keep the core devices and UARTs, use the UART reference
- clock, match CPU types and addresses to MIDR and MPIDR, and add cache
- geometry and CPU cooling cells. Include the EL2 virtual timer
- interrupt.]
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Fixes: a5487a682406 ("wifi: mt76: mt7925: add NAN MCU helpers")
+Fixes: 0ed6ac64344e ("wifi: mt76: mt7925: add ULW event handling and peer ULW update")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- arch/arm64/boot/dts/mediatek/mt6878.dtsi | 452 +++++++++++++++++++++++
- 1 file changed, 452 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6878.dtsi
+NAN must be started, so this needs a privileged user. No reproducer was
+run and I have no MT7925 hardware. Build-tested with LLVM=1 W=1 and
+MT7925E=m, MT7925U=m. The two lines are unchanged in mainline, so the
+patch should also apply there.
+---
+ drivers/net/wireless/mediatek/mt76/mt7925/nan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/mediatek/mt6878.dtsi b/arch/arm64/boot/dts/mediatek/mt6878.dtsi
-new file mode 100644
-index 000000000000..6cb4b62edd64
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6878.dtsi
-@@ -0,0 +1,452 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek MT6878 SoC device tree source
-+ *
-+ * Copyright (c) 2025, Igor Belwon <igor.belwon@mentallysanemainliners.org>
-+ * Copyright (c) 2026, Erik Inkinen <erik.inkinen@erikinkinen.fi>
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+/ {
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	interrupt-parent = <&gic>;
-+
-+	clk26m: clock-26000000 {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <26000000>;
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <267>;
-+			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>, <&mcusysoff_l>,
-+					  <&system_vcore>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_0>;
-+			#cooling-cells = <2>;
-+
-+			l2_0: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <65536>;
-+				cache-line-size = <64>;
-+				cache-sets = <256>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <267>;
-+			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>, <&mcusysoff_l>,
-+					  <&system_vcore>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_1>;
-+			#cooling-cells = <2>;
-+
-+			l2_1: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <65536>;
-+				cache-line-size = <64>;
-+				cache-sets = <256>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <267>;
-+			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>, <&mcusysoff_l>,
-+					  <&system_vcore>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_2>;
-+			#cooling-cells = <2>;
-+
-+			l2_2: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <65536>;
-+				cache-line-size = <64>;
-+				cache-sets = <256>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x300>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <267>;
-+			cpu-idle-states = <&cpuoff_l>, <&clusteroff_l>, <&mcusysoff_l>,
-+					  <&system_vcore>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_3>;
-+			#cooling-cells = <2>;
-+
-+			l2_3: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <65536>;
-+				cache-line-size = <64>;
-+				cache-sets = <256>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x400>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>, <&mcusysoff_b>,
-+					  <&system_vcore>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_4>;
-+			#cooling-cells = <2>;
-+
-+			l2_4: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x500>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>, <&mcusysoff_b>,
-+					  <&system_vcore>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_5>;
-+			#cooling-cells = <2>;
-+
-+			l2_5: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x600>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>, <&mcusysoff_b>,
-+					  <&system_vcore>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_6>;
-+			#cooling-cells = <2>;
-+
-+			l2_6: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x700>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpuoff_b>, <&clusteroff_b>, <&mcusysoff_b>,
-+					  <&system_vcore>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_7>;
-+			#cooling-cells = <2>;
-+
-+			l2_7: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		idle-states {
-+			entry-method = "psci";
-+
-+			mcusysoff_b: cluster-mcusys-off-b {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <648>;
-+				exit-latency-us = <1172>;
-+				local-timer-stop;
-+				min-residency-us = <4570>;
-+				arm,psci-suspend-param = <0x02010007>;
-+			};
-+
-+			mcusysoff_l: cluster-mcusys-off-l {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <863>;
-+				exit-latency-us = <1237>;
-+				local-timer-stop;
-+				min-residency-us = <5700>;
-+				arm,psci-suspend-param = <0x02010007>;
-+			};
-+
-+			clusteroff_b: cluster-off-b {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <50>;
-+				exit-latency-us = <144>;
-+				local-timer-stop;
-+				min-residency-us = <2460>;
-+				arm,psci-suspend-param = <0x01010001>;
-+			};
-+
-+			clusteroff_l: cluster-off-l {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <57>;
-+				exit-latency-us = <134>;
-+				local-timer-stop;
-+				min-residency-us = <5700>;
-+				arm,psci-suspend-param = <0x01010001>;
-+			};
-+
-+			system_vcore: cluster-system-vcore {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <2400>;
-+				exit-latency-us = <4800>;
-+				local-timer-stop;
-+				min-residency-us = <35200>;
-+				arm,psci-suspend-param = <0x020100ff>;
-+			};
-+
-+			cpuoff_b: cpu-off-b {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <35>;
-+				exit-latency-us = <82>;
-+				local-timer-stop;
-+				min-residency-us = <1890>;
-+				arm,psci-suspend-param = <0x00010000>;
-+			};
-+
-+			cpuoff_l: cpu-off-l {
-+				compatible = "arm,idle-state";
-+				entry-latency-us = <25>;
-+				exit-latency-us = <57>;
-+				local-timer-stop;
-+				min-residency-us = <5700>;
-+				arm,psci-suspend-param = <0x00010000>;
-+			};
-+		};
-+
-+		l3_0: l3-cache {
-+			compatible = "cache";
-+			cache-level = <3>;
-+			cache-size = <2097152>;
-+			cache-line-size = <64>;
-+			cache-sets = <2048>;
-+			cache-unified;
-+		};
-+	};
-+
-+	pmu-a55 {
-+		compatible = "arm,cortex-a55-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a55>;
-+	};
-+
-+	pmu-a78 {
-+		compatible = "arm,cortex-a78-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a78>;
-+	};
-+
-+	pmu-dsu {
-+		compatible = "arm,dsu-pmu";
-+		cpus = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>,
-+		       <&cpu4>, <&cpu5>, <&cpu6>, <&cpu7>;
-+		interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		gic: interrupt-controller@c000000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0 0x0c000000 0 0x40000>,
-+			      <0 0x0c040000 0 0x200000>;
-+			#address-cells = <0>;
-+			#interrupt-cells = <4>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			ppi-partitions {
-+				ppi_a55: interrupt-partition-0 {
-+					affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
-+				};
-+
-+				ppi_a78: interrupt-partition-1 {
-+					affinity = <&cpu4>, <&cpu5>, <&cpu6>, <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		uart0: serial@11001000 {
-+			compatible = "mediatek,mt6878-uart", "mediatek,mt6577-uart";
-+			reg = <0 0x11001000 0 0x1000>;
-+			interrupts = <GIC_SPI 397 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk26m>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@11002000 {
-+			compatible = "mediatek,mt6878-uart", "mediatek,mt6577-uart";
-+			reg = <0 0x11002000 0 0x1000>;
-+			interrupts = <GIC_SPI 398 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk26m>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@11003000 {
-+			compatible = "mediatek,mt6878-uart", "mediatek,mt6577-uart";
-+			reg = <0 0x11003000 0 0x1000>;
-+			interrupts = <GIC_SPI 399 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk26m>;
-+
-+			status = "disabled";
-+		};
-+
-+		watchdog: watchdog@1c00a000 {
-+			compatible = "mediatek,mt6878-wdt";
-+			reg = <0 0x1c00a000 0 0x100>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 12 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/nan.c b/drivers/net/wireless/mediatek/mt76/mt7925/nan.c
+index ce2571832c..4fbf4bf8db 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/nan.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/nan.c
+@@ -476,7 +476,7 @@ mt7925_nan_handle_dw_ind(struct mt792x_dev *dev, struct tlv *tlv)
+ 		return;
+ 	}
+ 
+-	cfg80211_next_nan_dw_notif(wdev, chan, GFP_KERNEL);
++	cfg80211_next_nan_dw_notif(wdev, chan, GFP_ATOMIC);
+ }
+ 
+ static void
+@@ -627,7 +627,7 @@ mt7925_nan_handle_ulw_update(struct mt792x_dev *dev, struct tlv *tlv)
+ 	attr.ulw_overwrite = evt->ulw_overwrite;
+ 
+ 	cfg80211_nan_ulw_update(wdev, (const u8 *)&attr, sizeof(attr),
+-				GFP_KERNEL);
++				GFP_ATOMIC);
+ }
+ 
+ static void
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261230-mt7925-nan-gfp-atomic-86e3d0d7a6f4
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
 
