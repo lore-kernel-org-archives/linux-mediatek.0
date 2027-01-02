@@ -2,106 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52224606A31F
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 00:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60B3606A684
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 09:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GiNEwj99;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGQJxZA+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qve1sn/p;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=; b=GiNEwj995IY+VnACf2LTeLnPTx
-	6n1MLbal4my7aaby/RCQWqQ6m5sxkqqPcmRvRaccbGBBzSi5yuuUVFrsS7XqSDTHTGrIG/a7WELhI
-	BS5Yuq8gf1skRw06wlLPYAyRxYJIs3n7ZgbcFYGqyxJF7NrIjM8QKZUHGwqQDaUluAGzrhb7wxofz
-	juoj/oR41YyXP+85a4tjnO3bZxeA4RTR8smWQgaJ/0KGV1JULep5/6l+iXmsT1yCzoxU7Va8NHc21
-	NULrdxHMuvOYrRxhCo8ldTyGMsea2sphUSELIJL+Lt8XZyUK9fkoMV9EcFQbt0MbphlFk62wX5kRd
-	xtc/kU6Q==;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=; b=Qve1sn/pS2is79MSJp/FYXWjDW
+	8m1hQxY5Qfx3Sy9JBbxShU7vyaaMhlfsIQw/0/7KLjBI4AcSvJFrJCrmuq4ltqSKyp6RENgPtYLI6
+	vtW4WdfNCSWhEpiEgRcZHyKjOBm9gO2HmU/4oHNn3Z6JPoHmbBIolBmaf3SqdwnJzGjtkzwxQmuIF
+	9eyi+7wWXdMt5Rz8yIG7RvyaIJ+1W0QO9R9tRpP7rE/WHuViOPQ9rb9h17VRSsOrvctKdPNHfepSF
+	xDEXlGx+EVxYRB5x2WBctK6cM8SG8cRjXTfdIGqrHnS8pDA1hKhdBiKlYybLrpMbDWP8jLRjhib2C
+	nOwGYgcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnQt-000000021vu-2PuE;
-	Sat, 02 Jan 2027 00:57:19 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xjvi8-00000002ILY-08N3;
+	Sat, 02 Jan 2027 09:47:40 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnQq-000000021vD-47eF
-	for linux-mediatek@lists.infradead.org;
-	Sat, 02 Jan 2027 00:57:18 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4f21e863430so275401f8f.2
-        for <linux-mediatek@lists.infradead.org>; Fri, 01 Jan 2027 16:57:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798851435; x=1799456235; darn=lists.infradead.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
-        b=UGQJxZA+HwIWGfYKGjjNuSJZ4KKhhRvlKMkqIEpqyXtBn05NlJOky24CBqZAq4Ry1V
-         BEX9H/eLiZQobDLR5b0tyb6iyxNobOCKgwQcLAiHNwvZ4vmHljtCpDFTWgjTwngyo3/t
-         22Y1mILE7Qf8okSRO2FjfnN/NtGRA3Imz2z9nCnIDcM9cjfAiJCElnUNns5d3HwSiLco
-         lPZQf8ak8wackuTfn5yaAf0OXreEtXUXGG9EsYsY2PiPj2ks1mZLpgJf8UE6+SBcPiwA
-         A8BwW2XmLvo0htDoTDB7CiL6Y1fQs3Z7ODrhsj6FdKQUrcVcao5ELxOeDfHGmmWjTOys
-         eNpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798851435; x=1799456235;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
-        b=VY826/Gcse7R7oooEIwauJnEcohI+M+MsycTwEOqUKY6CaeVoNRy5gbuHKHUvKcthE
-         xmCIDK/NUaiKypcbQv0vgYCpNbacnWg3I2wQfdGbtCPbnzuvsh63NAln6dvRsAifbAto
-         uwE0FU+tL0JL8qoCHJhlIvYVT5DZOC3tihnRHY4Vie5JEw4FozH9XRoKjzwPXL0urjM9
-         QDZ9m13CDOzRg+uCYKVJY0lcWvsNcZRjHPF2WVjDzOfQmxTU65w/KcpcgWU4Wjzv6l/n
-         rqS7Bh8bfi7fhcoo62IoQooAUyYJY5yP4bwoufENE3dlxu3sXqQl4dvC9PqWhUXcLFEB
-         pl8A==
-X-Forwarded-Encrypted: i=1; AL+hErFZJmmaAUEBPIQKP+G2a2SUGY2uHW9TkDkJ6Y7aalj4bhD17ZZLnDlFxSyQJ3cYMuxEKp67zFP2RjdZP3X4NQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFN0aZvEn5pQ8cEtZLzuSlpkYXHxq8MrRh8PC3DR+35VX+Oopwo
-	Buj0BqlGCnTzQZzGLWW4/08m5a4MtEbPMmm8JsPiZmiTEV0CdArFNEzs
-X-Gm-Gg: AZFdTZeaxPAwGno4LwWaKVG2IP+XyYW0kmGAjtLL4CwtyKZ88lxOMYlc2lpTr24oDgp
-	uYfMZFfQWC8TvEN8lclZAB7rXPTLChYnSfdpW/Ie/YJOyatCNrJCfUCkKEX8VWKssG9zFriZmUY
-	gR3pOQ8xp/Gtyr740VdosqfUf4/RGVuDoWBi4XQ1zb+a1VVcHT6/jGsPwpV0qmX5u58XxD6Bqrd
-	1MwP4LGaM0VhZArcLFzLLxTvbPeDN69lp5XDMhWvDyyFKFFeOFZytS/XyLPc9upav4/BytAmBLz
-	gPEGk5oDdQEMqy5msg+kGNOtJSDDdnKDO3oqOMYP6QfUWcrM9y1zV17mVNIfeKsF78BUAo1ceUp
-	Ud4k7UOLmDCAIb6TyYD9vxlMGQx8byoHn0PqJF8NNdzCwTN87Xkqfj+iLwScrotXTHMfzssDtIJ
-	iiROcYZ0++mNNkpzU6FZqLNRP0YrYkooonInCoX89JULpuzD7KHpQ6FInFxf3/KPGAczHVdSuHF
-	ne8n2Dgi2njd/o14guuuX4TQ1tvHIh6mcHi1hgJ5TdmvLuo2uYygV2ABjlhzbO1nLK7UoP3DrA8
-	ZfnuTkYmOgYGg6fcdJzzOm46QPeFZJlLL1SySmN6EU8Efe7XzpreXUfFpHZpsucUtikCF/puV8z
-	p+zr5uIyCBGsaTBlVzMPlx0tNNlzl0VriSzdcsJ5beKgHf4WWcsNZkiK2UqgFzsHQGm8AR/C35m
-	PWXOiMM0TkWUDq16tvSLgrYjwV95dYEPQi9wvqsqIKcwSqwQ+E2vGo9/hCHWt21Ce1zRJ5zWIHj
-	cKEdDsIi+A=
-X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr41771671f8f.36.1798851434617;
-        Fri, 01 Jan 2027 16:57:14 -0800 (PST)
-Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm85226326f8f.19.2027.01.01.16.57.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 16:57:13 -0800 (PST)
-From: Gleb Pesin <dormancygrace@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound offloaded flows
-In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+	id 1xjvi5-00000002ILJ-38WM;
+	Sat, 02 Jan 2027 09:47:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E26F3601D5;
+	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798883256;
+	b=XFiMm0rrsMUVtdy8JHbO+qt7CTvMjfAEjYclf7s28opBPwcD+PDqChCzArByQbgK56x7
+	 u9nMzE0xFh1AveuhkM8ZTWKV0t6LqnIVciSQvt/ya3MCJevbYMRllSiwSkNRFVfbL7Qns
+	 Q43DfEE4DJQ7JdZOLKoh/ReECTJtvxK8ePAscxTq1SkTXurqVbsk/XzxqPy9wF4h55NDn
+	 fKrWhb/tBNwbu7G7o7rTYP3kr/T54MWVlqRuWOjueJ7S8g3eYYAb3jP2Hq8ax103CXGmK
+	 lWpSDbRKMiw9yMbrNf1dtODhkljOmAnJ8WYX/sYFn4FRpdvl54IGyPYa+npLjZfKbkQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798883256;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	b=HpN+Fcm1/7dAMT1YoJwVOzSiaQHOM3RFlcLQBGp+Q9VoBZVySQou4rGzJ0Y8+4kTGlrv
+	 Cuf2MgsyPhGEfj9aAEz6fI+0lWqe5RTCxIzKwF/kzDnmWFLRqirG6aDF6EHC67Z9zHocX
+	 RnLPbvD2zOjeq4ENCBtijALT9wl+c8f1Dt+6G7URmZb70YOox9gRVjwRTdpQyUS0M8oyU
+	 9vcIVRVi8BL4yB0mCdZBUJhMh6UADTy8E+FPGF+Mo3pZXSdykBrUC/HlpkmGMozbje7bE
+	 I1Jj/gqZ8Y8b/0F5ciMvnf9Tlkegv1SWsmtkS1dkCcDiG52WzcclzDTLZ0hN2K+Q0iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 17B961F000C4;
+	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798883256;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Jb010wwPETJAgweyGw41hG8m7CTGpio5zjwEc3sNVq5hlVNoq25ELtPiA6k3AxORE
+	 UCQcNVeO/TQmuj8WpeGVMB0pA+KbieAlQD9Ja6whNpp4rPi+UDJPsQUDovWbl3Qg4c
+	 +Vi/RBQ3sh1Z2CmAQnjiVPrMhyTVr7G4E4HuM0ocvK71sNaUQR+ehblsbNA7UrAoQG
+	 MMm3Xw8gauOfCJqt9H9husz6218K/bbodMlN787McD9TA2h5YHfoXf/Qz59+ls3XLZ
+	 dssGhwDS1xoE6iHCaH+fsQNaMcYx+CA1XWgenBiacmYM+jg8ttJyIxudm0iYGMc1RP
+	 hiaYNVBUtc1+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9F7A059505;
+	Sat,  2 Jan 2027 09:47:35 +0000 (UTC)
+From: Liangchuan Mi via B4 Relay <devnull+dev.miliangchuan.cn@kernel.org>
+Date: Sat, 02 Jan 2027 17:47:32 +0800
+Subject: [PATCH] thermal/drivers/mediatek/lvts: Fix golden temp bit offset
+ for MT7987
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Date: Sat, 02 Jan 2027 00:57:11 -0000
-Message-ID: <179885143186.1368188.13283738655713485273@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_165717_028934_006FCF91 
-X-CRM114-Status: UNSURE (   4.81  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Message-Id: <20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/y2Oy27DIBBFf8Vi3YlgwHaxoqr/UWUxwDilCnZic
+ BMpyr+HPFajI9175l5F5iVyFkNzFQv/xxznqYL6aIT/pWnPEENlgRJ7qSRCKr397GE/HwJPUDg
+ dAVtGaRi71ihRi8eFx3h5Sn92L86r+2NfHqZ3YuHTWr+VV0w4ygx+TimWoQk0auoCW/K+c4pQW
+ WsxGI1kNbuWesNStvqhSpwzPWcOzbau7KRWWK/ReqOttAgKDnFaL9/jGc7sNoG/xO52uwPbXdT
+ G+gAAAA==
+X-Change-ID: 20270102-mt7987-golden-temp-25e204e26541
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883254; l=3602;
+ i=dev@miliangchuan.cn; s=20270101; h=from:subject:message-id;
+ bh=1Z1pOcOxryIuBp1wiYU19z+rW1aR8aTPqzy5xdZQPac=;
+ b=pXi38WaeKFwwxnE+0GCLAPp63oSptcgvpCTL5wTD1BklJr2OnbCJC3G158uKgd2l3HYMzsGa8
+ mQhrmoYYBmAAKchfNvSCosmzjlE7L3259V3V8HicNK/hKlvoJqHU0Y3
+X-Developer-Key: i=dev@miliangchuan.cn; a=ed25519;
+ pk=+9Yjm0wuDRgNIPif15kZBhzWU2hx206ikhmnzqqKqYI=
+X-Endpoint-Received: by B4 Relay for dev@miliangchuan.cn/20270101 with
+ auth_id=2073
+X-Original-From: Liangchuan Mi <dev@miliangchuan.cn>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,17 +112,93 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
+Reply-To: dev@miliangchuan.cn
+Cc: linux-pm@vger.kernel.org, Daniel Golle <daniel@makrotopia.org>, linux-kernel@vger.kernel.org, Laura Nao <laura.nao@collabora.com>, linux-mediatek@lists.infradead.org, Liangchuan Mi <dev@miliangchuan.cn>, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Please do not apply this version. Patch 1 removes the flows too early
-for blocks bound by tc: destroying the filters then fails and their
-offload counters stay raised. I will send a v2 after testing it.
+From: Liangchuan Mi <dev@miliangchuan.cn>
 
-pw-bot: changes-requested
+The driver takes the golden temperature from the first 32-bit word of
+the factory calibration data. For MT7987 the bit offset is set to 32,
+which is past the end of that word, as it only has bits 0 to 31. C does
+not define what happens when a 32-bit value is shifted by 32 bits. I
+tested this on my MT7987B and got 0. The driver takes 0 to mean that the
+chip has no calibration data, so it uses the default values instead.
+
+I searched online and found that MediaTek's own 5.4 driver reads the
+golden temperature from bits 24 to 31. See the link below for the code.
+Set the offset to 24, the same as for MT7988.
+
+On this MT7987B router the first word is 0x3c000000, so the golden
+temperature value is 60. With an offset of 32, the driver prints "fake
+golden temp=50", which means that it uses the default value. In my tests
+at idle, the CPU reads about 4 degrees Celsius lower with 32 than with
+24, and the 2.5G PHY reads about 3 degrees lower.
+
+I tested the latest driver from the thermal tree together with Frank
+Wunderlich's patch for the missing MT7987 fields. It was built as a
+module and loaded on a 6.12 system. It was not tested on a full new
+kernel.
+
+An AI coding assistant found the bug, drafted the fix and ran the tests.
+I reviewed the fix line by line. I wrote this commit message in Chinese.
+An AI assistant translated it into English, and I checked every line of
+the translation.
+
+Fixes: 78c24e67d6f8 ("thermal/drivers/mediatek/lvts_thermal: Add mt7987 support")
+Link: https://github.com/mediatek/mtk-openwrt-feeds/blob/01ca3d000fcf588d1ffd22778c64794080cfd26b/21.02/files/target/linux/mediatek/files-5.4/drivers/thermal/mediatek/soc_temp_lvts.c#L1673
+Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
+---
+This patch applies on top of Frank Wunderlich's v2:
+https://lore.kernel.org/r/20260312202433.39092-1-linux@fw-web.de
+
+His patch adds the missing conversion callbacks and the number of
+calibration bytes. I tested his patch on my MT7987B router, and the
+driver does not crash. Without it, this change has no benefit on its
+own, and reading the temperature still crashes the kernel.
+
+MediaTek's own 5.4 driver and the OpenWrt patch that adds MT7987 support
+to my 6.12 kernel both read the golden temperature starting from bit 24.
+Mainline has 32, so I believe that it should be 24.
+
+The code that reads the golden temperature is shared by all chips that
+this driver supports. It has not changed in mainline since 6.12, and my
+test already used the latest driver. So I do not expect a different
+result on a newer kernel.
+---
+ drivers/thermal/mediatek/lvts_thermal.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
+index 5c5c63e65..75c9060a8 100644
+--- a/drivers/thermal/mediatek/lvts_thermal.c
++++ b/drivers/thermal/mediatek/lvts_thermal.c
+@@ -2101,7 +2101,7 @@ static const struct lvts_data mt7987_lvts_ap_data = {
+ 	.num_init_cmd	= ARRAY_SIZE(mt7987_init_cmds),
+ 	.temp_factor	= LVTS_COEFF_A_MT7987,
+ 	.temp_offset	= LVTS_COEFF_B_MT7987,
+-	.gt_calib_bit_offset = 32,
++	.gt_calib_bit_offset = 24,
+ 	.def_calibration = 19380,
+ 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT7988,
+ 	.ops = &lvts_platform_ops_mt7988,
+
+---
+base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
+change-id: 20270102-mt7987-golden-temp-25e204e26541
+prerequisite-message-id: <20260312202433.39092-1-linux@fw-web.de>
+prerequisite-patch-id: a32a28633d7ed7de4361993b7cf75d3e4f533a0a
+
+Best regards,
+--  
+Liangchuan Mi <dev@miliangchuan.cn>
+
+
 
