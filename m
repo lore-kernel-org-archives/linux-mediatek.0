@@ -2,64 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A51C606A683
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B990606A68C
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:11:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ynQPqYUj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djvcOKuG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ulg7pj27;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYdQ/3T7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C7J/jsqvv6xruUCB+2esicPT6Go3DS5d9JUx/93CeWQ=; b=ynQPqYUj8qF1hK
-	T64dESvhqbMYj3UvmxPFlxTtpVLMjjmHiQLq2ViEIjX1B4ea1egRJXGVMGEgjWu2zpUfiLDCa+Zq5
-	8LWNvahccK0ubl5OEy3MaudjIPTrRpOn921HawgCM6FgIyFtHNTsN1zrdz/PIaQgIG06sJLyEPN9C
-	lgFAo33fAjojmQSerskwcYCZweXUlDU3NXpn8pHy0KkZLtPvvuZqGL17haSpPHaPVN9yd6C0quCBN
-	HvdPU+zyEkD6tz8dgCGkNEYMd2UGg4Cuvrskjg/JJvzk8Lu9g/jxPLwRH7+aUmUVdn61tOWOSgNdB
-	JmgVu4FRZwwAPJQWpcBw==;
+	List-Owner; bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=; b=Ulg7pj27fvnP7+
+	VAo5Nv5QpeWtIS+hJSUVIOTlmNF6RuyuL21gWnlhzsfPcrsFNYS6dEgJvL723d6NWa5w+QT2uOLGd
+	7RpqvsFNfR4DHmIejZzAZNRmnSFEMGD8lP65dvYv7rQssZKxkLECLkPlMBUCa1ZTWzGgytvoK6lX8
+	fR5XsOQF8sp/3eTJwhj6fGJ6vzYH6R8N7mlED2TVtN4cEOXGRN6YisP3XG1eWDcv1SpSOTNmAtasJ
+	UVzlwpQIR3DHuZkxHRl6xPlbUrW6F0JZL+vpv5Q7Qg0ko3DXqGCeBoFvSIrr7/WLs6yAdIdpezTuF
+	or2NHzjPNAyDdQC5AAcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw58-00000002Lhp-2KGw;
-	Sat, 02 Jan 2027 10:11:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xjw5F-00000002LkQ-3PyS;
+	Sat, 02 Jan 2027 10:11:33 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw57-00000002LhV-0WV0;
-	Sat, 02 Jan 2027 10:11:25 +0000
+	id 1xjw5E-00000002Lk6-491y;
+	Sat, 02 Jan 2027 10:11:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CA4BB42A04;
-	Sat,  2 Jan 2027 10:11:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFBE1F000C4;
-	Sat,  2 Jan 2027 10:11:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BC749402F6;
+	Sat,  2 Jan 2027 10:11:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4EF1F000D0;
+	Sat,  2 Jan 2027 10:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884684;
-	bh=C7J/jsqvv6xruUCB+2esicPT6Go3DS5d9JUx/93CeWQ=;
+	s=k20260515; t=1798884692;
+	bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=djvcOKuGd35TRaB7BBv26lbNnAxQ3TOD7QwRPvYYSJkdYFPJZDtMt6Bexi61hwbiH
-	 9Iy1TAzp/dKMIxRn0M02iMG3rc46h3WMsCNtn/2JFhaS0JWIw4ta+PWyYj4ysMY6U9
-	 J4bEu6r0MPAHo72Z4+I3of5VAWDHN5z1nEe7eyuBFjej79DEySQVKr/o6GFPI0leGt
-	 OvP0P7z0xntaLgUQWdLOjo5Iug0uVZAC+xLd776Y9hBH2gM6kOCdKnXTwUzYONB+Vx
-	 R5sSUtrkNtZGJ35eEKSvMyS/tm1K+IU/dVkNlAzIPpckzoxJyBIjjg537OqWgHuQEo
-	 SJGgP4wuGKIOg==
-Message-ID: <4573264a-8109-4f1e-b826-7df4ec30c4ef@kernel.org>
-Date: Sat, 2 Jan 2027 11:11:16 +0100
+	b=RYdQ/3T7f97YJ7HSQhA1LoxL+7ynjVg+0+5RlXylJgUteOJiO5TKtDM03dyCY8uC1
+	 fW4XT9n8k2zFyPBqdN3RXrl0pemwSthi7U2DsGLTUB7WiIxr4cOQsb1DO3QIiTwS9Q
+	 peXAL6SX+KBGyTMlzW7iHkJpaOnHfEnSLbKSziGr9fHV9JPi84NdgHeAawMYJ6/aF2
+	 1aFm8pWUDiEBviyuTsptW1OzSeSM0BnYNpoxJdZFtuJLzxmK9j5+ykPEkxRIwpVI5s
+	 KBFZWqyQCARpQhfIlKbTBEZ0uECwp/WrZrGIgSR0c+HhGq1GRW2m8tq952K7OL6+IH
+	 18SnRUY15G/lw==
+Message-ID: <49f1d148-c09f-426a-a8b4-2f95936abb86@kernel.org>
+Date: Sat, 2 Jan 2027 11:11:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/8] dt-bindings: serial: mediatek: Add MT6789 UART
+Subject: Re: [PATCH 3/8] dt-bindings: timer: mediatek: Add MT6789 system timer
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
  Arseniy Velikanov <me@adomerle.pw>, Conor Dooley <conor+dt@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-serial@vger.kernel.org
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
 References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
- <20261231-mt6789-initial-v1-2-285a59087049@erikinkinen.fi>
+ <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,7 +103,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261231-mt6789-initial-v1-2-285a59087049@erikinkinen.fi>
+In-Reply-To: <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -127,15 +125,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 01/01/2027 00:53, Erik Inkinen wrote:
-> Document the MT6789 UART with the MT6577 fallback so the existing 8250
-> driver can handle its baud rate generator and register layout.
+> The 13 MHz system timer on MT6789 uses the same register layout as
+> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+>  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
 >  1 file changed, 1 insertion(+)
-
-You really spammed us with these sets.
+> 
 
 Please organize your work targetting subsystems correctly. See
 submitting patches.
