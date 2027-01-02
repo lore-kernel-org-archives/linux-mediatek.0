@@ -2,84 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1521F606A688
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:14:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AED2606A68B
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 11:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ltqdyCOD;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hjFAJk94
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jrhOIsEB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha48Schg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=OqBWkf/Er0Tt0Tt1uUv3WD8aXRcS6+0vq4kLr7f7kAg=; b=ltqdyCOD32v57MdV3OJgzsCd50
-	wN1dnncDONvKqpbuXmvw2lTWRYHNMiUnvBKzHwerWHcMEx3xFYkgv6E2784WjbEvH1jazFpQXsrLq
-	Wnl5rM1KGrovKg/PCQS6viZC/kg8hIKknUYs0U1vzo8mwYIarBgIZ2oUWneMi1Px2zUh1K9iqMAE/
-	D8I3b7xSjl9F25oR0SHOVW0XaHnyAWl9rpxCIBAc9GLqhzQfaYvco05gYM6gSM1Z6Yg+kvDQDeQUt
-	wqlFLPOZT1tYvzRIJBOdQUanuqf+Gs9+q/hH+848sqizHVMABW73+IJFK4hB3XKprkYusKrzbffnQ
-	SPc3H48g==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GixmUTzOVTAIUpMXpvPMHTqW283haSQqRwQLFwTnW3E=; b=jrhOIsEB1bmTRb
+	gvQv/AMy3gjvRh/J3SW23/Mh8ypgD6aCbwC6jtUq5tpLtMRUW+g02gNCSZNSiOTEYLePOQqy8D3Ay
+	kjWXFGoAl+dIBhgl/KhTFwm4+fJJTc2N59iTMK4olWJVSvRSOGvjRo83qRO1FUkFxG+Sk/AHIbT+5
+	M65H+iBa5A89Ggpqzb9B96EcBTeF9pzD/2LpSFjhsHBTrjsGJsvoy3FminDjuB6JFrr8P84RjaA5M
+	vH0ZDkMhzHZQ5hA9xvnIEvo7UnJUsngv3J9BhJUVQqPfLYJpIB7kua6k2tzK9pshXR6p2sZtWCzbt
+	huca69t4CxdcTXY3g5Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw7g-00000002M76-3L0G;
-	Sat, 02 Jan 2027 10:14:04 +0000
-Received: from out203-205-221-250.mail.qq.com ([203.205.221.250])
+	id 1xjxL7-00000002SMd-2EW8;
+	Sat, 02 Jan 2027 11:32:01 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw7d-00000002M6W-1Zyw;
-	Sat, 02 Jan 2027 10:14:03 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798884832; bh=OqBWkf/Er0Tt0Tt1uUv3WD8aXRcS6+0vq4kLr7f7kAg=;
-	h=From:To:Cc:Subject:Date;
-	b=hjFAJk94lURsSEXnIivdkU9e3Q2Gy7qiHjpnZkd+Ju5uqvqCeJz+S7g6xwKxviX64
-	 gfwlsA17OL0nGL5aun0QkKVukkM3O5TfJj1mpXFNp+9aQzuqI8VjuVKJdwC/VgK0yk
-	 60Xc5b4VJkAcl4TmsWErgU5uGgHGbQIvAaROZ1VQ=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 36DBA057; Sat, 02 Jan 2027 18:13:45 +0800
-X-QQ-mid: xmsmtpt1798884825tzj8cio16
-Message-ID: <tencent_B967DC0D74D72B1C8598E1B1D0725BF84E09@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQbTDMAGRVnilrKvEe+TLBwvifDUjEgaUzoSxkeme/
-	 T9VglOCUH9Ru7EjHh13/DVEy5H34rtDmIHe7UEcf2UccH66sWM9Tqq2PDZwQW/f32BvWCM2a2/7t
-	 Z2lbOOBKRZn5hPla13TiNT9tkzjwXrO/AsUrOziuStuuL1qsIGjeKQ+wnQBjCFqPexFqDlisUD+6
-	 JLhsVkFGntBbnZHwCGojUgufS2hNfVSSEQVPCmu/8tJ42ENtMKvcbaL6gAi5ZhSdndsfLRUfTUlH
-	 lXhBX7fQvL2RYfWdrKbQw9afzVy3iz4+2ZLiITaGZNXrdFcnVNjAPm2rpwW0n4raakdMSzhA7Km5
-	 DjJ9QT6Qi3+gGene8TqHgt/Su8+Obr2s5U1kqiFAjYFncTTnYMRFV/qjLVCVVKq4ylvgb+eOdsl9
-	 qYl9FLZthP8L2sNSE707zZ7Sa70usnnmf2LiehEop/g443TnnSTkY0Pu3Ex1ZAx9g3bWt+s4eT+M
-	 K96alzI9ypzqhlfld1kK/AhGZjiDK3v1hAdIRrOoksA4xebcpPCqt4KKTstLiHJqTueyqFfiYhtr
-	 5eRv21ASB1IPOfad8XlgSkk1mmQgJeOwl1ueumg0NwRnOBEX/GjYjh+lKiQod1wmjpaDQM8miWtq
-	 hB1D9IkF6eI0TvFtwEZN0nSmYiWvSRib/EmSC2ueJz2EcrF1OnMxPVSjho7/AYR/97C01oz6Cg14
-	 KvulLcLTJoJiB2VF/sggvRuOB2+U6S8UwDfn9TjwB1X22WEIxnQrtwjnxQ0O0LVRZSTj0EenTHvG
-	 XT3tPBPsJI3TXlwAciyxta/9ybKcXBEJL2ogj42EM2kJYsCpoxgO5OOTZ30uWfvrInSQg7toRNgT
-	 vxZF5wINtUsKKVKljgxYQvQg1kwxq7ztc44fQ9oyTnmPQRkwdJbeamRKdlfoW++9ST+gqOXsYv8Y
-	 Vk01HIdCUq0q9ExhVYHAHcytncs2EdcBPRhHp9Fq8Xsi/nWLaoIhXEZAnXkkpQupCdeuHPBb5Lzn
-	 81q9E9EbIbsw7qO8IxBuDTTPDK/+/Hs5/1pdP4Pk1SXIdJdLGtYaSq7FwKKDLlVwozxDujsA==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-USESPAMBG: true
-From: Jingyi Sun <1045704958@qq.com>
-To: Chaotian Jing <chaotian.jing@mediatek.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Thorsten Blum <thorsten.blum@toblux.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH] mmc: mtk-sd: use min_t(u64, ...) when setting timeouts
-Date: Sat,  2 Jan 2027 18:13:25 +0800
-X-OQ-MSGID: <20270102101325.31189-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xjxL5-00000002SLt-0kN4;
+	Sat, 02 Jan 2027 11:31:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A36841FF7;
+	Sat,  2 Jan 2027 11:31:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AF61F000D3;
+	Sat,  2 Jan 2027 11:31:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798889518;
+	bh=GixmUTzOVTAIUpMXpvPMHTqW283haSQqRwQLFwTnW3E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ha48Schgw0R4vClC6AHsuBUeSOSXCs54WWyTKam+3pp4g5JkzIDR3qj9NPgJw0hwL
+	 jltxbunH8YIwq/MCzKxVCD26DMR2yN45KRCco2/7wnofr90MFaUv/ZfFR3K5/NU65U
+	 ndLMyA3/lZKDzTLJz5l1DJtId53h8MnegFeyHU6M3UQX1ByGlScsQ7JscI6B90aYuc
+	 HwvwKIZ53fer0gT5+gkApQgIAYKoPt7nx0u7PpBjjsUxB8w3JjMaA5P/Zw6Y92ytRa
+	 fFKPFIzISW5b9/6+ynMMLBBDqt4mYZhjamvMu7pNFY0c4Fs51Ex6nARGte1eYzReH+
+	 Y3uTaDM5611+g==
+Message-ID: <4b91e622-ca50-44ca-8fee-07cabddd180c@kernel.org>
+Date: Sat, 2 Jan 2027 12:31:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_021401_753001_4A1EB087 
-X-CRM114-Status: UNSURE (   9.66  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+To: Justin Yeh <justin.yeh@mediatek.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Project_Global_Chrome_Upstream_Group@mediatek.com,
+ linux-media@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
+ <20261216103924.1202381-3-justin.yeh@mediatek.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,58 +118,57 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-msdc_timeout_cal() returns a u64 timeout value. Commit e634d9873bb1
-("mmc: mtk-sd: Improve data type in msdc_timeout_cal()") replaced the
-64-bit comparisons `(u32)(timeout > 255 ? 255 : timeout)` and
-`(u32)(timeout > 8191 ? 8191 : timeout)` with `min_t(u32, timeout, 255)`
-and `min_t(u32, timeout, 8191)`.
+On 16/12/2026 11:39, Justin Yeh wrote:
+> Add the MediaTek AI Engine (AIE) V4L2 memory-to-memory driver for the
+> MT8188 SoC, initially supporting face detection.
+> 
+> The AIE hardware accelerator provides face detection, facial landmark
+> detection and face attribute analysis. Start with face detection so that
+> the driver can be reviewed one operation mode at a time; the remaining
+> modes are added by follow-up patches.
+> 
+> The driver is a memory-to-memory device that consumes a raw image on the
+> output queue and produces a V4L2_META_FMT_MTFD_RESULT metadata buffer on
+> the capture queue. Because it is a mem2mem driver that uses the request
+> API, the per-frame parameters are carried by request controls
+> (V4L2_CID_MTK_AIE_INIT and V4L2_CID_MTK_AIE_PARAM) rather than by the
+> buffer.
+> 
+> Face detection is pyramid based: the image is rescaled into up to three
+> levels so that faces of different sizes can be found. The result reports
+> the detected faces per level.
+> 
+> The hardware is configured through three tables in memory: YUV2RGB, RS
+> and FD. Each is described by a structure, so a field is set by name
+> rather than by masking it into a 32-bit word.
+> 
+> Userspace input is validated before it reaches the hardware: the frame
+> size is limited to what the 11-bit hardware fields can hold, the crop and
+> the pyramid level are checked against the allocated buffers, and a stream
+> that fails to start returns its buffers instead of leaving the queue
+> dangling.
+> 
+> The interrupt is requested after the register window, clocks and the
+> completion workqueue exist, so an early interrupt cannot dereference a
+> half-initialised device. Teardown drains the workqueue and unregisters
+> the media device before releasing the resources.
+> 
+> Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
+> 
+> ---
+>  MAINTAINERS                                   |   42 +-
+>  arch/arm64/boot/dts/mediatek/mt8188.dtsi      |   13 +
 
-Because min_t(u32, ...) casts both operands to u32 before comparing, any
-u64 timeout exceeding U32_MAX has its upper 32 bits silently truncated
-prior to clamping, which can wrap a large timeout into a small value (or
-zero) instead of saturating at 255 or 8191.
+DTS cannot be mixed with drivers.
 
-Use min_t(u64, ...) so the comparison is performed in 64-bit width before
-passing the bounded value to sdr_set_field().
-
-Fixes: e634d9873bb1 ("mmc: mtk-sd: Improve data type in msdc_timeout_cal()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/mmc/host/mtk-sd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
-index c9c636755388..a8eece861ff0 100644
---- a/drivers/mmc/host/mtk-sd.c
-+++ b/drivers/mmc/host/mtk-sd.c
-@@ -930,7 +930,7 @@ static void msdc_set_timeout(struct msdc_host *host, u64 ns, u64 clks)
- 
- 	timeout = msdc_timeout_cal(host, ns, clks);
- 	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC,
--		      min_t(u32, timeout, 255));
-+		      min_t(u64, timeout, 255));
- }
- 
- static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
-@@ -939,7 +939,7 @@ static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
- 
- 	timeout = msdc_timeout_cal(host, ns, clks);
- 	sdr_set_field(host->base + SDC_CFG, SDC_CFG_WRDTOC,
--		      min_t(u32, timeout, 8191));
-+		      min_t(u64, timeout, 8191));
- }
- 
- static void msdc_gate_clock(struct msdc_host *host)
--- 
-2.43.0
-
+Best regards,
+Krzysztof
 
