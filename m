@@ -2,62 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B990606A68C
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:11:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF04D606A68A
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ulg7pj27;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYdQ/3T7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jQ7TjQQg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnnSymZl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=; b=Ulg7pj27fvnP7+
-	VAo5Nv5QpeWtIS+hJSUVIOTlmNF6RuyuL21gWnlhzsfPcrsFNYS6dEgJvL723d6NWa5w+QT2uOLGd
-	7RpqvsFNfR4DHmIejZzAZNRmnSFEMGD8lP65dvYv7rQssZKxkLECLkPlMBUCa1ZTWzGgytvoK6lX8
-	fR5XsOQF8sp/3eTJwhj6fGJ6vzYH6R8N7mlED2TVtN4cEOXGRN6YisP3XG1eWDcv1SpSOTNmAtasJ
-	UVzlwpQIR3DHuZkxHRl6xPlbUrW6F0JZL+vpv5Q7Qg0ko3DXqGCeBoFvSIrr7/WLs6yAdIdpezTuF
-	or2NHzjPNAyDdQC5AAcQ==;
+	List-Owner; bh=NojXYB6FXoj+YkYSZZxk9KF+M/J/Hu0q/pP+ds5kkeA=; b=jQ7TjQQg/btvA6
+	5n+IToP7P56FBaK/vyAh4ZfwS6nhn1ZECOJLZcrzgJor6fbGZbjQlubSisMhfBoFj+sEqOuyp6kKN
+	FT+vzzR6VvHDb7nwzM/f17AAiMfiHMVq+yTfMYNfE36LczvLRPKZUqtop9WzkOw/wh5fUqM51/plm
+	pf8Gh7G5PYE8+lcFq+WKnq+6hbB6PCbbgNuKCJaNRFLIjlai0KKYiN7pfdNzDZ6Ea0kq+xUHNq7J4
+	TGXdKisRxaGgRjQN8MnxLi4OZK7H/XQcmPewSq8FVNxdMdMjfFxEuqRdX2uEpUkIhvOIViz3jvoFc
+	X/wPErtZz1bclFk0L8eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw5F-00000002LkQ-3PyS;
-	Sat, 02 Jan 2027 10:11:33 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjw5h-00000002LsD-1zu8;
+	Sat, 02 Jan 2027 10:12:01 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw5E-00000002Lk6-491y;
-	Sat, 02 Jan 2027 10:11:33 +0000
+	id 1xjw5f-00000002LrZ-1uFR;
+	Sat, 02 Jan 2027 10:11:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC749402F6;
-	Sat,  2 Jan 2027 10:11:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4EF1F000D0;
-	Sat,  2 Jan 2027 10:11:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3A92942A2C;
+	Sat,  2 Jan 2027 10:11:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEA401F000C4;
+	Sat,  2 Jan 2027 10:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884692;
-	bh=29rYr37tVcZOaAqr/Ant9PtJcZkcdw3KR12VV2mcnjs=;
+	s=k20260515; t=1798884719;
+	bh=NojXYB6FXoj+YkYSZZxk9KF+M/J/Hu0q/pP+ds5kkeA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RYdQ/3T7f97YJ7HSQhA1LoxL+7ynjVg+0+5RlXylJgUteOJiO5TKtDM03dyCY8uC1
-	 fW4XT9n8k2zFyPBqdN3RXrl0pemwSthi7U2DsGLTUB7WiIxr4cOQsb1DO3QIiTwS9Q
-	 peXAL6SX+KBGyTMlzW7iHkJpaOnHfEnSLbKSziGr9fHV9JPi84NdgHeAawMYJ6/aF2
-	 1aFm8pWUDiEBviyuTsptW1OzSeSM0BnYNpoxJdZFtuJLzxmK9j5+ykPEkxRIwpVI5s
-	 KBFZWqyQCARpQhfIlKbTBEZ0uECwp/WrZrGIgSR0c+HhGq1GRW2m8tq952K7OL6+IH
-	 18SnRUY15G/lw==
-Message-ID: <49f1d148-c09f-426a-a8b4-2f95936abb86@kernel.org>
-Date: Sat, 2 Jan 2027 11:11:27 +0100
+	b=UnnSymZlBy9zVKXXH5BgI16wK6SSGAZGEz2Oy5YSqzHkYO2MHVsm/d8vExn+IdKhZ
+	 R9Eel1FEUFQP61VTf7q/wUjwtenMDHVOM9iFlbGbr9rE2ptn5MbeWmBgRYoTY7uTK3
+	 x4oaQqJj/uS0Gj/zvuB8xFUav2wnH+n/MMVpwWO9zt7iGTCUlhRanNYviT882GegVn
+	 lBCPZv8OTmjr2kFT+kj/rlJfRImZCof+I48+EwJk/wScsG0aRrIex+8SYsKqPmevhE
+	 Nd43hWTEOLaSGTfhHSWqHFkMjabwkWN5HrGr+jl9MwoDXY6Zr4SEo+38H+4iBkJKs9
+	 7z9lAQlJB0hig==
+Message-ID: <92bde19c-fbf2-49fd-803b-c0065ff0fa97@kernel.org>
+Date: Sat, 2 Jan 2027 11:11:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/8] dt-bindings: timer: mediatek: Add MT6789 system timer
+Subject: Re: [PATCH 4/8] dt-bindings: watchdog: mediatek: Add MT6789 watchdog
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>
+ Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
  Arseniy Velikanov <me@adomerle.pw>, Conor Dooley <conor+dt@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-watchdog@vger.kernel.org
 References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
- <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
+ <20261231-mt6789-initial-v1-4-285a59087049@erikinkinen.fi>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -103,7 +105,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261231-mt6789-initial-v1-3-285a59087049@erikinkinen.fi>
+In-Reply-To: <20261231-mt6789-initial-v1-4-285a59087049@erikinkinen.fi>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
@@ -125,17 +127,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 01/01/2027 00:53, Erik Inkinen wrote:
-> The 13 MHz system timer on MT6789 uses the same register layout as
-> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
+> The MT6789 watchdog also controls the connectivity MCU reset. This
+> line sits at bit 12, outside the range of the MT6589 reset controller.
+> 
+> Give MT6789 its own compatible and define the reset ID for the
+> connectivity MCU.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml    | 1 +
+>  include/dt-bindings/reset/mediatek,mt6789-wdt.h           | 8 ++++++++
+>  2 files changed, 9 insertions(+)
+>  create mode 100644 include/dt-bindings/reset/mediatek,mt6789-wdt.h
 > 
 
-Please organize your work targetting subsystems correctly. See
-submitting patches.
+Not reviewing any of your remaining patches.
 
 Best regards,
 Krzysztof
