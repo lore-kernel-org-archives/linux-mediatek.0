@@ -2,107 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60B3606A684
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 09:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963AA606A31F
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 09:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qve1sn/p;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qs/gkaR0;
+	dkim=pass (1024-bit key, unprotected) header.d=miliangchuan.cn header.i=@miliangchuan.cn header.a=rsa-sha256 header.s=dkim header.b=UZnNkRwt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=; b=Qve1sn/pS2is79MSJp/FYXWjDW
-	8m1hQxY5Qfx3Sy9JBbxShU7vyaaMhlfsIQw/0/7KLjBI4AcSvJFrJCrmuq4ltqSKyp6RENgPtYLI6
-	vtW4WdfNCSWhEpiEgRcZHyKjOBm9gO2HmU/4oHNn3Z6JPoHmbBIolBmaf3SqdwnJzGjtkzwxQmuIF
-	9eyi+7wWXdMt5Rz8yIG7RvyaIJ+1W0QO9R9tRpP7rE/WHuViOPQ9rb9h17VRSsOrvctKdPNHfepSF
-	xDEXlGx+EVxYRB5x2WBctK6cM8SG8cRjXTfdIGqrHnS8pDA1hKhdBiKlYybLrpMbDWP8jLRjhib2C
-	nOwGYgcQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Message-ID:Cc:To:
+	From:Content-Transfer-Encoding:Content-Type:In-Reply-To:Subject:MIME-Version:
+	Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=64NbfU1C/FXtWs57leLOKzNV0p4a8bqTqnzGR/+PEP4=; b=Qs/gkaR0IO0jLk
+	h4mR4jJXNEEzkX24my+kflCUA0ajRf4yiIP4ORpTOHtYfuWJKDo68ZfEouJJ0mPe+ZdSrD4T9wnBo
+	nGW9JqxQUMCo4AT223zFEdIm5A3AAfXUR9Zr+AenQhcDYTg1OpvgMMq6+jQZKPrNko8ALLZQNbC5K
+	N6UBe2usUfZultF2po6dN4GyshGeLzH9PcK3V9GS/e64fsrKuIZhN9Gz8FaiYt8I4nuPOW5lPlr5p
+	/DIkreGmBpr54t/Uiku/+CzKe4uFSWBW1MYL6M7PrVpHpn5EI+QWGFlB8Uvt/HDVjSVUImLVfsqMC
+	DM91XbL/WG0N/8fkwnZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvi8-00000002ILY-08N3;
-	Sat, 02 Jan 2027 09:47:40 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjvr2-00000002JSl-1QIb;
+	Sat, 02 Jan 2027 09:56:52 +0000
+Received: from mail-200165.simplelogin.co ([176.119.200.165])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvi5-00000002ILJ-38WM;
-	Sat, 02 Jan 2027 09:47:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E26F3601D5;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883256;
-	b=XFiMm0rrsMUVtdy8JHbO+qt7CTvMjfAEjYclf7s28opBPwcD+PDqChCzArByQbgK56x7
-	 u9nMzE0xFh1AveuhkM8ZTWKV0t6LqnIVciSQvt/ya3MCJevbYMRllSiwSkNRFVfbL7Qns
-	 Q43DfEE4DJQ7JdZOLKoh/ReECTJtvxK8ePAscxTq1SkTXurqVbsk/XzxqPy9wF4h55NDn
-	 fKrWhb/tBNwbu7G7o7rTYP3kr/T54MWVlqRuWOjueJ7S8g3eYYAb3jP2Hq8ax103CXGmK
-	 lWpSDbRKMiw9yMbrNf1dtODhkljOmAnJ8WYX/sYFn4FRpdvl54IGyPYa+npLjZfKbkQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883256;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	b=HpN+Fcm1/7dAMT1YoJwVOzSiaQHOM3RFlcLQBGp+Q9VoBZVySQou4rGzJ0Y8+4kTGlrv
-	 Cuf2MgsyPhGEfj9aAEz6fI+0lWqe5RTCxIzKwF/kzDnmWFLRqirG6aDF6EHC67Z9zHocX
-	 RnLPbvD2zOjeq4ENCBtijALT9wl+c8f1Dt+6G7URmZb70YOox9gRVjwRTdpQyUS0M8oyU
-	 9vcIVRVi8BL4yB0mCdZBUJhMh6UADTy8E+FPGF+Mo3pZXSdykBrUC/HlpkmGMozbje7bE
-	 I1Jj/gqZ8Y8b/0F5ciMvnf9Tlkegv1SWsmtkS1dkCcDiG52WzcclzDTLZ0hN2K+Q0iQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17B961F000C4;
-	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883256;
-	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Jb010wwPETJAgweyGw41hG8m7CTGpio5zjwEc3sNVq5hlVNoq25ELtPiA6k3AxORE
-	 UCQcNVeO/TQmuj8WpeGVMB0pA+KbieAlQD9Ja6whNpp4rPi+UDJPsQUDovWbl3Qg4c
-	 +Vi/RBQ3sh1Z2CmAQnjiVPrMhyTVr7G4E4HuM0ocvK71sNaUQR+ehblsbNA7UrAoQG
-	 MMm3Xw8gauOfCJqt9H9husz6218K/bbodMlN787McD9TA2h5YHfoXf/Qz59+ls3XLZ
-	 dssGhwDS1xoE6iHCaH+fsQNaMcYx+CA1XWgenBiacmYM+jg8ttJyIxudm0iYGMc1RP
-	 hiaYNVBUtc1+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F7A059505;
-	Sat,  2 Jan 2027 09:47:35 +0000 (UTC)
-From: Liangchuan Mi via B4 Relay <devnull+dev.miliangchuan.cn@kernel.org>
-Date: Sat, 02 Jan 2027 17:47:32 +0800
-Subject: [PATCH] thermal/drivers/mediatek/lvts: Fix golden temp bit offset
- for MT7987
+	id 1xjvqz-00000002JRl-2pz2
+	for linux-mediatek@lists.infradead.org;
+	Sat, 02 Jan 2027 09:56:51 +0000
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1798883805;
+	cv=none; b=GJyIkiciurAVkQkDp46EnXMcwUeSxScbZDA1ZcQ9WfnkJRJcJURzi3+msixXaTTy85wCatqgDQcFqMu3HclGWwX+CL0CQaZgPLlw3a7v+QF50/yQUMU+mfaUdN029NlA1C2zb1P8LU4F9sIZPihpOwGBDAcMBC3BzrtSXQsa1tT0vOG/d5m9v1Q4/TiDzCSSZO58nujyr3FQ+ZaMtwUCowM4YNa3DjyA/zkDZNUhyRRIBEBadIKb6UpkVOwFCTFZBP4tNb83XAy86IaBdiZBmDH2swMfrC7J8j+4zuCwvrxgcQqod7yHU7FUieKptaoaQS1qZLMFYahiD26Tz0ghkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1798883805; c=relaxed/simple;
+	bh=64NbfU1C/FXtWs57leLOKzNV0p4a8bqTqnzGR/+PEP4=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=z/cvJzYdz5+anio3TbCRQyqLX4lipu2VrQFm4+gC4uGgIZLgBVPf0JfsbQy9Jb8238eRRKnZVRnUy4fSZLxZGw6MGsefnzaqoJfEkgw3BoVK6Fr0fPUBnwUMpl0syWtxGY47aB31Lmwm7kbwxJ1WBkNIQBjMKSzE7rH6Sn/nLKahlkKsEwSyfREM7N6mfUEiM0AZB3nBfRn37dtx64uWxUOXm/nIF7gD7GyYNuWNJQjaOBM1kLjgtegkb/dqUTlTMAnQpIB3JFkMEyI2xioLVrCeA1rg1oLEWc7I2dsKz+Osa4bCdljN7KYN8uJPXRnpZJk7cuu0SCsNZiZvZl5cmQ==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=miliangchuan.cn;
+	s=dkim; t=1798883805;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=64NbfU1C/FXtWs57leLOKzNV0p4a8bqTqnzGR/+PEP4=;
+	b=UZnNkRwtXAybnB//QvlCugZaUu1orpNrKySyJk8y9qaQQZkXXRbRXXWgLaxr7NV7JCTl/o
+	qRO8wrk5I18cQvbZ94wsrrSl1fVXYmejykTr3L+tdt7Zbc/uzqt/TolpM0OtBQbwfoMsAA
+	iAgXFbOeeYw8B1tybJPlY8X/gJf99pA=
+Date: Sat, 2 Jan 2027 17:56:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/y2Oy27DIBBFf8Vi3YlgwHaxoqr/UWUxwDilCnZic
- BMpyr+HPFajI9175l5F5iVyFkNzFQv/xxznqYL6aIT/pWnPEENlgRJ7qSRCKr397GE/HwJPUDg
- dAVtGaRi71ihRi8eFx3h5Sn92L86r+2NfHqZ3YuHTWr+VV0w4ygx+TimWoQk0auoCW/K+c4pQW
- WsxGI1kNbuWesNStvqhSpwzPWcOzbau7KRWWK/ReqOttAgKDnFaL9/jGc7sNoG/xO52uwPbXdT
- G+gAAAA==
-X-Change-ID: 20270102-mt7987-golden-temp-25e204e26541
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883254; l=3602;
- i=dev@miliangchuan.cn; s=20270101; h=from:subject:message-id;
- bh=1Z1pOcOxryIuBp1wiYU19z+rW1aR8aTPqzy5xdZQPac=;
- b=pXi38WaeKFwwxnE+0GCLAPp63oSptcgvpCTL5wTD1BklJr2OnbCJC3G158uKgd2l3HYMzsGa8
- mQhrmoYYBmAAKchfNvSCosmzjlE7L3259V3V8HicNK/hKlvoJqHU0Y3
-X-Developer-Key: i=dev@miliangchuan.cn; a=ed25519;
- pk=+9Yjm0wuDRgNIPif15kZBhzWU2hx206ikhmnzqqKqYI=
-X-Endpoint-Received: by B4 Relay for dev@miliangchuan.cn/20270101 with
- auth_id=2073
-X-Original-From: Liangchuan Mi <dev@miliangchuan.cn>
+Subject: Re: [PATCH v2] thermal/drivers/mediatek/lvts: add missing fields for
+ mt7987
+In-Reply-To: <20260312202433.39092-1-linux@fw-web.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+From: Liangchuan Mi <dev@miliangchuan.cn>
+To: Frank Wunderlich <frank-w@public-files.de>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,Daniel Lezcano
+ <daniel.lezcano@kernel.org>,Zhang Rui <rui.zhang@intel.com>,Lukasz Luba
+ <lukasz.luba@arm.com>,Matthias Brugger
+ <matthias.bgg@gmail.com>,AngeloGioacchino Del Regno
+ <angelogioacchino.delregno@collabora.com>,linux-pm@vger.kernel.org,linux-kernel@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linux-mediatek@lists.infradead.org,Daniel
+ Golle <daniel@makrotopia.org>,Laura Nao <laura.nao@collabora.com>
+Message-ID: <179888380487.7.9184061004147008858.1909624436@miliangchuan.cn>
+References: <20260312202433.39092-1-linux@fw-web.de>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1909624439
+X-SimpleLogin-Want-Signing: yes
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270102_015649_865716_FB64FC6A 
+X-CRM114-Status: UNSURE (   6.95  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,93 +80,27 @@ List-Post: <mailto:linux-mediatek@lists.infradead.org>
 List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
-Reply-To: dev@miliangchuan.cn
-Cc: linux-pm@vger.kernel.org, Daniel Golle <daniel@makrotopia.org>, linux-kernel@vger.kernel.org, Laura Nao <laura.nao@collabora.com>, linux-mediatek@lists.infradead.org, Liangchuan Mi <dev@miliangchuan.cn>, linux-arm-kernel@lists.infradead.org
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Liangchuan Mi <dev@miliangchuan.cn>
+Hi Frank,
 
-The driver takes the golden temperature from the first 32-bit word of
-the factory calibration data. For MT7987 the bit offset is set to 32,
-which is past the end of that word, as it only has bits 0 to 31. C does
-not define what happens when a 32-bit value is shifted by 32 bits. I
-tested this on my MT7987B and got 0. The driver takes 0 to mean that the
-chip has no calibration data, so it uses the default values instead.
+I tested the two additions from your v2 on an MT7987B router, and the
+driver does not crash. I used the latest driver from the thermal tree
+with your patch, built as a module and loaded on a 6.12 system, so it
+was not a full new kernel.
 
-I searched online and found that MediaTek's own 5.4 driver reads the
-golden temperature from bits 24 to 31. See the link below for the code.
-Set the offset to 24, the same as for MT7988.
+I also found that gt_calib_bit_offset should be 24 instead of 32. I sent
+a separate patch on top of yours and Cc'd you:
+https://lore.kernel.org/r/20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn
 
-On this MT7987B router the first word is 0x3c000000, so the golden
-temperature value is 60. With an offset of 32, the driver prints "fake
-golden temp=50", which means that it uses the default value. In my tests
-at idle, the CPU reads about 4 degrees Celsius lower with 32 than with
-24, and the 2.5G PHY reads about 3 degrees lower.
-
-I tested the latest driver from the thermal tree together with Frank
-Wunderlich's patch for the missing MT7987 fields. It was built as a
-module and loaded on a 6.12 system. It was not tested on a full new
-kernel.
-
-An AI coding assistant found the bug, drafted the fix and ran the tests.
-I reviewed the fix line by line. I wrote this commit message in Chinese.
-An AI assistant translated it into English, and I checked every line of
-the translation.
-
-Fixes: 78c24e67d6f8 ("thermal/drivers/mediatek/lvts_thermal: Add mt7987 support")
-Link: https://github.com/mediatek/mtk-openwrt-feeds/blob/01ca3d000fcf588d1ffd22778c64794080cfd26b/21.02/files/target/linux/mediatek/files-5.4/drivers/thermal/mediatek/soc_temp_lvts.c#L1673
-Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
----
-This patch applies on top of Frank Wunderlich's v2:
-https://lore.kernel.org/r/20260312202433.39092-1-linux@fw-web.de
-
-His patch adds the missing conversion callbacks and the number of
-calibration bytes. I tested his patch on my MT7987B router, and the
-driver does not crash. Without it, this change has no benefit on its
-own, and reading the temperature still crashes the kernel.
-
-MediaTek's own 5.4 driver and the OpenWrt patch that adds MT7987 support
-to my 6.12 kernel both read the golden temperature starting from bit 24.
-Mainline has 32, so I believe that it should be 24.
-
-The code that reads the golden temperature is shared by all chips that
-this driver supports. It has not changed in mainline since 6.12, and my
-test already used the latest driver. So I do not expect a different
-result on a newer kernel.
----
- drivers/thermal/mediatek/lvts_thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 5c5c63e65..75c9060a8 100644
---- a/drivers/thermal/mediatek/lvts_thermal.c
-+++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -2101,7 +2101,7 @@ static const struct lvts_data mt7987_lvts_ap_data = {
- 	.num_init_cmd	= ARRAY_SIZE(mt7987_init_cmds),
- 	.temp_factor	= LVTS_COEFF_A_MT7987,
- 	.temp_offset	= LVTS_COEFF_B_MT7987,
--	.gt_calib_bit_offset = 32,
-+	.gt_calib_bit_offset = 24,
- 	.def_calibration = 19380,
- 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT7988,
- 	.ops = &lvts_platform_ops_mt7988,
-
----
-base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
-change-id: 20270102-mt7987-golden-temp-25e204e26541
-prerequisite-message-id: <20260312202433.39092-1-linux@fw-web.de>
-prerequisite-patch-id: a32a28633d7ed7de4361993b7cf75d3e4f533a0a
-
-Best regards,
---  
-Liangchuan Mi <dev@miliangchuan.cn>
+Thanks,
+Liangchuan
 
 
 
