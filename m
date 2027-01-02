@@ -2,66 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6459F606A688
-	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A51C606A683
+	for <linux-mediatek@archiver.kernel.org>; Sat,  2 Jan 2027 10:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0mFHFrcn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7MqELm5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ynQPqYUj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djvcOKuG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+MJkhgIRspja9vJrWJ4ywKnJ4A8zgqNTpa7+T1csXB0=; b=0mFHFrcnYz4e0R9Kjq2Rx/HkKm
-	9gM4PisWXXDvNnB9qqOuAR64LSkoGOiL5NnQxbhy19IybXkEGio8RTG5ibueC16MvLqu47bl9cbyw
-	mM9FTmN3B8TJXTf4q+7M3QsZaMvaiF1p+IcJ6rZvDw+J7MaMc0SRjk7IWi4B4XJJW3qE0BKx+L0eL
-	ot0Gw9SizdJSgtbsvQL3FxpiTdOeDkG07XzLhn29WZv9Z3KkQonQMamqtKMIrvfa8MTDwJudtbX0B
-	UsS4nODrVwsYeVwW5FmK0Rk4tjTAUJZsE4HbnUpSx2e7Dqd9R+ogGBt0eMvaKfSp4gbGzemliQvgC
-	oKBoD9zQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=C7J/jsqvv6xruUCB+2esicPT6Go3DS5d9JUx/93CeWQ=; b=ynQPqYUj8qF1hK
+	T64dESvhqbMYj3UvmxPFlxTtpVLMjjmHiQLq2ViEIjX1B4ea1egRJXGVMGEgjWu2zpUfiLDCa+Zq5
+	8LWNvahccK0ubl5OEy3MaudjIPTrRpOn921HawgCM6FgIyFtHNTsN1zrdz/PIaQgIG06sJLyEPN9C
+	lgFAo33fAjojmQSerskwcYCZweXUlDU3NXpn8pHy0KkZLtPvvuZqGL17haSpPHaPVN9yd6C0quCBN
+	HvdPU+zyEkD6tz8dgCGkNEYMd2UGg4Cuvrskjg/JJvzk8Lu9g/jxPLwRH7+aUmUVdn61tOWOSgNdB
+	JmgVu4FRZwwAPJQWpcBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw3s-00000002LUW-0Wqv;
-	Sat, 02 Jan 2027 10:10:08 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjw58-00000002Lhp-2KGw;
+	Sat, 02 Jan 2027 10:11:26 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjw3p-00000002LTW-363h;
-	Sat, 02 Jan 2027 10:10:05 +0000
+	id 1xjw57-00000002LhV-0WV0;
+	Sat, 02 Jan 2027 10:11:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5830440DE9;
-	Sat,  2 Jan 2027 10:10:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524151F000CA;
-	Sat,  2 Jan 2027 10:10:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CA4BB42A04;
+	Sat,  2 Jan 2027 10:11:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFBE1F000C4;
+	Sat,  2 Jan 2027 10:11:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884605;
-	bh=+MJkhgIRspja9vJrWJ4ywKnJ4A8zgqNTpa7+T1csXB0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S7MqELm5eBqdPYAusv2+m/deGoEyz4AsOLmu/1ahwjbYwRK+w3ImVFLkPt/52f+6H
-	 eHyz4yTU9uV9daWguOJTpu+5B7d6oq6G1Dyh4znzG9NNSFLHqCJKHWzAIySfR8sOCy
-	 eO73mjKHxH3LM4Yz2bzjiKR+jRKy6F+4zP8/gchMQOEb7IFevHfvEIaW8PrGQG0WZ0
-	 tdd3fXambFt6I1B9CxdknJqKrOn/zWF6JVuJmv4y8UsPAhQkSgPf4RlZn1vj5+8GvJ
-	 5oK8xWOoRUQ6F+aFJne625r5cmi+qDDqB/n/GVj8TVQBuM0c1QMmw28ph07axhBT+k
-	 Ms32KMOH4oeJQ==
-Date: Sat, 2 Jan 2027 11:10:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 4/7] dt-bindings: watchdog: mediatek: Add MT6877 watchdog
-Message-ID: <20270102-debonair-neat-hound-7abff3@quoll>
-References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi>
- <20261231-mt6877-initial-v1-4-f92ca163cf21@erikinkinen.fi>
+	s=k20260515; t=1798884684;
+	bh=C7J/jsqvv6xruUCB+2esicPT6Go3DS5d9JUx/93CeWQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=djvcOKuGd35TRaB7BBv26lbNnAxQ3TOD7QwRPvYYSJkdYFPJZDtMt6Bexi61hwbiH
+	 9Iy1TAzp/dKMIxRn0M02iMG3rc46h3WMsCNtn/2JFhaS0JWIw4ta+PWyYj4ysMY6U9
+	 J4bEu6r0MPAHo72Z4+I3of5VAWDHN5z1nEe7eyuBFjej79DEySQVKr/o6GFPI0leGt
+	 OvP0P7z0xntaLgUQWdLOjo5Iug0uVZAC+xLd776Y9hBH2gM6kOCdKnXTwUzYONB+Vx
+	 R5sSUtrkNtZGJ35eEKSvMyS/tm1K+IU/dVkNlAzIPpckzoxJyBIjjg537OqWgHuQEo
+	 SJGgP4wuGKIOg==
+Message-ID: <4573264a-8109-4f1e-b826-7df4ec30c4ef@kernel.org>
+Date: Sat, 2 Jan 2027 11:11:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261231-mt6877-initial-v1-4-f92ca163cf21@erikinkinen.fi>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/8] dt-bindings: serial: mediatek: Add MT6789 UART
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Arseniy Velikanov <me@adomerle.pw>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-serial@vger.kernel.org
+References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
+ <20261231-mt6789-initial-v1-2-285a59087049@erikinkinen.fi>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261231-mt6789-initial-v1-2-285a59087049@erikinkinen.fi>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-mediatek@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,30 +118,28 @@ List-Help: <mailto:linux-mediatek-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mediatek>,
  <mailto:linux-mediatek-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-mediatek" <linux-mediatek-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Jan 01, 2027 at 01:54:22AM +0200, Erik Inkinen wrote:
-> The MT6877 watchdog controls the connectivity and GPU resets in
-> separate registers. The MT6589 fallback would select a single reset
-> register with a different layout.
-> 
-> Give the MT6877 watchdog its own compatible and define the two reset
-> IDs independently of the hardware bit numbers.
+On 01/01/2027 00:53, Erik Inkinen wrote:
+> Document the MT6789 UART with the MT6577 fallback so the existing 8250
+> driver can handle its baud rate generator and register layout.
 > 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml   | 1 +
+>  Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+
+You really spammed us with these sets.
 
 Please organize your work targetting subsystems correctly. See
 submitting patches.
 
 Best regards,
 Krzysztof
-
 
